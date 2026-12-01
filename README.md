@@ -4,6 +4,12 @@ Il sito personale di Aldo Dadone, formatore e grafico a Roma.
 
 **Online:** [aldodadone.github.io](https://aldodadone.github.io/)
 
+## asvanorsk.
+
+La cartella `asvanorsk/` contiene il corso di norvegese, online su [aldodadone.github.io/asvanorsk/](https://aldodadone.github.io/asvanorsk/).
+È la versione già pronta (generata con `npm run build`): i sorgenti, i test e gli strumenti per l'audio stanno nel progetto `asvanorsk` a parte.
+Per aggiornarla si sostituisce il contenuto della cartella con quello di `dist/`.
+
 ## Crediti
 
 La mappa dell'Unione europea nella pagina Progetti è adattata da [MapSVG](https://mapsvg.com/) (pacchetto `@svg-maps/world`), con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it): i 27 paesi sono stati uniti in un'unica forma e i contorni leggermente smussati.
