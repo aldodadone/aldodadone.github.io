@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esercizi di biologia · Aldo Dadone</title>
+<meta name="description" content="Esercizi di biologia nel formato del semestre filtro, per il biennio e il triennio: biomolecole, cellula, membrana e trasporto, metabolismo ed energia, genetica molecolare, ereditarietà, evoluzione, animali, piante, ecologia, microrganismi. Con cinque opzioni, completamenti, correzione automatica, spiegazione e passaggi.">
+<meta property="og:title" content="Esercizi di biologia · Aldo Dadone">
+<meta property="og:description" content="Undici argomenti nel formato del semestre filtro: cinque opzioni e completamenti, con correzione automatica e spiegazione dell'errore.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/studenti.css">
+</head>
+<body data-materia="biologia">
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <nav aria-label="Pagine"><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Biologia</a></li><li><a href="../../index.html">Il sito</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Biologia</a></li><li><a href="../../index.html">Il sito</a></li></ul></details>
+  </div>
+</header>
+<main>
+  <section class="wrap testa-materia" aria-labelledby="t-bio">
+    <p class="briciola"><a href="../index.html">Esercizi</a> › Biologia</p>
+    <h1 id="t-bio">Biologia</h1>
+    <p class="lead">Undici argomenti dal biennio al triennio, nel formato del semestre filtro: domande con cinque opzioni e completamenti da scrivere. Ogni esercizio ha la correzione automatica, l'unità di misura accanto al risultato e la spiegazione di cosa è andato storto, con i passaggi se ti servono.</p>
+    <p class="dati-materia">2012 esercizi · 11 argomenti</p>
+    <div class="filtri" role="group" aria-label="Filtra per livello">
+      <button type="button" class="filtro" data-filtro="tutti" aria-pressed="true">Tutti</button>
+      <button type="button" class="filtro" data-filtro="biennio" aria-pressed="false">Biennio</button>
+      <button type="button" class="filtro" data-filtro="triennio" aria-pressed="false">Triennio</button>
+      <button type="button" class="filtro" data-filtro="universita" aria-pressed="false">Università</button>
+    </div>
+    <p class="avviso" id="senza-livello" hidden>Per questo livello non c'è ancora niente: gli argomenti di biologia sono di biennio e triennio.</p>
+    <p class="avviso errore" id="avviso-dati" hidden>Il progresso non si carica: se hai aperto il file direttamente, avvia il sito da un server locale (per esempio <code>python3 -m http.server</code>).</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-argomenti">
+    <h2 class="solo-lettori" id="t-argomenti">Argomenti</h2>
+    <ul class="argomenti" id="argomenti">
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=biomolecole" data-arg="biomolecole">
+          <b>Biomolecole</b>
+          <p class="livello">Biennio</p>
+          <p>Carboidrati, lipidi, proteine, acidi nucleici: struttura, funzioni ed energia.</p>
+          <span class="stato">175 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=cellula" data-arg="cellula">
+          <b>La cellula</b>
+          <p class="livello">Biennio</p>
+          <p>Procarioti ed eucarioti, organuli, mitosi e meiosi, microscopia, virus.</p>
+          <span class="stato">174 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=membrana" data-arg="membrana">
+          <b>Membrana e trasporto</b>
+          <p class="livello">Biennio</p>
+          <p>Doppio strato lipidico, diffusione e osmosi, trasporto attivo, vescicole e recettori.</p>
+          <span class="stato">196 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=metabolismo" data-arg="metabolismo">
+          <b>Metabolismo ed energia</b>
+          <p class="livello">Triennio</p>
+          <p>Glicolisi, respirazione, fermentazione, fotosintesi, ATP ed enzimi.</p>
+          <span class="stato">174 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=genetica" data-arg="genetica">
+          <b>Genetica molecolare</b>
+          <p class="livello">Triennio</p>
+          <p>DNA, replicazione, trascrizione e traduzione, codice genetico, mutazioni, PCR e CRISPR.</p>
+          <span class="stato">182 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=ereditarieta" data-arg="ereditarieta">
+          <b>Ereditarietà</b>
+          <p class="livello">Triennio</p>
+          <p>Leggi di Mendel, quadrati di Punnett, gruppi sanguigni, caratteri legati al sesso, malattie genetiche.</p>
+          <span class="stato">167 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=evoluzione" data-arg="evoluzione">
+          <b>Evoluzione</b>
+          <p class="livello">Triennio</p>
+          <p>Selezione naturale, prove dell'evoluzione, speciazione, origine della vita, evoluzione umana.</p>
+          <span class="stato">190 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=animali" data-arg="animali">
+          <b>Gli animali</b>
+          <p class="livello">Triennio</p>
+          <p>Classificazione, vertebrati e invertebrati, apparati, riproduzione, adattamenti e comportamento.</p>
+          <span class="stato">192 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=piante" data-arg="piante">
+          <b>Le piante</b>
+          <p class="livello">Biennio</p>
+          <p>Radice, fusto e foglia, trasporto delle linfe, fiore e riproduzione, adattamenti.</p>
+          <span class="stato">188 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=ecologia" data-arg="ecologia">
+          <b>Ecologia</b>
+          <p class="livello">Triennio</p>
+          <p>Ecosistemi, catene alimentari, cicli biogeochimici, popolazioni, relazioni, impatto umano.</p>
+          <span class="stato">190 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=microbi" data-arg="microbi">
+          <b>Microrganismi e immunità</b>
+          <p class="livello">Triennio</p>
+          <p>Batteri, virus, funghi e protisti, microbiota, malattie infettive, difese immunitarie, laboratorio.</p>
+          <span class="stato">184 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="avvia-tutto"><a class="btn btn-pieno" href="allenamento.html?tutti=1">Allenati su tutto</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+</footer>
+<script type="module" src="../js/materia.js"></script>
+</body>
+</html>

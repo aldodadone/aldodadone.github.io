@@ -5,7 +5,8 @@ import { leggiProgresso, statoArgomento } from './comune.js';
 const MATERIE = [
   { id: 'matematica', cartella: 'matematica', dati: 'dati/matematica.json' },
   { id: 'fisica', cartella: 'fisica', dati: 'dati/fisica.json' },
-  { id: 'chimica', cartella: 'chimica', dati: 'dati/chimica.json' }
+  { id: 'chimica', cartella: 'chimica', dati: 'dati/chimica.json' },
+  { id: 'biologia', cartella: 'biologia', dati: 'dati/biologia.json' }
 ];
 
 async function caricaMateria(voce) {
