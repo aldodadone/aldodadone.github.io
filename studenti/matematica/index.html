@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esercizi di matematica · Aldo Dadone</title>
+<meta name="description" content="Esercizi di matematica per il biennio, il triennio e l'università: insiemi e algebra, equazioni, funzioni, derivate, limiti e integrali. Con spiegazione e passaggi.">
+<meta property="og:title" content="Esercizi di matematica · Aldo Dadone">
+<meta property="og:description" content="Sei argomenti, esercizi con correzione automatica e spiegazione dell'errore.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/studenti.css">
+</head>
+<body>
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <nav aria-label="Pagine"><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Matematica</a></li><li><a href="../../index.html">Il sito</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Matematica</a></li><li><a href="../../index.html">Il sito</a></li></ul></details>
+  </div>
+</header>
+<main>
+  <section class="wrap testa-materia" aria-labelledby="t-mat">
+    <p class="briciola"><a href="../index.html">Esercizi</a> › Matematica</p>
+    <h1 id="t-mat">Matematica</h1>
+    <p class="lead">Sei argomenti dal biennio all'università. Ogni esercizio ha una correzione automatica e la spiegazione di cosa è andato storto, con i passaggi se ti servono.</p>
+    <p class="dati-materia">48 esercizi · 6 argomenti</p>
+    <div class="filtri" role="group" aria-label="Filtra per livello">
+      <button type="button" class="filtro" data-filtro="tutti" aria-pressed="true">Tutti</button>
+      <button type="button" class="filtro" data-filtro="biennio" aria-pressed="false">Biennio</button>
+      <button type="button" class="filtro" data-filtro="triennio" aria-pressed="false">Triennio</button>
+      <button type="button" class="filtro" data-filtro="universita" aria-pressed="false">Università</button>
+    </div>
+    <p class="avviso" id="senza-livello" hidden>Per questo livello non c'è ancora niente: gli argomenti di matematica sono di biennio, triennio e università.</p>
+    <p class="avviso errore" id="avviso-dati" hidden>Il progresso non si carica: se hai aperto il file direttamente, avvia il sito da un server locale (per esempio <code>python3 -m http.server</code>).</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-argomenti">
+    <h2 class="solo-lettori" id="t-argomenti">Argomenti</h2>
+    <ul class="argomenti" id="argomenti">
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=insiemi" data-arg="insiemi">
+          <b>Insiemi e algebra</b>
+          <p class="livello">Biennio</p>
+          <p>Insiemi, potenze, prodotti notevoli, valore assoluto, frazioni.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=equazioni" data-arg="equazioni">
+          <b>Equazioni e disequazioni</b>
+          <p class="livello">Biennio</p>
+          <p>Equazioni di primo e secondo grado, disequazioni, valore assoluto, sistemi.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=funzioni" data-arg="funzioni">
+          <b>Funzioni e grafici</b>
+          <p class="livello">Triennio</p>
+          <p>Dominio, parità, traslazioni, esponenziali, logaritmi, radici.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=derivate" data-arg="derivate">
+          <b>Derivate</b>
+          <p class="livello">Triennio</p>
+          <p>Regole di derivazione, derivate notevoli, prodotto e quoziente, punti stazionari.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=limiti" data-arg="limiti">
+          <b>Limiti e continuità</b>
+          <p class="livello">Triennio</p>
+          <p>Limiti notevoli, forme indeterminate, comportamento all'infinito, continuità.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="universita">
+        <a class="argomento" href="allenamento.html?a=integrali" data-arg="integrali">
+          <b>Integrali</b>
+          <p class="livello">Università</p>
+          <p>Integrali indefiniti immediati, integrali definiti, teorema fondamentale.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="avvia-tutto"><a class="btn btn-pieno" href="allenamento.html?tutti=1">Allenati su tutto</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+</footer>
+<script type="module" src="../js/materia.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esercizi · Aldo Dadone</title>
+<meta name="description" content="Esercizi di matematica, fisica, chimica, biologia, inglese, psicologia, diritto ed economia per studenti delle superiori e dell'università. Gratis, senza account, con il progresso salvato sul dispositivo.">
+<meta property="og:title" content="Esercizi · Aldo Dadone">
+<meta property="og:description" content="Un esercizio alla volta, con la spiegazione dell'errore. Gratis e senza account.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/studenti.css">
+</head>
+<body>
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <nav aria-label="Pagine"><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="../index.html">Il sito</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="../index.html">Il sito</a></li></ul></details>
+  </div>
+</header>
+<main>
+  <section class="wrap s-intro" aria-labelledby="t-tit">
+    <p class="occhiello">Per chi seguo</p>
+    <h1 id="t-tit">Esercizi</h1>
+    <p class="lead">Una materia alla volta, un esercizio alla volta: rispondi, leggi perché, vai avanti. Il progresso resta su questo dispositivo, senza account e senza tracciamenti.</p>
+    <div class="cerca-wrap">
+      <label class="cerca" for="cerca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="cerca" type="search" placeholder="Cerca un argomento: derivate, forze, onde…" autocomplete="off" aria-describedby="cerca-aiuto">
+      </label>
+      <p id="cerca-aiuto" class="solo-lettori">Digita almeno due lettere per vedere i suggerimenti.</p>
+      <ul class="suggerimenti" id="suggerimenti" hidden></ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-riprendi" id="blocco-riprendi" hidden>
+    <h2 class="titolo-sezione" id="t-riprendi">Riprendi</h2>
+    <a class="riprendi" id="riprendi" href="matematica/index.html">
+      <span>
+        <b id="riprendi-titolo">Matematica</b>
+        <span id="riprendi-stato"></span>
+      </span>
+      <span class="vai">Continua →</span>
+    </a>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-materie">
+    <h2 class="titolo-sezione" id="t-materie">Le materie</h2>
+    <ul class="materie">
+      <li>
+        <a class="materia cat-sci" href="matematica/index.html">
+          <span class="sigla" aria-hidden="true">M</span>
+          <h3>Matematica</h3>
+          <span class="conta" data-conta="matematica">6 argomenti</span>
+          <span class="vai">Allenati →</span>
+        </a>
+      </li>
+      <li>
+        <a class="materia cat-sci" href="fisica/index.html">
+          <span class="sigla" aria-hidden="true">F</span>
+          <h3>Fisica</h3>
+          <span class="conta" data-conta="fisica">6 argomenti</span>
+          <span class="vai">Allenati →</span>
+        </a>
+      </li>
+      <li>
+        <div class="materia cat-sci spenta">
+          <span class="sigla" aria-hidden="true">C</span>
+          <h3>Chimica</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+      <li>
+        <div class="materia cat-sci spenta">
+          <span class="sigla" aria-hidden="true">B</span>
+          <h3>Biologia</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+      <li>
+        <div class="materia cat-uma spenta">
+          <span class="sigla" aria-hidden="true">I</span>
+          <h3>Inglese</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+      <li>
+        <div class="materia cat-uma spenta">
+          <span class="sigla" aria-hidden="true">P</span>
+          <h3>Psicologia</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+      <li>
+        <div class="materia cat-giu spenta">
+          <span class="sigla" aria-hidden="true">D</span>
+          <h3>Diritto</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+      <li>
+        <div class="materia cat-giu spenta">
+          <span class="sigla" aria-hidden="true">E</span>
+          <h3>Economia</h3>
+          <span class="conta">Prossimamente</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+</footer>
+<script type="module" src="js/hub.js"></script>
+</body>
+</html>

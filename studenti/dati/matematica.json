@@ -1,0 +1,535 @@
+{
+  "versione": 1,
+  "materia": {
+    "id": "matematica",
+    "nome": "Matematica",
+    "sigla": "M",
+    "categoria": "scienze"
+  },
+  "argomenti": [
+    {
+      "id": "insiemi",
+      "nome": "Insiemi e algebra",
+      "livello": "Biennio",
+      "descr": "Insiemi, potenze, prodotti notevoli, valore assoluto, frazioni.",
+      "esercizi": [
+        {
+          "id": "ins-1",
+          "tipo": "scelta",
+          "domanda": "Quanti sottoinsiemi ha un insieme di 5 elementi?",
+          "opzioni": ["10", "25", "32", "64"],
+          "risposta": 2,
+          "spiegazione": "Ogni elemento può esserci o non esserci: le possibilità sono 2 · 2 · 2 · 2 · 2 = 32.",
+          "passaggi": [
+            "Ogni sottoinsieme si costruisce decidendo, elemento per elemento, se includerlo o no.",
+            "Le decisioni indipendenti sono 5, ognuna con 2 esiti: 2⁵.",
+            "2⁵ = 32, contando anche l'insieme vuoto e l'insieme stesso."
+          ]
+        },
+        {
+          "id": "ins-2",
+          "tipo": "scelta",
+          "domanda": "Se A = {1, 2, 3} e B = {3, 4}, quanti elementi ha A ∪ B?",
+          "opzioni": ["2", "4", "5", "6"],
+          "risposta": 1,
+          "spiegazione": "L'unione mette insieme tutti gli elementi senza ripeterli: {1, 2, 3, 4}, quindi 4 elementi.",
+          "passaggi": [
+            "A ∪ B contiene gli elementi che stanno in A oppure in B.",
+            "Il 3 compare in entrambi gli insiemi ma si scrive una volta sola.",
+            "A ∪ B = {1, 2, 3, 4}."
+          ]
+        },
+        {
+          "id": "ins-3",
+          "tipo": "numero",
+          "domanda": "Calcola (2³ · 2²) : 2⁴.",
+          "risposta": 2,
+          "tolleranza": 0.001,
+          "unita": "",
+          "spiegazione": "Con la stessa base gli esponenti si sommano nella moltiplicazione e si sottraggono nella divisione: 2⁵ : 2⁴ = 2¹ = 2.",
+          "passaggi": [
+            "2³ · 2² = 2³⁺² = 2⁵.",
+            "2⁵ : 2⁴ = 2⁵⁻⁴ = 2¹.",
+            "2¹ = 2."
+          ]
+        },
+        {
+          "id": "ins-4",
+          "tipo": "scelta",
+          "domanda": "Quale espressione è uguale a (a + b)²?",
+          "opzioni": ["a² + b²", "a² + 2ab + b²", "a² − 2ab + b²", "2a + 2b"],
+          "risposta": 1,
+          "spiegazione": "Il quadrato del binomio è il quadrato del primo, più il doppio prodotto, più il quadrato del secondo.",
+          "passaggi": [
+            "(a + b)² significa (a + b)(a + b).",
+            "Moltiplicando: a·a + a·b + b·a + b·b.",
+            "a² + 2ab + b²."
+          ]
+        },
+        {
+          "id": "ins-5",
+          "tipo": "scelta",
+          "domanda": "Come si scompone x² − 9?",
+          "opzioni": ["(x − 3)²", "(x − 3)(x + 3)", "(x + 9)(x − 1)", "Non si scompone"],
+          "risposta": 1,
+          "spiegazione": "È una differenza di quadrati: a² − b² = (a − b)(a + b), con a = x e b = 3.",
+          "passaggi": [
+            "x² − 9 si può scrivere come x² − 3².",
+            "Differenza di quadrati: (x − 3)(x + 3).",
+            "Controllo: x² + 3x − 3x − 9 = x² − 9."
+          ]
+        },
+        {
+          "id": "ins-6",
+          "tipo": "numero",
+          "domanda": "Quanto vale |−7| + |3 − 9|?",
+          "risposta": 13,
+          "tolleranza": 0.001,
+          "spiegazione": "Il valore assoluto rende positivo il contenuto: |−7| = 7 e |3 − 9| = |−6| = 6. Somma: 13.",
+          "passaggi": [
+            "|−7| = 7.",
+            "|3 − 9| = |−6| = 6.",
+            "7 + 6 = 13."
+          ]
+        },
+        {
+          "id": "ins-7",
+          "tipo": "scelta",
+          "domanda": "Se A ⊆ B, allora A ∪ B è…",
+          "opzioni": ["l'insieme vuoto", "l'insieme A", "l'insieme B", "l'insieme A ∩ B"],
+          "risposta": 2,
+          "spiegazione": "Se ogni elemento di A sta già in B, aggiungere A a B non cambia nulla: l'unione è B.",
+          "passaggi": [
+            "A ⊆ B significa che A non ha elementi fuori da B.",
+            "L'unione raccoglie gli elementi di entrambi: sono esattamente quelli di B.",
+            "Quindi A ∪ B = B, mentre A ∩ B = A."
+          ]
+        },
+        {
+          "id": "ins-8",
+          "tipo": "testo",
+          "domanda": "Calcola 3/4 + 5/6 e scrivi il risultato come frazione irriducibile (per esempio 7/3).",
+          "risposte": ["19/12"],
+          "spiegazione": "Il denominatore comune è 12: 3/4 = 9/12 e 5/6 = 10/12, quindi 19/12, già irriducibile.",
+          "passaggi": [
+            "Minimo comune multiplo tra 4 e 6: 12.",
+            "3/4 = 9/12 e 5/6 = 10/12.",
+            "9/12 + 10/12 = 19/12; 19 è primo, la frazione non si semplifica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equazioni",
+      "nome": "Equazioni e disequazioni",
+      "livello": "Biennio",
+      "descr": "Equazioni di primo e secondo grado, disequazioni, valore assoluto, sistemi.",
+      "esercizi": [
+        {
+          "id": "equ-1",
+          "tipo": "numero",
+          "domanda": "Risolvi 3x − 7 = 8. Quanto vale x?",
+          "risposta": 5,
+          "tolleranza": 0.001,
+          "spiegazione": "Porta −7 a destra e dividi per 3: 3x = 15, quindi x = 5.",
+          "passaggi": ["3x − 7 = 8", "3x = 8 + 7 = 15", "x = 15 : 3 = 5"]
+        },
+        {
+          "id": "equ-2",
+          "tipo": "scelta",
+          "domanda": "Le soluzioni della disequazione 2x > 6 sono:",
+          "opzioni": ["x > 3", "x < 3", "x > 12", "x < 12"],
+          "risposta": 0,
+          "spiegazione": "Dividendo entrambi i membri per 2, che è positivo, il verso non cambia: x > 3.",
+          "passaggi": ["2x > 6", "Dividi per 2 (positivo): il verso resta >", "x > 3"]
+        },
+        {
+          "id": "equ-3",
+          "tipo": "scelta",
+          "domanda": "Quante soluzioni reali ha l'equazione x² − 4x + 4 = 0?",
+          "opzioni": ["Nessuna", "Una", "Due distinte", "Infinite"],
+          "risposta": 1,
+          "spiegazione": "Il discriminante è Δ = 16 − 16 = 0: le soluzioni coincidono, x = 2 (doppia).",
+          "passaggi": [
+            "Δ = b² − 4ac = (−4)² − 4 · 1 · 4 = 0.",
+            "Con Δ = 0 la soluzione è una sola: x = −b / 2a = 4/2 = 2.",
+            "Infatti x² − 4x + 4 = (x − 2)²."
+          ]
+        },
+        {
+          "id": "equ-4",
+          "tipo": "numero",
+          "domanda": "Risolvi x² − 5x + 6 = 0 e scrivi la soluzione maggiore.",
+          "risposta": 3,
+          "tolleranza": 0.001,
+          "spiegazione": "Le soluzioni sono 2 e 3; la maggiore è 3.",
+          "passaggi": [
+            "Si cercano due numeri con somma 5 e prodotto 6: 2 e 3.",
+            "x² − 5x + 6 = (x − 2)(x − 3).",
+            "Soluzioni x = 2 e x = 3; la maggiore è 3."
+          ]
+        },
+        {
+          "id": "equ-5",
+          "tipo": "scelta",
+          "domanda": "Se a < b e c < 0, allora:",
+          "opzioni": ["ac < bc", "ac > bc", "ac = bc", "Non si può dire"],
+          "risposta": 1,
+          "spiegazione": "Moltiplicare per un numero negativo cambia il verso della disuguaglianza: ac > bc.",
+          "passaggi": [
+            "Esempio: 2 < 5 e c = −1.",
+            "2 · (−1) = −2 e 5 · (−1) = −5.",
+            "−2 > −5, quindi il verso si ribalta."
+          ]
+        },
+        {
+          "id": "equ-6",
+          "tipo": "numero",
+          "domanda": "Risolvi |x − 2| = 5 e scrivi la soluzione positiva.",
+          "risposta": 7,
+          "tolleranza": 0.001,
+          "spiegazione": "L'equazione si spezza in x − 2 = 5 oppure x − 2 = −5: le soluzioni sono 7 e −3.",
+          "passaggi": ["|x − 2| = 5 significa x − 2 = 5 oppure x − 2 = −5", "x = 7 oppure x = −3", "La soluzione positiva è 7"]
+        },
+        {
+          "id": "equ-7",
+          "tipo": "numero",
+          "domanda": "Nel sistema x + y = 10 e x − y = 2, quanto vale x?",
+          "risposta": 6,
+          "tolleranza": 0.001,
+          "spiegazione": "Sommando le due equazioni la y si elimina: 2x = 12, quindi x = 6.",
+          "passaggi": ["(x + y) + (x − y) = 10 + 2", "2x = 12", "x = 6 (e y = 4)"]
+        },
+        {
+          "id": "equ-8",
+          "tipo": "scelta",
+          "domanda": "L'equazione (x − 1)(x + 2) = 0 ha come soluzioni:",
+          "opzioni": ["x = 1 e x = −2", "x = −1 e x = 2", "x = 1 e x = 2", "x = −1 e x = −2"],
+          "risposta": 0,
+          "spiegazione": "Un prodotto è zero quando almeno un fattore è zero: x − 1 = 0 dà 1, x + 2 = 0 dà −2.",
+          "passaggi": ["x − 1 = 0 → x = 1", "x + 2 = 0 → x = −2", "Le soluzioni sono 1 e −2"]
+        }
+      ]
+    },
+    {
+      "id": "funzioni",
+      "nome": "Funzioni e grafici",
+      "livello": "Triennio",
+      "descr": "Dominio, parità, traslazioni, esponenziali, logaritmi, radici.",
+      "esercizi": [
+        {
+          "id": "fun-1",
+          "tipo": "scelta",
+          "domanda": "Qual è il dominio di f(x) = 1/(x − 3)?",
+          "opzioni": ["Tutti i numeri reali", "Tutti i reali tranne 3", "I numeri maggiori di 3", "Tutti i reali tranne −3"],
+          "risposta": 1,
+          "spiegazione": "Il denominatore non può essere zero: x − 3 ≠ 0, cioè x ≠ 3.",
+          "passaggi": ["Il denominatore deve essere diverso da 0", "x − 3 ≠ 0 → x ≠ 3", "Dominio: ℝ con il 3 escluso"]
+        },
+        {
+          "id": "fun-2",
+          "tipo": "scelta",
+          "domanda": "La funzione f(x) = x² è:",
+          "opzioni": ["pari", "dispari", "né pari né dispari", "periodica"],
+          "risposta": 0,
+          "spiegazione": "f(−x) = (−x)² = x² = f(x): il grafico è simmetrico rispetto all'asse y, quindi è pari.",
+          "passaggi": ["Sostituisci −x: f(−x) = (−x)²", "(−x)² = x²", "f(−x) = f(x) → funzione pari"]
+        },
+        {
+          "id": "fun-3",
+          "tipo": "numero",
+          "domanda": "Data f(x) = 2x + 1, quanto vale f(3)?",
+          "risposta": 7,
+          "tolleranza": 0.001,
+          "spiegazione": "Sostituisci x = 3: 2 · 3 + 1 = 7.",
+          "passaggi": ["f(3) = 2 · 3 + 1", "= 6 + 1", "= 7"]
+        },
+        {
+          "id": "fun-4",
+          "tipo": "scelta",
+          "domanda": "La funzione f(x) = eˣ è:",
+          "opzioni": ["sempre crescente", "sempre decrescente", "costante", "periodica"],
+          "risposta": 0,
+          "spiegazione": "eˣ ha derivata eˣ, sempre positiva: la funzione cresce su tutto ℝ.",
+          "passaggi": ["f′(x) = eˣ", "eˣ > 0 per ogni x", "Derivata positiva → funzione crescente"]
+        },
+        {
+          "id": "fun-5",
+          "tipo": "scelta",
+          "domanda": "Il grafico di y = f(x) + 2, rispetto a quello di y = f(x), è traslato:",
+          "opzioni": ["di 2 verso destra", "di 2 verso sinistra", "di 2 verso l'alto", "di 2 verso il basso"],
+          "risposta": 2,
+          "spiegazione": "Aggiungere 2 all'uscita alza ogni punto di 2 unità: traslazione verticale verso l'alto.",
+          "passaggi": ["Le ascisse non cambiano", "Ogni ordinata aumenta di 2", "Il grafico sale di 2"]
+        },
+        {
+          "id": "fun-6",
+          "tipo": "numero",
+          "domanda": "Quanto vale log₂ 32?",
+          "risposta": 5,
+          "tolleranza": 0.001,
+          "spiegazione": "log₂ 32 chiede a quale esponente elevare 2 per ottenere 32: 2⁵ = 32.",
+          "passaggi": ["Cerchi n tale che 2ⁿ = 32", "32 = 2⁵", "log₂ 32 = 5"]
+        },
+        {
+          "id": "fun-7",
+          "tipo": "scelta",
+          "domanda": "Qual è il dominio di f(x) = √x?",
+          "opzioni": ["Tutti i reali", "x ≥ 0", "x > 0", "x ≠ 0"],
+          "risposta": 1,
+          "spiegazione": "La radice quadrata è definita per argomenti non negativi: x ≥ 0. Lo zero è incluso perché √0 = 0.",
+          "passaggi": ["Serve x ≥ 0 perché la radice di un numero negativo non è reale", "√0 = 0 è definita", "Dominio: [0, +∞)"]
+        },
+        {
+          "id": "fun-8",
+          "tipo": "numero",
+          "domanda": "Data f(x) = x³, quanto vale f(−2)?",
+          "risposta": -8,
+          "tolleranza": 0.001,
+          "spiegazione": "(−2)³ = (−2)(−2)(−2) = −8: l'esponente dispari conserva il segno.",
+          "passaggi": ["(−2)³ = (−2) · (−2) · (−2)", "(−2) · (−2) = 4", "4 · (−2) = −8"]
+        }
+      ]
+    },
+    {
+      "id": "derivate",
+      "nome": "Derivate",
+      "livello": "Triennio",
+      "descr": "Regole di derivazione, derivate notevoli, prodotto e quoziente, punti stazionari.",
+      "esercizi": [
+        {
+          "id": "der-1",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = x³?",
+          "opzioni": ["3x²", "x²", "3x", "x³/3"],
+          "risposta": 0,
+          "spiegazione": "Regola della potenza: la derivata di xⁿ è n·xⁿ⁻¹, quindi 3x².",
+          "passaggi": ["d/dx xⁿ = n xⁿ⁻¹", "Con n = 3: 3x²"]
+        },
+        {
+          "id": "der-2",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = ln x?",
+          "opzioni": ["1/x", "x", "eˣ", "1/x²"],
+          "risposta": 0,
+          "spiegazione": "La derivata del logaritmo naturale è 1/x, per x > 0.",
+          "passaggi": ["Derivata notevole: d/dx ln x = 1/x", "Dominio della derivata: x > 0"]
+        },
+        {
+          "id": "der-3",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = x² · ln x?",
+          "opzioni": ["2x · ln x + x", "2x · ln x", "2x + 1/x", "x² / x"],
+          "risposta": 0,
+          "spiegazione": "Regola del prodotto: (fg)′ = f′g + fg′ con f = x² e g = ln x. Vale 2x·ln x + x²·(1/x) = 2x·ln x + x.",
+          "passaggi": ["f′ = 2x e g′ = 1/x", "(fg)′ = 2x · ln x + x² · (1/x)", "x² · (1/x) = x, quindi 2x ln x + x"]
+        },
+        {
+          "id": "der-4",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = sin x?",
+          "opzioni": ["cos x", "−cos x", "−sin x", "tan x"],
+          "risposta": 0,
+          "spiegazione": "La derivata del seno è il coseno; è il coseno che ha derivata −seno.",
+          "passaggi": ["d/dx sin x = cos x", "d/dx cos x = −sin x"]
+        },
+        {
+          "id": "der-5",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = e^(2x)?",
+          "opzioni": ["e^(2x)", "2e^(2x)", "e²", "2x · e^(2x)"],
+          "risposta": 1,
+          "spiegazione": "Regola della catena: derivata di e^(g(x)) è e^(g(x)) · g′(x). Qui g′ = 2, quindi 2e^(2x).",
+          "passaggi": ["f = e^(g) con g = 2x", "f′ = e^(g) · g′", "g′ = 2 → 2e^(2x)"]
+        },
+        {
+          "id": "der-6",
+          "tipo": "numero",
+          "domanda": "Data f(x) = x² + 3x, quanto vale f′(1)?",
+          "risposta": 5,
+          "tolleranza": 0.001,
+          "spiegazione": "f′(x) = 2x + 3; in x = 1 vale 5.",
+          "passaggi": ["f′(x) = 2x + 3", "f′(1) = 2 · 1 + 3", "= 5"]
+        },
+        {
+          "id": "der-7",
+          "tipo": "scelta",
+          "domanda": "Qual è la derivata di f(x) = 1/x?",
+          "opzioni": ["−1/x²", "1/x²", "ln x", "−x"],
+          "risposta": 0,
+          "spiegazione": "Scrivi 1/x = x⁻¹ e applica la potenza: −1 · x⁻² = −1/x².",
+          "passaggi": ["1/x = x⁻¹", "d/dx x⁻¹ = −1 · x⁻²", "= −1/x²"]
+        },
+        {
+          "id": "der-8",
+          "tipo": "scelta",
+          "domanda": "Sia f(x) = x² − 4x. In quale punto si annulla f′(x)?",
+          "opzioni": ["x = 0", "x = 2", "x = 4", "x = −2"],
+          "risposta": 1,
+          "spiegazione": "f′(x) = 2x − 4; si annulla per x = 2, che è il vertice della parabola.",
+          "passaggi": ["f′(x) = 2x − 4", "2x − 4 = 0", "x = 2"]
+        }
+      ]
+    },
+    {
+      "id": "limiti",
+      "nome": "Limiti e continuità",
+      "livello": "Triennio",
+      "descr": "Limiti notevoli, forme indeterminate, comportamento all'infinito, continuità.",
+      "esercizi": [
+        {
+          "id": "lim-1",
+          "tipo": "numero",
+          "domanda": "Quanto vale il limite per x → 2 di (3x + 1)?",
+          "risposta": 7,
+          "tolleranza": 0.001,
+          "spiegazione": "Il polinomio è continuo: basta sostituire x = 2 e si ottiene 7.",
+          "passaggi": ["3 · 2 + 1", "= 6 + 1", "= 7"]
+        },
+        {
+          "id": "lim-2",
+          "tipo": "scelta",
+          "domanda": "Quanto vale il limite per x → 0 di (sin x)/x?",
+          "opzioni": ["0", "1", "∞", "Non esiste"],
+          "risposta": 1,
+          "spiegazione": "È un limite notevole: (sin x)/x → 1 per x → 0. Il rapporto resta vicino a 1 anche se numeratore e denominatore tendono a 0.",
+          "passaggi": ["Forma indeterminata 0/0", "Limite notevole: sin x ~ x per x → 0", "(sin x)/x → 1"]
+        },
+        {
+          "id": "lim-3",
+          "tipo": "scelta",
+          "domanda": "Quanto vale il limite per x → +∞ di 1/x?",
+          "opzioni": ["0", "1", "+∞", "−∞"],
+          "risposta": 0,
+          "spiegazione": "Al crescere di x il denominatore diventa enorme e la frazione si avvicina a 0.",
+          "passaggi": ["1/10 = 0,1; 1/1000 = 0,001; …", "Il valore si avvicina a 0", "Limite = 0"]
+        },
+        {
+          "id": "lim-4",
+          "tipo": "scelta",
+          "domanda": "Quanto vale il limite per x → +∞ di (2x² + 1)/(x² − 3)?",
+          "opzioni": ["2", "1", "0", "+∞"],
+          "risposta": 0,
+          "spiegazione": "Numeratore e denominatore hanno lo stesso grado: il limite è il rapporto dei coefficienti di x², cioè 2/1 = 2.",
+          "passaggi": ["Raccogli x² sopra e sotto: (2 + 1/x²)/(1 − 3/x²)", "1/x² e 3/x² tendono a 0", "Resta 2/1 = 2"]
+        },
+        {
+          "id": "lim-5",
+          "tipo": "scelta",
+          "domanda": "Quanto vale il limite per x → 0⁺ di ln x?",
+          "opzioni": ["0", "1", "−∞", "+∞"],
+          "risposta": 2,
+          "spiegazione": "Avvicinandosi a 0 da destra il logaritmo diventa sempre più negativo, senza limite inferiore: −∞.",
+          "passaggi": ["ln 0,1 ≈ −2,3; ln 0,001 ≈ −6,9", "I valori scendono senza fermarsi", "Limite = −∞"]
+        },
+        {
+          "id": "lim-6",
+          "tipo": "numero",
+          "domanda": "Quanto vale il limite per x → 3 di (x² − 9)/(x − 3)?",
+          "risposta": 6,
+          "tolleranza": 0.001,
+          "spiegazione": "Si scompone il numeratore: (x − 3)(x + 3)/(x − 3) = x + 3, che in x = 3 vale 6.",
+          "passaggi": ["x² − 9 = (x − 3)(x + 3)", "Semplifica (x − 3) per x ≠ 3: resta x + 3", "In x = 3: 6"]
+        },
+        {
+          "id": "lim-7",
+          "tipo": "scelta",
+          "domanda": "Se una funzione è derivabile in un punto, allora in quel punto è:",
+          "opzioni": ["certamente continua", "certamente discontinua", "continua solo se il limite è finito", "continua solo se la derivata è positiva"],
+          "risposta": 0,
+          "spiegazione": "La derivabilità implica la continuità; il viceversa non vale (per esempio f(x) = |x| in 0 è continua ma non derivabile).",
+          "passaggi": ["Derivabile ⇒ continua", "Continua ⇏ derivabile: |x| in 0", "Controesempio classico: punto angoloso"]
+        },
+        {
+          "id": "lim-8",
+          "tipo": "scelta",
+          "domanda": "Quanto vale il limite per x → 0 di (1 − cos x)/x²?",
+          "opzioni": ["0", "1/2", "1", "+∞"],
+          "risposta": 1,
+          "spiegazione": "Limite notevole: (1 − cos x)/x² → 1/2. Deriva dallo sviluppo cos x ≈ 1 − x²/2.",
+          "passaggi": ["cos x ≈ 1 − x²/2 + …", "1 − cos x ≈ x²/2", "Diviso x²: 1/2"]
+        }
+      ]
+    },
+    {
+      "id": "integrali",
+      "nome": "Integrali",
+      "livello": "Università",
+      "descr": "Integrali indefiniti immediati, integrali definiti, teorema fondamentale.",
+      "esercizi": [
+        {
+          "id": "int-1",
+          "tipo": "scelta",
+          "domanda": "Quanto vale l'integrale indefinito di x²?",
+          "opzioni": ["x³/3 + c", "2x + c", "x³ + c", "3x² + c"],
+          "risposta": 0,
+          "spiegazione": "La primitiva di xⁿ è xⁿ⁺¹/(n+1): con n = 2 si ha x³/3, più la costante.",
+          "passaggi": ["∫ xⁿ dx = xⁿ⁺¹/(n+1) + c", "n = 2 → x³/3 + c", "Verifica: derivando x³/3 si ottiene x²"]
+        },
+        {
+          "id": "int-2",
+          "tipo": "scelta",
+          "domanda": "Quanto vale l'integrale indefinito di 1/x?",
+          "opzioni": ["ln|x| + c", "−1/x² + c", "x + c", "1/x + c"],
+          "risposta": 0,
+          "spiegazione": "La primitiva di 1/x è il logaritmo del valore assoluto di x, perché la formula della potenza non funziona con n = −1.",
+          "passaggi": ["La regola xⁿ⁺¹/(n+1) non vale per n = −1", "∫ 1/x dx = ln|x| + c", "Il modulo serve perché 1/x esiste anche per x < 0"]
+        },
+        {
+          "id": "int-3",
+          "tipo": "numero",
+          "domanda": "Quanto vale l'integrale definito da 0 a 1 di 2x dx?",
+          "risposta": 1,
+          "tolleranza": 0.001,
+          "spiegazione": "La primitiva è x²; valutata tra 0 e 1 dà 1² − 0² = 1.",
+          "passaggi": ["∫ 2x dx = x²", "[x²] da 0 a 1 = 1² − 0²", "= 1"]
+        },
+        {
+          "id": "int-4",
+          "tipo": "scelta",
+          "domanda": "Quanto vale l'integrale indefinito di eˣ?",
+          "opzioni": ["eˣ + c", "x·eˣ + c", "e^(x+1) + c", "ln x + c"],
+          "risposta": 0,
+          "spiegazione": "L'esponenziale è la funzione che coincide con la propria derivata: la primitiva è ancora eˣ.",
+          "passaggi": ["d/dx eˣ = eˣ", "Quindi ∫ eˣ dx = eˣ + c"]
+        },
+        {
+          "id": "int-5",
+          "tipo": "scelta",
+          "domanda": "Quanto vale l'integrale indefinito di cos x?",
+          "opzioni": ["sin x + c", "−sin x + c", "cos x + c", "tan x + c"],
+          "risposta": 0,
+          "spiegazione": "La derivata di sin x è cos x, quindi sin x è la primitiva di cos x.",
+          "passaggi": ["d/dx sin x = cos x", "∫ cos x dx = sin x + c", "Attenzione al segno: ∫ sin x dx = −cos x + c"]
+        },
+        {
+          "id": "int-6",
+          "tipo": "numero",
+          "domanda": "Quanto vale l'integrale definito da 0 a π di sin x dx?",
+          "risposta": 2,
+          "tolleranza": 0.001,
+          "spiegazione": "La primitiva è −cos x; tra 0 e π dà (−cos π) − (−cos 0) = 1 + 1 = 2.",
+          "passaggi": ["∫ sin x dx = −cos x", "[−cos x] da 0 a π = −cos π + cos 0", "−(−1) + 1 = 2"]
+        },
+        {
+          "id": "int-7",
+          "tipo": "scelta",
+          "domanda": "Per il teorema fondamentale del calcolo integrale, l'integrale da a a b di f(x) dx è:",
+          "opzioni": ["F(b) − F(a)", "F(a) − F(b)", "F(b) + F(a)", "f(b) − f(a)"],
+          "risposta": 0,
+          "spiegazione": "Se F è una primitiva di f, l'integrale definito è la variazione di F tra gli estremi: F(b) − F(a).",
+          "passaggi": ["F′(x) = f(x) su [a, b]", "∫ da a a b di f = F(b) − F(a)", "L'ordine conta: invertendo gli estremi cambia il segno"]
+        },
+        {
+          "id": "int-8",
+          "tipo": "numero",
+          "domanda": "Quanto vale l'integrale definito da 1 a 2 di 1/x dx? Scrivi il risultato con almeno due decimali.",
+          "risposta": 0.6931,
+          "tolleranza": 0.01,
+          "spiegazione": "Vale ln 2 − ln 1 = ln 2 ≈ 0,693.",
+          "passaggi": ["∫ 1/x dx = ln|x|", "[ln x] da 1 a 2 = ln 2 − ln 1", "ln 1 = 0, quindi ln 2 ≈ 0,693"]
+        }
+      ]
+    }
+  ]
+}
