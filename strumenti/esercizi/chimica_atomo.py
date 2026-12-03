@@ -52,7 +52,7 @@ def aggiungi(b):
     for i, (nome, z, a) in enumerate(b.campione(isotopi, 20)):
         arg.quantita(
             f'Un atomo di {nome}-{a} ha numero atomico {z}. Quanti neutroni contiene?',
-            a - z, 'neutroni',
+            a - z, 'neutrone' if a - z == 1 else 'neutroni',
             [a + z, z, a, max(1, a - z - 1)],
             f'I neutroni sono la differenza fra numero di massa e numero atomico: {a} − {z} = {a - z}.',
             ['Il numero di massa A somma protoni e neutroni.', 'A = Z + n, quindi n = A − Z.', f'n = {a} − {z} = {a - z} neutroni.'],

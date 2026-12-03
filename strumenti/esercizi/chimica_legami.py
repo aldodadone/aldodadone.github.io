@@ -23,15 +23,14 @@ def aggiungi(b):
 
     # 1. legami covalenti per completare l'ottetto
     valenze = [
-        ('idrogeno', 'H', 1, 1), ('berillio', 'Be', 2, 2), ('boro', 'B', 3, 3), ('carbonio', 'C', 4, 4),
-        ('azoto', 'N', 5, 3), ('ossigeno', 'O', 6, 2), ('fluoro', 'F', 7, 1), ('silicio', 'Si', 4, 4),
-        ('fosforo', 'P', 5, 3), ('zolfo', 'S', 6, 2), ('cloro', 'Cl', 7, 1), ('bromo', 'Br', 7, 1),
-        ('iodio', 'I', 7, 1), ('selenio', 'Se', 6, 2),
+        ('carbonio', 'C', 4, 4), ('azoto', 'N', 5, 3), ('ossigeno', 'O', 6, 2), ('fluoro', 'F', 7, 1),
+        ('silicio', 'Si', 4, 4), ('fosforo', 'P', 5, 3), ('zolfo', 'S', 6, 2), ('cloro', 'Cl', 7, 1),
+        ('bromo', 'Br', 7, 1), ('iodio', 'I', 7, 1), ('selenio', 'Se', 6, 2),
     ]
     for i, (nome, simbolo, v, legami) in enumerate(b.campione(valenze, 20)):
         arg.quantita(
             f'Quanti legami covalenti semplici forma un atomo di {nome} ({simbolo}), che ha {v} elettroni di valenza, per completare l\'ottetto?',
-            legami, 'legami',
+            legami, 'legame' if legami == 1 else 'legami',
             [v, 8 - v, v + 1, max(1, 8 - v + 1)],
             f'Per l\'ottetto servono 8 elettroni: partendo da {v}, l\'atomo ne condivide {legami} in altrettanti legami semplici.',
             ['L\'ottetto è lo strato esterno con 8 elettroni.', f'Da {v} elettroni ne mancano {8 - v}, ma l\'idrogeno si ferma a 2.', f'Il {nome} forma {legami} legami covalenti.'],
@@ -43,7 +42,7 @@ def aggiungi(b):
         mancanti = 8 - v
         arg.quantita(
             f'Quanti elettroni mancano a un atomo di {nome} ({simbolo}, gruppo con {v} elettroni di valenza) per completare l\'ottetto?',
-            mancanti, 'elettroni',
+            mancanti, 'elettrone' if mancanti == 1 else 'elettroni',
             [v, legami, mancanti + 1, max(1, mancanti - 1)],
             f'Con {v} elettroni di valenza e un ottetto di 8, ne mancano 8 − {v} = {mancanti}.',
             ['L\'ottetto richiede 8 elettroni nello strato esterno.', f'8 − {v} = {mancanti}.', f'Il {nome} tende a formare {legami} legami per completarli.'],
