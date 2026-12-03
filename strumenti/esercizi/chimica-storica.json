@@ -1,0 +1,746 @@
+{
+  "versione": 1,
+  "materia": {
+    "id": "chimica",
+    "nome": "Chimica",
+    "sigla": "CHI",
+    "categoria": "scienze"
+  },
+  "argomenti": [
+    {
+      "id": "materia",
+      "nome": "Materia e trasformazioni",
+      "livello": "Biennio",
+      "descr": "Stati di aggregazione, passaggi di stato, sostanze pure e miscugli, densità, leggi ponderali.",
+      "esercizi": [
+        {
+          "id": "mat-1",
+          "tipo": "numero",
+          "domanda": "Quanti grammi sono 2,5 kg?",
+          "risposta": 2500,
+          "tolleranza": 0.5,
+          "unita": "g",
+          "spiegazione": "Un chilogrammo vale 1000 g, quindi 2,5 · 1000 = 2500 g.",
+          "passaggi": [
+            "1 kg = 1000 g.",
+            "Si moltiplica la massa in chilogrammi per 1000.",
+            "2,5 · 1000 = 2500 g."
+          ]
+        },
+        {
+          "id": "mat-2",
+          "tipo": "numero",
+          "domanda": "Un corpo ha una massa di 300 g e un volume di 150 cm³. Quanto vale la sua densità?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "unita": "g/cm³",
+          "spiegazione": "La densità è la massa divisa per il volume: 300 : 150 = 2 g/cm³.",
+          "passaggi": [
+            "d = m / V.",
+            "d = 300 g : 150 cm³.",
+            "d = 2 g/cm³: ogni centimetro cubo pesa 2 g."
+          ]
+        },
+        {
+          "id": "mat-3",
+          "tipo": "numero",
+          "domanda": "Quanti millilitri sono 0,75 L?",
+          "risposta": 750,
+          "tolleranza": 0.5,
+          "unita": "mL",
+          "spiegazione": "1 L = 1000 mL, quindi 0,75 · 1000 = 750 mL.",
+          "passaggi": [
+            "1 L = 1000 mL.",
+            "Si moltiplica il volume in litri per 1000.",
+            "0,75 · 1000 = 750 mL."
+          ]
+        },
+        {
+          "id": "mat-4",
+          "tipo": "numero",
+          "domanda": "A 1,0 kg di acqua si aggiungono 0,20 kg di sale. Qual è la percentuale in massa del sale?",
+          "risposta": 16.7,
+          "tolleranza": 0.1,
+          "unita": "%",
+          "spiegazione": "La massa totale è 1,0 + 0,20 = 1,20 kg. La percentuale è 0,20 : 1,20 = 0,1667, cioè 16,7%.",
+          "passaggi": [
+            "Percentuale in massa = massa del soluto / massa totale · 100.",
+            "Massa totale: 1,0 + 0,20 = 1,20 kg.",
+            "0,20 : 1,20 = 0,1667, quindi circa 16,7%."
+          ]
+        },
+        {
+          "id": "mat-5",
+          "tipo": "scelta",
+          "domanda": "Quale di questi fenomeni è un passaggio di stato?",
+          "opzioni": [
+            "La combustione del legno",
+            "La fusione del ghiaccio",
+            "La dissoluzione del sale in acqua",
+            "La ruggine del ferro"
+          ],
+          "risposta": 1,
+          "spiegazione": "La fusione porta il ghiaccio da solido a liquido: cambia lo stato, non la sostanza. Combustione e ruggine sono trasformazioni chimiche, la dissoluzione forma un miscuglio.",
+          "passaggi": [
+            "I passaggi di stato sono fusione, solidificazione, vaporizzazione, condensazione, sublimazione e brinamento.",
+            "La fusione porta il ghiaccio da solido a liquido.",
+            "Combustione e ruggine trasformano la sostanza in un'altra: sono trasformazioni chimiche."
+          ]
+        },
+        {
+          "id": "mat-6",
+          "tipo": "scelta",
+          "domanda": "Che cosa caratterizza un miscuglio eterogeneo?",
+          "opzioni": [
+            "Ha una composizione uniforme in ogni punto",
+            "Mostra parti con proprietà diverse anche a occhio nudo",
+            "È sempre trasparente",
+            "È formato da un solo elemento chimico"
+          ],
+          "risposta": 1,
+          "spiegazione": "In un miscuglio eterogeneo le componenti restano distinguibili: per esempio sabbia e acqua. Se la composizione è uniforme il miscuglio è omogeneo.",
+          "passaggi": [
+            "Omogeneo ed eterogeneo dipendono da come sono distribuite le componenti.",
+            "Se si distinguono parti diverse il miscuglio è eterogeneo.",
+            "Acqua e sale formano un miscuglio omogeneo; sabbia e acqua uno eterogeneo."
+          ]
+        },
+        {
+          "id": "mat-7",
+          "tipo": "numero",
+          "domanda": "In una reazione 8,0 g di zolfo si combinano completamente con 8,0 g di ossigeno. Quanti grammi di prodotto si formano?",
+          "risposta": 16,
+          "tolleranza": 0.01,
+          "unita": "g",
+          "spiegazione": "La legge di conservazione della massa dice che la massa dei reagenti è uguale a quella dei prodotti: 8,0 + 8,0 = 16 g.",
+          "passaggi": [
+            "I reagenti sono zolfo e ossigeno: 8,0 g + 8,0 g.",
+            "Nella reazione non si crea né si distrugge massa.",
+            "8,0 + 8,0 = 16 g di prodotto."
+          ]
+        },
+        {
+          "id": "mat-8",
+          "tipo": "numero",
+          "domanda": "Quanti grammi di acqua servono per riempire 2,0 L (densità dell'acqua 1,0 g/mL)?",
+          "risposta": 2000,
+          "tolleranza": 0.5,
+          "unita": "g",
+          "spiegazione": "2,0 L = 2000 mL, e con densità 1,0 g/mL ogni millilitro pesa 1,0 g: m = 2000 · 1,0 = 2000 g.",
+          "passaggi": [
+            "Si converte il volume in millilitri: 2,0 L = 2000 mL.",
+            "m = V · d.",
+            "m = 2000 · 1,0 = 2000 g, cioè 2,0 kg."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atomo",
+      "nome": "Atomo e tavola periodica",
+      "livello": "Biennio",
+      "descr": "Particelle subatomiche, numero atomico e di massa, isotopi, elettroni di valenza, gruppi e periodi.",
+      "esercizi": [
+        {
+          "id": "ato-1",
+          "tipo": "numero",
+          "domanda": "Un atomo ha 11 protoni e nessuna carica elettrica complessiva. Quanti elettroni ha?",
+          "risposta": 11,
+          "tolleranza": 0.01,
+          "spiegazione": "In un atomo neutro il numero di elettroni è uguale a quello dei protoni: 11 elettroni.",
+          "passaggi": [
+            "I protoni hanno carica positiva, gli elettroni negativa.",
+            "Se l'atomo è neutro le cariche si compensano.",
+            "Quindi elettroni = protoni = 11."
+          ]
+        },
+        {
+          "id": "ato-2",
+          "tipo": "numero",
+          "domanda": "Un atomo ha 17 protoni e 18 neutroni. Qual è il suo numero di massa?",
+          "risposta": 35,
+          "tolleranza": 0.01,
+          "spiegazione": "Il numero di massa è la somma di protoni e neutroni: 17 + 18 = 35.",
+          "passaggi": [
+            "A = numero di protoni + numero di neutroni.",
+            "A = 17 + 18.",
+            "A = 35."
+          ]
+        },
+        {
+          "id": "ato-3",
+          "tipo": "numero",
+          "domanda": "Quanti neutroni ha un atomo di carbonio-13 (numero atomico 6)?",
+          "risposta": 7,
+          "tolleranza": 0.01,
+          "spiegazione": "Nel carbonio-13 il numero di massa è 13 e i protoni sono 6: i neutroni sono 13 − 6 = 7.",
+          "passaggi": [
+            "Il numero scritto dopo il nome è il numero di massa: carbonio-13, quindi A = 13.",
+            "Il numero atomico dà i protoni: Z = 6.",
+            "n = A − Z = 13 − 6 = 7 neutroni."
+          ]
+        },
+        {
+          "id": "ato-4",
+          "tipo": "numero",
+          "domanda": "Un atomo ha la configurazione elettronica 2, 8, 1. Quanti elettroni di valenza ha?",
+          "risposta": 1,
+          "tolleranza": 0.01,
+          "spiegazione": "Gli elettroni di valenza sono quelli dello strato più esterno: l'ultimo numero della configurazione, cioè 1.",
+          "passaggi": [
+            "La configurazione 2, 8, 1 descrive tre strati con 2, 8 e 1 elettroni.",
+            "Lo strato più esterno è quello con 1 elettrone.",
+            "Quindi ha 1 elettrone di valenza: è un metallo alcalino."
+          ]
+        },
+        {
+          "id": "ato-5",
+          "tipo": "scelta",
+          "domanda": "Due isotopi dello stesso elemento hanno:",
+          "opzioni": [
+            "Diverso numero atomico e stessa massa",
+            "Stesso numero di protoni e diverso numero di neutroni",
+            "Stesso numero di neutroni e diverso numero di protoni",
+            "Stessa massa e stesso numero di protoni"
+          ],
+          "risposta": 1,
+          "spiegazione": "Gli isotopi hanno lo stesso numero atomico, cioè gli stessi protoni e lo stesso elemento, ma un numero di neutroni diverso: per questo la massa cambia.",
+          "passaggi": [
+            "Isotopo significa stesso posto nella tavola periodica: stesso elemento.",
+            "Cambia solo il numero di neutroni.",
+            "Per questo la massa atomica è diversa."
+          ]
+        },
+        {
+          "id": "ato-6",
+          "tipo": "scelta",
+          "domanda": "Nella tavola periodica moderna gli elementi sono ordinati per:",
+          "opzioni": [
+            "Massa atomica crescente",
+            "Densità crescente",
+            "Numero atomico crescente",
+            "Numero di neutroni crescente"
+          ],
+          "risposta": 2,
+          "spiegazione": "L'ordine è per numero atomico, cioè per numero di protoni: è così che gli elementi con proprietà simili finiscono nello stesso gruppo.",
+          "passaggi": [
+            "Mendeleev ordinò per massa atomica, ma c'erano eccezioni.",
+            "La tavola moderna usa il numero atomico.",
+            "Numero atomico crescente significa protoni crescenti."
+          ]
+        },
+        {
+          "id": "ato-7",
+          "tipo": "numero",
+          "domanda": "Un atomo ha numero di massa 23 e 11 protoni. Quanti neutroni ha?",
+          "risposta": 12,
+          "tolleranza": 0.01,
+          "spiegazione": "I neutroni sono la differenza fra numero di massa e protoni: 23 − 11 = 12.",
+          "passaggi": [
+            "A = protoni + neutroni.",
+            "n = A − Z.",
+            "n = 23 − 11 = 12."
+          ]
+        },
+        {
+          "id": "ato-8",
+          "tipo": "scelta",
+          "domanda": "Che cosa hanno in comune gli elementi dello stesso gruppo?",
+          "opzioni": [
+            "Lo stesso numero di neutroni",
+            "La stessa massa atomica",
+            "Lo stesso numero di elettroni di valenza",
+            "Lo stesso numero di protoni"
+          ],
+          "risposta": 2,
+          "spiegazione": "Gli elementi dello stesso gruppo hanno lo stesso numero di elettroni di valenza, e per questo si comportano in modo simile nelle reazioni.",
+          "passaggi": [
+            "I gruppi sono le colonne della tavola periodica.",
+            "Le proprietà chimiche dipendono dagli elettroni di valenza.",
+            "Stesso gruppo significa stesso numero di elettroni nello strato esterno."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legami",
+      "nome": "Legami chimici",
+      "livello": "Biennio",
+      "descr": "Legame ionico, covalente puro e polare, metallico, elettronegatività, ottetto.",
+      "esercizi": [
+        {
+          "id": "leg-1",
+          "tipo": "numero",
+          "domanda": "Quanti legami covalenti forma un atomo di carbonio per completare l'ottetto?",
+          "risposta": 4,
+          "tolleranza": 0.01,
+          "spiegazione": "Il carbonio ha 4 elettroni di valenza: forma 4 legami covalenti e completa l'ottetto con 8 elettroni.",
+          "passaggi": [
+            "Il carbonio è nel gruppo 14, con 4 elettroni di valenza.",
+            "Ogni legame covalente aggiunge un elettrone condiviso.",
+            "Con 4 legami arriva a 8 elettroni: ottetto completo."
+          ]
+        },
+        {
+          "id": "leg-2",
+          "tipo": "numero",
+          "domanda": "Quanti elettroni mancano a un atomo di cloro (gruppo 17) per completare l'ottetto?",
+          "risposta": 1,
+          "tolleranza": 0.01,
+          "spiegazione": "Il cloro ha 7 elettroni di valenza e l'ottetto ne richiede 8: ne manca 1.",
+          "passaggi": [
+            "Il gruppo 17 ha 7 elettroni nello strato esterno.",
+            "L'ottetto completo è di 8 elettroni.",
+            "8 − 7 = 1 elettrone mancante."
+          ]
+        },
+        {
+          "id": "leg-3",
+          "tipo": "numero",
+          "domanda": "Un atomo ha 6 elettroni di valenza. Quanti legami covalenti semplici forma per completare l'ottetto?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "spiegazione": "Con 6 elettroni di valenza ne mancano 2 per l'ottetto: forma 2 legami semplici, come l'ossigeno.",
+          "passaggi": [
+            "L'ottetto richiede 8 elettroni.",
+            "Da 6 elettroni di valenza ne mancano 2.",
+            "Due legami semplici aggiungono 2 elettroni condivisi: è il caso dell'ossigeno in H₂O."
+          ]
+        },
+        {
+          "id": "leg-4",
+          "tipo": "scelta",
+          "domanda": "Il legame fra sodio e cloro nel cloruro di sodio (NaCl) è:",
+          "opzioni": ["Ionico", "Covalente puro", "Covalente polare", "Metallico"],
+          "risposta": 0,
+          "spiegazione": "Il sodio cede un elettrone al cloro e si formano due ioni di carica opposta che si attraggono: è un legame ionico.",
+          "passaggi": [
+            "Na ha 1 elettrone di valenza, Cl ne vorrebbe 1.",
+            "Na diventa Na⁺ e Cl diventa Cl⁻.",
+            "Ioni di carica opposta si attraggono: legame ionico."
+          ]
+        },
+        {
+          "id": "leg-5",
+          "tipo": "scelta",
+          "domanda": "Nella molecola di acqua il legame fra ossigeno e idrogeno è:",
+          "opzioni": ["Covalente puro", "Covalente polare", "Ionico", "Metallico"],
+          "risposta": 1,
+          "spiegazione": "L'ossigeno è più elettronegativo dell'idrogeno: gli elettroni del legame sono spostati verso l'ossigeno, quindi il legame è covalente polare.",
+          "passaggi": [
+            "Nel legame covalente gli elettroni sono condivisi.",
+            "Se i due atomi hanno elettronegatività diversa la condivisione non è uguale.",
+            "O è più elettronegativo di H: il legame è polare."
+          ]
+        },
+        {
+          "id": "leg-6",
+          "tipo": "scelta",
+          "domanda": "Su che cosa si basa il legame metallico?",
+          "opzioni": [
+            "Elettroni condivisi fra due atomi",
+            "Trasferimento completo di elettroni fra due atomi",
+            "Elettroni delocalizzati fra gli ioni positivi del reticolo",
+            "Attrazione fra molecole"
+          ],
+          "risposta": 2,
+          "spiegazione": "Nei metalli gli elettroni esterni sono liberi di muoversi fra gli ioni positivi del reticolo: è questo mare di elettroni che tiene insieme il metallo.",
+          "passaggi": [
+            "I metalli hanno pochi elettroni di valenza, poco trattenuti.",
+            "Gli elettroni si delocalizzano su tutto il cristallo.",
+            "L'attrazione fra elettroni e ioni positivi è il legame metallico."
+          ]
+        },
+        {
+          "id": "leg-7",
+          "tipo": "numero",
+          "domanda": "Quante coppie di elettroni condivide l'azoto nel legame della molecola N₂?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "spiegazione": "La molecola N₂ ha un legame triplo: tre coppie di elettroni condivise, sei elettroni in tutto.",
+          "passaggi": [
+            "Ogni atomo di azoto ha 5 elettroni di valenza.",
+            "Con tre legami condivide 3 coppie, cioè 6 elettroni.",
+            "Ogni azoto arriva così a 8 elettroni: ottetto completo."
+          ]
+        },
+        {
+          "id": "leg-8",
+          "tipo": "numero",
+          "domanda": "Un atomo di ossigeno (gruppo 16) forma quanti legami covalenti semplici?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "spiegazione": "L'ossigeno ha 6 elettroni di valenza e ne mancano 2 per l'ottetto: forma 2 legami semplici, come in H₂O.",
+          "passaggi": [
+            "Gruppo 16: 6 elettroni di valenza.",
+            "Servono 2 elettroni per arrivare a 8.",
+            "Due legami semplici: per esempio i due legami O–H nell'acqua."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moli",
+      "nome": "Moli e reazioni",
+      "livello": "Triennio",
+      "descr": "Massa molare, numero di moli, bilanciamento, rapporti stechiometrici, reagente limitante.",
+      "esercizi": [
+        {
+          "id": "mol-1",
+          "tipo": "numero",
+          "domanda": "Quante moli ci sono in 36 g di acqua (massa molare 18 g/mol)?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "unita": "mol",
+          "spiegazione": "n = m / M = 36 : 18 = 2 mol.",
+          "passaggi": [
+            "Il numero di moli è la massa divisa per la massa molare.",
+            "n = 36 g : 18 g/mol.",
+            "n = 2 mol."
+          ]
+        },
+        {
+          "id": "mol-2",
+          "tipo": "numero",
+          "domanda": "Quanti grammi pesano 0,50 mol di cloruro di sodio (massa molare 58,5 g/mol)?",
+          "risposta": 29.25,
+          "tolleranza": 0.1,
+          "unita": "g",
+          "spiegazione": "m = n · M = 0,50 · 58,5 = 29,25 g.",
+          "passaggi": [
+            "La massa è il numero di moli per la massa molare.",
+            "m = 0,50 mol · 58,5 g/mol.",
+            "m = 29,25 g."
+          ]
+        },
+        {
+          "id": "mol-3",
+          "tipo": "numero",
+          "domanda": "Quante moli sono 3,01×10²³ molecole (numero di Avogadro 6,02×10²³)?",
+          "risposta": 0.5,
+          "tolleranza": 0.01,
+          "unita": "mol",
+          "spiegazione": "Una mole contiene 6,02×10²³ particelle, quindi 3,01×10²³ molecole sono la metà: 0,50 mol.",
+          "passaggi": [
+            "n = numero di particelle / numero di Avogadro.",
+            "n = 3,01×10²³ : 6,02×10²³.",
+            "n = 0,50 mol."
+          ]
+        },
+        {
+          "id": "mol-4",
+          "tipo": "numero",
+          "domanda": "Nella reazione 2 H₂ + O₂ → 2 H₂O, quante moli di acqua si formano da 3,0 mol di idrogeno?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "unita": "mol",
+          "spiegazione": "Il rapporto fra H₂ e H₂O è 2 : 2, cioè 1 : 1: da 3,0 mol di H₂ si formano 3,0 mol di acqua.",
+          "passaggi": [
+            "I coefficienti dicono il rapporto fra le moli.",
+            "2 mol di H₂ danno 2 mol di H₂O: rapporto 1 : 1.",
+            "3,0 mol di H₂ danno 3,0 mol di H₂O."
+          ]
+        },
+        {
+          "id": "mol-5",
+          "tipo": "scelta",
+          "domanda": "Qual è l'equazione bilanciata della combustione completa del metano?",
+          "opzioni": [
+            "CH₄ + O₂ → CO₂ + H₂O",
+            "CH₄ + 2 O₂ → CO₂ + 2 H₂O",
+            "2 CH₄ + O₂ → 2 CO + 2 H₂O",
+            "CH₄ + 2 O₂ → CO + 2 H₂O"
+          ],
+          "risposta": 1,
+          "spiegazione": "Servono 2 molecole di ossigeno per ogni molecola di metano: CH₄ + 2 O₂ → CO₂ + 2 H₂O. A sinistra e a destra ci sono 1 carbonio, 4 idrogeni e 4 ossigeni.",
+          "passaggi": [
+            "Si contano gli atomi di ogni elemento da entrambe le parti.",
+            "A sinistra 1 C, 4 H e 4 O; a destra 1 C, 4 H e 4 O.",
+            "La combustione completa produce CO₂, non CO."
+          ]
+        },
+        {
+          "id": "mol-6",
+          "tipo": "scelta",
+          "domanda": "Il reagente limitante di una reazione è:",
+          "opzioni": [
+            "Quello che si esaurisce per primo e limita il prodotto",
+            "Quello che si trova in quantità maggiore",
+            "Quello con la massa molare più grande",
+            "Il prodotto che si forma in quantità maggiore"
+          ],
+          "risposta": 0,
+          "spiegazione": "Non conta chi è più abbondante, ma chi si esaurisce prima secondo i rapporti stechiometrici: quando finisce, la reazione si ferma.",
+          "passaggi": [
+            "I reagenti si consumano nei rapporti delle moli.",
+            "Un reagente può finire prima degli altri.",
+            "Il reagente che finisce per primo è quello limitante."
+          ]
+        },
+        {
+          "id": "mol-7",
+          "tipo": "numero",
+          "domanda": "Quante moli ci sono in 4,0 g di elio (massa molare 4,0 g/mol)?",
+          "risposta": 1,
+          "tolleranza": 0.01,
+          "unita": "mol",
+          "spiegazione": "n = 4,0 : 4,0 = 1,0 mol di elio.",
+          "passaggi": [
+            "n = m / M.",
+            "n = 4,0 g : 4,0 g/mol.",
+            "n = 1,0 mol."
+          ]
+        },
+        {
+          "id": "mol-8",
+          "tipo": "numero",
+          "domanda": "Qual è la massa molare dell'anidride carbonica CO₂ (C = 12 g/mol, O = 16 g/mol)?",
+          "risposta": 44,
+          "tolleranza": 0.5,
+          "unita": "g/mol",
+          "spiegazione": "Si sommano le masse di un carbonio e due ossigeni: 12 + 2 · 16 = 12 + 32 = 44 g/mol.",
+          "passaggi": [
+            "CO₂ ha 1 atomo di carbonio e 2 di ossigeno.",
+            "M = 12 + 2 · 16.",
+            "M = 12 + 32 = 44 g/mol."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soluzioni",
+      "nome": "Soluzioni e concentrazioni",
+      "livello": "Triennio",
+      "descr": "Soluto e solvente, percentuale in massa, molarità, diluizione, solubilità.",
+      "esercizi": [
+        {
+          "id": "sol-1",
+          "tipo": "numero",
+          "domanda": "In 2,0 L di soluzione ci sono 0,50 mol di soluto. Qual è la molarità?",
+          "risposta": 0.25,
+          "tolleranza": 0.01,
+          "unita": "M",
+          "spiegazione": "La molarità è moli di soluto diviso litri di soluzione: 0,50 : 2,0 = 0,25 mol/L, cioè 0,25 M.",
+          "passaggi": [
+            "Molarità = n / V in litri.",
+            "M = 0,50 mol : 2,0 L.",
+            "M = 0,25 mol/L."
+          ]
+        },
+        {
+          "id": "sol-2",
+          "tipo": "numero",
+          "domanda": "Quante moli di soluto servono per preparare 0,50 L di soluzione 0,20 M?",
+          "risposta": 0.1,
+          "tolleranza": 0.005,
+          "unita": "mol",
+          "spiegazione": "n = M · V = 0,20 · 0,50 = 0,10 mol.",
+          "passaggi": [
+            "Dalla molarità: n = M · V.",
+            "n = 0,20 mol/L · 0,50 L.",
+            "n = 0,10 mol."
+          ]
+        },
+        {
+          "id": "sol-3",
+          "tipo": "numero",
+          "domanda": "Si diluiscono 0,10 L di soluzione 2,0 M fino a 0,40 L. Qual è la nuova molarità?",
+          "risposta": 0.5,
+          "tolleranza": 0.01,
+          "unita": "M",
+          "spiegazione": "Nella diluizione le moli non cambiano: M₁V₁ = M₂V₂, quindi M₂ = 2,0 · 0,10 : 0,40 = 0,50 M.",
+          "passaggi": [
+            "Moli di soluto: M₁V₁ = 2,0 · 0,10 = 0,20 mol.",
+            "Le moli restano le stesse dopo la diluizione.",
+            "M₂ = 0,20 : 0,40 = 0,50 M."
+          ]
+        },
+        {
+          "id": "sol-4",
+          "tipo": "numero",
+          "domanda": "In 500 g di soluzione ci sono 25 g di sale. Qual è la percentuale in massa del sale?",
+          "risposta": 5,
+          "tolleranza": 0.1,
+          "unita": "%",
+          "spiegazione": "25 g di soluto in 500 g di soluzione sono il 5%: 25 : 500 · 100 = 5.",
+          "passaggi": [
+            "Percentuale in massa = massa del soluto / massa della soluzione · 100.",
+            "25 : 500 = 0,05.",
+            "0,05 · 100 = 5%."
+          ]
+        },
+        {
+          "id": "sol-5",
+          "tipo": "scelta",
+          "domanda": "Una soluzione satura:",
+          "opzioni": [
+            "Contiene la massima quantità di soluto che si scioglie a quella temperatura",
+            "Contiene più solvente che soluto",
+            "Non contiene soluto",
+            "Ha sempre pH neutro"
+          ],
+          "risposta": 0,
+          "spiegazione": "Una soluzione è satura quando il solvente non riesce più a sciogliere altro soluto a quella temperatura: se se ne aggiunge, resta sul fondo.",
+          "passaggi": [
+            "La solubilità dipende dalla temperatura.",
+            "Quando non si scioglie più soluto la soluzione è satura.",
+            "Il soluto in più resta indisciolto."
+          ]
+        },
+        {
+          "id": "sol-6",
+          "tipo": "scelta",
+          "domanda": "La molarità si misura in:",
+          "opzioni": ["g/L", "mol/L", "mol/kg di solvente", "percentuale in volume"],
+          "risposta": 1,
+          "spiegazione": "La molarità è moli di soluto per litro di soluzione: la sua unità è mol/L, indicata con M.",
+          "passaggi": [
+            "M = moli / litri di soluzione.",
+            "L'unità è mol/L, cioè molarità M.",
+            "mol/kg è la molalità, che usa la massa del solvente: non è la stessa cosa."
+          ]
+        },
+        {
+          "id": "sol-7",
+          "tipo": "numero",
+          "domanda": "Si portano 0,20 L di soluzione 3,0 M a 0,60 L. Qual è la molarità finale?",
+          "risposta": 1,
+          "tolleranza": 0.01,
+          "unita": "M",
+          "spiegazione": "Le moli restano 0,20 · 3,0 = 0,60 mol, e in 0,60 L la molarità è 0,60 : 0,60 = 1,0 M.",
+          "passaggi": [
+            "Moli di soluto: 0,20 L · 3,0 M = 0,60 mol.",
+            "La diluizione non cambia le moli.",
+            "M₂ = 0,60 mol : 0,60 L = 1,0 M."
+          ]
+        },
+        {
+          "id": "sol-8",
+          "tipo": "numero",
+          "domanda": "Quanti grammi di cloruro di sodio (massa molare 58,5 g/mol) servono per 0,50 L di soluzione 0,20 M?",
+          "risposta": 5.85,
+          "tolleranza": 0.05,
+          "unita": "g",
+          "spiegazione": "Le moli sono 0,20 · 0,50 = 0,10 mol, quindi la massa è 0,10 · 58,5 = 5,85 g.",
+          "passaggi": [
+            "n = M · V = 0,20 · 0,50 = 0,10 mol.",
+            "m = n · massa molare.",
+            "m = 0,10 · 58,5 = 5,85 g."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acidi",
+      "nome": "Acidi, basi e pH",
+      "livello": "Triennio",
+      "descr": "Acidi e basi, pH e pOH, neutralizzazione, indicatori.",
+      "esercizi": [
+        {
+          "id": "aci-1",
+          "tipo": "numero",
+          "domanda": "Una soluzione ha [H⁺] = 1,0×10⁻³ mol/L. Quanto vale il pH?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "spiegazione": "Il pH è l'esponente cambiato di segno: pH = −log(1,0×10⁻³) = 3.",
+          "passaggi": [
+            "pH = −log[H⁺].",
+            "[H⁺] = 10⁻³ mol/L.",
+            "pH = 3."
+          ]
+        },
+        {
+          "id": "aci-2",
+          "tipo": "numero",
+          "domanda": "Una soluzione ha pH 11. Quanto vale il pOH a 25 °C?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "spiegazione": "A 25 °C pH + pOH = 14, quindi pOH = 14 − 11 = 3.",
+          "passaggi": [
+            "Nell'acqua pura pH = pOH = 7 e pH + pOH = 14.",
+            "pOH = 14 − pH.",
+            "pOH = 14 − 11 = 3."
+          ]
+        },
+        {
+          "id": "aci-3",
+          "tipo": "numero",
+          "domanda": "Quanto vale il pH di una soluzione neutra a 25 °C?",
+          "risposta": 7,
+          "tolleranza": 0.01,
+          "spiegazione": "In una soluzione neutra [H⁺] = [OH⁻] = 1,0×10⁻⁷ mol/L, quindi il pH è 7.",
+          "passaggi": [
+            "Neutro significa [H⁺] = [OH⁻].",
+            "A 25 °C il prodotto ionico dell'acqua vale 1,0×10⁻¹⁴.",
+            "[H⁺] = 1,0×10⁻⁷ mol/L e pH = 7."
+          ]
+        },
+        {
+          "id": "aci-4",
+          "tipo": "numero",
+          "domanda": "Una soluzione ha pOH 4. Quanto vale il pH a 25 °C?",
+          "risposta": 10,
+          "tolleranza": 0.01,
+          "spiegazione": "pH = 14 − pOH = 14 − 4 = 10.",
+          "passaggi": [
+            "pH + pOH = 14 a 25 °C.",
+            "pH = 14 − 4.",
+            "pH = 10: la soluzione è basica."
+          ]
+        },
+        {
+          "id": "aci-5",
+          "tipo": "scelta",
+          "domanda": "Una soluzione con pH 3 è:",
+          "opzioni": ["Acida", "Neutra", "Basica", "Impossibile: il pH va da 1 a 7"],
+          "risposta": 0,
+          "spiegazione": "Con pH minore di 7 la soluzione è acida, con pH 7 è neutra e con pH maggiore di 7 è basica. pH 3 è acido.",
+          "passaggi": [
+            "La scala del pH va da 0 a 14 a temperatura ambiente.",
+            "pH < 7 acido, pH = 7 neutro, pH > 7 basico.",
+            "pH 3 < 7: soluzione acida."
+          ]
+        },
+        {
+          "id": "aci-6",
+          "tipo": "scelta",
+          "domanda": "Che cosa si forma in una reazione di neutralizzazione fra un acido e una base?",
+          "opzioni": ["Un acido e una base", "Ossigeno e idrogeno", "Un sale e acqua", "Solo acqua"],
+          "risposta": 2,
+          "spiegazione": "Acido + base → sale + acqua: per esempio HCl + NaOH → NaCl + H₂O.",
+          "passaggi": [
+            "H⁺ dell'acido e OH⁻ della base si combinano.",
+            "Si forma acqua: H⁺ + OH⁻ → H₂O.",
+            "Gli ioni rimasti formano il sale."
+          ]
+        },
+        {
+          "id": "aci-7",
+          "tipo": "numero",
+          "domanda": "Una soluzione ha [OH⁻] = 1,0×10⁻² mol/L. Quanto vale il pOH?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "spiegazione": "pOH = −log(1,0×10⁻²) = 2, quindi il pH è 12: la soluzione è basica.",
+          "passaggi": [
+            "pOH = −log[OH⁻].",
+            "[OH⁻] = 10⁻² mol/L.",
+            "pOH = 2 e pH = 12."
+          ]
+        },
+        {
+          "id": "aci-8",
+          "tipo": "scelta",
+          "domanda": "L'indicatore universale in una soluzione basica diventa:",
+          "opzioni": ["Rosso", "Giallo-verde", "Blu-violetto", "Incolore"],
+          "risposta": 2,
+          "spiegazione": "L'indicatore universale è rosso in ambiente acido, giallo-verde intorno a pH 7 e blu-violetto in ambiente basico.",
+          "passaggi": [
+            "L'indicatore cambia colore con il pH.",
+            "Rosso per pH bassi, giallo-verde intorno a 7.",
+            "Blu-violetto per pH alti, cioè in ambiente basico."
+          ]
+        }
+      ]
+    }
+  ]
+}
