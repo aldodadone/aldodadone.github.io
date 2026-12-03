@@ -433,6 +433,6 @@ main>section{position:relative;z-index:1}
 
 /* rimando agli esercizi nella home */
 .esercizi-home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:16px 56px}
-.esercizi-home .chip{margin:0;border-radius:999px;padding:9px 22px;background:var(--t1);color:var(--testo);font-weight:800;font-size:17px;line-height:1.3}
-.esercizi-home .btn{font-size:18px;padding-inline:30px}
+.esercizi-home .chip{margin:0;border-radius:999px;padding:6px 16px;background:var(--t1);color:var(--testo);font-weight:800;font-size:15px;line-height:1.35}
+.esercizi-home .btn{font-size:18px;padding-inline:30px;gap:0;justify-content:center}
 .esercizi-home .nota-esercizi{margin:0;font-size:14px;color:var(--tenue)}
