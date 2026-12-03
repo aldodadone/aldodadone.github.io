@@ -432,14 +432,7 @@ main>section{position:relative;z-index:1}
 @media (max-width:760px){.coppia{grid-template-columns:1fr}}
 
 /* rimando agli esercizi nella home */
-.esercizi-home{padding-block:8px 40px}
-.esercizi-home a{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-radius:32px;background:var(--t2);padding:30px 34px;text-decoration:none}
-.esercizi-home a:hover{background:var(--t1)}
-.esercizi-home b{display:block;font-family:var(--titoli);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:6px}
-.esercizi-home .che{display:block;font-size:17px;color:var(--tenue);max-width:40em}
-.esercizi-home .vai{font-weight:800;font-size:17px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-@media (max-width:600px){
-  .esercizi-home{padding-bottom:8px}
-  .esercizi-home a{padding:24px 22px;border-radius:24px}
-  .esercizi-home .vai{flex:1 1 100%}
-}
+.esercizi-home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-block:8px 48px}
+.esercizi-home .chip{margin:0;border-radius:999px;padding:7px 18px;background:var(--t1);color:var(--testo);font-weight:800;font-size:14px;line-height:1.4}
+.esercizi-home .btn{font-size:18px;padding-inline:30px}
+.esercizi-home .nota-esercizi{margin:0;font-size:14px;color:var(--tenue)}
