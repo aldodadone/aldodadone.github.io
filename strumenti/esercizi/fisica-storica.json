@@ -1,0 +1,1888 @@
+{
+  "versione": 1,
+  "materia": {
+    "id": "fisica",
+    "nome": "Fisica",
+    "sigla": "FIS",
+    "categoria": "scienze"
+  },
+  "argomenti": [
+    {
+      "id": "cinematica",
+      "nome": "Cinematica",
+      "livello": "Biennio",
+      "descr": "Velocità, accelerazione, moto uniforme e uniformemente accelerato, caduta libera.",
+      "esercizi": [
+        {
+          "id": "cin-1",
+          "tipo": "numero",
+          "domanda": "Un'auto viaggia a 108 km/h. Quanto vale la sua velocità in metri al secondo?",
+          "risposta": 30,
+          "tolleranza": 0.01,
+          "unita": "m/s",
+          "spiegazione": "Per passare da km/h a m/s si divide per 3,6: 108 : 3,6 = 30.",
+          "passaggi": [
+            "1 km = 1000 m e 1 h = 3600 s, quindi 1 km/h = 1000/3600 m/s ≈ 0,2778 m/s.",
+            "In pratica si divide il valore in km/h per 3,6.",
+            "108 : 3,6 = 30 m/s."
+          ]
+        },
+        {
+          "id": "cin-2",
+          "tipo": "numero",
+          "domanda": "Un'auto parte da ferma e raggiunge 20 m/s in 4,0 s. Qual è la sua accelerazione media?",
+          "risposta": 5,
+          "tolleranza": 0.01,
+          "unita": "m/s²",
+          "spiegazione": "L'accelerazione è la variazione di velocità divisa per il tempo: (20 − 0) : 4,0 = 5.",
+          "passaggi": [
+            "a = Δv / Δt.",
+            "Δv = 20 − 0 = 20 m/s.",
+            "a = 20 : 4,0 = 5 m/s², cioè la velocità aumenta di 5 m/s ogni secondo."
+          ]
+        },
+        {
+          "id": "cin-3",
+          "tipo": "numero",
+          "domanda": "Un ciclista procede a velocità costante di 12 m/s per 3,0 s. Quanti metri percorre?",
+          "risposta": 36,
+          "tolleranza": 0.01,
+          "unita": "m",
+          "spiegazione": "Nel moto uniforme lo spazio è velocità per tempo: 12 · 3,0 = 36 m.",
+          "passaggi": [
+            "Velocità costante significa accelerazione nulla, quindi s = v · t.",
+            "s = 12 m/s · 3,0 s.",
+            "s = 36 m."
+          ]
+        },
+        {
+          "id": "cin-4",
+          "tipo": "numero",
+          "domanda": "Un sasso cade da 19,6 m nel vuoto (g = 9,8 m/s²). Quanto tempo impiega a toccare terra?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "unita": "s",
+          "spiegazione": "Da s = ½ g t² si ricava t = √(2s/g) = √(39,2 : 9,8) = √4 = 2 s.",
+          "passaggi": [
+            "Caduta libera da fermo: s = ½ g t².",
+            "Ricavo il tempo: t = √(2s / g).",
+            "t = √(2 · 19,6 : 9,8) = √(39,2 : 9,8) = √4 = 2 s."
+          ]
+        },
+        {
+          "id": "cin-5",
+          "tipo": "numero",
+          "domanda": "Un corpo parte con velocità 10 m/s e accelera di 2,0 m/s² per 5,0 s. Che velocità raggiunge?",
+          "risposta": 20,
+          "tolleranza": 0.01,
+          "unita": "m/s",
+          "spiegazione": "v = v₀ + a t = 10 + 2,0 · 5,0 = 20 m/s.",
+          "passaggi": [
+            "Legge della velocità nel moto uniformemente accelerato: v = v₀ + a t.",
+            "v = 10 + 2,0 · 5,0.",
+            "v = 10 + 10 = 20 m/s."
+          ]
+        },
+        {
+          "id": "cin-6",
+          "tipo": "numero",
+          "domanda": "Un treno viaggia a 72 km/h per 10 s. Quanti metri percorre?",
+          "risposta": 200,
+          "tolleranza": 0.5,
+          "unita": "m",
+          "spiegazione": "Prima si converte la velocità: 72 : 3,6 = 20 m/s. Poi s = 20 · 10 = 200 m.",
+          "passaggi": [
+            "72 km/h = 72 : 3,6 = 20 m/s.",
+            "Velocità costante: s = v · t.",
+            "s = 20 · 10 = 200 m."
+          ]
+        },
+        {
+          "id": "cin-7",
+          "tipo": "scelta",
+          "domanda": "In un moto uniformemente accelerato che parte da fermo, lo spazio percorso in un tempo t è proporzionale a:",
+          "opzioni": [
+            "t",
+            "t²",
+            "√t",
+            "1/t"
+          ],
+          "risposta": 1,
+          "spiegazione": "Con v₀ = 0 la legge oraria è s = ½ a t²: lo spazio cresce con il quadrato del tempo.",
+          "passaggi": [
+            "La legge oraria generale è s = v₀ t + ½ a t².",
+            "Se parte da fermo, v₀ = 0, quindi s = ½ a t².",
+            "Il legame è con t²: raddoppiando il tempo, lo spazio diventa quattro volte più grande."
+          ]
+        },
+        {
+          "id": "cin-8",
+          "tipo": "scelta",
+          "domanda": "Un'auto a 20 m/s frena e si ferma in 4,0 s. Quanto vale la sua accelerazione media?",
+          "opzioni": [
+            "5 m/s²",
+            "−5 m/s²",
+            "−80 m/s²",
+            "−0,2 m/s²"
+          ],
+          "risposta": 1,
+          "spiegazione": "a = (0 − 20) : 4,0 = −5 m/s²: il segno meno dice che la velocità diminuisce, cioè che l'accelerazione è opposta al moto.",
+          "passaggi": [
+            "a = Δv / Δt = (v − v₀) / Δt.",
+            "a = (0 − 20) : 4,0 = −20 : 4,0 = −5.",
+            "Il modulo è 5 m/s²; il segno negativo indica una decelerazione."
+          ]
+        },
+        {
+          "id": "cin-9",
+          "tipo": "numero",
+          "domanda": "Un motorino viaggia a 54 km/h. Quanto vale la sua velocità in metri al secondo?",
+          "risposta": 15,
+          "tolleranza": 0.01,
+          "unita": "m/s",
+          "spiegazione": "Si divide per 3,6: 54 : 3,6 = 15 m/s.",
+          "passaggi": [
+            "1 km/h = 1000 m / 3600 s ≈ 0,2778 m/s.",
+            "Per passare da km/h a m/s si divide per 3,6.",
+            "54 : 3,6 = 15 m/s."
+          ]
+        },
+        {
+          "id": "cin-10",
+          "tipo": "numero",
+          "domanda": "Un'auto procede a velocità costante di 25 m/s per 8,0 s. Quanti metri percorre?",
+          "risposta": 200,
+          "tolleranza": 0.5,
+          "unita": "m",
+          "spiegazione": "Nel moto uniforme s = v · t = 25 · 8,0 = 200 m.",
+          "passaggi": [
+            "Velocità costante: accelerazione nulla.",
+            "s = v · t.",
+            "s = 25 · 8,0 = 200 m."
+          ]
+        },
+        {
+          "id": "cin-11",
+          "tipo": "numero",
+          "domanda": "Un'auto passa da 30 m/s a fermarsi in 6,0 s. Quanto vale la sua accelerazione media? (Scrivi il segno meno se serve.)",
+          "risposta": -5,
+          "tolleranza": 0.05,
+          "unita": "m/s²",
+          "spiegazione": "a = (0 − 30) : 6,0 = −5 m/s²: il segno meno indica che la velocità diminuisce.",
+          "passaggi": [
+            "a = (v − v₀) / Δt.",
+            "a = (0 − 30) : 6,0.",
+            "a = −5 m/s², cioè la velocità cala di 5 m/s ogni secondo."
+          ]
+        },
+        {
+          "id": "cin-12",
+          "tipo": "numero",
+          "domanda": "Un'auto a 20 m/s frena con accelerazione di −4,0 m/s². Quanti metri percorre prima di fermarsi?",
+          "risposta": 50,
+          "tolleranza": 0.5,
+          "unita": "m",
+          "spiegazione": "Con v = 0 la relazione v² = v₀² + 2 a s dà s = −v₀² / (2a) = 400 : 8,0 = 50 m.",
+          "passaggi": [
+            "Uso v² = v₀² + 2 a s, con v = 0 alla fine della frenata.",
+            "0 = 400 + 2 · (−4,0) · s, quindi 8,0 · s = 400.",
+            "s = 50 m: lo spazio di frenata cresce con il quadrato della velocità."
+          ]
+        },
+        {
+          "id": "cin-13",
+          "tipo": "numero",
+          "domanda": "Un sasso lasciato cadere da fermo da 45 m arriva a terra dopo quanto tempo (g = 9,8 m/s²)?",
+          "risposta": 3.03,
+          "tolleranza": 0.05,
+          "unita": "s",
+          "spiegazione": "t = √(2s/g) = √(90 : 9,8) = √9,18 ≈ 3,0 s.",
+          "passaggi": [
+            "Caduta libera da fermo: s = ½ g t².",
+            "t = √(2s / g).",
+            "t = √(2 · 45 : 9,8) = √9,18 ≈ 3,0 s."
+          ]
+        },
+        {
+          "id": "cin-14",
+          "tipo": "numero",
+          "domanda": "Un corpo cade da 20 m partendo da fermo, senza attrito (g = 9,8 m/s²). Con che velocità arriva a terra?",
+          "risposta": 19.8,
+          "tolleranza": 0.1,
+          "unita": "m/s",
+          "spiegazione": "v = √(2 g h) = √(2 · 9,8 · 20) = √392 ≈ 19,8 m/s.",
+          "passaggi": [
+            "Nella caduta libera v = √(2 g h).",
+            "v = √(2 · 9,8 · 20).",
+            "v = √392 ≈ 19,8 m/s."
+          ]
+        },
+        {
+          "id": "cin-15",
+          "tipo": "scelta",
+          "domanda": "In un grafico spazio-tempo il moto di un corpo è una retta inclinata. Che cosa significa?",
+          "opzioni": [
+            "Il corpo si muove di moto uniforme: velocità costante",
+            "Il corpo è fermo",
+            "Il corpo accelera in modo costante",
+            "Il corpo torna indietro"
+          ],
+          "risposta": 0,
+          "spiegazione": "In un grafico s-t la pendenza è la velocità: se la retta è inclinata e dritta, la velocità è costante e il moto è uniforme.",
+          "passaggi": [
+            "La pendenza di un grafico spazio-tempo è Δs / Δt, cioè la velocità.",
+            "Una retta ha pendenza costante.",
+            "Pendenza costante significa velocità costante; se la retta fosse orizzontale il corpo sarebbe fermo."
+          ]
+        },
+        {
+          "id": "cin-16",
+          "tipo": "numero",
+          "domanda": "Un ciclista percorre 60 km in 1,0 h e poi 40 km in 0,5 h. Qual è la sua velocità media sull'intero percorso?",
+          "risposta": 66.7,
+          "tolleranza": 0.2,
+          "unita": "km/h",
+          "spiegazione": "Spazio totale 100 km, tempo totale 1,5 h: v = 100 : 1,5 ≈ 66,7 km/h.",
+          "passaggi": [
+            "La velocità media è spazio totale diviso tempo totale, non la media delle due velocità.",
+            "s = 60 + 40 = 100 km.",
+            "t = 1,0 + 0,5 = 1,5 h.",
+            "v = 100 : 1,5 ≈ 66,7 km/h."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dinamica",
+      "nome": "Forze e dinamica",
+      "livello": "Biennio",
+      "descr": "Seconda legge di Newton, peso, attrito, composizione di forze, piano inclinato.",
+      "esercizi": [
+        {
+          "id": "din-1",
+          "tipo": "numero",
+          "domanda": "Un carrello di 4,0 kg è spinto con un'accelerazione di 3,0 m/s². Quanto vale la forza risultante su di esso?",
+          "risposta": 12,
+          "tolleranza": 0.01,
+          "unita": "N",
+          "spiegazione": "Seconda legge di Newton: F = m a = 4,0 · 3,0 = 12 N.",
+          "passaggi": [
+            "F = m · a.",
+            "F = 4,0 kg · 3,0 m/s².",
+            "F = 12 N."
+          ]
+        },
+        {
+          "id": "din-2",
+          "tipo": "numero",
+          "domanda": "Una forza risultante di 20 N agisce su un corpo di 5,0 kg. Qual è la sua accelerazione?",
+          "risposta": 4,
+          "tolleranza": 0.01,
+          "unita": "m/s²",
+          "spiegazione": "Dalla F = m a si ricava a = F/m = 20 : 5,0 = 4 m/s².",
+          "passaggi": [
+            "F = m · a, quindi a = F / m.",
+            "a = 20 : 5,0.",
+            "a = 4 m/s²."
+          ]
+        },
+        {
+          "id": "din-3",
+          "tipo": "numero",
+          "domanda": "Quanto pesa un corpo di 10 kg sulla Terra (g = 9,8 m/s²)?",
+          "risposta": 98,
+          "tolleranza": 0.1,
+          "unita": "N",
+          "spiegazione": "Il peso è una forza: P = m g = 10 · 9,8 = 98 N. La massa resta 10 kg, il peso cambia con g.",
+          "passaggi": [
+            "Peso e massa non sono la stessa cosa: la massa si misura in kg, il peso in newton.",
+            "P = m · g.",
+            "P = 10 · 9,8 = 98 N."
+          ]
+        },
+        {
+          "id": "din-4",
+          "tipo": "numero",
+          "domanda": "Un blocco di 20 kg striscia su un piano orizzontale. Il coefficiente d'attrito è 0,30. Quanto vale la forza d'attrito (g = 9,8 m/s²)?",
+          "risposta": 58.8,
+          "tolleranza": 0.1,
+          "unita": "N",
+          "spiegazione": "Sul piano orizzontale la reazione normale vale m g = 196 N, quindi F = μ N = 0,30 · 196 = 58,8 N.",
+          "passaggi": [
+            "La forza d'attrito radente è F = μ · N.",
+            "Sul piano orizzontale N = m g = 20 · 9,8 = 196 N.",
+            "F = 0,30 · 196 = 58,8 N."
+          ]
+        },
+        {
+          "id": "din-5",
+          "tipo": "numero",
+          "domanda": "Due forze di 6,0 N e 8,0 N sono perpendicolari fra loro. Quanto vale la loro risultante?",
+          "risposta": 10,
+          "tolleranza": 0.01,
+          "unita": "N",
+          "spiegazione": "Con forze perpendicolari si usa Pitagora: √(6,0² + 8,0²) = √100 = 10 N.",
+          "passaggi": [
+            "Le due forze formano un angolo di 90°, quindi non si sommano direttamente.",
+            "R = √(F₁² + F₂²).",
+            "R = √(36 + 64) = √100 = 10 N."
+          ]
+        },
+        {
+          "id": "din-6",
+          "tipo": "scelta",
+          "domanda": "Un corpo si muove a velocità costante. Che cosa puoi dire delle forze che agiscono su di lui?",
+          "opzioni": [
+            "La risultante è nulla",
+            "Agisce una forza costante nella direzione del moto",
+            "Non agisce nessuna forza",
+            "La risultante è uguale alla massa"
+          ],
+          "risposta": 0,
+          "spiegazione": "Velocità costante (in modulo e direzione) significa accelerazione nulla, quindi per F = m a la risultante è nulla. Le forze possono esserci, ma si equilibrano.",
+          "passaggi": [
+            "Il primo principio di Newton riguarda la risultante delle forze, non le singole forze.",
+            "Accelerazione nulla implica F totale = 0.",
+            "Per esempio un'auto a velocità costante ha la spinta del motore compensata da attrito e resistenza dell'aria."
+          ]
+        },
+        {
+          "id": "din-7",
+          "tipo": "scelta",
+          "domanda": "Nel terzo principio della dinamica, le due forze di azione e reazione:",
+          "opzioni": [
+            "Hanno lo stesso modulo e sono applicate allo stesso corpo",
+            "Hanno lo stesso modulo, verso opposto e sono applicate a corpi diversi",
+            "Hanno moduli diversi e si annullano sempre",
+            "Agiscono solo quando i corpi sono fermi"
+          ],
+          "risposta": 1,
+          "spiegazione": "Sono uguali in modulo e opposte in verso, ma agiscono su corpi diversi: per questo non si annullano e non danno mai risultante zero sullo stesso corpo.",
+          "passaggi": [
+            "Se spingo un muro, il muro spinge me con la stessa forza in verso opposto.",
+            "Le due forze hanno lo stesso modulo e verso opposto.",
+            "Stanno su corpi diversi, quindi non formano una coppia di forze in equilibrio fra loro."
+          ]
+        },
+        {
+          "id": "din-8",
+          "tipo": "numero",
+          "domanda": "Un corpo di 2,0 kg è fermo su un piano inclinato liscio di 30°. Quanto vale la componente del peso parallela al piano (g = 9,8 m/s²)?",
+          "risposta": 9.8,
+          "tolleranza": 0.1,
+          "unita": "N",
+          "spiegazione": "La componente parallela è m g sin 30° = 2,0 · 9,8 · 0,5 = 9,8 N: è la forza che farebbe scivolare il corpo.",
+          "passaggi": [
+            "Il peso si scompone in una componente perpendicolare al piano e una parallela.",
+            "Componente parallela: F = m g sin α.",
+            "F = 2,0 · 9,8 · sin 30° = 19,6 · 0,5 = 9,8 N."
+          ]
+        },
+        {
+          "id": "din-9",
+          "tipo": "numero",
+          "domanda": "Una forza risultante di 30 N imprime a un carrello un'accelerazione di 5,0 m/s². Quanto vale la massa del carrello?",
+          "risposta": 6,
+          "tolleranza": 0.05,
+          "unita": "kg",
+          "spiegazione": "Dalla F = m a si ricava m = F / a = 30 : 5,0 = 6,0 kg.",
+          "passaggi": [
+            "Seconda legge di Newton: F = m · a.",
+            "Ricavo la massa: m = F / a.",
+            "m = 30 : 5,0 = 6,0 kg."
+          ]
+        },
+        {
+          "id": "din-10",
+          "tipo": "numero",
+          "domanda": "Quanto pesa un astronauta di 60 kg sulla Luna, dove g = 1,6 m/s²?",
+          "risposta": 96,
+          "tolleranza": 0.5,
+          "unita": "N",
+          "spiegazione": "P = m g = 60 · 1,6 = 96 N: la massa resta 60 kg, il peso cambia perché cambia g.",
+          "passaggi": [
+            "Il peso è la forza con cui un corpo è attratto: P = m · g.",
+            "Sulla Luna g vale circa 1,6 m/s², un sesto di quello terrestre.",
+            "P = 60 · 1,6 = 96 N, mentre sulla Terra sarebbe 588 N."
+          ]
+        },
+        {
+          "id": "din-11",
+          "tipo": "numero",
+          "domanda": "Un blocco di 5,0 kg striscia su un piano orizzontale con coefficiente d'attrito 0,40. Quanto vale la forza d'attrito (g = 9,8 m/s²)?",
+          "risposta": 19.6,
+          "tolleranza": 0.2,
+          "unita": "N",
+          "spiegazione": "N = m g = 49 N, quindi F = μ N = 0,40 · 49 = 19,6 N.",
+          "passaggi": [
+            "Sul piano orizzontale la reazione normale vale N = m g = 5,0 · 9,8 = 49 N.",
+            "La forza d'attrito radente è F = μ · N.",
+            "F = 0,40 · 49 = 19,6 N, diretta in verso opposto al moto."
+          ]
+        },
+        {
+          "id": "din-12",
+          "tipo": "numero",
+          "domanda": "Su un corpo agiscono due forze opposte, una di 12 N e una di 5,0 N. Quanto vale la forza risultante?",
+          "risposta": 7,
+          "tolleranza": 0.01,
+          "unita": "N",
+          "spiegazione": "Forze opposte si sottraggono: 12 − 5,0 = 7,0 N, nel verso della forza più grande.",
+          "passaggi": [
+            "Scegli un verso come positivo, per esempio quello della forza da 12 N.",
+            "Risultante = 12 − 5,0.",
+            "R = 7,0 N, diretta come la forza da 12 N."
+          ]
+        },
+        {
+          "id": "din-13",
+          "tipo": "numero",
+          "domanda": "Due persone spingono un carrello nello stesso verso, una con 40 N e l'altra con 70 N. Quanto vale la forza risultante?",
+          "risposta": 110,
+          "tolleranza": 0.5,
+          "unita": "N",
+          "spiegazione": "Forze con la stessa direzione e lo stesso verso si sommano: 40 + 70 = 110 N.",
+          "passaggi": [
+            "Quando due forze hanno la stessa direzione e lo stesso verso, i moduli si sommano.",
+            "R = 40 + 70.",
+            "R = 110 N, nello stesso verso delle due spinte."
+          ]
+        },
+        {
+          "id": "din-14",
+          "tipo": "scelta",
+          "domanda": "Che cosa cambia se un corpo viene portato dalla Terra alla Luna?",
+          "opzioni": [
+            "Il peso cambia, la massa resta la stessa",
+            "Cambiano sia il peso sia la massa",
+            "Cambia la massa, il peso resta lo stesso",
+            "Non cambia né la massa né il peso"
+          ],
+          "risposta": 0,
+          "spiegazione": "La massa misura quanta materia c'è e non dipende dal luogo; il peso è la forza di gravità e dipende da g, che sulla Luna è circa un sesto.",
+          "passaggi": [
+            "La massa si misura in kg ed è una proprietà del corpo.",
+            "Il peso è P = m g e si misura in newton.",
+            "Sulla Luna g è minore, quindi il peso diminuisce mentre la massa resta identica."
+          ]
+        },
+        {
+          "id": "din-15",
+          "tipo": "scelta",
+          "domanda": "Un libro resta fermo sul tavolo di un autobus che parte all'improvviso: il libro scivola all'indietro. Quale principio spiega meglio il fatto?",
+          "opzioni": [
+            "Il primo principio: senza una forza il corpo mantiene il suo stato di quiete",
+            "Il terzo principio: azione e reazione",
+            "La legge di gravitazione universale",
+            "Il principio di Archimede"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il libro tende a restare fermo per inerzia; l'autobus accelera sotto di lui e il tavolo scivola in avanti. È il primo principio della dinamica.",
+          "passaggi": [
+            "Il primo principio dice che un corpo mantiene il suo stato di quiete o di moto rettilineo uniforme se la risultante è nulla.",
+            "Quando l'autobus parte, il libro non ha forze orizzontali che lo facciano accelerare subito.",
+            "Il risultato è che il libro sembra arretrare rispetto al mezzo: è l'effetto dell'inerzia."
+          ]
+        },
+        {
+          "id": "din-16",
+          "tipo": "numero",
+          "domanda": "Per far scorrere un corpo servono 18 N, mentre la reazione normale vale 60 N. Quanto vale il coefficiente d'attrito?",
+          "risposta": 0.3,
+          "tolleranza": 0.01,
+          "unita": "",
+          "spiegazione": "μ = F / N = 18 : 60 = 0,30: è un numero puro, senza unità di misura.",
+          "passaggi": [
+            "La forza d'attrito è F = μ · N.",
+            "Ricavo μ = F / N.",
+            "μ = 18 : 60 = 0,30."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia",
+      "nome": "Lavoro ed energia",
+      "livello": "Triennio",
+      "descr": "Lavoro, potenza, energia cinetica e potenziale, conservazione, rendimento.",
+      "esercizi": [
+        {
+          "id": "ene-1",
+          "tipo": "numero",
+          "domanda": "Una forza di 20 N, parallela allo spostamento, sposta un corpo di 3,0 m. Quanto lavoro compie?",
+          "risposta": 60,
+          "tolleranza": 0.01,
+          "unita": "J",
+          "spiegazione": "Forza e spostamento hanno la stessa direzione, quindi L = F s = 20 · 3,0 = 60 J.",
+          "passaggi": [
+            "L = F · s · cos α.",
+            "Con forza parallela allo spostamento cos α = 1.",
+            "L = 20 · 3,0 = 60 J."
+          ]
+        },
+        {
+          "id": "ene-2",
+          "tipo": "numero",
+          "domanda": "Quanta energia cinetica ha un corpo di 2,0 kg che si muove a 3,0 m/s?",
+          "risposta": 9,
+          "tolleranza": 0.01,
+          "unita": "J",
+          "spiegazione": "K = ½ m v² = ½ · 2,0 · 9,0 = 9 J.",
+          "passaggi": [
+            "K = ½ m v².",
+            "v² = 3,0² = 9,0 (m/s)².",
+            "K = 0,5 · 2,0 · 9,0 = 9 J."
+          ]
+        },
+        {
+          "id": "ene-3",
+          "tipo": "numero",
+          "domanda": "Un motore compie un lavoro di 600 J in 4,0 s. Qual è la sua potenza media?",
+          "risposta": 150,
+          "tolleranza": 0.5,
+          "unita": "W",
+          "spiegazione": "La potenza è il lavoro diviso il tempo: 600 : 4,0 = 150 W.",
+          "passaggi": [
+            "P = L / t.",
+            "P = 600 : 4,0.",
+            "P = 150 W, cioè 150 joule ogni secondo."
+          ]
+        },
+        {
+          "id": "ene-4",
+          "tipo": "numero",
+          "domanda": "Quanta energia potenziale gravitazionale ha un corpo di 5,0 kg sollevato di 4,0 m (g = 9,8 m/s²)?",
+          "risposta": 196,
+          "tolleranza": 0.5,
+          "unita": "J",
+          "spiegazione": "U = m g h = 5,0 · 9,8 · 4,0 = 196 J, misurata rispetto al livello di partenza.",
+          "passaggi": [
+            "U = m g h.",
+            "U = 5,0 · 9,8 · 4,0.",
+            "U = 196 J."
+          ]
+        },
+        {
+          "id": "ene-5",
+          "tipo": "numero",
+          "domanda": "Un corpo cade da 5,0 m partendo da fermo, senza attrito (g = 9,8 m/s²). Con che velocità arriva a terra?",
+          "risposta": 9.9,
+          "tolleranza": 0.1,
+          "unita": "m/s",
+          "spiegazione": "Tutta l'energia potenziale diventa cinetica: v = √(2 g h) = √(2 · 9,8 · 5,0) = √98 ≈ 9,9 m/s.",
+          "passaggi": [
+            "m g h = ½ m v², la massa si semplifica.",
+            "v = √(2 g h).",
+            "v = √(2 · 9,8 · 5,0) = √98 ≈ 9,9 m/s."
+          ]
+        },
+        {
+          "id": "ene-6",
+          "tipo": "numero",
+          "domanda": "Una lampada assorbe 500 J di energia elettrica e ne converte in luce 300 J. Qual è il rendimento in percentuale?",
+          "risposta": 60,
+          "tolleranza": 0.5,
+          "unita": "%",
+          "spiegazione": "η = energia utile / energia assorbita = 300/500 = 0,60, cioè 60%.",
+          "passaggi": [
+            "Il rendimento è il rapporto fra energia utile e energia totale fornita.",
+            "η = 300 / 500 = 0,60.",
+            "In percentuale: 0,60 · 100 = 60%."
+          ]
+        },
+        {
+          "id": "ene-7",
+          "tipo": "scelta",
+          "domanda": "L'energia meccanica di un corpo si conserva quando:",
+          "opzioni": [
+            "Agiscono solo forze conservative, come il peso, e l'attrito è trascurabile",
+            "Il corpo si muove a velocità costante",
+            "Agiscono forze di attrito ma il corpo non si ferma",
+            "Il corpo è fermo"
+          ],
+          "risposta": 0,
+          "spiegazione": "L'energia meccanica si conserva se non ci sono forze non conservative: l'attrito la trasforma in calore e la fa diminuire.",
+          "passaggi": [
+            "L'energia meccanica è la somma di cinetica e potenziale.",
+            "Resta costante finché non compie lavoro una forza non conservativa.",
+            "L'attrito compie lavoro negativo e dissipa energia in calore."
+          ]
+        },
+        {
+          "id": "ene-8",
+          "tipo": "scelta",
+          "domanda": "Il watt (W) corrisponde a:",
+          "opzioni": [
+            "1 J · s",
+            "1 J/s",
+            "1 N/s",
+            "1 kg·m/s"
+          ],
+          "risposta": 1,
+          "spiegazione": "Il watt è la potenza di chi compie un joule di lavoro in un secondo: 1 W = 1 J/s.",
+          "passaggi": [
+            "P = L / t.",
+            "Se L è in joule e t in secondi, la potenza è J/s.",
+            "Per questo 1 W = 1 J/s; i kilowattora sono un'unità di energia, non di potenza."
+          ]
+        },
+        {
+          "id": "ene-9",
+          "tipo": "numero",
+          "domanda": "Una forza di 40 N sposta un corpo di 5,0 m formando un angolo di 60° con lo spostamento. Quanto lavoro compie?",
+          "risposta": 100,
+          "tolleranza": 0.5,
+          "unita": "J",
+          "spiegazione": "L = F s cos α = 40 · 5,0 · 0,50 = 100 J.",
+          "passaggi": [
+            "L = F · s · cos α.",
+            "cos 60° = 0,50.",
+            "L = 40 · 5,0 · 0,50 = 100 J."
+          ]
+        },
+        {
+          "id": "ene-10",
+          "tipo": "numero",
+          "domanda": "Sollevi un peso di 20 kg di 2,0 m in 4,0 s. Qual è la potenza media sviluppata (g = 9,8 m/s²)?",
+          "risposta": 98,
+          "tolleranza": 0.5,
+          "unita": "W",
+          "spiegazione": "Il lavoro è m g h = 20 · 9,8 · 2,0 = 392 J, quindi P = 392 : 4,0 = 98 W.",
+          "passaggi": [
+            "Lavoro contro la gravità: L = m g h.",
+            "L = 20 · 9,8 · 2,0 = 392 J.",
+            "P = L / t = 392 : 4,0 = 98 W."
+          ]
+        },
+        {
+          "id": "ene-11",
+          "tipo": "numero",
+          "domanda": "Un corpo di 2,0 kg ha un'energia cinetica di 100 J. Quanto vale la sua velocità?",
+          "risposta": 10,
+          "tolleranza": 0.05,
+          "unita": "m/s",
+          "spiegazione": "Da K = ½ m v² si ricava v = √(2K/m) = √(200 : 2,0) = 10 m/s.",
+          "passaggi": [
+            "K = ½ m v².",
+            "v² = 2K / m = 200 : 2,0 = 100.",
+            "v = √100 = 10 m/s."
+          ]
+        },
+        {
+          "id": "ene-12",
+          "tipo": "numero",
+          "domanda": "Un motore da 2,0 kW lavora per 30 s. Quanta energia fornisce? Rispondi in kJ.",
+          "risposta": 60,
+          "tolleranza": 0.5,
+          "unita": "kJ",
+          "spiegazione": "2,0 kW = 2000 W, quindi L = P t = 2000 · 30 = 60000 J = 60 kJ.",
+          "passaggi": [
+            "Porta la potenza in watt: 2,0 kW = 2000 W.",
+            "L = P · t = 2000 · 30 = 60000 J.",
+            "60000 J = 60 kJ."
+          ]
+        },
+        {
+          "id": "ene-13",
+          "tipo": "numero",
+          "domanda": "A quanti joule corrisponde 1,0 kWh?",
+          "risposta": 3600000,
+          "tolleranza": 5000,
+          "unita": "J",
+          "spiegazione": "1 kWh = 1000 W · 3600 s = 3,6×10⁶ J = 3 600 000 J.",
+          "passaggi": [
+            "Il chilowattora è l'energia di una macchina da 1 kW accesa per un'ora.",
+            "1 kW = 1000 W e 1 h = 3600 s.",
+            "1 kWh = 1000 · 3600 = 3 600 000 J."
+          ]
+        },
+        {
+          "id": "ene-14",
+          "tipo": "scelta",
+          "domanda": "Una forza agisce perpendicolarmente allo spostamento del corpo. Quanto lavoro compie?",
+          "opzioni": [
+            "Lavoro nullo",
+            "Lavoro massimo",
+            "Lavoro negativo uguale alla forza",
+            "Dipende solo dal tempo"
+          ],
+          "risposta": 0,
+          "spiegazione": "Con α = 90° il coseno vale 0, quindi L = F s cos 90° = 0. È il caso della forza centripeta o della normale.",
+          "passaggi": [
+            "La formula del lavoro è L = F · s · cos α.",
+            "Se la forza è perpendicolare allo spostamento, α = 90° e cos 90° = 0.",
+            "Il lavoro è nullo: la forza cambia la direzione del moto, non l'energia cinetica."
+          ]
+        },
+        {
+          "id": "ene-15",
+          "tipo": "scelta",
+          "domanda": "A quale unità equivale un joule?",
+          "opzioni": [
+            "1 N · m",
+            "1 N / m",
+            "1 kg · m/s",
+            "1 W · s²"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il lavoro è forza per spostamento: 1 J = 1 N · m. Un watt per secondo non è un'unità di energia.",
+          "passaggi": [
+            "L = F · s, quindi l'unità è newton per metro.",
+            "1 N · m = 1 J.",
+            "Anche 1 W · s è un joule, ma 1 W · s² no: il watt è già energia al secondo."
+          ]
+        },
+        {
+          "id": "ene-16",
+          "tipo": "numero",
+          "domanda": "Un motore assorbe 5000 J e ne trasforma in lavoro utile 1250 J. Qual è il rendimento in percentuale?",
+          "risposta": 25,
+          "tolleranza": 0.5,
+          "unita": "%",
+          "spiegazione": "η = 1250 / 5000 = 0,25, cioè 25%.",
+          "passaggi": [
+            "η = energia utile / energia assorbita.",
+            "η = 1250 / 5000 = 0,25.",
+            "In percentuale: 0,25 · 100 = 25%."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "termodinamica",
+      "nome": "Termodinamica",
+      "livello": "Triennio",
+      "descr": "Calore specifico, temperatura assoluta, lavoro dei gas, cambiamenti di stato, macchine termiche.",
+      "esercizi": [
+        {
+          "id": "ter-1",
+          "tipo": "numero",
+          "domanda": "Quanto calore serve per scaldare 1,0 kg di acqua da 20 °C a 30 °C (c = 4186 J/(kg·K))? Rispondi in kJ.",
+          "risposta": 41.86,
+          "tolleranza": 0.2,
+          "unita": "kJ",
+          "spiegazione": "Q = m c ΔT = 1,0 · 4186 · 10 = 41860 J, cioè 41,86 kJ.",
+          "passaggi": [
+            "Q = m · c · ΔT.",
+            "ΔT = 30 − 20 = 10 K (la variazione è uguale in kelvin e in gradi Celsius).",
+            "Q = 1,0 · 4186 · 10 = 41860 J = 41,86 kJ."
+          ]
+        },
+        {
+          "id": "ter-2",
+          "tipo": "numero",
+          "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa passando da 2,0 L a 4,0 L. Quanto lavoro compie?",
+          "risposta": 200,
+          "tolleranza": 1,
+          "unita": "J",
+          "spiegazione": "A pressione costante L = p ΔV = 1,0×10⁵ · 2,0×10⁻³ = 200 J.",
+          "passaggi": [
+            "ΔV = 4,0 − 2,0 = 2,0 L = 2,0×10⁻³ m³.",
+            "L = p · ΔV.",
+            "L = 1,0×10⁵ · 2,0×10⁻³ = 200 J."
+          ]
+        },
+        {
+          "id": "ter-3",
+          "tipo": "numero",
+          "domanda": "Quanti kelvin sono 27 °C?",
+          "risposta": 300,
+          "tolleranza": 0.5,
+          "unita": "K",
+          "spiegazione": "T(K) = t(°C) + 273,15, quindi 27 + 273,15 ≈ 300 K. Nel calcolo si usa spesso 273.",
+          "passaggi": [
+            "La temperatura assoluta si ottiene sommando 273,15 alla temperatura Celsius.",
+            "T = 27 + 273,15.",
+            "T ≈ 300 K, un valore vicino a quello usato nelle formule dei gas."
+          ]
+        },
+        {
+          "id": "ter-4",
+          "tipo": "numero",
+          "domanda": "Quanto calore serve per fondere 2,0 kg di ghiaccio a 0 °C (calore latente di fusione 3,34×10⁵ J/kg)? Rispondi in kJ.",
+          "risposta": 668,
+          "tolleranza": 1,
+          "unita": "kJ",
+          "spiegazione": "Durante la fusione la temperatura non cambia: Q = m λ = 2,0 · 3,34×10⁵ = 6,68×10⁵ J = 668 kJ.",
+          "passaggi": [
+            "Nei cambiamenti di stato la temperatura resta costante e il calore serve a rompere i legami.",
+            "Q = m · λ.",
+            "Q = 2,0 · 3,34×10⁵ = 6,68×10⁵ J = 668 kJ."
+          ]
+        },
+        {
+          "id": "ter-5",
+          "tipo": "numero",
+          "domanda": "Una macchina di Carnot lavora fra 500 K e 300 K. Qual è il suo rendimento in percentuale?",
+          "risposta": 40,
+          "tolleranza": 0.5,
+          "unita": "%",
+          "spiegazione": "η = 1 − T_fredda / T_calda = 1 − 300/500 = 0,40, cioè 40%.",
+          "passaggi": [
+            "Per una macchina di Carnot: η = 1 − T₂ / T₁, con le temperature in kelvin.",
+            "η = 1 − 300 / 500 = 1 − 0,60.",
+            "η = 0,40 = 40%."
+          ]
+        },
+        {
+          "id": "ter-6",
+          "tipo": "scelta",
+          "domanda": "Per il primo principio della termodinamica, la variazione di energia interna di un gas è:",
+          "opzioni": [
+            "La somma di calore assorbito e lavoro compiuto dal gas",
+            "La differenza fra calore assorbito e lavoro compiuto dal gas",
+            "Sempre uguale a zero",
+            "Il prodotto di pressione e volume"
+          ],
+          "risposta": 1,
+          "spiegazione": "ΔU = Q − L: il calore assorbito aumenta l'energia interna, il lavoro compiuto dal gas la fa diminuire.",
+          "passaggi": [
+            "Il primo principio è la conservazione dell'energia applicata ai gas.",
+            "ΔU = Q − L, dove L è il lavoro fatto dal sistema.",
+            "Se il gas compie lavoro senza ricevere calore, la sua energia interna diminuisce e si raffredda."
+          ]
+        },
+        {
+          "id": "ter-7",
+          "tipo": "scelta",
+          "domanda": "Che cosa dice il secondo principio della termodinamica sul rendimento di una macchina termica?",
+          "opzioni": [
+            "Può essere uguale a 1 se la macchina è perfetta",
+            "È sempre minore di 1: una parte del calore deve essere ceduta alla sorgente fredda",
+            "Dipende solo dalla potenza del motore",
+            "Può superare 1 se il combustibile è buono"
+          ],
+          "risposta": 1,
+          "spiegazione": "Nessuna macchina che lavora fra due sorgenti può convertire tutto il calore in lavoro: una parte va sempre ceduta alla sorgente fredda, quindi il rendimento è minore di 1.",
+          "passaggi": [
+            "Il rendimento è η = L / Q_assorbito.",
+            "Il secondo principio impedisce che tutto Q diventi lavoro in un ciclo.",
+            "Il massimo teorico è quello di Carnot, sempre minore di 1 con temperature finite."
+          ]
+        },
+        {
+          "id": "ter-8",
+          "tipo": "numero",
+          "domanda": "Mescoli 1,0 kg di acqua a 80 °C con 1,0 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
+          "risposta": 50,
+          "tolleranza": 0.5,
+          "unita": "°C",
+          "spiegazione": "Con masse uguali e stesso calore specifico la temperatura finale è la media: (80 + 20) : 2 = 50 °C.",
+          "passaggi": [
+            "Il calore ceduto dall'acqua calda è uguale a quello assorbito dall'acqua fredda.",
+            "m c (80 − T) = m c (T − 20), quindi 80 − T = T − 20.",
+            "2T = 100, T = 50 °C."
+          ]
+        },
+        {
+          "id": "ter-9",
+          "tipo": "numero",
+          "domanda": "Quanto calore serve per scaldare 2,0 kg di acqua di 25 °C (c = 4186 J/(kg·K))? Rispondi in kJ.",
+          "risposta": 209.3,
+          "tolleranza": 1,
+          "unita": "kJ",
+          "spiegazione": "Q = m c ΔT = 2,0 · 4186 · 25 = 209300 J ≈ 209 kJ.",
+          "passaggi": [
+            "Q = m · c · ΔT.",
+            "Q = 2,0 · 4186 · 25.",
+            "Q = 209300 J = 209,3 kJ."
+          ]
+        },
+        {
+          "id": "ter-10",
+          "tipo": "numero",
+          "domanda": "Un kg di metallo assorbe 8400 J e si scalda di 10 K. Quanto vale il suo calore specifico?",
+          "risposta": 840,
+          "tolleranza": 5,
+          "unita": "J/(kg·K)",
+          "spiegazione": "c = Q / (m ΔT) = 8400 / (1,0 · 10) = 840 J/(kg·K).",
+          "passaggi": [
+            "Da Q = m c ΔT ricavo c = Q / (m ΔT).",
+            "c = 8400 / (1,0 · 10).",
+            "c = 840 J/(kg·K), un valore vicino a quello dell'alluminio."
+          ]
+        },
+        {
+          "id": "ter-11",
+          "tipo": "numero",
+          "domanda": "Un gas si espande a pressione costante di 2,0×10⁵ Pa, passando da 1,0 L a 4,0 L. Quanto lavoro compie?",
+          "risposta": 600,
+          "tolleranza": 2,
+          "unita": "J",
+          "spiegazione": "ΔV = 3,0 L = 3,0×10⁻³ m³, quindi L = p ΔV = 2,0×10⁵ · 3,0×10⁻³ = 600 J.",
+          "passaggi": [
+            "ΔV = 4,0 − 1,0 = 3,0 L = 3,0×10⁻³ m³.",
+            "L = p · ΔV.",
+            "L = 2,0×10⁵ · 3,0×10⁻³ = 600 J."
+          ]
+        },
+        {
+          "id": "ter-12",
+          "tipo": "numero",
+          "domanda": "A quanti gradi Celsius corrispondono 300 K?",
+          "risposta": 26.85,
+          "tolleranza": 0.5,
+          "unita": "°C",
+          "spiegazione": "t = T − 273,15 = 300 − 273,15 ≈ 27 °C.",
+          "passaggi": [
+            "La relazione è T(K) = t(°C) + 273,15.",
+            "Ricavo t = T − 273,15.",
+            "t = 300 − 273,15 = 26,85 °C, cioè circa 27 °C."
+          ]
+        },
+        {
+          "id": "ter-13",
+          "tipo": "numero",
+          "domanda": "Una macchina termica assorbe 800 J e produce 240 J di lavoro. Qual è il suo rendimento in percentuale?",
+          "risposta": 30,
+          "tolleranza": 0.5,
+          "unita": "%",
+          "spiegazione": "η = L / Q assorbito = 240 / 800 = 0,30, cioè 30%.",
+          "passaggi": [
+            "Il rendimento è il rapporto fra lavoro prodotto e calore assorbito.",
+            "η = 240 / 800 = 0,30.",
+            "In percentuale: 0,30 · 100 = 30%; il resto del calore viene ceduto alla sorgente fredda."
+          ]
+        },
+        {
+          "id": "ter-14",
+          "tipo": "scelta",
+          "domanda": "Mentre il ghiaccio fonde a 0 °C, che cosa succede alla temperatura?",
+          "opzioni": [
+            "Resta a 0 °C finché non è fuso tutto il ghiaccio",
+            "Sale lentamente fino a 100 °C",
+            "Scende sotto zero",
+            "Oscilla fra 0 °C e 4 °C"
+          ],
+          "risposta": 0,
+          "spiegazione": "Durante un cambiamento di stato la temperatura resta costante: il calore assorbito serve a rompere i legami fra le molecole, non a scaldare.",
+          "passaggi": [
+            "Il calore latente di fusione è l'energia che serve per passare da solido a liquido.",
+            "Finché c'è ghiaccio che fonde, la temperatura resta quella di fusione.",
+            "Solo quando tutto è liquido il calore fa di nuovo salire la temperatura."
+          ]
+        },
+        {
+          "id": "ter-15",
+          "tipo": "scelta",
+          "domanda": "In che modo il calore del Sole arriva sulla Terra attraverso lo spazio vuoto?",
+          "opzioni": [
+            "Per irraggiamento",
+            "Per conduzione",
+            "Per convezione",
+            "Per evaporazione"
+          ],
+          "risposta": 0,
+          "spiegazione": "Conduzione e convezione hanno bisogno di materia; l'irraggiamento è l'unico meccanismo che funziona nel vuoto, tramite onde elettromagnetiche.",
+          "passaggi": [
+            "La conduzione trasmette calore per contatto fra particelle.",
+            "La convezione trasporta calore con il movimento di un fluido.",
+            "Nel vuoto non c'è materia: resta l'irraggiamento, che non ne ha bisogno."
+          ]
+        },
+        {
+          "id": "ter-16",
+          "tipo": "numero",
+          "domanda": "Mescoli 2,0 kg di acqua a 80 °C con 1,0 kg di acqua a 20 °C. Qual è la temperatura di equilibrio, senza dispersioni?",
+          "risposta": 60,
+          "tolleranza": 0.5,
+          "unita": "°C",
+          "spiegazione": "Il calore ceduto uguaglia quello assorbito: 2,0 (80 − T) = 1,0 (T − 20), da cui T = 60 °C.",
+          "passaggi": [
+            "Il calore ceduto dall'acqua calda è uguale a quello assorbito dall'acqua fredda.",
+            "2,0 · c · (80 − T) = 1,0 · c · (T − 20), il calore specifico si semplifica.",
+            "160 − 2T = T − 20, quindi 3T = 180 e T = 60 °C."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elettricita",
+      "nome": "Elettricità e circuiti",
+      "livello": "Triennio",
+      "descr": "Legge di Coulomb, campo e potenziale, capacità, legge di Ohm, serie e parallelo, potenza.",
+      "esercizi": [
+        {
+          "id": "ele-1",
+          "tipo": "numero",
+          "domanda": "Due cariche di 2,0 μC si trovano a 10 cm di distanza. Quanto vale la forza di Coulomb fra loro (k = 9,0×10⁹ N·m²/C²)?",
+          "risposta": 3.6,
+          "tolleranza": 0.05,
+          "unita": "N",
+          "spiegazione": "F = k q₁ q₂ / r² = 9,0×10⁹ · (2,0×10⁻⁶)² / (0,10)² = 3,6 N.",
+          "passaggi": [
+            "Porta le cariche in coulomb: 2,0 μC = 2,0×10⁻⁶ C, e la distanza in metri: 10 cm = 0,10 m.",
+            "F = 9,0×10⁹ · (2,0×10⁻⁶ · 2,0×10⁻⁶) / (0,10)².",
+            "F = 9,0×10⁹ · 4,0×10⁻¹² / 0,010 = 3,6 N."
+          ]
+        },
+        {
+          "id": "ele-2",
+          "tipo": "numero",
+          "domanda": "Quanto vale il campo elettrico a 30 cm da una carica puntiforme di 1,0 μC (k = 9,0×10⁹ N·m²/C²)? Rispondi in kN/C.",
+          "risposta": 100,
+          "tolleranza": 0.5,
+          "unita": "kN/C",
+          "spiegazione": "E = k q / r² = 9,0×10⁹ · 1,0×10⁻⁶ / 0,090 = 1,0×10⁵ N/C = 100 kN/C.",
+          "passaggi": [
+            "E = k q / r², con r = 0,30 m.",
+            "r² = 0,090 m².",
+            "E = 9,0×10⁹ · 1,0×10⁻⁶ / 0,090 = 1,0×10⁵ N/C = 100 kN/C."
+          ]
+        },
+        {
+          "id": "ele-3",
+          "tipo": "numero",
+          "domanda": "Per spostare una carica di 2,0 C fra due punti si compie un lavoro di 6,0 J. Quanto vale la differenza di potenziale fra i due punti?",
+          "risposta": 3,
+          "tolleranza": 0.05,
+          "unita": "V",
+          "spiegazione": "ΔV = L / q = 6,0 : 2,0 = 3 V.",
+          "passaggi": [
+            "Il lavoro per spostare una carica è L = q · ΔV.",
+            "Ricavo ΔV = L / q.",
+            "ΔV = 6,0 : 2,0 = 3 V, cioè 3 joule per coulomb."
+          ]
+        },
+        {
+          "id": "ele-4",
+          "tipo": "numero",
+          "domanda": "Un condensatore ha una carica di 6,0 μC quando la tensione ai suoi capi è 3,0 V. Quanto vale la sua capacità?",
+          "risposta": 2,
+          "tolleranza": 0.05,
+          "unita": "μF",
+          "spiegazione": "C = Q / V = 6,0×10⁻⁶ / 3,0 = 2,0×10⁻⁶ F = 2,0 μF.",
+          "passaggi": [
+            "La capacità è la carica accumulata per ogni volt: C = Q / V.",
+            "C = 6,0×10⁻⁶ : 3,0.",
+            "C = 2,0×10⁻⁶ F = 2,0 μF."
+          ]
+        },
+        {
+          "id": "ele-5",
+          "tipo": "numero",
+          "domanda": "Ai capi di una resistenza di 4,0 Ω c'è una tensione di 12 V. Quanta corrente la attraversa?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "unita": "A",
+          "spiegazione": "Legge di Ohm: I = V / R = 12 : 4,0 = 3 A.",
+          "passaggi": [
+            "V = R · I.",
+            "Ricavo I = V / R.",
+            "I = 12 : 4,0 = 3 A."
+          ]
+        },
+        {
+          "id": "ele-6",
+          "tipo": "numero",
+          "domanda": "Due resistenze da 6,0 Ω sono collegate in parallelo. Quanto vale la resistenza equivalente?",
+          "risposta": 3,
+          "tolleranza": 0.01,
+          "unita": "Ω",
+          "spiegazione": "Due resistenze uguali in parallelo valgono la metà: 6,0 : 2 = 3,0 Ω. Con la formula: 1/R = 1/6 + 1/6 = 1/3.",
+          "passaggi": [
+            "In parallelo: 1/R = 1/R₁ + 1/R₂.",
+            "1/R = 1/6,0 + 1/6,0 = 2/6,0 = 1/3,0.",
+            "R = 3,0 Ω, minore di ciascuna delle due resistenze."
+          ]
+        },
+        {
+          "id": "ele-7",
+          "tipo": "numero",
+          "domanda": "Una resistenza di 6,0 Ω è collegata a una tensione di 12 V. Quanta potenza dissipa?",
+          "risposta": 24,
+          "tolleranza": 0.1,
+          "unita": "W",
+          "spiegazione": "P = V² / R = 144 / 6,0 = 24 W (oppure I = 2 A e P = V I = 24 W).",
+          "passaggi": [
+            "Prima la corrente: I = V / R = 12 : 6,0 = 2 A.",
+            "P = V · I = 12 · 2 = 24 W.",
+            "Con la formula diretta: P = V² / R = 144 / 6,0 = 24 W."
+          ]
+        },
+        {
+          "id": "ele-8",
+          "tipo": "scelta",
+          "domanda": "In un circuito in serie, l'intensità di corrente:",
+          "opzioni": [
+            "È la stessa in tutti i punti del circuito",
+            "Si divide fra i componenti",
+            "È maggiore nel componente con resistenza minore",
+            "È nulla nei componenti con resistenza maggiore"
+          ],
+          "risposta": 0,
+          "spiegazione": "In serie c'è un unico percorso, quindi la stessa corrente attraversa tutti i componenti; a cambiare sono le tensioni, proporzionali alle resistenze.",
+          "passaggi": [
+            "La corrente è il passaggio di carica in un conduttore: non si accumula né si consuma.",
+            "Nel collegamento in serie il percorso è uno solo.",
+            "La corrente è uguale ovunque; la tensione invece si ripartisce fra i componenti."
+          ]
+        },
+        {
+          "id": "ele-9",
+          "tipo": "numero",
+          "domanda": "Una resistenza di 5,0 Ω è attraversata da una corrente di 3,0 A. Quanto vale la tensione ai suoi capi?",
+          "risposta": 15,
+          "tolleranza": 0.1,
+          "unita": "V",
+          "spiegazione": "Legge di Ohm: V = R I = 5,0 · 3,0 = 15 V.",
+          "passaggi": [
+            "La legge di Ohm è V = R · I.",
+            "V = 5,0 · 3,0.",
+            "V = 15 V."
+          ]
+        },
+        {
+          "id": "ele-10",
+          "tipo": "numero",
+          "domanda": "Due resistenze da 3,0 Ω e 6,0 Ω sono collegate in serie. Quanto vale la resistenza equivalente?",
+          "risposta": 9,
+          "tolleranza": 0.05,
+          "unita": "Ω",
+          "spiegazione": "In serie le resistenze si sommano: 3,0 + 6,0 = 9,0 Ω.",
+          "passaggi": [
+            "In serie la corrente attraversa un componente dopo l'altro.",
+            "La resistenza equivalente è la somma: R = R₁ + R₂.",
+            "R = 3,0 + 6,0 = 9,0 Ω."
+          ]
+        },
+        {
+          "id": "ele-11",
+          "tipo": "numero",
+          "domanda": "Una corrente di 2,0 A scorre in un filo per 30 s. Quanta carica lo attraversa?",
+          "risposta": 60,
+          "tolleranza": 0.5,
+          "unita": "C",
+          "spiegazione": "Q = I t = 2,0 · 30 = 60 C.",
+          "passaggi": [
+            "La corrente è carica che passa nell'unità di tempo: I = Q / t.",
+            "Ricavo Q = I · t.",
+            "Q = 2,0 · 30 = 60 C."
+          ]
+        },
+        {
+          "id": "ele-12",
+          "tipo": "numero",
+          "domanda": "Una lampada da 60 W resta accesa per 2,0 h. Quanta energia consuma in kWh?",
+          "risposta": 0.12,
+          "tolleranza": 0.01,
+          "unita": "kWh",
+          "spiegazione": "E = P t = 0,060 kW · 2,0 h = 0,12 kWh.",
+          "passaggi": [
+            "Il chilowattora si ottiene moltiplicando i kilowatt per le ore.",
+            "P = 60 W = 0,060 kW.",
+            "E = 0,060 · 2,0 = 0,12 kWh."
+          ]
+        },
+        {
+          "id": "ele-13",
+          "tipo": "scelta",
+          "domanda": "Raddoppi la distanza fra due cariche puntiformi. Che cosa succede alla forza di Coulomb?",
+          "opzioni": [
+            "Diventa un quarto",
+            "Raddoppia",
+            "Diventa la metà",
+            "Resta uguale"
+          ],
+          "risposta": 0,
+          "spiegazione": "La forza va come 1/r²: se r raddoppia, r² diventa quattro volte più grande e la forza diventa un quarto.",
+          "passaggi": [
+            "F = k q₁ q₂ / r².",
+            "La distanza compare al quadrato al denominatore.",
+            "Raddoppiando r, il denominatore quadruplica: F diventa F/4."
+          ]
+        },
+        {
+          "id": "ele-14",
+          "tipo": "numero",
+          "domanda": "Due condensatori da 3,0 μF e 2,0 μF sono collegati in parallelo. Quanto vale la capacità equivalente?",
+          "risposta": 5,
+          "tolleranza": 0.05,
+          "unita": "μF",
+          "spiegazione": "In parallelo le capacità si sommano: 3,0 + 2,0 = 5,0 μF.",
+          "passaggi": [
+            "In parallelo i due condensatori hanno la stessa tensione.",
+            "Le cariche si sommano, quindi anche le capacità: C = C₁ + C₂.",
+            "C = 3,0 + 2,0 = 5,0 μF."
+          ]
+        },
+        {
+          "id": "ele-15",
+          "tipo": "numero",
+          "domanda": "Un ferro da stiro da 46 Ω è collegato alla rete a 230 V. Quanta corrente assorbe?",
+          "risposta": 5,
+          "tolleranza": 0.05,
+          "unita": "A",
+          "spiegazione": "I = V / R = 230 : 46 = 5,0 A.",
+          "passaggi": [
+            "Dalla legge di Ohm V = R I ricavo I = V / R.",
+            "I = 230 : 46.",
+            "I = 5,0 A."
+          ]
+        },
+        {
+          "id": "ele-16",
+          "tipo": "scelta",
+          "domanda": "Le prese di casa sono collegate in parallelo. Perché?",
+          "opzioni": [
+            "Perché ogni apparecchio riceve la stessa tensione e può essere acceso da solo",
+            "Perché così la corrente si divide e ogni presa ne riceve meno",
+            "Perché in serie le prese sarebbero troppo grandi",
+            "Perché in parallelo la tensione aumenta"
+          ],
+          "risposta": 0,
+          "spiegazione": "In parallelo ogni utilizzatore ha ai capi la stessa tensione di rete e il suo interruttore funziona da solo; in serie, spegnendo uno si spegnerebbero tutti.",
+          "passaggi": [
+            "In un collegamento in serie il percorso è unico: se si apre un punto, la corrente si interrompe ovunque.",
+            "In parallelo ogni ramo è indipendente e ha la stessa tensione.",
+            "Per questo le prese di casa sono in parallelo e ognuna eroga 230 V."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onde",
+      "nome": "Onde e suono",
+      "livello": "Triennio",
+      "descr": "Lunghezza d'onda, frequenza, periodo, velocità del suono, echi e propagazione.",
+      "esercizi": [
+        {
+          "id": "ond-1",
+          "tipo": "numero",
+          "domanda": "Un'onda ha lunghezza d'onda 2,0 m e frequenza 3,0 Hz. Quanto vale la sua velocità?",
+          "risposta": 6,
+          "tolleranza": 0.01,
+          "unita": "m/s",
+          "spiegazione": "v = λ f = 2,0 · 3,0 = 6,0 m/s.",
+          "passaggi": [
+            "In un periodo l'onda avanza di una lunghezza d'onda: v = λ / T.",
+            "Poiché f = 1/T, si usa v = λ · f.",
+            "v = 2,0 · 3,0 = 6,0 m/s."
+          ]
+        },
+        {
+          "id": "ond-2",
+          "tipo": "numero",
+          "domanda": "Un'onda ha frequenza 50 Hz. Quanto vale il suo periodo?",
+          "risposta": 0.02,
+          "tolleranza": 0.0005,
+          "unita": "s",
+          "spiegazione": "T = 1 / f = 1 / 50 = 0,02 s.",
+          "passaggi": [
+            "Periodo e frequenza sono inversi: T = 1 / f.",
+            "T = 1 / 50.",
+            "T = 0,02 s, cioè 20 millisecondi."
+          ]
+        },
+        {
+          "id": "ond-3",
+          "tipo": "numero",
+          "domanda": "Il suono viaggia a 340 m/s con frequenza 170 Hz. Quanto vale la lunghezza d'onda?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "unita": "m",
+          "spiegazione": "λ = v / f = 340 / 170 = 2,0 m.",
+          "passaggi": [
+            "Da v = λ f si ricava λ = v / f.",
+            "λ = 340 / 170.",
+            "λ = 2,0 m."
+          ]
+        },
+        {
+          "id": "ond-4",
+          "tipo": "numero",
+          "domanda": "Quanto tempo impiega il suono a percorrere 680 m nell'aria (v = 340 m/s)?",
+          "risposta": 2,
+          "tolleranza": 0.01,
+          "unita": "s",
+          "spiegazione": "t = s / v = 680 / 340 = 2,0 s.",
+          "passaggi": [
+            "A velocità costante t = s / v.",
+            "t = 680 / 340.",
+            "t = 2,0 s: per questo un tuono lontano arriva dopo il lampo."
+          ]
+        },
+        {
+          "id": "ond-5",
+          "tipo": "numero",
+          "domanda": "Un'onda ha periodo 0,25 s. Quanto vale la sua frequenza?",
+          "risposta": 4,
+          "tolleranza": 0.01,
+          "unita": "Hz",
+          "spiegazione": "f = 1 / T = 1 / 0,25 = 4 Hz.",
+          "passaggi": [
+            "La frequenza è il numero di oscillazioni in un secondo: f = 1 / T.",
+            "f = 1 / 0,25.",
+            "f = 4 Hz."
+          ]
+        },
+        {
+          "id": "ond-6",
+          "tipo": "numero",
+          "domanda": "Lanci un grido verso una parete e senti l'eco dopo 1,2 s (v = 340 m/s). A che distanza si trova la parete?",
+          "risposta": 204,
+          "tolleranza": 1,
+          "unita": "m",
+          "spiegazione": "Il suono fa andata e ritorno: 340 · 1,2 = 408 m è il percorso totale, quindi la parete è a 204 m.",
+          "passaggi": [
+            "Il tempo misurato comprende andata e ritorno.",
+            "Spazio totale: s = v · t = 340 · 1,2 = 408 m.",
+            "Distanza della parete: 408 : 2 = 204 m."
+          ]
+        },
+        {
+          "id": "ond-7",
+          "tipo": "scelta",
+          "domanda": "Perché il suono non si propaga nel vuoto?",
+          "opzioni": [
+            "Perché nel vuoto non ci sono particelle che possano vibrare",
+            "Perché nel vuoto la gravità è troppo bassa",
+            "Perché la luce lo disturba",
+            "Perché la frequenza diventa zero"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il suono è un'onda meccanica: ha bisogno di un mezzo materiale che vibri. Nel vuoto non c'è nulla da mettere in oscillazione.",
+          "passaggi": [
+            "Le onde si dividono in meccaniche ed elettromagnetiche.",
+            "Il suono è meccanico: si trasmette per compressioni e rarefazioni del mezzo.",
+            "Nel vuoto manca il mezzo, quindi non c'è propagazione; la luce, che è elettromagnetica, passa."
+          ]
+        },
+        {
+          "id": "ond-8",
+          "tipo": "scelta",
+          "domanda": "In un'onda longitudinale le particelle del mezzo:",
+          "opzioni": [
+            "Oscillano perpendicolarmente alla direzione di propagazione",
+            "Oscillano nella stessa direzione della propagazione",
+            "Restano ferme e si sposta solo l'energia",
+            "Si spostano insieme all'onda per tutta la sua lunghezza"
+          ],
+          "risposta": 1,
+          "spiegazione": "Nelle onde longitudinali, come il suono, la vibrazione è parallela alla direzione in cui viaggia l'onda; in quelle trasversali, come la luce, è perpendicolare.",
+          "passaggi": [
+            "La classificazione dipende dalla direzione dell'oscillazione rispetto alla propagazione.",
+            "Longitudinale: compressioni e rarefazioni lungo la direzione del moto.",
+            "Trasversale: la corda di una chitarra, con oscillazione perpendicolare."
+          ]
+        },
+        {
+          "id": "ond-9",
+          "tipo": "numero",
+          "domanda": "Un'onda sonora ha lunghezza d'onda 0,50 m e frequenza 680 Hz. Quanto vale la sua velocità?",
+          "risposta": 340,
+          "tolleranza": 1,
+          "unita": "m/s",
+          "spiegazione": "v = λ f = 0,50 · 680 = 340 m/s.",
+          "passaggi": [
+            "La relazione fondamentale è v = λ · f.",
+            "v = 0,50 · 680.",
+            "v = 340 m/s, la velocità del suono nell'aria a temperatura ambiente."
+          ]
+        },
+        {
+          "id": "ond-10",
+          "tipo": "numero",
+          "domanda": "Un suono viaggia a 340 m/s con lunghezza d'onda 0,25 m. Quanto vale la sua frequenza?",
+          "risposta": 1360,
+          "tolleranza": 5,
+          "unita": "Hz",
+          "spiegazione": "f = v / λ = 340 : 0,25 = 1360 Hz.",
+          "passaggi": [
+            "Da v = λ f ricavo f = v / λ.",
+            "f = 340 : 0,25.",
+            "f = 1360 Hz, un suono acuto ma ancora udibile."
+          ]
+        },
+        {
+          "id": "ond-11",
+          "tipo": "numero",
+          "domanda": "Vedi un lampo e senti il tuono 3,0 s dopo (v = 340 m/s). A che distanza è caduto il fulmine?",
+          "risposta": 1020,
+          "tolleranza": 20,
+          "unita": "m",
+          "spiegazione": "La luce arriva quasi subito, il suono viaggia: s = v t = 340 · 3,0 = 1020 m.",
+          "passaggi": [
+            "La luce percorre 300 000 km/s, quindi il lampo arriva praticamente all'istante.",
+            "Il ritardo è tutto del suono: s = v · t.",
+            "s = 340 · 3,0 ≈ 1,0 km."
+          ]
+        },
+        {
+          "id": "ond-12",
+          "tipo": "scelta",
+          "domanda": "Come si chiamano i suoni con frequenza superiore a 20 000 Hz?",
+          "opzioni": [
+            "Ultrasuoni",
+            "Infrasoni",
+            "Onde radio",
+            "Armoniche"
+          ],
+          "risposta": 0,
+          "spiegazione": "Sopra i 20 000 Hz il suono è un ultrasuono e non è udibile dall'orecchio umano; sotto i 20 Hz si parla di infrasuoni.",
+          "passaggi": [
+            "L'orecchio umano sente circa da 20 Hz a 20 000 Hz.",
+            "Oltre il limite superiore si hanno gli ultrasuoni, usati per esempio nell'ecografia.",
+            "Sotto i 20 Hz ci sono gli infrasuoni, come alcuni rumori di terremoti."
+          ]
+        },
+        {
+          "id": "ond-13",
+          "tipo": "numero",
+          "domanda": "Un sonar emette un impulso in acqua (v = 1500 m/s) e riceve l'eco dopo 0,80 s. A che distanza si trova l'ostacolo?",
+          "risposta": 600,
+          "tolleranza": 10,
+          "unita": "m",
+          "spiegazione": "Il suono fa andata e ritorno: 1500 · 0,80 = 1200 m, quindi l'ostacolo è a 600 m.",
+          "passaggi": [
+            "Il tempo misurato comprende andata e ritorno.",
+            "Spazio totale: s = 1500 · 0,80 = 1200 m.",
+            "Distanza dell'ostacolo: 1200 : 2 = 600 m."
+          ]
+        },
+        {
+          "id": "ond-14",
+          "tipo": "scelta",
+          "domanda": "Aumentando l'ampiezza di un'onda sonora, che cosa cambia per chi ascolta?",
+          "opzioni": [
+            "Il volume, cioè l'intensità del suono",
+            "L'altezza, cioè la nota",
+            "La velocità del suono",
+            "Il timbro dello strumento"
+          ],
+          "risposta": 0,
+          "spiegazione": "L'ampiezza misura quanta energia porta l'onda: più ampiezza significa più intensità, quindi un suono più forte. L'altezza dipende invece dalla frequenza.",
+          "passaggi": [
+            "L'ampiezza è lo scostamento massimo delle particelle dalla posizione di riposo.",
+            "A maggiore ampiezza corrisponde maggiore energia trasportata e maggiore intensità.",
+            "L'altezza della nota dipende dalla frequenza, non dall'ampiezza."
+          ]
+        },
+        {
+          "id": "ond-15",
+          "tipo": "numero",
+          "domanda": "Quanto vale la lunghezza d'onda del la a 440 Hz nell'aria (v = 340 m/s)?",
+          "risposta": 0.77,
+          "tolleranza": 0.02,
+          "unita": "m",
+          "spiegazione": "λ = v / f = 340 : 440 ≈ 0,77 m.",
+          "passaggi": [
+            "Da v = λ f ricavo λ = v / f.",
+            "λ = 340 : 440 ≈ 0,7727.",
+            "λ ≈ 0,77 m, cioè circa 77 cm."
+          ]
+        },
+        {
+          "id": "ond-16",
+          "tipo": "scelta",
+          "domanda": "Un suono passa dall'aria all'acqua. Che cosa succede alla sua frequenza e alla sua velocità?",
+          "opzioni": [
+            "La frequenza resta la stessa, la velocità aumenta",
+            "Aumentano entrambe",
+            "La frequenza aumenta, la velocità resta uguale",
+            "Diminuiscono entrambe"
+          ],
+          "risposta": 0,
+          "spiegazione": "La frequenza è fissata dalla sorgente e non cambia mai passando da un mezzo all'altro; la velocità invece dipende dal mezzo e nell'acqua è circa quattro volte maggiore.",
+          "passaggi": [
+            "La sorgente produce un certo numero di oscillazioni al secondo: quella frequenza non cambia.",
+            "La velocità del suono dipende dal mezzo: in acqua è circa 1500 m/s contro 340 m/s nell'aria.",
+            "Poiché v = λ f con f costante, è la lunghezza d'onda ad aumentare."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ottica",
+      "nome": "Ottica",
+      "livello": "Triennio",
+      "descr": "Riflessione, rifrazione, lenti e specchi, dispersione, velocità della luce.",
+      "esercizi": [
+        {
+          "id": "ott-1",
+          "tipo": "numero",
+          "domanda": "Un raggio di luce colpisce uno specchio piano con un angolo di incidenza di 35°. Quanto vale l'angolo di riflessione?",
+          "risposta": 35,
+          "tolleranza": 0.5,
+          "unita": "°",
+          "spiegazione": "La legge della riflessione dice che l'angolo di riflessione è uguale a quello di incidenza: 35°.",
+          "passaggi": [
+            "Gli angoli si misurano rispetto alla perpendicolare allo specchio, la normale.",
+            "Per la legge della riflessione i = r.",
+            "Anche il raggio riflesso esce a 35°."
+          ]
+        },
+        {
+          "id": "ott-2",
+          "tipo": "numero",
+          "domanda": "In un mezzo la luce viaggia a 2,0×10⁸ m/s. Quanto vale l'indice di rifrazione del mezzo (c = 3,0×10⁸ m/s)?",
+          "risposta": 1.5,
+          "tolleranza": 0.02,
+          "unita": "",
+          "spiegazione": "n = c / v = 3,0×10⁸ / 2,0×10⁸ = 1,5, come il vetro.",
+          "passaggi": [
+            "L'indice di rifrazione è il rapporto fra la velocità della luce nel vuoto e quella nel mezzo.",
+            "n = c / v.",
+            "n = 3,0×10⁸ / 2,0×10⁸ = 1,5: è un numero puro."
+          ]
+        },
+        {
+          "id": "ott-3",
+          "tipo": "numero",
+          "domanda": "Un oggetto è a 30 cm da una lente convergente con distanza focale 10 cm. A che distanza si forma l'immagine?",
+          "risposta": 15,
+          "tolleranza": 0.5,
+          "unita": "cm",
+          "spiegazione": "1/f = 1/p + 1/q dà 1/q = 1/10 − 1/30 = 2/30, quindi q = 15 cm.",
+          "passaggi": [
+            "Uso l'equazione dei punti coniugati: 1/f = 1/p + 1/q.",
+            "1/q = 1/10 − 1/30 = (3 − 1)/30 = 2/30.",
+            "q = 30/2 = 15 cm, dalla parte opposta alla lente."
+          ]
+        },
+        {
+          "id": "ott-4",
+          "tipo": "numero",
+          "domanda": "Con la lente dell'esercizio precedente l'oggetto è a 30 cm e l'immagine a 15 cm. Quanto vale l'ingrandimento?",
+          "risposta": 0.5,
+          "tolleranza": 0.02,
+          "unita": "",
+          "spiegazione": "G = q / p = 15 / 30 = 0,50: l'immagine è grande la metà dell'oggetto.",
+          "passaggi": [
+            "L'ingrandimento è il rapporto fra altezza dell'immagine e altezza dell'oggetto.",
+            "Con le distanze: G = q / p.",
+            "G = 15 / 30 = 0,50, cioè immagine rimpicciolita a metà."
+          ]
+        },
+        {
+          "id": "ott-5",
+          "tipo": "scelta",
+          "domanda": "Che tipo di immagine dà una lente divergente di un oggetto reale?",
+          "opzioni": [
+            "Virtuale, dritta e rimpicciolita",
+            "Reale, capovolta e più grande",
+            "Reale, dritta e più grande",
+            "Nessuna immagine"
+          ],
+          "risposta": 0,
+          "spiegazione": "Una lente divergente allarga i raggi: i prolungamenti si incontrano davanti alla lente, dove si forma un'immagine virtuale, dritta e più piccola.",
+          "passaggi": [
+            "La lente divergente ha distanza focale negativa nell'equazione dei punti coniugati.",
+            "Il risultato di q è negativo, che indica un'immagine dalla parte dell'oggetto.",
+            "Un'immagine così non si raccoglie su uno schermo: si chiama virtuale."
+          ]
+        },
+        {
+          "id": "ott-6",
+          "tipo": "scelta",
+          "domanda": "Ti guardi in uno specchio piano a 1,0 m di distanza. Dove vedi la tua immagine?",
+          "opzioni": [
+            "A 1,0 m dietro lo specchio: è virtuale, dritta e della stessa dimensione",
+            "A 2,0 m dietro lo specchio: è reale e rimpicciolita",
+            "Sulla superficie dello specchio",
+            "Davanti allo specchio, alla stessa altezza degli occhi"
+          ],
+          "risposta": 0,
+          "spiegazione": "Lo specchio piano forma un'immagine virtuale simmetrica, alla stessa distanza dietro lo specchio e della stessa dimensione.",
+          "passaggi": [
+            "I raggi riflessi sembrano provenire da un punto simmetrico rispetto allo specchio.",
+            "Per questo l'immagine sta 1,0 m dietro lo specchio se tu sei a 1,0 m davanti.",
+            "Essendo virtuale, non può essere raccolta su uno schermo."
+          ]
+        },
+        {
+          "id": "ott-7",
+          "tipo": "numero",
+          "domanda": "Qual è l'angolo limite per la riflessione totale dall'acqua all'aria (n acqua = 1,33, n aria = 1,00)?",
+          "risposta": 48.8,
+          "tolleranza": 1,
+          "unita": "°",
+          "spiegazione": "sin θ = n₂ / n₁ = 1,00 / 1,33 = 0,75, quindi θ = arcsin 0,75 ≈ 49°.",
+          "passaggi": [
+            "L'angolo limite si ha quando il raggio rifratto esce radente alla superficie, cioè a 90°.",
+            "Per la legge di Snell: n₁ sin θ = n₂ sin 90° = n₂.",
+            "sin θ = 1,00 / 1,33 = 0,75, da cui θ ≈ 48,8°."
+          ]
+        },
+        {
+          "id": "ott-8",
+          "tipo": "numero",
+          "domanda": "Uno specchio concavo ha un raggio di curvatura di 40 cm. Quanto vale la sua distanza focale?",
+          "risposta": 20,
+          "tolleranza": 0.5,
+          "unita": "cm",
+          "spiegazione": "Per uno specchio sferico f = R / 2 = 40 : 2 = 20 cm.",
+          "passaggi": [
+            "Il fuoco di uno specchio concavo sta a metà strada fra il vertice e il centro di curvatura.",
+            "f = R / 2.",
+            "f = 40 : 2 = 20 cm."
+          ]
+        },
+        {
+          "id": "ott-9",
+          "tipo": "scelta",
+          "domanda": "Un fascio di luce bianca attraversa un prisma. Perché i colori escono separati?",
+          "opzioni": [
+            "Perché ogni colore ha un indice di rifrazione diverso e devia in modo diverso",
+            "Perché il prisma colora la luce",
+            "Perché i colori hanno velocità uguali ma frequenze diverse",
+            "Perché la luce bianca contiene un solo colore"
+          ],
+          "risposta": 0,
+          "spiegazione": "La dispersione dipende dal fatto che l'indice di rifrazione del vetro cambia con il colore: il rosso devia meno, il viola di più.",
+          "passaggi": [
+            "La luce bianca è la somma dei colori dello spettro.",
+            "L'indice di rifrazione dipende dalla lunghezza d'onda: fenomeno della dispersione.",
+            "Ogni colore esce con un angolo leggermente diverso, così lo spettro si apre a ventaglio."
+          ]
+        },
+        {
+          "id": "ott-10",
+          "tipo": "numero",
+          "domanda": "Un oggetto è a 15 cm da una lente e l'immagine si forma a 45 cm. Quanto vale l'ingrandimento?",
+          "risposta": 3,
+          "tolleranza": 0.05,
+          "unita": "",
+          "spiegazione": "G = q / p = 45 / 15 = 3: l'immagine è tre volte più grande dell'oggetto.",
+          "passaggi": [
+            "L'ingrandimento è G = q / p.",
+            "G = 45 / 15.",
+            "G = 3, immagine ingrandita tre volte."
+          ]
+        },
+        {
+          "id": "ott-11",
+          "tipo": "scelta",
+          "domanda": "Che cosa succede a un fascio di raggi paralleli all'asse che attraversa una lente convergente?",
+          "opzioni": [
+            "Converge nel fuoco dalla parte opposta",
+            "Esce ancora parallelo",
+            "Divergono come da una sorgente nel fuoco davanti alla lente",
+            "Torna indietro"
+          ],
+          "risposta": 0,
+          "spiegazione": "Per definizione il fuoco è il punto in cui si riuniscono i raggi paralleli all'asse dopo la lente convergente, a distanza f.",
+          "passaggi": [
+            "Una lente convergente è più spessa al centro e fa convergere i raggi.",
+            "I raggi paralleli all'asse principale si incontrano tutti nel fuoco.",
+            "La distanza dal centro della lente al fuoco è la distanza focale f."
+          ]
+        },
+        {
+          "id": "ott-12",
+          "tipo": "numero",
+          "domanda": "Quanto tempo impiega la luce del Sole ad arrivare sulla Terra (distanza 1,5×10¹¹ m, c = 3,0×10⁸ m/s)? Rispondi in secondi.",
+          "risposta": 500,
+          "tolleranza": 5,
+          "unita": "s",
+          "spiegazione": "t = s / c = 1,5×10¹¹ / 3,0×10⁸ = 500 s, cioè circa 8 minuti.",
+          "passaggi": [
+            "La luce viaggia a velocità costante c nel vuoto.",
+            "t = s / c.",
+            "t = 1,5×10¹¹ / 3,0×10⁸ = 500 s ≈ 8,3 min."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetismo",
+      "nome": "Magnetismo",
+      "livello": "Triennio",
+      "descr": "Campo magnetico, forza su un filo, flusso, induzione, trasformatore.",
+      "esercizi": [
+        {
+          "id": "mag-1",
+          "tipo": "numero",
+          "domanda": "Un filo rettilineo lungo 0,40 m è percorso da 2,0 A ed è immerso in un campo magnetico di 0,50 T perpendicolare al filo. Quanto vale la forza che subisce?",
+          "risposta": 0.4,
+          "tolleranza": 0.01,
+          "unita": "N",
+          "spiegazione": "F = B I L = 0,50 · 2,0 · 0,40 = 0,40 N.",
+          "passaggi": [
+            "La forza su un filo percorso da corrente è F = B · I · L · sin α.",
+            "Con filo perpendicolare al campo, sin 90° = 1.",
+            "F = 0,50 · 2,0 · 0,40 = 0,40 N."
+          ]
+        },
+        {
+          "id": "mag-2",
+          "tipo": "scelta",
+          "domanda": "Qual è l'unità di misura del campo magnetico nel SI?",
+          "opzioni": [
+            "Tesla (T)",
+            "Weber (Wb)",
+            "Henry (H)",
+            "Coulomb (C)"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il campo magnetico si misura in tesla; il weber misura il flusso magnetico, l'henry l'induttanza.",
+          "passaggi": [
+            "Dalla forza F = B I L si ricava B = F / (I L).",
+            "Le unità sono N / (A · m), che si chiama tesla.",
+            "1 T = 1 N/(A·m); il campo terrestre è circa 5×10⁻⁵ T."
+          ]
+        },
+        {
+          "id": "mag-3",
+          "tipo": "numero",
+          "domanda": "Attraverso una spira il flusso magnetico passa da zero a 0,20 Wb in 0,10 s. Quanto vale la forza elettromotrice indotta?",
+          "risposta": 2,
+          "tolleranza": 0.05,
+          "unita": "V",
+          "spiegazione": "Legge di Faraday: f.e.m. = ΔΦ / Δt = 0,20 : 0,10 = 2,0 V.",
+          "passaggi": [
+            "La legge di Faraday-Neumann dice che la f.e.m. indotta è la variazione di flusso diviso il tempo.",
+            "ΔΦ = 0,20 − 0 = 0,20 Wb.",
+            "f.e.m. = 0,20 : 0,10 = 2,0 V."
+          ]
+        },
+        {
+          "id": "mag-4",
+          "tipo": "scelta",
+          "domanda": "Come sono le linee del campo magnetico attorno a un filo rettilineo percorso da corrente?",
+          "opzioni": [
+            "Circonferenze chiuse intorno al filo, sempre più rade allontanandosi",
+            "Rette parallele al filo",
+            "Rette che partono dal filo come raggi",
+            "Non esiste campo attorno a un filo rettilineo"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il campo forma circonferenze concentriche attorno al filo; l'intensità cala con la distanza secondo B = μ₀ I / (2π r).",
+          "passaggi": [
+            "La regola della mano destra dà il verso delle linee di campo.",
+            "Le linee sono circonferenze centrate sul filo.",
+            "Più ci si allontana, più le linee sono rade: il campo diminuisce."
+          ]
+        },
+        {
+          "id": "mag-5",
+          "tipo": "numero",
+          "domanda": "Un filo di 0,50 m percorso da 5,0 A è perpendicolare a un campo di 0,20 T. Quanto vale la forza su di esso?",
+          "risposta": 0.5,
+          "tolleranza": 0.01,
+          "unita": "N",
+          "spiegazione": "F = B I L = 0,20 · 5,0 · 0,50 = 0,50 N.",
+          "passaggi": [
+            "F = B · I · L, con il filo perpendicolare al campo.",
+            "F = 0,20 · 5,0 · 0,50.",
+            "F = 0,50 N, diretta perpendicolarmente a filo e campo."
+          ]
+        },
+        {
+          "id": "mag-6",
+          "tipo": "scelta",
+          "domanda": "In quale caso in una spira si genera una corrente indotta?",
+          "opzioni": [
+            "Quando il flusso magnetico che la attraversa cambia nel tempo",
+            "Quando la spira è ferma in un campo magnetico costante",
+            "Quando la spira è di materiale isolante",
+            "Quando nella spira non c'è campo magnetico"
+          ],
+          "risposta": 0,
+          "spiegazione": "Serve una variazione di flusso: muovendo la spira, ruotandola o variando il campo. Con flusso costante non circola corrente.",
+          "passaggi": [
+            "La f.e.m. indotta dipende da ΔΦ/Δt.",
+            "Se il flusso non cambia, ΔΦ = 0 e la f.e.m. è nulla.",
+            "Basta muovere il magnete, ruotare la spira o cambiare l'intensità del campo."
+          ]
+        },
+        {
+          "id": "mag-7",
+          "tipo": "numero",
+          "domanda": "Una spira di area 0,20 m² è perpendicolare a un campo magnetico uniforme di 0,50 T. Quanto vale il flusso attraverso la spira?",
+          "risposta": 0.1,
+          "tolleranza": 0.01,
+          "unita": "Wb",
+          "spiegazione": "Φ = B A cos θ = 0,50 · 0,20 · 1 = 0,10 Wb.",
+          "passaggi": [
+            "Il flusso è Φ = B · A · cos θ, con θ l'angolo fra campo e normale alla superficie.",
+            "Con la spira perpendicolare al campo, θ = 0 e cos θ = 1.",
+            "Φ = 0,50 · 0,20 = 0,10 Wb."
+          ]
+        },
+        {
+          "id": "mag-8",
+          "tipo": "scelta",
+          "domanda": "Spezzi un magnete a barra in due pezzi. Che cosa ottieni?",
+          "opzioni": [
+            "Due magneti, ciascuno con un polo nord e un polo sud",
+            "Un pezzo con solo il nord e uno con solo il sud",
+            "Due pezzi smagnetizzati",
+            "Un magnete e un pezzo di ferro"
+          ],
+          "risposta": 0,
+          "spiegazione": "Non esistono poli magnetici isolati: anche spezzando il magnete ogni frammento acquista un nord e un sud.",
+          "passaggi": [
+            "I poli magnetici si presentano sempre in coppia.",
+            "Tagliando il magnete, le cariche magnetiche microscopiche restano orientate in ogni pezzo.",
+            "Ogni frammento è un magnete completo, con due poli."
+          ]
+        },
+        {
+          "id": "mag-9",
+          "tipo": "numero",
+          "domanda": "Un trasformatore ha 1100 spire nel primario a 220 V e 100 spire nel secondario. Quanto vale la tensione in uscita?",
+          "risposta": 20,
+          "tolleranza": 0.5,
+          "unita": "V",
+          "spiegazione": "V₂ / V₁ = N₂ / N₁, quindi V₂ = 220 · 100 / 1100 = 20 V.",
+          "passaggi": [
+            "Nel trasformatore ideale il rapporto delle tensioni è uguale al rapporto delle spire.",
+            "V₂ = V₁ · N₂ / N₁.",
+            "V₂ = 220 · 100 / 1100 = 20 V: è un trasformatore riduttore."
+          ]
+        },
+        {
+          "id": "mag-10",
+          "tipo": "scelta",
+          "domanda": "Quale di questi materiali viene attirato con forza da un magnete?",
+          "opzioni": [
+            "Il ferro",
+            "Il rame",
+            "L'alluminio",
+            "La plastica"
+          ],
+          "risposta": 0,
+          "spiegazione": "Il ferro è ferromagnetico: i suoi domini magnetici si allineano e il materiale viene attirato. Rame e alluminio sono diamagnetici o paramagnetici debolissimi.",
+          "passaggi": [
+            "I materiali ferromagnetici sono ferro, cobalto, nichel e alcune leghe.",
+            "In questi materiali i domini magnetici si orientano nel campo esterno.",
+            "Rame e alluminio non si magnetizzano in modo apprezzabile, la plastica non è magnetica."
+          ]
+        },
+        {
+          "id": "mag-11",
+          "tipo": "numero",
+          "domanda": "Un filo lungo 1,0 m, perpendicolare a un campo di 0,40 T, subisce una forza di 0,80 N. Quanta corrente lo attraversa?",
+          "risposta": 2,
+          "tolleranza": 0.05,
+          "unita": "A",
+          "spiegazione": "Da F = B I L si ricava I = F / (B L) = 0,80 / (0,40 · 1,0) = 2,0 A.",
+          "passaggi": [
+            "F = B · I · L.",
+            "Ricavo I = F / (B · L).",
+            "I = 0,80 / 0,40 = 2,0 A."
+          ]
+        },
+        {
+          "id": "mag-12",
+          "tipo": "scelta",
+          "domanda": "Perché l'ago di una bussola si orienta verso nord?",
+          "opzioni": [
+            "Perché si allinea con il campo magnetico terrestre",
+            "Perché è attirato dal Polo Nord geografico come da una calamita gigante di ferro",
+            "Perché ruota per effetto della rotazione terrestre",
+            "Perché il nord è più freddo e attira il metallo"
+          ],
+          "risposta": 0,
+          "spiegazione": "La Terra si comporta come un grande magnete: l'ago, libero di ruotare, si dispone lungo le linee del campo magnetico terrestre.",
+          "passaggi": [
+            "Un ago magnetico libero di ruotare si allinea con il campo in cui si trova.",
+            "La Terra genera un campo magnetico, come se avesse un dipolo al suo interno.",
+            "L'ago indica quindi la direzione del nord magnetico, vicina ma non identica al nord geografico."
+          ]
+        }
+      ]
+    }
+  ]
+}

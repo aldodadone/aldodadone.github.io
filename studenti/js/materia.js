@@ -15,6 +15,13 @@ const MATERIA = document.body.dataset.materia || 'matematica';
     return;
   }
 
+  // conteggi della materia, così non restano indietro quando la banca cresce
+  const conteggi = document.querySelector('.dati-materia');
+  if (conteggi) {
+    const totale = dati.argomenti.reduce((n, a) => n + a.esercizi.length, 0);
+    conteggi.textContent = `${totale} esercizi · ${dati.argomenti.length} argomenti`;
+  }
+
   const progresso = leggiProgresso();
 
   document.querySelectorAll('.argomento').forEach((riga) => {

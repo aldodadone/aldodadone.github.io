@@ -12,7 +12,7 @@ import {
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
-const LETTERE = ['A', 'B', 'C', 'D'];
+const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 
 const palco = document.getElementById('palco');
 const briciolaArg = document.getElementById('briciola-arg');
@@ -394,7 +394,7 @@ document.addEventListener('keydown', (ev) => {
   const bersaglio = ev.target;
   const inCampo = bersaglio && /^(input|textarea|select)$/i.test(bersaglio.tagName);
 
-  if (!inCampo && fase === 'rispondi' && /^[1-4]$/.test(ev.key)) {
+  if (!inCampo && fase === 'rispondi' && /^[1-5]$/.test(ev.key)) {
     const radios = palco.querySelectorAll('input[name="risposta"]');
     if (!radios.length) return;
     ev.preventDefault();
