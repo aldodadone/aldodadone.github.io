@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esercizi di chimica · Aldo Dadone</title>
+<meta name="description" content="Esercizi di chimica per il biennio e il triennio: materia e trasformazioni, atomo e tavola periodica, legami chimici, moli e reazioni, soluzioni, acidi e pH. Con correzione automatica, unità di misura e spiegazione dell'errore.">
+<meta property="og:title" content="Esercizi di chimica · Aldo Dadone">
+<meta property="og:description" content="Sei argomenti, esercizi con correzione automatica e spiegazione dell'errore.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/studenti.css">
+</head>
+<body data-materia="chimica">
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <nav aria-label="Pagine"><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Chimica</a></li><li><a href="../../index.html">Il sito</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="../index.html">Esercizi</a></li><li><a href="index.html" aria-current="page">Chimica</a></li><li><a href="../../index.html">Il sito</a></li></ul></details>
+  </div>
+</header>
+<main>
+  <section class="wrap testa-materia" aria-labelledby="t-chi">
+    <p class="briciola"><a href="../index.html">Esercizi</a> › Chimica</p>
+    <h1 id="t-chi">Chimica</h1>
+    <p class="lead">Sei argomenti dal biennio al triennio. Ogni esercizio ha una correzione automatica, l'unità di misura accanto al risultato e la spiegazione di cosa è andato storto, con i passaggi se ti servono.</p>
+    <p class="dati-materia">48 esercizi · 6 argomenti</p>
+    <div class="filtri" role="group" aria-label="Filtra per livello">
+      <button type="button" class="filtro" data-filtro="tutti" aria-pressed="true">Tutti</button>
+      <button type="button" class="filtro" data-filtro="biennio" aria-pressed="false">Biennio</button>
+      <button type="button" class="filtro" data-filtro="triennio" aria-pressed="false">Triennio</button>
+      <button type="button" class="filtro" data-filtro="universita" aria-pressed="false">Università</button>
+    </div>
+    <p class="avviso" id="senza-livello" hidden>Per questo livello non c'è ancora niente: gli argomenti di chimica sono di biennio e triennio.</p>
+    <p class="avviso errore" id="avviso-dati" hidden>Il progresso non si carica: se hai aperto il file direttamente, avvia il sito da un server locale (per esempio <code>python3 -m http.server</code>).</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-argomenti">
+    <h2 class="solo-lettori" id="t-argomenti">Argomenti</h2>
+    <ul class="argomenti" id="argomenti">
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=materia" data-arg="materia">
+          <b>Materia e trasformazioni</b>
+          <p class="livello">Biennio</p>
+          <p>Stati di aggregazione, passaggi di stato, sostanze pure e miscugli, densità, leggi ponderali.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=atomo" data-arg="atomo">
+          <b>Atomo e tavola periodica</b>
+          <p class="livello">Biennio</p>
+          <p>Particelle subatomiche, numero atomico e di massa, isotopi, elettroni di valenza, gruppi e periodi.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="biennio">
+        <a class="argomento" href="allenamento.html?a=legami" data-arg="legami">
+          <b>Legami chimici</b>
+          <p class="livello">Biennio</p>
+          <p>Legame ionico, covalente puro e polare, metallico, elettronegatività, ottetto.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=moli" data-arg="moli">
+          <b>Moli e reazioni</b>
+          <p class="livello">Triennio</p>
+          <p>Massa molare, numero di moli, bilanciamento, rapporti stechiometrici, reagente limitante.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=soluzioni" data-arg="soluzioni">
+          <b>Soluzioni e concentrazioni</b>
+          <p class="livello">Triennio</p>
+          <p>Soluto e solvente, percentuale in massa, molarità, diluizione, solubilità.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+      <li data-livello="triennio">
+        <a class="argomento" href="allenamento.html?a=acidi" data-arg="acidi">
+          <b>Acidi, basi e pH</b>
+          <p class="livello">Triennio</p>
+          <p>Acidi e basi, pH e pOH, neutralizzazione, indicatori.</p>
+          <span class="stato">8 esercizi</span>
+          <span class="barra"><span></span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="avvia-tutto"><a class="btn btn-pieno" href="allenamento.html?tutti=1">Allenati su tutto</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+</footer>
+<script type="module" src="../js/materia.js"></script>
+</body>
+</html>

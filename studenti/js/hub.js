@@ -4,7 +4,8 @@ import { leggiProgresso, statoArgomento } from './comune.js';
 // Le materie già pubblicate. Per aggiungerne una basta una voce qui.
 const MATERIE = [
   { id: 'matematica', cartella: 'matematica', dati: 'dati/matematica.json' },
-  { id: 'fisica', cartella: 'fisica', dati: 'dati/fisica.json' }
+  { id: 'fisica', cartella: 'fisica', dati: 'dati/fisica.json' },
+  { id: 'chimica', cartella: 'chimica', dati: 'dati/chimica.json' }
 ];
 
 async function caricaMateria(voce) {

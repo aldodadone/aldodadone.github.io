@@ -21,8 +21,8 @@
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
       Aldo Dadone
     </a>
-    <nav aria-label="Pagine"><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="../index.html">Il sito</a></li></ul></nav>
-    <details class="menu"><summary>Menu</summary><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="../index.html">Il sito</a></li></ul></details>
+    <nav aria-label="Pagine"><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="chimica/index.html">Chimica</a></li><li><a href="../index.html">Il sito</a></li></ul></nav>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="chimica/index.html">Chimica</a></li><li><a href="../index.html">Il sito</a></li></ul></details>
   </div>
 </header>
 <main>
@@ -33,7 +33,7 @@
     <div class="cerca-wrap">
       <label class="cerca" for="cerca">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="cerca" type="search" placeholder="Cerca un argomento: derivate, forze, onde…" autocomplete="off" aria-describedby="cerca-aiuto">
+        <input id="cerca" type="search" placeholder="Cerca un argomento: derivate, forze, moli…" autocomplete="off" aria-describedby="cerca-aiuto">
       </label>
       <p id="cerca-aiuto" class="solo-lettori">Digita almeno due lettere per vedere i suggerimenti.</p>
       <ul class="suggerimenti" id="suggerimenti" hidden></ul>
@@ -71,11 +71,12 @@
         </a>
       </li>
       <li>
-        <div class="materia cat-sci spenta">
+        <a class="materia cat-sci" href="chimica/index.html">
           <span class="sigla" aria-hidden="true">C</span>
           <h3>Chimica</h3>
-          <span class="conta">Prossimamente</span>
-        </div>
+          <span class="conta" data-conta="chimica">6 argomenti</span>
+          <span class="vai">Allenati →</span>
+        </a>
       </li>
       <li>
         <div class="materia cat-sci spenta">
