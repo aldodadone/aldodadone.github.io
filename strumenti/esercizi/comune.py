@@ -29,6 +29,12 @@ def numero_it(x, decimali=2):
         return x
     if abs(x - round(x)) < 1e-9:
         return str(int(round(x)))
+    if decimali == 2:
+        # i valori piccoli (0,001 m³) non devono diventare «0»
+        if abs(x) < 0.00005:
+            decimali = 6
+        elif abs(x) < 0.005:
+            decimali = 4
     testo = f'{x:.{decimali}f}'.rstrip('0').rstrip('.')
     return testo.replace('.', ',')
 
@@ -46,14 +52,19 @@ def forme_numeriche(valore, unita='', decimali=2):
     if not isinstance(valore, (int, float)):
         return [str(valore)]
     forme = []
+    # il valore esatto, con i decimali che servono (0,194 e non 0,19)
+    esatto = numero_it(valore, 4)
+    forme.extend([esatto, esatto.replace(',', '.')])
     for d in (2, 1, 0):
         arrotondato = arrotonda(valore, d)
-        if abs(arrotondato - valore) > 1e-9 and d == 0 and abs(valore) > 10:
-            # l'intero è accettabile solo se il numero è davvero vicino
-            if abs(arrotondato - valore) / max(abs(valore), 1) > 0.01:
+        if abs(arrotondato - valore) > 1e-9:
+            # un arrotondamento vale come risposta solo se resta vicino al valore
+            if abs(arrotondato - valore) > 0.02 * abs(valore) + 1e-9:
                 continue
-        forme.append(numero_it(arrotondato, d))
-        forme.append(numero_it(arrotondato, d).replace(',', '.'))
+        testo = numero_it(arrotondato, d)
+        for f in (testo, testo.replace(',', '.')):
+            if f not in forme:
+                forme.append(f)
     if unita:
         forme += [f'{f} {unita}' for f in list(forme)]
     # deduplica come le confronta il player, mantenendo l'ordine
@@ -162,6 +173,9 @@ class Argomento:
         ]
         for d in candidati:
             if not isinstance(d, (int, float)) or d == valore:
+                continue
+            if abs(d) < 1e-9 and abs(valore) > 1e-9:
+                # «0 unità» come opzione sbagliata confonde, non aiuta
                 continue
             testo = etichetta(d)
             if testo not in opzioni:

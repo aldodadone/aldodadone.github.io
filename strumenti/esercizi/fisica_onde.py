@@ -1,5 +1,7 @@
 """Onde e suono: 200 esercizi (13 a scelta + 7 a completamento per generatore)."""
 
+import math
+
 from comune import numero_it
 
 
@@ -159,6 +161,134 @@ def aggiungi(b):
             giusta,
             spiegazione,
             ['Rileggi la relazione v = λ f e T = 1/f.', 'Controlla la differenza fra ampiezza e frequenza.', 'Pensa al percorso andata e ritorno dell\'eco.'],
+        )
+
+    # 11. v = λ / T
+    for i, (lam, t) in enumerate(b.campione([(l, t) for l in (0.5, 1.0, 2.0, 3.0, 4.0, 5.0) for t in (0.002, 0.005, 0.01, 0.02, 0.05, 0.1)], 20)):
+        v = round(lam / t, 1)
+        arg.quantita(
+            f"Un'onda percorre una lunghezza d'onda di {numero_it(lam)} m in un periodo di {numero_it(t, 3)} s. Quanto vale la sua velocità?",
+            v, 'm/s',
+            [round(lam * t, 4), round(t / lam, 4), round(v * 2, 1), round(v / 2, 1)],
+            f"In un periodo l'onda avanza di una lunghezza d'onda: v = λ / T = {numero_it(lam)} : {numero_it(t, 3)} = {numero_it(v)} m/s.",
+            ['In un periodo l\'onda avanza esattamente di una lunghezza d\'onda.', 'Quindi v = λ / T.', f'v = {numero_it(lam)} : {numero_it(t, 3)} = {numero_it(v)} m/s.'],
+            forma(i),
+        )
+
+    # 12. numero di oscillazioni
+    for i, (f, t) in enumerate(b.campione([(f, t) for f in (2, 4, 5, 10, 20, 50, 100, 250) for t in (0.5, 1, 2, 5, 10)], 20)):
+        oscillazioni = round(f * t)
+        arg.quantita(
+            f"Una sorgente vibra a {numero_it(f)} Hz. Quante oscillazioni complete compie in {numero_it(t)} s?",
+            oscillazioni, '',
+            [round(f / t, 3), round(t / f, 3), round(oscillazioni * 2), round(oscillazioni / 2, 1)],
+            f"Ogni secondo ci sono {numero_it(f)} oscillazioni, quindi in {numero_it(t)} s: {numero_it(f)} · {numero_it(t)} = {numero_it(oscillazioni)}.",
+            ['La frequenza conta le oscillazioni in un secondo.', f'N = f · t = {numero_it(f)} · {numero_it(t)}.', f'N = {numero_it(oscillazioni)} oscillazioni.'],
+            forma(i),
+        )
+
+    # 13. tempo per un numero di oscillazioni
+    for i, (f, oscillazioni) in enumerate(b.campione([(f, n) for f in (2, 4, 5, 10, 20, 50, 100) for n in (10, 20, 50, 100, 200, 500)], 20)):
+        t = round(oscillazioni / f, 3)
+        arg.quantita(
+            f"Una sorgente vibra a {numero_it(f)} Hz. Quanto tempo impiega a compiere {numero_it(oscillazioni)} oscillazioni?",
+            t, 's',
+            [round(f * oscillazioni, 1), round(oscillazioni / (f * 2), 3), round(t * 2, 3), round(1 / f, 4)],
+            f"Il tempo è il numero di oscillazioni diviso la frequenza: t = N / f = {numero_it(oscillazioni)} : {numero_it(f)} = {numero_it(t, 3)} s.",
+            ['Ogni oscillazione dura un periodo T = 1/f.', f't = N / f = {numero_it(oscillazioni)} : {numero_it(f)}.', f't = {numero_it(t, 3)} s.'],
+            forma(i),
+        )
+
+    # 14. sonar in acqua
+    for i, t in enumerate(b.campione([0.2, 0.4, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0], 20)):
+        distanza = round(1500 * t / 2, 0)
+        arg.quantita(
+            f"Il sonar di una nave emette un impulso e riceve l'eco dopo {numero_it(t, 2)} s. Quanto è profondo il fondale (v = 1500 m/s nell'acqua)?",
+            distanza, 'm',
+            [round(1500 * t, 0), round(1500 / t, 1), round(1500 * t / 4, 0), round(750 * t * 2, 0)],
+            f"L'impulso fa andata e ritorno: 1500 · {numero_it(t, 2)} = {numero_it(round(1500 * t, 0), 0)} m in tutto, quindi il fondale è a {numero_it(distanza, 0)} m.",
+            ['Il tempo dell\'eco comprende andata e ritorno.', f'Percorso totale: s = 1500 · {numero_it(t, 2)}.', f'Profondità: {numero_it(distanza, 0)} m.'],
+            forma(i),
+        )
+
+    # 15. velocità su una corda
+    for i, (forza, densita_lineare) in enumerate(b.campione([(f, m) for f in (50, 100, 200, 400, 800) for m in (0.002, 0.005, 0.01, 0.02)], 20)):
+        v = round(math.sqrt(forza / densita_lineare), 1)
+        arg.quantita(
+            f"Una corda è tesa con una forza di {numero_it(forza)} N e ha densità lineare {numero_it(densita_lineare)} kg/m. Quanto vale la velocità delle onde sulla corda?",
+            v, 'm/s',
+            [round(forza / densita_lineare, 1), round(densita_lineare / forza, 4), round(v * 2, 1), round(math.sqrt(forza * densita_lineare), 2)],
+            f"La velocità dipende da tensione e massa per metro: v = √(F / μ) = √({numero_it(forza)} : {numero_it(densita_lineare)}) = {numero_it(v)} m/s.",
+            ['La velocità dell\'onda su una corda è v = √(F / μ).', f'F / μ = {numero_it(forza)} : {numero_it(densita_lineare)} = {numero_it(round(forza / densita_lineare, 1))}.', f'v = {numero_it(v)} m/s.'],
+            forma(i),
+        )
+
+    # 16. frequenza da periodo in millisecondi
+    for i, t_ms in enumerate(b.campione([2, 4, 5, 10, 20, 25, 40, 50, 100, 125, 200, 250], 20)):
+        f = round(1000 / t_ms, 2)
+        arg.quantita(
+            f"Un'onda ha periodo di {numero_it(t_ms)} ms. Quanto vale la sua frequenza?",
+            f, 'Hz',
+            [round(t_ms, 1), round(1000 * t_ms, 1), round(f * 2, 2), round(f / 2, 3)],
+            f"{numero_it(t_ms)} ms = {numero_it(round(t_ms / 1000, 4))} s, quindi f = 1 / T = 1 : {numero_it(round(t_ms / 1000, 4))} = {numero_it(f)} Hz.",
+            ['Porta il periodo in secondi: 1 ms = 0,001 s.', f'T = {numero_it(round(t_ms / 1000, 4))} s.', f'f = 1 / T = {numero_it(f)} Hz.'],
+            forma(i),
+        )
+
+    # 17. battimenti
+    for i, (f1, f2) in enumerate(b.campione([(f1, f2) for f1 in (440, 442, 445, 450, 880) for f2 in (436, 440, 448, 452, 884) if f1 != f2], 20)):
+        battimento = abs(f1 - f2)
+        arg.quantita(
+            f"Due diapason vibrano a {numero_it(f1)} Hz e {numero_it(f2)} Hz. Quante pulsazioni al secondo si sentono?",
+            battimento, 'Hz',
+            [f1 + f2, f1, f2, round((f1 + f2) / 2, 1)],
+            f"La frequenza di battimento è la differenza fra le due frequenze: |{numero_it(f1)} − {numero_it(f2)}| = {numero_it(battimento)} Hz.",
+            ['I battimenti nascono dalla sovrapposizione di due onde vicine.', f'f_battimento = |f₁ − f₂| = |{numero_it(f1)} − {numero_it(f2)}|.', f'Si sentono {numero_it(battimento)} pulsazioni al secondo.'],
+            forma(i),
+        )
+
+    # 18. concettuali aggiuntive
+    altri = [
+        ('La velocità del suono nell\'aria a 20 °C è circa:',
+         '340 m/s',
+         ['3,0×10⁸ m/s', '1500 m/s', '34 m/s'],
+         'Nell\'aria il suono viaggia a circa 340 m/s; in acqua sale a circa 1500 m/s.'),
+        ('Il timbro di uno strumento dipende da:',
+         'Dall\'insieme delle armoniche che accompagnano la nota fondamentale',
+         ['Dalla sola ampiezza', 'Dalla sola frequenza fondamentale', 'Dalla velocità del suono'],
+         'Due strumenti che suonano la stessa nota hanno la stessa frequenza fondamentale ma armoniche diverse.'),
+        ('La frequenza di un\'onda sonora è determinata da:',
+         'La sorgente che la produce',
+         ['Il mezzo in cui viaggia', 'L\'ampiezza dell\'onda', 'La forma del locale'],
+         'La sorgente fissa quante oscillazioni al secondo; il mezzo cambia la velocità e quindi la lunghezza d\'onda.'),
+        ('La soglia di udibilità umana va da circa:',
+         '20 Hz a 20 000 Hz',
+         ['0 Hz a 100 Hz', '1000 Hz a 100 000 Hz', '20 000 Hz a 200 000 Hz'],
+         'Sotto i 20 Hz ci sono gli infrasuoni, sopra i 20 kHz gli ultrasuoni.'),
+        ('Un\'onda stazionaria si forma quando:',
+         'Due onde uguali viaggiano in direzioni opposte e si sovrappongono',
+         ['Una sola onda si propaga', 'Due onde hanno frequenze molto diverse', 'L\'onda esce dal mezzo'],
+         'L\'interferenza fra onda incidente e riflessa crea nodi e ventri fissi.'),
+        ('Se la frequenza di un\'onda raddoppia, con la stessa velocità la lunghezza d\'onda:',
+         'Si dimezza',
+         ['Raddoppia', 'Resta uguale', 'Quadruplica'],
+         'λ = v / f: a velocità costante lunghezza d\'onda e frequenza sono inversamente proporzionali.'),
+        ('Il suono si trasmette più velocemente:',
+         'Nell\'acciaio',
+         ['Nell\'aria', 'Nel vuoto', 'Nell\'acqua'],
+         'Nei solidi le particelle sono più vicine e le vibrazioni si trasmettono prima: nell\'acciaio il suono supera i 5000 m/s.'),
+        ('La riflessione di un\'onda su una parete rigida produce:',
+         'Un\'onda riflessa con la stessa frequenza',
+         ['Un\'onda di frequenza doppia', 'La scomparsa dell\'onda', 'Un\'onda più veloce'],
+         'La frequenza dipende dalla sorgente e non cambia nella riflessione; cambiano direzione e fase.'),
+    ]
+    for domanda, giusta, sbagliate, spiegazione in altri:
+        arg.scelta(
+            domanda,
+            [giusta] + sbagliate,
+            giusta,
+            spiegazione,
+            ['Rileggi le relazioni v = λ f e T = 1/f.', 'Distingui frequenza (sorgente) e velocità (mezzo).', 'Pensa a come si sommano due onde.'],
         )
 
     return arg

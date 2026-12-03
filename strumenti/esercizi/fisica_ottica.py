@@ -145,4 +145,131 @@ def aggiungi(b):
             ['Rileggi le leggi della riflessione e della rifrazione.', 'Disegna la normale alla superficie e gli angoli rispetto a essa.', 'Ricorda che la luce cambia velocità passando da un mezzo all\'altro.'],
         )
 
+    # 8. rifrazione dalla legge di Snell
+    for i, (n, incidenza) in enumerate(b.campione([(n, a) for n in (1.33, 1.5, 1.6, 1.7, 1.8, 2.4) for a in (20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70)], 30)):
+        rifratto = round(math.degrees(math.asin(math.sin(math.radians(incidenza)) / n)), 1)
+        nome = {1.33: 'acqua', 1.5: 'vetro', 1.6: 'vetro flint', 1.7: 'vetro denso', 1.8: 'zircone', 2.4: 'diamante'}[n]
+        arg.quantita(
+            f"Un raggio di luce entra dall'aria nel {nome} (n = {numero_it(n)}) con un angolo di incidenza di {numero_it(incidenza)}°. Quanto vale l'angolo di rifrazione?",
+            rifratto, '°',
+            [round(90 - rifratto, 1), round(incidenza * n, 1), round(incidenza / n, 1), round(incidenza - rifratto, 1)],
+            f"Legge di Snell: sin θ₂ = sin θ₁ : n = sin {numero_it(incidenza)}° : {numero_it(n)} = {numero_it(round(math.sin(math.radians(incidenza)) / n, 3))}, quindi θ₂ ≈ {numero_it(rifratto)}°.",
+            ['La legge di Snell è n₁ sin θ₁ = n₂ sin θ₂, con n₁ = 1 nell\'aria.', f'sin θ₂ = sin {numero_it(incidenza)}° : {numero_it(n)}.', f'θ₂ ≈ {numero_it(rifratto)}°: entrando in un mezzo più denso il raggio si avvicina alla normale.'],
+            forma(i),
+        )
+
+    # 9. distanza focale dalla coppia p, q
+    for i, (p, q) in enumerate(b.campione([(p, q) for p in (10, 15, 20, 25, 30, 40, 50) for q in (10, 15, 20, 30, 40, 60)], 24)):
+        focale = round(p * q / (p + q), 2)
+        arg.quantita(
+            f"Una lente convergente forma l'immagine di un oggetto posto a {numero_it(p)} cm a una distanza di {numero_it(q)} cm. Quanto vale la sua distanza focale?",
+            focale, 'cm',
+            [round(p + q, 1), round(p * q / (q - p), 2) if q != p else round(p / 2, 2), round(abs(p - q), 1), round(focale * 2, 2)],
+            f"Da 1/f = 1/p + 1/q ricavo f = p q / (p + q) = {numero_it(p)} · {numero_it(q)} : {numero_it(p + q)} = {numero_it(focale)} cm.",
+            ['Uso l\'equazione dei punti coniugati: 1/f = 1/p + 1/q.', f'La somma degli inversi vale 1/{numero_it(p)} + 1/{numero_it(q)}.', f'f = {numero_it(focale)} cm.'],
+            forma(i),
+        )
+
+    # 10. immagine di uno specchio concavo
+    for i, (focale, p) in enumerate(b.campione([(f, p) for f in (10, 15, 20, 25, 30) for p in (15, 20, 25, 30, 40, 50, 60) if p > f], 24)):
+        q = round(p * focale / (p - focale), 1)
+        arg.quantita(
+            f"Un oggetto è a {numero_it(p)} cm da uno specchio concavo con distanza focale {numero_it(focale)} cm. A che distanza si forma l'immagine?",
+            q, 'cm',
+            [round(p - focale, 1), round(p * focale / (p + focale), 2), round(p + focale, 1), round(focale / 2, 1)],
+            f"Per lo specchio 1/f = 1/p + 1/q: 1/q = 1/{numero_it(focale)} − 1/{numero_it(p)}, quindi q = {numero_it(q)} cm davanti allo specchio.",
+            ['Per gli specchi vale 1/f = 1/p + 1/q.', f'1/q = 1/{numero_it(focale)} − 1/{numero_it(p)}.', f'q = {numero_it(q)} cm.'],
+            forma(i),
+        )
+
+    # 11. potere diottrico
+    for i, focale in enumerate(b.campione([8, 10, 12.5, 16, 20, 25, 40, 50, 100, -10, -20, -25, -40, -50], 14)):
+        potere = round(100 / focale, 2)
+        arg.quantita(
+            f"Una lente ha distanza focale {numero_it(focale)} cm. Quanto vale il suo potere diottrico?",
+            potere, 'diottrie',
+            [round(focale / 100, 2), round(100 / abs(focale), 2), round(potere * 2, 2), round(-potere, 2)],
+            f"P = 1 / f, con f in metri: f = {numero_it(focale)} cm = {numero_it(round(focale / 100, 3))} m, quindi P = {numero_it(potere)} diottrie.",
+            ['Il potere diottrico è l\'inverso della focale in metri.', f'f = {numero_it(round(focale / 100, 3))} m.', f'P = 1 : {numero_it(round(focale / 100, 3))} = {numero_it(potere)} diottrie.'],
+            forma(i),
+        )
+
+    # 12. frequenza e lunghezza d'onda della luce
+    for i, f_thz in enumerate(b.campione([300, 375, 400, 430, 500, 545, 600, 650, 750, 1000], 20)):
+        lam = round(3e5 / f_thz, 0)
+        arg.quantita(
+            f"Una luce ha frequenza di {numero_it(f_thz)} THz. Quanto vale la sua lunghezza d'onda nel vuoto (c = 3,0×10⁸ m/s)?",
+            lam, 'nm',
+            [round(f_thz, 1), round(3e5 * f_thz, 0), round(lam / 2, 0), round(lam * 2, 0)],
+            f"λ = c / f = 3,0×10⁸ : ({numero_it(f_thz)}×10¹²) = {numero_it(round(3e5 / f_thz, 0))}×10⁻⁹ m = {numero_it(lam, 0)} nm.",
+            ['La frequenza in THz è 10¹² Hz.', 'λ = c / f.', f'λ ≈ {numero_it(lam, 0)} nm.'],
+            forma(i),
+        )
+    for i, lam_nm in enumerate(b.campione([350, 400, 450, 500, 550, 600, 650, 700, 750, 800], 20)):
+        f_thz = round(3e5 / lam_nm, 0)
+        arg.quantita(
+            f"Una luce ha lunghezza d'onda di {numero_it(lam_nm)} nm. Quanto vale la sua frequenza (c = 3,0×10⁸ m/s)? Rispondi in THz.",
+            f_thz, 'THz',
+            [round(lam_nm, 1), round(3e5 / lam_nm * 2, 0), round(3e5 / lam_nm / 2, 0), round(lam_nm / 1000, 3)],
+            f"f = c / λ = 3,0×10⁸ : ({numero_it(lam_nm)}×10⁻⁹) ≈ {numero_it(f_thz, 0)}×10¹² Hz = {numero_it(f_thz, 0)} THz.",
+            ['La lunghezza d\'onda in nm è 10⁻⁹ m.', 'f = c / λ.', f'f ≈ {numero_it(f_thz, 0)} THz.'],
+            forma(i),
+        )
+
+    # 13. distanza dell'oggetto dalla coppia f, q
+    for i, (focale, q) in enumerate(b.campione([(f, q) for f in (10, 15, 20, 25, 30) for q in (15, 20, 25, 30, 40, 50, 60) if q > f], 20)):
+        p = round(q * focale / (q - focale), 1)
+        arg.quantita(
+            f"Una lente convergente con distanza focale {numero_it(focale)} cm forma un'immagine a {numero_it(q)} cm. A che distanza si trova l'oggetto?",
+            p, 'cm',
+            [round(q - focale, 1), round(q * focale / (q + focale), 2), round(q + focale, 1), round(focale / 2, 1)],
+            f"Da 1/f = 1/p + 1/q ricavo 1/p = 1/{numero_it(focale)} − 1/{numero_it(q)}, quindi p = {numero_it(p)} cm.",
+            ['1/f = 1/p + 1/q.', f'1/p = 1/{numero_it(focale)} − 1/{numero_it(q)}.', f'p = {numero_it(p)} cm davanti alla lente.'],
+            forma(i),
+        )
+
+    # 14. concettuali aggiuntive
+    altri = [
+        ('Che cosa succede a un raggio che colpisce la superficie di separazione con un angolo maggiore dell\'angolo limite?',
+         'Viene riflesso totalmente nel mezzo di partenza',
+         ['Passa tutto nel secondo mezzo', 'Si ferma sulla superficie', 'Si sdoppia in due raggi'],
+         'Oltre l\'angolo limite non c\'è più raggio rifratto: la luce resta nel mezzo più denso. È il principio della fibra ottica.'),
+        ('Una lente convergente forma di un oggetto molto lontano un\'immagine:',
+         'Reale, capovolta e nel piano focale',
+         ['Virtuale, dritta e ingrandita', 'Reale e dritta', 'All\'infinito'],
+         'I raggi che arrivano paralleli convergono nel fuoco: l\'immagine è reale, capovolta e posta a distanza focale.'),
+        ('La fibra ottica trasporta la luce grazie a:',
+         'Riflessioni totali successive sulle pareti',
+         ['Lenti disposte in serie', 'Specchi alle due estremità', 'Diffusione della luce'],
+         'La luce resta nel nucleo perché colpisce la guaina con un angolo maggiore di quello limite.'),
+        ('In un prisma il colore che devia di più è:',
+         'Il viola',
+         ['Il rosso', 'Il giallo', 'Tutti deviano allo stesso modo'],
+         'L\'indice di rifrazione cresce verso il viola, che quindi subisce la deviazione maggiore.'),
+        ('Un oggetto posto oltre il doppio della focale di una lente convergente dà un\'immagine:',
+         'Reale, capovolta e rimpicciolita',
+         ['Virtuale, dritta e ingrandita', 'Reale, dritta e ingrandita', 'Reale e della stessa dimensione'],
+         'Fra f e 2f si forma un\'immagine reale, capovolta e più piccola dell\'oggetto.'),
+        ('Che cosa misura il potere diottrico di una lente?',
+         'L\'inverso della distanza focale in metri',
+         ['Il diametro della lente', 'L\'ingrandimento massimo', 'La lunghezza d\'onda che trasmette'],
+         'P = 1/f con f in metri: più la lente è curva, più corta è la focale e maggiore è il potere in diottrie.'),
+        ('Un microscopio composto usa:',
+         'Due lenti convergenti, obiettivo e oculare',
+         ['Una lente divergente e uno specchio', 'Due specchi piani', 'Un prisma e una lente divergente'],
+         'L\'obiettivo forma un\'immagine reale ingrandita, che l\'oculare usa come oggetto e ingrandisce ancora.'),
+        ('La luce che passa dall\'acqua all\'aria, rispetto alla normale:',
+         'Si allontana dalla normale',
+         ['Si avvicina alla normale', 'Non cambia direzione', 'Viene sempre riflessa'],
+         'Passando a un mezzo meno denso la luce accelera e il raggio rifratto si allontana dalla normale.'),
+    ]
+    for domanda, giusta, sbagliate, spiegazione in altri:
+        arg.scelta(
+            domanda,
+            [giusta] + sbagliate,
+            giusta,
+            spiegazione,
+            ['Disegna la normale alla superficie e gli angoli rispetto a essa.', 'Ricorda che l\'indice di rifrazione cambia con il colore e con il mezzo.', 'Controlla se l\'immagine è reale o virtuale.'],
+        )
+
     return arg

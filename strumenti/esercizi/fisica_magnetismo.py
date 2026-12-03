@@ -152,4 +152,110 @@ def aggiungi(b):
             ['Rileggi le regole del campo magnetico e dell\'induzione.', 'Controlla come cambia il campo con la distanza e con la corrente.', 'Il campo magnetico non ha poli isolati.'],
         )
 
+    # 8. campo al centro di una spira
+    for i, (corrente, raggio) in enumerate(b.campione([(c, r) for c in (1, 2, 3, 5, 8, 10, 20) for r in (0.05, 0.1, 0.2, 0.5)], 20)):
+        campo = round(0.6283 * corrente / raggio, 2)
+        arg.quantita(
+            f"Una spira circolare di raggio {numero_it(raggio)} m è percorsa da {numero_it(corrente)} A. Quanto vale il campo magnetico al centro? Rispondi in μT.",
+            campo, 'μT',
+            [round(0.6283 * corrente * raggio, 3), round(campo * 2, 2), round(campo / 2, 2), round(0.6283 * raggio / corrente, 3)],
+            f"B = μ₀ I / (2 R) = 2π×10⁻⁷ · {numero_it(corrente)} : {numero_it(raggio)} = {numero_it(campo)}×10⁻⁶ T = {numero_it(campo)} μT.",
+            ['Al centro di una spira B = μ₀ I / (2R).', f'2π×10⁻⁷ · {numero_it(corrente)} : {numero_it(raggio)} = {numero_it(round(2 * 3.14159265e-7 * corrente / raggio * 1e6, 2))} μT.', f'B ≈ {numero_it(campo)} μT.'],
+            forma(i),
+        )
+
+    # 9. f.e.m. di una sbarra in movimento
+    for i, (campo_b, lunghezza, velocita) in enumerate(b.campione([(bb, l, v) for bb in (0.2, 0.5, 1.0) for l in (0.2, 0.5, 1.0) for v in (1, 2, 4, 5, 10)], 20)):
+        fem = round(campo_b * lunghezza * velocita, 2)
+        arg.quantita(
+            f"Una sbarra lunga {numero_it(lunghezza)} m si muove a {numero_it(velocita)} m/s perpendicolare a un campo magnetico di {numero_it(campo_b)} T. Quanto vale la f.e.m. indotta?",
+            fem, 'V',
+            [round(campo_b * lunghezza / velocita, 3), round(fem * 2, 2), round(fem / 2, 2), round(campo_b + lunghezza + velocita, 2)],
+            f"La sbarra spazza area e taglia le linee di campo: f.e.m. = B L v = {numero_it(campo_b)} · {numero_it(lunghezza)} · {numero_it(velocita)} = {numero_it(fem)} V.",
+            ['Una sbarra che si muove in un campo genera una f.e.m. pari a B L v.', f'f.e.m. = {numero_it(campo_b)} · {numero_it(lunghezza)} · {numero_it(velocita)}.', f'f.e.m. = {numero_it(fem)} V.'],
+            forma(i),
+        )
+
+    # 10. corrente nel secondario del trasformatore
+    for i, (corrente, n1, n2) in enumerate(b.campione([(c, n1, n2) for c in (1, 2, 4, 5, 10) for n1 in (1000, 1200) for n2 in (50, 100, 200, 400)], 20)):
+        i2 = round(corrente * n1 / n2, 2)
+        arg.quantita(
+            f"Nel primario di un trasformatore ideale, con {numero_it(n1)} spire, passano {numero_it(corrente)} A. Quanta corrente circola nel secondario da {numero_it(n2)} spire?",
+            i2, 'A',
+            [round(corrente * n2 / n1, 3), round(i2 * 2, 2), round(i2 / 2, 2), round(corrente + n1 - n2, 1)],
+            f"Nel trasformatore ideale la potenza resta uguale: I₂ = I₁ · N₁ / N₂ = {numero_it(corrente)} · {numero_it(n1)} : {numero_it(n2)} = {numero_it(i2)} A.",
+            ['La potenza si conserva: V₁ I₁ = V₂ I₂.', f'Con le spire I₂ = I₁ · N₁ / N₂ = {numero_it(corrente)} · {numero_it(n1)} : {numero_it(n2)}.', f'I₂ = {numero_it(i2)} A.'],
+            forma(i),
+        )
+
+    # 11. campo di un solenoide
+    for i, (spire, lunghezza, corrente) in enumerate(b.campione([(n, l, c) for n in (500, 1000, 2000, 3000) for l in (0.5, 1.0) for c in (1, 2, 5)], 20)):
+        campo = round(1.2566e-3 * (spire / lunghezza) * corrente, 2)
+        arg.quantita(
+            f"Un solenoide ha {numero_it(spire)} spire su una lunghezza di {numero_it(lunghezza)} m ed è percorso da {numero_it(corrente)} A. Quanto vale il campo al suo interno? Rispondi in mT.",
+            campo, 'mT',
+            [round(1.2566e-3 * spire * lunghezza * corrente, 2), round(campo * 2, 2), round(campo / 2, 2), round(1.2566e-3 * corrente / (spire / lunghezza), 6)],
+            f"B = μ₀ n I, con n = {numero_it(spire)} : {numero_it(lunghezza)} = {numero_it(round(spire / lunghezza, 0), 0)} spire al metro: B ≈ {numero_it(campo)} mT.",
+            ['Dentro un solenoide lungo B = μ₀ n I, con n spire per metro.', f'n = {numero_it(spire)} : {numero_it(lunghezza)} = {numero_it(round(spire / lunghezza, 0), 0)} spire/m.', f'B ≈ {numero_it(campo)} mT.'],
+            forma(i),
+        )
+
+    # 12. forza su un filo inclinato rispetto al campo
+    for i, (campo_b, corrente, lunghezza, angolo) in enumerate(b.campione([(bb, c, l, a) for bb in (0.2, 0.4, 0.5, 1.0) for c in (1, 2, 4) for l in (0.5, 1.0) for a in (30, 45, 60)], 20)):
+        import math
+
+        f = round(campo_b * corrente * lunghezza * math.sin(math.radians(angolo)), 2)
+        arg.quantita(
+            f"Un filo lungo {numero_it(lunghezza)} m, percorso da {numero_it(corrente)} A, forma un angolo di {numero_it(angolo)}° con un campo magnetico di {numero_it(campo_b)} T. Quanto vale la forza?",
+            f, 'N',
+            [round(campo_b * corrente * lunghezza, 2), round(f * 2, 2), round(f / 2, 2), round(campo_b + corrente + lunghezza, 2)],
+            f"F = B I L sin θ = {numero_it(campo_b)} · {numero_it(corrente)} · {numero_it(lunghezza)} · sin {numero_it(angolo)}° ≈ {numero_it(f)} N.",
+            ['Se il filo non è perpendicolare al campo vale F = B I L sin θ.', f'B I L = {numero_it(round(campo_b * corrente * lunghezza, 2))} N.', f'Moltiplicando per sin {numero_it(angolo)}° si ottiene {numero_it(f)} N.'],
+            forma(i),
+        )
+
+    # 13. concettuali aggiuntive
+    altri = [
+        ('La regola della mano destra serve a trovare:',
+         'La direzione della forza su un filo percorso da corrente',
+         ['Il valore della carica elettrica', 'La resistenza del filo', 'La frequenza della corrente'],
+         'Con le dita nel verso della corrente e il palmo verso il campo, il pollice indica la forza.'),
+        ('Il campo magnetico dentro un solenoide lungo percorso da corrente è:',
+         'Quasi uniforme e parallelo all\'asse',
+         ['Nullo', 'Massimo sulle pareti', 'Radiale verso l\'esterno'],
+         'Lontano dagli estremi il campo di un solenoide è uniforme, diretto lungo l\'asse.'),
+        ('La forza di Lorentz su una carica ferma in un campo magnetico è:',
+         'Nulla',
+         ['Massima', 'Diretta lungo il campo', 'Pari al peso della carica'],
+         'Serve una carica in movimento: F = q v B sin θ, e con v = 0 la forza è nulla.'),
+        ('Aumentando il numero di spire di un solenoide, a parità di corrente, il campo interno:',
+         'Aumenta',
+         ['Diminuisce', 'Resta uguale', 'Si annulla'],
+         'B = μ₀ n I: più spire per metro significano campo più intenso.'),
+        ('La corrente indotta in una spira si oppone alla variazione di flusso per:',
+         'La legge di Lenz',
+         ['La legge di Ohm', 'La legge di Coulomb', 'La legge di Stevino'],
+         'La legge di Lenz spiega il verso della corrente indotta: il suo campo si oppone alla variazione che l\'ha generata.'),
+        ('Un trasformatore che alza la tensione:',
+         'Ha più spire nel secondario e abbassa la corrente',
+         ['Ha meno spire nel secondario e alza la corrente', 'Non cambia la corrente', 'Funziona solo in corrente continua'],
+         'La potenza si conserva: se la tensione aumenta, la corrente diminuisce nello stesso rapporto.'),
+        ('Il campo magnetico terrestre è prodotto:',
+         'Dai movimenti di materiale conduttore nel nucleo',
+         ['Dalla rotazione delle nuvole', 'Dai poli geografici', 'Dall\'attrito dell\'atmosfera'],
+         'Correnti nel nucleo liquido generano il campo, come in una grande dinamo.'),
+        ('Se il flusso magnetico attraverso una spira resta costante nel tempo, la f.e.m. indotta:',
+         'È nulla',
+         ['È massima', 'Cresce nel tempo', 'Dipende dall\'area'],
+         'La f.e.m. dipende dalla variazione di flusso: senza variazione non c\'è induzione.'),
+    ]
+    for domanda, giusta, sbagliate, spiegazione in altri:
+        arg.scelta(
+            domanda,
+            [giusta] + sbagliate,
+            giusta,
+            spiegazione,
+            ['Rileggi le formule del campo magnetico e dell\'induzione.', 'Controlla il verso con la regola della mano destra.', 'Ricorda che la f.e.m. nasce da una variazione di flusso.'],
+        )
+
     return arg
