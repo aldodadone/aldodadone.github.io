@@ -21,6 +21,10 @@ MODULI = [
     'chimica_termochimica',
     'chimica_organica',
     'chimica_storica',
+    'chimica_estesa',
+    'chimica_estesa2',
+    'chimica_estesa3',
+    'chimica_estesa4',
 ]
 
 

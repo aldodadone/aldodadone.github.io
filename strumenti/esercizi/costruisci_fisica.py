@@ -20,6 +20,8 @@ MODULI = [
     'fisica_onde',
     'fisica_ottica',
     'fisica_storica',
+    'fisica_estesa',
+    'fisica_estesa2',
 ]
 
 

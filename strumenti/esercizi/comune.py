@@ -71,6 +71,10 @@ QUARTE_USATE = set()
 # opzioni il caso giusto è uno su cinque, quindi la quinta opzione non diventa
 # né un regalo né una certezza.
 QUOTA_QUINTA = 0.2
+# Di quanto vengono estesi i gruppi numerici già esistenti: le domande
+# estratte finora restano le stesse (il primo sorteggio non cambia), le altre
+# arrivano da un generatore separato. Vedi Banco.campione.
+SCALA = 2.0
 
 _RE_OPZIONE = re.compile(r'^(-?\d+(?:[.,]\d+)?)\s*(.*)$')
 
@@ -209,6 +213,28 @@ class Argomento:
                     opzioni = [giusta] + sbagliate[:-1] + [QUINTA]
                 if len(set(opzioni)) != 5:
                     raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
+        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi)
+
+    def scelta_quinta(self, domanda, giusta, sbagliate, spiegazione, passaggi=None):
+        """Scelta con quattro distrattori omogenei alla risposta.
+
+        Serve per le domande con opzioni a parole prese da uno stesso elenco
+        (altri organuli, altri composti, altri strumenti): i distrattori sono
+        valori veri della stessa tabella, non frasi scritte apposta per
+        l'esercizio. Come nei gruppi numerici, in un esercizio su cinque la
+        risposta giusta esce dalle opzioni e la quinta diventa quella davvero
+        corretta; negli altri casi la quinta è l'opzione di riserva.
+        """
+        if len(set([giusta] + list(sbagliate))) != 5:
+            raise ValueError(f'{self.id}: servono quattro distrattori diversi: {domanda[:60]}')
+        if self.banca.quinta.random() < QUOTA_QUINTA:
+            opzioni = list(sbagliate) + [QUINTA]
+            giusta = QUINTA
+        else:
+            opzioni = [giusta] + list(sbagliate)[:3] + [QUINTA]
+        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi)
+
+    def _consegna(self, domanda, opzioni, giusta, spiegazione, passaggi):
         mescolate = opzioni[:]
         self.banca.rng.shuffle(mescolate)
         self._aggiungi(
@@ -330,15 +356,42 @@ class Banco:
         # generatore separato: la scelta della quinta opzione non deve spostare
         # l'estrazione e il mescolamento del resto della banca
         self.quinta = random.Random(seed + 977)
+        # generatore separato anche per l'estensione: le domande estratte con
+        # rng restano identiche, il resto arriva senza spostare la sequenza
+        self.extra = random.Random(seed + 4001)
 
     def campione(self, pool, n):
-        """Estrae n casi distinti dal pool; se il pool è più corto, li usa tutti."""
-        return self.rng.sample(pool, min(n, len(pool)))
+        """Estrae n casi distinti dal pool; se il pool è più corto, li usa tutti.
+
+        Le banche crescono di SCALA volte: i primi n casi sono quelli di sempre,
+        gli altri si aggiungono con un generatore separato così le domande già
+        pubblicate non cambiano.
+        """
+        casi = list(pool)
+        primo = self.rng.sample(casi, min(n, len(casi)))
+        if SCALA <= 1 or len(casi) <= len(primo):
+            return primo
+        obiettivo = min(len(casi), max(len(primo), round(n * SCALA)))
+        resto = casi[:]
+        for p in primo:
+            # toglie una sola copia: nel pool lo stesso caso può ripetersi
+            try:
+                resto.remove(p)
+            except ValueError:
+                pass
+        return primo + self.extra.sample(resto, obiettivo - len(primo))
 
     def argomento(self, id, nome, livello, descr):
         a = Argomento(self, id, nome, livello, descr)
         self.argomenti.append(a)
         return a
+
+    def argomento_esistente(self, id):
+        """L'argomento già creato da un modulo, per aggiungervi esercizi."""
+        for a in self.argomenti:
+            if a.id == id:
+                return a
+        raise KeyError(f'argomento {id} non ancora creato')
 
     def _assegna_id(self):
         for a in self.argomenti:

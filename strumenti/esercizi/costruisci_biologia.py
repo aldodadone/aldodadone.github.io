@@ -20,6 +20,9 @@ MODULI = [
     'biologia_piante',
     'biologia_ecologia',
     'biologia_microbi',
+    'biologia_estesa',
+    'biologia_estesa2',
+    'biologia_estesa3',
 ]
 
 
