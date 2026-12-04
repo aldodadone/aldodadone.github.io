@@ -83,7 +83,7 @@ def aggiungi(b):
             f"Una cisterna contiene {numero_it(m3)} m³ d'acqua. Ogni giorno se ne consumano {numero_it(consumo)} L. Per quanti giorni basta l'acqua?",
             giorni, '',
             [litri, round(m3 * consumo, 2), round(consumo / 1000, 4), round(litri / (consumo * 10), 2)],
-            f"Il volume in litri è {numero_it(m3)} m³ = {numero_it(litri)} L; dividendo per il consumo quotidiano: {numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)} giorni.",
+            f"Il volume in litri è {numero_it(m3)} m³ = {numero_it(litri)} L; dividendo per il consumo quotidiano: {numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)} {'giorno' if giorni == 1 else 'giorni'}.",
             ['1 m³ = 1000 L.', f"{numero_it(m3)} m³ = {numero_it(litri)} L.", f"{numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)}."],
             forma(i),
         )

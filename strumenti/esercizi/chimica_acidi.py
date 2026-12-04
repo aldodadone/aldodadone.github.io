@@ -72,12 +72,14 @@ def aggiungi(b):
     tamponi = [(pka, rapporto) for pka in (3.75, 4.76, 6.35, 7.2, 9.25) for rapporto in (0.1, 1, 10)]
     for i, (pka, rapporto) in enumerate(b.campione(tamponi, 12)):
         ph = round(pka + math.log10(rapporto), 2)
+        log_r = round(math.log10(rapporto), 2)
+        segno = '+ ' if log_r >= 0 else '− '
         arg.quantita(
             f"Una soluzione tampone contiene un acido debole con pKa = {numero_it(pka)} e la sua base coniugata in rapporto {numero_it(rapporto)} : 1. Qual è il pH?",
             ph, '',
             [round(pka, 2), round(pka - math.log10(rapporto), 2), round(14 - ph, 2), round(ph + 1, 2)],
-            f"Per l\'equazione di Henderson-Hasselbalch pH = pKa + log([base]/[acido]) = {numero_it(pka)} + ({numero_it(round(math.log10(rapporto), 2))}) = {numero_it(ph)}.",
-            ['In un tampone pH = pKa + log([base coniugata]/[acido]).', f"log({numero_it(rapporto)}) = {numero_it(round(math.log10(rapporto), 2))}.", f"pH = {numero_it(pka)} + ({numero_it(round(math.log10(rapporto), 2))}) = {numero_it(ph)}."],
+            f"Per l\'equazione di Henderson-Hasselbalch pH = pKa + log([base]/[acido]) = {numero_it(pka)} {segno}{numero_it(abs(log_r))} = {numero_it(ph)}.",
+            ['In un tampone pH = pKa + log([base coniugata]/[acido]).', f"log({numero_it(rapporto)}) = {numero_it(log_r)}.", f"pH = {numero_it(pka)} {segno}{numero_it(abs(log_r))} = {numero_it(ph)}."],
             forma(i),
         )
     # 4. effetto della diluizione sul pH di un acido forte

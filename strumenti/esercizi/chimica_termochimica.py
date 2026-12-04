@@ -136,7 +136,7 @@ def aggiungi(b):
             f"Un blocco di {nome} da {numero_it(massa)} kg (calore specifico {numero_it(c)} J/(kg·°C)) a {numero_it(t1)} °C viene immerso in 1 kg d'acqua a 20 °C. Qual è la temperatura finale, senza dispersioni?",
             teq, '°C',
             [round((t1 + 20) / 2, 2), round(t1, 2), round(20 + (t1 - 20) / 2, 2), round(teq + 5, 2)],
-            f"Il calore ceduto dal metallo scalda l'acqua: {numero_it(massa)} · {numero_it(c)} · ({numero_it(t1)} − T) = 4180 · (T − 20), da cui T = ({numero_it(massa)}·{numero_it(c)}·{numero_it(t1)} + 4180·20) : ({numero_it(massa)}·{numero_it(c)} + 4180) = {numero_it(teq)} °C.",
+            f"Il calore ceduto dal metallo scalda l'acqua: {numero_it(massa)} · {numero_it(c)} · ({numero_it(t1)} − T) = 4180 · (T − 20), da cui T = ({numero_it(massa)} · {numero_it(c)} · {numero_it(t1)} + 4180 · 20) : ({numero_it(massa)} · {numero_it(c)} + 4180) = {numero_it(teq)} °C.",
             ['Q ceduto = Q assorbito: m₁c₁(T₁ − T) = m₂c₂(T − T₂).', f"Q del metallo: {numero_it(massa)} · {numero_it(c)} · ({numero_it(t1)} − T).", f"Q dell'acqua: 4180 · (T − 20); risolvendo, T = {numero_it(teq)} °C."],
             forma(i),
         )
