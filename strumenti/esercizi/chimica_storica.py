@@ -8,7 +8,7 @@ unità e arrotondamenti) e le scelte con quattro opzioni ricevono la quinta
 import json
 from pathlib import Path
 
-from comune import forme_numeriche
+from comune import forme_numeriche, quarta_variante
 
 SNAPSHOT = Path(__file__).resolve().parent / 'chimica-storica.json'
 QUINTA = 'Nessuna delle precedenti'
@@ -34,13 +34,15 @@ def aggiungi(b):
                 }
             elif e['tipo'] == 'scelta':
                 opzioni = list(e['opzioni'])
+                giusta = opzioni[e['risposta']] if 0 <= e['risposta'] < len(opzioni) else opzioni[0]
                 if QUINTA not in opzioni:
                     opzioni.append(QUINTA)
+                opzioni, giusta = quarta_variante(e['domanda'], opzioni, giusta)
                 esercizio = {
                     'tipo': 'scelta',
                     'domanda': e['domanda'],
                     'opzioni': opzioni,
-                    'risposta': e['risposta'],
+                    'risposta': opzioni.index(giusta),
                     'spiegazione': e['spiegazione'],
                     'passaggi': e['passaggi'],
                 }

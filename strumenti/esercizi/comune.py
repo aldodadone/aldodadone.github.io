@@ -4,6 +4,13 @@ Il formato degli esami è: domande a scelta multipla con cinque opzioni (una sol
 corretta) e domande a completamento, dove si scrive la parola o il numero che manca.
 La banca generata viene scritta in studenti/dati/<materia>.json.
 
+La quinta opzione «Nessuna delle precedenti» non è una riserva da scartare: negli
+esercizi numerici compare sempre, e in uno su cinque la risposta giusta non è fra
+le altre opzioni, così rispondere è davvero quella. Fuori dai gruppi numerici con
+la stessa unità resta l'opzione di riserva, sempre sbagliata: per renderla giusta
+servirebbe inventare una quarta affermazione, e un'opzione scritta apposta si
+riconosce.
+
 Uso tipico, dentro un modulo di materia:
 
     from comune import Banco, numero_it
@@ -18,6 +25,8 @@ import json
 import random
 import re
 from pathlib import Path
+
+from quarta import QUARTA, TABELLE
 
 RADICE = Path(__file__).resolve().parents[2]
 DATI = RADICE / 'studenti' / 'dati'
@@ -52,6 +61,43 @@ def numero_it(x, decimali=2):
 
 def arrotonda(x, decimali=2):
     return round(x + 0.0, decimali)
+
+
+QUINTA = 'Nessuna delle precedenti'
+# le voci della tabella che hanno trovato la loro domanda durante la costruzione
+QUARTE_USATE = set()
+# Quota degli esercizi numerici in cui la risposta giusta non compare fra le
+# opzioni e la risposta è davvero «Nessuna delle precedenti». Con cinque
+# opzioni il caso giusto è uno su cinque, quindi la quinta opzione non diventa
+# né un regalo né una certezza.
+QUOTA_QUINTA = 0.2
+
+_RE_OPZIONE = re.compile(r'^(-?\d+(?:[.,]\d+)?)\s*(.*)$')
+
+
+def opzione_numerica(testo):
+    """(numero, unità) se l'opzione è «12,5 m/s», altrimenti None."""
+    m = _RE_OPZIONE.match(str(testo).strip())
+    if not m:
+        return None
+    return float(m.group(1).replace(',', '.')), m.group(2).strip()
+
+
+def quarta_variante(domanda, opzioni, giusta):
+    """La variante «Nessuna delle precedenti» con la quarta opzione scritta a mano.
+
+    Se la domanda è in quarta.QUARTA la risposta giusta esce dalle opzioni e al
+    suo posto entra quella sbagliata scritta a mano: restano quattro opzioni
+    tutte sbagliate e la quinta, che ora è davvero la risposta.
+    """
+    extra = QUARTA.get(domanda)
+    if not extra or giusta == QUINTA:
+        return opzioni, giusta
+    sbagliate = [o for o in opzioni if o != giusta and o != QUINTA]
+    if len(sbagliate) != 3 or extra in opzioni:
+        return opzioni, giusta
+    QUARTE_USATE.add(domanda)
+    return sbagliate + [extra, QUINTA], QUINTA
 
 
 def forme_numeriche(valore, unita='', decimali=2):
@@ -130,9 +176,10 @@ class Argomento:
                 'Escludi le opzioni che contraddicono la definizione.',
             ]
         opzioni = [o.strip() for o in opzioni]
-        if len(opzioni) == 4 and 'Nessuna delle precedenti' not in opzioni:
+        if len(opzioni) == 4 and QUINTA not in opzioni:
             # nel formato esame le opzioni sono cinque: la quinta è di riserva
-            opzioni.append('Nessuna delle precedenti')
+            # (negli esercizi numerici la aggiunge comunque il passo seguente)
+            opzioni.append(QUINTA)
         if len(opzioni) != 5:
             raise ValueError(f'{self.id}: servono cinque opzioni, non {len(opzioni)}: {domanda[:60]}')
         if giusta not in opzioni:
@@ -141,6 +188,27 @@ class Argomento:
             raise ValueError(f'{self.id}: opzione giusta ripetuta: {domanda[:60]}')
         if len(set(opzioni)) != 5:
             raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
+        # la quarta opzione sbagliata, quando è scritta a mano, rende la quinta
+        # la vera risposta
+        opzioni, giusta = quarta_variante(domanda, opzioni, giusta)
+        if len(set(opzioni)) != 5:
+            raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
+        if giusta != QUINTA:
+            candidato = opzioni if QUINTA in opzioni else opzioni + [QUINTA]
+            sbagliate = self._senza_la_giusta(candidato, giusta)
+            if sbagliate:
+                if self.banca.quinta.random() < QUOTA_QUINTA:
+                    # la risposta giusta esce dalle opzioni e la quinta diventa
+                    # quella davvero corretta
+                    opzioni = sbagliate + [QUINTA]
+                    giusta = QUINTA
+                else:
+                    # negli esercizi numerici la quinta opzione si vede sempre:
+                    # se non è la risposta, la risposta deve restare fra le
+                    # opzioni e si rinuncia all'ultimo distrattore
+                    opzioni = [giusta] + sbagliate[:-1] + [QUINTA]
+                if len(set(opzioni)) != 5:
+                    raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
         mescolate = opzioni[:]
         self.banca.rng.shuffle(mescolate)
         self._aggiungi(
@@ -154,6 +222,46 @@ class Argomento:
             },
             domanda,
         )
+
+    def _senza_la_giusta(self, opzioni, giusta):
+        """Le quattro opzioni sbagliate della variante «Nessuna delle precedenti».
+
+        Vale solo per i gruppi numerici con la stessa unità: lì si controlla che
+        nessuna opzione valga quanto la risposta giusta e, se ne manca una, si
+        aggiunge un errore di calcolo dello stesso tipo degli altri distrattori.
+        Per le domande con opzioni a parole non si inventa niente: un'opzione
+        scritta male si riconosce e non misura più nulla.
+        """
+        coppie = [opzione_numerica(o) for o in opzioni if o != QUINTA]
+        if any(c is None for c in coppie):
+            return None
+        unita = {c[1] for c in coppie}
+        numeri = [c[0] for c in coppie]
+        if len(unita) != 1 or len(set(numeri)) != len(numeri):
+            return None
+        unita = unita.pop()
+        corretto = opzione_numerica(giusta)
+        if corretto is None or abs(corretto[0]) < 1e-12:
+            return None
+        sbagliate = [o for o in opzioni if o != giusta and o != QUINTA]
+        for o in sbagliate:
+            if abs(opzione_numerica(o)[0] - corretto[0]) <= 1e-9 * max(1, abs(corretto[0])):
+                # un «distrattore» che vale quanto la risposta non è sbagliato
+                return None
+        if len(sbagliate) == 3:
+            for fattore in (2, 0.5, 3, 1 / 3, 10, 0.1, 1.5, 4, 0.25):
+                nuovo = corretto[0] * fattore
+                if any(abs(nuovo - n) <= 1e-9 * max(1, abs(nuovo)) for n in numeri):
+                    continue
+                testo = f'{numero_it(nuovo)} {unita}'.strip()
+                if testo not in opzioni:
+                    sbagliate.append(testo)
+                    break
+            else:
+                return None
+        if len(sbagliate) != 4:
+            return None
+        return sbagliate
 
     def quantita(self, domanda, valore, unita, distrattori, spiegazione, passaggi, forma='scelta'):
         """Esercizio su un valore numerico, a scelta (cinque opzioni) o a completamento.
@@ -219,6 +327,9 @@ class Banco:
         self.nome = nome
         self.argomenti = []
         self.rng = random.Random(seed)
+        # generatore separato: la scelta della quinta opzione non deve spostare
+        # l'estrazione e il mescolamento del resto della banca
+        self.quinta = random.Random(seed + 977)
 
     def campione(self, pool, n):
         """Estrae n casi distinti dal pool; se il pool è più corto, li usa tutti."""
@@ -260,6 +371,14 @@ class Banco:
             print(f'  {a.id:<14} {len(a.esercizi):>4} esercizi ({scelte} scelta, {len(a.esercizi) - scelte} completamento)')
             if a.scartate:
                 print(f'  {"":<14} {a.scartate:>4} domande ripetute, lasciate fuori')
+        con = [e for a in self.argomenti for e in a.esercizi if e['tipo'] == 'scelta' and QUINTA in e['opzioni']]
+        giuste = sum(1 for e in con if e['opzioni'][e['risposta']] == QUINTA)
+        if con:
+            print(f'  «{QUINTA}»: {giuste} risposte giuste su {len(con)} esercizi che la contengono ({giuste / len(con):.0%})')
+        mia = TABELLE.get(self.materia_id)
+        if mia:
+            abbinate = sum(1 for k in mia if k in QUARTE_USATE)
+            print(f'  quarte opzioni scritte a mano: {abbinate} su {len(mia)} abbinate')
         return percorso
 
     def controlla(self):
@@ -282,4 +401,29 @@ class Banco:
                         errori.append(f"{e['id']}: risposte equivalenti ripetute")
                 if not e['spiegazione'] or len(e['passaggi']) < 2:
                     errori.append(f"{e['id']}: spiegazione o passaggi mancanti")
+        # la quinta opzione non deve tornare a essere un'opzione da scartare
+        # sempre, né diventare la risposta in modo prevedibile
+        for a in self.argomenti:
+            con = [e for e in a.esercizi if e['tipo'] == 'scelta' and QUINTA in e['opzioni']]
+            if not con:
+                continue
+            giuste = sum(1 for e in con if e['opzioni'][e['risposta']] == QUINTA)
+            if giuste / len(con) > 0.35:
+                errori.append(f'{a.id}: «{QUINTA}» è la risposta nel {giuste / len(con):.0%} degli esercizi che la contengono')
+        tutte = [e for a in self.argomenti for e in a.esercizi if e['tipo'] == 'scelta' and QUINTA in e['opzioni']]
+        if tutte:
+            giuste = sum(1 for e in tutte if e['opzioni'][e['risposta']] == QUINTA)
+            if giuste / len(tutte) < 0.08:
+                errori.append(f'«{QUINTA}» è quasi sempre sbagliata: {giuste} su {len(tutte)}')
+        # ogni voce scritta a mano deve trovare la sua domanda: se una domanda
+        # cambia, la variante sparirebbe senza dire niente
+        mia = TABELLE.get(self.materia_id)
+        if mia:
+            mancate = [k for k in mia if k not in QUARTE_USATE]
+            if mancate:
+                errori.append(
+                    f'quarta.py ({self.materia_id}): {len(mancate)} voci su {len(mia)} non trovano la domanda'
+                )
+                for k in mancate:
+                    errori.append(f'  · {k[:80]}')
         return errori
