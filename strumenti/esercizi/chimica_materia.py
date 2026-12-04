@@ -3,6 +3,23 @@
 from comune import numero_it
 
 
+def distrattori_interi(valore, candidati):
+    """Quattro distrattori interi e positivi: niente «0,2 flaconi» o «0,3 giorni».
+
+    Si scartano i candidati non interi, nulli o uguali alla risposta e, se
+    servono altre opzioni, si completa con multipli e vicini interi del valore.
+    """
+    uscita = []
+    extra = [valore * k for k in (2, 3, 10)] + [valore + k for k in (1, 2, 3, 5, 10)]
+    for c in list(candidati) + extra:
+        c = int(round(c))
+        if c > 0 and c != int(round(valore)) and c not in uscita:
+            uscita.append(c)
+        if len(uscita) == 4:
+            break
+    return uscita
+
+
 def aggiungi(b):
     arg = b.argomento(
         'materia',
@@ -28,7 +45,7 @@ def aggiungi(b):
         arg.quantita(
             f"Una confezione di {prodotto} contiene {numero_it(kg)} kg. Ogni prova di laboratorio richiede {numero_it(dose)} g di prodotto. Quante prove si possono preparare?",
             dosi, '',
-            [grammi, round(kg * dose, 2), round(dose / 1000, 3), round(kg * 100 / dose, 2)],
+            distrattori_interi(dosi, [grammi, dose, dosi * 2, dosi * 10]),
             f"Prima la massa va portata in grammi: {numero_it(kg)} kg = {numero_it(grammi)} g. Poi si divide per la dose: {numero_it(grammi)} : {numero_it(dose)} = {numero_it(dosi)} prove.",
             ['1 kg = 1000 g.', f"{numero_it(kg)} kg = {numero_it(grammi)} g.", f"{numero_it(grammi)} : {numero_it(dose)} = {numero_it(dosi)}."],
             forma(i),
@@ -47,7 +64,7 @@ def aggiungi(b):
         arg.quantita(
             f"Ogni compressa di {farmaco} contiene {numero_it(mg)} mg di principio attivo. Il medico prescrive una dose da {numero_it(dose_g)} g. Quante compresse servono?",
             compresse, '',
-            [dose_mg, round(mg, 1), round(dose_g / mg, 4), round(mg / dose_g, 1)],
+            distrattori_interi(compresse, [dose_mg, mg, compresse * 2, compresse * 10]),
             f"La dose in milligrammi è {numero_it(dose_g)} g = {numero_it(dose_mg)} mg; dividendo per il contenuto di una compressa: {numero_it(dose_mg)} : {numero_it(mg)} = {numero_it(compresse)} compresse.",
             ['1 g = 1000 mg.', f"{numero_it(dose_g)} g = {numero_it(dose_mg)} mg.", f"{numero_it(dose_mg)} : {numero_it(mg)} = {numero_it(compresse)}."],
             forma(i),
@@ -66,7 +83,7 @@ def aggiungi(b):
         arg.quantita(
             f"Una tanica contiene {numero_it(litri)} L di {liquido}. Quanti flaconi da {numero_it(ml)} mL si possono riempire?",
             flaconi, '',
-            [millilitri, round(litri * ml, 2), round(ml / 1000, 3), round(litri * 100 / ml, 2)],
+            distrattori_interi(flaconi, [millilitri, ml, flaconi * 2, flaconi * 10]),
             f"Il volume in millilitri è {numero_it(litri)} L = {numero_it(millilitri)} mL; dividendo per la capacità del flacone: {numero_it(millilitri)} : {numero_it(ml)} = {numero_it(flaconi)} flaconi.",
             ['1 L = 1000 mL.', f"{numero_it(litri)} L = {numero_it(millilitri)} mL.", f"{numero_it(millilitri)} : {numero_it(ml)} = {numero_it(flaconi)}."],
             forma(i),
@@ -82,7 +99,7 @@ def aggiungi(b):
         arg.quantita(
             f"Una cisterna contiene {numero_it(m3)} m³ d'acqua. Ogni giorno se ne consumano {numero_it(consumo)} L. Per quanti giorni basta l'acqua?",
             giorni, '',
-            [litri, round(m3 * consumo, 2), round(consumo / 1000, 4), round(litri / (consumo * 10), 2)],
+            distrattori_interi(giorni, [litri, consumo, giorni * 2, giorni * 10]),
             f"Il volume in litri è {numero_it(m3)} m³ = {numero_it(litri)} L; dividendo per il consumo quotidiano: {numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)} {'giorno' if giorni == 1 else 'giorni'}.",
             ['1 m³ = 1000 L.', f"{numero_it(m3)} m³ = {numero_it(litri)} L.", f"{numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)}."],
             forma(i),

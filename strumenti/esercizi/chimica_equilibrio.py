@@ -213,12 +213,12 @@ def aggiungi(b):
         ("solfuro di mercurio HgS", "HgS"), ("solfuro di nichel NiS", "NiS"),
     ]
     for i, (nome, formula) in enumerate(b.campione(sali, 12)):
-        s = [0.1, 0.05, 0.02, 0.01][i % 4]
+        s = [0.1, 0.05, 0.01][i % 3]
         kps = round(s * s, 6)
         arg.quantita(
             f"In una soluzione satura di {nome} la solubilità è {numero_it(s)} mol/L. Ogni formula libera uno ione positivo e uno negativo. Quanto vale il prodotto di solubilità?",
             kps, '',
-            [round(2 * s, 4), round(s / 2, 4), round(4 * s * s, 6), round(s, 4)],
+            [round(2 * s, 4), round(4 * s * s, 6), round(s, 4), round(100 * s * s, 6)],
             f"All\'equilibrio {formula}(s) ⇌ ione⁺ + ione⁻, quindi [ione⁺] = [ione⁻] = {numero_it(s)} mol/L e Kps = {numero_it(s)}² = {numero_it(kps)}.",
             ['Con due ioni in rapporto 1 : 1 il Kps è il quadrato della solubilità.', f"[ione⁺] = [ione⁻] = {numero_it(s)} mol/L.", f"Kps = {numero_it(s)}² = {numero_it(kps)}."],
             forma(i),

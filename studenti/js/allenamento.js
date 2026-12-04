@@ -53,6 +53,16 @@ function disegnaBarra() {
         return `<span class="${classe}"></span>`;
       })
       .join('');
+    // la fila può essere più larga della barra: si tiene al centro il punto attuale
+    const ora = puntiBox.querySelector('.punto.ora');
+    if (ora) {
+      const centra = () => {
+        const dentro = ora.offsetLeft - puntiBox.offsetLeft;
+        puntiBox.scrollLeft = Math.max(0, dentro - (puntiBox.clientWidth - ora.offsetWidth) / 2);
+      };
+      centra();
+      requestAnimationFrame(centra);
+    }
   }
   if (contatore) contatore.textContent = `${Math.min(indice + 1, totale)} di ${totale}`;
   if (barra) barra.hidden = false;

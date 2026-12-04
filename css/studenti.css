@@ -85,11 +85,12 @@
 .player{padding-block:24px 72px}
 .barra-sessione{position:sticky;top:76px;z-index:5;display:flex;align-items:center;gap:16px;padding:12px 0;background:var(--fondo);border-bottom:2px solid var(--linea)}
 @media (max-width:600px){.barra-sessione{top:64px}}
-.punti{display:flex;gap:5px;flex:none}
-.punto{width:9px;height:9px;border-radius:50%;background:var(--linea)}
+.punti{display:flex;gap:5px;flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.punti::-webkit-scrollbar{display:none}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--linea);flex:none}
 .punto.ok{background:var(--acqua)}
 .punto.no{background:var(--terracotta)}
-.contatore{margin:0;font-weight:800;font-size:15px}
+.contatore{margin:0;font-weight:800;font-size:15px;flex:none;white-space:nowrap}
 .barra-sessione .luogo{margin:0 0 0 auto;font-size:15px;color:var(--tenue);font-weight:700}
 .player-griglia{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:28px;align-items:start;margin-top:28px}
 @media (max-width:900px){.player-griglia{grid-template-columns:1fr}.sessione{display:none}}
