@@ -74,7 +74,7 @@ def aggiungi(b):
     # 4. per quanti giorni basta una cisterna
     cisterne = [
         (0.5, 250), (1, 200), (2, 400), (0.2, 100), (3, 300), (0.1, 50),
-        (4, 500), (0.05, 25), (2.5, 250), (0.005, 5), (1.5, 150), (0.02, 10),
+        (4, 500), (0.05, 25), (2.5, 250), (0.01, 10), (1.5, 150), (0.02, 10),
     ]
     for i, (m3, consumo) in enumerate(b.campione(cisterne, 10)):
         litri = round(m3 * 1000, 2)

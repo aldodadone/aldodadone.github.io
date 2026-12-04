@@ -861,20 +861,20 @@
     {
      "id": "mat-0050",
      "tipo": "scelta",
-     "domanda": "Una cisterna contiene 0,01 m³ d'acqua. Ogni giorno se ne consumano 5 L. Per quanti giorni basta l'acqua?",
+     "domanda": "Una cisterna contiene 0,01 m³ d'acqua. Ogni giorno se ne consumano 10 L. Per quanti giorni basta l'acqua?",
      "opzioni": [
-      "5",
+      "10",
       "0,01",
-      "0,03",
       "0,1",
+      "2",
       "1"
      ],
      "risposta": 4,
-     "spiegazione": "Il volume in litri è 0,01 m³ = 5 L; dividendo per il consumo quotidiano: 5 : 5 = 1 giorno.",
+     "spiegazione": "Il volume in litri è 0,01 m³ = 10 L; dividendo per il consumo quotidiano: 10 : 10 = 1 giorno.",
      "passaggi": [
       "1 m³ = 1000 L.",
-      "0,01 m³ = 5 L.",
-      "5 : 5 = 1."
+      "0,01 m³ = 10 L.",
+      "10 : 10 = 1."
      ]
     },
     {
