@@ -15383,7 +15383,7 @@
       "0,12 mol",
       "2,5 mol",
       "0,5 mol",
-      "0,03 mol"
+      "0,025 mol"
      ],
      "risposta": 0,
      "spiegazione": "Da pV = nRT ricavo n = pV/(RT) = 1 · 5,6 : (0,0821 · 273) = 0,25 mol.",
@@ -15741,7 +15741,7 @@
       "0,04 g/L",
       "0,18 g/L",
       "0,9 g/L",
-      "0,01 g/L"
+      "0,045 g/L"
      ],
      "risposta": 0,
      "spiegazione": "Dall'equazione di stato, d = pM/(RT) = 2 : (0,0821 · 273) = 0,09 g/L.",
@@ -17542,11 +17542,11 @@
       "1,46",
       "1,46 g"
      ],
-     "spiegazione": "Servono 0,1 · 0,25 = 0,03 mol; moltiplicando per la massa molare: 0,03 · 58,5 = 1,46 g.",
+     "spiegazione": "Servono 0,1 · 0,25 = 0,025 mol; moltiplicando per la massa molare: 0,025 · 58,5 = 1,46 g.",
      "passaggi": [
       "Prima n = M · V, poi m = n · M.",
-      "n = 0,03 mol.",
-      "m = 0,03 · 58,5 = 1,46 g."
+      "n = 0,025 mol.",
+      "m = 0,025 · 58,5 = 1,46 g."
      ]
     },
     {
@@ -17703,11 +17703,11 @@
       "1",
       "1 g"
      ],
-     "spiegazione": "Servono 0,1 · 0,25 = 0,03 mol; moltiplicando per la massa molare: 0,03 · 40 = 1 g.",
+     "spiegazione": "Servono 0,1 · 0,25 = 0,025 mol; moltiplicando per la massa molare: 0,025 · 40 = 1 g.",
      "passaggi": [
       "Prima n = M · V, poi m = n · M.",
-      "n = 0,03 mol.",
-      "m = 0,03 · 40 = 1 g."
+      "n = 0,025 mol.",
+      "m = 0,025 · 40 = 1 g."
      ]
     },
     {
@@ -17717,16 +17717,16 @@
      "opzioni": [
       "2,53 g",
       "25,25 g",
-      "0,03 g",
+      "0,025 g",
       "1,26 g",
       "10,1 g"
      ],
      "risposta": 0,
-     "spiegazione": "Servono 0,1 · 0,25 = 0,03 mol; moltiplicando per la massa molare: 0,03 · 101 = 2,53 g.",
+     "spiegazione": "Servono 0,1 · 0,25 = 0,025 mol; moltiplicando per la massa molare: 0,025 · 101 = 2,53 g.",
      "passaggi": [
       "Prima n = M · V, poi m = n · M.",
-      "n = 0,03 mol.",
-      "m = 0,03 · 101 = 2,53 g."
+      "n = 0,025 mol.",
+      "m = 0,025 · 101 = 2,53 g."
      ]
     },
     {
@@ -17928,7 +17928,7 @@
      "domanda": "Si diluiscono 0,1 L di soluzione 0,5 M fino a 1 L. Qual è la nuova molarità?",
      "opzioni": [
       "0,5 mol/L",
-      "0,03 mol/L",
+      "0,025 mol/L",
       "0,05 mol/L",
       "5 mol/L",
       "0,1 mol/L"
@@ -17949,7 +17949,7 @@
       "0,5 mol/L",
       "5 mol/L",
       "0,05 mol/L",
-      "0,03 mol/L",
+      "0,025 mol/L",
       "0,1 mol/L"
      ],
      "risposta": 2,
@@ -19382,11 +19382,11 @@
       "0,045",
       "0,045 mol/L"
      ],
-     "spiegazione": "Si divide la concentrazione in g/L per la massa molare: 5 : 111 = 0,04 mol/L.",
+     "spiegazione": "Si divide la concentrazione in g/L per la massa molare: 5 : 111 = 0,045 mol/L.",
      "passaggi": [
       "g/L diviso g/mol dà mol/L.",
       "M = 5 : 111.",
-      "M = 0,04 mol/L."
+      "M = 0,045 mol/L."
      ]
     },
     {
@@ -19470,7 +19470,7 @@
       "15 mol/L",
       "0,07 mol/L",
       "2160 mol/L",
-      "0,03 mol/L"
+      "0,034 mol/L"
      ],
      "risposta": 2,
      "spiegazione": "Si divide la concentrazione in g/L per la massa molare: 12 : 180 = 0,07 mol/L.",
@@ -20059,7 +20059,7 @@
      "opzioni": [
       "0,25 mol/L",
       "0,05 mol/L",
-      "0,04 mol/L",
+      "0,045 mol/L",
       "0,5 mol/L",
       "0,2 mol/L"
      ],
@@ -20112,7 +20112,7 @@
      "opzioni": [
       "0,2 mol/L",
       "0,5 mol/L",
-      "0,02 mol/L",
+      "0,016 mol/L",
       "0,4 mol/L",
       "0,8 mol/L"
      ],
@@ -20185,7 +20185,7 @@
       "0,25 mol/L",
       "0,4 mol/L",
       "0,1 mol/L",
-      "0,02 mol/L",
+      "0,023 mol/L",
       "0,8 mol/L"
      ],
      "risposta": 1,
@@ -20982,14 +20982,14 @@
     {
      "id": "aci-0024",
      "tipo": "testo",
-     "domanda": "Una soluzione di idrossido di potassio ha concentrazione 0,01 mol/L ed è completamente dissociata (un solo OH⁻ per formula). Qual è il pH a 25 °C?",
+     "domanda": "Una soluzione di idrossido di potassio ha concentrazione 0,005 mol/L ed è completamente dissociata (un solo OH⁻ per formula). Qual è il pH a 25 °C?",
      "risposte": [
       "11,7"
      ],
-     "spiegazione": "La base è forte, quindi [OH⁻] = 0,01 mol/L: pOH = 2,3 e pH = 14 − 2,3 = 11,7.",
+     "spiegazione": "La base è forte, quindi [OH⁻] = 0,005 mol/L: pOH = 2,3 e pH = 14 − 2,3 = 11,7.",
      "passaggi": [
       "Per una base forte [OH⁻] coincide con la concentrazione della base.",
-      "pOH = −log 0,01 = 2,3.",
+      "pOH = −log 0,005 = 2,3.",
       "pH = 14 − 2,3 = 11,7."
      ]
     },
@@ -21118,6 +21118,25 @@
     },
     {
      "id": "aci-0032",
+     "tipo": "scelta",
+     "domanda": "Una soluzione di idrossido di potassio ha concentrazione 0,01 mol/L ed è completamente dissociata (un solo OH⁻ per formula). Qual è il pH a 25 °C?",
+     "opzioni": [
+      "2",
+      "3",
+      "12",
+      "11",
+      "16"
+     ],
+     "risposta": 2,
+     "spiegazione": "La base è forte, quindi [OH⁻] = 0,01 mol/L: pOH = 2 e pH = 14 − 2 = 12.",
+     "passaggi": [
+      "Per una base forte [OH⁻] coincide con la concentrazione della base.",
+      "pOH = −log 0,01 = 2.",
+      "pH = 14 − 2 = 12."
+     ]
+    },
+    {
+     "id": "aci-0033",
      "tipo": "testo",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 9,25 e la sua base coniugata in rapporto 1 : 1. Qual è il pH?",
      "risposte": [
@@ -21132,7 +21151,7 @@
      ]
     },
     {
-     "id": "aci-0033",
+     "id": "aci-0034",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 6,35 e la sua base coniugata in rapporto 10 : 1. Qual è il pH?",
      "opzioni": [
@@ -21151,7 +21170,7 @@
      ]
     },
     {
-     "id": "aci-0034",
+     "id": "aci-0035",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 4,76 e la sua base coniugata in rapporto 0,1 : 1. Qual è il pH?",
      "opzioni": [
@@ -21170,7 +21189,7 @@
      ]
     },
     {
-     "id": "aci-0035",
+     "id": "aci-0036",
      "tipo": "testo",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 6,35 e la sua base coniugata in rapporto 0,1 : 1. Qual è il pH?",
      "risposte": [
@@ -21185,7 +21204,7 @@
      ]
     },
     {
-     "id": "aci-0036",
+     "id": "aci-0037",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 4,76 e la sua base coniugata in rapporto 10 : 1. Qual è il pH?",
      "opzioni": [
@@ -21204,7 +21223,7 @@
      ]
     },
     {
-     "id": "aci-0037",
+     "id": "aci-0038",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 3,75 e la sua base coniugata in rapporto 10 : 1. Qual è il pH?",
      "opzioni": [
@@ -21223,7 +21242,7 @@
      ]
     },
     {
-     "id": "aci-0038",
+     "id": "aci-0039",
      "tipo": "testo",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 6,35 e la sua base coniugata in rapporto 1 : 1. Qual è il pH?",
      "risposte": [
@@ -21238,7 +21257,7 @@
      ]
     },
     {
-     "id": "aci-0039",
+     "id": "aci-0040",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 4,76 e la sua base coniugata in rapporto 1 : 1. Qual è il pH?",
      "opzioni": [
@@ -21257,7 +21276,7 @@
      ]
     },
     {
-     "id": "aci-0040",
+     "id": "aci-0041",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 7,2 e la sua base coniugata in rapporto 10 : 1. Qual è il pH?",
      "opzioni": [
@@ -21276,7 +21295,7 @@
      ]
     },
     {
-     "id": "aci-0041",
+     "id": "aci-0042",
      "tipo": "testo",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 9,25 e la sua base coniugata in rapporto 10 : 1. Qual è il pH?",
      "risposte": [
@@ -21291,7 +21310,7 @@
      ]
     },
     {
-     "id": "aci-0042",
+     "id": "aci-0043",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 3,75 e la sua base coniugata in rapporto 0,1 : 1. Qual è il pH?",
      "opzioni": [
@@ -21310,7 +21329,7 @@
      ]
     },
     {
-     "id": "aci-0043",
+     "id": "aci-0044",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone contiene un acido debole con pKa = 9,25 e la sua base coniugata in rapporto 0,1 : 1. Qual è il pH?",
      "opzioni": [
@@ -21329,7 +21348,7 @@
      ]
     },
     {
-     "id": "aci-0044",
+     "id": "aci-0045",
      "tipo": "testo",
      "domanda": "Una soluzione di acido forte ha pH 2. Viene diluita 1000 volte con acqua. Di quanto aumenta il pH?",
      "risposte": [
@@ -21343,7 +21362,7 @@
      ]
     },
     {
-     "id": "aci-0045",
+     "id": "aci-0046",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 2,5. Viene diluita 100 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21362,7 +21381,7 @@
      ]
     },
     {
-     "id": "aci-0046",
+     "id": "aci-0047",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 3,5. Viene diluita 1000 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21381,7 +21400,7 @@
      ]
     },
     {
-     "id": "aci-0047",
+     "id": "aci-0048",
      "tipo": "testo",
      "domanda": "Una soluzione di acido forte ha pH 4. Viene diluita 10 volte con acqua. Di quanto aumenta il pH?",
      "risposte": [
@@ -21395,7 +21414,7 @@
      ]
     },
     {
-     "id": "aci-0048",
+     "id": "aci-0049",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 4. Viene diluita 100 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21414,7 +21433,7 @@
      ]
     },
     {
-     "id": "aci-0049",
+     "id": "aci-0050",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 2. Viene diluita 10 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21433,7 +21452,7 @@
      ]
     },
     {
-     "id": "aci-0050",
+     "id": "aci-0051",
      "tipo": "testo",
      "domanda": "Una soluzione di acido forte ha pH 3. Viene diluita 1000 volte con acqua. Di quanto aumenta il pH?",
      "risposte": [
@@ -21447,7 +21466,7 @@
      ]
     },
     {
-     "id": "aci-0051",
+     "id": "aci-0052",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 3,5. Viene diluita 100 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21466,7 +21485,7 @@
      ]
     },
     {
-     "id": "aci-0052",
+     "id": "aci-0053",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 4,5. Viene diluita 1000 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21485,7 +21504,7 @@
      ]
     },
     {
-     "id": "aci-0053",
+     "id": "aci-0054",
      "tipo": "testo",
      "domanda": "Una soluzione di acido forte ha pH 2. Viene diluita 100 volte con acqua. Di quanto aumenta il pH?",
      "risposte": [
@@ -21499,7 +21518,7 @@
      ]
     },
     {
-     "id": "aci-0054",
+     "id": "aci-0055",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 4. Viene diluita 1000 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21518,7 +21537,7 @@
      ]
     },
     {
-     "id": "aci-0055",
+     "id": "aci-0056",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido forte ha pH 4,5. Viene diluita 10 volte con acqua. Di quanto aumenta il pH?",
      "opzioni": [
@@ -21537,7 +21556,7 @@
      ]
     },
     {
-     "id": "aci-0056",
+     "id": "aci-0057",
      "tipo": "testo",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,1 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "risposte": [
@@ -21551,7 +21570,7 @@
      ]
     },
     {
-     "id": "aci-0057",
+     "id": "aci-0058",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 1 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21570,7 +21589,7 @@
      ]
     },
     {
-     "id": "aci-0058",
+     "id": "aci-0059",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,001 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21589,7 +21608,7 @@
      ]
     },
     {
-     "id": "aci-0059",
+     "id": "aci-0060",
      "tipo": "testo",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,02 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "risposte": [
@@ -21603,7 +21622,7 @@
      ]
     },
     {
-     "id": "aci-0060",
+     "id": "aci-0061",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,05 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21622,7 +21641,7 @@
      ]
     },
     {
-     "id": "aci-0061",
+     "id": "aci-0062",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,0001 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21641,7 +21660,7 @@
      ]
     },
     {
-     "id": "aci-0062",
+     "id": "aci-0063",
      "tipo": "testo",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,5 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "risposte": [
@@ -21655,7 +21674,7 @@
      ]
     },
     {
-     "id": "aci-0063",
+     "id": "aci-0064",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,01 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21674,7 +21693,7 @@
      ]
     },
     {
-     "id": "aci-0064",
+     "id": "aci-0065",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,004 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21693,7 +21712,7 @@
      ]
     },
     {
-     "id": "aci-0065",
+     "id": "aci-0066",
      "tipo": "testo",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,002 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "risposte": [
@@ -21707,7 +21726,26 @@
      ]
     },
     {
-     "id": "aci-0066",
+     "id": "aci-0067",
+     "tipo": "scelta",
+     "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,005 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
+     "opzioni": [
+      "0,005",
+      "3,3",
+      "11,7",
+      "2,3",
+      "4,6"
+     ],
+     "risposta": 3,
+     "spiegazione": "Essendo un acido forte, [H⁺] = 0,005 mol/L e pH = −log 0,005 = 2,3.",
+     "passaggi": [
+      "Per un acido forte [H⁺] coincide con la concentrazione dell'acido.",
+      "pH = −log 0,005.",
+      "pH = 2,3."
+     ]
+    },
+    {
+     "id": "aci-0068",
      "tipo": "scelta",
      "domanda": "Una soluzione di acido cloridrico ha concentrazione 0,0005 mol/L. Qual è il pH? (l'acido è forte, completamente dissociato)",
      "opzioni": [
@@ -21726,7 +21764,7 @@
      ]
     },
     {
-     "id": "aci-0067",
+     "id": "aci-0069",
      "tipo": "testo",
      "domanda": "Una soluzione acida con pH 4 viene diluita 10 volte con acqua. Qual è il nuovo pH?",
      "risposte": [
@@ -21740,7 +21778,7 @@
      ]
     },
     {
-     "id": "aci-0068",
+     "id": "aci-0070",
      "tipo": "scelta",
      "domanda": "Una soluzione acida con pH 3 viene diluita 10 volte con acqua. Qual è il nuovo pH?",
      "opzioni": [
@@ -21759,7 +21797,7 @@
      ]
     },
     {
-     "id": "aci-0069",
+     "id": "aci-0071",
      "tipo": "scelta",
      "domanda": "Una soluzione acida con pH 3 viene diluita 100 volte con acqua. Qual è il nuovo pH?",
      "opzioni": [
@@ -21778,7 +21816,7 @@
      ]
     },
     {
-     "id": "aci-0070",
+     "id": "aci-0072",
      "tipo": "testo",
      "domanda": "Una soluzione acida con pH 4 viene diluita 100 volte con acqua. Qual è il nuovo pH?",
      "risposte": [
@@ -21792,7 +21830,7 @@
      ]
     },
     {
-     "id": "aci-0071",
+     "id": "aci-0073",
      "tipo": "scelta",
      "domanda": "Una soluzione acida con pH 1 viene diluita 10 volte con acqua. Qual è il nuovo pH?",
      "opzioni": [
@@ -21811,7 +21849,7 @@
      ]
     },
     {
-     "id": "aci-0072",
+     "id": "aci-0074",
      "tipo": "scelta",
      "domanda": "Una soluzione acida con pH 2 viene diluita 100 volte con acqua. Qual è il nuovo pH?",
      "opzioni": [
@@ -21830,7 +21868,7 @@
      ]
     },
     {
-     "id": "aci-0073",
+     "id": "aci-0075",
      "tipo": "testo",
      "domanda": "Una soluzione acida con pH 2 viene diluita 10 volte con acqua. Qual è il nuovo pH?",
      "risposte": [
@@ -21844,7 +21882,7 @@
      ]
     },
     {
-     "id": "aci-0074",
+     "id": "aci-0076",
      "tipo": "scelta",
      "domanda": "Una soluzione acida con pH 1 viene diluita 100 volte con acqua. Qual è il nuovo pH?",
      "opzioni": [
@@ -21863,7 +21901,7 @@
      ]
     },
     {
-     "id": "aci-0075",
+     "id": "aci-0077",
      "tipo": "testo",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 0,5 mol di CH₃COOH?",
      "risposte": [
@@ -21878,7 +21916,7 @@
      ]
     },
     {
-     "id": "aci-0076",
+     "id": "aci-0078",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1 mol di CH₃COOH?",
      "opzioni": [
@@ -21897,7 +21935,7 @@
      ]
     },
     {
-     "id": "aci-0077",
+     "id": "aci-0079",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1,5 mol di H₂SO₄?",
      "opzioni": [
@@ -21916,7 +21954,7 @@
      ]
     },
     {
-     "id": "aci-0078",
+     "id": "aci-0080",
      "tipo": "testo",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 2 mol di H₃PO₄?",
      "risposte": [
@@ -21931,7 +21969,7 @@
      ]
     },
     {
-     "id": "aci-0079",
+     "id": "aci-0081",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 0,5 mol di HNO₃?",
      "opzioni": [
@@ -21950,7 +21988,7 @@
      ]
     },
     {
-     "id": "aci-0080",
+     "id": "aci-0082",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1 mol di H₃PO₄?",
      "opzioni": [
@@ -21969,7 +22007,7 @@
      ]
     },
     {
-     "id": "aci-0081",
+     "id": "aci-0083",
      "tipo": "testo",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1,5 mol di HNO₃?",
      "risposte": [
@@ -21984,7 +22022,7 @@
      ]
     },
     {
-     "id": "aci-0082",
+     "id": "aci-0084",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 0,5 mol di H₂SO₄?",
      "opzioni": [
@@ -22003,7 +22041,7 @@
      ]
     },
     {
-     "id": "aci-0083",
+     "id": "aci-0085",
      "tipo": "testo",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1 mol di HCl?",
      "risposte": [
@@ -22018,7 +22056,7 @@
      ]
     },
     {
-     "id": "aci-0084",
+     "id": "aci-0086",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1,5 mol di CH₃COOH?",
      "opzioni": [
@@ -22037,7 +22075,7 @@
      ]
     },
     {
-     "id": "aci-0085",
+     "id": "aci-0087",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 2 mol di CH₃COOH?",
      "opzioni": [
@@ -22056,7 +22094,7 @@
      ]
     },
     {
-     "id": "aci-0086",
+     "id": "aci-0088",
      "tipo": "scelta",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 1 mol di H₂SO₄?",
      "opzioni": [
@@ -22075,7 +22113,7 @@
      ]
     },
     {
-     "id": "aci-0087",
+     "id": "aci-0089",
      "tipo": "testo",
      "domanda": "Quante moli di NaOH servono per neutralizzare completamente 2 mol di HCl?",
      "risposte": [
@@ -22090,7 +22128,7 @@
      ]
     },
     {
-     "id": "aci-0088",
+     "id": "aci-0090",
      "tipo": "testo",
      "domanda": "Quanti mL di NaOH 0,2 M servono per neutralizzare 20 mL di HCl 0,1 M?",
      "risposte": [
@@ -22105,7 +22143,7 @@
      ]
     },
     {
-     "id": "aci-0089",
+     "id": "aci-0091",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,1 M servono per neutralizzare 20 mL di HCl 0,2 M?",
      "opzioni": [
@@ -22124,7 +22162,7 @@
      ]
     },
     {
-     "id": "aci-0090",
+     "id": "aci-0092",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,1 M servono per neutralizzare 10 mL di HCl 0,3 M?",
      "opzioni": [
@@ -22143,7 +22181,7 @@
      ]
     },
     {
-     "id": "aci-0091",
+     "id": "aci-0093",
      "tipo": "testo",
      "domanda": "Quanti mL di NaOH 0,2 M servono per neutralizzare 40 mL di HCl 0,05 M?",
      "risposte": [
@@ -22158,7 +22196,7 @@
      ]
     },
     {
-     "id": "aci-0092",
+     "id": "aci-0094",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,05 M servono per neutralizzare 15 mL di HCl 0,1 M?",
      "opzioni": [
@@ -22172,12 +22210,12 @@
      "spiegazione": "Le moli di acido sono 0,0015 mol; servono altrettante moli di base, cioè 30 mL di NaOH 0,05 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,1 mol/L · 0,01 L = 0,0015 mol.",
+      "n(HCl) = 0,1 mol/L · 0,015 L = 0,0015 mol.",
       "V(base) = 0,0015 : 0,05 = 0,03 L = 30 mL."
      ]
     },
     {
-     "id": "aci-0093",
+     "id": "aci-0095",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,5 M servono per neutralizzare 100 mL di HCl 0,1 M?",
      "opzioni": [
@@ -22196,22 +22234,22 @@
      ]
     },
     {
-     "id": "aci-0094",
+     "id": "aci-0096",
      "tipo": "testo",
      "domanda": "Quanti mL di NaOH 0,2 M servono per neutralizzare 50 mL di HCl 0,1 M?",
      "risposte": [
       "25",
       "25 mL"
      ],
-     "spiegazione": "Le moli di acido sono 0,01 mol; servono altrettante moli di base, cioè 25 mL di NaOH 0,2 M.",
+     "spiegazione": "Le moli di acido sono 0,005 mol; servono altrettante moli di base, cioè 25 mL di NaOH 0,2 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,1 mol/L · 0,05 L = 0,01 mol.",
-      "V(base) = 0,01 : 0,2 = 0,03 L = 25 mL."
+      "n(HCl) = 0,1 mol/L · 0,05 L = 0,005 mol.",
+      "V(base) = 0,005 : 0,2 = 0,025 L = 25 mL."
      ]
     },
     {
-     "id": "aci-0095",
+     "id": "aci-0097",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,05 M servono per neutralizzare 50 mL di HCl 0,05 M?",
      "opzioni": [
@@ -22230,7 +22268,7 @@
      ]
     },
     {
-     "id": "aci-0096",
+     "id": "aci-0098",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,15 M servono per neutralizzare 30 mL di HCl 0,1 M?",
      "opzioni": [
@@ -22249,22 +22287,22 @@
      ]
     },
     {
-     "id": "aci-0097",
+     "id": "aci-0099",
      "tipo": "testo",
      "domanda": "Quanti mL di NaOH 0,1 M servono per neutralizzare 25 mL di HCl 0,2 M?",
      "risposte": [
       "100",
       "100 mL"
      ],
-     "spiegazione": "Le moli di acido sono 0,01 mol; servono altrettante moli di base, cioè 100 mL di NaOH 0,1 M.",
+     "spiegazione": "Le moli di acido sono 0,005 mol; servono altrettante moli di base, cioè 100 mL di NaOH 0,1 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,2 mol/L · 0,03 L = 0,01 mol.",
-      "V(base) = 0,01 : 0,1 = 0,1 L = 100 mL."
+      "n(HCl) = 0,2 mol/L · 0,025 L = 0,005 mol.",
+      "V(base) = 0,005 : 0,1 = 0,1 L = 100 mL."
      ]
     },
     {
-     "id": "aci-0098",
+     "id": "aci-0100",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,1 M servono per neutralizzare 10 mL di HCl 0,5 M?",
      "opzioni": [
@@ -22275,15 +22313,15 @@
       "50 mL"
      ],
      "risposta": 4,
-     "spiegazione": "Le moli di acido sono 0,01 mol; servono altrettante moli di base, cioè 50 mL di NaOH 0,1 M.",
+     "spiegazione": "Le moli di acido sono 0,005 mol; servono altrettante moli di base, cioè 50 mL di NaOH 0,1 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,5 mol/L · 0,01 L = 0,01 mol.",
-      "V(base) = 0,01 : 0,1 = 0,05 L = 50 mL."
+      "n(HCl) = 0,5 mol/L · 0,01 L = 0,005 mol.",
+      "V(base) = 0,005 : 0,1 = 0,05 L = 50 mL."
      ]
     },
     {
-     "id": "aci-0099",
+     "id": "aci-0101",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,2 M servono per neutralizzare 25 mL di HCl 0,4 M?",
      "opzioni": [
@@ -22297,12 +22335,12 @@
      "spiegazione": "Le moli di acido sono 0,01 mol; servono altrettante moli di base, cioè 100 mL di NaOH 0,2 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,4 mol/L · 0,03 L = 0,01 mol.",
+      "n(HCl) = 0,4 mol/L · 0,025 L = 0,01 mol.",
       "V(base) = 0,01 : 0,2 = 0,1 L = 100 mL."
      ]
     },
     {
-     "id": "aci-0100",
+     "id": "aci-0102",
      "tipo": "testo",
      "domanda": "Quanti mL di NaOH 0,4 M servono per neutralizzare 50 mL di HCl 0,2 M?",
      "risposte": [
@@ -22313,11 +22351,11 @@
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
       "n(HCl) = 0,2 mol/L · 0,05 L = 0,01 mol.",
-      "V(base) = 0,01 : 0,4 = 0,03 L = 25 mL."
+      "V(base) = 0,01 : 0,4 = 0,025 L = 25 mL."
      ]
     },
     {
-     "id": "aci-0101",
+     "id": "aci-0103",
      "tipo": "scelta",
      "domanda": "Quanti mL di NaOH 0,1 M servono per neutralizzare 25 mL di HCl 0,1 M?",
      "opzioni": [
@@ -22331,12 +22369,12 @@
      "spiegazione": "Le moli di acido sono 0,0025 mol; servono altrettante moli di base, cioè 25 mL di NaOH 0,1 M.",
      "passaggi": [
       "Si uguagliano le moli di H⁺ e di OH⁻.",
-      "n(HCl) = 0,1 mol/L · 0,03 L = 0,0025 mol.",
-      "V(base) = 0,0025 : 0,1 = 0,03 L = 25 mL."
+      "n(HCl) = 0,1 mol/L · 0,025 L = 0,0025 mol.",
+      "V(base) = 0,0025 : 0,1 = 0,025 L = 25 mL."
      ]
     },
     {
-     "id": "aci-0102",
+     "id": "aci-0104",
      "tipo": "testo",
      "domanda": "L'acido A ha pKa = 5, l'acido B ha pKa = 9. Quante volte B è più forte di A?",
      "risposte": [
@@ -22350,7 +22388,7 @@
      ]
     },
     {
-     "id": "aci-0103",
+     "id": "aci-0105",
      "tipo": "scelta",
      "domanda": "L'acido A ha pKa = 3, l'acido B ha pKa = 5. Quante volte B è più forte di A?",
      "opzioni": [
@@ -22369,7 +22407,7 @@
      ]
     },
     {
-     "id": "aci-0104",
+     "id": "aci-0106",
      "tipo": "scelta",
      "domanda": "L'acido A ha pKa = 3, l'acido B ha pKa = 6. Quante volte B è più forte di A?",
      "opzioni": [
@@ -22388,7 +22426,7 @@
      ]
     },
     {
-     "id": "aci-0105",
+     "id": "aci-0107",
      "tipo": "testo",
      "domanda": "L'acido A ha pKa = 4, l'acido B ha pKa = 8. Quante volte B è più forte di A?",
      "risposte": [
@@ -22402,7 +22440,7 @@
      ]
     },
     {
-     "id": "aci-0106",
+     "id": "aci-0108",
      "tipo": "scelta",
      "domanda": "L'acido A ha pKa = 2, l'acido B ha pKa = 4. Quante volte B è più forte di A?",
      "opzioni": [
@@ -22421,7 +22459,7 @@
      ]
     },
     {
-     "id": "aci-0107",
+     "id": "aci-0109",
      "tipo": "scelta",
      "domanda": "L'acido A ha pKa = 2, l'acido B ha pKa = 5. Quante volte B è più forte di A?",
      "opzioni": [
@@ -22440,7 +22478,7 @@
      ]
     },
     {
-     "id": "aci-0108",
+     "id": "aci-0110",
      "tipo": "testo",
      "domanda": "L'acido A ha pKa = 5, l'acido B ha pKa = 7. Quante volte B è più forte di A?",
      "risposte": [
@@ -22454,7 +22492,7 @@
      ]
     },
     {
-     "id": "aci-0109",
+     "id": "aci-0111",
      "tipo": "scelta",
      "domanda": "L'acido A ha pKa = 4, l'acido B ha pKa = 6. Quante volte B è più forte di A?",
      "opzioni": [
@@ -22473,7 +22511,7 @@
      ]
     },
     {
-     "id": "aci-0110",
+     "id": "aci-0112",
      "tipo": "testo",
      "domanda": "Una soluzione tampone ha pH 5,75 e l'acido che contiene ha pKa 3,75. Quanto vale il rapporto [base coniugata]/[acido]?",
      "risposte": [
@@ -22487,7 +22525,7 @@
      ]
     },
     {
-     "id": "aci-0111",
+     "id": "aci-0113",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone ha pH 3,76 e l'acido che contiene ha pKa 4,76. Quanto vale il rapporto [base coniugata]/[acido]?",
      "opzioni": [
@@ -22506,7 +22544,7 @@
      ]
     },
     {
-     "id": "aci-0112",
+     "id": "aci-0114",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone ha pH 5,76 e l'acido che contiene ha pKa 4,76. Quanto vale il rapporto [base coniugata]/[acido]?",
      "opzioni": [
@@ -22525,7 +22563,7 @@
      ]
     },
     {
-     "id": "aci-0113",
+     "id": "aci-0115",
      "tipo": "testo",
      "domanda": "Una soluzione tampone ha pH 6,2 e l'acido che contiene ha pKa 7,2. Quanto vale il rapporto [base coniugata]/[acido]?",
      "risposte": [
@@ -22539,7 +22577,7 @@
      ]
     },
     {
-     "id": "aci-0114",
+     "id": "aci-0116",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone ha pH 7,35 e l'acido che contiene ha pKa 6,35. Quanto vale il rapporto [base coniugata]/[acido]?",
      "opzioni": [
@@ -22558,7 +22596,7 @@
      ]
     },
     {
-     "id": "aci-0115",
+     "id": "aci-0117",
      "tipo": "scelta",
      "domanda": "Una soluzione tampone ha pH 8,25 e l'acido che contiene ha pKa 9,25. Quanto vale il rapporto [base coniugata]/[acido]?",
      "opzioni": [
@@ -22577,7 +22615,7 @@
      ]
     },
     {
-     "id": "aci-0116",
+     "id": "aci-0118",
      "tipo": "testo",
      "domanda": "Quante volte è più acida una soluzione con pH 3 rispetto a una con pH 6?",
      "risposte": [
@@ -22591,7 +22629,7 @@
      ]
     },
     {
-     "id": "aci-0117",
+     "id": "aci-0119",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 6 rispetto a una con pH 9?",
      "opzioni": [
@@ -22610,7 +22648,7 @@
      ]
     },
     {
-     "id": "aci-0118",
+     "id": "aci-0120",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 1 rispetto a una con pH 5?",
      "opzioni": [
@@ -22629,7 +22667,7 @@
      ]
     },
     {
-     "id": "aci-0119",
+     "id": "aci-0121",
      "tipo": "testo",
      "domanda": "Quante volte è più acida una soluzione con pH 1 rispetto a una con pH 3?",
      "risposte": [
@@ -22643,7 +22681,7 @@
      ]
     },
     {
-     "id": "aci-0120",
+     "id": "aci-0122",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 5 rispetto a una con pH 9?",
      "opzioni": [
@@ -22662,7 +22700,7 @@
      ]
     },
     {
-     "id": "aci-0121",
+     "id": "aci-0123",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 1 rispetto a una con pH 2?",
      "opzioni": [
@@ -22681,7 +22719,7 @@
      ]
     },
     {
-     "id": "aci-0122",
+     "id": "aci-0124",
      "tipo": "testo",
      "domanda": "Quante volte è più acida una soluzione con pH 5 rispetto a una con pH 8?",
      "risposte": [
@@ -22695,7 +22733,7 @@
      ]
     },
     {
-     "id": "aci-0123",
+     "id": "aci-0125",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 5 rispetto a una con pH 7?",
      "opzioni": [
@@ -22714,7 +22752,7 @@
      ]
     },
     {
-     "id": "aci-0124",
+     "id": "aci-0126",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 3 rispetto a una con pH 4?",
      "opzioni": [
@@ -22733,7 +22771,7 @@
      ]
     },
     {
-     "id": "aci-0125",
+     "id": "aci-0127",
      "tipo": "testo",
      "domanda": "Quante volte è più acida una soluzione con pH 4 rispetto a una con pH 7?",
      "risposte": [
@@ -22747,7 +22785,7 @@
      ]
     },
     {
-     "id": "aci-0126",
+     "id": "aci-0128",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 6 rispetto a una con pH 10?",
      "opzioni": [
@@ -22766,7 +22804,7 @@
      ]
     },
     {
-     "id": "aci-0127",
+     "id": "aci-0129",
      "tipo": "scelta",
      "domanda": "Quante volte è più acida una soluzione con pH 3 rispetto a una con pH 5?",
      "opzioni": [
@@ -22785,7 +22823,7 @@
      ]
     },
     {
-     "id": "aci-0128",
+     "id": "aci-0130",
      "tipo": "testo",
      "domanda": "Si sciolgono 36,5 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "risposte": [
@@ -22799,7 +22837,7 @@
      ]
     },
     {
-     "id": "aci-0129",
+     "id": "aci-0131",
      "tipo": "scelta",
      "domanda": "Si sciolgono 1,82 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22818,7 +22856,7 @@
      ]
     },
     {
-     "id": "aci-0130",
+     "id": "aci-0132",
      "tipo": "scelta",
      "domanda": "Si sciolgono 0,36 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22837,7 +22875,7 @@
      ]
     },
     {
-     "id": "aci-0131",
+     "id": "aci-0133",
      "tipo": "testo",
      "domanda": "Si sciolgono 7,3 g di HCl (massa molare 36,5 g/mol) in acqua fino a 2 L di soluzione. Qual è il pH?",
      "risposte": [
@@ -22851,7 +22889,7 @@
      ]
     },
     {
-     "id": "aci-0132",
+     "id": "aci-0134",
      "tipo": "scelta",
      "domanda": "Si sciolgono 14,6 g di HCl (massa molare 36,5 g/mol) in acqua fino a 2 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22870,7 +22908,7 @@
      ]
     },
     {
-     "id": "aci-0133",
+     "id": "aci-0135",
      "tipo": "scelta",
      "domanda": "Si sciolgono 0,73 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22889,7 +22927,7 @@
      ]
     },
     {
-     "id": "aci-0134",
+     "id": "aci-0136",
      "tipo": "testo",
      "domanda": "Si sciolgono 3,65 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "risposte": [
@@ -22903,7 +22941,7 @@
      ]
     },
     {
-     "id": "aci-0135",
+     "id": "aci-0137",
      "tipo": "scelta",
      "domanda": "Si sciolgono 7,3 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22922,7 +22960,7 @@
      ]
     },
     {
-     "id": "aci-0136",
+     "id": "aci-0138",
      "tipo": "scelta",
      "domanda": "Si sciolgono 0,04 g di HCl (massa molare 36,5 g/mol) in acqua fino a 1 L di soluzione. Qual è il pH?",
      "opzioni": [
@@ -22941,7 +22979,7 @@
      ]
     },
     {
-     "id": "aci-0137",
+     "id": "aci-0139",
      "tipo": "testo",
      "domanda": "Si sciolgono 3,65 g di HCl (massa molare 36,5 g/mol) in acqua fino a 10 L di soluzione. Qual è il pH?",
      "risposte": [
@@ -22955,7 +22993,7 @@
      ]
     },
     {
-     "id": "aci-0138",
+     "id": "aci-0140",
      "tipo": "scelta",
      "domanda": "Una soluzione con pH 3 è:",
      "opzioni": [
@@ -22974,7 +23012,7 @@
      ]
     },
     {
-     "id": "aci-0139",
+     "id": "aci-0141",
      "tipo": "scelta",
      "domanda": "Che cosa si forma in una reazione di neutralizzazione fra un acido e una base?",
      "opzioni": [
@@ -22993,7 +23031,7 @@
      ]
     },
     {
-     "id": "aci-0140",
+     "id": "aci-0142",
      "tipo": "scelta",
      "domanda": "Secondo la teoria di Brønsted e Lowry un acido è:",
      "opzioni": [
@@ -23012,7 +23050,7 @@
      ]
     },
     {
-     "id": "aci-0141",
+     "id": "aci-0143",
      "tipo": "scelta",
      "domanda": "Un acido forte in acqua:",
      "opzioni": [
@@ -23031,7 +23069,7 @@
      ]
     },
     {
-     "id": "aci-0142",
+     "id": "aci-0144",
      "tipo": "scelta",
      "domanda": "Un acido debole rispetto a uno forte, a parità di concentrazione, ha:",
      "opzioni": [
@@ -23050,7 +23088,7 @@
      ]
     },
     {
-     "id": "aci-0143",
+     "id": "aci-0145",
      "tipo": "scelta",
      "domanda": "Il prodotto ionico dell'acqua a 25 °C vale:",
      "opzioni": [
@@ -23069,7 +23107,7 @@
      ]
     },
     {
-     "id": "aci-0144",
+     "id": "aci-0146",
      "tipo": "scelta",
      "domanda": "In una soluzione basica:",
      "opzioni": [
@@ -23088,7 +23126,7 @@
      ]
     },
     {
-     "id": "aci-0145",
+     "id": "aci-0147",
      "tipo": "scelta",
      "domanda": "Il pH di una soluzione neutra a 25 °C è:",
      "opzioni": [
@@ -23107,7 +23145,7 @@
      ]
     },
     {
-     "id": "aci-0146",
+     "id": "aci-0148",
      "tipo": "scelta",
      "domanda": "Che cosa indica un pH molto basso?",
      "opzioni": [
@@ -23126,7 +23164,7 @@
      ]
     },
     {
-     "id": "aci-0147",
+     "id": "aci-0149",
      "tipo": "scelta",
      "domanda": "Un anfotero è una specie che:",
      "opzioni": [
@@ -23145,7 +23183,7 @@
      ]
     },
     {
-     "id": "aci-0148",
+     "id": "aci-0150",
      "tipo": "scelta",
      "domanda": "La scala del pH a temperatura ambiente va in genere da:",
      "opzioni": [
@@ -23164,7 +23202,7 @@
      ]
     },
     {
-     "id": "aci-0149",
+     "id": "aci-0151",
      "tipo": "scelta",
      "domanda": "Che cosa succede al pH aggiungendo una base a una soluzione acida?",
      "opzioni": [
@@ -23183,7 +23221,7 @@
      ]
     },
     {
-     "id": "aci-0150",
+     "id": "aci-0152",
      "tipo": "scelta",
      "domanda": "Un acido poliprotico come H₂SO₄ può cedere:",
      "opzioni": [
@@ -23202,7 +23240,7 @@
      ]
     },
     {
-     "id": "aci-0151",
+     "id": "aci-0153",
      "tipo": "scelta",
      "domanda": "La forza di un acido si misura:",
      "opzioni": [
@@ -23221,7 +23259,7 @@
      ]
     },
     {
-     "id": "aci-0152",
+     "id": "aci-0154",
      "tipo": "scelta",
      "domanda": "Un sale formato da acido forte e base forte in acqua dà:",
      "opzioni": [
@@ -23240,7 +23278,7 @@
      ]
     },
     {
-     "id": "aci-0153",
+     "id": "aci-0155",
      "tipo": "scelta",
      "domanda": "Un sale di acido debole e base forte, come CH₃COONa, in acqua dà:",
      "opzioni": [
@@ -23259,7 +23297,7 @@
      ]
     },
     {
-     "id": "aci-0154",
+     "id": "aci-0156",
      "tipo": "scelta",
      "domanda": "Il pH di una soluzione di HCl 0,01 M è:",
      "opzioni": [
@@ -23278,7 +23316,7 @@
      ]
     },
     {
-     "id": "aci-0155",
+     "id": "aci-0157",
      "tipo": "scelta",
      "domanda": "Per misurare il pH in laboratorio si può usare:",
      "opzioni": [
@@ -23297,7 +23335,7 @@
      ]
     },
     {
-     "id": "aci-0156",
+     "id": "aci-0158",
      "tipo": "scelta",
      "domanda": "Acido e base coniugata di una coppia differiscono per:",
      "opzioni": [
@@ -23316,7 +23354,7 @@
      ]
     },
     {
-     "id": "aci-0157",
+     "id": "aci-0159",
      "tipo": "scelta",
      "domanda": "Il pOH di una soluzione con pH 10 è:",
      "opzioni": [
@@ -23335,7 +23373,7 @@
      ]
     },
     {
-     "id": "aci-0158",
+     "id": "aci-0160",
      "tipo": "scelta",
      "domanda": "L'indicatore universale in una soluzione basica diventa:",
      "opzioni": [
@@ -23354,7 +23392,7 @@
      ]
     },
     {
-     "id": "aci-0159",
+     "id": "aci-0161",
      "tipo": "scelta",
      "domanda": "La fenolftaleina in una soluzione basica è:",
      "opzioni": [
@@ -23373,7 +23411,7 @@
      ]
     },
     {
-     "id": "aci-0160",
+     "id": "aci-0162",
      "tipo": "scelta",
      "domanda": "La fenolftaleina in una soluzione acida è:",
      "opzioni": [
@@ -23392,7 +23430,7 @@
      ]
     },
     {
-     "id": "aci-0161",
+     "id": "aci-0163",
      "tipo": "scelta",
      "domanda": "Il tornasole in una soluzione acida diventa:",
      "opzioni": [
@@ -23411,7 +23449,7 @@
      ]
     },
     {
-     "id": "aci-0162",
+     "id": "aci-0164",
      "tipo": "scelta",
      "domanda": "Il tornasole in una soluzione basica diventa:",
      "opzioni": [
@@ -23430,7 +23468,7 @@
      ]
     },
     {
-     "id": "aci-0163",
+     "id": "aci-0165",
      "tipo": "scelta",
      "domanda": "Il metilarancio in ambiente acido è:",
      "opzioni": [
@@ -23449,7 +23487,7 @@
      ]
     },
     {
-     "id": "aci-0164",
+     "id": "aci-0166",
      "tipo": "scelta",
      "domanda": "Un indicatore è utile per:",
      "opzioni": [
@@ -23468,7 +23506,7 @@
      ]
     },
     {
-     "id": "aci-0165",
+     "id": "aci-0167",
      "tipo": "scelta",
      "domanda": "Per una titolazione acido forte–base forte si usa spesso:",
      "opzioni": [
@@ -23487,7 +23525,7 @@
      ]
     },
     {
-     "id": "aci-0166",
+     "id": "aci-0168",
      "tipo": "scelta",
      "domanda": "Una soluzione di NaCl in acqua ha pH:",
      "opzioni": [
@@ -23506,7 +23544,7 @@
      ]
     },
     {
-     "id": "aci-0167",
+     "id": "aci-0169",
      "tipo": "scelta",
      "domanda": "Una soluzione di NH₄Cl in acqua è:",
      "opzioni": [
@@ -23525,7 +23563,7 @@
      ]
     },
     {
-     "id": "aci-0168",
+     "id": "aci-0170",
      "tipo": "scelta",
      "domanda": "Una soluzione di CH₃COONa in acqua è:",
      "opzioni": [
@@ -23544,7 +23582,7 @@
      ]
     },
     {
-     "id": "aci-0169",
+     "id": "aci-0171",
      "tipo": "scelta",
      "domanda": "Una soluzione di KNO₃ in acqua è:",
      "opzioni": [
@@ -23563,7 +23601,7 @@
      ]
     },
     {
-     "id": "aci-0170",
+     "id": "aci-0172",
      "tipo": "scelta",
      "domanda": "Una soluzione di Na₂CO₃ in acqua è:",
      "opzioni": [
@@ -23582,7 +23620,7 @@
      ]
     },
     {
-     "id": "aci-0171",
+     "id": "aci-0173",
      "tipo": "scelta",
      "domanda": "Una soluzione di NH₄NO₃ in acqua è:",
      "opzioni": [
@@ -23601,7 +23639,7 @@
      ]
     },
     {
-     "id": "aci-0172",
+     "id": "aci-0174",
      "tipo": "scelta",
      "domanda": "In una soluzione di un sale che idrolizza, il pH dipende da:",
      "opzioni": [
@@ -23620,7 +23658,7 @@
      ]
     },
     {
-     "id": "aci-0173",
+     "id": "aci-0175",
      "tipo": "scelta",
      "domanda": "Una soluzione di KCl in acqua:",
      "opzioni": [
@@ -23639,7 +23677,7 @@
      ]
     },
     {
-     "id": "aci-0174",
+     "id": "aci-0176",
      "tipo": "testo",
      "domanda": "Una soluzione ha [H⁺] = 1,0×10⁻³ mol/L. Quanto vale il pH?",
      "risposte": [
@@ -23653,7 +23691,7 @@
      ]
     },
     {
-     "id": "aci-0175",
+     "id": "aci-0177",
      "tipo": "testo",
      "domanda": "Una soluzione ha pH 11. Quanto vale il pOH a 25 °C?",
      "risposte": [
@@ -23667,7 +23705,7 @@
      ]
     },
     {
-     "id": "aci-0176",
+     "id": "aci-0178",
      "tipo": "testo",
      "domanda": "Quanto vale il pH di una soluzione neutra a 25 °C?",
      "risposte": [
@@ -23681,7 +23719,7 @@
      ]
     },
     {
-     "id": "aci-0177",
+     "id": "aci-0179",
      "tipo": "testo",
      "domanda": "Una soluzione ha pOH 4. Quanto vale il pH a 25 °C?",
      "risposte": [
@@ -23695,7 +23733,7 @@
      ]
     },
     {
-     "id": "aci-0178",
+     "id": "aci-0180",
      "tipo": "testo",
      "domanda": "Una soluzione ha [OH⁻] = 1,0×10⁻² mol/L. Quanto vale il pOH?",
      "risposte": [
@@ -28256,11 +28294,11 @@
       "1,19 %"
      ],
      "risposta": 0,
-     "spiegazione": "[H⁺] = √(5,6×10⁻6 · 0,01) = 0,0002 mol/L; il grado di dissociazione è 0,02, cioè 2,37%.",
+     "spiegazione": "[H⁺] = √(5,6×10⁻6 · 0,01) = 0,00024 mol/L; il grado di dissociazione è 0,024, cioè 2,37%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,0002 mol/L.",
-      "α = 0,02 = 2,37%."
+      "[H⁺] = 0,00024 mol/L.",
+      "α = 0,024 = 2,37%."
      ]
     },
     {
@@ -28273,11 +28311,11 @@
       "3,35 %",
       "3,4 %"
      ],
-     "spiegazione": "[H⁺] = √(5,6×10⁻4 · 0,5) = 0,02 mol/L; il grado di dissociazione è 0,03, cioè 3,35%.",
+     "spiegazione": "[H⁺] = √(5,6×10⁻4 · 0,5) = 0,017 mol/L; il grado di dissociazione è 0,033, cioè 3,35%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,02 mol/L.",
-      "α = 0,03 = 3,35%."
+      "[H⁺] = 0,017 mol/L.",
+      "α = 0,033 = 3,35%."
      ]
     },
     {
@@ -28292,11 +28330,11 @@
       "97,63 %"
      ],
      "risposta": 2,
-     "spiegazione": "[H⁺] = √(5,6×10⁻5 · 0,1) = 0,0024 mol/L; il grado di dissociazione è 0,02, cioè 2,37%.",
+     "spiegazione": "[H⁺] = √(5,6×10⁻5 · 0,1) = 0,0024 mol/L; il grado di dissociazione è 0,024, cioè 2,37%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
       "[H⁺] = 0,0024 mol/L.",
-      "α = 0,02 = 2,37%."
+      "α = 0,024 = 2,37%."
      ]
     },
     {
@@ -28345,11 +28383,11 @@
       "1,34 %"
      ],
      "risposta": 4,
-     "spiegazione": "[H⁺] = √(1,8×10⁻6 · 0,01) = 0,0001 mol/L; il grado di dissociazione è 0,01, cioè 1,34%.",
+     "spiegazione": "[H⁺] = √(1,8×10⁻6 · 0,01) = 0,00013 mol/L; il grado di dissociazione è 0,013, cioè 1,34%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,0001 mol/L.",
-      "α = 0,01 = 1,34%."
+      "[H⁺] = 0,00013 mol/L.",
+      "α = 0,013 = 1,34%."
      ]
     },
     {
@@ -28364,10 +28402,10 @@
       "2,12 %"
      ],
      "risposta": 1,
-     "spiegazione": "[H⁺] = √(5,6×10⁻5 · 0,5) = 0,01 mol/L; il grado di dissociazione è 0,01, cioè 1,06%.",
+     "spiegazione": "[H⁺] = √(5,6×10⁻5 · 0,5) = 0,005 mol/L; il grado di dissociazione è 0,01, cioè 1,06%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,01 mol/L.",
+      "[H⁺] = 0,005 mol/L.",
       "α = 0,01 = 1,06%."
      ]
     },
@@ -28398,11 +28436,11 @@
       "99,23 %"
      ],
      "risposta": 0,
-     "spiegazione": "[H⁺] = √(3×10⁻5 · 0,5) = 0,0039 mol/L; il grado di dissociazione è 0,01, cioè 0,77%.",
+     "spiegazione": "[H⁺] = √(3×10⁻5 · 0,5) = 0,0039 mol/L; il grado di dissociazione è 0,008, cioè 0,77%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
       "[H⁺] = 0,0039 mol/L.",
-      "α = 0,01 = 0,77%."
+      "α = 0,008 = 0,77%."
      ]
     },
     {
@@ -28434,10 +28472,10 @@
       "6,32 %",
       "6,3 %"
      ],
-     "spiegazione": "[H⁺] = √(4×10⁻4 · 0,1) = 0,01 mol/L; il grado di dissociazione è 0,06, cioè 6,32%.",
+     "spiegazione": "[H⁺] = √(4×10⁻4 · 0,1) = 0,006 mol/L; il grado di dissociazione è 0,06, cioè 6,32%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,01 mol/L.",
+      "[H⁺] = 0,006 mol/L.",
       "α = 0,06 = 6,32%."
      ]
     },
@@ -28472,10 +28510,10 @@
       "89,4 %"
      ],
      "risposta": 0,
-     "spiegazione": "[H⁺] = √(4×10⁻3 · 0,5) = 0,04 mol/L; il grado di dissociazione è 0,09, cioè 8,94%.",
+     "spiegazione": "[H⁺] = √(4×10⁻3 · 0,5) = 0,045 mol/L; il grado di dissociazione è 0,09, cioè 8,94%.",
      "passaggi": [
       "α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.",
-      "[H⁺] = 0,04 mol/L.",
+      "[H⁺] = 0,045 mol/L.",
       "α = 0,09 = 8,94%."
      ]
     },

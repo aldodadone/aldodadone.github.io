@@ -36,7 +36,7 @@
      "tipo": "scelta",
      "domanda": "Un'auto percorre 3 km in 10 min. Qual è la sua velocità media in metri al secondo?",
      "opzioni": [
-      "0,01 m/s",
+      "0,005 m/s",
       "300 m/s",
       "0,3 m/s",
       "5 m/s",
@@ -76,7 +76,7 @@
      "opzioni": [
       "13,89 m/s",
       "0,07 m/s",
-      "0,01 m/s",
+      "0,014 m/s",
       "833,33 m/s",
       "0,83 m/s"
      ],
@@ -115,7 +115,7 @@
       "1350 m/s",
       "0,04 m/s",
       "1,35 m/s",
-      "0,02 m/s",
+      "0,022 m/s",
       "22,5 m/s"
      ],
      "risposta": 4,
@@ -133,7 +133,7 @@
      "opzioni": [
       "0,04 m/s",
       "1,5 m/s",
-      "0,03 m/s",
+      "0,025 m/s",
       "1500 m/s",
       "25 m/s"
      ],
@@ -151,7 +151,7 @@
      "domanda": "Un'auto percorre 36 km in 40 min. Qual è la sua velocità media in metri al secondo?",
      "opzioni": [
       "15 m/s",
-      "0,01 m/s",
+      "0,015 m/s",
       "0,07 m/s",
       "900 m/s",
       "0,9 m/s"
@@ -173,7 +173,7 @@
       "15 m/s",
       "900 m/s",
       "0,07 m/s",
-      "0,01 m/s"
+      "0,015 m/s"
      ],
      "risposta": 1,
      "spiegazione": "54 km sono 54000 m e 60 min sono 3600 s: v = 54000 : 3600 ≈ 15 m/s.",
@@ -191,7 +191,7 @@
       "0,12 m/s",
       "500 m/s",
       "0,5 m/s",
-      "0,01 m/s",
+      "0,008 m/s",
       "8,33 m/s"
      ],
      "risposta": 4,
@@ -210,7 +210,7 @@
       "0,9 m/s",
       "0,07 m/s",
       "900 m/s",
-      "0,01 m/s",
+      "0,015 m/s",
       "15 m/s"
      ],
      "risposta": 4,
@@ -228,7 +228,7 @@
      "opzioni": [
       "300 m/s",
       "5 m/s",
-      "0,01 m/s",
+      "0,005 m/s",
       "0,2 m/s",
       "0,3 m/s"
      ],
@@ -247,7 +247,7 @@
      "opzioni": [
       "300 m/s",
       "5 m/s",
-      "0,01 m/s",
+      "0,005 m/s",
       "0,2 m/s",
       "0,3 m/s"
      ],
@@ -765,7 +765,7 @@
      "tipo": "scelta",
      "domanda": "Un campione di 1560 g occupa un volume di 200 cm³. Quanto vale la sua densità in kg/m³?",
      "opzioni": [
-      "0,01 kg/m³",
+      "0,008 kg/m³",
       "7800 kg/m³",
       "128,2 kg/m³",
       "780 kg/m³",
@@ -826,7 +826,7 @@
       "126,6 kg/m³",
       "7,9 kg/m³",
       "7900 kg/m³",
-      "0,01 kg/m³"
+      "0,008 kg/m³"
      ],
      "risposta": 3,
      "spiegazione": "ρ = 790 : 100 = 7,9 g/cm³; poiché 1 g/cm³ vale 1000 kg/m³, ρ = 7900 kg/m³.",
@@ -900,7 +900,7 @@
      "opzioni": [
       "890 kg/m³",
       "8,9 kg/m³",
-      "0,01 kg/m³",
+      "0,009 kg/m³",
       "112,4 kg/m³",
       "8900 kg/m³"
      ],
@@ -917,7 +917,7 @@
      "tipo": "scelta",
      "domanda": "Un campione di 2260 g occupa un volume di 200 cm³. Quanto vale la sua densità in kg/m³?",
      "opzioni": [
-      "0,01 kg/m³",
+      "0,011 kg/m³",
       "88,5 kg/m³",
       "1130 kg/m³",
       "11,3 kg/m³",
@@ -1492,7 +1492,7 @@
       "360 L",
       "36 L",
       "36000 L",
-      "0,04 L"
+      "0,036 L"
      ],
      "risposta": 3,
      "spiegazione": "Volume: 6 · 4 · 1,5 = 36 m³; ogni metro cubo vale 1000 L, quindi 36000 L.",
@@ -2205,7 +2205,7 @@
       "37,5 g/cm³",
       "375 g/cm³",
       "3,75 g/cm³",
-      "0,03 g/cm³"
+      "0,027 g/cm³"
      ],
      "risposta": 1,
      "spiegazione": "ρ = m / V = 1500 : 40 = 37,5 g/cm³.",
@@ -5126,7 +5126,7 @@
      "opzioni": [
       "160 s",
       "80 s",
-      "0,03 s",
+      "0,025 s",
       "40 s",
       "20 s"
      ],
@@ -5238,7 +5238,7 @@
      "tipo": "scelta",
      "domanda": "Un aereo parte da fermo con accelerazione costante di 1,5 m/s² e deve raggiungere 60 m/s per staccarsi. Quanto tempo resta a terra?",
      "opzioni": [
-      "0,03 s",
+      "0,025 s",
       "80 s",
       "90 s",
       "20 s",
@@ -5259,7 +5259,7 @@
      "opzioni": [
       "120 s",
       "60 s",
-      "0,02 s",
+      "0,017 s",
       "135 s",
       "30 s"
      ],
@@ -9071,7 +9071,7 @@
      "opzioni": [
       "0,5",
       "625",
-      "0,03",
+      "0,025",
       "4",
       "0,25"
      ],
@@ -9088,7 +9088,7 @@
      "tipo": "scelta",
      "domanda": "Per far scorrere un corpo serve una forza di 30 N, mentre la reazione normale vale 120 N. Quanto vale il coefficiente d'attrito?",
      "opzioni": [
-      "0,03",
+      "0,025",
       "3600",
       "0,25",
       "4",
@@ -11094,7 +11094,7 @@
      "tipo": "scelta",
      "domanda": "Un'auto di 1200 kg che viaggia a 20 m/s frena con una forza costante di 8000 N. Quanto spazio percorre prima di fermarsi?",
      "opzioni": [
-      "0,03 m",
+      "0,025 m",
       "60 m",
       "240000 m",
       "30 m",
@@ -11406,7 +11406,7 @@
      "domanda": "Una macchina compie un lavoro di 1500 J in 20 s. Qual è la sua potenza media?",
      "opzioni": [
       "37,5 W",
-      "0,01 W",
+      "0,013 W",
       "150 W",
       "75 W",
       "30000 W"
@@ -11444,7 +11444,7 @@
      "domanda": "Una macchina compie un lavoro di 1500 J in 12 s. Qual è la sua potenza media?",
      "opzioni": [
       "250 W",
-      "0,01 W",
+      "0,008 W",
       "18000 W",
       "125 W",
       "62,5 W"
@@ -11463,7 +11463,7 @@
      "domanda": "Una macchina compie un lavoro di 200 J in 5 s. Qual è la sua potenza media?",
      "opzioni": [
       "80 W",
-      "0,03 W",
+      "0,025 W",
       "40 W",
       "20 W",
       "1000 W"
@@ -11579,7 +11579,7 @@
       "37,5 W",
       "75 W",
       "10800 W",
-      "0,01 W",
+      "0,013 W",
       "150 W"
      ],
      "risposta": 1,
@@ -11598,7 +11598,7 @@
       "120 W",
       "60 W",
       "30 W",
-      "0,02 W",
+      "0,017 W",
       "6000 W"
      ],
      "risposta": 1,
@@ -11618,7 +11618,7 @@
       "120 W",
       "60 W",
       "1500 W",
-      "0,02 W"
+      "0,017 W"
      ],
      "risposta": 2,
      "spiegazione": "P = L / t = 300 : 5 = 60 W.",
@@ -13554,7 +13554,7 @@
      "opzioni": [
       "10000 Pa",
       "20000 Pa",
-      "0,0001 Pa",
+      "0,00005 Pa",
       "40000 Pa",
       "50 Pa"
      ],
@@ -13609,7 +13609,7 @@
      "tipo": "scelta",
      "domanda": "Una forza di 100 N agisce su una superficie di 0,5 m². Quanto vale la pressione?",
      "opzioni": [
-      "0,01 Pa",
+      "0,005 Pa",
       "400 Pa",
       "200 Pa",
       "100 Pa",
@@ -13647,7 +13647,7 @@
      "tipo": "scelta",
      "domanda": "Una forza di 400 N agisce su una superficie di 0,05 m². Quanto vale la pressione?",
      "opzioni": [
-      "0,0001 Pa",
+      "0,00013 Pa",
       "8000 Pa",
       "4000 Pa",
       "20 Pa",
@@ -13666,7 +13666,7 @@
      "tipo": "scelta",
      "domanda": "Una forza di 600 N agisce su una superficie di 0,1 m². Quanto vale la pressione?",
      "opzioni": [
-      "0,0002 Pa",
+      "0,00017 Pa",
       "3000 Pa",
       "6000 Pa",
       "60 Pa",
@@ -13707,7 +13707,7 @@
       "6000 Pa",
       "15 Pa",
       "12000 Pa",
-      "0,0002 Pa",
+      "0,00017 Pa",
       "3000 Pa"
      ],
      "risposta": 0,
@@ -14466,7 +14466,7 @@
      "domanda": "Un corpo di volume 0,05 m³ è immerso in un liquido di densità 800 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
       "392 N",
-      "0,0001 N",
+      "0,00006 N",
       "40 N",
       "196 N",
       "784 N"
@@ -14501,10 +14501,29 @@
     {
      "id": "flu-0057",
      "tipo": "scelta",
+     "domanda": "Un corpo di volume 0,005 m³ è immerso in un liquido di densità 1000 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
+     "opzioni": [
+      "49 N",
+      "5 N",
+      "24,5 N",
+      "0,00001 N",
+      "98 N"
+     ],
+     "risposta": 0,
+     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 1000 · 0,005 · 9,8 ≈ 49 N.",
+     "passaggi": [
+      "La spinta di Archimede è il peso del fluido spostato: S = ρ V g.",
+      "S = 1000 · 0,005 · 9,8.",
+      "S ≈ 49 N."
+     ]
+    },
+    {
+     "id": "flu-0058",
+     "tipo": "scelta",
      "domanda": "Un corpo di volume 0,05 m³ è immerso in un liquido di densità 1000 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
       "490 N",
-      "0,0001 N",
+      "0,00005 N",
       "980 N",
       "245 N",
       "50 N"
@@ -14518,7 +14537,7 @@
      ]
     },
     {
-     "id": "flu-0058",
+     "id": "flu-0059",
      "tipo": "scelta",
      "domanda": "Un corpo di volume 0,001 m³ è immerso in un liquido di densità 900 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
@@ -14537,7 +14556,7 @@
      ]
     },
     {
-     "id": "flu-0059",
+     "id": "flu-0060",
      "tipo": "scelta",
      "domanda": "Un corpo di volume 0,002 m³ è immerso in un liquido di densità 1000 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
@@ -14556,7 +14575,7 @@
      ]
     },
     {
-     "id": "flu-0060",
+     "id": "flu-0061",
      "tipo": "scelta",
      "domanda": "Un corpo di volume 0,02 m³ è immerso in un liquido di densità 800 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
@@ -14575,7 +14594,7 @@
      ]
     },
     {
-     "id": "flu-0061",
+     "id": "flu-0062",
      "tipo": "scelta",
      "domanda": "Un corpo di volume 0,02 m³ è immerso in un liquido di densità 1000 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
@@ -14594,14 +14613,14 @@
      ]
     },
     {
-     "id": "flu-0062",
+     "id": "flu-0063",
      "tipo": "scelta",
      "domanda": "Un corpo di volume 0,05 m³ è immerso in un liquido di densità 900 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
       "882 N",
       "220,5 N",
       "45 N",
-      "0,0001 N",
+      "0,00006 N",
       "441 N"
      ],
      "risposta": 4,
@@ -14613,9 +14632,9 @@
      ]
     },
     {
-     "id": "flu-0063",
+     "id": "flu-0064",
      "tipo": "scelta",
-     "domanda": "Un corpo di volume 0,01 m³ è immerso in un liquido di densità 800 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
+     "domanda": "Un corpo di volume 0,005 m³ è immerso in un liquido di densità 800 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "opzioni": [
       "19,6 N",
       "4 N",
@@ -14624,15 +14643,15 @@
       "39,2 N"
      ],
      "risposta": 4,
-     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 800 · 0,01 · 9,8 ≈ 39,2 N.",
+     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 800 · 0,005 · 9,8 ≈ 39,2 N.",
      "passaggi": [
       "La spinta di Archimede è il peso del fluido spostato: S = ρ V g.",
-      "S = 800 · 0,01 · 9,8.",
+      "S = 800 · 0,005 · 9,8.",
       "S ≈ 39,2 N."
      ]
     },
     {
-     "id": "flu-0064",
+     "id": "flu-0065",
      "tipo": "testo",
      "domanda": "Un corpo di volume 0,001 m³ è immerso in un liquido di densità 1000 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "risposte": [
@@ -14647,7 +14666,7 @@
      ]
     },
     {
-     "id": "flu-0065",
+     "id": "flu-0066",
      "tipo": "testo",
      "domanda": "Un corpo di volume 0,05 m³ è immerso in un liquido di densità 1200 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "risposte": [
@@ -14662,7 +14681,7 @@
      ]
     },
     {
-     "id": "flu-0066",
+     "id": "flu-0067",
      "tipo": "testo",
      "domanda": "Un corpo di volume 0,01 m³ è immerso in un liquido di densità 900 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "risposte": [
@@ -14679,7 +14698,58 @@
      ]
     },
     {
-     "id": "flu-0067",
+     "id": "flu-0068",
+     "tipo": "testo",
+     "domanda": "Un corpo di volume 0,005 m³ è immerso in un liquido di densità 900 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
+     "risposte": [
+      "44,1",
+      "44",
+      "44,1 N",
+      "44 N"
+     ],
+     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 900 · 0,005 · 9,8 ≈ 44,1 N.",
+     "passaggi": [
+      "La spinta di Archimede è il peso del fluido spostato: S = ρ V g.",
+      "S = 900 · 0,005 · 9,8.",
+      "S ≈ 44,1 N."
+     ]
+    },
+    {
+     "id": "flu-0069",
+     "tipo": "testo",
+     "domanda": "Un corpo di volume 0,01 m³ è immerso in un liquido di densità 800 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
+     "risposte": [
+      "78,4",
+      "78",
+      "78,4 N",
+      "78 N"
+     ],
+     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 800 · 0,01 · 9,8 ≈ 78,4 N.",
+     "passaggi": [
+      "La spinta di Archimede è il peso del fluido spostato: S = ρ V g.",
+      "S = 800 · 0,01 · 9,8.",
+      "S ≈ 78,4 N."
+     ]
+    },
+    {
+     "id": "flu-0070",
+     "tipo": "testo",
+     "domanda": "Un corpo di volume 0,005 m³ è immerso in un liquido di densità 1200 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
+     "risposte": [
+      "58,8",
+      "59",
+      "58,8 N",
+      "59 N"
+     ],
+     "spiegazione": "La spinta è il peso del liquido spostato: S = ρ V g = 1200 · 0,005 · 9,8 ≈ 58,8 N.",
+     "passaggi": [
+      "La spinta di Archimede è il peso del fluido spostato: S = ρ V g.",
+      "S = 1200 · 0,005 · 9,8.",
+      "S ≈ 58,8 N."
+     ]
+    },
+    {
+     "id": "flu-0071",
      "tipo": "testo",
      "domanda": "Un corpo di volume 0,02 m³ è immerso in un liquido di densità 1200 kg/m³. Quanto vale la spinta di Archimede (g = 9,8 m/s²)?",
      "risposte": [
@@ -14696,7 +14766,7 @@
      ]
     },
     {
-     "id": "flu-0068",
+     "id": "flu-0072",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 6 m³ di acqua in 5 s. Quanto vale la portata?",
      "opzioni": [
@@ -14715,7 +14785,7 @@
      ]
     },
     {
-     "id": "flu-0069",
+     "id": "flu-0073",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 10 m³ di acqua in 10 s. Quanto vale la portata?",
      "opzioni": [
@@ -14734,7 +14804,7 @@
      ]
     },
     {
-     "id": "flu-0070",
+     "id": "flu-0074",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 6 m³ di acqua in 2 s. Quanto vale la portata?",
      "opzioni": [
@@ -14753,7 +14823,7 @@
      ]
     },
     {
-     "id": "flu-0071",
+     "id": "flu-0075",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 1 m³ di acqua in 10 s. Quanto vale la portata?",
      "opzioni": [
@@ -14772,7 +14842,7 @@
      ]
     },
     {
-     "id": "flu-0072",
+     "id": "flu-0076",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 4 m³ di acqua in 4 s. Quanto vale la portata?",
      "opzioni": [
@@ -14791,7 +14861,7 @@
      ]
     },
     {
-     "id": "flu-0073",
+     "id": "flu-0077",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 3 m³ di acqua in 5 s. Quanto vale la portata?",
      "opzioni": [
@@ -14810,7 +14880,7 @@
      ]
     },
     {
-     "id": "flu-0074",
+     "id": "flu-0078",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 3 m³ di acqua in 20 s. Quanto vale la portata?",
      "opzioni": [
@@ -14829,7 +14899,7 @@
      ]
     },
     {
-     "id": "flu-0075",
+     "id": "flu-0079",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 8 m³ di acqua in 10 s. Quanto vale la portata?",
      "opzioni": [
@@ -14848,7 +14918,7 @@
      ]
     },
     {
-     "id": "flu-0076",
+     "id": "flu-0080",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 1 m³ di acqua in 2 s. Quanto vale la portata?",
      "opzioni": [
@@ -14867,7 +14937,7 @@
      ]
     },
     {
-     "id": "flu-0077",
+     "id": "flu-0081",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 1 m³ di acqua in 20 s. Quanto vale la portata?",
      "opzioni": [
@@ -14875,7 +14945,7 @@
       "50 m³/s",
       "0,05 m³/s",
       "20 m³/s",
-      "0,03 m³/s"
+      "0,025 m³/s"
      ],
      "risposta": 2,
      "spiegazione": "Portata: Q = V / t = 1 : 20 = 0,05 m³/s.",
@@ -14886,7 +14956,7 @@
      ]
     },
     {
-     "id": "flu-0078",
+     "id": "flu-0082",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 4 m³ di acqua in 5 s. Quanto vale la portata?",
      "opzioni": [
@@ -14905,7 +14975,7 @@
      ]
     },
     {
-     "id": "flu-0079",
+     "id": "flu-0083",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 8 m³ di acqua in 4 s. Quanto vale la portata?",
      "opzioni": [
@@ -14924,7 +14994,7 @@
      ]
     },
     {
-     "id": "flu-0080",
+     "id": "flu-0084",
      "tipo": "scelta",
      "domanda": "Da un tubo escono 10 m³ di acqua in 5 s. Quanto vale la portata?",
      "opzioni": [
@@ -14943,7 +15013,7 @@
      ]
     },
     {
-     "id": "flu-0081",
+     "id": "flu-0085",
      "tipo": "testo",
      "domanda": "Da un tubo escono 2 m³ di acqua in 5 s. Quanto vale la portata?",
      "risposte": [
@@ -14958,7 +15028,7 @@
      ]
     },
     {
-     "id": "flu-0082",
+     "id": "flu-0086",
      "tipo": "testo",
      "domanda": "Da un tubo escono 10 m³ di acqua in 20 s. Quanto vale la portata?",
      "risposte": [
@@ -14973,7 +15043,7 @@
      ]
     },
     {
-     "id": "flu-0083",
+     "id": "flu-0087",
      "tipo": "testo",
      "domanda": "Da un tubo escono 8 m³ di acqua in 5 s. Quanto vale la portata?",
      "risposte": [
@@ -14988,7 +15058,7 @@
      ]
     },
     {
-     "id": "flu-0084",
+     "id": "flu-0088",
      "tipo": "testo",
      "domanda": "Da un tubo escono 4 m³ di acqua in 10 s. Quanto vale la portata?",
      "risposte": [
@@ -15003,7 +15073,7 @@
      ]
     },
     {
-     "id": "flu-0085",
+     "id": "flu-0089",
      "tipo": "testo",
      "domanda": "Da un tubo escono 2 m³ di acqua in 2 s. Quanto vale la portata?",
      "risposte": [
@@ -15018,7 +15088,7 @@
      ]
     },
     {
-     "id": "flu-0086",
+     "id": "flu-0090",
      "tipo": "testo",
      "domanda": "Da un tubo escono 3 m³ di acqua in 10 s. Quanto vale la portata?",
      "risposte": [
@@ -15033,7 +15103,7 @@
      ]
     },
     {
-     "id": "flu-0087",
+     "id": "flu-0091",
      "tipo": "testo",
      "domanda": "Da un tubo escono 5 m³ di acqua in 2 s. Quanto vale la portata?",
      "risposte": [
@@ -15048,14 +15118,14 @@
      ]
     },
     {
-     "id": "flu-0088",
+     "id": "flu-0092",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,1 m². Quanto vale la portata?",
      "opzioni": [
       "4,1 m³/s",
       "0,04 m³/s",
       "4 m³/s",
-      "0,03 m³/s",
+      "0,025 m³/s",
       "0,4 m³/s"
      ],
      "risposta": 4,
@@ -15067,9 +15137,9 @@
      ]
     },
     {
-     "id": "flu-0089",
+     "id": "flu-0093",
      "tipo": "scelta",
-     "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,005 m². Quanto vale la portata?",
      "opzioni": [
       "4 m³/s",
       "0,002 m³/s",
@@ -15078,25 +15148,44 @@
       "0,2 m³/s"
      ],
      "risposta": 3,
-     "spiegazione": "Q = A · v = 0,01 · 4 = 0,02 m³/s.",
+     "spiegazione": "Q = A · v = 0,005 · 4 = 0,02 m³/s.",
      "passaggi": [
       "La portata è sezione per velocità: Q = A · v.",
-      "Q = 0,01 · 4.",
+      "Q = 0,005 · 4.",
       "Q = 0,02 m³/s."
      ]
     },
     {
-     "id": "flu-0090",
+     "id": "flu-0094",
      "tipo": "scelta",
-     "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,005 m². Quanto vale la portata?",
      "opzioni": [
-      "0,0025 m³/s",
-      "0,0005 m³/s",
       "0,01 m³/s",
+      "0,0005 m³/s",
+      "0,005 m³/s",
       "0,05 m³/s",
       "1 m³/s"
      ],
      "risposta": 2,
+     "spiegazione": "Q = A · v = 0,005 · 1 = 0,005 m³/s.",
+     "passaggi": [
+      "La portata è sezione per velocità: Q = A · v.",
+      "Q = 0,005 · 1.",
+      "Q = 0,005 m³/s."
+     ]
+    },
+    {
+     "id": "flu-0095",
+     "tipo": "scelta",
+     "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "opzioni": [
+      "0,01 m³/s",
+      "1,01 m³/s",
+      "0,02 m³/s",
+      "0,001 m³/s",
+      "0,1 m³/s"
+     ],
+     "risposta": 0,
      "spiegazione": "Q = A · v = 0,01 · 1 = 0,01 m³/s.",
      "passaggi": [
       "La portata è sezione per velocità: Q = A · v.",
@@ -15105,31 +15194,31 @@
      ]
     },
     {
-     "id": "flu-0091",
+     "id": "flu-0096",
      "tipo": "scelta",
-     "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,005 m². Quanto vale la portata?",
      "opzioni": [
-      "0,03 m³/s",
+      "0,025 m³/s",
       "0,25 m³/s",
       "0,0025 m³/s",
       "0,001 m³/s",
       "5 m³/s"
      ],
      "risposta": 0,
-     "spiegazione": "Q = A · v = 0,01 · 5 = 0,03 m³/s.",
+     "spiegazione": "Q = A · v = 0,005 · 5 = 0,025 m³/s.",
      "passaggi": [
       "La portata è sezione per velocità: Q = A · v.",
-      "Q = 0,01 · 5.",
-      "Q = 0,03 m³/s."
+      "Q = 0,005 · 5.",
+      "Q = 0,025 m³/s."
      ]
     },
     {
-     "id": "flu-0092",
+     "id": "flu-0097",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,05 m². Quanto vale la portata?",
      "opzioni": [
       "5,05 m³/s",
-      "0,03 m³/s",
+      "0,025 m³/s",
       "0,25 m³/s",
       "2,5 m³/s",
       "0,01 m³/s"
@@ -15143,7 +15232,26 @@
      ]
     },
     {
-     "id": "flu-0093",
+     "id": "flu-0098",
+     "tipo": "scelta",
+     "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "opzioni": [
+      "0,04 m³/s",
+      "0,004 m³/s",
+      "0,4 m³/s",
+      "0,003 m³/s",
+      "4,01 m³/s"
+     ],
+     "risposta": 0,
+     "spiegazione": "Q = A · v = 0,01 · 4 = 0,04 m³/s.",
+     "passaggi": [
+      "La portata è sezione per velocità: Q = A · v.",
+      "Q = 0,01 · 4.",
+      "Q = 0,04 m³/s."
+     ]
+    },
+    {
+     "id": "flu-0099",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 10 m/s in un tubo di sezione 0,02 m². Quanto vale la portata?",
      "opzioni": [
@@ -15162,7 +15270,7 @@
      ]
     },
     {
-     "id": "flu-0094",
+     "id": "flu-0100",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 10 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
      "opzioni": [
@@ -15181,7 +15289,7 @@
      ]
     },
     {
-     "id": "flu-0095",
+     "id": "flu-0101",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,02 m². Quanto vale la portata?",
      "opzioni": [
@@ -15200,11 +15308,30 @@
      ]
     },
     {
-     "id": "flu-0096",
+     "id": "flu-0102",
+     "tipo": "scelta",
+     "domanda": "L'acqua scorre a 10 m/s in un tubo di sezione 0,005 m². Quanto vale la portata?",
+     "opzioni": [
+      "0,05 m³/s",
+      "10,01 m³/s",
+      "0,001 m³/s",
+      "0,005 m³/s",
+      "0,5 m³/s"
+     ],
+     "risposta": 0,
+     "spiegazione": "Q = A · v = 0,005 · 10 = 0,05 m³/s.",
+     "passaggi": [
+      "La portata è sezione per velocità: Q = A · v.",
+      "Q = 0,005 · 10.",
+      "Q = 0,05 m³/s."
+     ]
+    },
+    {
+     "id": "flu-0103",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,05 m². Quanto vale la portata?",
      "opzioni": [
-      "0,01 m³/s",
+      "0,013 m³/s",
       "2 m³/s",
       "0,02 m³/s",
       "0,2 m³/s",
@@ -15219,12 +15346,12 @@
      ]
     },
     {
-     "id": "flu-0097",
+     "id": "flu-0104",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 3 m/s in un tubo di sezione 0,001 m². Quanto vale la portata?",
      "opzioni": [
       "3 m³/s",
-      "0,01 m³/s",
+      "0,006 m³/s",
       "0,0003 m³/s",
       "0,003 m³/s",
       "0,03 m³/s"
@@ -15238,22 +15365,37 @@
      ]
     },
     {
-     "id": "flu-0098",
+     "id": "flu-0105",
      "tipo": "testo",
-     "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,01 m². Quanto vale la portata?",
+     "risposte": [
+      "0,05",
+      "0,05 m³/s"
+     ],
+     "spiegazione": "Q = A · v = 0,01 · 5 = 0,05 m³/s.",
+     "passaggi": [
+      "La portata è sezione per velocità: Q = A · v.",
+      "Q = 0,01 · 5.",
+      "Q = 0,05 m³/s."
+     ]
+    },
+    {
+     "id": "flu-0106",
+     "tipo": "testo",
+     "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,005 m². Quanto vale la portata?",
      "risposte": [
       "0,01",
       "0,01 m³/s"
      ],
-     "spiegazione": "Q = A · v = 0,01 · 2 = 0,01 m³/s.",
+     "spiegazione": "Q = A · v = 0,005 · 2 = 0,01 m³/s.",
      "passaggi": [
       "La portata è sezione per velocità: Q = A · v.",
-      "Q = 0,01 · 2.",
+      "Q = 0,005 · 2.",
       "Q = 0,01 m³/s."
      ]
     },
     {
-     "id": "flu-0099",
+     "id": "flu-0107",
      "tipo": "testo",
      "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,02 m². Quanto vale la portata?",
      "risposte": [
@@ -15268,7 +15410,7 @@
      ]
     },
     {
-     "id": "flu-0100",
+     "id": "flu-0108",
      "tipo": "testo",
      "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,001 m². Quanto vale la portata?",
      "risposte": [
@@ -15283,7 +15425,7 @@
      ]
     },
     {
-     "id": "flu-0101",
+     "id": "flu-0109",
      "tipo": "testo",
      "domanda": "L'acqua scorre a 4 m/s in un tubo di sezione 0,001 m². Quanto vale la portata?",
      "risposte": [
@@ -15298,7 +15440,7 @@
      ]
     },
     {
-     "id": "flu-0102",
+     "id": "flu-0110",
      "tipo": "testo",
      "domanda": "L'acqua scorre a 10 m/s in un tubo di sezione 0,002 m². Quanto vale la portata?",
      "risposte": [
@@ -15313,7 +15455,7 @@
      ]
     },
     {
-     "id": "flu-0103",
+     "id": "flu-0111",
      "tipo": "testo",
      "domanda": "L'acqua scorre a 3 m/s in un tubo di sezione 0,1 m². Quanto vale la portata?",
      "risposte": [
@@ -15328,7 +15470,7 @@
      ]
     },
     {
-     "id": "flu-0104",
+     "id": "flu-0112",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 140 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15347,7 +15489,7 @@
      ]
     },
     {
-     "id": "flu-0105",
+     "id": "flu-0113",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 180 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15366,7 +15508,7 @@
      ]
     },
     {
-     "id": "flu-0106",
+     "id": "flu-0114",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 110 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15385,7 +15527,7 @@
      ]
     },
     {
-     "id": "flu-0107",
+     "id": "flu-0115",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 80 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15404,7 +15546,7 @@
      ]
     },
     {
-     "id": "flu-0108",
+     "id": "flu-0116",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 100 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15423,7 +15565,7 @@
      ]
     },
     {
-     "id": "flu-0109",
+     "id": "flu-0117",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 200 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15442,7 +15584,7 @@
      ]
     },
     {
-     "id": "flu-0110",
+     "id": "flu-0118",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 170 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15461,11 +15603,11 @@
      ]
     },
     {
-     "id": "flu-0111",
+     "id": "flu-0119",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 20 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
-      "0,01 cm",
+      "0,015 cm",
       "150 cm",
       "1,5 cm",
       "15 cm",
@@ -15480,11 +15622,11 @@
      ]
     },
     {
-     "id": "flu-0112",
+     "id": "flu-0120",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 10 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
-      "0,01 cm",
+      "0,007 cm",
       "0,8 cm",
       "75 cm",
       "7,5 cm",
@@ -15499,7 +15641,7 @@
      ]
     },
     {
-     "id": "flu-0113",
+     "id": "flu-0121",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 130 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15518,7 +15660,7 @@
      ]
     },
     {
-     "id": "flu-0114",
+     "id": "flu-0122",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 70 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15537,7 +15679,7 @@
      ]
     },
     {
-     "id": "flu-0115",
+     "id": "flu-0123",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 190 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15556,7 +15698,7 @@
      ]
     },
     {
-     "id": "flu-0116",
+     "id": "flu-0124",
      "tipo": "scelta",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 40 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "opzioni": [
@@ -15575,7 +15717,7 @@
      ]
     },
     {
-     "id": "flu-0117",
+     "id": "flu-0125",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 30 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15590,7 +15732,7 @@
      ]
     },
     {
-     "id": "flu-0118",
+     "id": "flu-0126",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 50 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15607,7 +15749,7 @@
      ]
     },
     {
-     "id": "flu-0119",
+     "id": "flu-0127",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 60 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15622,7 +15764,7 @@
      ]
     },
     {
-     "id": "flu-0120",
+     "id": "flu-0128",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 120 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15637,7 +15779,7 @@
      ]
     },
     {
-     "id": "flu-0121",
+     "id": "flu-0129",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 90 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15654,7 +15796,7 @@
      ]
     },
     {
-     "id": "flu-0122",
+     "id": "flu-0130",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 160 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15669,7 +15811,7 @@
      ]
     },
     {
-     "id": "flu-0123",
+     "id": "flu-0131",
      "tipo": "testo",
      "domanda": "Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di 150 kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
      "risposte": [
@@ -15686,7 +15828,7 @@
      ]
     },
     {
-     "id": "flu-0124",
+     "id": "flu-0132",
      "tipo": "testo",
      "domanda": "A quanti centimetri di mercurio corrisponde la pressione atmosferica standard di 101,3 kPa (ρ del mercurio = 13 600 kg/m³, g = 9,8 m/s²)?",
      "risposte": [
@@ -15701,7 +15843,7 @@
      ]
     },
     {
-     "id": "flu-0125",
+     "id": "flu-0133",
      "tipo": "scelta",
      "domanda": "Una pressione di 50662 Pa a quante atmosfere corrisponde (1 atm = 1,0×10⁵ Pa)?",
      "opzioni": [
@@ -15720,7 +15862,7 @@
      ]
     },
     {
-     "id": "flu-0126",
+     "id": "flu-0134",
      "tipo": "scelta",
      "domanda": "Una pressione di 10132 Pa a quante atmosfere corrisponde (1 atm = 1,0×10⁵ Pa)?",
      "opzioni": [
@@ -15739,7 +15881,7 @@
      ]
     },
     {
-     "id": "flu-0127",
+     "id": "flu-0135",
      "tipo": "scelta",
      "domanda": "Una pressione di 101325 Pa a quante atmosfere corrisponde (1 atm = 1,0×10⁵ Pa)?",
      "opzioni": [
@@ -15758,7 +15900,7 @@
      ]
     },
     {
-     "id": "flu-0128",
+     "id": "flu-0136",
      "tipo": "scelta",
      "domanda": "Una pressione di 202650 Pa a quante atmosfere corrisponde (1 atm = 1,0×10⁵ Pa)?",
      "opzioni": [
@@ -15777,7 +15919,7 @@
      ]
     },
     {
-     "id": "flu-0129",
+     "id": "flu-0137",
      "tipo": "scelta",
      "domanda": "Una pressione di 1013250 Pa a quante atmosfere corrisponde (1 atm = 1,0×10⁵ Pa)?",
      "opzioni": [
@@ -15796,7 +15938,7 @@
      ]
     },
     {
-     "id": "flu-0130",
+     "id": "flu-0138",
      "tipo": "scelta",
      "domanda": "Un palombaro immerso più in profondità sente una pressione:",
      "opzioni": [
@@ -15815,7 +15957,7 @@
      ]
     },
     {
-     "id": "flu-0131",
+     "id": "flu-0139",
      "tipo": "scelta",
      "domanda": "Un corpo più denso dell'acqua affonda perché:",
      "opzioni": [
@@ -15834,7 +15976,7 @@
      ]
     },
     {
-     "id": "flu-0132",
+     "id": "flu-0140",
      "tipo": "scelta",
      "domanda": "Perché le navi di acciaio galleggiano?",
      "opzioni": [
@@ -15853,7 +15995,7 @@
      ]
     },
     {
-     "id": "flu-0133",
+     "id": "flu-0141",
      "tipo": "scelta",
      "domanda": "La pressione atmosferica a livello del mare vale circa:",
      "opzioni": [
@@ -15872,7 +16014,7 @@
      ]
     },
     {
-     "id": "flu-0134",
+     "id": "flu-0142",
      "tipo": "scelta",
      "domanda": "La pressione in un liquido fermo dipende da:",
      "opzioni": [
@@ -15891,7 +16033,7 @@
      ]
     },
     {
-     "id": "flu-0135",
+     "id": "flu-0143",
      "tipo": "scelta",
      "domanda": "Se la sezione di un tubo raddoppia, con la stessa portata la velocità del fluido:",
      "opzioni": [
@@ -15910,7 +16052,7 @@
      ]
     },
     {
-     "id": "flu-0136",
+     "id": "flu-0144",
      "tipo": "scelta",
      "domanda": "La pressione si misura in:",
      "opzioni": [
@@ -15929,7 +16071,7 @@
      ]
     },
     {
-     "id": "flu-0137",
+     "id": "flu-0145",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia quando:",
      "opzioni": [
@@ -15948,7 +16090,7 @@
      ]
     },
     {
-     "id": "flu-0138",
+     "id": "flu-0146",
      "tipo": "scelta",
      "domanda": "Perché la pressione sul fondo di un lago non dipende dalla forma del fondo?",
      "opzioni": [
@@ -15967,7 +16109,7 @@
      ]
     },
     {
-     "id": "flu-0139",
+     "id": "flu-0147",
      "tipo": "scelta",
      "domanda": "Un fluido ideale in un tubo orizzontale con sezione minore:",
      "opzioni": [
@@ -15986,7 +16128,7 @@
      ]
     },
     {
-     "id": "flu-0140",
+     "id": "flu-0148",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 2 m di profondità in un liquido di densità 1030 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16005,7 +16147,7 @@
      ]
     },
     {
-     "id": "flu-0141",
+     "id": "flu-0149",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 5 m di profondità in un liquido di densità 1000 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16024,7 +16166,7 @@
      ]
     },
     {
-     "id": "flu-0142",
+     "id": "flu-0150",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 5 m di profondità in un liquido di densità 1030 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16043,7 +16185,7 @@
      ]
     },
     {
-     "id": "flu-0143",
+     "id": "flu-0151",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 10 m di profondità in un liquido di densità 1000 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16062,7 +16204,7 @@
      ]
     },
     {
-     "id": "flu-0144",
+     "id": "flu-0152",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 10 m di profondità in un liquido di densità 1030 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16081,7 +16223,7 @@
      ]
     },
     {
-     "id": "flu-0145",
+     "id": "flu-0153",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 1 m di profondità in un liquido di densità 1030 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16100,7 +16242,7 @@
      ]
     },
     {
-     "id": "flu-0146",
+     "id": "flu-0154",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 20 m di profondità in un liquido di densità 1000 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16119,7 +16261,7 @@
      ]
     },
     {
-     "id": "flu-0147",
+     "id": "flu-0155",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 20 m di profondità in un liquido di densità 1030 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16138,7 +16280,7 @@
      ]
     },
     {
-     "id": "flu-0148",
+     "id": "flu-0156",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 1 m di profondità in un liquido di densità 1000 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16157,7 +16299,7 @@
      ]
     },
     {
-     "id": "flu-0149",
+     "id": "flu-0157",
      "tipo": "scelta",
      "domanda": "Quanto vale la pressione assoluta a 2 m di profondità in un liquido di densità 1000 kg/m³ (p atmosferica = 1,0×10⁵ Pa, g = 9,8 m/s²)? Rispondi in kPa.",
      "opzioni": [
@@ -16176,7 +16318,7 @@
      ]
     },
     {
-     "id": "flu-0150",
+     "id": "flu-0158",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,05 m² si trova a 5 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16195,7 +16337,7 @@
      ]
     },
     {
-     "id": "flu-0151",
+     "id": "flu-0159",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,02 m² si trova a 20 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16214,7 +16356,7 @@
      ]
     },
     {
-     "id": "flu-0152",
+     "id": "flu-0160",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,1 m² si trova a 20 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16233,7 +16375,7 @@
      ]
     },
     {
-     "id": "flu-0153",
+     "id": "flu-0161",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,1 m² si trova a 20 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16252,7 +16394,7 @@
      ]
     },
     {
-     "id": "flu-0154",
+     "id": "flu-0162",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,02 m² si trova a 10 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16271,7 +16413,7 @@
      ]
     },
     {
-     "id": "flu-0155",
+     "id": "flu-0163",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,05 m² si trova a 30 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16290,7 +16432,7 @@
      ]
     },
     {
-     "id": "flu-0156",
+     "id": "flu-0164",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,02 m² si trova a 5 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16309,7 +16451,7 @@
      ]
     },
     {
-     "id": "flu-0157",
+     "id": "flu-0165",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,02 m² si trova a 10 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16328,7 +16470,7 @@
      ]
     },
     {
-     "id": "flu-0158",
+     "id": "flu-0166",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,05 m² si trova a 10 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16347,7 +16489,7 @@
      ]
     },
     {
-     "id": "flu-0159",
+     "id": "flu-0167",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,05 m² si trova a 10 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16366,7 +16508,7 @@
      ]
     },
     {
-     "id": "flu-0160",
+     "id": "flu-0168",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,05 m² si trova a 5 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16385,7 +16527,7 @@
      ]
     },
     {
-     "id": "flu-0161",
+     "id": "flu-0169",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,02 m² si trova a 20 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16404,7 +16546,7 @@
      ]
     },
     {
-     "id": "flu-0162",
+     "id": "flu-0170",
      "tipo": "scelta",
      "domanda": "Un oblò di 0,1 m² si trova a 5 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16423,7 +16565,7 @@
      ]
     },
     {
-     "id": "flu-0163",
+     "id": "flu-0171",
      "tipo": "testo",
      "domanda": "Un oblò di 0,1 m² si trova a 30 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "risposte": [
@@ -16438,7 +16580,7 @@
      ]
     },
     {
-     "id": "flu-0164",
+     "id": "flu-0172",
      "tipo": "testo",
      "domanda": "Un oblò di 0,05 m² si trova a 20 m di profondità in un liquido di densità 1000 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "risposte": [
@@ -16453,7 +16595,7 @@
      ]
     },
     {
-     "id": "flu-0165",
+     "id": "flu-0173",
      "tipo": "testo",
      "domanda": "Un oblò di 0,02 m² si trova a 30 m di profondità in un liquido di densità 1030 kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
      "risposte": [
@@ -16468,7 +16610,7 @@
      ]
     },
     {
-     "id": "flu-0166",
+     "id": "flu-0174",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 800 kg/m³ con il 25% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16487,7 +16629,7 @@
      ]
     },
     {
-     "id": "flu-0167",
+     "id": "flu-0175",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1030 kg/m³ con il 75% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16506,7 +16648,7 @@
      ]
     },
     {
-     "id": "flu-0168",
+     "id": "flu-0176",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1030 kg/m³ con il 95% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16525,7 +16667,7 @@
      ]
     },
     {
-     "id": "flu-0169",
+     "id": "flu-0177",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1260 kg/m³ con il 85% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16544,7 +16686,7 @@
      ]
     },
     {
-     "id": "flu-0170",
+     "id": "flu-0178",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1030 kg/m³ con il 88% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16563,7 +16705,7 @@
      ]
     },
     {
-     "id": "flu-0171",
+     "id": "flu-0179",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1000 kg/m³ con il 92% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16582,7 +16724,7 @@
      ]
     },
     {
-     "id": "flu-0172",
+     "id": "flu-0180",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 800 kg/m³ con il 70% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16601,7 +16743,7 @@
      ]
     },
     {
-     "id": "flu-0173",
+     "id": "flu-0181",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1000 kg/m³ con il 80% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16620,7 +16762,7 @@
      ]
     },
     {
-     "id": "flu-0174",
+     "id": "flu-0182",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 900 kg/m³ con il 35% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16639,7 +16781,7 @@
      ]
     },
     {
-     "id": "flu-0175",
+     "id": "flu-0183",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1000 kg/m³ con il 90% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16658,7 +16800,7 @@
      ]
     },
     {
-     "id": "flu-0176",
+     "id": "flu-0184",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1000 kg/m³ con il 60% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16677,7 +16819,7 @@
      ]
     },
     {
-     "id": "flu-0177",
+     "id": "flu-0185",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 1260 kg/m³ con il 45% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16696,7 +16838,7 @@
      ]
     },
     {
-     "id": "flu-0178",
+     "id": "flu-0186",
      "tipo": "scelta",
      "domanda": "Un corpo galleggia in un liquido di densità 900 kg/m³ con il 55% del volume immerso. Quanto vale la sua densità?",
      "opzioni": [
@@ -16715,7 +16857,7 @@
      ]
     },
     {
-     "id": "flu-0179",
+     "id": "flu-0187",
      "tipo": "testo",
      "domanda": "Un corpo galleggia in un liquido di densità 1000 kg/m³ con il 93% del volume immerso. Quanto vale la sua densità?",
      "risposte": [
@@ -16730,7 +16872,7 @@
      ]
     },
     {
-     "id": "flu-0180",
+     "id": "flu-0188",
      "tipo": "testo",
      "domanda": "Un corpo galleggia in un liquido di densità 900 kg/m³ con il 50% del volume immerso. Quanto vale la sua densità?",
      "risposte": [
@@ -16745,7 +16887,7 @@
      ]
     },
     {
-     "id": "flu-0181",
+     "id": "flu-0189",
      "tipo": "testo",
      "domanda": "Un corpo galleggia in un liquido di densità 1030 kg/m³ con il 65% del volume immerso. Quanto vale la sua densità?",
      "risposte": [
@@ -16760,7 +16902,7 @@
      ]
     },
     {
-     "id": "flu-0182",
+     "id": "flu-0190",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,02 m³ di liquido di densità 800 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16779,9 +16921,9 @@
      ]
     },
     {
-     "id": "flu-0183",
+     "id": "flu-0191",
      "tipo": "scelta",
-     "domanda": "Un corpo immerso sposta 0,01 m³ di liquido di densità 800 kg/m³. Quanta massa di liquido sposta?",
+     "domanda": "Un corpo immerso sposta 0,005 m³ di liquido di densità 800 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
       "160000 kg",
       "0,000006 kg",
@@ -16790,15 +16932,15 @@
       "8 kg"
      ],
      "risposta": 3,
-     "spiegazione": "m = ρ · V = 800 · 0,01 = 4 kg: la spinta vale poi 39,2 N.",
+     "spiegazione": "m = ρ · V = 800 · 0,005 = 4 kg: la spinta vale poi 39,2 N.",
      "passaggi": [
       "La massa spostata è densità per volume: m = ρ V.",
-      "m = 800 · 0,01.",
+      "m = 800 · 0,005.",
       "m = 4 kg."
      ]
     },
     {
-     "id": "flu-0184",
+     "id": "flu-0192",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,01 m³ di liquido di densità 1000 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16817,7 +16959,7 @@
      ]
     },
     {
-     "id": "flu-0185",
+     "id": "flu-0193",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,02 m³ di liquido di densità 1000 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16836,9 +16978,9 @@
      ]
     },
     {
-     "id": "flu-0186",
+     "id": "flu-0194",
      "tipo": "scelta",
-     "domanda": "Un corpo immerso sposta 0,01 m³ di liquido di densità 1030 kg/m³. Quanta massa di liquido sposta?",
+     "domanda": "Un corpo immerso sposta 0,005 m³ di liquido di densità 1030 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
       "5,15 kg",
       "206000 kg",
@@ -16847,15 +16989,15 @@
       "0,000005 kg"
      ],
      "risposta": 0,
-     "spiegazione": "m = ρ · V = 1030 · 0,01 = 5,15 kg: la spinta vale poi 50,5 N.",
+     "spiegazione": "m = ρ · V = 1030 · 0,005 = 5,15 kg: la spinta vale poi 50,5 N.",
      "passaggi": [
       "La massa spostata è densità per volume: m = ρ V.",
-      "m = 1030 · 0,01.",
+      "m = 1030 · 0,005.",
       "m = 5,15 kg."
      ]
     },
     {
-     "id": "flu-0187",
+     "id": "flu-0195",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,002 m³ di liquido di densità 800 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16874,7 +17016,7 @@
      ]
     },
     {
-     "id": "flu-0188",
+     "id": "flu-0196",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,001 m³ di liquido di densità 1030 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16893,7 +17035,7 @@
      ]
     },
     {
-     "id": "flu-0189",
+     "id": "flu-0197",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,02 m³ di liquido di densità 1030 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16912,7 +17054,7 @@
      ]
     },
     {
-     "id": "flu-0190",
+     "id": "flu-0198",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,002 m³ di liquido di densità 1000 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16931,7 +17073,7 @@
      ]
     },
     {
-     "id": "flu-0191",
+     "id": "flu-0199",
      "tipo": "scelta",
      "domanda": "Un corpo immerso sposta 0,001 m³ di liquido di densità 800 kg/m³. Quanta massa di liquido sposta?",
      "opzioni": [
@@ -16950,7 +17092,7 @@
      ]
     },
     {
-     "id": "flu-0192",
+     "id": "flu-0200",
      "tipo": "scelta",
      "domanda": "Da un foro posto 0,5 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16969,7 +17111,7 @@
      ]
     },
     {
-     "id": "flu-0193",
+     "id": "flu-0201",
      "tipo": "scelta",
      "domanda": "Da un foro posto 1 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -16988,7 +17130,7 @@
      ]
     },
     {
-     "id": "flu-0194",
+     "id": "flu-0202",
      "tipo": "scelta",
      "domanda": "Da un foro posto 20 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17007,7 +17149,7 @@
      ]
     },
     {
-     "id": "flu-0195",
+     "id": "flu-0203",
      "tipo": "scelta",
      "domanda": "Da un foro posto 2 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17026,7 +17168,7 @@
      ]
     },
     {
-     "id": "flu-0196",
+     "id": "flu-0204",
      "tipo": "scelta",
      "domanda": "Da un foro posto 10 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17045,7 +17187,7 @@
      ]
     },
     {
-     "id": "flu-0197",
+     "id": "flu-0205",
      "tipo": "scelta",
      "domanda": "Da un foro posto 5 m sotto il livello dell'acqua esce un getto. Con quale velocità esce (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17064,7 +17206,7 @@
      ]
     },
     {
-     "id": "flu-0198",
+     "id": "flu-0206",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,002 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17083,7 +17225,7 @@
      ]
     },
     {
-     "id": "flu-0199",
+     "id": "flu-0207",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,001 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17102,7 +17244,7 @@
      ]
     },
     {
-     "id": "flu-0200",
+     "id": "flu-0208",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,001 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17110,18 +17252,18 @@
       "2,5 L/s",
       "5 L/s",
       "0,5 L/s",
-      "0,01 L/s"
+      "0,005 L/s"
      ],
      "risposta": 2,
-     "spiegazione": "Q = A v = 0,001 · 5 = 0,01 m³/s = 5 L/s.",
+     "spiegazione": "Q = A v = 0,001 · 5 = 0,005 m³/s = 5 L/s.",
      "passaggi": [
       "Prima calcola la portata in m³/s: Q = A v.",
-      "Q = 0,01 m³/s.",
+      "Q = 0,005 m³/s.",
       "Ogni metro cubo vale 1000 L: 5 L/s."
      ]
     },
     {
-     "id": "flu-0201",
+     "id": "flu-0209",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,01 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17140,7 +17282,26 @@
      ]
     },
     {
-     "id": "flu-0202",
+     "id": "flu-0210",
+     "tipo": "scelta",
+     "domanda": "L'acqua scorre a 5 m/s in un tubo di sezione 0,005 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
+     "opzioni": [
+      "12,5 L/s",
+      "50 L/s",
+      "2,5 L/s",
+      "0,025 L/s",
+      "25 L/s"
+     ],
+     "risposta": 4,
+     "spiegazione": "Q = A v = 0,005 · 5 = 0,025 m³/s = 25 L/s.",
+     "passaggi": [
+      "Prima calcola la portata in m³/s: Q = A v.",
+      "Q = 0,025 m³/s.",
+      "Ogni metro cubo vale 1000 L: 25 L/s."
+     ]
+    },
+    {
+     "id": "flu-0211",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 3 m/s in un tubo di sezione 0,05 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17159,28 +17320,28 @@
      ]
     },
     {
-     "id": "flu-0203",
+     "id": "flu-0212",
      "tipo": "scelta",
-     "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,01 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
+     "domanda": "L'acqua scorre a 1 m/s in un tubo di sezione 0,005 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
       "2,5 L/s",
-      "0,01 L/s",
+      "0,005 L/s",
       "5 L/s",
       "0,5 L/s",
       "10 L/s"
      ],
      "risposta": 2,
-     "spiegazione": "Q = A v = 0,01 · 1 = 0,01 m³/s = 5 L/s.",
+     "spiegazione": "Q = A v = 0,005 · 1 = 0,005 m³/s = 5 L/s.",
      "passaggi": [
       "Prima calcola la portata in m³/s: Q = A v.",
-      "Q = 0,01 m³/s.",
+      "Q = 0,005 m³/s.",
       "Ogni metro cubo vale 1000 L: 5 L/s."
      ]
     },
     {
-     "id": "flu-0204",
+     "id": "flu-0213",
      "tipo": "scelta",
-     "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,01 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
+     "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,005 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
       "20 L/s",
       "5 L/s",
@@ -17189,7 +17350,7 @@
       "10 L/s"
      ],
      "risposta": 4,
-     "spiegazione": "Q = A v = 0,01 · 2 = 0,01 m³/s = 10 L/s.",
+     "spiegazione": "Q = A v = 0,005 · 2 = 0,01 m³/s = 10 L/s.",
      "passaggi": [
       "Prima calcola la portata in m³/s: Q = A v.",
       "Q = 0,01 m³/s.",
@@ -17197,7 +17358,26 @@
      ]
     },
     {
-     "id": "flu-0205",
+     "id": "flu-0214",
+     "tipo": "scelta",
+     "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,01 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
+     "opzioni": [
+      "10 L/s",
+      "20 L/s",
+      "2 L/s",
+      "40 L/s",
+      "0,02 L/s"
+     ],
+     "risposta": 1,
+     "spiegazione": "Q = A v = 0,01 · 2 = 0,02 m³/s = 20 L/s.",
+     "passaggi": [
+      "Prima calcola la portata in m³/s: Q = A v.",
+      "Q = 0,02 m³/s.",
+      "Ogni metro cubo vale 1000 L: 20 L/s."
+     ]
+    },
+    {
+     "id": "flu-0215",
      "tipo": "scelta",
      "domanda": "L'acqua scorre a 2 m/s in un tubo di sezione 0,002 m². Quanto vale la portata in litri al secondo (1 m³ = 1000 L)?",
      "opzioni": [
@@ -17216,7 +17396,7 @@
      ]
     },
     {
-     "id": "flu-0206",
+     "id": "flu-0216",
      "tipo": "scelta",
      "domanda": "Un corpo di 0,5 kg e volume 0,3 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17235,7 +17415,7 @@
      ]
     },
     {
-     "id": "flu-0207",
+     "id": "flu-0217",
      "tipo": "scelta",
      "domanda": "Un corpo di 3 kg e volume 2 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17254,7 +17434,7 @@
      ]
     },
     {
-     "id": "flu-0208",
+     "id": "flu-0218",
      "tipo": "scelta",
      "domanda": "Un corpo di 4 kg e volume 2,5 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17273,7 +17453,7 @@
      ]
     },
     {
-     "id": "flu-0209",
+     "id": "flu-0219",
      "tipo": "scelta",
      "domanda": "Un corpo di 1 kg e volume 0,6 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17292,7 +17472,7 @@
      ]
     },
     {
-     "id": "flu-0210",
+     "id": "flu-0220",
      "tipo": "scelta",
      "domanda": "Un corpo di 6 kg e volume 4 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17311,7 +17491,7 @@
      ]
     },
     {
-     "id": "flu-0211",
+     "id": "flu-0221",
      "tipo": "scelta",
      "domanda": "Un corpo di 8 kg e volume 5 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17322,7 +17502,7 @@
       "-3,68 m/s²"
      ],
      "risposta": 2,
-     "spiegazione": "Peso 78,4 N, spinta 1000 · 0,01 · 9,8 = 49 N: la risultante è 29,4 N verso il basso, quindi a = 29,4 : 8 = 3,67 m/s².",
+     "spiegazione": "Peso 78,4 N, spinta 1000 · 0,005 · 9,8 = 49 N: la risultante è 29,4 N verso il basso, quindi a = 29,4 : 8 = 3,67 m/s².",
      "passaggi": [
       "La risultante è il peso meno la spinta di Archimede.",
       "P = 78,4 N; S = 49 N.",
@@ -17330,7 +17510,7 @@
      ]
     },
     {
-     "id": "flu-0212",
+     "id": "flu-0222",
      "tipo": "scelta",
      "domanda": "Un corpo di 2 kg e volume 1,5 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17349,7 +17529,7 @@
      ]
     },
     {
-     "id": "flu-0213",
+     "id": "flu-0223",
      "tipo": "scelta",
      "domanda": "Un corpo di 2,5 kg e volume 1,8 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17368,7 +17548,7 @@
      ]
     },
     {
-     "id": "flu-0214",
+     "id": "flu-0224",
      "tipo": "scelta",
      "domanda": "Un corpo di 10 kg e volume 6 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17379,7 +17559,7 @@
       "7,84 m/s²"
      ],
      "risposta": 0,
-     "spiegazione": "Peso 98 N, spinta 1000 · 0,01 · 9,8 = 58,8 N: la risultante è 39,2 N verso il basso, quindi a = 39,2 : 10 = 3,92 m/s².",
+     "spiegazione": "Peso 98 N, spinta 1000 · 0,006 · 9,8 = 58,8 N: la risultante è 39,2 N verso il basso, quindi a = 39,2 : 10 = 3,92 m/s².",
      "passaggi": [
       "La risultante è il peso meno la spinta di Archimede.",
       "P = 98 N; S = 58,8 N.",
@@ -17387,7 +17567,7 @@
      ]
     },
     {
-     "id": "flu-0215",
+     "id": "flu-0225",
      "tipo": "scelta",
      "domanda": "Un corpo di 5 kg e volume 3 L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
      "opzioni": [
@@ -17406,7 +17586,7 @@
      ]
     },
     {
-     "id": "flu-0216",
+     "id": "flu-0226",
      "tipo": "scelta",
      "domanda": "Due recipienti hanno la stessa profondità ma forme diverse e contengono acqua: la pressione sul fondo:",
      "opzioni": [
@@ -17425,7 +17605,7 @@
      ]
     },
     {
-     "id": "flu-0217",
+     "id": "flu-0227",
      "tipo": "scelta",
      "domanda": "La pressione atmosferica diminuisce salendo in montagna perché:",
      "opzioni": [
@@ -17444,7 +17624,7 @@
      ]
     },
     {
-     "id": "flu-0218",
+     "id": "flu-0228",
      "tipo": "scelta",
      "domanda": "Un corpo immerso in acqua subisce una spinta verso l'alto pari a:",
      "opzioni": [
@@ -17463,7 +17643,7 @@
      ]
     },
     {
-     "id": "flu-0219",
+     "id": "flu-0229",
      "tipo": "scelta",
      "domanda": "L'acqua in un tubo che si restringe accelera perché:",
      "opzioni": [
@@ -17482,7 +17662,7 @@
      ]
     },
     {
-     "id": "flu-0220",
+     "id": "flu-0230",
      "tipo": "scelta",
      "domanda": "I fluidi si dicono incomprimibili quando:",
      "opzioni": [
@@ -17501,7 +17681,7 @@
      ]
     },
     {
-     "id": "flu-0221",
+     "id": "flu-0231",
      "tipo": "scelta",
      "domanda": "Un corpo con densità uguale a quella dell'acqua, immerso completamente:",
      "opzioni": [
@@ -17520,7 +17700,7 @@
      ]
     },
     {
-     "id": "flu-0222",
+     "id": "flu-0232",
      "tipo": "scelta",
      "domanda": "La pressione misura:",
      "opzioni": [
@@ -17539,7 +17719,7 @@
      ]
     },
     {
-     "id": "flu-0223",
+     "id": "flu-0233",
      "tipo": "scelta",
      "domanda": "In un liquido in quiete la pressione in un punto:",
      "opzioni": [
@@ -18966,7 +19146,7 @@
       "0,84 mm",
       "8,4 mm",
       "16,8 mm",
-      "0,01 mm",
+      "0,008 mm",
       "0,42 mm"
      ],
      "risposta": 1,
@@ -18983,7 +19163,7 @@
      "domanda": "Una sbarra di ferro lunga 50 m si scalda di 10 K. Di quanto si allunga, in millimetri (λ = 1,2×10⁻⁵ K⁻¹)?",
      "opzioni": [
       "12 mm",
-      "0,01 mm",
+      "0,006 mm",
       "6 mm",
       "0,12 mm",
       "0,6 mm"
@@ -19004,7 +19184,7 @@
       "8,28 mm",
       "0,69 mm",
       "0,83 mm",
-      "0,01 mm",
+      "0,008 mm",
       "16,56 mm"
      ],
      "risposta": 0,
@@ -19041,7 +19221,7 @@
      "opzioni": [
       "0,66 mm",
       "23,76 mm",
-      "0,01 mm",
+      "0,012 mm",
       "1,19 mm",
       "11,88 mm"
      ],
@@ -19115,7 +19295,7 @@
      "tipo": "scelta",
      "domanda": "Una sbarra di rame lunga 8 m si scalda di 50 K. Di quanto si allunga, in millimetri (λ = 1,7×10⁻⁵ K⁻¹)?",
      "opzioni": [
-      "0,01 mm",
+      "0,007 mm",
       "13,6 mm",
       "6,8 mm",
       "0,68 mm",
@@ -19176,7 +19356,7 @@
       "1,2 mm",
       "12 mm",
       "24 mm",
-      "0,01 mm"
+      "0,012 mm"
      ],
      "risposta": 2,
      "spiegazione": "ΔL = λ L ΔT = 1,2×10⁻⁵ · 25 · 40 = 0,012 m = 12 mm.",
@@ -19195,7 +19375,7 @@
       "16,2 mm",
       "0,81 mm",
       "8,1 mm",
-      "0,01 mm"
+      "0,008 mm"
      ],
      "risposta": 3,
      "spiegazione": "ΔL = λ L ΔT = 1,2×10⁻⁵ · 15 · 45 = 0,0081 m = 8,1 mm.",
@@ -19210,10 +19390,10 @@
      "tipo": "scelta",
      "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,003 m³. Quanto lavoro compie?",
      "opzioni": [
-      "0 J",
-      "300 J",
+      "3 J",
+      "200 J",
       "600 J",
-      "66666666,7 J",
+      "300 J",
       "1200 J"
      ],
      "risposta": 2,
@@ -19231,9 +19411,9 @@
      "opzioni": [
       "400 J",
       "200 J",
-      "0 J",
-      "100 J",
-      "50000000 J"
+      "2000 J",
+      "2 J",
+      "100 J"
      ],
      "risposta": 1,
      "spiegazione": "L = p ΔV = 0,002 m³ · 100000 Pa = 200 J.",
@@ -19249,10 +19429,10 @@
      "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa aumentando il volume di 0,001 m³. Quanto lavoro compie?",
      "opzioni": [
       "200 J",
-      "100000000 J",
+      "50 J",
       "100 J",
-      "0 J",
-      "50 J"
+      "1000 J",
+      "1 J"
      ],
      "risposta": 2,
      "spiegazione": "L = p ΔV = 0,001 m³ · 100000 Pa = 100 J.",
@@ -19267,10 +19447,10 @@
      "tipo": "scelta",
      "domanda": "Un gas si espande a pressione costante di 150000 Pa aumentando il volume di 0,01 m³. Quanto lavoro compie?",
      "opzioni": [
-      "0 J",
+      "10 J",
       "1500 J",
+      "150 J",
       "750 J",
-      "15000000 J",
       "3000 J"
      ],
      "risposta": 1,
@@ -19287,10 +19467,10 @@
      "domanda": "Un gas si espande a pressione costante di 150000 Pa aumentando il volume di 0,001 m³. Quanto lavoro compie?",
      "opzioni": [
       "150 J",
-      "0 J",
-      "150000000 J",
+      "1500 J",
+      "75 J",
       "300 J",
-      "75 J"
+      "1 J"
      ],
      "risposta": 0,
      "spiegazione": "L = p ΔV = 0,001 m³ · 150000 Pa = 150 J.",
@@ -19306,10 +19486,10 @@
      "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,001 m³. Quanto lavoro compie?",
      "opzioni": [
       "400 J",
-      "200000000 J",
       "100 J",
+      "1 J",
       "200 J",
-      "0 J"
+      "2000 J"
      ],
      "risposta": 3,
      "spiegazione": "L = p ΔV = 0,001 m³ · 200000 Pa = 200 J.",
@@ -19322,38 +19502,38 @@
     {
      "id": "ter-0095",
      "tipo": "scelta",
-     "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa aumentando il volume di 0,01 m³. Quanto lavoro compie?",
+     "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa aumentando il volume di 0,005 m³. Quanto lavoro compie?",
      "opzioni": [
       "1000 J",
       "500 J",
+      "100 J",
       "250 J",
-      "20000000 J",
-      "0 J"
+      "5 J"
      ],
      "risposta": 1,
-     "spiegazione": "L = p ΔV = 0,01 m³ · 100000 Pa = 500 J.",
+     "spiegazione": "L = p ΔV = 0,005 m³ · 100000 Pa = 500 J.",
      "passaggi": [
       "A pressione costante il lavoro è L = p · ΔV.",
-      "L = 100000 · 0,01.",
+      "L = 100000 · 0,005.",
       "L = 500 J."
      ]
     },
     {
      "id": "ter-0096",
      "tipo": "scelta",
-     "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,01 m³. Quanto lavoro compie?",
+     "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,005 m³. Quanto lavoro compie?",
      "opzioni": [
-      "0 J",
-      "40000000 J",
+      "5 J",
       "500 J",
+      "200 J",
       "2000 J",
       "1000 J"
      ],
      "risposta": 4,
-     "spiegazione": "L = p ΔV = 0,01 m³ · 200000 Pa = 1000 J.",
+     "spiegazione": "L = p ΔV = 0,005 m³ · 200000 Pa = 1000 J.",
      "passaggi": [
       "A pressione costante il lavoro è L = p · ΔV.",
-      "L = 200000 · 0,01.",
+      "L = 200000 · 0,005.",
       "L = 1000 J."
      ]
     },
@@ -19363,10 +19543,10 @@
      "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa aumentando il volume di 0,003 m³. Quanto lavoro compie?",
      "opzioni": [
       "600 J",
-      "33333333,3 J",
+      "150 J",
       "300 J",
-      "0 J",
-      "150 J"
+      "3 J",
+      "100 J"
      ],
      "risposta": 2,
      "spiegazione": "L = p ΔV = 0,003 m³ · 100000 Pa = 300 J.",
@@ -19379,13 +19559,32 @@
     {
      "id": "ter-0098",
      "tipo": "scelta",
+     "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa aumentando il volume di 0,01 m³. Quanto lavoro compie?",
+     "opzioni": [
+      "1000 J",
+      "2000 J",
+      "500 J",
+      "10 J",
+      "100 J"
+     ],
+     "risposta": 0,
+     "spiegazione": "L = p ΔV = 0,01 m³ · 100000 Pa = 1000 J.",
+     "passaggi": [
+      "A pressione costante il lavoro è L = p · ΔV.",
+      "L = 100000 · 0,01.",
+      "L = 1000 J."
+     ]
+    },
+    {
+     "id": "ter-0099",
+     "tipo": "scelta",
      "domanda": "Un gas si espande a pressione costante di 150000 Pa aumentando il volume di 0,002 m³. Quanto lavoro compie?",
      "opzioni": [
       "300 J",
-      "75000000 J",
       "150 J",
+      "2 J",
       "600 J",
-      "0 J"
+      "3000 J"
      ],
      "risposta": 0,
      "spiegazione": "L = p ΔV = 0,002 m³ · 150000 Pa = 300 J.",
@@ -19396,7 +19595,45 @@
      ]
     },
     {
-     "id": "ter-0099",
+     "id": "ter-0100",
+     "tipo": "scelta",
+     "domanda": "Un gas si espande a pressione costante di 150000 Pa aumentando il volume di 0,005 m³. Quanto lavoro compie?",
+     "opzioni": [
+      "1500 J",
+      "150 J",
+      "375 J",
+      "750 J",
+      "5 J"
+     ],
+     "risposta": 3,
+     "spiegazione": "L = p ΔV = 0,005 m³ · 150000 Pa = 750 J.",
+     "passaggi": [
+      "A pressione costante il lavoro è L = p · ΔV.",
+      "L = 150000 · 0,005.",
+      "L = 750 J."
+     ]
+    },
+    {
+     "id": "ter-0101",
+     "tipo": "scelta",
+     "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,01 m³. Quanto lavoro compie?",
+     "opzioni": [
+      "10 J",
+      "4000 J",
+      "1000 J",
+      "200 J",
+      "2000 J"
+     ],
+     "risposta": 4,
+     "spiegazione": "L = p ΔV = 0,01 m³ · 200000 Pa = 2000 J.",
+     "passaggi": [
+      "A pressione costante il lavoro è L = p · ΔV.",
+      "L = 200000 · 0,01.",
+      "L = 2000 J."
+     ]
+    },
+    {
+     "id": "ter-0102",
      "tipo": "testo",
      "domanda": "Un gas si espande a pressione costante di 200000 Pa aumentando il volume di 0,002 m³. Quanto lavoro compie?",
      "risposte": [
@@ -19411,7 +19648,7 @@
      ]
     },
     {
-     "id": "ter-0100",
+     "id": "ter-0103",
      "tipo": "testo",
      "domanda": "Un gas si espande a pressione costante di 150000 Pa aumentando il volume di 0,003 m³. Quanto lavoro compie?",
      "risposte": [
@@ -19426,7 +19663,7 @@
      ]
     },
     {
-     "id": "ter-0101",
+     "id": "ter-0104",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 1000 J di calore e compie 200 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19445,7 +19682,7 @@
      ]
     },
     {
-     "id": "ter-0102",
+     "id": "ter-0105",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 200 J di calore e compie 100 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19464,7 +19701,7 @@
      ]
     },
     {
-     "id": "ter-0103",
+     "id": "ter-0106",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 1000 J di calore e compie 300 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19483,7 +19720,7 @@
      ]
     },
     {
-     "id": "ter-0104",
+     "id": "ter-0107",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 400 J di calore e compie 50 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19502,7 +19739,7 @@
      ]
     },
     {
-     "id": "ter-0105",
+     "id": "ter-0108",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 500 J di calore e compie 50 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19521,7 +19758,7 @@
      ]
     },
     {
-     "id": "ter-0106",
+     "id": "ter-0109",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 400 J di calore e compie 300 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19540,7 +19777,7 @@
      ]
     },
     {
-     "id": "ter-0107",
+     "id": "ter-0110",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 200 J di calore e compie 50 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19559,7 +19796,7 @@
      ]
     },
     {
-     "id": "ter-0108",
+     "id": "ter-0111",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 200 J di calore e compie 200 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19578,7 +19815,7 @@
      ]
     },
     {
-     "id": "ter-0109",
+     "id": "ter-0112",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 1000 J di calore e compie 100 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19597,7 +19834,7 @@
      ]
     },
     {
-     "id": "ter-0110",
+     "id": "ter-0113",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 800 J di calore e compie 200 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19616,7 +19853,7 @@
      ]
     },
     {
-     "id": "ter-0111",
+     "id": "ter-0114",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 800 J di calore e compie 50 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19635,7 +19872,7 @@
      ]
     },
     {
-     "id": "ter-0112",
+     "id": "ter-0115",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 500 J di calore e compie 300 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19654,7 +19891,7 @@
      ]
     },
     {
-     "id": "ter-0113",
+     "id": "ter-0116",
      "tipo": "scelta",
      "domanda": "Un gas assorbe 200 J di calore e compie 300 J di lavoro. Quanto vale la variazione di energia interna?",
      "opzioni": [
@@ -19673,7 +19910,7 @@
      ]
     },
     {
-     "id": "ter-0114",
+     "id": "ter-0117",
      "tipo": "testo",
      "domanda": "Un gas assorbe 500 J di calore e compie 200 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19688,7 +19925,7 @@
      ]
     },
     {
-     "id": "ter-0115",
+     "id": "ter-0118",
      "tipo": "testo",
      "domanda": "Un gas assorbe 400 J di calore e compie 100 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19703,7 +19940,7 @@
      ]
     },
     {
-     "id": "ter-0116",
+     "id": "ter-0119",
      "tipo": "testo",
      "domanda": "Un gas assorbe 500 J di calore e compie 100 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19718,7 +19955,7 @@
      ]
     },
     {
-     "id": "ter-0117",
+     "id": "ter-0120",
      "tipo": "testo",
      "domanda": "Un gas assorbe 1000 J di calore e compie 50 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19733,7 +19970,7 @@
      ]
     },
     {
-     "id": "ter-0118",
+     "id": "ter-0121",
      "tipo": "testo",
      "domanda": "Un gas assorbe 400 J di calore e compie 200 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19748,7 +19985,7 @@
      ]
     },
     {
-     "id": "ter-0119",
+     "id": "ter-0122",
      "tipo": "testo",
      "domanda": "Un gas assorbe 800 J di calore e compie 300 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19763,7 +20000,7 @@
      ]
     },
     {
-     "id": "ter-0120",
+     "id": "ter-0123",
      "tipo": "testo",
      "domanda": "Un gas assorbe 800 J di calore e compie 100 J di lavoro. Quanto vale la variazione di energia interna?",
      "risposte": [
@@ -19778,7 +20015,7 @@
      ]
     },
     {
-     "id": "ter-0121",
+     "id": "ter-0124",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 600 K e 400 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19797,7 +20034,7 @@
      ]
     },
     {
-     "id": "ter-0122",
+     "id": "ter-0125",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 400 K e 300 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19816,7 +20053,7 @@
      ]
     },
     {
-     "id": "ter-0123",
+     "id": "ter-0126",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 1000 K e 300 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19835,7 +20072,7 @@
      ]
     },
     {
-     "id": "ter-0124",
+     "id": "ter-0127",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 800 K e 500 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19854,7 +20091,7 @@
      ]
     },
     {
-     "id": "ter-0125",
+     "id": "ter-0128",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 800 K e 400 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19873,7 +20110,7 @@
      ]
     },
     {
-     "id": "ter-0126",
+     "id": "ter-0129",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 500 K e 400 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19892,7 +20129,7 @@
      ]
     },
     {
-     "id": "ter-0127",
+     "id": "ter-0130",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 800 K e 300 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19911,7 +20148,7 @@
      ]
     },
     {
-     "id": "ter-0128",
+     "id": "ter-0131",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 1000 K e 400 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19930,7 +20167,7 @@
      ]
     },
     {
-     "id": "ter-0129",
+     "id": "ter-0132",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 500 K e 300 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19949,7 +20186,7 @@
      ]
     },
     {
-     "id": "ter-0130",
+     "id": "ter-0133",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 600 K e 200 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19968,7 +20205,7 @@
      ]
     },
     {
-     "id": "ter-0131",
+     "id": "ter-0134",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 500 K e 200 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -19987,7 +20224,7 @@
      ]
     },
     {
-     "id": "ter-0132",
+     "id": "ter-0135",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 400 K e 250 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -20006,7 +20243,7 @@
      ]
     },
     {
-     "id": "ter-0133",
+     "id": "ter-0136",
      "tipo": "scelta",
      "domanda": "Una macchina di Carnot lavora fra 800 K e 250 K. Qual è il suo rendimento in percentuale?",
      "opzioni": [
@@ -20025,7 +20262,7 @@
      ]
     },
     {
-     "id": "ter-0134",
+     "id": "ter-0137",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 600 K e 500 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20042,7 +20279,7 @@
      ]
     },
     {
-     "id": "ter-0135",
+     "id": "ter-0138",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 1000 K e 500 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20057,7 +20294,7 @@
      ]
     },
     {
-     "id": "ter-0136",
+     "id": "ter-0139",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 1000 K e 250 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20072,7 +20309,7 @@
      ]
     },
     {
-     "id": "ter-0137",
+     "id": "ter-0140",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 800 K e 200 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20087,7 +20324,7 @@
      ]
     },
     {
-     "id": "ter-0138",
+     "id": "ter-0141",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 400 K e 200 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20102,7 +20339,7 @@
      ]
     },
     {
-     "id": "ter-0139",
+     "id": "ter-0142",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 500 K e 250 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20117,7 +20354,7 @@
      ]
     },
     {
-     "id": "ter-0140",
+     "id": "ter-0143",
      "tipo": "testo",
      "domanda": "Una macchina di Carnot lavora fra 1000 K e 200 K. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20132,7 +20369,7 @@
      ]
     },
     {
-     "id": "ter-0141",
+     "id": "ter-0144",
      "tipo": "scelta",
      "domanda": "Mescoli 0,5 kg di acqua a 60 °C con 0,5 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20151,7 +20388,7 @@
      ]
     },
     {
-     "id": "ter-0142",
+     "id": "ter-0145",
      "tipo": "scelta",
      "domanda": "Mescoli 2 kg di acqua a 80 °C con 0,5 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20170,7 +20407,7 @@
      ]
     },
     {
-     "id": "ter-0143",
+     "id": "ter-0146",
      "tipo": "scelta",
      "domanda": "Mescoli 0,5 kg di acqua a 100 °C con 1 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20189,7 +20426,7 @@
      ]
     },
     {
-     "id": "ter-0144",
+     "id": "ter-0147",
      "tipo": "scelta",
      "domanda": "Mescoli 1 kg di acqua a 80 °C con 0,5 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20208,7 +20445,7 @@
      ]
     },
     {
-     "id": "ter-0145",
+     "id": "ter-0148",
      "tipo": "scelta",
      "domanda": "Mescoli 0,5 kg di acqua a 90 °C con 0,5 kg di acqua a 10 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20227,7 +20464,7 @@
      ]
     },
     {
-     "id": "ter-0146",
+     "id": "ter-0149",
      "tipo": "scelta",
      "domanda": "Mescoli 0,5 kg di acqua a 100 °C con 2 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20246,7 +20483,7 @@
      ]
     },
     {
-     "id": "ter-0147",
+     "id": "ter-0150",
      "tipo": "scelta",
      "domanda": "Mescoli 2 kg di acqua a 90 °C con 0,5 kg di acqua a 10 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20265,7 +20502,7 @@
      ]
     },
     {
-     "id": "ter-0148",
+     "id": "ter-0151",
      "tipo": "scelta",
      "domanda": "Mescoli 2 kg di acqua a 60 °C con 0,5 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20284,7 +20521,7 @@
      ]
     },
     {
-     "id": "ter-0149",
+     "id": "ter-0152",
      "tipo": "scelta",
      "domanda": "Mescoli 1 kg di acqua a 80 °C con 1 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20303,7 +20540,7 @@
      ]
     },
     {
-     "id": "ter-0150",
+     "id": "ter-0153",
      "tipo": "scelta",
      "domanda": "Mescoli 0,5 kg di acqua a 60 °C con 2 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20322,7 +20559,7 @@
      ]
     },
     {
-     "id": "ter-0151",
+     "id": "ter-0154",
      "tipo": "scelta",
      "domanda": "Mescoli 1 kg di acqua a 100 °C con 0,5 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20341,7 +20578,7 @@
      ]
     },
     {
-     "id": "ter-0152",
+     "id": "ter-0155",
      "tipo": "scelta",
      "domanda": "Mescoli 2 kg di acqua a 100 °C con 0,5 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20360,7 +20597,7 @@
      ]
     },
     {
-     "id": "ter-0153",
+     "id": "ter-0156",
      "tipo": "scelta",
      "domanda": "Mescoli 2 kg di acqua a 100 °C con 1 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "opzioni": [
@@ -20379,7 +20616,7 @@
      ]
     },
     {
-     "id": "ter-0154",
+     "id": "ter-0157",
      "tipo": "testo",
      "domanda": "Mescoli 0,5 kg di acqua a 90 °C con 1 kg di acqua a 10 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20396,7 +20633,7 @@
      ]
     },
     {
-     "id": "ter-0155",
+     "id": "ter-0158",
      "tipo": "testo",
      "domanda": "Mescoli 2 kg di acqua a 90 °C con 2 kg di acqua a 10 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20411,7 +20648,7 @@
      ]
     },
     {
-     "id": "ter-0156",
+     "id": "ter-0159",
      "tipo": "testo",
      "domanda": "Mescoli 1 kg di acqua a 100 °C con 1 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20426,7 +20663,7 @@
      ]
     },
     {
-     "id": "ter-0157",
+     "id": "ter-0160",
      "tipo": "testo",
      "domanda": "Mescoli 1 kg di acqua a 80 °C con 2 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20441,7 +20678,7 @@
      ]
     },
     {
-     "id": "ter-0158",
+     "id": "ter-0161",
      "tipo": "testo",
      "domanda": "Mescoli 1 kg di acqua a 100 °C con 2 kg di acqua a 0 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20458,7 +20695,7 @@
      ]
     },
     {
-     "id": "ter-0159",
+     "id": "ter-0162",
      "tipo": "testo",
      "domanda": "Mescoli 0,5 kg di acqua a 80 °C con 1 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20473,7 +20710,7 @@
      ]
     },
     {
-     "id": "ter-0160",
+     "id": "ter-0163",
      "tipo": "testo",
      "domanda": "Mescoli 1 kg di acqua a 60 °C con 2 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20490,7 +20727,7 @@
      ]
     },
     {
-     "id": "ter-0161",
+     "id": "ter-0164",
      "tipo": "scelta",
      "domanda": "Che cosa afferma il primo principio della termodinamica?",
      "opzioni": [
@@ -20509,7 +20746,7 @@
      ]
     },
     {
-     "id": "ter-0162",
+     "id": "ter-0165",
      "tipo": "scelta",
      "domanda": "Perché due corpi a contatto raggiungono la stessa temperatura?",
      "opzioni": [
@@ -20528,7 +20765,7 @@
      ]
     },
     {
-     "id": "ter-0163",
+     "id": "ter-0166",
      "tipo": "scelta",
      "domanda": "Durante la fusione del ghiaccio la temperatura:",
      "opzioni": [
@@ -20547,7 +20784,7 @@
      ]
     },
     {
-     "id": "ter-0164",
+     "id": "ter-0167",
      "tipo": "scelta",
      "domanda": "Che cosa succede al calore specifico nella formula Q = m c ΔT?",
      "opzioni": [
@@ -20566,7 +20803,7 @@
      ]
     },
     {
-     "id": "ter-0165",
+     "id": "ter-0168",
      "tipo": "scelta",
      "domanda": "Il secondo principio della termodinamica vieta che:",
      "opzioni": [
@@ -20585,7 +20822,7 @@
      ]
     },
     {
-     "id": "ter-0166",
+     "id": "ter-0169",
      "tipo": "scelta",
      "domanda": "Se un gas si espande compiendo lavoro senza ricevere calore, la sua energia interna:",
      "opzioni": [
@@ -20604,7 +20841,7 @@
      ]
     },
     {
-     "id": "ter-0167",
+     "id": "ter-0170",
      "tipo": "scelta",
      "domanda": "Quale di queste è una trasformazione isoterma di un gas perfetto?",
      "opzioni": [
@@ -20623,7 +20860,7 @@
      ]
     },
     {
-     "id": "ter-0168",
+     "id": "ter-0171",
      "tipo": "scelta",
      "domanda": "Se raddoppi la temperatura assoluta di un gas a volume costante, la pressione:",
      "opzioni": [
@@ -20642,7 +20879,7 @@
      ]
     },
     {
-     "id": "ter-0169",
+     "id": "ter-0172",
      "tipo": "scelta",
      "domanda": "Il rendimento di una macchina termica reale è:",
      "opzioni": [
@@ -20661,7 +20898,7 @@
      ]
     },
     {
-     "id": "ter-0170",
+     "id": "ter-0173",
      "tipo": "scelta",
      "domanda": "Perché il manico di una padella di metallo si fa di plastica?",
      "opzioni": [
@@ -20680,7 +20917,7 @@
      ]
     },
     {
-     "id": "ter-0171",
+     "id": "ter-0174",
      "tipo": "testo",
      "domanda": "Quanto calore serve per scaldare 1,0 kg di acqua da 20 °C a 30 °C (c = 4186 J/(kg·K))? Rispondi in kJ.",
      "risposte": [
@@ -20699,7 +20936,7 @@
      ]
     },
     {
-     "id": "ter-0172",
+     "id": "ter-0175",
      "tipo": "testo",
      "domanda": "Un gas si espande a pressione costante di 1,0×10⁵ Pa passando da 2,0 L a 4,0 L. Quanto lavoro compie?",
      "risposte": [
@@ -20714,7 +20951,7 @@
      ]
     },
     {
-     "id": "ter-0173",
+     "id": "ter-0176",
      "tipo": "testo",
      "domanda": "Quanti kelvin sono 27 °C?",
      "risposte": [
@@ -20729,7 +20966,7 @@
      ]
     },
     {
-     "id": "ter-0174",
+     "id": "ter-0177",
      "tipo": "testo",
      "domanda": "Quanto calore serve per fondere 2,0 kg di ghiaccio a 0 °C (calore latente di fusione 3,34×10⁵ J/kg)? Rispondi in kJ.",
      "risposte": [
@@ -20744,7 +20981,7 @@
      ]
     },
     {
-     "id": "ter-0175",
+     "id": "ter-0178",
      "tipo": "scelta",
      "domanda": "Per il primo principio della termodinamica, la variazione di energia interna di un gas è:",
      "opzioni": [
@@ -20763,7 +21000,7 @@
      ]
     },
     {
-     "id": "ter-0176",
+     "id": "ter-0179",
      "tipo": "scelta",
      "domanda": "Che cosa dice il secondo principio della termodinamica sul rendimento di una macchina termica?",
      "opzioni": [
@@ -20782,7 +21019,7 @@
      ]
     },
     {
-     "id": "ter-0177",
+     "id": "ter-0180",
      "tipo": "testo",
      "domanda": "Mescoli 1,0 kg di acqua a 80 °C con 1,0 kg di acqua a 20 °C, senza dispersioni. Qual è la temperatura di equilibrio?",
      "risposte": [
@@ -20797,7 +21034,7 @@
      ]
     },
     {
-     "id": "ter-0178",
+     "id": "ter-0181",
      "tipo": "testo",
      "domanda": "Quanto calore serve per scaldare 2,0 kg di acqua di 25 °C (c = 4186 J/(kg·K))? Rispondi in kJ.",
      "risposte": [
@@ -20814,7 +21051,7 @@
      ]
     },
     {
-     "id": "ter-0179",
+     "id": "ter-0182",
      "tipo": "testo",
      "domanda": "Un kg di metallo assorbe 8400 J e si scalda di 10 K. Quanto vale il suo calore specifico?",
      "risposte": [
@@ -20829,7 +21066,7 @@
      ]
     },
     {
-     "id": "ter-0180",
+     "id": "ter-0183",
      "tipo": "testo",
      "domanda": "Un gas si espande a pressione costante di 2,0×10⁵ Pa, passando da 1,0 L a 4,0 L. Quanto lavoro compie?",
      "risposte": [
@@ -20844,7 +21081,7 @@
      ]
     },
     {
-     "id": "ter-0181",
+     "id": "ter-0184",
      "tipo": "testo",
      "domanda": "A quanti gradi Celsius corrispondono 300 K?",
      "risposte": [
@@ -20863,7 +21100,7 @@
      ]
     },
     {
-     "id": "ter-0182",
+     "id": "ter-0185",
      "tipo": "testo",
      "domanda": "Una macchina termica assorbe 800 J e produce 240 J di lavoro. Qual è il suo rendimento in percentuale?",
      "risposte": [
@@ -20878,7 +21115,7 @@
      ]
     },
     {
-     "id": "ter-0183",
+     "id": "ter-0186",
      "tipo": "scelta",
      "domanda": "Mentre il ghiaccio fonde a 0 °C, che cosa succede alla temperatura?",
      "opzioni": [
@@ -20897,7 +21134,7 @@
      ]
     },
     {
-     "id": "ter-0184",
+     "id": "ter-0187",
      "tipo": "scelta",
      "domanda": "In che modo il calore del Sole arriva sulla Terra attraverso lo spazio vuoto?",
      "opzioni": [
@@ -20916,7 +21153,7 @@
      ]
     },
     {
-     "id": "ter-0185",
+     "id": "ter-0188",
      "tipo": "testo",
      "domanda": "Mescoli 2,0 kg di acqua a 80 °C con 1,0 kg di acqua a 20 °C. Qual è la temperatura di equilibrio, senza dispersioni?",
      "risposte": [
@@ -24075,7 +24312,7 @@
       "5 C",
       "10 C",
       "100 C",
-      "0,03 C",
+      "0,025 C",
       "20 C"
      ],
      "risposta": 1,
@@ -27016,7 +27253,7 @@
      "domanda": "Una spira circolare di raggio 0,2 m è percorsa da 20 A. Quanto vale il campo magnetico al centro? Rispondi in μT.",
      "opzioni": [
       "31,41 μT",
-      "0,01 μT",
+      "0,006 μT",
       "125,66 μT",
       "62,83 μT",
       "2,51 μT"
@@ -27054,7 +27291,7 @@
      "domanda": "Una spira circolare di raggio 0,2 m è percorsa da 5 A. Quanto vale il campo magnetico al centro? Rispondi in μT.",
      "opzioni": [
       "0,63 μT",
-      "0,03 μT",
+      "0,025 μT",
       "15,71 μT",
       "31,42 μT",
       "7,86 μT"
@@ -27149,7 +27386,7 @@
      "domanda": "Una spira circolare di raggio 0,2 m è percorsa da 10 A. Quanto vale il campo magnetico al centro? Rispondi in μT.",
      "opzioni": [
       "1,26 μT",
-      "0,01 μT",
+      "0,013 μT",
       "62,82 μT",
       "15,71 μT",
       "31,41 μT"
@@ -27246,7 +27483,7 @@
       "0,63 μT",
       "62,83 μT",
       "125,66 μT",
-      "0,01 μT",
+      "0,006 μT",
       "31,41 μT"
      ],
      "risposta": 1,
@@ -27428,7 +27665,7 @@
       "0,1 V",
       "0,4 V",
       "0,2 V",
-      "0,01 V",
+      "0,008 V",
       "5,4 V"
      ],
      "risposta": 2,
@@ -27466,7 +27703,7 @@
       "4,7 V",
       "0,4 V",
       "0,8 V",
-      "0,03 V",
+      "0,025 V",
       "0,2 V"
      ],
      "risposta": 1,
@@ -28667,7 +28904,7 @@
       "0,05 N",
       "1,7 N",
       "0,03 N",
-      "0,5 N",
+      "0,025 N",
       "0,1 N"
      ],
      "risposta": 0,
@@ -29140,7 +29377,7 @@
       "127,5 m/s",
       "63,8 m/s",
       "255 m/s",
-      "0,02 m/s",
+      "0,018 m/s",
       "56,7 m/s"
      ],
      "risposta": 0,
@@ -29160,7 +29397,7 @@
       "31,9 m/s",
       "127,6 m/s",
       "63,8 m/s",
-      "0,01 m/s"
+      "0,009 m/s"
      ],
      "risposta": 3,
      "spiegazione": "v = λ · f = 0,75 · 85 = 63,8 m/s.",
@@ -29175,7 +29412,7 @@
      "tipo": "scelta",
      "domanda": "Un'onda ha lunghezza d'onda 1 m e frequenza 170 Hz. Quanto vale la sua velocità?",
      "opzioni": [
-      "0,01 m/s",
+      "0,006 m/s",
       "340 m/s",
       "170 m/s",
       "85 m/s",
@@ -29452,7 +29689,7 @@
      "domanda": "Un'onda viaggia a 42,5 m/s con lunghezza d'onda 0,25 m. Quanto vale la sua frequenza?",
      "opzioni": [
       "170 Hz",
-      "0,01 Hz",
+      "0,006 Hz",
       "340 Hz",
       "10,6 Hz",
       "85 Hz"
@@ -29492,7 +29729,7 @@
       "42,5 Hz",
       "850 Hz",
       "85 Hz",
-      "0,01 Hz",
+      "0,012 Hz",
       "170 Hz"
      ],
      "risposta": 2,
@@ -29549,7 +29786,7 @@
       "85 Hz",
       "170 Hz",
       "21,2 Hz",
-      "0,01 Hz",
+      "0,012 Hz",
       "42,5 Hz"
      ],
      "risposta": 0,
@@ -29586,7 +29823,7 @@
      "opzioni": [
       "170 Hz",
       "85 Hz",
-      "0,01 Hz",
+      "0,012 Hz",
       "61,4 Hz",
       "42,5 Hz"
      ],
@@ -29626,7 +29863,7 @@
       "42,5 Hz",
       "85 Hz",
       "170 Hz",
-      "0,01 Hz"
+      "0,012 Hz"
      ],
      "risposta": 2,
      "spiegazione": "Da v = λ f ricavo f = v / λ = 170 : 2 = 85 Hz.",
@@ -29642,7 +29879,7 @@
      "domanda": "Un'onda viaggia a 21,2 m/s con lunghezza d'onda 0,25 m. Quanto vale la sua frequenza?",
      "opzioni": [
       "85 Hz",
-      "0,01 Hz",
+      "0,012 Hz",
       "42,5 Hz",
       "5,3 Hz",
       "170 Hz"
@@ -30118,10 +30355,10 @@
      "domanda": "Un'onda ha frequenza 100 Hz. Quanto vale il suo periodo?",
      "opzioni": [
       "0,01 s",
+      "0,005 s",
       "10 s",
-      "0,1 s",
       "100 s",
-      "0,02 s"
+      "0,1 s"
      ],
      "risposta": 0,
      "spiegazione": "Periodo e frequenza sono inversi: T = 1 / f = 1 / 100 = 0,01 s.",
@@ -30157,7 +30394,7 @@
      "opzioni": [
       "2 s",
       "0,05 s",
-      "0,03 s",
+      "0,025 s",
       "20 s",
       "0,5 s"
      ],
@@ -30175,10 +30412,10 @@
      "domanda": "Un'onda ha frequenza 40 Hz. Quanto vale il suo periodo?",
      "opzioni": [
       "4 s",
-      "0,01 s",
+      "0,013 s",
       "40 s",
       "0,25 s",
-      "0,03 s"
+      "0,025 s"
      ],
      "risposta": 4,
      "spiegazione": "Periodo e frequenza sono inversi: T = 1 / f = 1 / 40 = 0,025 s.",
@@ -31336,7 +31573,7 @@
       "150 m/s",
       "300 m/s",
       "600 m/s",
-      "0,01 m/s",
+      "0,015 m/s",
       "3000 m/s"
      ],
      "risposta": 1,
@@ -31356,7 +31593,7 @@
       "576 m/s",
       "288 m/s",
       "2880 m/s",
-      "0,02 m/s"
+      "0,018 m/s"
      ],
      "risposta": 2,
      "spiegazione": "Nella frequenza fondamentale la corda contiene mezza lunghezza d'onda: λ = 2L = 3,2 m, quindi v = λ f = 288 m/s.",
@@ -31411,7 +31648,7 @@
      "opzioni": [
       "2400 m/s",
       "480 m/s",
-      "0,01 m/s",
+      "0,012 m/s",
       "120 m/s",
       "240 m/s"
      ],
@@ -31448,7 +31685,7 @@
      "domanda": "Una corda lunga 1,8 m vibra nella frequenza fondamentale a 120 Hz. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
       "432 m/s",
-      "0,01 m/s",
+      "0,015 m/s",
       "864 m/s",
       "216 m/s",
       "4320 m/s"
@@ -31470,7 +31707,7 @@
       "198 m/s",
       "792 m/s",
       "3960 m/s",
-      "0,01 m/s"
+      "0,006 m/s"
      ],
      "risposta": 0,
      "spiegazione": "Nella frequenza fondamentale la corda contiene mezza lunghezza d'onda: λ = 2L = 2,2 m, quindi v = λ f = 396 m/s.",
@@ -31508,7 +31745,7 @@
       "500 m/s",
       "250 m/s",
       "1000 m/s",
-      "0,01 m/s"
+      "0,006 m/s"
      ],
      "risposta": 1,
      "spiegazione": "Nella frequenza fondamentale la corda contiene mezza lunghezza d'onda: λ = 2L = 2,5 m, quindi v = λ f = 500 m/s.",
@@ -31525,7 +31762,7 @@
      "opzioni": [
       "3600 m/s",
       "720 m/s",
-      "0,01 m/s",
+      "0,008 m/s",
       "360 m/s",
       "180 m/s"
      ],
@@ -31542,7 +31779,7 @@
      "tipo": "scelta",
      "domanda": "Una corda lunga 2 m vibra nella frequenza fondamentale a 80 Hz. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
-      "0,03 m/s",
+      "0,025 m/s",
       "640 m/s",
       "320 m/s",
       "3200 m/s",
@@ -32576,7 +32813,7 @@
     {
      "id": "ond-0194",
      "tipo": "scelta",
-     "domanda": "Una corda è tesa con una forza di 200 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "domanda": "Una corda è tesa con una forza di 200 N e ha densità lineare 0,005 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
       "200 m/s",
       "400 m/s",
@@ -32585,15 +32822,34 @@
       "100 m/s"
      ],
      "risposta": 0,
-     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(200 : 0,01) = 200 m/s.",
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(200 : 0,005) = 200 m/s.",
      "passaggi": [
       "La velocità dell'onda su una corda è v = √(F / μ).",
-      "F / μ = 200 : 0,01 = 40000.",
+      "F / μ = 200 : 0,005 = 40000.",
       "v = 200 m/s."
      ]
     },
     {
      "id": "ond-0195",
+     "tipo": "scelta",
+     "domanda": "Una corda è tesa con una forza di 200 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "opzioni": [
+      "0,0001 m/s",
+      "282,8 m/s",
+      "20000 m/s",
+      "1,41 m/s",
+      "141,4 m/s"
+     ],
+     "risposta": 4,
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(200 : 0,01) = 141,4 m/s.",
+     "passaggi": [
+      "La velocità dell'onda su una corda è v = √(F / μ).",
+      "F / μ = 200 : 0,01 = 20000.",
+      "v = 141,4 m/s."
+     ]
+    },
+    {
+     "id": "ond-0196",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 200 N e ha densità lineare 0,02 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32612,7 +32868,7 @@
      ]
     },
     {
-     "id": "ond-0196",
+     "id": "ond-0197",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 100 N e ha densità lineare 0,02 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32631,9 +32887,9 @@
      ]
     },
     {
-     "id": "ond-0197",
+     "id": "ond-0198",
      "tipo": "scelta",
-     "domanda": "Una corda è tesa con una forza di 400 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "domanda": "Una corda è tesa con una forza di 400 N e ha densità lineare 0,005 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
       "80000 m/s",
       "282,8 m/s",
@@ -32642,15 +32898,15 @@
       "565,6 m/s"
      ],
      "risposta": 1,
-     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(400 : 0,01) = 282,8 m/s.",
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(400 : 0,005) = 282,8 m/s.",
      "passaggi": [
       "La velocità dell'onda su una corda è v = √(F / μ).",
-      "F / μ = 400 : 0,01 = 80000.",
+      "F / μ = 400 : 0,005 = 80000.",
       "v = 282,8 m/s."
      ]
     },
     {
-     "id": "ond-0198",
+     "id": "ond-0199",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 50 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32669,7 +32925,7 @@
      ]
     },
     {
-     "id": "ond-0199",
+     "id": "ond-0200",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 800 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32688,7 +32944,26 @@
      ]
     },
     {
-     "id": "ond-0200",
+     "id": "ond-0201",
+     "tipo": "scelta",
+     "domanda": "Una corda è tesa con una forza di 100 N e ha densità lineare 0,005 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "opzioni": [
+      "282,8 m/s",
+      "141,4 m/s",
+      "20000 m/s",
+      "0,71 m/s",
+      "0,0001 m/s"
+     ],
+     "risposta": 1,
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(100 : 0,005) = 141,4 m/s.",
+     "passaggi": [
+      "La velocità dell'onda su una corda è v = √(F / μ).",
+      "F / μ = 100 : 0,005 = 20000.",
+      "v = 141,4 m/s."
+     ]
+    },
+    {
+     "id": "ond-0202",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 50 N e ha densità lineare 0,002 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32707,7 +32982,7 @@
      ]
     },
     {
-     "id": "ond-0201",
+     "id": "ond-0203",
      "tipo": "scelta",
      "domanda": "Una corda è tesa con una forza di 800 N e ha densità lineare 0,02 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "opzioni": [
@@ -32726,7 +33001,22 @@
      ]
     },
     {
-     "id": "ond-0202",
+     "id": "ond-0204",
+     "tipo": "testo",
+     "domanda": "Una corda è tesa con una forza di 400 N e ha densità lineare 0,01 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "risposte": [
+      "200",
+      "200 m/s"
+     ],
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(400 : 0,01) = 200 m/s.",
+     "passaggi": [
+      "La velocità dell'onda su una corda è v = √(F / μ).",
+      "F / μ = 400 : 0,01 = 40000.",
+      "v = 200 m/s."
+     ]
+    },
+    {
+     "id": "ond-0205",
      "tipo": "testo",
      "domanda": "Una corda è tesa con una forza di 800 N e ha densità lineare 0,002 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "risposte": [
@@ -32743,7 +33033,22 @@
      ]
     },
     {
-     "id": "ond-0203",
+     "id": "ond-0206",
+     "tipo": "testo",
+     "domanda": "Una corda è tesa con una forza di 50 N e ha densità lineare 0,005 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "risposte": [
+      "100",
+      "100 m/s"
+     ],
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(50 : 0,005) = 100 m/s.",
+     "passaggi": [
+      "La velocità dell'onda su una corda è v = √(F / μ).",
+      "F / μ = 50 : 0,005 = 10000.",
+      "v = 100 m/s."
+     ]
+    },
+    {
+     "id": "ond-0207",
      "tipo": "testo",
      "domanda": "Una corda è tesa con una forza di 50 N e ha densità lineare 0,02 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "risposte": [
@@ -32758,7 +33063,7 @@
      ]
     },
     {
-     "id": "ond-0204",
+     "id": "ond-0208",
      "tipo": "testo",
      "domanda": "Una corda è tesa con una forza di 400 N e ha densità lineare 0,02 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "risposte": [
@@ -32775,7 +33080,7 @@
      ]
     },
     {
-     "id": "ond-0205",
+     "id": "ond-0209",
      "tipo": "testo",
      "domanda": "Una corda è tesa con una forza di 200 N e ha densità lineare 0,002 kg/m. Quanto vale la velocità delle onde sulla corda?",
      "risposte": [
@@ -32792,7 +33097,22 @@
      ]
     },
     {
-     "id": "ond-0206",
+     "id": "ond-0210",
+     "tipo": "testo",
+     "domanda": "Una corda è tesa con una forza di 800 N e ha densità lineare 0,005 kg/m. Quanto vale la velocità delle onde sulla corda?",
+     "risposte": [
+      "400",
+      "400 m/s"
+     ],
+     "spiegazione": "La velocità dipende da tensione e massa per metro: v = √(F / μ) = √(800 : 0,005) = 400 m/s.",
+     "passaggi": [
+      "La velocità dell'onda su una corda è v = √(F / μ).",
+      "F / μ = 800 : 0,005 = 160000.",
+      "v = 400 m/s."
+     ]
+    },
+    {
+     "id": "ond-0211",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 100 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32811,7 +33131,7 @@
      ]
     },
     {
-     "id": "ond-0207",
+     "id": "ond-0212",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 20 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32830,7 +33150,7 @@
      ]
     },
     {
-     "id": "ond-0208",
+     "id": "ond-0213",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 10 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32849,7 +33169,7 @@
      ]
     },
     {
-     "id": "ond-0209",
+     "id": "ond-0214",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 50 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32868,7 +33188,7 @@
      ]
     },
     {
-     "id": "ond-0210",
+     "id": "ond-0215",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 4 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32887,7 +33207,7 @@
      ]
     },
     {
-     "id": "ond-0211",
+     "id": "ond-0216",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 200 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32906,7 +33226,7 @@
      ]
     },
     {
-     "id": "ond-0212",
+     "id": "ond-0217",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 125 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32925,7 +33245,7 @@
      ]
     },
     {
-     "id": "ond-0213",
+     "id": "ond-0218",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 5 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32936,15 +33256,15 @@
       "100 Hz"
      ],
      "risposta": 2,
-     "spiegazione": "5 ms = 0,01 s, quindi f = 1 / T = 1 : 0,01 = 200 Hz.",
+     "spiegazione": "5 ms = 0,005 s, quindi f = 1 / T = 1 : 0,005 = 200 Hz.",
      "passaggi": [
       "Porta il periodo in secondi: 1 ms = 0,001 s.",
-      "T = 0,01 s.",
+      "T = 0,005 s.",
       "f = 1 / T = 200 Hz."
      ]
     },
     {
-     "id": "ond-0214",
+     "id": "ond-0219",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 40 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32963,7 +33283,7 @@
      ]
     },
     {
-     "id": "ond-0215",
+     "id": "ond-0220",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 250 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32982,7 +33302,7 @@
      ]
     },
     {
-     "id": "ond-0216",
+     "id": "ond-0221",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 25 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -32993,15 +33313,15 @@
       "40 Hz"
      ],
      "risposta": 4,
-     "spiegazione": "25 ms = 0,03 s, quindi f = 1 / T = 1 : 0,03 = 40 Hz.",
+     "spiegazione": "25 ms = 0,025 s, quindi f = 1 / T = 1 : 0,025 = 40 Hz.",
      "passaggi": [
       "Porta il periodo in secondi: 1 ms = 0,001 s.",
-      "T = 0,03 s.",
+      "T = 0,025 s.",
       "f = 1 / T = 40 Hz."
      ]
     },
     {
-     "id": "ond-0217",
+     "id": "ond-0222",
      "tipo": "scelta",
      "domanda": "Un'onda ha periodo di 2 ms. Quanto vale la sua frequenza?",
      "opzioni": [
@@ -33020,7 +33340,7 @@
      ]
     },
     {
-     "id": "ond-0218",
+     "id": "ond-0223",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 450 Hz e 440 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33039,7 +33359,7 @@
      ]
     },
     {
-     "id": "ond-0219",
+     "id": "ond-0224",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 440 Hz e 436 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33058,7 +33378,7 @@
      ]
     },
     {
-     "id": "ond-0220",
+     "id": "ond-0225",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 445 Hz e 452 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33077,7 +33397,7 @@
      ]
     },
     {
-     "id": "ond-0221",
+     "id": "ond-0226",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 442 Hz e 440 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33096,7 +33416,7 @@
      ]
     },
     {
-     "id": "ond-0222",
+     "id": "ond-0227",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 440 Hz e 884 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33115,7 +33435,7 @@
      ]
     },
     {
-     "id": "ond-0223",
+     "id": "ond-0228",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 442 Hz e 884 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33134,7 +33454,7 @@
      ]
     },
     {
-     "id": "ond-0224",
+     "id": "ond-0229",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 445 Hz e 436 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33153,7 +33473,7 @@
      ]
     },
     {
-     "id": "ond-0225",
+     "id": "ond-0230",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 450 Hz e 448 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33172,7 +33492,7 @@
      ]
     },
     {
-     "id": "ond-0226",
+     "id": "ond-0231",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 445 Hz e 884 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33191,7 +33511,7 @@
      ]
     },
     {
-     "id": "ond-0227",
+     "id": "ond-0232",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 445 Hz e 448 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33210,7 +33530,7 @@
      ]
     },
     {
-     "id": "ond-0228",
+     "id": "ond-0233",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 442 Hz e 436 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33229,7 +33549,7 @@
      ]
     },
     {
-     "id": "ond-0229",
+     "id": "ond-0234",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 880 Hz e 436 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33248,7 +33568,7 @@
      ]
     },
     {
-     "id": "ond-0230",
+     "id": "ond-0235",
      "tipo": "scelta",
      "domanda": "Due diapason vibrano a 450 Hz e 436 Hz. Quante pulsazioni al secondo si sentono?",
      "opzioni": [
@@ -33267,7 +33587,7 @@
      ]
     },
     {
-     "id": "ond-0231",
+     "id": "ond-0236",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 880 Hz e 884 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33282,7 +33602,7 @@
      ]
     },
     {
-     "id": "ond-0232",
+     "id": "ond-0237",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 880 Hz e 440 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33297,7 +33617,7 @@
      ]
     },
     {
-     "id": "ond-0233",
+     "id": "ond-0238",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 440 Hz e 448 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33312,7 +33632,7 @@
      ]
     },
     {
-     "id": "ond-0234",
+     "id": "ond-0239",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 445 Hz e 440 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33327,7 +33647,7 @@
      ]
     },
     {
-     "id": "ond-0235",
+     "id": "ond-0240",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 880 Hz e 448 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33342,7 +33662,7 @@
      ]
     },
     {
-     "id": "ond-0236",
+     "id": "ond-0241",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 442 Hz e 452 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33357,7 +33677,7 @@
      ]
     },
     {
-     "id": "ond-0237",
+     "id": "ond-0242",
      "tipo": "testo",
      "domanda": "Due diapason vibrano a 440 Hz e 452 Hz. Quante pulsazioni al secondo si sentono?",
      "risposte": [
@@ -33372,7 +33692,7 @@
      ]
     },
     {
-     "id": "ond-0238",
+     "id": "ond-0243",
      "tipo": "scelta",
      "domanda": "La velocità del suono nell'aria a 20 °C è circa:",
      "opzioni": [
@@ -33391,7 +33711,7 @@
      ]
     },
     {
-     "id": "ond-0239",
+     "id": "ond-0244",
      "tipo": "scelta",
      "domanda": "Il timbro di uno strumento dipende da:",
      "opzioni": [
@@ -33410,7 +33730,7 @@
      ]
     },
     {
-     "id": "ond-0240",
+     "id": "ond-0245",
      "tipo": "scelta",
      "domanda": "La frequenza di un'onda sonora è determinata da:",
      "opzioni": [
@@ -33429,7 +33749,7 @@
      ]
     },
     {
-     "id": "ond-0241",
+     "id": "ond-0246",
      "tipo": "scelta",
      "domanda": "La soglia di udibilità umana va da circa:",
      "opzioni": [
@@ -33448,7 +33768,7 @@
      ]
     },
     {
-     "id": "ond-0242",
+     "id": "ond-0247",
      "tipo": "scelta",
      "domanda": "Un'onda stazionaria si forma quando:",
      "opzioni": [
@@ -33467,7 +33787,7 @@
      ]
     },
     {
-     "id": "ond-0243",
+     "id": "ond-0248",
      "tipo": "scelta",
      "domanda": "Se la frequenza di un'onda raddoppia, con la stessa velocità la lunghezza d'onda:",
      "opzioni": [
@@ -33486,7 +33806,7 @@
      ]
     },
     {
-     "id": "ond-0244",
+     "id": "ond-0249",
      "tipo": "scelta",
      "domanda": "Il suono si trasmette più velocemente:",
      "opzioni": [
@@ -33505,7 +33825,7 @@
      ]
     },
     {
-     "id": "ond-0245",
+     "id": "ond-0250",
      "tipo": "scelta",
      "domanda": "La riflessione di un'onda su una parete rigida produce:",
      "opzioni": [
@@ -33524,7 +33844,7 @@
      ]
     },
     {
-     "id": "ond-0246",
+     "id": "ond-0251",
      "tipo": "testo",
      "domanda": "Un'onda ha lunghezza d'onda 2,0 m e frequenza 3,0 Hz. Quanto vale la sua velocità?",
      "risposte": [
@@ -33539,7 +33859,7 @@
      ]
     },
     {
-     "id": "ond-0247",
+     "id": "ond-0252",
      "tipo": "testo",
      "domanda": "Il suono viaggia a 340 m/s con frequenza 170 Hz. Quanto vale la lunghezza d'onda?",
      "risposte": [
@@ -33554,7 +33874,7 @@
      ]
     },
     {
-     "id": "ond-0248",
+     "id": "ond-0253",
      "tipo": "testo",
      "domanda": "Quanto tempo impiega il suono a percorrere 680 m nell'aria (v = 340 m/s)?",
      "risposte": [
@@ -33569,7 +33889,7 @@
      ]
     },
     {
-     "id": "ond-0249",
+     "id": "ond-0254",
      "tipo": "testo",
      "domanda": "Un'onda ha periodo 0,25 s. Quanto vale la sua frequenza?",
      "risposte": [
@@ -33584,7 +33904,7 @@
      ]
     },
     {
-     "id": "ond-0250",
+     "id": "ond-0255",
      "tipo": "testo",
      "domanda": "Un'onda sonora ha lunghezza d'onda 0,50 m e frequenza 680 Hz. Quanto vale la sua velocità?",
      "risposte": [
@@ -33599,7 +33919,7 @@
      ]
     },
     {
-     "id": "ond-0251",
+     "id": "ond-0256",
      "tipo": "testo",
      "domanda": "Un suono viaggia a 340 m/s con lunghezza d'onda 0,25 m. Quanto vale la sua frequenza?",
      "risposte": [
@@ -33614,7 +33934,7 @@
      ]
     },
     {
-     "id": "ond-0252",
+     "id": "ond-0257",
      "tipo": "testo",
      "domanda": "Vedi un lampo e senti il tuono 3,0 s dopo (v = 340 m/s). A che distanza è caduto il fulmine?",
      "risposte": [
@@ -33629,7 +33949,7 @@
      ]
     },
     {
-     "id": "ond-0253",
+     "id": "ond-0258",
      "tipo": "testo",
      "domanda": "Un sonar emette un impulso in acqua (v = 1500 m/s) e riceve l'eco dopo 0,80 s. A che distanza si trova l'ostacolo?",
      "risposte": [
@@ -33644,7 +33964,7 @@
      ]
     },
     {
-     "id": "ond-0254",
+     "id": "ond-0259",
      "tipo": "scelta",
      "domanda": "Aumentando l'ampiezza di un'onda sonora, che cosa cambia per chi ascolta?",
      "opzioni": [
@@ -33663,7 +33983,7 @@
      ]
     },
     {
-     "id": "ond-0255",
+     "id": "ond-0260",
      "tipo": "testo",
      "domanda": "Quanto vale la lunghezza d'onda del la a 440 Hz nell'aria (v = 340 m/s)?",
      "risposte": [
@@ -33678,7 +33998,7 @@
      ]
     },
     {
-     "id": "ond-0256",
+     "id": "ond-0261",
      "tipo": "scelta",
      "domanda": "Un suono passa dall'aria all'acqua. Che cosa succede alla sua frequenza e alla sua velocità?",
      "opzioni": [

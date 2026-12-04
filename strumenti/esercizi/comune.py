@@ -33,8 +33,19 @@ def numero_it(x, decimali=2):
         # i valori piccoli (0,001 m³) non devono diventare «0»
         if abs(x) < 0.00005:
             decimali = 6
+            # un valore che non è zero non deve stampare «0»
+            while decimali < 10 and abs(round(x, decimali)) < 1e-12:
+                decimali += 1
         elif abs(x) < 0.005:
             decimali = 4
+            # anche qui una cifra in più serve se quattro decimali sbagliano
+            # il valore di oltre il 10% (0,00013 diventerebbe «0,0001»)
+            if abs(x) >= 0.00005 and abs(round(x, 4) - x) > 0.1 * abs(x):
+                decimali = 6 if abs(round(x, 5) - x) > 0.1 * abs(x) else 5
+        elif abs(x) < 0.05 and abs(round(x, 2) - x) > 0.1 * abs(x):
+            # fra 0,005 e 0,05 due decimali cambiano il valore: 0,005 diventerebbe
+            # «0,01», un errore del 100%. Meglio una cifra in più, 0,005.
+            decimali = 3
     testo = f'{x:.{decimali}f}'.rstrip('0').rstrip('.')
     return testo.replace('.', ',')
 

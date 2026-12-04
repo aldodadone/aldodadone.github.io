@@ -118,7 +118,7 @@ def aggiungi(b):
         arg.quantita(
             f"Un gas si espande a pressione costante di {numero_it(p, 0).replace('100000', '1,0×10⁵')} Pa aumentando il volume di {numero_it(delta_v)} m³. Quanto lavoro compie?",
             lavoro, 'J',
-            [round(p * delta_v * 2, 1), round(p / delta_v, 1), round(lavoro / 2, 2), round(delta_v / p, 8)],
+            [round(p * delta_v * 2, 1), round(lavoro / 2, 2), round(p * 0.001, 1), round(delta_v * 1000, 1)],
             f"L = p ΔV = {numero_it(delta_v)} m³ · {numero_it(p, 0)} Pa = {numero_it(lavoro)} J.",
             ['A pressione costante il lavoro è L = p · ΔV.', f'L = {numero_it(p, 0)} · {numero_it(delta_v)}.', f'L = {numero_it(lavoro)} J.'],
             forma(i),

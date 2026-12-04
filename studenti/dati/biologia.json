@@ -6444,7 +6444,7 @@
       "18 g/L",
       "4,5 g/L",
       "90 g/L",
-      "0,01 g/L",
+      "0,009 g/L",
       "9 g/L"
      ],
      "risposta": 4,
@@ -6531,7 +6531,7 @@
       "4,5 g/L",
       "18 g/L",
       "9 g/L",
-      "0,01 g/L",
+      "0,009 g/L",
       "90 g/L"
      ],
      "risposta": 2,
@@ -6759,7 +6759,7 @@
       "0,1 mol/L",
       "0,2 mol/L",
       "1 mol/L",
-      "0,02 mol/L"
+      "0,018 mol/L"
      ],
      "risposta": 1,
      "spiegazione": "Le moli sono 18 : 180 = 0,1, il volume 1 L, quindi M = 0,1 mol/L.",
@@ -6775,17 +6775,17 @@
      "domanda": "Qual è la molarità di una soluzione ottenuta sciogliendo 4,5 g di glucosio (M = 180 g/mol) in 250 mL di soluzione?",
      "opzioni": [
       "0,05 mol/L",
-      "0,03 mol/L",
+      "0,025 mol/L",
       "0,2 mol/L",
-      "0,02 mol/L",
+      "0,018 mol/L",
       "0,1 mol/L"
      ],
      "risposta": 4,
-     "spiegazione": "Le moli sono 4,5 : 180 = 0,03, il volume 0,25 L, quindi M = 0,1 mol/L.",
+     "spiegazione": "Le moli sono 4,5 : 180 = 0,025, il volume 0,25 L, quindi M = 0,1 mol/L.",
      "passaggi": [
       "Prima si convertono i grammi in moli.",
-      "n = 4,5 : 180 = 0,03 mol.",
-      "M = 0,03 : 0,25 = 0,1 mol/L."
+      "n = 4,5 : 180 = 0,025 mol.",
+      "M = 0,025 : 0,25 = 0,1 mol/L."
      ]
     },
     {
@@ -6830,7 +6830,7 @@
       "0,1 mol/L",
       "0,2 mol/L",
       "2 mol/L",
-      "0,04 mol/L",
+      "0,036 mol/L",
       "0,4 mol/L"
      ],
      "risposta": 1,
@@ -6862,7 +6862,7 @@
      "domanda": "Qual è la molarità di una soluzione ottenuta sciogliendo 7,2 g di glucosio (M = 180 g/mol) in 200 mL di soluzione?",
      "opzioni": [
       "0,04 mol/L",
-      "2 mol/L",
+      "0,036 mol/L",
       "0,2 mol/L",
       "0,4 mol/L",
       "0,1 mol/L"
@@ -7614,13 +7614,13 @@
       "30,8 mOsm/L",
       "900 mOsm/L",
       "15,4 mOsm/L",
-      "0,01 mOsm/L"
+      "0,015 mOsm/L"
      ],
      "risposta": 1,
-     "spiegazione": "Le moli di NaCl sono 0,9 : 58,5 = 0,01 per litro; ogni formula dà due ioni, quindi 0,01 · 2 · 1000 = 30,8 mOsm/L.",
+     "spiegazione": "Le moli di NaCl sono 0,9 : 58,5 = 0,015 per litro; ogni formula dà due ioni, quindi 0,015 · 2 · 1000 = 30,8 mOsm/L.",
      "passaggi": [
       "L'osmolarità conta tutte le particelle in soluzione.",
-      "NaCl dà 2 ioni: 0,01 mol/L · 2 = 0,03 osmol/L.",
+      "NaCl dà 2 ioni: 0,015 mol/L · 2 = 0,03 osmol/L.",
       "In milliosmoli: 30,8 mOsm/L."
      ]
     },
@@ -10799,7 +10799,7 @@
       "1,2 mol",
       "0,1 mol",
       "6,6 mol",
-      "0,02 mol"
+      "0,017 mol"
      ],
      "risposta": 0,
      "spiegazione": "Il rapporto è 6 : 1: 0,1 · 6 = 0,6 mol.",
@@ -21201,10 +21201,10 @@
       "90",
       "90 individui"
      ],
-     "spiegazione": "Gli omozigoti recessivi sono q² della popolazione: 0,02 · 4000 = 90.",
+     "spiegazione": "Gli omozigoti recessivi sono q² della popolazione: 0,022 · 4000 = 90.",
      "passaggi": [
       "La frequenza degli omozigoti recessivi è q².",
-      "q² = 0,02.",
+      "q² = 0,022.",
       "90 individui."
      ]
     },
@@ -23734,7 +23734,7 @@
      "tipo": "scelta",
      "domanda": "Un mammifero consuma 12 mL di ossigeno per kg al minuto. Quanto ossigeno consuma in un giorno un esemplare di 3 kg?",
      "opzioni": [
-      "0,04 L",
+      "0,036 L",
       "51,8 L",
       "17,3 L",
       "103,6 L",
@@ -23772,7 +23772,7 @@
       "7,2 L",
       "36 L",
       "7200 L",
-      "0,01 L"
+      "0,005 L"
      ],
      "risposta": 1,
      "spiegazione": "In un giorno ci sono 1440 minuti: 25 · 0,2 · 1440 = 7200 mL, cioè 7,2 L.",
@@ -23844,7 +23844,7 @@
      "opzioni": [
       "64,8 L",
       "13 L",
-      "0,04 L",
+      "0,045 L",
       "64800 L",
       "129,6 L"
      ],
