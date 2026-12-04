@@ -37,32 +37,30 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. prima legge di Gay-Lussac (Charles)
-    charles = [(t1, round(t1 * f), v1, round(v1 * f))
-               for t1 in (200, 250, 300, 400, 273) for f in (0.5, 1.5, 2, 3) for v1 in (2, 4, 6, 10)]
+    # 2. volume e temperatura in gradi Celsius
+    charles = [(t1c, round((t1c + 273) * f) - 273, v1, round(v1 * f, 2))
+               for t1c in (27, 127, 227, 47) for f in (2, 3, 1.5, 0.5, 4) for v1 in (2, 3, 4, 5)]
     for i, (t1, t2, v1, v2) in enumerate(b.campione(charles, 20)):
         arg.quantita(
-            f'Un gas occupa {numero_it(v1)} L a {numero_it(t1)} K. A pressione costante, quale volume occupa a {numero_it(t2)} K?',
+            f"Un pallone elastico contiene {numero_it(v1)} L di gas a {numero_it(t1)} °C. A pressione costante, quale volume occupa a {numero_it(t2)} °C?",
             v2, 'L',
-            [round(v2 / 2, 2), round(v2 * 2, 2), round(t2 - t1, 2), round(v1 + v2, 2)],
-            f'Legge di Charles: V₁/T₁ = V₂/T₂, quindi V₂ = V₁ · T₂/T₁ = {numero_it(v1)} · {numero_it(t2)} : {numero_it(t1)} = {numero_it(v2)} L.',
-            ['A pressione costante il volume è proporzionale alla temperatura assoluta.', f'V₂ = {numero_it(v1)} · {numero_it(t2)} : {numero_it(t1)}.', f'V₂ = {numero_it(v2)} L.'],
+            [round(v1 * abs(t2) / t1, 2), round((v1 + v2) / 2, 2), round(v2 / 2, 2), round(abs(t2 - t1), 2)],
+            f"Le temperature vanno portate in kelvin: {numero_it(t1)} °C = {numero_it(t1 + 273)} K e {numero_it(t2)} °C = {numero_it(t2 + 273)} K. V₂ = {numero_it(v1)} · {numero_it(t2 + 273)} : {numero_it(t1 + 273)} = {numero_it(v2)} L.",
+            ['V₁/T₁ = V₂/T₂ vale solo con temperature assolute.', f"{numero_it(t1)} °C = {numero_it(t1 + 273)} K; {numero_it(t2)} °C = {numero_it(t2 + 273)} K.", f"V₂ = {numero_it(v2)} L."],
             forma(i),
         )
-
-    # 3. seconda legge di Gay-Lussac
-    gay = [(t1, round(t1 * f), p1, round(p1 * f, 2))
-           for t1 in (200, 250, 300, 400, 273) for f in (0.5, 1.5, 2, 3) for p1 in (1, 2, 3)]
+    # 3. pressione e temperatura in gradi Celsius
+    gay = [(t1c, round((t1c + 273) * f) - 273, p1, round(p1 * f, 2))
+           for t1c in (27, 127, 227, 7) for f in (2, 3, 1.5, 0.5) for p1 in (1, 2, 3)]
     for i, (t1, t2, p1, p2) in enumerate(b.campione(gay, 16)):
         arg.quantita(
-            f'Un gas a {numero_it(t1)} K ha una pressione di {numero_it(p1)} atm. A volume costante, quale pressione ha a {numero_it(t2)} K?',
+            f"Una bombola sigillata contiene gas a {numero_it(p1)} atm e {numero_it(t1)} °C. Viene lasciata al sole fino a {numero_it(t2)} °C: quale pressione si misura?",
             p2, 'atm',
-            [round(p2 / 2, 2), round(p2 * 2, 2), round(t2 - t1, 2), round(p1 + 1, 2)],
-            f'Legge di Gay-Lussac: p₁/T₁ = p₂/T₂, quindi p₂ = {numero_it(p1)} · {numero_it(t2)} : {numero_it(t1)} = {numero_it(p2)} atm.',
-            ['A volume costante la pressione cresce con la temperatura assoluta.', f'p₂ = {numero_it(p1)} · {numero_it(t2)} : {numero_it(t1)}.', f'p₂ = {numero_it(p2)} atm.'],
+            [round(p1 * abs(t2) / t1, 2), round((p1 + p2) / 2, 2), round(p2 / 2, 2), round(p1 + 1, 2)],
+            f"Le temperature vanno portate in kelvin: {numero_it(t1)} °C = {numero_it(t1 + 273)} K e {numero_it(t2)} °C = {numero_it(t2 + 273)} K. p₂ = {numero_it(p1)} · {numero_it(t2 + 273)} : {numero_it(t1 + 273)} = {numero_it(p2)} atm.",
+            ['p₁/T₁ = p₂/T₂ vale solo con temperature assolute.', f"{numero_it(t1)} °C = {numero_it(t1 + 273)} K; {numero_it(t2)} °C = {numero_it(t2 + 273)} K.", f"p₂ = {numero_it(p2)} atm."],
             forma(i),
         )
-
     # 4. legge combinata dei gas
     combinata = []
     for p1 in (1, 2):
@@ -148,50 +146,54 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 9. volume molare
-    for i, n in enumerate(b.campione([0.5, 1, 2, 3, 0.25, 1.5, 4, 5], 8)):
-        litri = round(n * 22.4, 2)
+    # 9. volume molare applicato a masse e masse molari
+    gas_stp = [("ossigeno O₂", 32, 16), ("azoto N₂", 28, 28), ("anidride carbonica CO₂", 44, 11),
+               ("metano CH₄", 16, 4.8), ("elio He", 4, 1), ("ammoniaca NH₃", 17, 8.5),
+               ("anidride solforosa SO₂", 64, 96), ("cloro Cl₂", 71, 142)]
+    for i, (nome_gas, mm, massa) in enumerate(gas_stp):
+        litri = round(massa / mm * 22.4, 2)
         arg.quantita(
-            f'Quanti litri occupano {numero_it(n)} mol di gas in condizioni standard (22,4 L/mol)?',
+            f"Che volume occupano {numero_it(massa)} g di {nome_gas} (massa molare {numero_it(mm)} g/mol) in condizioni standard (22,4 L/mol)?",
             litri, 'L',
-            [round(litri / 2, 2), round(litri * 2, 2), round(n * 24, 2), round(litri / 10, 2)],
-            f'In condizioni standard una mole occupa 22,4 L: {numero_it(n)} · 22,4 = {numero_it(litri)} L.',
-            ['22,4 L/mol vale a 0 °C e 1 atm.', f'V = {numero_it(n)} · 22,4.', f'V = {numero_it(litri)} L.'],
+            [round(massa * 22.4, 2), round(massa / mm, 3), round(mm * 22.4, 2), round(litri * 2, 2)],
+            f"Le moli sono {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))}; ogni mole occupa 22,4 L, quindi {numero_it(round(massa / mm, 3))} · 22,4 = {numero_it(litri)} L.",
+            ['Prima i grammi diventano moli, poi le moli diventano litri.', f"n = {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))} mol.", f"V = {numero_it(round(massa / mm, 3))} · 22,4 = {numero_it(litri)} L."],
             forma(i),
         )
-    for i, litri in enumerate(b.campione([11.2, 33.6, 44.8, 56, 4.48, 112, 22.4, 6.72], 8)):
-        n = round(litri / 22.4, 2)
+    for i, (nome_gas, litri, massa) in enumerate(b.campione([
+            ("ossigeno O₂", 5.6, 8), ("azoto N₂", 11.2, 14), ("anidride carbonica CO₂", 22.4, 44),
+            ("metano CH₄", 11.2, 8), ("elio He", 22.4, 4), ("ammoniaca NH₃", 11.2, 8.5),
+            ("cloro Cl₂", 22.4, 71), ("anidride solforosa SO₂", 11.2, 32)], 8)):
+        mm = round(massa / (litri / 22.4), 1)
         arg.quantita(
-            f'Quante moli sono {numero_it(litri)} L di gas in condizioni standard (22,4 L/mol)?',
-            n, 'mol',
-            [round(n * 2, 2), round(n / 2, 2), round(litri / 24, 2), round(n * 10, 2)],
-            f'n = V : 22,4 = {numero_it(litri)} : 22,4 = {numero_it(n)} mol.',
-            ['Si divide il volume per il volume molare.', f'n = {numero_it(litri)} : 22,4.', f'n = {numero_it(n)} mol.'],
+            f"Un pallone da {numero_it(litri)} L contiene {numero_it(massa)} g di {nome_gas} in condizioni standard. Quanto vale la massa molare del gas?",
+            mm, 'g/mol',
+            [round(massa / litri, 2), round(litri / 22.4, 2), round(mm * 2, 1), round(massa / 22.4, 2)],
+            f"In condizioni standard le moli sono {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 2))}; la massa molare è {numero_it(massa)} : {numero_it(round(litri / 22.4, 2))} = {numero_it(mm)} g/mol.",
+            ['M = m / n, dove n si ricava dal volume molare.', f"n = {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 2))} mol.", f"M = {numero_it(massa)} : {numero_it(round(litri / 22.4, 2))} = {numero_it(mm)} g/mol."],
             forma(i),
         )
-
-    # 10. temperature assolute
-    for i, kelvin in enumerate(b.campione([273, 283, 293, 310, 323, 350, 373, 400], 8)):
-        c = kelvin - 273
+    # 10. temperature da raggiungere per raddoppiare volume o triplicare pressione
+    for i, t1 in enumerate(b.campione([27, 127, 227, 47, -73, 177, 7, 327], 8)):
+        t2 = 2 * (t1 + 273) - 273
         arg.quantita(
-            f'A quanti gradi Celsius corrispondono {numero_it(kelvin)} K?',
-            c, '°C',
-            [kelvin + 273, round(kelvin / 2), c + 10, c * 2],
-            f't(°C) = T(K) − 273 = {numero_it(kelvin)} − 273 = {numero_it(c)} °C.',
-            ['La temperatura assoluta si misura in kelvin.', 't(°C) = T(K) − 273.', f't = {numero_it(c)} °C.'],
+            f"Un gas occupa un certo volume a {numero_it(t1)} °C, a pressione costante. Fino a quale temperatura (°C) bisogna scaldarlo perché il volume raddoppi?",
+            t2, '°C',
+            [round(2 * t1, 2), t1 + 273, round(2 * t1 + 100, 2), round(t1 + 100, 2)],
+            f"Il volume raddoppia quando raddoppia la temperatura assoluta: T₂ = 2 · {numero_it(t1 + 273)} = {numero_it(2 * (t1 + 273))} K, cioè {numero_it(t2)} °C.",
+            ['A pressione costante V/T resta costante: per raddoppiare V bisogna raddoppiare T in kelvin.', f"{numero_it(t1)} °C = {numero_it(t1 + 273)} K; il doppio è {numero_it(2 * (t1 + 273))} K.", f"{numero_it(2 * (t1 + 273))} K = {numero_it(t2)} °C."],
             forma(i),
         )
-    for i, c in enumerate(b.campione([0, 25, 100, -20, 50, 80, 200, 37], 8)):
-        kelvin = c + 273
+    for i, t1 in enumerate(b.campione([27, 127, 227, 47, -73, 177, 7, 87], 8)):
+        t2 = 3 * (t1 + 273) - 273
         arg.quantita(
-            f'A quanti kelvin corrispondono {numero_it(c)} °C?',
-            kelvin, 'K',
-            [c - 273, kelvin * 2, abs(c) + 100, kelvin + 100],
-            f'T(K) = t(°C) + 273 = {numero_it(c)} + 273 = {numero_it(kelvin)} K.',
-            ['Lo zero assoluto è −273 °C.', 'T(K) = t(°C) + 273.', f'T = {numero_it(kelvin)} K.'],
+            f"Una bombola chiusa contiene gas a {numero_it(t1)} °C. Fino a quale temperatura (°C) va riscaldata perché la pressione triplichi?",
+            t2, '°C',
+            [round(3 * t1, 2), t1 + 273, round(3 * t1 + 273, 2), round(t1 + 200, 2)],
+            f"A volume costante la pressione è proporzionale a T: p triplica quando T triplica, cioè T₂ = 3 · {numero_it(t1 + 273)} = {numero_it(3 * (t1 + 273))} K = {numero_it(t2)} °C.",
+            ['A volume costante p/T resta costante.', f"{numero_it(t1)} °C = {numero_it(t1 + 273)} K; il triplo è {numero_it(3 * (t1 + 273))} K.", f"{numero_it(3 * (t1 + 273))} K = {numero_it(t2)} °C."],
             forma(i),
         )
-
     # 11. massa molare dalla densità
     for i, (nome, mm, t, p, d) in enumerate(b.campione(densita, 10)):
         arg.quantita(

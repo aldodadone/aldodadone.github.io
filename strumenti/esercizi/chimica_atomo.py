@@ -47,42 +47,47 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. neutroni dal numero di massa
+    # 1. neutroni del nucleo di uno ione isotopico
     isotopi = ISOTOPI
-    for i, (nome, z, a) in enumerate(b.campione(isotopi, 20)):
+    ioni = [(nome, z, a, carica) for nome, z, a in isotopi if a > z
+            for carica in (1, -1, 2, -2) if abs(carica) <= z]
+    for i, (nome, z, a, carica) in enumerate(b.campione(ioni, 20)):
         arg.quantita(
-            f'Un atomo di {nome}-{a} ha numero atomico {z}. Quanti neutroni contiene?',
-            a - z, 'neutrone' if a - z == 1 else 'neutroni',
-            [a + z, z, a, max(1, a - z - 1)],
-            f'I neutroni sono la differenza fra numero di massa e numero atomico: {a} − {z} = {a - z}.',
-            ['Il numero di massa A somma protoni e neutroni.', 'A = Z + n, quindi n = A − Z.', f'n = {a} − {z} = {a - z} neutroni.'],
+            f"Lo ione {nome}-{a} con carica {carica:+d} ha numero atomico {z}. Quanti neutroni contiene il suo nucleo?",
+            a - z, 'neutroni',
+            [a, max(1, a - z - abs(carica)), z, a + z],
+            f"La carica riguarda solo gli elettroni: nel nucleo i neutroni sono A − Z = {a} − {z} = {a - z}.",
+            ['Il numero di massa somma protoni e neutroni.', 'A = Z + n, quindi n = A − Z.', f"n = {a} − {z} = {a - z} neutroni."],
             forma(i),
         )
-
-    # 2. numero di massa da protoni e neutroni
+    # 2. numero atomico da elettroni e carica dello ione
     for i, (nome, z, a) in enumerate(b.campione(isotopi, 20)):
-        n = a - z
+        cariche = [c for c in (2, -1, 1, -2, 3) if abs(c) <= z]
+        carica = cariche[i % len(cariche)]
+        elettroni = z - carica
         arg.quantita(
-            f'Un atomo di {nome} ha {z} protoni e {n} neutroni. Qual è il suo numero di massa?',
-            a, '',
-            [n, z * 2, a + 2, max(1, a - 2)],
-            f'Il numero di massa è la somma di protoni e neutroni: {z} + {n} = {a}.',
-            ['A = numero di protoni + numero di neutroni.', f'A = {z} + {n}.', f'A = {a}.'],
-            forma(i),
-        )
-
-    # 3. protoni da numero di massa e neutroni
-    for i, (nome, z, a) in enumerate(b.campione(isotopi, 14)):
-        n = a - z
-        arg.quantita(
-            f'Un atomo ha numero di massa {a} e {n} neutroni. Quanti protoni ha?',
+            f"Uno ione di {nome} con carica {carica:+d} possiede {elettroni} elettroni. Qual è il suo numero atomico?",
             z, '',
-            [a + n, n, z + 1, max(1, z - 1)],
-            f'I protoni sono la differenza fra numero di massa e neutroni: {a} − {n} = {z}.',
-            ['A = Z + n.', 'Z = A − n.', f'Z = {a} − {n} = {z} protoni.'],
+            [elettroni, z + carica, abs(carica), max(1, z - 2 * carica)],
+            f"La carica dice quanti elettroni sono stati persi o acquistati, non quanti protoni ci sono: Z = elettroni + carica = {elettroni} + ({carica}) = {z}.",
+            ['Lo ione ha lo stesso nucleo dell\'atomo neutro.', 'Z = numero di elettroni + carica dello ione.', f"Z = {elettroni} + ({carica}) = {z}."],
             forma(i),
         )
-
+    # 3. elettroni di uno ione da numero di massa e neutroni
+    isotopi_pesanti = [(nome, z, a) for nome, z, a in isotopi if a > z]
+    for i, (nome, z, a) in enumerate(b.campione(isotopi_pesanti, 14)):
+        n = a - z
+        cariche = [c for c in (2, -1, 1, -2) if c < z]
+        carica = cariche[i % len(cariche)]
+        elettroni = z - carica
+        arg.quantita(
+            f"Il nuclide {nome}-{a} contiene {n} {'neutrone' if n == 1 else 'neutroni'}. Lo ione corrispondente ha carica {carica:+d}: quanti elettroni possiede?",
+            elettroni, 'elettrone' if elettroni == 1 else 'elettroni',
+            [z, n, a, z + carica],
+            f"Prima si trovano i protoni: Z = A − n = {a} − {n} = {z}. Poi, con carica {carica:+d}, gli elettroni sono {z} − ({carica}) = {elettroni}.",
+            ['A = Z + n, quindi Z = A − n.', f"Z = {a} − {n} = {z}.", f"Con carica {carica:+d}: {z} − ({carica}) = {elettroni} elettroni."],
+            forma(i),
+        )
     # 4. elettroni di valenza
     for i, (config, z) in enumerate(b.campione(CONFIGURAZIONI, 16)):
         valenza = int(config.split(',')[-1])
@@ -329,15 +334,17 @@ def aggiungi(b):
             ['Collega ogni modello al suo esperimento.', 'Thomson: carica diffusa; Rutherford: nucleo; Bohr: orbite quantizzate.', 'Il modello attuale parla di orbitali, non di orbite.'],
         )
 
-    # 13. protoni ed elettroni nell'atomo neutro
+    # 13. elettroni di uno ione formatosi da un atomo neutro
     for i, (nome, z) in enumerate(b.campione(ELEMENTI, 20)):
+        cariche = [c for c in (1, 2, 3, -1, -2) if c < z] or [1]
+        carica = cariche[i % len(cariche)]
+        elettroni = z - carica
         arg.quantita(
-            f'Un atomo neutro di {nome} ha numero atomico {z}. Quanti elettroni contiene?',
-            z, '',
-            [z + 1, max(1, z - 1), z * 2, 2 * z + 1],
-            f'In un atomo neutro il numero di elettroni è uguale a quello dei protoni, cioè {z}.',
-            ['Il numero atomico Z conta i protoni.', 'In un atomo neutro cariche positive e negative si compensano.', f'Gli elettroni sono {z}.'],
+            f"Un atomo di {nome} (Z = {numero_it(z)}) perde o acquista elettroni e diventa uno ione con carica {carica:+d}. Quanti elettroni ha lo ione?",
+            elettroni, 'elettrone' if elettroni == 1 else 'elettroni',
+            [z, z + carica, abs(carica), z * 2],
+            f"Un catione con carica {carica:+d} ha {carica} elettroni in meno rispetto all\'atomo neutro: {z} − ({carica}) = {elettroni}.",
+            ['I protoni non cambiano quando si forma uno ione.', 'Numero di elettroni = Z − carica dello ione.', f"{z} − ({carica}) = {elettroni} elettroni."],
             forma(i),
         )
-
     return arg

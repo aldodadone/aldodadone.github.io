@@ -24,18 +24,17 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. idrogeni negli alcani
-    for i, n in enumerate(b.campione(list(range(1, 16)), 15)):
-        idrogeni = 2 * n + 2
+    # 1. idrogeni dei cicloalcani
+    for i, n in enumerate(b.campione(list(range(3, 18)), 15)):
+        idrogeni = 2 * n
         arg.quantita(
-            f'Quanti atomi di idrogeno ha un alcano con {numero_it(n)} atomi di carbonio?',
+            f"Quanti atomi di idrogeno ha un cicloalcano con {numero_it(n)} atomi di carbonio?",
             idrogeni, '',
-            [2 * n, 2 * n - 2, n + 2, 2 * n + 1],
-            f'La formula generale degli alcani è CₙH₂ₙ₊₂: con n = {numero_it(n)} gli idrogeni sono 2·{numero_it(n)} + 2 = {numero_it(idrogeni)}.',
-            ['Gli alcani sono idrocarburi saturi, con soli legami semplici.', 'Formula generale CₙH₂ₙ₊₂.', f'Con n = {numero_it(n)}: {numero_it(idrogeni)} idrogeni.'],
+            [2 * n + 2, 2 * n - 2, n, 2 * n + 1],
+            f"Chiudendo la catena in un anello si perdono due idrogeni rispetto all\'alcano: la formula è CₙH₂ₙ, quindi 2 · {numero_it(n)} = {numero_it(idrogeni)}.",
+            ['Un cicloalcano ha formula CₙH₂ₙ.', f"Con n = {numero_it(n)}: 2 · {numero_it(n)} = {numero_it(idrogeni)}.", 'L\'anello toglie i due idrogeni delle estremità.'],
             forma(i),
         )
-
     # 2. formula generale degli idrocarburi
     formule = [
         ('alcano con 4 atomi di carbonio', 'C₄H₁₀', ['C₄H₈', 'C₄H₁₂', 'C₄H₆'], 'Gli alcani seguono CₙH₂ₙ₊₂: C₄H₁₀ è il butano.'),
@@ -60,17 +59,18 @@ def aggiungi(b):
             ['Alcani: CₙH₂ₙ₊₂; alcheni: CₙH₂ₙ; alchini: CₙH₂ₙ₋₂.', 'Un doppio legame toglie due idrogeni rispetto all\'alcano.', 'Un triplo legame ne toglie quattro.'],
         )
 
-    # 3. massa molare dei composti organici
+    # 3. anidride carbonica prodotta dalla combustione
     for i, (nome, mm, n) in enumerate(b.campione(COMPOSTI, 16)):
+        massa = [10, 20, 50, 100][i % 4]
+        co2 = round(massa / mm * n * 44, 2)
         arg.quantita(
-            f'Qual è la massa molare di {nome}? (C = 12, H = 1, O = 16 g/mol)',
-            mm, 'g/mol',
-            [round(mm / 2, 1), round(mm * 2, 1), round(mm + 16, 1), round(mm - 2, 1)],
-            f'Sommando le masse atomiche di tutti gli atomi si ottiene {numero_it(mm)} g/mol per {nome}.',
-            ['Si sommano 12 g/mol per ogni carbonio, 1 per ogni idrogeno e 16 per ogni ossigeno.', f'Per {nome} la somma dà {numero_it(mm)} g/mol.', 'La massa molare è la massa di una mole.'],
+            f"Bruciando completamente {numero_it(massa)} g di {nome} (massa molare {numero_it(mm)} g/mol, {numero_it(n)} {'atomo' if n == 1 else 'atomi'} di carbonio per molecola) quanti grammi di CO₂ si formano?",
+            co2, 'g',
+            [round(massa / mm * 44, 2), round(massa / mm * n, 2), round(n * 44, 2), round(co2 / 2, 2)],
+            f"Le moli di {nome} sono {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))}; ognuna dà {numero_it(n)} mol di CO₂, cioè {numero_it(round(massa / mm * n, 3))} mol · 44 g/mol = {numero_it(co2)} g.",
+            ['Ogni atomo di carbonio della molecola finisce in una molecola di CO₂.', f"n({nome}) = {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))} mol.", f"n(CO₂) = {numero_it(round(massa / mm, 3))} · {numero_it(n)}; massa = {numero_it(co2)} g."],
             forma(i),
         )
-
     # 4. massa di carbonio in un composto
     for i, (nome, mm, n) in enumerate(b.campione(COMPOSTI, 12)):
         massa = [10, 20, 50, 100, 5, 25][i % 6]

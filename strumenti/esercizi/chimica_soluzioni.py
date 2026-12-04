@@ -21,29 +21,35 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. molarità da moli e volume
-    coppie = [(n, v, round(n / v, 3)) for n in (0.1, 0.2, 0.25, 0.5, 0.75, 1, 1.5, 2) for v in (0.25, 0.5, 1, 2)]
-    for i, (n, v, m) in enumerate(b.campione(coppie, 20)):
+    # 1. molarità di una soluzione preparata pesando il soluto
+    soluti = [("cloruro di sodio", 58.5), ("idrossido di sodio", 40), ("nitrato di potassio", 101),
+              ("solfato di rame(II)", 160), ("glucosio", 180), ("cloruro di calcio", 111),
+              ("carbonato di sodio", 106)]
+    casi = [(nome, mm, round(k * mm, 2), v) for nome, mm in soluti
+            for k in (0.1, 0.25, 0.5, 1) for v in (0.25, 0.5, 1, 2)]
+    for i, (nome, mm, massa, v) in enumerate(b.campione(casi, 20)):
+        m = round(massa / mm / v, 3)
         arg.quantita(
-            f'In {numero_it(v)} L di soluzione ci sono {numero_it(n)} mol di soluto. Qual è la molarità?',
+            f"Si sciolgono {numero_it(massa)} g di {nome} (massa molare {numero_it(mm)} g/mol) in acqua fino a ottenere {numero_it(v)} L di soluzione. Qual è la molarità?",
             m, 'mol/L',
-            [round(m * 2, 3), round(m / 2, 3), round(n * v, 3), round(m * 10, 3)],
-            f'La molarità è moli di soluto per litro di soluzione: {numero_it(n)} : {numero_it(v)} = {numero_it(m)} mol/L.',
-            ['M = n / V, con V in litri di soluzione.', f'M = {numero_it(n)} mol : {numero_it(v)} L.', f'M = {numero_it(m)} mol/L.'],
+            [round(massa / mm, 3), round(massa / v, 3), round(v / (massa / mm), 3), round(m * 2, 3)],
+            f"Le moli di soluto sono {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))}. Dividendo per il volume della soluzione: {numero_it(round(massa / mm, 3))} : {numero_it(v)} = {numero_it(m)} mol/L.",
+            ['Bisogna convertire i grammi in moli prima di dividere per il volume.', f"n = {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))} mol.", f"M = {numero_it(round(massa / mm, 3))} : {numero_it(v)} = {numero_it(m)} mol/L."],
             forma(i),
         )
-
-    # 2. moli da molarità e volume
-    for i, (n, v, m) in enumerate(b.campione(coppie, 18)):
+    # 2. grammi di soluto per una soluzione a molarità nota
+    preparazioni = [(nome, mm, v, c) for nome, mm in soluti
+                    for v in (0.25, 0.5, 1, 2) for c in (0.1, 0.5, 1)]
+    for i, (nome, mm, v, c) in enumerate(b.campione(preparazioni, 18)):
+        massa = round(c * v * mm, 2)
         arg.quantita(
-            f'Quante moli di soluto servono per preparare {numero_it(v)} L di soluzione {numero_it(m)} M?',
-            n, 'mol',
-            [round(n * 2, 3), round(n / 2, 3), round(m / v, 3), round(n * 10, 3)],
-            f'Dalla definizione di molarità: n = M · V = {numero_it(m)} · {numero_it(v)} = {numero_it(n)} mol.',
-            ['M = n / V, quindi n = M · V.', f'n = {numero_it(m)} mol/L · {numero_it(v)} L.', f'n = {numero_it(n)} mol.'],
+            f"Quanti grammi di {nome} (massa molare {numero_it(mm)} g/mol) servono per preparare {numero_it(v)} L di soluzione {numero_it(c)} mol/L?",
+            massa, 'g',
+            [round(c * v, 3), round(mm * v, 2), round(c * mm, 2), round(massa / 2, 2)],
+            f"Servono {numero_it(c)} · {numero_it(v)} = {numero_it(round(c * v, 3))} mol; moltiplicando per la massa molare: {numero_it(round(c * v, 3))} · {numero_it(mm)} = {numero_it(massa)} g.",
+            ['Prima n = M · V, poi m = n · M.', f"n = {numero_it(round(c * v, 3))} mol.", f"m = {numero_it(round(c * v, 3))} · {numero_it(mm)} = {numero_it(massa)} g."],
             forma(i),
         )
-
     # 3. diluizione
     diluizioni = [(m1, v1, v2, round(m1 * v1 / v2, 3))
                   for m1 in (0.5, 1, 2, 3, 4) for v1 in (0.1, 0.2, 0.25, 0.5)
@@ -168,17 +174,19 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 12. volume di soluzione da moli e molarità
-    for i, (n, v, m) in enumerate(b.campione(coppie, 12)):
+    # 12. molarità di un campione misurato in millilitri
+    campioni = [(nome, mm, round(k * mm, 2), ml) for nome, mm in soluti
+                for k in (0.05, 0.1, 0.2) for ml in (100, 200, 250, 500)]
+    for i, (nome, mm, massa, ml) in enumerate(b.campione(campioni, 12)):
+        m = round(massa / mm / (ml / 1000), 3)
         arg.quantita(
-            f'Quale volume di soluzione {numero_it(m)} M contiene {numero_it(n)} mol di soluto?',
-            v, 'L',
-            [round(v * 2, 3), round(v / 2, 3), round(n * m, 3), round(n + m, 3)],
-            f'Da M = n / V ricavo V = n / M = {numero_it(n)} : {numero_it(m)} = {numero_it(v)} L.',
-            ['V = n / M.', f'V = {numero_it(n)} : {numero_it(m)}.', f'V = {numero_it(v)} L.'],
+            f"Un campione da {numero_it(ml)} mL di soluzione contiene {numero_it(massa)} g di {nome} (massa molare {numero_it(mm)} g/mol). Qual è la molarità?",
+            m, 'mol/L',
+            [round(massa / mm, 4), round(massa / ml, 4), round(ml / 1000, 3), round(m * 2, 3)],
+            f"Il volume è {numero_it(ml)} mL = {numero_it(round(ml / 1000, 3))} L e le moli sono {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 4))}; la molarità è {numero_it(round(massa / mm, 4))} : {numero_it(round(ml / 1000, 3))} = {numero_it(m)} mol/L.",
+            ['Il volume va espresso in litri, non in millilitri.', f"{numero_it(ml)} mL = {numero_it(round(ml / 1000, 3))} L.", f"M = {numero_it(round(massa / mm, 4))} : {numero_it(round(ml / 1000, 3))} = {numero_it(m)} mol/L."],
             forma(i),
         )
-
     # 13. concettuali
     concetti = [
         ('Che cosa distingue molarità e molalità?',

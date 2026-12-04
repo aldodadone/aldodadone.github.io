@@ -16,60 +16,82 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. pH da concentrazione di ioni H+
-    for i, esponente in enumerate(b.campione(list(range(1, 15)), 14)):
+    # 1. pH di soluzioni di uso quotidiano
+    acidi_comuni = [
+        ("succo di limone", 5.0, 3), ("aceto", 1.3, 3), ("succo gastrico", 4.0, 2),
+        ("cola", 3.2, 3), ("vino", 2.5, 4), ("latte", 4.0, 7),
+        ("caffè", 5.0, 6), ("pioggia acida", 3.0, 5), ("succo d'arancia", 2.0, 4),
+        ("succo di pomodoro", 4.0, 5), ("birra", 2.0, 5), ("tè", 3.0, 6),
+        ("urina", 2.0, 6), ("saliva", 2.0, 7),
+    ]
+    for i, (liquido, mantissa, esponente) in enumerate(b.campione(acidi_comuni, 14)):
+        ph = round(-math.log10(mantissa * 10 ** -esponente), 2)
         arg.quantita(
-            f'Una soluzione ha [H⁺] = 1,0×10⁻{esponente} mol/L. Quanto vale il pH?',
-            esponente, '',
-            [14 - esponente, esponente * 2, esponente + 1, max(0, esponente - 1)],
-            f'Il pH è l\'esponente cambiato di segno: pH = −log(1,0×10⁻{esponente}) = {esponente}.',
-            ['pH = −log[H⁺].', f'[H⁺] = 10⁻{esponente} mol/L.', f'pH = {esponente}.'],
-            forma(i),
-        )
-    for i, (mantissa, esponente) in enumerate(b.campione([(2.0, 5), (5.0, 4), (4.0, 3), (2.5, 6), (8.0, 3), (3.0, 2)], 6)):
-        ph = round(-math.log10(mantissa * 10 ** -esponente), 1)
-        arg.quantita(
-            f'Una soluzione ha [H⁺] = {numero_it(mantissa)}×10⁻{esponente} mol/L. Quanto vale il pH?',
+            f"In un campione di {liquido} la concentrazione di ioni H⁺ è {numero_it(mantissa)}×10⁻{esponente} mol/L. Quanto vale il pH?",
             ph, '',
-            [esponente, 14 - ph, round(ph + 1, 1), round(ph - 1, 1)],
-            f'pH = −log({numero_it(mantissa)}×10⁻{esponente}) = {esponente} − log {numero_it(mantissa)} ≈ {numero_it(ph)}.',
-            ['pH = −log[H⁺].', f'−log({numero_it(mantissa)}×10⁻{esponente}) = {esponente} − {numero_it(round(math.log10(mantissa), 2))}.', f'pH ≈ {numero_it(ph)}.'],
+            [round(esponente, 2), round(14 - ph, 2), round(ph + 1, 2), round(ph - 1, 2)],
+            f"pH = −log({numero_it(mantissa)}×10⁻{esponente}) = {esponente} − log {numero_it(mantissa)} ≈ {numero_it(ph)}.",
+            ['pH = −log[H⁺]: conta sia l\'esponente sia il coefficiente.', f"[H⁺] = {numero_it(mantissa)}×10⁻{esponente} mol/L.", f"pH ≈ {numero_it(ph)}."],
             forma(i),
         )
-
-    # 2. pOH da concentrazione di ioni OH-
-    for i, esponente in enumerate(b.campione(list(range(1, 13)), 12)):
+    basi_comuni = [
+        ("ammoniaca per i vetri", 2.0, 3), ("latte di magnesia", 4.0, 4),
+        ("soda caustica", 5.0, 2), ("detersivo per piatti", 3.0, 3),
+        ("acqua di calce", 2.0, 2), ("bicarbonato in acqua", 5.0, 6),
+    ]
+    for i, (prodotto, mantissa, esponente) in enumerate(b.campione(basi_comuni, 6)):
+        poh = round(esponente - math.log10(mantissa), 2)
+        ph = round(14 - poh, 2)
         arg.quantita(
-            f'Una soluzione ha [OH⁻] = 1,0×10⁻{esponente} mol/L. Quanto vale il pOH?',
-            esponente, '',
-            [14 - esponente, esponente * 2, esponente + 1, max(0, esponente - 1)],
-            f'pOH = −log[OH⁻] = −log(1,0×10⁻{esponente}) = {esponente}.',
-            ['pOH = −log[OH⁻].', f'[OH⁻] = 10⁻{esponente} mol/L.', f'pOH = {esponente}.'],
+            f"In un campione di {prodotto} la concentrazione di ioni OH⁻ è {numero_it(mantissa)}×10⁻{esponente} mol/L a 25 °C. Quanto vale il pH?",
+            ph, '',
+            [round(poh, 2), round(14 + poh, 2), round(ph + 1, 2), round(ph - 1, 2)],
+            f"pOH = −log({numero_it(mantissa)}×10⁻{esponente}) ≈ {numero_it(poh)}; poiché pH + pOH = 14, il pH è {numero_it(ph)}.",
+            ['Da [OH⁻] si ricava prima il pOH, poi il pH con pH + pOH = 14.', f"pOH ≈ {numero_it(poh)}.", f"pH = 14 − {numero_it(poh)} = {numero_it(ph)}."],
             forma(i),
         )
-
-    # 3. pH da pOH
-    for i, poh in enumerate(b.campione([1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13], 12)):
+    # 2. pH di una base forte dalla sua concentrazione
+    basi_forti = [
+        ("idrossido di sodio", 0.1), ("idrossido di potassio", 0.01), ("idrossido di sodio", 0.001),
+        ("idrossido di litio", 0.05), ("idrossido di sodio", 0.02), ("idrossido di potassio", 0.005),
+        ("idrossido di sodio", 0.002), ("idrossido di potassio", 0.0001), ("idrossido di sodio", 1),
+        ("idrossido di litio", 0.5), ("idrossido di sodio", 0.004), ("idrossido di potassio", 0.0005),
+    ]
+    for i, (base, c) in enumerate(b.campione(basi_forti, 12)):
+        poh = round(-math.log10(c), 2)
+        ph = round(14 - poh, 2)
         arg.quantita(
-            f'Una soluzione ha pOH {numero_it(poh)} a 25 °C. Quanto vale il pH?',
-            14 - poh, '',
-            [poh, 14 + poh, 7 + poh, abs(14 - poh * 2)],
-            f'A 25 °C pH + pOH = 14, quindi pH = 14 − {numero_it(poh)} = {numero_it(14 - poh)}.',
-            ['pH + pOH = 14 a 25 °C.', f'pH = 14 − {numero_it(poh)}.', f'pH = {numero_it(14 - poh)}.'],
+            f"Una soluzione di {base} ha concentrazione {numero_it(c)} mol/L ed è completamente dissociata (un solo OH⁻ per formula). Qual è il pH a 25 °C?",
+            ph, '',
+            [round(poh, 2), round(14 + poh, 2), round(ph - 1, 2), round(-math.log10(c) + 1, 2)],
+            f"La base è forte, quindi [OH⁻] = {numero_it(c)} mol/L: pOH = {numero_it(poh)} e pH = 14 − {numero_it(poh)} = {numero_it(ph)}.",
+            ['Per una base forte [OH⁻] coincide con la concentrazione della base.', f"pOH = −log {numero_it(c)} = {numero_it(poh)}.", f"pH = 14 − {numero_it(poh)} = {numero_it(ph)}."],
             forma(i),
         )
-
-    # 4. pOH da pH
-    for i, ph in enumerate(b.campione([1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13], 12)):
+    # 3. pH di una soluzione tampone
+    tamponi = [(pka, rapporto) for pka in (3.75, 4.76, 6.35, 7.2, 9.25) for rapporto in (0.1, 1, 10)]
+    for i, (pka, rapporto) in enumerate(b.campione(tamponi, 12)):
+        ph = round(pka + math.log10(rapporto), 2)
         arg.quantita(
-            f'Una soluzione ha pH {numero_it(ph)} a 25 °C. Quanto vale il pOH?',
-            14 - ph, '',
-            [ph, 14 + ph, abs(ph - 7), abs(14 - ph * 2)],
-            f'A 25 °C pH + pOH = 14, quindi pOH = 14 − {numero_it(ph)} = {numero_it(14 - ph)}.',
-            ['pH + pOH = 14 a 25 °C.', f'pOH = 14 − {numero_it(ph)}.', f'pOH = {numero_it(14 - ph)}.'],
+            f"Una soluzione tampone contiene un acido debole con pKa = {numero_it(pka)} e la sua base coniugata in rapporto {numero_it(rapporto)} : 1. Qual è il pH?",
+            ph, '',
+            [round(pka, 2), round(pka - math.log10(rapporto), 2), round(14 - ph, 2), round(ph + 1, 2)],
+            f"Per l\'equazione di Henderson-Hasselbalch pH = pKa + log([base]/[acido]) = {numero_it(pka)} + ({numero_it(round(math.log10(rapporto), 2))}) = {numero_it(ph)}.",
+            ['In un tampone pH = pKa + log([base coniugata]/[acido]).', f"log({numero_it(rapporto)}) = {numero_it(round(math.log10(rapporto), 2))}.", f"pH = {numero_it(pka)} + ({numero_it(round(math.log10(rapporto), 2))}) = {numero_it(ph)}."],
             forma(i),
         )
-
+    # 4. effetto della diluizione sul pH di un acido forte
+    casi_diluizione = [(ph, f) for ph in (2.0, 2.5, 3.0, 3.5, 4.0, 4.5) for f in (10, 100, 1000)]
+    for i, (ph, f) in enumerate(b.campione(casi_diluizione, 12)):
+        aumento = round(math.log10(f), 2)
+        arg.quantita(
+            f"Una soluzione di acido forte ha pH {numero_it(ph)}. Viene diluita {numero_it(f)} volte con acqua. Di quanto aumenta il pH?",
+            aumento, '',
+            [round(ph + f, 2), round(f / 10, 2), round(aumento * 2, 2), round(14 - ph, 2)],
+            f"Diluendo {numero_it(f)} volte, [H⁺] si divide per {numero_it(f)} e il pH cresce di log {numero_it(f)} = {numero_it(aumento)}.",
+            ['Diluire un acido forte di un fattore f fa crescere il pH di log f.', f"[H⁺] diventa {numero_it(round(1 / f, 6))} volte quella iniziale.", f"Il pH aumenta di {numero_it(aumento)}."],
+            forma(i),
+        )
     # 5. pH di un acido forte
     for i, concentrazione in enumerate(b.campione([0.1, 0.01, 0.001, 0.05, 0.02, 0.005, 0.002, 0.0001, 1, 0.5, 0.004, 0.0005], 12)):
         ph = round(-math.log10(concentrazione), 1)
@@ -125,33 +147,36 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 9. pKa da Ka
-    for i, esponente in enumerate(b.campione(list(range(3, 11)), 8)):
+    # 9. confronto della forza di due acidi dai loro pKa
+    coppie_pka = [(2.0, 4.0), (3.0, 5.0), (4.0, 6.0), (5.0, 7.0), (2.0, 5.0), (3.0, 6.0),
+                  (4.0, 8.0), (5.0, 9.0)]
+    for i, (p, q) in enumerate(b.campione(coppie_pka, 8)):
+        volte = round(10 ** (q - p), 0)
         arg.quantita(
-            f'Un acido debole ha Ka = 1,0×10⁻{esponente}. Quanto vale il pKa?',
-            esponente, '',
-            [14 - esponente, esponente * 2, esponente + 1, max(0, esponente - 1)],
-            f'pKa = −log Ka = −log(1,0×10⁻{esponente}) = {esponente}. Più alto è il pKa, più debole è l\'acido.',
-            ['pKa = −log Ka.', f'Ka = 10⁻{esponente}.', f'pKa = {esponente}.'],
+            f"L\'acido A ha pKa = {numero_it(p)}, l\'acido B ha pKa = {numero_it(q)}. Quante volte B è più forte di A?",
+            volte, '',
+            [round(q - p, 2), round(volte * 2, 0), round(volte / 10, 2), round(p + q, 2)],
+            f"La differenza di pKa è {numero_it(round(q - p, 2))}; ogni unità di pKa corrisponde a un fattore 10 nella costante, quindi B è 10^{numero_it(round(q - p, 2))} = {numero_it(volte)} volte più forte.",
+            ['pKa = −log Ka: più basso è il pKa, più forte è l\'acido.', f"ΔpKa = {numero_it(q)} − {numero_it(p)} = {numero_it(round(q - p, 2))}.", f"Ka(B)/Ka(A) = 10^{numero_it(round(q - p, 2))} = {numero_it(volte)}."],
             forma(i),
         )
-    for i, (mantissa, esponente) in enumerate(b.campione([(1.8, 5), (1.8, 4), (4.0, 4), (2.5, 3), (5.6, 10), (1.0, 7)], 6)):
-        pka = round(esponente - math.log10(mantissa), 2)
+    casi_rapporto = [(4.76, 5.76), (4.76, 3.76), (6.35, 7.35), (9.25, 8.25), (3.75, 5.75), (7.2, 6.2)]
+    for i, (pka, ph) in enumerate(b.campione(casi_rapporto, 6)):
+        rapporto = round(10 ** (ph - pka), 2)
         arg.quantita(
-            f'Un acido debole ha Ka = {numero_it(mantissa)}×10⁻{esponente}. Quanto vale il pKa?',
-            pka, '',
-            [esponente, round(pka + 1, 2), round(pka - 1, 2), 14 - pka],
-            f'pKa = −log({numero_it(mantissa)}×10⁻{esponente}) = {esponente} − {numero_it(round(math.log10(mantissa), 2))} = {numero_it(pka)}.',
-            ['pKa = −log Ka.', f'−log({numero_it(mantissa)}×10⁻{esponente}) = {esponente} − {numero_it(round(math.log10(mantissa), 2))}.', f'pKa = {numero_it(pka)}.'],
+            f"Una soluzione tampone ha pH {numero_it(ph)} e l\'acido che contiene ha pKa {numero_it(pka)}. Quanto vale il rapporto [base coniugata]/[acido]?",
+            rapporto, '',
+            [round(abs(ph - pka), 2), round(pka - ph, 2), round(min(14 - ph, ph), 2), round(rapporto * 2, 2)],
+            f"Da pH = pKa + log([base]/[acido]) si ricava log([base]/[acido]) = {numero_it(ph)} − {numero_it(pka)} = {numero_it(round(ph - pka, 2))}, quindi il rapporto è {numero_it(rapporto)}.",
+            ['Isola il logaritmo e poi applica la potenza di 10.', f"log([base]/[acido]) = {numero_it(round(ph - pka, 2))}.", f"Rapporto = 10^{numero_it(round(ph - pka, 2))} = {numero_it(rapporto)}."],
             forma(i),
         )
-
     # 10. quante volte più acida
     for i, (a, c) in enumerate(b.campione([(p, p + d) for p in (1, 2, 3, 4, 5, 6) for d in (1, 2, 3, 4)], 12)):
         volte = 10 ** (c - a)
         arg.quantita(
             f'Quante volte è più acida una soluzione con pH {numero_it(a)} rispetto a una con pH {numero_it(c)}?',
-            volte, 'volte',
+            volte, '',
             [c - a, volte * 10, volte / 10, volte * 2],
             f'La concentrazione di H⁺ varia di 10 per ogni unità di pH: il rapporto è 10^({numero_it(c)} − {numero_it(a)}) = {numero_it(volte)}.',
             ['Ogni unità di pH corrisponde a un fattore 10 nella concentrazione di H⁺.', f'ΔpH = {numero_it(c - a)}.', f'Il rapporto è 10^{numero_it(c - a)} = {numero_it(volte)}.'],

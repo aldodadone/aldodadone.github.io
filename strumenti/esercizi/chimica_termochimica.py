@@ -48,35 +48,35 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. Q = m c ΔT
+    # 1. tempo per portare l'acqua a ebollizione
     combinazioni = [(0.5, 10), (1, 10), (1, 20), (2, 20), (0.25, 40), (0.75, 10),
                     (1.5, 30), (3, 10), (0.2, 50), (2.5, 20), (0.1, 80), (4, 10),
                     (5, 20), (0.5, 60), (1.2, 25), (0.8, 15)]
-    for i, (materiale, c) in enumerate(b.campione(CALORI_SPECIFICI, 20)):
-        massa, dt = combinazioni[i % len(combinazioni)]
-        calore = round(massa * c * dt, 0)
+    scaldatori = [(potenza, massa, t1) for potenza in (800, 1000, 1500, 2000, 2400)
+                  for massa in (0.25, 0.5, 1) for t1 in (15, 20)]
+    for i, (potenza, massa, t1) in enumerate(b.campione(scaldatori, 10)):
+        secondi = round(massa * 4180 * (100 - t1) / potenza, 1)
         arg.quantita(
-            f'Quanto calore serve per scaldare {numero_it(massa)} kg di {materiale} di {numero_it(dt)} °C? (calore specifico {numero_it(c)} J/(kg·°C))',
-            calore, 'J',
-            [round(calore / 2, 0), round(calore * 2, 0), round(massa * dt, 0), round(c * dt, 0)],
-            f'Q = m · c · ΔT = {numero_it(massa)} · {numero_it(c)} · {numero_it(dt)} = {numero_it(calore)} J.',
-            ['Il calore assorbito è Q = m c ΔT.', f'Q = {numero_it(massa)} · {numero_it(c)} · {numero_it(dt)}.', f'Q = {numero_it(calore)} J.'],
+            f"Un bollitore elettrico da {numero_it(potenza)} W scalda {numero_it(massa)} kg d'acqua da {numero_it(t1)} °C fino all'ebollizione, senza dispersioni. Quanto tempo impiega? (calore specifico 4180 J/(kg·°C))",
+            secondi, 's',
+            [round(massa * 4180 * (100 - t1), 0), round(secondi / 60, 2), round(massa * (100 - t1) / potenza, 4), round(secondi * 2, 1)],
+            f"Servono Q = m c ΔT = {numero_it(massa)} · 4180 · {numero_it(100 - t1)} = {numero_it(round(massa * 4180 * (100 - t1), 0))} J; con P = Q/t il tempo è {numero_it(round(massa * 4180 * (100 - t1), 0))} : {numero_it(potenza)} = {numero_it(secondi)} s.",
+            ['Prima si calcola il calore con Q = m c ΔT, poi il tempo con t = Q/P.', f"Q = {numero_it(massa)} · 4180 · {numero_it(100 - t1)} = {numero_it(round(massa * 4180 * (100 - t1), 0))} J.", f"t = {numero_it(round(massa * 4180 * (100 - t1), 0))} : {numero_it(potenza)} = {numero_it(secondi)} s."],
             forma(i),
         )
-
-    # 2. calore latente
-    for i, (fenomeno, latente, unita) in enumerate(b.campione(CALORI_LATENTI, 16)):
-        massa = [10, 50, 100, 200, 250, 500][i % 6]
-        calore = round(massa * latente, 0)
+    # 2. ghiaccio fuso da una potenza nota
+    fonderie = [(potenza, minuti) for potenza in (200, 500, 1000, 2000) for minuti in (2, 5, 10, 30)]
+    for i, (potenza, minuti) in enumerate(b.campione(fonderie, 6)):
+        secondi = minuti * 60
+        ghiaccio = round(potenza * secondi / 334, 1)
         arg.quantita(
-            f'Quanto calore serve per la {fenomeno} di {numero_it(massa)} g? (calore latente {numero_it(latente)} {unita})',
-            calore, 'J',
-            [round(calore / 2, 0), round(calore * 2, 0), round(massa + latente, 0), round(latente, 0)],
-            f'Durante un passaggio di stato la temperatura non cambia: Q = m · L = {numero_it(massa)} · {numero_it(latente)} = {numero_it(calore)} J.',
-            ['Nei passaggi di stato Q = m · L, senza ΔT.', f'Q = {numero_it(massa)} g · {numero_it(latente)} J/g.', f'Q = {numero_it(calore)} J.'],
+            f"Un fornello fornisce {numero_it(potenza)} W a un blocco di ghiaccio a 0 °C. Quanti grammi di ghiaccio fondono in {numero_it(minuti)} minuti? (calore latente di fusione 334 J/g)",
+            ghiaccio, 'g',
+            [round(potenza * secondi, 0), round(potenza * minuti / 334, 2), round(ghiaccio / 60, 2), round(ghiaccio * 2, 1)],
+            f"L'energia fornita è Q = P · t = {numero_it(potenza)} · {numero_it(secondi)} = {numero_it(round(potenza * secondi, 0))} J; ogni grammo ne richiede 334, quindi fondono {numero_it(round(potenza * secondi, 0))} : 334 = {numero_it(ghiaccio)} g.",
+            ['Durante la fusione la temperatura non cambia: Q = m · L.', f"Q = {numero_it(potenza)} · {numero_it(secondi)} = {numero_it(round(potenza * secondi, 0))} J.", f"m = {numero_it(round(potenza * secondi, 0))} : 334 = {numero_it(ghiaccio)} g."],
             forma(i),
         )
-
     # 3. legge di Hess
     passaggi = [
         ([-393.5, -285.8], 2, 'C + O₂ → CO₂ e H₂ + ½ O₂ → H₂O'),
@@ -126,37 +126,36 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 6. temperatura di equilibrio
-    for i, (m1, t1, m2, t2) in enumerate(b.campione([(1, 20, 1, 80), (2, 20, 1, 80), (1, 10, 3, 50),
-                                                       (0.5, 20, 0.5, 60), (2, 30, 2, 70), (1, 0, 4, 50),
-                                                       (3, 20, 1, 60), (1, 25, 1, 75), (4, 10, 2, 40),
-                                                       (2, 15, 3, 65), (1, 5, 2, 35), (5, 20, 5, 60)], 12)):
-        teq = round((m1 * t1 + m2 * t2) / (m1 + m2), 2)
+    # 6. temperatura di equilibrio fra un metallo caldo e l'acqua
+    solidi = ('alluminio', 'ferro', 'rame', 'vetro', 'piombo', 'argento')
+    metalli = [(nome, c) for nome, c in CALORI_SPECIFICI if nome in solidi]
+    casi = [(nome, c, massa, t1) for nome, c in metalli for massa in (0.2, 0.5, 1) for t1 in (80, 120)]
+    for i, (nome, c, massa, t1) in enumerate(b.campione(casi, 12)):
+        teq = round((massa * c * t1 + 4180 * 20) / (massa * c + 4180), 2)
         arg.quantita(
-            f'Si mescolano {numero_it(m1)} kg d\'acqua a {numero_it(t1)} °C con {numero_it(m2)} kg d\'acqua a {numero_it(t2)} °C. Qual è la temperatura di equilibrio? (stessa sostanza, nessuna perdita)',
+            f"Un blocco di {nome} da {numero_it(massa)} kg (calore specifico {numero_it(c)} J/(kg·°C)) a {numero_it(t1)} °C viene immerso in 1 kg d'acqua a 20 °C. Qual è la temperatura finale, senza dispersioni?",
             teq, '°C',
-            [round((t1 + t2) / 2, 2), round(max(t1, t2), 2), round(min(t1, t2), 2), round(teq + 10, 2)],
-            f'Il calore ceduto è uguale a quello assorbito: T = ({numero_it(m1)}·{numero_it(t1)} + {numero_it(m2)}·{numero_it(t2)}) : {numero_it(m1 + m2)} = {numero_it(teq)} °C.',
-            ['Q ceduto = Q assorbito.', f'T = ({numero_it(m1)}·{numero_it(t1)} + {numero_it(m2)}·{numero_it(t2)}) : {numero_it(m1 + m2)}.', f'T = {numero_it(teq)} °C.'],
+            [round((t1 + 20) / 2, 2), round(t1, 2), round(20 + (t1 - 20) / 2, 2), round(teq + 5, 2)],
+            f"Il calore ceduto dal metallo scalda l'acqua: {numero_it(massa)} · {numero_it(c)} · ({numero_it(t1)} − T) = 4180 · (T − 20), da cui T = ({numero_it(massa)}·{numero_it(c)}·{numero_it(t1)} + 4180·20) : ({numero_it(massa)}·{numero_it(c)} + 4180) = {numero_it(teq)} °C.",
+            ['Q ceduto = Q assorbito: m₁c₁(T₁ − T) = m₂c₂(T − T₂).', f"Q del metallo: {numero_it(massa)} · {numero_it(c)} · ({numero_it(t1)} − T).", f"Q dell'acqua: 4180 · (T − 20); risolvendo, T = {numero_it(teq)} °C."],
             forma(i),
         )
-
-    # 7. calore di combustione
-    combustibili = [('metano CH₄', 16, 890), ('propano C₃H₈', 44, 2220), ('ottano C₈H₁₈', 114, 5470),
-                    ('etanolo C₂H₅OH', 46, 1367), ('idrogeno H₂', 2, 286), ('carbone (come C)', 12, 394),
-                    ('metanolo CH₃OH', 32, 726), ('butano C₄H₁₀', 58, 2877)]
-    for i, (nome, mm, dh) in enumerate(b.campione(combustibili, 10)):
-        massa = [16, 32, 44, 100, 10][i % 5]
-        calore = round(massa / mm * dh, 0)
+    # 7. combustibile necessario per scaldare l'acqua
+    combustibili = [("metano", 50), ("propano", 46), ("benzina", 44), ("gasolio", 43),
+                    ("cherosene", 43), ("carbone", 30), ("legna secca", 15), ("etanolo", 27),
+                    ("metanolo", 20), ("idrogeno", 120)]
+    for i, (nome, potere) in enumerate(b.campione(combustibili, 8)):
+        litri = [10, 20, 5, 50, 15, 25, 8, 40, 12, 30][i % 10]
+        t1, t2 = [(20, 80), (15, 60), (20, 100), (15, 80), (20, 60)][i % 5]
+        massa = round(litri * 4.18 * (t2 - t1) / potere, 2)
         arg.quantita(
-            f'Quanto calore libera la combustione di {numero_it(massa)} g di {nome} (massa molare {numero_it(mm)} g/mol, ΔH = −{numero_it(dh)} kJ/mol)?',
-            calore, 'kJ',
-            [round(calore / 2, 0), round(calore * 2, 0), round(dh, 0), round(massa * mm, 0)],
-            f'Le moli sono {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))}, quindi il calore è {numero_it(round(massa / mm, 3))} · {numero_it(dh)} ≈ {numero_it(calore)} kJ.',
-            ['Si convertono i grammi in moli.', f'n = {numero_it(massa)} : {numero_it(mm)} = {numero_it(round(massa / mm, 3))} mol.', f'Q = {numero_it(round(massa / mm, 3))} · {numero_it(dh)} ≈ {numero_it(calore)} kJ.'],
+            f"Quanti grammi di {nome} (potere calorifico {numero_it(potere)} kJ/g) servono per scaldare {numero_it(litri)} L d'acqua da {numero_it(t1)} °C a {numero_it(t2)} °C, senza dispersioni? (calore specifico 4,18 J/(g·°C))",
+            massa, 'g',
+            [round(litri * 4.18 * (t2 - t1), 0), round(litri * (t2 - t1) / potere, 2), round(litri * 4.18 / potere, 2), round(massa / 2, 2)],
+            f"L'acqua assorbe Q = m c ΔT = {numero_it(litri)} · 4,18 · {numero_it(t2 - t1)} = {numero_it(round(litri * 4.18 * (t2 - t1), 0))} kJ; ogni grammo di {nome} ne libera {numero_it(potere)}, quindi servono {numero_it(round(litri * 4.18 * (t2 - t1), 0))} : {numero_it(potere)} = {numero_it(massa)} g.",
+            ['1 L d\'acqua pesa 1000 g, ma qui basta usare 4,18 J per grammo e per grado.', f"Q = {numero_it(litri)} · 4,18 · {numero_it(t2 - t1)} = {numero_it(round(litri * 4.18 * (t2 - t1), 0))} kJ.", f"massa = {numero_it(round(litri * 4.18 * (t2 - t1), 0))} : {numero_it(potere)} = {numero_it(massa)} g."],
             forma(i),
         )
-
     # 8. potere calorifico
     for i, (nome, potere) in enumerate(b.campione([('metano', 50), ('propano', 46), ('benzina', 44),
                                                     ('gasolio', 43), ('carbone', 30), ('legna secca', 15),

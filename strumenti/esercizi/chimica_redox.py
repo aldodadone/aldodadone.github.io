@@ -143,42 +143,41 @@ def aggiungi(b):
             ['Controlla come cambia il numero di ossidazione.', 'Chi cede elettroni si ossida, chi li acquista si riduce.', 'Anodo: ossidazione; catodo: riduzione.'],
         )
 
-    # 4. elettroni scambiati
-    scambi = [
-        ('zinco', 'Zn', 0, 2), ('rame', 'Cu', 0, 2), ('ferro', 'Fe', 0, 2), ('ferro', 'Fe', 0, 3),
-        ('alluminio', 'Al', 0, 3), ('magnesio', 'Mg', 0, 2), ('sodio', 'Na', 0, 1),
-        ('argento', 'Ag', 0, 1), ('piombo', 'Pb', 0, 2), ('cloro', 'Cl', 0, -1),
-        ('ossigeno', 'O', 0, -2), ('azoto', 'N', 0, -3), ('calcio', 'Ca', 0, 2),
-        ('potassio', 'K', 0, 1),
+    # 4. elettroni ceduti in una semireazione con più atomi
+    ossidazioni = [
+        ("2 Al → 2 Al³⁺", 2, 3), ("3 Mg → 3 Mg²⁺", 3, 2), ("2 Fe → 2 Fe³⁺", 2, 3),
+        ("4 Na → 4 Na⁺", 4, 1), ("3 Zn → 3 Zn²⁺", 3, 2), ("2 Cu → 2 Cu²⁺", 2, 2),
+        ("5 Fe → 5 Fe²⁺", 5, 2), ("2 Cr → 2 Cr³⁺", 2, 3), ("3 Ca → 3 Ca²⁺", 3, 2),
+        ("4 K → 4 K⁺", 4, 1), ("3 Ag → 3 Ag⁺", 3, 1), ("2 Pb → 2 Pb²⁺", 2, 2),
+        ("6 Li → 6 Li⁺", 6, 1), ("2 Ni → 2 Ni²⁺", 2, 2),
     ]
-    for i, (nome, simbolo, da, a) in enumerate(b.campione(scambi, 12)):
-        passi = abs(a - da)
+    for i, (semireazione, atomi, elettroni_per_atomo) in enumerate(b.campione(ossidazioni, 12)):
+        totale = atomi * elettroni_per_atomo
         arg.quantita(
-            f'Quanti elettroni scambia un atomo di {nome} ({simbolo}) quando passa da numero di ossidazione {forma_numero(da)} a {forma_numero(a)}?',
-            passi, 'elettroni',
-            [passi + 1, max(1, passi - 1), passi * 2, a],
-            f'La differenza fra i numeri di ossidazione dà gli elettroni scambiati: {forma_numero(a)} − ({forma_numero(da)}) = {passi}.',
-            ['Ogni unità di numero di ossidazione corrisponde a un elettrone.', f'Differenza = {forma_numero(a)} − ({forma_numero(da)}) = {passi}.', f'Il {nome} scambia {passi} elettroni.'],
+            f"Nella semireazione di ossidazione {semireazione}, quanti elettroni vengono ceduti in tutto?",
+            totale, 'elettrone' if totale == 1 else 'elettroni',
+            [elettroni_per_atomo, atomi, totale + atomi, totale - elettroni_per_atomo],
+            f"Ogni atomo cede {elettroni_per_atomo} elettroni e gli atomi sono {atomi}: {atomi} · {elettroni_per_atomo} = {totale} elettroni.",
+            ['Moltiplica gli elettroni di un atomo per il numero di atomi che si ossidano.', f"Un atomo cede {elettroni_per_atomo} elettroni.", f"{atomi} · {elettroni_per_atomo} = {totale} elettroni."],
             forma(i),
         )
-
-    # 5. elettroni nelle semireazioni
-    semireazioni = [
-        ('MnO₄⁻ → Mn²⁺ (in ambiente acido)', 5), ('Cr₂O₇²⁻ → 2 Cr³⁺ (in ambiente acido)', 6),
-        ('Cl₂ → 2 Cl⁻', 2), ('Fe²⁺ → Fe³⁺', 1), ('O₂ → 2 O²⁻', 4),
-        ('Al → Al³⁺', 3), ('NO₃⁻ → NO (in ambiente acido)', 3), ('SO₄²⁻ → SO₂', 2),
-        ('Ag⁺ → Ag', 1), ('Cu²⁺ → Cu', 2), ('H₂O₂ → 2 H₂O', 2), ('Zn → Zn²⁺', 2),
+    # 5. moli di elettroni per ridurre una specie
+    riduzioni = [
+        ("MnO₄⁻ a Mn²⁺", 5), ("Cr₂O₇²⁻ a 2 Cr³⁺", 6), ("Cl₂ a 2 Cl⁻", 2), ("O₂ a 2 O²⁻", 4),
+        ("NO₃⁻ a NO", 3), ("SO₄²⁻ a SO₂", 2), ("H₂O₂ a 2 H₂O", 2), ("Fe³⁺ a Fe²⁺", 1),
+        ("Cu²⁺ a Cu", 2), ("Ag⁺ a Ag", 1), ("Zn²⁺ a Zn", 2), ("Al³⁺ a Al", 3),
     ]
-    for i, (semireazione, elettroni) in enumerate(b.campione(semireazioni, 12)):
+    for i, (specie, per_mole) in enumerate(b.campione(riduzioni, 12)):
+        moli = [0.5, 1, 2, 3][i % 4]
+        totale = round(per_mole * moli, 2)
         arg.quantita(
-            f'Nella semireazione {semireazione}, quanti elettroni vengono scambiati?',
-            elettroni, 'elettroni',
-            [elettroni + 1, max(1, elettroni - 1), elettroni * 2, elettroni + 2],
-            f'Si bilancia la carica: nella semireazione {semireazione} servono {elettroni} elettroni perché le cariche coincidano.',
-            ['Bilancia prima gli atomi delle sostanze e poi le cariche.', 'Gli elettroni aggiunti dalla parte giusta pareggiano le cariche.', f'Servono {elettroni} elettroni.'],
+            f"Per ridurre {numero_it(moli)} mol di {specie} quante moli di elettroni servono?",
+            totale, 'mol',
+            [per_mole, round(moli / per_mole, 2), round(totale * 2, 2), round(moli, 2)],
+            f"Ogni mole di {specie} acquista {per_mole} mol di elettroni, quindi {numero_it(moli)} · {per_mole} = {numero_it(totale)} mol di elettroni.",
+            ['Bilancia la semireazione e conta gli elettroni per una mole.', f"Una mole acquista {per_mole} mol di elettroni.", f"{numero_it(moli)} · {per_mole} = {numero_it(totale)} mol."],
             forma(i),
         )
-
     # 6. forza elettromotrice di una pila
     for i, (anodo, ea, catodo, ec) in enumerate(b.campione(PILE, 18)):
         fem = round(ec - ea, 2)
@@ -191,21 +190,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. elettrolisi: carica
-    for i, (corrente, minuti) in enumerate(b.campione([(1, 10), (2, 30), (0.5, 20), (3, 5), (1.5, 40),
-                                                        (4, 15), (0.2, 50), (5, 10), (2, 60), (0.5, 60),
-                                                        (1, 5), (10, 2)], 12)):
-        sec = minuti * 60
-        carica = round(corrente * sec, 0)
+    # 7. carica che attraversa una cella elettrolitica
+    elettrolisi = [(250, 2), (500, 1), (100, 30), (1500, 45), (50, 120), (800, 15),
+                   (300, 10), (2000, 5), (120, 60), (750, 20), (400, 45), (60, 90)]
+    for i, (milliampere, ore) in enumerate(b.campione(elettrolisi, 12)):
+        secondi = ore * 3600
+        carica = round(milliampere / 1000 * secondi, 0)
         arg.quantita(
-            f'Attraverso una cella elettrolitica passa una corrente di {numero_it(corrente)} A per {numero_it(minuti)} minuti. Quanta carica è passata?',
+            f"Una cella elettrolitica è attraversata da una corrente di {numero_it(milliampere)} mA per {numero_it(ore)} ore. Quanta carica passa?",
             carica, 'C',
-            [round(carica / 2, 0), round(carica * 2, 0), round(corrente * minuti, 0), round(carica / 10, 0)],
-            f'La carica è corrente per tempo in secondi: Q = I · t = {numero_it(corrente)} · {numero_it(sec)} = {numero_it(carica)} C.',
-            ['La carica si misura in coulomb: Q = I · t.', f'{numero_it(minuti)} min = {numero_it(sec)} s.', f'Q = {numero_it(corrente)} · {numero_it(sec)} = {numero_it(carica)} C.'],
+            [round(milliampere * ore, 0), round(milliampere / 1000 * ore, 2), round(carica / 3600, 2), round(carica / 2, 0)],
+            f"La corrente vale {numero_it(milliampere)} mA = {numero_it(round(milliampere / 1000, 3))} A e il tempo {numero_it(ore)} h = {numero_it(secondi)} s; quindi Q = I · t = {numero_it(round(milliampere / 1000, 3))} · {numero_it(secondi)} = {numero_it(carica)} C.",
+            ['La carica è Q = I · t, con I in ampere e t in secondi.', f"{numero_it(milliampere)} mA = {numero_it(round(milliampere / 1000, 3))} A; {numero_it(ore)} h = {numero_it(secondi)} s.", f"Q = {numero_it(round(milliampere / 1000, 3))} · {numero_it(secondi)} = {numero_it(carica)} C."],
             forma(i),
         )
-
     # 8. agente ossidante e riducente
     agenti = [
         ('Nella reazione 2 FeCl₃ + SnCl₂ → 2 FeCl₂ + SnCl₄, qual è l\'agente ossidante?',

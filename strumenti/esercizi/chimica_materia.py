@@ -14,54 +14,79 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. chilogrammi in grammi
-    for i, kg in enumerate(b.campione([0.25, 0.4, 0.5, 0.75, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20], 15)):
-        g = kg * 1000
+    # 1. quante dosi si ricavano da una confezione
+    confezioni = [
+        ("soda caustica", 2.5, 250), ("cloruro di sodio", 1.2, 150), ("zucchero", 5, 125),
+        ("bicarbonato di sodio", 0.75, 25), ("solfato di rame", 3, 60), ("carbonato di calcio", 4, 80),
+        ("permanganato di potassio", 10, 200), ("acido citrico", 1.5, 50), ("urea", 6, 40),
+        ("ioduro di potassio", 0.5, 20), ("nitrato di ammonio", 8, 100), ("gesso", 2, 400),
+        ("solfato di magnesio", 12, 300), ("gel di silice", 0.4, 80), ("allume", 7.5, 150),
+    ]
+    for i, (prodotto, kg, dose) in enumerate(b.campione(confezioni, 15)):
+        grammi = round(kg * 1000, 2)
+        dosi = round(grammi / dose, 2)
         arg.quantita(
-            f'Quanti grammi sono {numero_it(kg)} kg?',
-            g, 'g',
-            [g / 2, g * 2, g / 10, g * 10],
-            f'Un chilogrammo vale 1000 g, quindi {numero_it(kg)} · 1000 = {numero_it(g)} g.',
-            ['1 kg = 1000 g.', 'Si moltiplica la massa in chilogrammi per 1000.', f'{numero_it(kg)} · 1000 = {numero_it(g)} g.'],
+            f"Una confezione di {prodotto} contiene {numero_it(kg)} kg. Ogni prova di laboratorio richiede {numero_it(dose)} g di prodotto. Quante prove si possono preparare?",
+            dosi, '',
+            [grammi, round(kg * dose, 2), round(dose / 1000, 3), round(kg * 100 / dose, 2)],
+            f"Prima la massa va portata in grammi: {numero_it(kg)} kg = {numero_it(grammi)} g. Poi si divide per la dose: {numero_it(grammi)} : {numero_it(dose)} = {numero_it(dosi)} prove.",
+            ['1 kg = 1000 g.', f"{numero_it(kg)} kg = {numero_it(grammi)} g.", f"{numero_it(grammi)} : {numero_it(dose)} = {numero_it(dosi)}."],
             forma(i),
         )
-
-    # 2. grammi in milligrammi
-    for i, g in enumerate(b.campione([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 8, 10, 12, 15, 20, 25, 50], 15)):
-        mg = g * 1000
+    # 2. quante compresse per una dose prescritta
+    farmaci = [
+        ("paracetamolo", 500, 1.5), ("ibuprofene", 200, 0.8), ("acido acetilsalicilico", 100, 0.3),
+        ("amoxicillina", 250, 0.5), ("vitamina C", 500, 2), ("ferro", 125, 0.5),
+        ("magnesio", 400, 1.2), ("potassio", 600, 1.8), ("calcio", 500, 2),
+        ("zinco", 50, 0.2), ("metformina", 500, 1.5), ("levotiroxina", 100, 0.5),
+        ("caffeina", 200, 1), ("teobromina", 250, 1.25), ("sodio", 400, 2),
+    ]
+    for i, (farmaco, mg, dose_g) in enumerate(b.campione(farmaci, 15)):
+        dose_mg = round(dose_g * 1000, 1)
+        compresse = round(dose_mg / mg, 2)
         arg.quantita(
-            f'Quanti milligrammi sono {numero_it(g)} g?',
-            mg, 'mg',
-            [mg / 2, mg * 2, mg / 10, mg * 10],
-            f'Un grammo vale 1000 mg, quindi {numero_it(g)} · 1000 = {numero_it(mg)} mg.',
-            ['1 g = 1000 mg.', 'Si moltiplica la massa in grammi per 1000.', f'{numero_it(g)} · 1000 = {numero_it(mg)} mg.'],
+            f"Ogni compressa di {farmaco} contiene {numero_it(mg)} mg di principio attivo. Il medico prescrive una dose da {numero_it(dose_g)} g. Quante compresse servono?",
+            compresse, '',
+            [dose_mg, round(mg, 1), round(dose_g / mg, 4), round(mg / dose_g, 1)],
+            f"La dose in milligrammi è {numero_it(dose_g)} g = {numero_it(dose_mg)} mg; dividendo per il contenuto di una compressa: {numero_it(dose_mg)} : {numero_it(mg)} = {numero_it(compresse)} compresse.",
+            ['1 g = 1000 mg.', f"{numero_it(dose_g)} g = {numero_it(dose_mg)} mg.", f"{numero_it(dose_mg)} : {numero_it(mg)} = {numero_it(compresse)}."],
             forma(i),
         )
-
-    # 3. litri in millilitri
-    for i, litri in enumerate(b.campione([0.1, 0.15, 0.2, 0.25, 0.4, 0.5, 0.75, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5], 15)):
-        ml = litri * 1000
+    # 3. quanti flaconi riempie una tanica
+    taniche = [
+        ("soluzione fisiologica", 2, 500), ("disinfettante", 1.5, 250), ("sciroppo", 0.75, 150),
+        ("acqua distillata", 5, 250), ("soluzione salina", 1, 125), ("tintura di iodio", 3, 200),
+        ("alcol etilico", 0.5, 100), ("glicerina", 4, 250), ("acqua ossigenata", 2.5, 500),
+        ("aceto", 10, 200), ("olio lubrificante", 0.25, 50), ("soluzione di rame", 1.2, 300),
+        ("siero", 6, 150), ("emulsione", 0.8, 400), ("detergente", 1.5, 500),
+    ]
+    for i, (liquido, litri, ml) in enumerate(b.campione(taniche, 15)):
+        millilitri = round(litri * 1000, 1)
+        flaconi = round(millilitri / ml, 2)
         arg.quantita(
-            f'Quanti millilitri sono {numero_it(litri)} L?',
-            ml, 'mL',
-            [ml / 2, ml * 2, ml / 10, ml * 10],
-            f'Un litro vale 1000 mL, quindi {numero_it(litri)} · 1000 = {numero_it(ml)} mL.',
-            ['1 L = 1000 mL.', 'Si moltiplica il volume in litri per 1000.', f'{numero_it(litri)} · 1000 = {numero_it(ml)} mL.'],
+            f"Una tanica contiene {numero_it(litri)} L di {liquido}. Quanti flaconi da {numero_it(ml)} mL si possono riempire?",
+            flaconi, '',
+            [millilitri, round(litri * ml, 2), round(ml / 1000, 3), round(litri * 100 / ml, 2)],
+            f"Il volume in millilitri è {numero_it(litri)} L = {numero_it(millilitri)} mL; dividendo per la capacità del flacone: {numero_it(millilitri)} : {numero_it(ml)} = {numero_it(flaconi)} flaconi.",
+            ['1 L = 1000 mL.', f"{numero_it(litri)} L = {numero_it(millilitri)} mL.", f"{numero_it(millilitri)} : {numero_it(ml)} = {numero_it(flaconi)}."],
             forma(i),
         )
-
-    # 4. metri cubi in litri
-    for i, m3 in enumerate(b.campione([0.001, 0.002, 0.005, 0.01, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 4], 12)):
-        litri = m3 * 1000
+    # 4. per quanti giorni basta una cisterna
+    cisterne = [
+        (0.5, 250), (1, 200), (2, 400), (0.2, 100), (3, 300), (0.1, 50),
+        (4, 500), (0.05, 25), (2.5, 250), (0.005, 5), (1.5, 150), (0.02, 10),
+    ]
+    for i, (m3, consumo) in enumerate(b.campione(cisterne, 10)):
+        litri = round(m3 * 1000, 2)
+        giorni = round(litri / consumo, 2)
         arg.quantita(
-            f'Quanti litri sono {numero_it(m3)} m³?',
-            litri, 'L',
-            [litri / 2, litri * 2, litri / 10, litri * 10],
-            f'Un metro cubo contiene 1000 L, quindi {numero_it(m3)} · 1000 = {numero_it(litri)} L.',
-            ['1 m³ = 1000 dm³ = 1000 L.', 'Si moltiplica il volume in metri cubi per 1000.', f'{numero_it(m3)} · 1000 = {numero_it(litri)} L.'],
+            f"Una cisterna contiene {numero_it(m3)} m³ d'acqua. Ogni giorno se ne consumano {numero_it(consumo)} L. Per quanti giorni basta l'acqua?",
+            giorni, '',
+            [litri, round(m3 * consumo, 2), round(consumo / 1000, 4), round(litri / (consumo * 10), 2)],
+            f"Il volume in litri è {numero_it(m3)} m³ = {numero_it(litri)} L; dividendo per il consumo quotidiano: {numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)} giorni.",
+            ['1 m³ = 1000 L.', f"{numero_it(m3)} m³ = {numero_it(litri)} L.", f"{numero_it(litri)} : {numero_it(consumo)} = {numero_it(giorni)}."],
             forma(i),
         )
-
     # 5. densità da massa e volume
     materiali = [
         ('alluminio', 2.7), ('ferro', 7.9), ('rame', 8.9), ('argento', 10.5),
@@ -132,28 +157,35 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 10. kelvin e gradi celsius
-    for i, kelvin in enumerate(b.campione([273, 283, 293, 300, 310, 323, 350, 373], 8)):
+    # 10. temperature di sostanze e apparecchi
+    fredde = [
+        ("L'azoto liquido", 77), ("L'ossigeno liquido", 90), ("L'anidride carbonica solida", 195),
+        ("Il ghiaccio fondente", 273), ("L'acqua in ebollizione", 373), ("L'aria di una stanza estiva", 300),
+        ("Il forno domestico", 473), ("La salamoia refrigerante", 255),
+    ]
+    for i, (sostanza, kelvin) in enumerate(b.campione(fredde, 8)):
         c = kelvin - 273
         arg.quantita(
-            f'A quanti gradi Celsius corrispondono {numero_it(kelvin)} K?',
+            f"{sostanza} ha una temperatura caratteristica di {numero_it(kelvin)} K. A quanti gradi Celsius corrisponde?",
             c, '°C',
-            [kelvin + 273, round(kelvin / 2), c + 10, c * 2],
-            f'La temperatura assoluta si ottiene sommando 273 ai gradi Celsius: T(K) = t(°C) + 273, quindi t = {numero_it(kelvin)} − 273 = {numero_it(c)} °C.',
-            ['La scala Kelvin parte dallo zero assoluto.', 'T(K) = t(°C) + 273.', f't = {numero_it(kelvin)} − 273 = {numero_it(c)} °C.'],
+            [kelvin, kelvin - 100, kelvin + 273, round(kelvin / 2, 1)],
+            f"Dalla relazione T(K) = t(°C) + 273 si ricava t = {numero_it(kelvin)} − 273 = {numero_it(c)} °C.",
+            ['Lo zero assoluto è 0 K, cioè −273 °C.', 't(°C) = T(K) − 273.', f"t = {numero_it(kelvin)} − 273 = {numero_it(c)} °C."],
             forma(i),
         )
-    for i, c in enumerate(b.campione([0, 25, 37, 100, -10, 50, 80, 120], 8)):
+    for i, (apparecchio, c) in enumerate(b.campione([
+            ("un congelatore", -18), ("un forno per dolci", 180), ("un bagno di fusione", 0),
+            ("un bagno termostatico", 37), ("un serbatoio di azoto liquido", -196), ("una cantina", 12),
+            ("un boiler", 60), ("un motore surriscaldato", 110)], 8)):
         kelvin = c + 273
         arg.quantita(
-            f'A quanti kelvin corrispondono {numero_it(c)} °C?',
+            f"La temperatura di {apparecchio} è {numero_it(c)} °C. Quanti kelvin sono?",
             kelvin, 'K',
-            [c - 273, kelvin * 2, kelvin + 100, abs(c) + 100],
-            f'T(K) = t(°C) + 273 = {numero_it(c)} + 273 = {numero_it(kelvin)} K.',
-            ['Lo zero assoluto corrisponde a −273 °C.', 'T(K) = t(°C) + 273.', f'T = {numero_it(c)} + 273 = {numero_it(kelvin)} K.'],
+            [round(273 - c, 1), kelvin * 2, abs(c) + 100, kelvin + 100],
+            f"Si aggiunge 273: T = {numero_it(c)} + 273 = {numero_it(kelvin)} K.",
+            ['Lo zero assoluto corrisponde a −273 °C.', 'T(K) = t(°C) + 273.', f"T = {numero_it(c)} + 273 = {numero_it(kelvin)} K."],
             forma(i),
         )
-
     # 11. legge delle proporzioni definite
     casi = [(a, round(a * k, 2)) for a in (2, 4, 6, 8, 10, 12, 15, 20) for k in (1.5, 2, 2.5)]
     for i, (a, c) in enumerate(b.campione(casi, 14)):

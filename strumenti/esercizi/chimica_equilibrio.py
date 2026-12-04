@@ -188,48 +188,53 @@ def aggiungi(b):
             ['Chiediti quale lato è favorito dalla perturbazione.', 'Conta le moli di gas per gli effetti della pressione.', 'Il catalizzatore non sposta l\'equilibrio.'],
         )
 
-    # 5. pH di un acido debole
-    deboli = [(ka, c) for ka in (3, 4, 5, 6) for c in (1, 0.5, 0.1, 0.01, 0.001)]
-    for i, (ka, c) in enumerate(b.campione(deboli, 16)):
-        ph = round(-math.log10(math.sqrt(10 ** -ka * c)), 1)
+    # 5. percentuale di dissociazione da Ka e concentrazione
+    deboli = [(mantissa, esponente, c) for mantissa in (1.8, 3.0, 4.0, 5.6, 6.5)
+              for esponente in (3, 4, 5, 6) for c in (0.01, 0.1, 0.5, 1)
+              if math.sqrt(mantissa * 10 ** -esponente / c) < 0.15]
+    for i, (mantissa, esponente, c) in enumerate(b.campione(deboli, 15)):
+        ka = mantissa * 10 ** -esponente
+        alfa = round(math.sqrt(ka / c) * 100, 2)
         arg.quantita(
-            f'Un acido debole ha Ka = 1,0×10⁻{ka} e concentrazione {numero_it(c)} mol/L. Qual è il pH? (usa [H⁺] = √(Ka·C))',
-            ph, '',
-            [14 - ph, round(ph + 1, 1), round(ph - 1, 1), round(ph + 0.5, 1)],
-            f'[H⁺] = √(10⁻{ka} · {numero_it(c)}) ≈ 10^{numero_it(round(math.log10(math.sqrt(10 ** -ka * c)), 2))} mol/L, quindi pH ≈ {numero_it(ph)}.',
-            ['Per un acido debole [H⁺] = √(Ka · C).', f'Ka = 10⁻{ka} e C = {numero_it(c)} mol/L.', f'pH ≈ {numero_it(ph)}.'],
-            forma(i),
-        )
-
-    # 6. pKa dal pH
-    for i, (c, ph) in enumerate(b.campione([(0.1, 3), (0.1, 4), (0.01, 3), (0.01, 4), (0.1, 2.5),
-                                             (0.1, 3.5), (1, 3), (0.01, 5), (0.001, 4), (0.5, 2.5),
-                                             (0.05, 3), (0.2, 4)], 12)):
-        ka = (10 ** -ph) ** 2 / c
-        pka = round(-math.log10(ka), 2)
-        arg.quantita(
-            f'Una soluzione {numero_it(c)} M di un acido debole ha pH {numero_it(ph)}. Quanto vale il pKa dell\'acido?',
-            pka, '',
-            [round(pka + 1, 2), round(pka - 1, 2), ph, round(14 - pka, 2)],
-            f'[H⁺] = 10⁻{numero_it(ph)} mol/L e Ka = (10⁻{numero_it(ph)})² : {numero_it(c)} ≈ 10^{numero_it(round(math.log10(ka), 2))}, quindi pKa = {numero_it(pka)}.',
-            ['Ka = [H⁺]² / C per un acido debole.', f'[H⁺] = 10⁻{numero_it(ph)} mol/L.', f'pKa = −log Ka = {numero_it(pka)}.'],
-            forma(i),
-        )
-
-    # 7. grado di dissociazione
-    for i, (c, h) in enumerate(b.campione([(0.1, 0.001), (0.1, 0.01), (0.1, 0.002), (0.2, 0.002),
-                                            (0.5, 0.005), (0.01, 0.001), (0.1, 0.0001), (1, 0.01),
-                                            (0.05, 0.001), (0.2, 0.01), (0.1, 0.005), (0.02, 0.002)], 12)):
-        alfa = round(h / c * 100, 2)
-        arg.quantita(
-            f'Una soluzione {numero_it(c)} M di un acido debole ha [H⁺] = {numero_it(h)} mol/L. Qual è il grado di dissociazione percentuale?',
+            f"Un acido debole ha Ka = {numero_it(mantissa)}×10⁻{esponente} e viene sciolto in acqua fino a {numero_it(c)} mol/L. Quale percentuale delle molecole è dissociata? (usa [H⁺] = √(Ka·C))",
             alfa, '%',
-            [round(alfa * 2, 2), round(alfa / 2, 2), round(c / h, 2), round(100 - alfa, 2)],
-            f'Il grado di dissociazione è il rapporto fra molecole dissociate e iniziali: {numero_it(h)} : {numero_it(c)} · 100 = {numero_it(alfa)}%.',
-            ['α = [H⁺] / C per un acido debole monoprotico.', f'α = {numero_it(h)} : {numero_it(c)} = {numero_it(round(h / c, 4))}.', f'In percentuale: {numero_it(alfa)}%.'],
+            [round(math.sqrt(ka * c) * 100, 2), round(alfa * 2, 2), round(alfa / 2, 2), round(100 - alfa, 2)],
+            f"[H⁺] = √({numero_it(mantissa)}×10⁻{esponente} · {numero_it(c)}) = {numero_it(round(math.sqrt(ka * c), 6))} mol/L; il grado di dissociazione è {numero_it(round(math.sqrt(ka / c), 6))}, cioè {numero_it(alfa)}%.",
+            ['α = [H⁺]/C, con [H⁺] = √(Ka·C) per un acido debole.', f"[H⁺] = {numero_it(round(math.sqrt(ka * c), 6))} mol/L.", f"α = {numero_it(round(math.sqrt(ka / c), 6))} = {numero_it(alfa)}%."],
             forma(i),
         )
-
+    # 6. prodotto di solubilità da una solubilità misurata
+    sali = [
+        ("cloruro di argento AgCl", "AgCl"), ("bromuro di argento AgBr", "AgBr"),
+        ("ioduro di argento AgI", "AgI"), ("solfato di bario BaSO₄", "BaSO₄"),
+        ("carbonato di calcio CaCO₃", "CaCO₃"), ("solfuro di rame CuS", "CuS"),
+        ("solfuro di zinco ZnS", "ZnS"), ("solfuro di ferro FeS", "FeS"),
+        ("solfato di calcio CaSO₄", "CaSO₄"), ("solfato di stronzio SrSO₄", "SrSO₄"),
+        ("solfuro di mercurio HgS", "HgS"), ("solfuro di nichel NiS", "NiS"),
+    ]
+    for i, (nome, formula) in enumerate(b.campione(sali, 12)):
+        s = [0.1, 0.05, 0.02, 0.01][i % 4]
+        kps = round(s * s, 6)
+        arg.quantita(
+            f"In una soluzione satura di {nome} la solubilità è {numero_it(s)} mol/L. Ogni formula libera uno ione positivo e uno negativo. Quanto vale il prodotto di solubilità?",
+            kps, '',
+            [round(2 * s, 4), round(s / 2, 4), round(4 * s * s, 6), round(s, 4)],
+            f"All\'equilibrio {formula}(s) ⇌ ione⁺ + ione⁻, quindi [ione⁺] = [ione⁻] = {numero_it(s)} mol/L e Kps = {numero_it(s)}² = {numero_it(kps)}.",
+            ['Con due ioni in rapporto 1 : 1 il Kps è il quadrato della solubilità.', f"[ione⁺] = [ione⁻] = {numero_it(s)} mol/L.", f"Kps = {numero_it(s)}² = {numero_it(kps)}."],
+            forma(i),
+        )
+    # 7. pH di un acido debole dopo diluizione
+    casi = [(ph, f) for ph in (2.0, 2.5, 3.0, 3.5, 4.0, 4.5) for f in (10, 100)]
+    for i, (ph, f) in enumerate(b.campione(casi, 12)):
+        ph_nuovo = round(ph + math.log10(f) / 2, 2)
+        arg.quantita(
+            f"Una soluzione di un acido debole poco dissociato ha pH {numero_it(ph)}. Viene diluita {numero_it(f)} volte con acqua. Quale pH si misura?",
+            ph_nuovo, '',
+            [round(ph + math.log10(f), 2), round(ph, 2), round(ph + f / 10, 2), round(ph - math.log10(f), 2)],
+            f"Per un acido debole [H⁺] ∝ 1/√V: diluendo {numero_it(f)} volte, [H⁺] si divide per √{numero_it(f)} e il pH cresce di metà del logaritmo, cioè di {numero_it(round(math.log10(f) / 2, 2))}: pH = {numero_it(ph)} + {numero_it(round(math.log10(f) / 2, 2))} = {numero_it(ph_nuovo)}.",
+            ['Diluendo un acido debole il pH cresce di meno che per un acido forte.', f"[H⁺] si divide per √{numero_it(f)}, cioè per {numero_it(round(math.sqrt(f), 2))}.", f"pH = {numero_it(ph)} + {numero_it(round(math.log10(f) / 2, 2))} = {numero_it(ph_nuovo)}."],
+            forma(i),
+        )
     # 8. velocità di reazione
     velocita = [
         ('La velocità di una reazione chimica aumenta se:', 'La temperatura cresce', ['La temperatura scende', 'Si aggiunge acqua', 'Si raffredda il recipiente'], 'Più energia cinetica significa più urti efficaci fra le particelle.'),

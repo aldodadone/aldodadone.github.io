@@ -57,32 +57,46 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. moli da massa e massa molare
+    # 1. moli di atomi di un elemento contenute in un composto
     coppie = [(formula, m, n) for formula, m, nome, _ in SOSTANZE
               for n in (0.1, 0.2, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 5)]
-    for i, (formula, m, n) in enumerate(b.campione(coppie, 20)):
-        massa = round(n * m, 2)
+    COMPOSTI_ATOMI = [
+        ("H₂O", 18, "H", 2), ("CO₂", 44, "O", 2), ("C₆H₁₂O₆", 180, "O", 6),
+        ("NH₃", 17, "H", 3), ("H₂SO₄", 98, "O", 4), ("CaCO₃", 100, "O", 3),
+        ("CH₄", 16, "H", 4), ("C₂H₅OH", 46, "H", 6), ("NaHCO₃", 84, "O", 3),
+        ("KNO₃", 101, "O", 3), ("Fe₂O₃", 160, "Fe", 2), ("Al₂(SO₄)₃", 342, "O", 12),
+    ]
+    quantita = [(formula, m, elemento, atomi, k) for formula, m, elemento, atomi in COMPOSTI_ATOMI
+                for k in (0.5, 1, 2, 3)]
+    for i, (formula, m, elemento, atomi, k) in enumerate(b.campione(quantita, 20)):
+        massa = round(k * m, 2)
+        moli = round(k * atomi, 2)
         arg.quantita(
-            f'Quante moli ci sono in {numero_it(massa)} g di {formula} (massa molare {numero_it(m)} g/mol)?',
-            n, 'mol',
-            [round(n * 2, 2), round(n / 2, 2), round(massa / 1000, 3), round(n * 10, 2)],
-            f'Il numero di moli è la massa divisa per la massa molare: n = {numero_it(massa)} : {numero_it(m)} = {numero_it(n)} mol.',
-            ['n = m / M.', f'n = {numero_it(massa)} g : {numero_it(m)} g/mol.', f'n = {numero_it(n)} mol.'],
+            f"Quante moli di atomi di {elemento} ci sono in {numero_it(massa)} g di {formula} (massa molare {numero_it(m)} g/mol)?",
+            moli, 'mol',
+            [round(k, 2), float(atomi), round(massa / m, 2), round(massa / m * atomi * 2, 2)],
+            f"Le moli di {formula} sono {numero_it(massa)} : {numero_it(m)} = {numero_it(round(k, 2))}. Ogni mole ne contiene {numero_it(atomi)} atomi di {elemento}, quindi {numero_it(round(k, 2))} · {numero_it(atomi)} = {numero_it(moli)} mol di atomi.",
+            ['Prima si calcolano le moli del composto, poi si contano gli atomi dell\'elemento.', f"{numero_it(massa)} : {numero_it(m)} = {numero_it(round(k, 2))} mol di {formula}.", f"{numero_it(round(k, 2))} · {numero_it(atomi)} = {numero_it(moli)} mol di atomi di {elemento}."],
             forma(i),
         )
-
-    # 2. massa da moli e massa molare
-    for i, (formula, m, n) in enumerate(b.campione(coppie, 20)):
-        massa = round(n * m, 2)
+    # 2. massa di soluto per preparare una soluzione a molarità nota
+    sostanze_molari = [
+        ("cloruro di sodio NaCl", 58.5), ("idrossido di sodio NaOH", 40), ("nitrato di potassio KNO₃", 101),
+        ("solfato di rame CuSO₄", 160), ("glucosio C₆H₁₂O₆", 180), ("cloruro di calcio CaCl₂", 111),
+        ("carbonato di sodio Na₂CO₃", 106), ("permanganato di potassio KMnO₄", 158),
+    ]
+    soluzioni = [(sostanza, mm, v, c) for sostanza, mm in sostanze_molari
+                 for v in (0.25, 0.5, 1, 2) for c in (0.1, 0.5, 1, 2)]
+    for i, (sostanza, mm, v, c) in enumerate(b.campione(soluzioni, 20)):
+        massa = round(c * v * mm, 2)
         arg.quantita(
-            f'Quanti grammi pesano {numero_it(n)} mol di {formula} (massa molare {numero_it(m)} g/mol)?',
+            f"Quanti grammi di {sostanza} (massa molare {numero_it(mm)} g/mol) servono per preparare {numero_it(v)} L di soluzione {numero_it(c)} mol/L?",
             massa, 'g',
-            [round(massa / 2, 2), round(massa * 2, 2), round(n + m, 2), round(massa / 10, 2)],
-            f'La massa è il numero di moli per la massa molare: m = n · M = {numero_it(n)} · {numero_it(m)} = {numero_it(massa)} g.',
-            ['m = n · M.', f'm = {numero_it(n)} mol · {numero_it(m)} g/mol.', f'm = {numero_it(massa)} g.'],
+            [round(c * v, 2), round(mm * v, 2), round(c * mm, 2), round(massa / 2, 2)],
+            f"Servono {numero_it(c)} · {numero_it(v)} = {numero_it(round(c * v, 2))} mol di soluto; moltiplicando per la massa molare: {numero_it(round(c * v, 2))} · {numero_it(mm)} = {numero_it(massa)} g.",
+            ['Prima si trovano le moli con n = M · V, poi la massa con m = n · M.', f"n = {numero_it(c)} · {numero_it(v)} = {numero_it(round(c * v, 2))} mol.", f"m = {numero_it(round(c * v, 2))} · {numero_it(mm)} = {numero_it(massa)} g."],
             forma(i),
         )
-
     # 3. massa molare dalla formula
     for i, (formula, m, nome, composizione) in enumerate(b.campione(SOSTANZE, 20)):
         arg.quantita(
@@ -106,18 +120,18 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. moli da numero di molecole
-    for i, (formula, m, n) in enumerate(b.campione(coppie, 14)):
-        molecole = round(n * 6.02, 2)
+    # 5. molecole contenute in una massa nota
+    for i, (formula, m, elemento, atomi, k) in enumerate(b.campione(quantita, 14)):
+        massa = round(k * m, 2)
+        molecole = round(k * 6.02, 2)
         arg.quantita(
-            f'Quante moli sono {numero_it(molecole)}×10²³ molecole di {formula}? (numero di Avogadro = 6,02×10²³)',
-            n, 'mol',
-            [round(n * 2, 2), round(n / 2, 2), round(molecole, 2), round(n * 10, 2)],
-            f'Si divide il numero di particelle per il numero di Avogadro: {numero_it(molecole)} : 6,02 = {numero_it(n)} mol.',
-            ['n = numero di particelle / 6,02×10²³.', f'n = {numero_it(molecole)} : 6,02.', f'n = {numero_it(n)} mol.'],
+            f"Quante molecole ci sono in {numero_it(massa)} g di {formula} (massa molare {numero_it(m)} g/mol)? Indica il risultato in unità di 10²³.",
+            molecole, '×10²³',
+            [round(k * 2, 2), round(k * 6.02 * 2, 2), round(massa, 2), round(k * atomi * 6.02, 2)],
+            f"Le moli sono {numero_it(massa)} : {numero_it(m)} = {numero_it(round(k, 2))}; una mole contiene 6,02×10²³ molecole, quindi {numero_it(round(k, 2))} · 6,02 = {numero_it(molecole)}×10²³.",
+            ['Prima si converte la massa in moli.', f"n = {numero_it(massa)} : {numero_it(m)} = {numero_it(round(k, 2))} mol.", f"{numero_it(round(k, 2))} · 6,02×10²³ = {numero_it(molecole)}×10²³ molecole."],
             forma(i),
         )
-
     # 6. rapporti stechiometrici
     for i, (equazione, coeff) in enumerate(b.campione(REAZIONI, 20)):
         specie = list(coeff)
@@ -262,28 +276,30 @@ def aggiungi(b):
             ['Conta gli atomi di ogni elemento a sinistra e a destra.', 'I coefficienti moltiplicano tutti gli atomi della specie.', 'Il numero di atomi non cambia in una reazione chimica.'],
         )
 
-    # 10. volume molare dei gas
-    for i, n in enumerate(b.campione([0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 0.2, 2.5], 10)):
-        litri = round(n * 22.4, 2)
+    # 10. volume molare applicato a miscele e masse
+    for i, litri in enumerate(b.campione([4.48, 5.6, 11.2, 22.4, 33.6, 44.8, 2.24, 67.2, 8.96, 112], 10)):
+        molecole = round(litri / 22.4 * 6.02, 2)
         arg.quantita(
-            f'Quanti litri occupano {numero_it(n)} mol di un gas in condizioni standard (una mole occupa 22,4 L)?',
-            litri, 'L',
-            [round(litri / 2, 2), round(litri * 2, 2), round(n + 22.4, 2), round(litri / 10, 2)],
-            f'Una mole di gas occupa 22,4 L a 0 °C e 1 atm: {numero_it(n)} · 22,4 = {numero_it(litri)} L.',
-            ['In condizioni standard il volume molare è 22,4 L/mol.', f'V = {numero_it(n)} · 22,4.', f'V = {numero_it(litri)} L.'],
+            f"Quante molecole contiene un recipiente da {numero_it(litri)} L riempito di gas in condizioni standard? Indica il risultato in unità di 10²³ (volume molare 22,4 L/mol, NA = 6,02×10²³).",
+            molecole, '×10²³',
+            [round(litri, 2), round(litri / 22.4, 3), round(litri * 22.4, 2), round(molecole / 2, 2)],
+            f"Le moli sono {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 3))}; moltiplicando per 6,02×10²³ si ottengono {numero_it(molecole)}×10²³ molecole.",
+            ['In condizioni standard una mole occupa 22,4 L.', f"n = {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 3))} mol.", f"{numero_it(round(litri / 22.4, 3))} · 6,02×10²³ = {numero_it(molecole)}×10²³."],
             forma(i),
         )
-    for i, litri in enumerate(b.campione([11.2, 22.4, 44.8, 67.2, 5.6, 112, 2.8, 89.6], 8)):
-        n = round(litri / 22.4, 2)
+    gas = [("ossigeno O₂", 32), ("azoto N₂", 28), ("anidride carbonica CO₂", 44), ("metano CH₄", 16),
+           ("elio He", 4), ("ammoniaca NH₃", 17), ("anidride solforosa SO₂", 64), ("cloro Cl₂", 71)]
+    volumi = [2.24, 5.6, 11.2, 22.4, 33.6, 44.8, 1.12, 67.2]
+    for i, ((nome, mm), litri) in enumerate(zip(gas, volumi)):
+        massa = round(litri / 22.4 * mm, 2)
         arg.quantita(
-            f'Quante moli sono {numero_it(litri)} L di un gas in condizioni standard (volume molare 22,4 L/mol)?',
-            n, 'mol',
-            [round(n * 2, 2), round(n / 2, 2), round(litri, 2), round(n * 10, 2)],
-            f'n = V : V_m = {numero_it(litri)} : 22,4 = {numero_it(n)} mol.',
-            ['In condizioni standard una mole occupa 22,4 L.', f'n = {numero_it(litri)} : 22,4.', f'n = {numero_it(n)} mol.'],
+            f"Quanto pesano {numero_it(litri)} L di {nome} in condizioni standard? (volume molare 22,4 L/mol, massa molare {numero_it(mm)} g/mol)",
+            massa, 'g',
+            [round(litri, 2), round(mm, 2), round(litri / 22.4, 3), round(massa * 2, 2)],
+            f"Le moli sono {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 3))}; moltiplicando per la massa molare: {numero_it(round(litri / 22.4, 3))} · {numero_it(mm)} = {numero_it(massa)} g.",
+            ['Dal volume si passa alle moli, poi alla massa.', f"n = {numero_it(litri)} : 22,4 = {numero_it(round(litri / 22.4, 3))} mol.", f"m = {numero_it(round(litri / 22.4, 3))} · {numero_it(mm)} = {numero_it(massa)} g."],
             forma(i),
         )
-
     # 11. resa percentuale
     rese = [(20, 16), (50, 40), (100, 85), (80, 72), (25, 20), (60, 45), (150, 120), (40, 32),
             (10, 8.5), (200, 170), (75, 60), (120, 96)]
