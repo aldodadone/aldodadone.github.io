@@ -41,15 +41,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 3. moto uniforme: v = s / t
-    for i, (v, t) in enumerate(b.campione([(v, t) for v in (3, 5, 6, 9, 10, 12, 15, 18, 20, 24, 25, 30) for t in (2, 3, 4, 5, 6, 8, 10, 12, 15, 20)], 20)):
-        s = v * t
+    # 3. frenata uniforme: tempo di arresto
+    for i, (kmh, metri) in enumerate(b.campione([
+        (90, 50), (72, 40), (108, 60), (54, 30), (36, 25), (126, 70), (90, 75),
+        (72, 60), (108, 90), (54, 45), (36, 20), (126, 105), (90, 100), (72, 30),
+        (108, 45), (54, 20), (36, 15), (126, 50), (90, 40), (72, 50),
+    ], 20)):
+        v = round(kmh / 3.6, 2)
+        t = round(2 * metri / v, 2)
         arg.quantita(
-            f"Un corridore percorre {numero_it(s)} m in {numero_it(t)} s. Qual è la sua velocità media?",
-            v, 'm/s',
-            [s * t, round(s / (t * 2), 2), round(t / s, 3), round(v / 2, 2)],
-            f"v = s / t = {numero_it(s)} : {numero_it(t)} = {numero_it(v)} m/s.",
-            ['La velocità media è spazio diviso tempo.', f'v = {numero_it(s)} : {numero_it(t)}.', f'v = {numero_it(v)} m/s.'],
+            f"Un'auto che viaggia a {numero_it(kmh)} km/h frena con decelerazione costante e si ferma in {numero_it(metri)} m. Quanto tempo impiega a fermarsi?",
+            t, 's',
+            [round(metri / v, 2), round(v / metri, 3), round(2 * metri / kmh, 3), round(metri / kmh, 3)],
+            f"{numero_it(kmh)} km/h = {numero_it(v)} m/s. In frenata uniforme la velocità media è metà di quella iniziale: t = s : (v/2) = 2 · {numero_it(metri)} : {numero_it(v)} ≈ {numero_it(t)} s.",
+            ['Prima porta la velocità in m/s: si divide per 3,6.', f'v = {numero_it(v)} m/s, quindi la velocità media in frenata è {numero_it(round(v / 2, 2))} m/s.', f't = {numero_it(metri)} : {numero_it(round(v / 2, 2))} ≈ {numero_it(t)} s.'],
             forma(i),
         )
 
@@ -65,15 +70,19 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. v = v0 + a t
-    for i, (v0, a, t) in enumerate(b.campione([(v0, a, t) for v0 in (0, 5, 10, 15, 20, 25) for a in (2, 3, 4, 5, 6) for t in (2, 3, 4, 5, 6, 8)], 20)):
-        v = v0 + a * t
+    # 5. decollo: tempo per raggiungere la velocità di stacco
+    for i, (a, v) in enumerate(b.campione([
+        (2.5, 75), (3, 72), (2, 60), (4, 80), (2.5, 50), (1.5, 60), (5, 75), (3, 90),
+        (4, 60), (2, 90), (1.5, 45), (5, 100), (2, 80), (3, 60), (4, 100), (2.5, 100),
+        (1.5, 90), (5, 60), (2, 70), (3, 75),
+    ], 20)):
+        t = round(v / a, 2)
         arg.quantita(
-            f"Un corpo parte a {v0} m/s e accelera di {a} m/s² per {numero_it(t)} s. Che velocità raggiunge?",
-            v, 'm/s',
-            [a * t, v0 * t, round(v / 2, 2), v0 + a],
-            f"v = v₀ + a t = {v0} + {a} · {numero_it(t)} = {numero_it(v)} m/s.",
-            ['Nel moto uniformemente accelerato v = v₀ + a · t.', f'v = {v0} + {a} · {numero_it(t)}.', f'v = {numero_it(v)} m/s.'],
+            f"Un aereo parte da fermo con accelerazione costante di {numero_it(a)} m/s² e deve raggiungere {numero_it(v)} m/s per staccarsi. Quanto tempo resta a terra?",
+            t, 's',
+            [round(v * a, 1), round(a / v, 3), round(2 * v / a, 2), round(v / (2 * a), 2)],
+            f"Partendo da fermo vale v = a t, quindi t = v : a = {numero_it(v)} : {numero_it(a)} = {numero_it(t)} s.",
+            ['Con v₀ = 0 la velocità cresce come v = a · t.', f't = {numero_it(v)} : {numero_it(a)}.', f't = {numero_it(t)} s.'],
             forma(i),
         )
 
@@ -90,7 +99,7 @@ def aggiungi(b):
         )
 
     # 7. v² = v0² + 2 a s
-    for i, (v0, a, s) in enumerate(b.campione([(10, 5, 30), (5, 3, 25), (10, 1, 150), (15, 5, 25), (20, 10, 10), (0, 8, 25), (12, 4, 40), (10, 2, 75), (25, 5, 25), (5, 8, 15), (30, 5, 30), (8, 6, 20)], 20)):
+    for i, (v0, a, s) in enumerate(b.campione([(10, 5, 30), (5, 3, 25), (10, 1, 150), (15, 5, 25), (20, 10, 10), (0, 8, 25), (12, 4, 40), (10, 2, 75), (25, 5, 25), (5, 8, 15), (30, 5, 30)], 11)):
         v = round(math.sqrt(v0 * v0 + 2 * a * s), 2)
         arg.quantita(
             f"Un corpo passa da {v0} m/s a una velocità v con accelerazione {a} m/s² su {numero_it(s)} m. Quanto vale v?",
@@ -112,15 +121,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 9. caduta libera: velocità
-    for i, h in enumerate(b.campione([5, 10, 20, 45, 80, 125, 11, 16, 30, 60, 7.5, 90], 20)):
-        v = round(math.sqrt(2 * 9.8 * h), 2)
+    # 9. caduta libera: altezza dalla velocità d'impatto
+    for i, v in enumerate(b.campione([10, 14, 20, 24.5, 30, 7, 12, 16, 18, 22, 28, 35], 20)):
+        h = round(v * v / (2 * 9.8), 1)
         arg.quantita(
-            f"Un corpo cade da {numero_it(h)} m partendo da fermo, senza attrito (g = 9,8 m/s²). Con che velocità arriva a terra?",
-            v, 'm/s',
-            [round(h * 9.8, 2), round(math.sqrt(9.8 * h), 2), round(v * 2, 2), round(v / 2, 2)],
-            f"v = √(2 g h) = √(19,6 · {numero_it(h)}) ≈ {numero_it(v)} m/s.",
-            ['Tutta l\'energia potenziale diventa cinetica: ½ m v² = m g h.', 'v = √(2 g h).', f'v = √(2 · 9,8 · {numero_it(h)}) ≈ {numero_it(v)} m/s.'],
+            f"Un sasso arriva al suolo a {numero_it(v)} m/s, partendo da fermo (g = 9,8 m/s²). Da che altezza è caduto?",
+            h, 'm',
+            [round(v / 9.8, 2), round(v * v / 9.8, 1), round(v * 9.8, 1), round(v * v / (4 * 9.8), 1)],
+            f"Da v² = 2 g h ricavo h = v² : (2g) = {numero_it(v * v)} : 19,6 ≈ {numero_it(h)} m.",
+            ['Nella caduta libera v² = 2 g h.', f'h = {numero_it(v * v)} : 19,6.', f'h ≈ {numero_it(h)} m.'],
             forma(i),
         )
 

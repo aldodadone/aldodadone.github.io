@@ -17,14 +17,20 @@ def aggiungi(b):
     def forma(i):
         return 'scelta' if i < 13 else 'completamento'
 
-    # 1. legge della riflessione
-    for i, incidenza in enumerate(b.campione([10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70], 20)):
+    # 1. immagine in uno specchio piano
+    for i, (distanza, spostamento) in enumerate(b.campione([
+        (2.4, 0.4), (1.8, 0.3), (3.0, 0.5), (2.0, 0.2), (1.5, 0.5), (4.0, 1.0),
+        (2.5, 0.5), (3.2, 0.8), (1.2, 0.2), (5.0, 1.5), (2.8, 0.6), (1.6, 0.4),
+        (3.5, 0.5),
+    ], 13)):
+        vicino = round(distanza - spostamento, 2)
+        distanza_immagine = round(2 * vicino, 2)
         arg.quantita(
-            f"Un raggio di luce colpisce uno specchio piano con un angolo di incidenza di {numero_it(incidenza)}°. Quanto vale l'angolo di riflessione?",
-            incidenza, '°',
-            [90 - incidenza, incidenza * 2, round(incidenza / 2, 1), 180 - incidenza],
-            f"La legge della riflessione dice che l'angolo di riflessione è uguale a quello di incidenza: {numero_it(incidenza)}°.",
-            ['Gli angoli si misurano rispetto alla perpendicolare allo specchio, la normale.', 'Per la legge della riflessione i = r.', f'Anche il raggio riflesso esce a {numero_it(incidenza)}°.'],
+            f"Ti trovi a {numero_it(distanza)} m da uno specchio piano e ti avvicini di {numero_it(spostamento)} m. Quanto vale ora la distanza fra te e la tua immagine?",
+            distanza_immagine, 'm',
+            [vicino, round(2 * distanza, 2), round(distanza, 2), round(2 * distanza - spostamento, 2)],
+            f"L'immagine è simmetrica, alla stessa distanza dietro lo specchio: ora sei a {numero_it(vicino)} m, quindi la distanza vale il doppio, {numero_it(distanza_immagine)} m.",
+            ['Nello specchio piano l\'immagine sta alla stessa distanza dietro lo specchio.', f'Nuova distanza dallo specchio: {numero_it(distanza)} − {numero_it(spostamento)} = {numero_it(vicino)} m.', f'Distanza dall\'immagine: 2 · {numero_it(vicino)} = {numero_it(distanza_immagine)} m.'],
             forma(i),
         )
 
@@ -61,27 +67,33 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. angolo limite acqua-aria
-    for i, (n1, n2) in enumerate(b.campione([(1.33, 1.0), (1.5, 1.0), (1.33, 1.0), (1.5, 1.0), (1.33, 1.0)], 20)):
-        angolo = round(math.degrees(math.asin(n2 / n1)), 1)
-        nome = {1.33: 'acqua', 1.5: 'vetro'}[n1]
+    # 5. angolo limite in una fibra ottica
+    for i, (nucleo, guaina) in enumerate(b.campione([
+        (1.50, 1.45), (1.52, 1.48), (1.48, 1.46), (1.50, 1.40), (1.60, 1.50),
+    ], 5)):
+        angolo = round(math.degrees(math.asin(guaina / nucleo)), 1)
         arg.quantita(
-            f"Qual è l'angolo limite per la riflessione totale dal {nome} all'aria (n = {numero_it(n1)})?",
+            f"Una fibra ottica ha il nucleo con indice di rifrazione {numero_it(nucleo)} e la guaina con indice {numero_it(guaina)}. Quanto vale l'angolo limite per la riflessione totale, misurato rispetto alla normale?",
             angolo, '°',
-            [round(90 - angolo, 1), round(angolo * 2, 1), round(math.degrees(math.asin(min(n1 / n2, 1))) if n1 < n2 else 90, 1), round(angolo / 2, 1)],
-            f"sin θ = n₂ / n₁ = 1,00 : {numero_it(n1)} = {numero_it(round(n2 / n1, 2))}, quindi θ ≈ {numero_it(angolo)}°.",
-            ['L\'angolo limite si ha quando il raggio rifratto esce radente alla superficie.', f'sin θ = 1,00 : {numero_it(n1)}.', f'θ ≈ {numero_it(angolo)}°.'],
+            [round(90 - angolo, 1), round(angolo * 2, 1), round(angolo / 2, 1), round(90 - angolo / 2, 1)],
+            f"sin θ = n₂ : n₁ = {numero_it(guaina)} : {numero_it(nucleo)} = {numero_it(round(guaina / nucleo, 3))}, quindi θ ≈ {numero_it(angolo)}°.",
+            ['L\'angolo limite si ha quando il raggio rifratto sfiora la superficie di separazione.', f'sin θ = {numero_it(guaina)} : {numero_it(nucleo)}.', f'θ ≈ {numero_it(angolo)}°.'],
             forma(i),
         )
 
-    # 6. specchio sferico
-    for i, raggio in enumerate(b.campione([10, 20, 30, 40, 50, 60, 80, 100], 20)):
+    # 6. distanza focale dall'ingrandimento
+    for i, (p, ingrandimento) in enumerate(b.campione([
+        (30, 0.5), (20, 1.0), (25, 0.25), (40, 0.5), (15, 2.0), (50, 0.25),
+        (18, 0.5), (24, 1.0),
+    ], 8)):
+        q = round(p * ingrandimento, 2)
+        focale = round(p * q / (p + q), 2)
         arg.quantita(
-            f"Uno specchio concavo ha un raggio di curvatura di {numero_it(raggio)} cm. Quanto vale la sua distanza focale?",
-            raggio / 2, 'cm',
-            [raggio * 2, raggio, round(raggio / 4, 1), round(raggio / 2 * 2, 1)],
-            f"Per uno specchio sferico f = R / 2 = {numero_it(raggio)} : 2 = {numero_it(raggio / 2)} cm.",
-            ['Il fuoco sta a metà strada fra il vertice e il centro di curvatura.', 'f = R / 2.', f'f = {numero_it(raggio)} : 2 = {numero_it(raggio / 2)} cm.'],
+            f"Una lente convergente forma di un oggetto posto a {numero_it(p)} cm un'immagine con ingrandimento {numero_it(ingrandimento)}. Quanto vale la sua distanza focale?",
+            focale, 'cm',
+            [q, round(p + q, 2), round(focale * 2, 2), round(2 * p, 2)],
+            f"Da G = q / p si ha q = G · p = {numero_it(q)} cm; poi 1/f = 1/p + 1/q dà f = p q : (p + q) = {numero_it(focale)} cm.",
+            ['L\'ingrandimento è G = q / p, quindi q = G · p.', f'q = {numero_it(ingrandimento)} · {numero_it(p)} = {numero_it(q)} cm.', f'f = {numero_it(p)} · {numero_it(q)} : {numero_it(round(p + q, 2))} = {numero_it(focale)} cm.'],
             forma(i),
         )
 
@@ -146,7 +158,7 @@ def aggiungi(b):
         )
 
     # 8. rifrazione dalla legge di Snell
-    for i, (n, incidenza) in enumerate(b.campione([(n, a) for n in (1.33, 1.5, 1.6, 1.7, 1.8, 2.4) for a in (20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70)], 30)):
+    for i, (n, incidenza) in enumerate(b.campione([(n, a) for n in (1.33, 1.5, 1.6, 1.7, 1.8, 2.4) for a in (20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70)], 25)):
         rifratto = round(math.degrees(math.asin(math.sin(math.radians(incidenza)) / n)), 1)
         nome = {1.33: 'acqua', 1.5: 'vetro', 1.6: 'vetro flint', 1.7: 'vetro denso', 1.8: 'zircone', 2.4: 'diamante'}[n]
         arg.quantita(
@@ -182,15 +194,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 11. potere diottrico
-    for i, focale in enumerate(b.campione([8, 10, 12.5, 16, 20, 25, 40, 50, 100, -10, -20, -25, -40, -50], 14)):
-        potere = round(100 / focale, 2)
+    # 11. due lenti sottili a contatto
+    for i, (p1, p2) in enumerate(b.campione([
+        (2.0, 1.5), (3.0, -1.0), (4.0, 2.0), (-2.0, -1.0), (1.5, 1.0), (5.0, -2.0),
+        (2.5, -1.5), (6.0, 2.0), (-3.0, -1.5), (1.0, 2.0), (3.0, 1.0), (-1.0, -2.5),
+        (1.5, 2.5), (4.0, -3.0),
+    ], 14)):
+        potenza = round(p1 + p2, 2)
+        focale = round(100 / potenza, 2)
         arg.quantita(
-            f"Una lente ha distanza focale {numero_it(focale)} cm. Quanto vale il suo potere diottrico?",
-            potere, 'diottrie',
-            [round(focale / 100, 2), round(100 / abs(focale), 2), round(potere * 2, 2), round(-potere, 2)],
-            f"P = 1 / f, con f in metri: f = {numero_it(focale)} cm = {numero_it(round(focale / 100, 3))} m, quindi P = {numero_it(potere)} diottrie.",
-            ['Il potere diottrico è l\'inverso della focale in metri.', f'f = {numero_it(round(focale / 100, 3))} m.', f'P = 1 : {numero_it(round(focale / 100, 3))} = {numero_it(potere)} diottrie.'],
+            f"Due lenti sottili a contatto hanno poteri di {numero_it(p1)} e {numero_it(p2)} diottrie. Quanto vale la distanza focale del sistema, in centimetri?",
+            focale, 'cm',
+            [round(100 / p1, 2), round(100 / p2, 2), round(100 / (p1 - p2), 2), round(focale * 2, 2)],
+            f"I poteri diottrici si sommano: P = {numero_it(p1)} + ({numero_it(p2)}) = {numero_it(potenza)} diottrie, quindi f = 1/P = {numero_it(round(1 / potenza, 3))} m = {numero_it(focale)} cm.",
+            ['Per lenti sottili a contatto i poteri diottrici si sommano.', f'P = {numero_it(potenza)} diottrie.', f'f = 100 : {numero_it(potenza)} = {numero_it(focale)} cm.'],
             forma(i),
         )
 

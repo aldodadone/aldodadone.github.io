@@ -41,15 +41,19 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 3. m = F / a
-    for i, (a, m) in enumerate(b.campione([(a, m) for a in (2, 3, 4, 5, 6, 8, 10) for m in (2, 3, 5, 6, 8, 10, 12, 15, 20)], 20)):
-        f = a * m
+    # 3. peso apparente in ascensore
+    for i, (m, a, verso) in enumerate(b.campione([
+        (m, a, verso) for m in (50, 60, 70, 80) for a in (1, 2, 3, 4) for verso in ('sale', 'scende')
+    ], 20)):
+        segno = 1 if verso == 'sale' else -1
+        segno_txt = '+' if segno == 1 else '−'
+        n = round(m * (9.8 + segno * a), 1)
         arg.quantita(
-            f"Una forza di {numero_it(f)} N imprime a un corpo un'accelerazione di {numero_it(a)} m/s². Quanto vale la sua massa?",
-            m, 'kg',
-            [f * a, round(f / (a * 2), 2), round(a / f, 3), round(m * 2, 2)],
-            f"m = F / a = {numero_it(f)} : {a} = {numero_it(m)} kg.",
-            ['La massa è la forza divisa per l\'accelerazione.', f'm = {numero_it(f)} : {a}.', f'm = {numero_it(m)} kg.'],
+            f"Un ascensore {verso} con accelerazione di {numero_it(a)} m/s². Una persona di {numero_it(m)} kg è su una bilancia: quanto segna la bilancia (g = 9,8 m/s²)?",
+            n, 'N',
+            [round(m * 9.8, 1), round(m * a, 1), round(m * (9.8 - segno * a), 1), round(m * (9.8 + segno * a) * 2, 1)],
+            f"La bilancia misura la forza normale del pavimento: N = m (g {segno_txt} a) = {numero_it(m)} · {numero_it(round(9.8 + segno * a, 1))} = {numero_it(n)} N.",
+            ['La bilancia non misura il peso vero, ma la forza normale del pavimento.', f'N = m · (g {segno_txt} a).', f'N = {numero_it(m)} · {numero_it(round(9.8 + segno * a, 1))} = {numero_it(n)} N.'],
             forma(i),
         )
 
@@ -65,15 +69,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. peso sulla Luna
-    for i, m in enumerate(b.campione([3, 5, 8, 10, 12, 15, 20, 24, 30, 40, 48, 50, 60, 72, 80, 90, 96, 100], 20)):
-        p = round(m * 1.6, 1)
+    # 5. accelerazione di gravità da peso e massa
+    for i, (m, g) in enumerate(b.campione([
+        (m, g) for m in (2, 3, 4, 5, 6, 8, 10, 12) for g in (1.6, 3.7, 8.9, 9.8, 24.8)
+    ], 20)):
+        peso = round(m * g, 1)
         arg.quantita(
-            f"Quanto pesa un corpo di {numero_it(m)} kg sulla Luna (g = 1,6 m/s²)?",
-            p, 'N',
-            [round(m * 9.8, 1), m, round(p * 2, 1), round(p / 2, 1)],
-            f"P = m g = {m} · 1,6 = {numero_it(p)} N, circa un sesto del peso terrestre.",
-            ['Sulla Luna cambia g, non la massa.', f'P = {m} · 1,6.', f'P = {numero_it(p)} N.'],
+            f"Su un pianeta un corpo di {numero_it(m)} kg pesa {numero_it(peso)} N. Quanto vale l'accelerazione di gravità su quel pianeta?",
+            g, 'm/s²',
+            [round(m / peso, 3), round(peso * m, 1), round(peso / (m * 2), 2), round(peso / m / 10, 3)],
+            f"Il peso è P = m g, quindi g = P : m = {numero_it(peso)} : {numero_it(m)} = {numero_it(g)} m/s².",
+            ['Il peso è P = m g, quindi g = P / m.', f'g = {numero_it(peso)} : {numero_it(m)}.', f'g = {numero_it(g)} m/s².'],
             forma(i),
         )
 
@@ -102,20 +108,22 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 8. forze opposte
-    for i, (f1, f2) in enumerate(b.campione([(f1, f2) for f1 in (8, 10, 12, 15, 18, 20, 25, 30, 40) for f2 in (3, 4, 5, 6, 7, 10, 12) if f1 > f2], 20)):
-        r = f1 - f2
+    # 8. forze opposte: risultante e accelerazione
+    for i, (m, f1, f2) in enumerate(b.campione([
+        (m, f1, f2) for m in (2, 3, 4, 5, 6, 8, 10) for f1, f2 in ((20, 8), (30, 10), (24, 6), (40, 15), (18, 4), (50, 20))
+    ], 20)):
+        a = round((f1 - f2) / m, 2)
         arg.quantita(
-            f"Su un corpo agiscono due forze opposte, una di {numero_it(f1)} N e una di {numero_it(f2)} N. Quanto vale la forza risultante?",
-            r, 'N',
-            [f1 + f2, f1 * f2, round((f1 + f2) / 2, 1), round(f2 / f1, 2)],
-            f"Forze opposte si sottraggono: {f1} − {f2} = {numero_it(r)} N, nel verso della forza più grande.",
-            ['Scegli un verso come positivo: quello della forza più grande.', f'Risultante = {f1} − {f2}.', f'R = {numero_it(r)} N.'],
+            f"Su un corpo di {numero_it(m)} kg agiscono due forze opposte di {numero_it(f1)} N e {numero_it(f2)} N. Qual è la sua accelerazione?",
+            a, 'm/s²',
+            [round((f1 + f2) / m, 2), round(f1 - f2, 1), round((f1 - f2) / (m * 2), 2), round(f1 / m, 2)],
+            f"La risultante è {numero_it(f1)} − {numero_it(f2)} = {numero_it(f1 - f2)} N, quindi a = R : m = {numero_it(f1 - f2)} : {numero_it(m)} = {numero_it(a)} m/s².",
+            ['Le forze opposte si sottraggono, non si sommano.', f'R = {numero_it(f1)} − {numero_it(f2)} = {numero_it(f1 - f2)} N.', f'a = {numero_it(f1 - f2)} : {numero_it(m)} = {numero_it(a)} m/s².'],
             forma(i),
         )
 
     # 9. forze perpendicolari
-    for i, (f1, f2) in enumerate(b.campione([(f1, f2) for f1 in (3, 4, 6, 8, 5, 12, 9, 15, 7, 20) for f2 in (4, 3, 8, 6, 12, 5, 12, 8, 24, 15)], 20)):
+    for i, (f1, f2) in enumerate(b.campione([(f1, f2) for f1 in (3, 4, 6, 8, 5, 12, 9, 15, 7, 20) for f2 in (4, 3, 8, 6, 12, 5, 12, 8, 24, 15)], 17)):
         r = round(math.sqrt(f1 * f1 + f2 * f2), 2)
         arg.quantita(
             f"Due forze di {numero_it(f1)} N e {numero_it(f2)} N sono perpendicolari fra loro. Quanto vale la loro risultante?",

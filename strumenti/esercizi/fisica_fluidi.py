@@ -1,6 +1,6 @@
 """Fluidi: 200 esercizi (13 a scelta + 7 a completamento per generatore)."""
 
-from comune import numero_it
+from comune import forme_numeriche, numero_it
 
 
 def aggiungi(b):
@@ -87,18 +87,24 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. Stevino con mercurio
-    for i, (densita, h) in enumerate(b.campione([(d, h) for d in (1000, 800, 920, 13600) for h in (0.1, 0.2, 0.5, 1, 1.5)], 20)):
-        p = round(densita * 9.8 * h, 0)
-        nome = {1000: 'acqua', 800: 'alcol', 920: 'olio', 13600: 'mercurio'}[densita]
+    # 7. barometro di mercurio
+    for i, p_kpa in enumerate(b.campione(range(10, 210, 10), 20)):
+        h_cm = round(p_kpa * 1000 / (13600 * 9.8) * 100, 1)
         arg.quantita(
-            f"Quanto vale la pressione sul fondo di un recipiente alto {numero_it(h)} m pieno di {nome} (ρ = {numero_it(densita)} kg/m³, g = 9,8 m/s²)?",
-            p, 'Pa',
-            [round(densita * h, 1), round(densita * 9.8, 1), round(p * 2, 0), round(p / 10, 1)],
-            f"p = ρ g h = {numero_it(densita)} · 9,8 · {numero_it(h)} = {numero_it(p)} Pa.",
-            ['La pressione sul fondo non dipende dalla forma del recipiente.', f'p = {numero_it(densita)} · 9,8 · {numero_it(h)}.', f'p = {numero_it(p)} Pa.'],
+            f"Un barometro a mercurio (ρ = 13 600 kg/m³) misura una pressione di {numero_it(p_kpa)} kPa. Quanto è alta la colonna di mercurio (g = 9,8 m/s²)? Rispondi in centimetri.",
+            h_cm, 'cm',
+            [round(p_kpa * 1000 / 13600 * 100, 1), round(p_kpa / (13600 * 9.8) * 100, 4), round(h_cm * 10, 1), round(h_cm / 10, 1)],
+            f"La pressione è p = ρ g h, quindi h = p : (ρ g) = {numero_it(p_kpa * 1000, 0)} : 133 280 ≈ {numero_it(h_cm)} cm.",
+            ['Da p = ρ g h ricavo l\'altezza: h = p / (ρ g).', f'p = {numero_it(p_kpa)} kPa = {numero_it(p_kpa * 1000, 0)} Pa.', f'h = {numero_it(p_kpa * 1000, 0)} : 133 280 ≈ {numero_it(h_cm)} cm.'],
             forma(i),
         )
+
+    arg.completamento(
+        "A quanti centimetri di mercurio corrisponde la pressione atmosferica standard di 101,3 kPa (ρ del mercurio = 13 600 kg/m³, g = 9,8 m/s²)?",
+        forme_numeriche(76, 'cm'),
+        "h = p : (ρ g) = 101 300 : 133 280 ≈ 0,76 m = 76 cm, cioè 760 mm di mercurio.",
+        ['h = p / (ρ g), con la pressione in pascal.', '101 300 : 133 280 ≈ 0,76 m.', 'In centimetri: 76 cm, cioè 760 mm Hg.'],
+    )
 
     # 8. pressione in atmosfere
     for i, p in enumerate(b.campione([101325, 202650, 50662, 10132, 1013250], 20)):
@@ -176,28 +182,35 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 11. legge di Stevino in kilopascal
-    for i, (densita, h) in enumerate(b.campione([(d, h) for d in (800, 900, 1000, 1030, 1360) for h in (0.5, 1, 2, 5)], 16)):
-        p = round(densita * 9.8 * h / 1000, 2)
-        nome = {800: 'alcol', 900: 'olio', 1000: 'acqua', 1030: 'acqua di mare', 1360: 'mercurio'}[densita]
+    # 11. forza dell'acqua su una superficie immersa
+    for i, (densita, profondita, area) in enumerate(b.campione([
+        (d, h, a) for d in (1000, 1030) for h in (5, 10, 20, 30) for a in (0.02, 0.05, 0.1)
+    ], 16)):
+        pressione = round(densita * 9.8 * profondita, 0)
+        forza = round(pressione * area, 0)
         arg.quantita(
-            f"Quanto vale la pressione idrostatica sul fondo di un recipiente con {numero_it(h)} m di {nome} (ρ = {numero_it(densita)} kg/m³, g = 9,8 m/s²)? Rispondi in kPa.",
-            p, 'kPa',
-            [round(densita * h / 1000, 2), round(9.8 * h, 2), round(p * 2, 2), round(p / 10, 3)],
-            f"p = ρ g h = {numero_it(densita)} · 9,8 · {numero_it(h)} = {numero_it(round(densita * 9.8 * h, 0), 0)} Pa = {numero_it(p)} kPa.",
-            ['p = ρ g h.', f'{numero_it(densita)} · 9,8 · {numero_it(h)} = {numero_it(round(densita * 9.8 * h, 0), 0)} Pa.', f'In kPa: {numero_it(p)} kPa.'],
+            f"Un oblò di {numero_it(area)} m² si trova a {numero_it(profondita)} m di profondità in un liquido di densità {numero_it(densita)} kg/m³. Quanto vale la forza che preme su di esso (g = 9,8 m/s²)?",
+            forza, 'N',
+            [pressione, round(densita * profondita * area, 1), round(forza / 2, 0), round(forza * 2, 0)],
+            f"Prima la pressione: p = ρ g h = {numero_it(densita)} · 9,8 · {numero_it(profondita)} = {numero_it(pressione, 0)} Pa. Poi F = p · A = {numero_it(pressione, 0)} · {numero_it(area)} = {numero_it(forza, 0)} N.",
+            ['La forza su una superficie è pressione per area.', f'p = ρ g h = {numero_it(pressione, 0)} Pa.', f'F = {numero_it(pressione, 0)} · {numero_it(area)} = {numero_it(forza, 0)} N.'],
             forma(i),
         )
 
-    # 12. densità da massa e volume
-    for i, (massa, volume) in enumerate(b.campione([(m, v) for m in (0.5, 1, 2, 5, 10) for v in (0.001, 0.002, 0.005, 0.01)], 16)):
-        densita = round(massa / volume, 1)
+    # 12. densità di un corpo che galleggia
+    for i, (frazione, densita_liquido) in enumerate(b.campione([
+        (0.88, 1030), (0.90, 1000), (0.92, 1000), (0.80, 1000), (0.75, 1030),
+        (0.60, 1000), (0.50, 900), (0.95, 1030), (0.85, 1260), (0.70, 800),
+        (0.65, 1030), (0.55, 900), (0.93, 1000), (0.45, 1260), (0.35, 900),
+        (0.25, 800),
+    ], 16)):
+        densita = round(frazione * densita_liquido, 0)
         arg.quantita(
-            f"Un corpo di massa {numero_it(massa)} kg occupa un volume di {numero_it(volume)} m³. Quanto vale la sua densità?",
+            f"Un corpo galleggia in un liquido di densità {numero_it(densita_liquido)} kg/m³ con il {numero_it(round(frazione * 100, 0), 0)}% del volume immerso. Quanto vale la sua densità?",
             densita, 'kg/m³',
-            [round(volume / massa, 6), round(massa * volume, 4), round(densita * 2, 1), round(densita / 10, 1)],
-            f"ρ = m / V = {numero_it(massa)} : {numero_it(volume)} = {numero_it(densita)} kg/m³.",
-            ['La densità è la massa per unità di volume: ρ = m / V.', f'ρ = {numero_it(massa)} : {numero_it(volume)}.', f'ρ = {numero_it(densita)} kg/m³.'],
+            [round(densita_liquido / frazione, 0), round(densita_liquido * (1 - frazione), 0), round(densita * 2, 0), round(densita / 2, 0)],
+            f"In equilibrio la spinta uguaglia il peso: ρ corpo · V = ρ liquido · V immerso, quindi ρ corpo = {numero_it(frazione)} · {numero_it(densita_liquido)} = {numero_it(densita, 0)} kg/m³.",
+            ['Galleggiando, il peso uguaglia la spinta sul volume immerso.', f'ρ corpo = frazione immersa · ρ liquido = {numero_it(frazione)} · {numero_it(densita_liquido)}.', f'ρ = {numero_it(densita, 0)} kg/m³.'],
             forma(i),
         )
 
@@ -237,15 +250,22 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 16. tempo di riempimento
-    for i, (volume, portata) in enumerate(b.campione([(v, q) for v in (10, 20, 50, 100, 200) for q in (0.5, 1, 2, 5)], 10)):
-        t = round(volume / portata, 1)
+    # 16. corpo immerso: accelerazione iniziale
+    for i, (m, litri) in enumerate(b.campione([
+        (2, 1.5), (3, 2), (4, 2.5), (5, 3), (1, 0.6), (6, 4), (8, 5),
+        (2.5, 1.8), (0.5, 0.3), (10, 6),
+    ], 10)):
+        volume = round(litri / 1000, 4)
+        peso = round(m * 9.8, 1)
+        spinta = round(1000 * volume * 9.8, 1)
+        risultante = round(peso - spinta, 1)
+        a = round(risultante / m, 2)
         arg.quantita(
-            f"Una pompa riempie un serbatoio di {numero_it(volume)} m³ con una portata di {numero_it(portata)} m³/s. Quanto tempo impiega?",
-            t, 's',
-            [round(portata / volume, 4), round(volume * portata, 1), round(t * 2, 1), round(t / 10, 2)],
-            f"Il tempo è il volume diviso la portata: t = V / Q = {numero_it(volume)} : {numero_it(portata)} = {numero_it(t)} s.",
-            ['La portata è il volume che passa in un secondo: Q = V / t.', f't = {numero_it(volume)} : {numero_it(portata)}.', f't = {numero_it(t)} s.'],
+            f"Un corpo di {numero_it(m)} kg e volume {numero_it(litri)} L è immerso completamente in acqua e lasciato andare. Quanto vale la sua accelerazione iniziale (g = 9,8 m/s²)?",
+            a, 'm/s²',
+            [9.8, round((spinta - peso) / m, 2), round(peso / m, 2), round(a * 2, 2)],
+            f"Peso {numero_it(peso)} N, spinta 1000 · {numero_it(volume)} · 9,8 = {numero_it(spinta)} N: la risultante è {numero_it(risultante)} N verso il basso, quindi a = {numero_it(risultante)} : {numero_it(m)} = {numero_it(a)} m/s².",
+            ['La risultante è il peso meno la spinta di Archimede.', f'P = {numero_it(peso)} N; S = {numero_it(spinta)} N.', f'a = ({numero_it(peso)} − {numero_it(spinta)}) : {numero_it(m)} = {numero_it(a)} m/s².'],
             forma(i),
         )
 

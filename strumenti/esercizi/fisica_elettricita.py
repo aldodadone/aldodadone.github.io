@@ -39,15 +39,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 3. R = V / I
-    for i, (v, corrente) in enumerate(b.campione([(v, c) for v in (3, 6, 9, 12, 15, 24, 30, 45, 60) for c in (0.5, 1, 1.5, 2, 2.5, 3, 4, 5)], 20)):
-        r = round(v / corrente, 2)
+    # 3. corrente assorbita da un utilizzatore
+    for i, (potenza, tensione) in enumerate(b.campione([
+        (1800, 230), (1000, 230), (60, 12), (2000, 230), (5, 5), (1200, 230),
+        (900, 220), (2500, 230), (40, 12), (1500, 230), (300, 24), (750, 220),
+        (100, 12), (3000, 230), (11, 11), (600, 230), (200, 24), (4500, 400),
+        (36, 12), (2400, 230),
+    ], 20)):
+        corrente = round(potenza / tensione, 2)
         arg.quantita(
-            f"Ai capi di una resistenza c'è una tensione di {numero_it(v)} V e la attraversa una corrente di {numero_it(corrente)} A. Quanto vale la resistenza?",
-            r, 'Ω',
-            [v * corrente, round(corrente / v, 3), round(r * 2, 2), round(r / 2, 2)],
-            f"R = V / I = {numero_it(v)} : {numero_it(corrente)} = {numero_it(r)} Ω.",
-            ['Dalla legge di Ohm V = R I ricavo R = V / I.', f'R = {numero_it(v)} : {numero_it(corrente)}.', f'R = {numero_it(r)} Ω.'],
+            f"Un utilizzatore assorbe {numero_it(potenza)} W quando è alimentato a {numero_it(tensione)} V. Quanta corrente lo attraversa?",
+            corrente, 'A',
+            [round(potenza * tensione, 1), round(tensione / potenza, 4), round(corrente / 2, 2), round(corrente * 2, 2)],
+            f"Da P = V · I ricavo I = P : V = {numero_it(potenza)} : {numero_it(tensione)} ≈ {numero_it(corrente)} A.",
+            ['La potenza è tensione per corrente: P = V · I.', f'I = {numero_it(potenza)} : {numero_it(tensione)}.', f'I ≈ {numero_it(corrente)} A.'],
             forma(i),
         )
 
@@ -87,20 +92,25 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. energia in kWh
-    for i, (p, ore) in enumerate(b.campione([(p, o) for p in (20, 40, 60, 100, 200, 500, 1000, 1500, 2000) for o in (0.5, 1, 2, 3, 4, 5)], 20)):
-        e = round(p * ore / 1000, 3)
+    # 7. resistenza di un utilizzatore dalla potenza
+    for i, (tensione, potenza) in enumerate(b.campione([
+        (230, 1500), (230, 2000), (230, 1000), (230, 800), (230, 2500), (220, 1200),
+        (220, 900), (220, 750), (24, 60), (12, 40), (230, 3000), (400, 4500),
+        (230, 600), (220, 2000), (24, 100), (12, 24), (230, 1800), (220, 500),
+        (400, 2000), (24, 36),
+    ], 20)):
+        r = round(tensione * tensione / potenza, 1)
         arg.quantita(
-            f"Un apparecchio da {numero_it(p)} W resta acceso per {numero_it(ore)} h. Quanta energia consuma in kWh?",
-            e, 'kWh',
-            [round(p * ore, 1), round(e * 1000, 0), round(e / 2, 3), round(p / 1000, 3)],
-            f"E = P · t = {numero_it(round(p / 1000, 3))} kW · {numero_it(ore)} h = {numero_it(e)} kWh.",
-            ['Il chilowattora è potenza in kilowatt per tempo in ore.', f'E = {numero_it(round(p / 1000, 3))} · {numero_it(ore)}.', f'E = {numero_it(e)} kWh.'],
+            f"Un utilizzatore da {numero_it(potenza)} W è alimentato a {numero_it(tensione)} V. Quanto vale la sua resistenza?",
+            r, 'Ω',
+            [round(potenza / tensione, 3), round(tensione / potenza, 4), round(r / 2, 1), round(r * 2, 1)],
+            f"Con P = V² / R si ricava R = V² : P = {numero_it(tensione)}² : {numero_it(potenza)} = {numero_it(round(tensione * tensione, 0), 0)} : {numero_it(potenza)} ≈ {numero_it(r)} Ω.",
+            ['Combinando P = V I con I = V / R si ottiene P = V² / R.', f'R = {numero_it(tensione)}² : {numero_it(potenza)}.', f'R ≈ {numero_it(r)} Ω.'],
             forma(i),
         )
 
     # 8. legge di Coulomb
-    for i, (q1, q2, r) in enumerate(b.campione([(q1, q2, r) for q1 in (1, 2, 3, 4, 5) for q2 in (1, 2, 3, 4, 5) for r in (0.1, 0.2, 0.3, 0.5)], 20)):
+    for i, (q1, q2, r) in enumerate(b.campione([(q1, q2, r) for q1 in (1, 2, 3, 4, 5) for q2 in (1, 2, 3, 4, 5) for r in (0.1, 0.2, 0.3, 0.5)], 19)):
         f = round(9.0e9 * q1 * 1e-6 * q2 * 1e-6 / (r * r), 2)
         arg.quantita(
             f"Due cariche di {numero_it(q1)} μC e {numero_it(q2)} μC distano {numero_it(r)} m. Quanto vale la forza di Coulomb fra loro?",

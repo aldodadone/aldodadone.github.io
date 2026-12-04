@@ -39,15 +39,28 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 3. calore specifico
-    for i, (m, q, delta) in enumerate(b.campione([(m, q, d) for m in (1, 2) for q in (8400, 16800, 9200, 4600, 20000) for d in (10, 20, 5)], 20)):
-        c = round(q / (m * delta), 0)
+    # 3. equilibrio termico fra un metallo e l'acqua
+    for i, (m_met, t_met, m_acqua, t_acqua, c_met, nome) in enumerate(b.campione([
+        (0.5, 90, 2, 20, 900, 'alluminio'), (0.3, 100, 1, 20, 450, 'ferro'),
+        (0.2, 200, 1.5, 25, 390, 'rame'), (0.4, 95, 2, 18, 900, 'alluminio'),
+        (0.5, 120, 1.5, 22, 130, 'piombo'), (0.25, 80, 1, 20, 840, 'vetro'),
+        (0.6, 150, 2, 25, 450, 'ferro'), (0.15, 180, 0.8, 20, 390, 'rame'),
+        (0.8, 90, 3, 20, 900, 'alluminio'), (0.35, 110, 1.2, 24, 130, 'piombo'),
+        (0.45, 130, 1.8, 21, 840, 'vetro'), (0.2, 160, 1, 19, 450, 'ferro'),
+        (0.3, 140, 1.5, 23, 390, 'rame'), (0.5, 100, 2.5, 20, 900, 'alluminio'),
+        (0.4, 170, 2, 22, 130, 'piombo'), (0.25, 150, 1.2, 20, 840, 'vetro'),
+        (0.6, 120, 2.4, 25, 450, 'ferro'), (0.18, 190, 0.9, 21, 390, 'rame'),
+        (0.7, 95, 2.2, 18, 900, 'alluminio'), (0.3, 115, 1, 26, 130, 'piombo'),
+    ], 20)):
+        capacita_met = m_met * c_met
+        capacita_acqua = m_acqua * 4186
+        t = round((capacita_met * t_met + capacita_acqua * t_acqua) / (capacita_met + capacita_acqua), 2)
         arg.quantita(
-            f"{numero_it(q)} J scaldano {numero_it(m)} kg di una sostanza di {numero_it(delta)} K. Quanto vale il calore specifico?",
-            c, 'J/(kg·K)',
-            [round(q / m, 0), round(c * 2, 0), round(c / 2, 0), round(m * delta / q, 5)],
-            f"c = Q / (m ΔT) = {numero_it(q)} : ({numero_it(m)} · {numero_it(delta)}) = {numero_it(c)} J/(kg·K).",
-            ['Da Q = m c ΔT ricavo c = Q / (m ΔT).', f'c = {numero_it(q)} : {numero_it(m * delta)}.', f'c = {numero_it(c)} J/(kg·K).'],
+            f"Immergi {numero_it(m_met)} kg di {nome} a {numero_it(t_met)} °C in {numero_it(m_acqua)} kg di acqua a {numero_it(t_acqua)} °C. Qual è la temperatura di equilibrio (c {nome} = {numero_it(c_met, 0)} J/(kg·K), c acqua = 4186 J/(kg·K))?",
+            t, '°C',
+            [round((t_met + t_acqua) / 2, 2), round((m_met * t_met + m_acqua * t_acqua) / (m_met + m_acqua), 2), round(t_met - t_acqua, 2), round(t * 2, 2)],
+            f"Il calore ceduto dal metallo scalda l'acqua: m₁ c₁ (T − t₁) + m₂ c₂ (T − t₂) = 0, da cui T = ({numero_it(round(capacita_met, 0), 0)} · {numero_it(t_met)} + {numero_it(round(capacita_acqua, 0), 0)} · {numero_it(t_acqua)}) : {numero_it(round(capacita_met + capacita_acqua, 0), 0)} ≈ {numero_it(t)} °C.",
+            ['Uguaglia il calore ceduto dal corpo caldo a quello assorbito dall\'acqua.', f'Capacità termica del {nome}: {numero_it(round(capacita_met, 0), 0)} J/K; dell\'acqua: {numero_it(round(capacita_acqua, 0), 0)} J/K.', f'T ≈ {numero_it(t)} °C, molto vicina alla temperatura iniziale dell\'acqua.'],
             forma(i),
         )
 
@@ -63,27 +76,39 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. calore latente di vaporizzazione
-    for i, m in enumerate(b.campione([0.2, 0.5, 1, 1.5, 2, 2.5, 3], 20)):
-        q = round(m * 2260, 0)
+    # 5. tempo per scaldare l'acqua con una potenza nota
+    for i, (m, delta, potenza) in enumerate(b.campione([
+        (1.5, 60, 800), (1, 40, 500), (2, 50, 1000), (0.5, 80, 750), (3, 30, 1200),
+        (1.2, 70, 900), (2.5, 45, 1500),
+    ], 7)):
+        q = round(m * 4186 * delta, 0)
+        secondi = round(q / potenza, 0)
+        minuti = round(secondi / 60, 1)
         arg.quantita(
-            f"Quanto calore serve per far evaporare {numero_it(m)} kg di acqua a 100 °C? Rispondi in kJ.",
-            q, 'kJ',
-            [round(m * 334, 0), round(q / 2, 0), round(q * 10, 0), round(m * 4186 / 1000, 0)],
-            f"Q = m λ_v = {numero_it(m)} · 2260 = {numero_it(q)} kJ: λ_v dell'acqua è circa 2260 kJ/kg.",
-            ['La vaporizzazione richiede più energia della fusione.', 'λ_v dell\'acqua ≈ 2260 kJ/kg.', f'Q = {numero_it(m)} · 2260 = {numero_it(q)} kJ.'],
+            f"Un fornelletto elettrico da {numero_it(potenza)} W scalda {numero_it(m)} kg di acqua di {numero_it(delta)} K, senza dispersioni. Quanto tempo impiega (c = 4186 J/(kg·K))? Rispondi in minuti.",
+            minuti, 'min',
+            [secondi, round(secondi / 3600, 2), round(minuti * 2, 1), round(secondi / 120, 1)],
+            f"Serve Q = m c ΔT = {numero_it(m)} · 4186 · {numero_it(delta)} = {numero_it(q, 0)} J; poiché P = Q / t, t = Q : P = {numero_it(secondi, 0)} s ≈ {numero_it(minuti)} min.",
+            ['L\'energia fornita è P · t e deve uguagliare m c ΔT.', f'Q = {numero_it(q, 0)} J.', f't = {numero_it(q, 0)} : {numero_it(potenza)} ≈ {numero_it(secondi, 0)} s ≈ {numero_it(minuti)} min.'],
             forma(i),
         )
 
-    # 6. temperature assolute
-    for i, t in enumerate(b.campione([-20, -10, 0, 10, 20, 25, 27, 30, 40, 50, 60, 80, 100], 20)):
-        k = round(t + 273.15, 2)
+    # 6. dilatazione termica lineare
+    for i, (lunghezza, delta, lam, materiale) in enumerate(b.campione([
+        (25, 40, 1.2e-5, 'acciaio'), (12, 30, 2.3e-5, 'alluminio'), (8, 50, 1.7e-5, 'rame'),
+        (20, 35, 1.2e-5, 'ferro'), (5, 60, 9e-6, 'vetro'), (30, 25, 2.9e-5, 'piombo'),
+        (15, 45, 1.2e-5, 'acciaio'), (10, 20, 2.3e-5, 'alluminio'), (40, 15, 1.7e-5, 'rame'),
+        (6, 70, 9e-6, 'vetro'), (50, 10, 1.2e-5, 'ferro'), (4, 80, 2.9e-5, 'piombo'),
+        (18, 55, 1.2e-5, 'acciaio'),
+    ], 13)):
+        metri = round(lam * lunghezza * delta, 5)
+        millimetri = round(metri * 1000, 2)
         arg.quantita(
-            f"A quanti kelvin corrispondono {numero_it(t)} °C?",
-            k, 'K',
-            [round(t + 273, 2) + 100, round(t + 273, 2) - 100, round(273.15 - t, 2), round(t, 2)],
-            f"T(K) = t(°C) + 273,15 = {numero_it(t)} + 273,15 = {numero_it(k)} K.",
-            ['La temperatura assoluta si ottiene sommando 273,15 alla Celsius.', f'T = {numero_it(t)} + 273,15.', f'T = {numero_it(k)} K.'],
+            f"Una sbarra di {materiale} lunga {numero_it(lunghezza)} m si scalda di {numero_it(delta)} K. Di quanto si allunga, in millimetri (λ = {numero_it(lam * 1e5, 1)}×10⁻⁵ K⁻¹)?",
+            millimetri, 'mm',
+            [metri, round(metri * 100, 2), round(lam * delta * 1000, 3), round(millimetri * 2, 2)],
+            f"ΔL = λ L ΔT = {numero_it(lam * 1e5, 1)}×10⁻⁵ · {numero_it(lunghezza)} · {numero_it(delta)} = {numero_it(metri, 5)} m = {numero_it(millimetri)} mm.",
+            ['La dilatazione lineare è ΔL = λ · L · ΔT.', f'λ L ΔT = {numero_it(metri, 5)} m.', f'In millimetri: {numero_it(millimetri)} mm.'],
             forma(i),
         )
 

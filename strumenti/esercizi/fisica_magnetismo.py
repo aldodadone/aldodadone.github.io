@@ -1,5 +1,7 @@
 """Magnetismo: 200 esercizi (13 a scelta + 7 a completamento per generatore)."""
 
+import math
+
 from comune import numero_it
 
 
@@ -27,16 +29,18 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. I = F / (B L)
-    for i, (b_field, lunghezza) in enumerate(b.campione([(bb, l) for bb in (0.2, 0.5, 1.0, 0.4) for l in (0.5, 1.0, 2.0)], 20)):
-        corrente_giusta = 2
-        f = round(b_field * corrente_giusta * lunghezza, 2)
+    # 2. forza magnetica su una carica in moto
+    for i, (carica, velocita, campo_b) in enumerate(b.campione([
+        (1, 2, 0.2), (1, 5, 0.4), (2, 3, 0.5), (2, 8, 0.2), (3, 2, 0.4), (3, 5, 0.5),
+        (4, 3, 0.2), (4, 8, 0.4), (5, 2, 0.5), (5, 5, 0.2), (1, 8, 0.5), (2, 2, 0.4),
+    ], 12)):
+        forza = round(carica * velocita * campo_b, 2)
         arg.quantita(
-            f"Un filo lungo {numero_it(lunghezza)} m subisce una forza di {numero_it(f)} N in un campo di {numero_it(b_field)} T. Quanta corrente lo attraversa?",
-            corrente_giusta, 'A',
-            [round(f / b_field, 2), round(f * b_field, 2), round(corrente_giusta * 2, 1), round(corrente_giusta / 2, 2)],
-            f"Da F = B I L ricavo I = F / (B L) = {numero_it(f)} : ({numero_it(b_field)} · {numero_it(lunghezza)}) = {numero_it(corrente_giusta)} A.",
-            ['F = B · I · L.', 'Ricavo I = F / (B · L).', f'I = {numero_it(f)} : {numero_it(round(b_field * lunghezza, 2))} = {numero_it(corrente_giusta)} A.'],
+            f"Una carica di {numero_it(carica)} mC attraversa a {numero_it(velocita)} km/s un campo magnetico di {numero_it(campo_b)} T, perpendicolarmente alle linee di campo. Quanto vale la forza magnetica su di essa?",
+            forza, 'N',
+            [round(carica * velocita, 2), round(carica * campo_b, 3), round(velocita * campo_b, 1), round(velocita / carica * campo_b, 2)],
+            f"In unità del SI q = {numero_it(carica)}×10⁻³ C e v = {numero_it(velocita)}×10³ m/s: F = q v B = {numero_it(carica)}×10⁻³ · {numero_it(velocita)}×10³ · {numero_it(campo_b)} = {numero_it(forza)} N.",
+            ['La forza di Lorentz è F = q v B quando velocità e campo sono perpendicolari.', f'q = {numero_it(carica)}×10⁻³ C e v = {numero_it(velocita)}×10³ m/s.', f'F = {numero_it(forza)} N.'],
             forma(i),
         )
 
@@ -64,15 +68,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. flusso
-    for i, (campo, area) in enumerate(b.campione([(bb, a) for bb in (0.2, 0.4, 0.5, 1.0, 1.5) for a in (0.1, 0.2, 0.4, 0.5, 1.0)], 20)):
-        flusso = round(campo * area, 2)
+    # 5. flusso magnetico con la spira inclinata
+    for i, (campo_b, area, angolo) in enumerate(b.campione([
+        (bb, a, ang) for bb in (0.2, 0.4, 0.5, 0.8, 1.0) for a in (0.1, 0.2, 0.5) for ang in (30, 45, 60)
+    ], 20)):
+        flusso = round(campo_b * area * math.cos(math.radians(angolo)) * 1000, 1)
         arg.quantita(
-            f"Una spira di area {numero_it(area)} m² è perpendicolare a un campo magnetico di {numero_it(campo)} T. Quanto vale il flusso che la attraversa?",
-            flusso, 'Wb',
-            [round(campo / area, 2), round(flusso * 2, 2), round(flusso / 2, 2), round(campo + area, 2)],
-            f"Con la spira perpendicolare al campo Φ = B · A = {numero_it(campo)} · {numero_it(area)} = {numero_it(flusso)} Wb.",
-            ['Il flusso è Φ = B · A · cos θ, con θ l\'angolo fra campo e normale alla superficie.', 'Qui θ = 0 e cos θ = 1.', f'Φ = {numero_it(campo)} · {numero_it(area)} = {numero_it(flusso)} Wb.'],
+            f"Una spira di area {numero_it(area)} m² è inclinata di {numero_it(angolo)}° rispetto a un campo magnetico di {numero_it(campo_b)} T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+            flusso, 'mWb',
+            [round(campo_b * area * 1000, 1), round(campo_b * area * math.sin(math.radians(angolo)) * 1000, 1), round(flusso * 2, 1), round(flusso / 2, 1)],
+            f"Φ = B A cos θ = {numero_it(campo_b)} · {numero_it(area)} · cos {numero_it(angolo)}° ≈ {numero_it(round(campo_b * area * math.cos(math.radians(angolo)), 4), 4)} Wb = {numero_it(flusso)} mWb.",
+            ['θ è l\'angolo fra il campo e la normale alla spira: conta il coseno.', f'B A = {numero_it(round(campo_b * area, 3))} Wb e cos {numero_it(angolo)}° = {numero_it(round(math.cos(math.radians(angolo)), 3))}.', f'Poiché 1 Wb = 1000 mWb: Φ ≈ {numero_it(flusso)} mWb.'],
             forma(i),
         )
 
@@ -89,14 +95,18 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. concettuali numeriche semplici: campo di un magnete
-    for i, distanza in enumerate(b.campione([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0], 20)):
+    # 7. forza fra due fili paralleli percorsi da corrente
+    for i, (i1, i2, distanza) in enumerate(b.campione([
+        (2, 3, 0.05), (5, 5, 0.1), (8, 10, 0.2), (10, 5, 0.05),
+        (20, 15, 0.5), (2, 10, 0.2), (5, 15, 0.05), (10, 10, 0.1),
+    ], 8)):
+        forza = round(2e-7 * i1 * i2 / distanza * 1e6, 1)
         arg.quantita(
-            f"Un magnete a barra produce un campo di 40 μT a 0,10 m. Quanto vale il campo a {numero_it(distanza)} m, con la stessa approssimazione?",
-            round(40 * 0.01 / (distanza * distanza), 2), 'μT',
-            [round(40 * distanza, 2), round(40 / distanza, 2), round(40 * 0.1 / distanza, 2), round(40, 2)],
-            f"Lontano da un dipolo il campo va come 1/r²: a {numero_it(distanza)} m vale 40 · (0,10 : {numero_it(distanza)})² ≈ {numero_it(round(40 * 0.01 / (distanza * distanza), 2))} μT.",
-            ['Il campo di un dipolo diminuisce con il quadrato della distanza.', f'B = 40 · (0,10 / {numero_it(distanza)})².', f'B ≈ {numero_it(round(40 * 0.01 / (distanza * distanza), 2))} μT.'],
+            f"Due fili paralleli, distanti {numero_it(distanza)} m, sono percorsi da correnti di {numero_it(i1)} A e {numero_it(i2)} A nello stesso verso. Quanto vale la forza per metro fra loro? Rispondi in μN/m.",
+            forza, 'μN/m',
+            [round(2e-7 * i1 * i2 / distanza * 1e9, 1), round(2e-7 * i1 * i2 * distanza * 1e6, 2), round(forza / 2, 1), round(2e-7 * (i1 + i2) / distanza * 1e6, 2)],
+            f"F/L = μ₀ I₁ I₂ / (2π d) = 2×10⁻⁷ · {numero_it(i1)} · {numero_it(i2)} : {numero_it(distanza)} = {numero_it(round(2e-7 * i1 * i2 / distanza * 1e6, 2))} μN/m.",
+            ['μ₀ / (2π) = 2×10⁻⁷ N/A².', f'F/L = 2×10⁻⁷ · {numero_it(i1)} · {numero_it(i2)} : {numero_it(distanza)}.', f'In μN/m: {numero_it(forza)} μN/m.'],
             forma(i),
         )
 
@@ -202,8 +212,6 @@ def aggiungi(b):
 
     # 12. forza su un filo inclinato rispetto al campo
     for i, (campo_b, corrente, lunghezza, angolo) in enumerate(b.campione([(bb, c, l, a) for bb in (0.2, 0.4, 0.5, 1.0) for c in (1, 2, 4) for l in (0.5, 1.0) for a in (30, 45, 60)], 20)):
-        import math
-
         f = round(campo_b * corrente * lunghezza * math.sin(math.radians(angolo)), 2)
         arg.quantita(
             f"Un filo lungo {numero_it(lunghezza)} m, percorso da {numero_it(corrente)} A, forma un angolo di {numero_it(angolo)}° con un campo magnetico di {numero_it(campo_b)} T. Quanto vale la forza?",

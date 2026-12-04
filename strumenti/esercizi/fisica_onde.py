@@ -64,26 +64,33 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. frequenza dal periodo
-    for i, (t, f) in enumerate(b.campione([(0.25, 4), (0.5, 2), (0.1, 10), (0.05, 20), (0.02, 50), (2, 0.5), (1, 1), (0.04, 25), (0.01, 100), (0.2, 5), (0.125, 8)], 20)):
+    # 5. onda marina: periodo e lunghezza d'onda
+    for i, (periodo, lam) in enumerate(b.campione([
+        (8, 40), (6, 30), (10, 50), (4, 20), (5, 25), (12, 60), (7, 35), (9, 45),
+        (3, 15), (11, 55), (5, 15), (6, 24),
+    ], 12)):
+        v = round(lam / periodo, 2)
         arg.quantita(
-            f"Un'onda ha periodo {numero_it(t, 3)} s. Quanto vale la sua frequenza?",
-            f, 'Hz',
-            [t, round(1 / (t * 2), 2), round(t * 10, 2), round(f * 10, 1)],
-            f"La frequenza è il numero di oscillazioni in un secondo: f = 1 / T = 1 / {numero_it(t, 3)} = {numero_it(f)} Hz.",
-            ['f = 1 / T.', f'f = 1 / {numero_it(t, 3)}.', f'f = {numero_it(f)} Hz.'],
+            f"Un'onda marina passa ogni {numero_it(periodo)} s e la distanza fra due creste è {numero_it(lam)} m. Quanto vale la sua velocità?",
+            v, 'm/s',
+            [round(lam * periodo, 1), round(periodo / lam, 3), round(v / 2, 2), round(lam / (2 * periodo), 2)],
+            f"In un periodo l'onda avanza di una lunghezza d'onda: v = λ : T = {numero_it(lam)} : {numero_it(periodo)} = {numero_it(v)} m/s.",
+            ['La distanza fra due creste è la lunghezza d\'onda, il tempo fra due creste è il periodo.', f'v = λ / T = {numero_it(lam)} : {numero_it(periodo)}.', f'v = {numero_it(v)} m/s.'],
             forma(i),
         )
 
-    # 6. distanza dal tempo del suono
-    for i, t in enumerate(b.campione([0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8], 20)):
-        s = round(340 * t, 0)
+    # 6. misurare la velocità del suono con l'eco
+    for i, (distanza, ritardo) in enumerate(b.campione([
+        (170, 1.0), (340, 2.0), (85, 0.5), (255, 1.5), (750, 1.0),
+        (1500, 2.0), (1125, 1.5), (1250, 0.5), (2500, 1.0), (3750, 1.5),
+    ], 10)):
+        v = round(2 * distanza / ritardo, 0)
         arg.quantita(
-            f"Un suono viaggia a 340 m/s. Quanti metri percorre in {numero_it(t, 3)} s?",
-            s, 'm',
-            [round(340 / t, 0), round(s / 2, 0), round(s * 2, 0), round(34 * t, 0)],
-            f"A velocità costante s = v · t = 340 · {numero_it(t, 3)} = {numero_it(s, 0)} m.",
-            ['s = v · t.', f's = 340 · {numero_it(t, 3)}.', f's = {numero_it(s, 0)} m.'],
+            f"Un impulso sonoro viene riflesso da un ostacolo posto a {numero_it(distanza)} m e torna dopo {numero_it(ritardo, 2)} s. Quanto vale la velocità del suono nel mezzo?",
+            v, 'm/s',
+            [round(distanza / ritardo, 0), round(distanza, 0), round(distanza / (2 * ritardo), 2), round(2 * distanza * ritardo, 1)],
+            f"Il suono percorre andata e ritorno, 2 · {numero_it(distanza)} = {numero_it(2 * distanza)} m, quindi v = {numero_it(2 * distanza)} : {numero_it(ritardo, 2)} = {numero_it(v, 0)} m/s.",
+            ['Il tempo misurato comprende andata e ritorno: lo spazio è il doppio della distanza.', f's = 2 · {numero_it(distanza)} = {numero_it(2 * distanza)} m.', f'v = {numero_it(2 * distanza)} : {numero_it(ritardo, 2)} = {numero_it(v, 0)} m/s.'],
             forma(i),
         )
 
@@ -163,44 +170,55 @@ def aggiungi(b):
             ['Rileggi la relazione v = λ f e T = 1/f.', 'Controlla la differenza fra ampiezza e frequenza.', 'Pensa al percorso andata e ritorno dell\'eco.'],
         )
 
-    # 11. v = λ / T
-    for i, (lam, t) in enumerate(b.campione([(l, t) for l in (0.5, 1.0, 2.0, 3.0, 4.0, 5.0) for t in (0.002, 0.005, 0.01, 0.02, 0.05, 0.1)], 20)):
-        v = round(lam / t, 1)
+    # 11. onda stazionaria su una corda: frequenza fondamentale
+    for i, (lunghezza, frequenza) in enumerate(b.campione([
+        (1.2, 150), (1.0, 200), (0.8, 250), (1.5, 100), (0.6, 400), (2.0, 80),
+        (1.2, 100), (0.9, 300), (1.8, 120), (0.5, 500), (1.4, 160), (2.5, 60),
+        (0.75, 320), (1.1, 180), (1.6, 90), (0.4, 600), (3.0, 50), (1.25, 200),
+        (0.7, 350), (2.2, 70),
+    ], 20)):
+        v = round(2 * lunghezza * frequenza, 1)
         arg.quantita(
-            f"Un'onda percorre una lunghezza d'onda di {numero_it(lam)} m in un periodo di {numero_it(t, 3)} s. Quanto vale la sua velocità?",
+            f"Una corda lunga {numero_it(lunghezza)} m vibra nella frequenza fondamentale a {numero_it(frequenza)} Hz. Quanto vale la velocità delle onde sulla corda?",
             v, 'm/s',
-            [round(lam * t, 4), round(t / lam, 4), round(v * 2, 1), round(v / 2, 1)],
-            f"In un periodo l'onda avanza di una lunghezza d'onda: v = λ / T = {numero_it(lam)} : {numero_it(t, 3)} = {numero_it(v)} m/s.",
-            ['In un periodo l\'onda avanza esattamente di una lunghezza d\'onda.', 'Quindi v = λ / T.', f'v = {numero_it(lam)} : {numero_it(t, 3)} = {numero_it(v)} m/s.'],
+            [round(lunghezza * frequenza, 1), round(4 * lunghezza * frequenza, 1), round(v / 2, 1), round(lunghezza / frequenza, 4)],
+            f"Nella frequenza fondamentale la corda contiene mezza lunghezza d'onda: λ = 2L = {numero_it(round(2 * lunghezza, 2))} m, quindi v = λ f = {numero_it(v)} m/s.",
+            ['Nella fondamentale alle due estremità ci sono nodi: L = λ / 2.', f'λ = 2 · {numero_it(lunghezza)} = {numero_it(round(2 * lunghezza, 2))} m.', f'v = {numero_it(round(2 * lunghezza, 2))} · {numero_it(frequenza)} = {numero_it(v)} m/s.'],
             forma(i),
         )
 
-    # 12. numero di oscillazioni
-    for i, (f, t) in enumerate(b.campione([(f, t) for f in (2, 4, 5, 10, 20, 50, 100, 250) for t in (0.5, 1, 2, 5, 10)], 20)):
-        oscillazioni = round(f * t)
+    # 12. distanza minima per sentire l'eco distinta
+    for i, (ritardo, velocita) in enumerate(b.campione([
+        (t, v) for t in (0.04, 0.05, 0.06, 0.08, 0.1, 0.12, 0.15, 0.18, 0.2, 0.25) for v in (340, 1500)
+    ], 20)):
+        distanza = round(velocita * ritardo / 2, 2)
+        mezzo = 'aria' if velocita == 340 else 'acqua'
         arg.quantita(
-            f"Una sorgente vibra a {numero_it(f)} Hz. Quante oscillazioni complete compie in {numero_it(t)} s?",
-            oscillazioni, '',
-            [round(f / t, 3), round(t / f, 3), round(oscillazioni * 2), round(oscillazioni / 2, 1)],
-            f"Ogni secondo ci sono {numero_it(f)} oscillazioni, quindi in {numero_it(t)} s: {numero_it(f)} · {numero_it(t)} = {numero_it(oscillazioni)}.",
-            ['La frequenza conta le oscillazioni in un secondo.', f'N = f · t = {numero_it(f)} · {numero_it(t)}.', f'N = {numero_it(oscillazioni)} oscillazioni.'],
+            f"Per sentire l'eco distinta dal suono diretto serve un ritardo di almeno {numero_it(ritardo, 2)} s. A che distanza minima deve stare l'ostacolo riflettente, se il suono viaggia a {numero_it(velocita)} m/s in {mezzo}?",
+            distanza, 'm',
+            [round(velocita * ritardo, 2), round(velocita * ritardo / 4, 2), round(velocita / ritardo, 0), round(velocita * ritardo * 2, 1)],
+            f"Il suono fa andata e ritorno: 2d = v t, quindi d = v t : 2 = {numero_it(velocita)} · {numero_it(ritardo, 2)} : 2 = {numero_it(distanza)} m.",
+            ['Il percorso totale è il doppio della distanza dall\'ostacolo.', f'2d = {numero_it(velocita)} · {numero_it(ritardo, 2)} = {numero_it(round(velocita * ritardo, 2))} m.', f'd = {numero_it(distanza)} m.'],
             forma(i),
         )
 
-    # 13. tempo per un numero di oscillazioni
-    for i, (f, oscillazioni) in enumerate(b.campione([(f, n) for f in (2, 4, 5, 10, 20, 50, 100) for n in (10, 20, 50, 100, 200, 500)], 20)):
-        t = round(oscillazioni / f, 3)
+    # 13. la lunghezza d'onda cambia con il mezzo
+    for i, (frequenza, mezzo, velocita) in enumerate(b.campione([
+        (f, m, v) for f in (250, 340, 400, 500, 850, 1000, 2000)
+        for m, v in (("nell'acqua", 1500), ("nell'acciaio", 5000), ("nell'aria", 340))
+    ], 20)):
+        lam = round(velocita / frequenza, 3)
         arg.quantita(
-            f"Una sorgente vibra a {numero_it(f)} Hz. Quanto tempo impiega a compiere {numero_it(oscillazioni)} oscillazioni?",
-            t, 's',
-            [round(f * oscillazioni, 1), round(oscillazioni / (f * 2), 3), round(t * 2, 3), round(1 / f, 4)],
-            f"Il tempo è il numero di oscillazioni diviso la frequenza: t = N / f = {numero_it(oscillazioni)} : {numero_it(f)} = {numero_it(t, 3)} s.",
-            ['Ogni oscillazione dura un periodo T = 1/f.', f't = N / f = {numero_it(oscillazioni)} : {numero_it(f)}.', f't = {numero_it(t, 3)} s.'],
+            f"Un suono di {numero_it(frequenza)} Hz si propaga {mezzo}, dove viaggia a {numero_it(velocita)} m/s. Quanto vale la sua lunghezza d'onda?",
+            lam, 'm',
+            [round(340 / frequenza, 3), round(frequenza / velocita, 5), round(lam * 2, 3), round(lam / 2, 3)],
+            f"La frequenza è quella fissata dalla sorgente, {numero_it(frequenza)} Hz: λ = v : f = {numero_it(velocita)} : {numero_it(frequenza)} = {numero_it(lam, 3)} m.",
+            ['Cambiando mezzo cambia la velocità, non la frequenza.', f'λ = v / f = {numero_it(velocita)} : {numero_it(frequenza)}.', f'λ = {numero_it(lam, 3)} m.'],
             forma(i),
         )
 
     # 14. sonar in acqua
-    for i, t in enumerate(b.campione([0.2, 0.4, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0], 20)):
+    for i, t in enumerate(b.campione([0.2, 0.4, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0], 6)):
         distanza = round(1500 * t / 2, 0)
         arg.quantita(
             f"Il sonar di una nave emette un impulso e riceve l'eco dopo {numero_it(t, 2)} s. Quanto è profondo il fondale (v = 1500 m/s nell'acqua)?",

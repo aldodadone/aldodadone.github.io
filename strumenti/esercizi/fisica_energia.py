@@ -43,15 +43,18 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 3. velocità dall'energia cinetica
-    for i, (m, v) in enumerate(b.campione([(m, v) for m in (2, 3, 4, 5, 8, 10) for v in (4, 5, 6, 8, 10, 12, 15, 20)], 20)):
-        k = round(0.5 * m * v * v, 1)
+    # 3. spazio di frenata dall'energia cinetica
+    for i, (m, v, f) in enumerate(b.campione([
+        (m, v, f) for m in (1000, 1200, 1500) for v in (15, 20, 25, 30) for f in (4000, 6000, 8000)
+    ], 20)):
+        cinetica = round(0.5 * m * v * v, 0)
+        s = round(cinetica / f, 2)
         arg.quantita(
-            f"Un corpo di {numero_it(m)} kg ha un'energia cinetica di {numero_it(k)} J. Quanto vale la sua velocità?",
-            v, 'm/s',
-            [round(k / m, 1), round(v * 2, 1), round(math.sqrt(k / m), 2), round(v / 2, 1)],
-            f"Da K = ½ m v² si ricava v = √(2K/m) = √({numero_it(2 * k)} : {m}) = {numero_it(v)} m/s.",
-            ['K = ½ m v², quindi v² = 2K / m.', f'v² = {numero_it(2 * k)} : {m} = {2 * k // m}.', f'v = {numero_it(v)} m/s.'],
+            f"Un'auto di {numero_it(m)} kg che viaggia a {numero_it(v)} m/s frena con una forza costante di {numero_it(f)} N. Quanto spazio percorre prima di fermarsi?",
+            s, 'm',
+            [cinetica, round(m * v * v / f, 2), round(f / m, 2), round(v * v / (2 * f), 4)],
+            f"L'energia cinetica è K = ½ m v² = {numero_it(cinetica, 0)} J e il lavoro frenante F · s la annulla: s = K : F = {numero_it(cinetica, 0)} : {numero_it(f)} = {numero_it(s)} m.",
+            ['Il lavoro della forza frenante deve uguagliare l\'energia cinetica.', f'K = ½ · {numero_it(m)} · {numero_it(v)}² = {numero_it(cinetica, 0)} J.', f's = {numero_it(cinetica, 0)} : {numero_it(f)} = {numero_it(s)} m.'],
             forma(i),
         )
 
@@ -67,15 +70,18 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 5. lavoro dalla potenza
-    for i, (p, t) in enumerate(b.campione([(p, t) for p in (50, 100, 200, 250, 500, 750, 1000) for t in (2, 3, 4, 5, 6, 10, 12)], 20)):
-        lavoro = round(p * t, 1)
+    # 5. potenza per sollevare un carico
+    for i, (m, h, t) in enumerate(b.campione([
+        (m, h, t) for m in (50, 100, 150, 200, 300) for h in (3, 5, 8, 10) for t in (5, 10, 20)
+    ], 20)):
+        lavoro = round(m * 9.8 * h, 1)
+        p = round(lavoro / t, 1)
         arg.quantita(
-            f"Un motore di potenza {numero_it(p)} W lavora per {numero_it(t)} s. Quanto lavoro compie?",
-            lavoro, 'J',
-            [round(p / t, 1), round(p * t * 2, 1), round(p + t, 1), round(lavoro / 2, 1)],
-            f"L = P · t = {numero_it(p)} · {numero_it(t)} = {numero_it(lavoro)} J.",
-            ['Da P = L / t ricavo L = P · t.', f'L = {numero_it(p)} · {numero_it(t)}.', f'L = {numero_it(lavoro)} J.'],
+            f"Un montacarichi solleva un carico di {numero_it(m)} kg a {numero_it(h)} m in {numero_it(t)} s. Qual è la potenza media sviluppata (g = 9,8 m/s²)?",
+            p, 'W',
+            [lavoro, round(m * h / t, 1), round(m * 9.8 / t, 1), round(p / 2, 1)],
+            f"Il lavoro è quello del peso: L = m g h = {numero_it(m)} · 9,8 · {numero_it(h)} = {numero_it(lavoro)} J; P = L : t = {numero_it(lavoro)} : {numero_it(t)} = {numero_it(p)} W.",
+            ['La potenza è lavoro diviso tempo, e qui il lavoro è m g h.', f'L = {numero_it(m)} · 9,8 · {numero_it(h)} = {numero_it(lavoro)} J.', f'P = {numero_it(lavoro)} : {numero_it(t)} = {numero_it(p)} W.'],
             forma(i),
         )
 
@@ -115,15 +121,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 9. kWh in joule
-    for i, kwh in enumerate(b.campione([1, 2, 3, 5, 0.5, 1.5, 2.5, 4, 10, 0.1], 20)):
-        joule = round(kwh * 3600000, 0)
+    # 9. costo dell'energia elettrica
+    for i, (kw, ore, giorni, prezzo) in enumerate(b.campione([
+        (1.2, 6, 30, 0.25), (2.0, 4, 30, 0.25), (0.8, 8, 30, 0.20), (1.5, 5, 30, 0.30),
+        (0.06, 5, 30, 0.25), (2.2, 3, 30, 0.25), (1.0, 10, 30, 0.20), (0.5, 12, 30, 0.25),
+        (3.0, 2, 30, 0.30), (0.9, 7, 30, 0.25),
+    ], 10)):
+        kwh = round(kw * ore * giorni, 2)
+        costo = round(kwh * prezzo, 2)
         arg.quantita(
-            f"A quanti joule corrispondono {numero_it(kwh)} kWh?",
-            joule, 'J',
-            [round(kwh * 3600, 0), round(kwh * 1000, 0), round(kwh * 360000, 0), round(joule / 2, 0)],
-            f"1 kWh = 1000 W · 3600 s = 3,6×10⁶ J, quindi {numero_it(kwh)} kWh = {numero_it(joule)} J.",
-            ['Il chilowattora è l\'energia di una macchina da 1 kW accesa per un\'ora.', '1 kWh = 1000 W · 3600 s = 3 600 000 J.', f'{numero_it(kwh)} kWh = {numero_it(joule)} J.'],
+            f"Un apparecchio da {numero_it(kw)} kW resta acceso {numero_it(ore)} h al giorno per {numero_it(giorni)} giorni. Quanto spendi, se l'energia costa {numero_it(prezzo)} €/kWh?",
+            costo, '€',
+            [kwh, round(costo * 2, 2), round(costo / 2, 2), round(kw * ore, 2)],
+            f"Energia: {numero_it(kw)} kW · {numero_it(ore)} h · {numero_it(giorni)} giorni = {numero_it(kwh)} kWh; costo = {numero_it(kwh)} · {numero_it(prezzo)} = {numero_it(costo)} €.",
+            ['Prima si calcola l\'energia in chilowattora, poi si moltiplica per il prezzo.', f'E = {numero_it(kw)} · {numero_it(ore)} · {numero_it(giorni)} = {numero_it(kwh)} kWh.', f'Costo = {numero_it(kwh)} · {numero_it(prezzo)} = {numero_it(costo)} €.'],
             forma(i),
         )
 
