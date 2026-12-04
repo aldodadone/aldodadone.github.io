@@ -28,14 +28,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. crescita esponenziale
+    # 2. crescita esponenziale di una popolazione
     for i, n in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 10, 12], 10)):
+        totale = 50 * 2 ** n
         arg.quantita(
-            f'Una popolazione di 10 individui raddoppia a ogni generazione. Quanti individui ci sono dopo {numero_it(n)} generazioni?',
-            10 * 2 ** n, 'individui',
-            [10 * n, 10 * 2 ** (n - 1) if n > 1 else 20, 10 * 2 ** n * 2, 10 + 2 * n],
-            f'La crescita è esponenziale: 10 · 2^{numero_it(n)} = {numero_it(10 * 2 ** n)} individui.',
-            ['Ogni generazione raddoppia il numero.', f'10 · 2^{numero_it(n)}.', f'{numero_it(10 * 2 ** n)} individui.'],
+            f'Una popolazione parte da 50 individui e raddoppia a ogni generazione. Quanti individui in più ci sono dopo {numero_it(n)} generazioni?',
+            totale - 50, 'individui',
+            [totale, 50 * n, totale * 2, totale + 50],
+            f'Dopo {numero_it(n)} generazioni la popolazione conta 50 · 2^{numero_it(n)} = {numero_it(totale)} individui, cioè {numero_it(totale - 50)} in più rispetto all\'inizio.',
+            ['Ogni generazione raddoppia il numero.', f'50 · 2^{numero_it(n)} = {numero_it(totale)} individui.', f'Sottraendo i 50 iniziali restano {numero_it(totale - 50)} individui in più.'],
             forma(i),
         )
 
@@ -105,17 +106,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 8. rifiuti prodotti
-    for i, (kg, persone) in enumerate(b.campione([(500, 1000), (300, 2000), (450, 500), (250, 4000),
-                                                    (600, 800), (200, 3000), (550, 1200), (400, 1500),
-                                                    (700, 600), (350, 2500)], 10)):
-        tonnellate = round(kg * persone / 1000, 1)
+    # 8. produzione primaria netta
+    for i, (lorda, respirazione) in enumerate(b.campione([(1000, 40), (2000, 30), (500, 20), (1500, 50),
+                                                           (800, 25), (3000, 60), (1200, 45), (600, 35),
+                                                           (2500, 20), (900, 55)], 10)):
+        netta = round(lorda * (1 - respirazione / 100), 0)
         arg.quantita(
-            f'Una persona produce {numero_it(kg)} kg di rifiuti all\'anno. Quante tonnellate produce una città di {numero_it(persone)} abitanti?',
-            tonnellate, 't',
-            [kg * persone, round(tonnellate / 1000, 3), round(tonnellate / 2, 1), persone],
-            f'Il totale è {numero_it(kg * persone)} kg, cioè {numero_it(tonnellate)} tonnellate.',
-            ['1 tonnellata = 1000 kg.', f'{numero_it(kg)} · {numero_it(persone)} = {numero_it(kg * persone)} kg.', f'{numero_it(tonnellate)} t.'],
+            f"In un ecosistema la produzione primaria lorda è {numero_it(lorda)} g di carbonio per m² all'anno e la respirazione dei produttori consuma il {numero_it(respirazione)}%. Qual è la produzione primaria netta?",
+            netta, "g/m²/anno",
+            [round(lorda * respirazione / 100, 0), lorda, round(netta / 2, 0), round(netta * 2, 0)],
+            f"La produzione netta è la lorda meno la respirazione: {numero_it(lorda)} − {numero_it(round(lorda * respirazione / 100, 0))} = {numero_it(netta)} g/m²/anno.",
+            ["La respirazione consuma una parte della produzione lorda.", f"Respirazione = {numero_it(round(lorda * respirazione / 100, 0))} g/m²/anno.", f"Netta = {numero_it(netta)} g/m²/anno."],
             forma(i),
         )
 
@@ -145,17 +146,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 11. consumo di acqua
-    for i, (litri, persone, giorni) in enumerate(b.campione([(150, 3, 2), (200, 4, 5), (120, 2, 10),
-                                                              (250, 5, 4), (100, 6, 3), (180, 2, 7),
-                                                              (300, 4, 2), (80, 5, 5)], 8)):
-        totale = litri * persone * giorni
+    # 11. tasso di crescita di una popolazione
+    for i, (abitanti, nati, morti) in enumerate(b.campione([(10000, 300, 150), (5000, 120, 70), (20000, 600, 300),
+                                                             (8000, 200, 100), (25000, 750, 400), (4000, 90, 50),
+                                                             (12000, 400, 250), (6000, 150, 90)], 8)):
+        tasso = round((nati - morti) / abitanti * 1000, 1)
         arg.quantita(
-            f'Una persona consuma {numero_it(litri)} L di acqua al giorno. Quanta acqua consuma una famiglia di {numero_it(persone)} persone in {numero_it(giorni)} giorni?',
-            totale, 'L',
-            [litri * persone, litri * giorni, round(totale / 2, 0), totale * 2],
-            f'Si moltiplicano i tre fattori: {numero_it(litri)} · {numero_it(persone)} · {numero_it(giorni)} = {numero_it(totale)} L.',
-            ['Consumo = consumo pro capite · persone · giorni.', f'{numero_it(litri)} · {numero_it(persone)} · {numero_it(giorni)}.', f'{numero_it(totale)} L.'],
+            f"In un paese di {numero_it(abitanti)} abitanti in un anno nascono {numero_it(nati)} bambini e muoiono {numero_it(morti)} persone. Qual è il tasso di crescita per 1000 abitanti?",
+            tasso, "per 1000 abitanti",
+            [round(nati / abitanti * 1000, 1), round(morti / abitanti * 1000, 1), round((nati + morti) / abitanti * 1000, 1), round(tasso * 2, 1)],
+            f"Il saldo è {numero_it(nati - morti)} persone su {numero_it(abitanti)}: {numero_it(nati - morti)} : {numero_it(abitanti)} · 1000 = {numero_it(tasso)} per 1000 abitanti.",
+            ["Si calcola prima il saldo fra nascite e morti.", f"Saldo = {numero_it(nati - morti)} persone.", f"Su 1000 abitanti: {numero_it(tasso)}."],
             forma(i),
         )
 

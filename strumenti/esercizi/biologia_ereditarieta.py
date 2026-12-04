@@ -26,15 +26,20 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. eterozigoti da Aa x Aa
-    for i, n in enumerate(b.campione([20, 40, 60, 80, 100, 200, 300, 400, 500, 600, 1000, 1200], 12)):
-        eterozigoti = n / 2
+    # 2. incrocio diibrido AaBb x AaBb
+    for i, n in enumerate(b.campione([16, 32, 48, 64, 80, 96, 160, 320, 800, 1600, 240, 400], 12)):
+        if i % 3 == 0:
+            atteso, frazione, fenotipo = 9 * n / 16, "9/16", "dominante per entrambi i caratteri"
+        elif i % 3 == 1:
+            atteso, frazione, fenotipo = n / 16, "1/16", "recessivo per entrambi i caratteri"
+        else:
+            atteso, frazione, fenotipo = 3 * n / 16, "3/16", "dominante per un carattere e recessivo per l'altro"
         arg.quantita(
-            f'Da un incrocio Aa × Aa nascono {numero_it(n)} figli. Quanti ci si aspetta eterozigoti?',
-            eterozigoti, 'figli',
-            [n / 4, 3 * n / 4, n, n / 3],
-            f'Il rapporto genotipico è 1 AA : 2 Aa : 1 aa, quindi metà sono eterozigoti: {numero_it(n)} : 2 = {numero_it(eterozigoti)}.',
-            ['Il quadrato di Punnett dà 1 : 2 : 1.', 'Gli eterozigoti sono due casi su quattro.', f'{numero_it(n)} : 2 = {numero_it(eterozigoti)}.'],
+            f"Da un incrocio AaBb × AaBb nascono {numero_it(n)} figli. Quanti ci si aspetta con fenotipo {fenotipo}?",
+            atteso, "figli",
+            [n / 4, n / 2, 3 * n / 4, n],
+            f"Ogni carattere dà un rapporto 3 : 1, quindi i fenotipi si distribuiscono 9 : 3 : 3 : 1: la parte {frazione} di {numero_it(n)} è {numero_it(atteso)} figli.",
+            ["I due caratteri sono indipendenti e si combinano.", f"Il rapporto fenotipico è 9 : 3 : 3 : 1.", f"{frazione} di {numero_it(n)} = {numero_it(atteso)} figli."],
             forma(i),
         )
 
@@ -63,7 +68,7 @@ def aggiungi(b):
         )
 
     # 5. gruppi sanguigni: genitori eterozigoti A e B
-    for i, (n, atteso) in enumerate(b.campione([(4, 1), (8, 2), (12, 3), (20, 5), (40, 10), (100, 25), (200, 50), (16, 4)], 8)):
+    for i, (n, atteso) in enumerate(b.campione([(24, 6), (8, 2), (12, 3), (20, 5), (40, 10), (100, 25), (200, 50), (16, 4)], 8)):
         arg.quantita(
             f'Un genitore di gruppo A eterozigote (I^A i) e uno di gruppo B eterozigote (I^B i) hanno {numero_it(n)} figli. Quanti ci si aspetta di gruppo 0?',
             atteso, 'figli',
@@ -74,7 +79,7 @@ def aggiungi(b):
         )
 
     # 6. combinazioni di gameti
-    for i, geni in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8], 8)):
+    for i, geni in enumerate(b.campione([2, 3, 4, 5, 6, 7, 8, 9], 8)):
         arg.quantita(
             f'Un individuo è eterozigote per {numero_it(geni)} geni indipendenti. Quanti tipi diversi di gameti può produrre?',
             2 ** geni, 'gameti',
@@ -119,15 +124,16 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 10. Hardy-Weinberg: eterozigoti
-    for i, p in enumerate(b.campione([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], 8)):
-        eterozigoti = round(2 * p * (1 - p), 2)
+    # 10. portatori sani in una popolazione
+    for i, (q, n) in enumerate(b.campione([(0.1, 1000), (0.2, 500), (0.05, 2000), (0.3, 400),
+                                            (0.25, 800), (0.4, 250), (0.02, 5000), (0.5, 100)], 8)):
+        portatori = round(2 * q * (1 - q) * n, 0)
         arg.quantita(
-            f'In una popolazione in equilibrio di Hardy-Weinberg la frequenza di p è {numero_it(p)}. Qual è la frequenza degli eterozigoti?',
-            eterozigoti, '',
-            [round(p ** 2, 2), round((1 - p) ** 2, 2), round(1 - p, 2), round(p * (1 - p), 2)],
-            f'Gli eterozigoti valgono 2pq = 2 · {numero_it(p)} · {numero_it(round(1 - p, 2))} = {numero_it(eterozigoti)}.',
-            ['p² + 2pq + q² = 1.', f'2pq con q = {numero_it(round(1 - p, 2))}.', f'Frequenza {numero_it(eterozigoti)}.'],
+            f"In una popolazione di {numero_it(n)} individui in equilibrio di Hardy-Weinberg la frequenza dell'allele recessivo è {numero_it(q)}. Quanti portatori sani (eterozigoti) ci si aspetta?",
+            portatori, "individui",
+            [round(q ** 2 * n, 0), round((1 - q) ** 2 * n, 0), round(q * n, 0), round(n / 2, 0)],
+            f"Con p = {numero_it(round(1 - q, 2))} e q = {numero_it(q)} gli eterozigoti sono 2pq = {numero_it(round(2 * q * (1 - q), 3))} della popolazione, cioè {numero_it(portatori)} individui.",
+            ["Gli eterozigoti valgono 2pq.", f"p = 1 − {numero_it(q)} = {numero_it(round(1 - q, 2))}.", f"2 · {numero_it(round(1 - q, 2))} · {numero_it(q)} · {numero_it(n)} = {numero_it(portatori)}."],
             forma(i),
         )
 
@@ -342,9 +348,8 @@ def aggiungi(b):
             ['Deriva, flusso genico, mutazioni, selezione.', 'Hardy-Weinberg: frequenze costanti senza forze evolutive.', 'L\'inbreeding aumenta l\'omozigosità.'],
         )
 
-
     # 18. probabilità che più figli siano tutti maschi
-    for i, figli in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8], 8)):
+    for i, figli in enumerate(b.campione([2, 3, 4, 5, 6, 7, 8, 9], 8)):
         percentuale = round(100 / 2 ** figli, 2)
         arg.quantita(
             f'Qual è la probabilità, in percentuale, che {numero_it(figli)} figli siano tutti maschi?',

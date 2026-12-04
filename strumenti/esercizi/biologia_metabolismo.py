@@ -25,25 +25,27 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. NADH prodotto dalla glicolisi
-    for i, glucosio in enumerate(b.campione([0.5, 1, 2, 3, 5, 10, 4, 8], 8)):
+    # 2. ATP in più dalla respirazione rispetto alla fermentazione
+    for i, glucosio in enumerate(b.campione([0.5, 1, 2, 3, 0.25, 4, 0.1, 5], 8)):
+        risparmio = round(glucosio * 28, 1)
         arg.quantita(
-            f'Nella glicolisi si producono 2 NADH per ogni molecola di glucosio. Quante moli di NADH si formano da {numero_it(glucosio)} mol di glucosio?',
-            2 * glucosio, 'mol',
-            [glucosio, glucosio * 4, glucosio / 2, 4 * glucosio],
-            f'Il rapporto è 2 NADH per glucosio: {numero_it(glucosio)} · 2 = {numero_it(2 * glucosio)} mol.',
-            ['Il NADH trasporta elettroni alla catena respiratoria.', f'{numero_it(glucosio)} · 2.', f'{numero_it(2 * glucosio)} mol.'],
+            f"La respirazione cellulare rende circa 30 ATP per molecola di glucosio, la fermentazione 2. Quanti ATP in più fornisce la respirazione partendo da {numero_it(glucosio)} mol di glucosio?",
+            risparmio, "ATP",
+            [round(glucosio * 30, 1), round(glucosio * 2, 1), round(risparmio * 2, 1), round(glucosio * 32, 1)],
+            f"La differenza è di 30 − 2 = 28 ATP per glucosio: {numero_it(glucosio)} · 28 = {numero_it(risparmio)} ATP in più.",
+            ["Si calcola prima la differenza di resa per una molecola.", f"30 − 2 = 28 ATP per glucosio.", f"{numero_it(glucosio)} · 28 = {numero_it(risparmio)} ATP."],
             forma(i),
         )
 
-    # 3. giri del ciclo di Krebs
-    for i, glucosio in enumerate(b.campione([0.5, 1, 2, 3, 4, 5, 10, 0.25], 8)):
+    # 3. ATP prodotto da NADH e FADH2
+    for i, (nadh, fadh2) in enumerate(b.campione([(10, 2), (6, 2), (8, 4), (12, 6), (5, 3), (20, 8), (4, 2), (15, 5)], 8)):
+        atp = round(nadh * 2.5 + fadh2 * 1.5, 1)
         arg.quantita(
-            f'Ogni molecola di glucosio produce 2 acetil-CoA, che entrano nel ciclo di Krebs. Quanti giri del ciclo produce {numero_it(glucosio)} mol di glucosio?',
-            2 * glucosio, 'giri',
-            [glucosio, glucosio / 2, 4 * glucosio, glucosio + 2],
-            f'Due acetil-CoA per glucosio significano due giri: {numero_it(glucosio)} · 2 = {numero_it(2 * glucosio)}.',
-            ['Il ciclo di Krebs parte da ogni acetil-CoA.', f'{numero_it(glucosio)} · 2.', f'{numero_it(2 * glucosio)} giri.'],
+            f"Nella catena di trasporto degli elettroni ogni NADH rende 2,5 ATP e ogni FADH₂ 1,5 ATP. Quanti ATP rendono {numero_it(nadh)} NADH e {numero_it(fadh2)} FADH₂?",
+            atp, "ATP",
+            [round(nadh * 2.5, 1), round(nadh + fadh2, 1), round(atp * 2, 1), round(nadh * 1.5 + fadh2 * 2.5, 1)],
+            f"Si sommano i contributi dei due trasportatori: {numero_it(nadh)} · 2,5 + {numero_it(fadh2)} · 1,5 = {numero_it(atp)} ATP.",
+            ["Il NADH rende più ATP del FADH₂ perché entra prima nella catena.", f"{numero_it(round(nadh * 2.5, 1))} + {numero_it(round(fadh2 * 1.5, 1))}.", f"In tutto {numero_it(atp)} ATP."],
             forma(i),
         )
 

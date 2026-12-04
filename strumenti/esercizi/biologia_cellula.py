@@ -29,7 +29,7 @@ def aggiungi(b):
         )
 
     # 2. cellule dopo n divisioni
-    for i, n in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10)):
+    for i, n in enumerate(b.campione([2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 10)):
         arg.quantita(
             f'Una cellula si divide per mitosi {numero_it(n)} volte. Quante cellule si ottengono?',
             2 ** n, 'cellule',
@@ -73,15 +73,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 6. batteri in fila
-    for i, lunghezza in enumerate(b.campione([0.5, 1, 2, 2.5, 4, 5, 10], 7)):
-        numero = round(1000 / lunghezza, 0)
+    # 6. cellule in un volume di coltura
+    for i, (milioni, microlitri) in enumerate(b.campione([(5, 200), (10, 50), (2, 500), (20, 100),
+                                                          (4, 250), (8, 125), (1, 1000)], 7)):
+        cellule = round(milioni * 1e6 * microlitri / 1000, 0)
+        quante = "1 milione" if milioni == 1 else f"{numero_it(milioni)} milioni"
         arg.quantita(
-            f'Un batterio è lungo {numero_it(lunghezza)} µm. Quanti batteri stanno in fila su 1 mm?',
-            numero, 'batteri',
-            [round(numero / 2, 0), round(numero * 2, 0), round(100 / lunghezza, 0), round(10 / lunghezza, 0)],
-            f'1 mm vale 1000 µm, quindi servono 1000 : {numero_it(lunghezza)} = {numero_it(numero)} batteri.',
-            ['1 mm = 1000 µm.', f'1000 : {numero_it(lunghezza)}.', f'Servono {numero_it(numero)} batteri.'],
+            f"Una coltura contiene {quante} di cellule per mL. Quante cellule ci sono in {numero_it(microlitri)} µL?",
+            cellule, "cellule",
+            [round(cellule / 10, 0), round(cellule * 10, 0), round(milioni * 1e6, 0), round(milioni * microlitri, 0)],
+            f"1 mL vale 1000 µL, quindi {numero_it(microlitri)} µL sono {numero_it(round(microlitri / 1000, 3))} mL: {numero_it(milioni)} · 10⁶ · {numero_it(round(microlitri / 1000, 3))} = {numero_it(cellule)} cellule.",
+            ["Si converte il volume in millilitri.", f"{numero_it(milioni)} · 10⁶ cellule/mL per {numero_it(round(microlitri / 1000, 3))} mL.", f"Si ottengono {numero_it(cellule)} cellule."],
             forma(i),
         )
 
@@ -94,33 +96,37 @@ def aggiungi(b):
         arg.quantita(
             f'Un batterio si divide ogni {numero_it(generazione)} minuti. Quante cellule si ottengono da una sola cellula dopo {numero_it(minuti)} minuti?',
             cellule, 'cellule',
-            [divisioni * 2, cellule * 2, cellule // 2, minuti // generazione + 2],
+            [divisioni * 2, cellule * 2, round(cellule / 3, 1), minuti // generazione + 2, cellule * 3],
             f'In {numero_it(minuti)} minuti ci sono {numero_it(divisioni)} generazioni, quindi 2^{numero_it(divisioni)} = {numero_it(cellule)} cellule.',
             [f'Numero di generazioni = {numero_it(minuti)} : {numero_it(generazione)} = {numero_it(divisioni)}.', 'Ogni generazione raddoppia il numero di cellule.', f'2^{numero_it(divisioni)} = {numero_it(cellule)}.'],
             forma(i),
         )
 
-    # 8. conversioni fra micrometri e millimetri
-    for i, valore in enumerate(b.campione([10, 25, 50, 100, 200, 250, 400, 500, 750, 1000], 10)):
-        mm = round(valore / 1000, 3)
+    # 8. lato di una cellula cubica dal rapporto superficie/volume
+    for i, rapporto in enumerate(b.campione([0.5, 0.75, 1, 1.2, 1.5, 2, 2.4, 3, 4, 6], 10)):
+        lato = round(6 / rapporto, 2)
         arg.quantita(
-            f'Quanti millimetri sono {numero_it(valore)} µm?',
-            mm, 'mm',
-            [valore * 10, round(valore / 100, 3), valore, round(valore / 10000, 4)],
-            f'1 mm vale 1000 µm, quindi {numero_it(valore)} : 1000 = {numero_it(mm)} mm.',
-            ['1 mm = 1000 µm.', f'{numero_it(valore)} : 1000.', f'{numero_it(mm)} mm.'],
+            f"Una cellula a forma di cubo ha un rapporto superficie/volume di {numero_it(rapporto)} µm⁻¹. Quanto misura il suo lato?",
+            lato, "µm",
+            [round(6 * rapporto, 2), round(rapporto / 6, 3), round(2 / rapporto, 2), round(1 / rapporto, 2)],
+            f"Il rapporto vale 6/lato, quindi il lato è 6 : {numero_it(rapporto)} = {numero_it(lato)} µm.",
+            ["Con superficie 6·l² e volume l³ il rapporto è 6/lato.", f"Si inverta la formula: lato = 6 : {numero_it(rapporto)}.", f"Il lato misura {numero_it(lato)} µm."],
             forma(i),
         )
 
-    # 9. cellule in fila su 1 cm
-    for i, diametro in enumerate(b.campione([10, 20, 25, 50, 100, 200, 250, 500], 8)):
-        numero = round(10000 / diametro, 0)
+    # 9. superficie e volume di cellule sferiche di dimensioni diverse
+    for i, (volte, misura) in enumerate(b.campione([(2, "superficie"), (2, "volume"), (3, "superficie"),
+                                                     (3, "volume"), (4, "superficie"), (4, "volume"),
+                                                     (5, "superficie"), (5, "volume")], 8)):
+        esponente = 2 if misura == "superficie" else 3
+        fattore = volte ** esponente
+        oggetto = "la superficie" if misura == "superficie" else "il volume"
         arg.quantita(
-            f'Una cellula ha un diametro di {numero_it(diametro)} µm. Quante cellule stanno in fila su 1 cm?',
-            numero, 'cellule',
-            [round(1000 / diametro, 0), round(numero * 2, 0), round(numero / 2, 0), round(100 / diametro, 0)],
-            f'1 cm vale 10 000 µm, quindi 10 000 : {numero_it(diametro)} = {numero_it(numero)} cellule.',
-            ['1 cm = 10 mm = 10 000 µm.', f'10 000 : {numero_it(diametro)}.', f'Servono {numero_it(numero)} cellule.'],
+            f"Due cellule sono sferiche e una ha il diametro {numero_it(volte)} volte maggiore dell'altra. Quante volte è maggiore {oggetto} della cellula più grande?",
+            fattore, "volte",
+            [volte, volte ** (5 - esponente), fattore * 2, round(fattore / 2, 2)],
+            f"La superficie cresce con il quadrato del diametro, il volume con il cubo: {oggetto} aumenta di {numero_it(volte)}^{esponente} = {numero_it(fattore)} volte.",
+            ["Le dimensioni lineari crescono in proporzione al diametro.", "La superficie va con il quadrato, il volume con il cubo.", f"Qui cambia di {numero_it(fattore)} volte."],
             forma(i),
         )
 

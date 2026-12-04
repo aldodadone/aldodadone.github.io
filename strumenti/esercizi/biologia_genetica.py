@@ -1,5 +1,7 @@
 """Genetica molecolare: circa 180 esercizi (13 a scelta + 7 a completamento per generatore)."""
 
+import math
+
 from comune import numero_it
 
 
@@ -26,14 +28,21 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 2. nucleotidi da paia di basi
-    for i, coppie in enumerate(b.campione([10, 50, 100, 150, 200, 300, 500, 1000, 1500, 3000], 10)):
+    # 2. basi del filamento complementare
+    filamenti = [(12, 18, 20, 14), (30, 20, 25, 35), (8, 22, 30, 16), (25, 15, 35, 45),
+                 (40, 10, 10, 40), (18, 32, 22, 8), (45, 5, 30, 70), (22, 28, 18, 12),
+                 (10, 40, 40, 10), (35, 25, 15, 25)]
+    for i, (a, t, g, c) in enumerate(b.campione(filamenti, 10)):
+        if i % 2 == 0:
+            base, attesa, altra = "adenine", t, "timine"
+        else:
+            base, attesa, altra = "guanine", c, "citosine"
         arg.quantita(
-            f'Un frammento di DNA a doppia elica contiene {numero_it(coppie)} paia di basi. Quanti nucleotidi ci sono in tutto?',
-            2 * coppie, 'nucleotidi',
-            [coppie, coppie * 4, coppie / 2, coppie + 2],
-            f'Ogni paio di basi è formato da due nucleotidi: {numero_it(coppie)} · 2 = {numero_it(2 * coppie)}.',
-            ['Il DNA è fatto di due filamenti complementari.', f'{numero_it(coppie)} · 2.', f'{numero_it(2 * coppie)} nucleotidi.'],
+            f"Un tratto di DNA a doppia elica ha un filamento con {numero_it(a)} adenine, {numero_it(t)} timine, {numero_it(g)} guanine e {numero_it(c)} citosine. Quante {base} contiene l'altro filamento?",
+            attesa, base,
+            [a if base == "adenine" else g, g if base == "adenine" else a, round(attesa / 2, 1), attesa * 2],
+            f"Ogni {base[:-1]} di un filamento è appaiata a una {altra[:-1]} dell'altro: le {base} del secondo filamento sono {numero_it(attesa)}.",
+            ["A si appaia con T e G con C.", f"Le {base} dell'altro filamento corrispondono alle {altra} di questo.", f"Sono {numero_it(attesa)} {base}."],
             forma(i),
         )
 
@@ -61,7 +70,7 @@ def aggiungi(b):
         )
 
     # 5. molecole di DNA dopo le replicazioni
-    for i, n in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 10, 12], 10)):
+    for i, n in enumerate(b.campione([2, 3, 4, 5, 6, 7, 8, 10, 12, 14], 10)):
         arg.quantita(
             f'Una molecola di DNA si replica {numero_it(n)} volte. Quante molecole di DNA si ottengono?',
             2 ** n, 'molecole',
@@ -118,14 +127,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 10. basi necessarie per una proteina
-    for i, amminoacidi in enumerate(b.campione([5, 10, 20, 30, 50, 100, 150, 200, 250, 300], 10)):
+    # 10. quanti cicli di PCR servono
+    for i, copie in enumerate(b.campione([128, 256, 512, 1024, 2048, 4096, 64, 8192, 32, 16384], 10)):
+        cicli = int(round(math.log2(copie)))
         arg.quantita(
-            f'Quante basi servono come minimo per codificare una proteina di {numero_it(amminoacidi)} amminoacidi?',
-            3 * amminoacidi, 'basi',
-            [amminoacidi, amminoacidi * 2, amminoacidi * 4, amminoacidi // 3],
-            f'Un amminoacido è codificato da una tripletta: {numero_it(amminoacidi)} · 3 = {numero_it(3 * amminoacidi)} basi.',
-            ['Ogni amminoacido corrisponde a un codone di tre basi.', f'{numero_it(amminoacidi)} · 3.', f'{numero_it(3 * amminoacidi)} basi.'],
+            f"In una PCR ogni ciclo raddoppia il numero di copie. Quanti cicli servono per ottenere {numero_it(copie)} copie partendo da una sola?",
+            cicli, "cicli",
+            [round(copie / 2, 0), round(copie / 10, 0), cicli * 2, round(math.log2(copie) * 1.5, 1)],
+            f"Bisogna trovare l'esponente: 2^{numero_it(cicli)} = {numero_it(copie)}, quindi servono {numero_it(cicli)} cicli.",
+            ["Ogni ciclo moltiplica per 2 il numero di copie.", f"2^{numero_it(cicli)} = {numero_it(copie)}.", f"Servono {numero_it(cicli)} cicli."],
             forma(i),
         )
 
@@ -373,7 +383,6 @@ def aggiungi(b):
             spiegazione,
             ['Stesso DNA, espressione diversa: è il differenziamento.', 'I geni si accendono e si spengono con i fattori di trascrizione.', 'L\'epigenetica modifica l\'espressione, non la sequenza.'],
         )
-
 
     # 18. identità fra due sequenze
     for i, (basi, differenze) in enumerate(b.campione([(100, 5), (200, 10), (500, 25), (1000, 40),

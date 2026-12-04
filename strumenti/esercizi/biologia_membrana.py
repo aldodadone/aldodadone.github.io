@@ -81,17 +81,26 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 6. molecole trasportate nel tempo
-    for i, (ritmo, secondi) in enumerate(b.campione([(100, 5), (1000, 2), (500, 10), (250, 4),
-                                                      (2000, 3), (50, 60), (100, 30), (400, 15),
-                                                      (800, 5), (1000, 60)], 10)):
-        molecole = ritmo * secondi
+    # 6. da che cosa dipende la velocità di diffusione
+    cambi = [
+        ("raddoppia la superficie della membrana e lascia tutto il resto uguale", 2),
+        ("raddoppia lo spessore della membrana", 0.5),
+        ("raddoppia il gradiente di concentrazione", 2),
+        ("dimezza la superficie della membrana", 0.5),
+        ("dimezza il gradiente di concentrazione", 0.5),
+        ("triplica la superficie e raddoppia lo spessore", 1.5),
+        ("quadruplica il gradiente di concentrazione", 4),
+        ("dimezza lo spessore della membrana", 2),
+        ("triplica il gradiente e raddoppia la superficie", 6),
+        ("quadruplica la superficie e raddoppia il gradiente", 8),
+    ]
+    for i, (cambio, fattore) in enumerate(b.campione(cambi, 10)):
         arg.quantita(
-            f'Una proteina di trasporto sposta {numero_it(ritmo)} molecole al secondo. Quante molecole trasporta in {numero_it(secondi)} secondi?',
-            molecole, 'molecole',
-            [round(molecole / 2, 0), molecole * 2, ritmo, secondi * 10],
-            f'Si moltiplica il ritmo per il tempo: {numero_it(ritmo)} · {numero_it(secondi)} = {numero_it(molecole)}.',
-            ['Quantità = ritmo · tempo.', f'{numero_it(ritmo)} · {numero_it(secondi)}.', f'{numero_it(molecole)} molecole.'],
+            f"In una cellula, se {cambio} e il resto non cambia, di quante volte cambia la velocità di diffusione semplice?",
+            fattore, "volte",
+            [round(1 / fattore, 3), round(fattore * 3, 2), round(fattore / 3, 2), round(fattore + 0.25, 2)],
+            f"La diffusione cresce con la superficie e con il gradiente e diminuisce con lo spessore della membrana: la nuova velocità è {numero_it(fattore)} volte quella iniziale.",
+            ["Superficie e gradiente aumentano la velocità, lo spessore la riduce.", f"Il fattore complessivo è {numero_it(fattore)}.", f"La velocità diventa {numero_it(fattore)} volte quella di partenza."],
             forma(i),
         )
 
@@ -107,15 +116,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 8. molarità del cloruro di sodio
-    for i, percentuale in enumerate(b.campione([0.9, 0.45, 2, 3, 5, 0.5, 1.5, 7], 8)):
-        molarita = round(percentuale * 10 / 58.5, 3)
+    # 8. osmolarità di una soluzione di cloruro di sodio
+    for i, grammi in enumerate(b.campione([9, 4.5, 18, 5.85, 2.925, 11.7, 0.9, 23.4], 8)):
+        osmolarita = round(grammi / 58.5 * 2 * 1000, 1)
         arg.quantita(
-            f'Una soluzione di NaCl al {numero_it(percentuale)}% (m/v) contiene {numero_it(percentuale * 10)} g di sale per litro. Qual è la sua molarità? (M = 58,5 g/mol)',
-            molarita, 'mol/L',
-            [round(molarita * 2, 3), round(molarita / 2, 3), round(percentuale, 3), round(percentuale * 10 / 100, 3)],
-            f'Si divide la concentrazione in g/L per la massa molare: {numero_it(percentuale * 10)} : 58,5 = {numero_it(molarita)} mol/L.',
-            ['Prima si passa da % (m/v) a g/L moltiplicando per 10.', f'{numero_it(percentuale * 10)} : 58,5.', f'M = {numero_it(molarita)} mol/L.'],
+            f"Una soluzione contiene {numero_it(grammi)} g di NaCl per litro. Quanti milliosmoli per litro contiene? (M NaCl = 58,5 g/mol; NaCl si dissocia in due ioni)",
+            osmolarita, "mOsm/L",
+            [round(grammi / 58.5 * 1000, 1), round(grammi / 58.5 * 4 * 1000, 1), round(grammi * 1000, 1), round(grammi / 58.5, 3)],
+            f"Le moli di NaCl sono {numero_it(grammi)} : 58,5 = {numero_it(round(grammi / 58.5, 3))} per litro; ogni formula dà due ioni, quindi {numero_it(round(grammi / 58.5, 3))} · 2 · 1000 = {numero_it(osmolarita)} mOsm/L.",
+            ["L'osmolarità conta tutte le particelle in soluzione.", f"NaCl dà 2 ioni: {numero_it(round(grammi / 58.5, 3))} mol/L · 2 = {numero_it(round(grammi / 58.5 * 2, 3))} osmol/L.", f"In milliosmoli: {numero_it(osmolarita)} mOsm/L."],
             forma(i),
         )
 
@@ -147,16 +156,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 11. volume da prelevare
-    for i, (massa, concentrazione) in enumerate(b.campione([(4.5, 9), (9, 9), (2, 20), (6, 30),
-                                                             (8, 20), (5, 40), (1, 50), (18, 30)], 8)):
-        volume = round(massa / concentrazione * 1000, 0)
+    # 11. ioni mossi dalla pompa sodio-potassio
+    for i, atp in enumerate(b.campione([10, 20, 30, 50, 100, 150, 200, 300], 8)):
+        ioni = 5 * atp
         arg.quantita(
-            f'Quanti mL di una soluzione con {numero_it(concentrazione)} g/L contengono {numero_it(massa)} g di soluto?',
-            volume, 'mL',
-            [round(volume / 2, 0), round(volume * 2, 0), round(massa * 100, 0), round(massa / concentrazione, 2)],
-            f'Si divide la massa per la concentrazione, poi si passa ai mL: {numero_it(massa)} : {numero_it(concentrazione)} = {numero_it(round(massa / concentrazione, 3))} L = {numero_it(volume)} mL.',
-            ['Il volume in litri è massa / concentrazione.', f'{numero_it(massa)} : {numero_it(concentrazione)} = {numero_it(round(massa / concentrazione, 3))} L.', f'Cioè {numero_it(volume)} mL.'],
+            f"La pompa sodio-potassio, per ogni ATP idrolizzato, espelle 3 ioni Na⁺ e introduce 2 ioni K⁺. Quanti ioni in tutto muove consumando {numero_it(atp)} ATP?",
+            ioni, "ioni",
+            [3 * atp, 2 * atp, ioni * 2, round(atp / 5, 1)],
+            f"Ogni ATP sposta 3 + 2 = 5 ioni: {numero_it(atp)} · 5 = {numero_it(ioni)} ioni.",
+            ["Si sommano gli ioni usciti e quelli entrati.", f"3 Na⁺ + 2 K⁺ = 5 ioni per ATP.", f"{numero_it(atp)} · 5 = {numero_it(ioni)} ioni."],
             forma(i),
         )
 
@@ -374,7 +382,6 @@ def aggiungi(b):
             spiegazione,
             ['Occludenti: sigillano; desmosomi: ancorano; gap: comunicano.', 'La matrice dà sostegno e segnali.', 'L\'adesione è importante anche nei tumori.'],
         )
-
 
     # 18. proteine di membrana
     for i, (densita, area) in enumerate(b.campione([(100, 4), (200, 3), (500, 2), (50, 8), (1000, 5),

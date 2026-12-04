@@ -14,33 +14,57 @@ def aggiungi(b):
     def forma(i):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
-    # 1. battiti in un intervallo di tempo
-    for i, (frequenza, minuti) in enumerate(b.campione([(60, 10), (70, 30), (80, 15), (100, 5),
-                                                          (120, 2), (50, 60), (90, 20), (75, 40),
-                                                          (150, 4), (65, 12)], 10)):
-        battiti = frequenza * minuti
-        arg.quantita(
-            f'Il cuore di un mammifero batte {numero_it(frequenza)} volte al minuto. Quanti battiti compie in {numero_it(minuti)} minuti?',
-            battiti, 'battiti',
-            [round(battiti / 2, 0), battiti * 2, frequenza, minuti * 10],
-            f'Si moltiplica la frequenza per il tempo: {numero_it(frequenza)} · {numero_it(minuti)} = {numero_it(battiti)}.',
-            ['Battiti = frequenza · tempo.', f'{numero_it(frequenza)} · {numero_it(minuti)}.', f'{numero_it(battiti)} battiti.'],
-            forma(i),
+    # 1. consumo di ossigeno per chilogrammo
+    animali_consumi = [
+        ("topo", 0.02, 4, "elefante", 3000, 6000),
+        ("colibrì", 0.004, 2, "struzzo", 100, 300),
+        ("pipistrello", 0.01, 3, "cavallo", 500, 1500),
+        ("rondine", 0.02, 5, "gabbiano", 1, 50),
+        ("coniglio", 2, 60, "mucca", 600, 2400),
+        ("ratto", 0.3, 15, "cane", 20, 200),
+        ("passero", 0.03, 7, "aquila", 5, 100),
+        ("criceto", 0.1, 8, "pecora", 80, 400),
+        ("lucertola", 0.05, 2, "coccodrillo", 200, 400),
+        ("coniglio nano", 2, 40, "coniglio grande", 8, 160),
+    ]
+    for i, (nome1, massa1, o1, nome2, massa2, o2) in enumerate(b.campione(animali_consumi, 10)):
+        specifico1 = round(o1 / massa1, 1)
+        specifico2 = round(o2 / massa2, 1)
+        opzione1 = f"Il {nome1}"
+        opzione2 = f"Il {nome2}"
+        if specifico1 > specifico2:
+            giusta = opzione1
+            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico1)} mL/kg al minuto per il {nome1} e {numero_it(specifico2)} per il {nome2}: gli animali piccoli consumano più ossigeno per chilogrammo."
+        elif specifico2 > specifico1:
+            giusta = opzione2
+            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico2)} mL/kg al minuto per il {nome2} e {numero_it(specifico1)} per il {nome1}."
+        else:
+            giusta = "I due animali hanno lo stesso consumo per chilogrammo"
+            spiegazione = f"Entrambi consumano {numero_it(specifico1)} mL/kg al minuto: cresce il consumo totale con la massa, non il consumo specifico."
+        arg.scelta(
+            f"Un {nome1} di {numero_it(massa1)} kg consuma {numero_it(o1)} mL di ossigeno al minuto; un {nome2} di {numero_it(massa2)} kg ne consuma {numero_it(o2)}. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+            [opzione1, opzione2, "I due animali hanno lo stesso consumo per chilogrammo", "Non si può stabilire senza conoscere l'età"],
+            giusta,
+            spiegazione,
+            ["Il consumo specifico è il consumo diviso per la massa.", f"{numero_it(o1)} : {numero_it(massa1)} e {numero_it(o2)} : {numero_it(massa2)}.", "Gli animali piccoli hanno un metabolismo per chilogrammo più alto."],
         )
 
-    # 2. atti respiratori in un'ora
-    for i, (atti, ore) in enumerate(b.campione([(15, 2), (20, 1), (12, 3), (25, 2), (10, 6), (30, 1), (18, 4), (14, 5)], 8)):
-        totale = atti * 60 * ore
+        # 2. ventilazione al minuto a riposo e sotto sforzo
+    for i, (f1, v1, f2, v2) in enumerate(b.campione([(12, 500, 36, 1500), (15, 500, 45, 2000), (20, 400, 40, 1200),
+                                                      (10, 600, 50, 1800), (12, 600, 48, 1500), (20, 500, 50, 2500),
+                                                      (14, 700, 42, 2100), (12, 500, 60, 3000)], 8)):
+        riposo = f1 * v1
+        sforzo = f2 * v2
+        volte = round(sforzo / riposo, 1)
         arg.quantita(
-            f'Un mammifero compie {numero_it(atti)} atti respiratori al minuto. Quanti ne compie in {numero_it(ore)} ore?',
-            totale, 'atti',
-            [atti * ore, atti * 60, totale * 2, atti * 100],
-            f'In un\'ora ci sono 60 minuti: {numero_it(atti)} · 60 · {numero_it(ore)} = {numero_it(totale)} atti.',
-            ['Trasforma le ore in minuti.', f'{numero_it(atti)} · {numero_it(60 * ore)}.', f'{numero_it(totale)} atti.'],
+            f"A riposo un mammifero compie {numero_it(f1)} atti respiratori al minuto con un volume corrente di {numero_it(v1)} mL; sotto sforzo compie {numero_it(f2)} atti al minuto con {numero_it(v2)} mL. Quante volte aumenta la ventilazione al minuto?",
+            volte, "volte",
+            [round(f2 / f1, 1), round(v2 / v1, 1), round(volte / 2, 1), round(volte * 2, 1)],
+            f"La ventilazione è frequenza · volume corrente: {numero_it(f1)} · {numero_it(v1)} = {numero_it(riposo)} mL/min a riposo e {numero_it(f2)} · {numero_it(v2)} = {numero_it(sforzo)} mL/min sotto sforzo, cioè {numero_it(volte)} volte tanto.",
+            ["Si calcola la ventilazione nei due casi.", f"{numero_it(riposo)} mL/min a riposo, {numero_it(sforzo)} mL/min sotto sforzo.", f"{numero_it(sforzo)} : {numero_it(riposo)} = {numero_it(volte)} volte."],
             forma(i),
         )
-
-    # 3. ossigeno consumato
+# 3. ossigeno consumato
     for i, (consumo, minuti) in enumerate(b.campione([(5, 10), (10, 5), (8, 15), (12, 10), (6, 20),
                                                        (20, 3), (4, 30), (15, 8), (9, 12), (7, 25)], 10)):
         totale = consumo * minuti
@@ -80,15 +104,16 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 6. gestazione in settimane
-    for i, giorni in enumerate(b.campione([21, 28, 35, 42, 56, 63, 70, 112, 140, 280], 10)):
-        settimane = giorni // 7
+    # 6. fabbisogno giornaliero di ossigeno
+    for i, (specifico, massa) in enumerate(b.campione([(10, 2), (20, 0.5), (5, 10), (15, 1), (8, 4),
+                                                       (25, 0.2), (12, 3), (6, 20), (30, 0.1), (9, 5)], 10)):
+        litri = round(specifico * massa * 1440 / 1000, 1)
         arg.quantita(
-            f'La gestazione di una specie dura {numero_it(giorni)} giorni. Quante settimane dura?',
-            settimane, 'settimane',
-            [giorni // 14, giorni // 5, giorni * 7, giorni // 30],
-            f'Una settimana ha 7 giorni: {numero_it(giorni)} : 7 = {numero_it(settimane)} settimane.',
-            ['1 settimana = 7 giorni.', f'{numero_it(giorni)} : 7.', f'{numero_it(settimane)} settimane.'],
+            f"Un mammifero consuma {numero_it(specifico)} mL di ossigeno per kg al minuto. Quanto ossigeno consuma in un giorno un esemplare di {numero_it(massa)} kg?",
+            litri, "L",
+            [round(specifico * massa / 1000, 3), round(specifico * 1440 / 1000, 1), round(specifico * massa * 1440, 1), round(litri * 2, 1)],
+            f"In un giorno ci sono 1440 minuti: {numero_it(specifico)} · {numero_it(massa)} · 1440 = {numero_it(round(specifico * massa * 1440, 0))} mL, cioè {numero_it(litri)} L.",
+            ["Un giorno ha 24 · 60 = 1440 minuti.", f"Consumo al minuto: {numero_it(specifico)} · {numero_it(massa)} = {numero_it(round(specifico * massa, 1))} mL.", f"In 1440 minuti: {numero_it(litri)} L."],
             forma(i),
         )
 
@@ -106,15 +131,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 8. lunghezze da centimetri a metri
-    for i, cm in enumerate(b.campione([50, 75, 120, 200, 35, 90, 250, 400, 15, 600], 10)):
-        metri = round(cm / 100, 2)
+    # 8. massa e lunghezza negli animali isomorfi
+    for i, volte in enumerate(b.campione([1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12], 10)):
+        massa = round(volte ** 3, 2)
         arg.quantita(
-            f'Un animale è lungo {numero_it(cm)} cm. Quanti metri sono?',
-            metri, 'm',
-            [cm * 10, round(cm / 10, 2), cm, round(cm / 1000, 3)],
-            f'1 m vale 100 cm: {numero_it(cm)} : 100 = {numero_it(metri)} m.',
-            ['1 m = 100 cm.', f'{numero_it(cm)} : 100.', f'{numero_it(metri)} m.'],
+            f"Due animali hanno la stessa forma; uno è {numero_it(volte)} volte più lungo dell'altro. Quante volte è maggiore la sua massa? (la massa cresce come il cubo della lunghezza)",
+            massa, "volte",
+            [volte, round(volte ** 2, 2), round(massa * 2, 2), round(massa / 2, 2)],
+            f"La massa cresce con il cubo delle dimensioni lineari: {numero_it(volte)}³ = {numero_it(massa)} volte.",
+            ["Le lunghezze crescono in proporzione.", "Le superfici vanno con il quadrato, i volumi con il cubo.", f"{numero_it(volte)}³ = {numero_it(massa)} volte."],
             forma(i),
         )
 

@@ -34,7 +34,7 @@ def aggiungi(b):
         arg.quantita(
             f'Una foglia ha {numero_it(densita)} stomi per mm² e una superficie di {numero_it(area)} mm². Quanti stomi contiene in tutto?',
             stomi, 'stomi',
-            [round(stomi / 2, 0), stomi * 2, densita, area],
+            [round(stomi / 2, 0), stomi * 2, round(stomi / 10, 0), round(densita * 2, 0)],
             f'Si moltiplica la densità per la superficie: {numero_it(densita)} · {numero_it(area)} = {numero_it(stomi)} stomi.',
             ['Densità · superficie = numero totale.', f'{numero_it(densita)} · {numero_it(area)}.', f'{numero_it(stomi)} stomi.'],
             forma(i),
@@ -92,28 +92,31 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. peli radicali
-    for i, (peli, cm) in enumerate(b.campione([(100, 5), (200, 3), (150, 4), (80, 10), (50, 20),
-                                                 (300, 2), (120, 6), (60, 8), (250, 3), (90, 12)], 10)):
-        totale = peli * cm
+    # 7. quanta acqua resta per la crescita
+    for i, (assorbita, traspirata) in enumerate(b.campione([(100, 96), (50, 45), (200, 190), (80, 72),
+                                                             (150, 135), (20, 17), (300, 270), (40, 34),
+                                                             (120, 102), (60, 45)], 10)):
+        percentuale = round((assorbita - traspirata) / assorbita * 100, 1)
         arg.quantita(
-            f'Una radice ha {numero_it(peli)} peli radicali per centimetro. Quanti peli ha in {numero_it(cm)} cm?',
-            totale, 'peli',
-            [round(totale / 2, 0), totale * 2, peli, cm],
-            f'Si moltiplica il numero per centimetro per la lunghezza: {numero_it(peli)} · {numero_it(cm)} = {numero_it(totale)} peli.',
-            ['Peli per cm · lunghezza in cm.', f'{numero_it(peli)} · {numero_it(cm)}.', f'{numero_it(totale)} peli.'],
+            f"Una pianta assorbe {numero_it(assorbita)} L d'acqua e ne traspira {numero_it(traspirata)} L. Quale percentuale dell'acqua assorbita resta per la crescita e il metabolismo?",
+            percentuale, "%",
+            [round(traspirata / assorbita * 100, 1), round(assorbita - traspirata, 1), round(100 - percentuale, 1), round(percentuale * 2, 1)],
+            f"La differenza è {numero_it(assorbita - traspirata)} L su {numero_it(assorbita)}: {numero_it(assorbita - traspirata)} : {numero_it(assorbita)} · 100 = {numero_it(percentuale)}%.",
+            ["Si sottrae l'acqua traspirata da quella assorbita.", f"{numero_it(assorbita)} − {numero_it(traspirata)} = {numero_it(assorbita - traspirata)} L.", f"Resta il {numero_it(percentuale)}% dell'acqua assorbita."],
             forma(i),
         )
 
-    # 8. altezza da millimetri a metri
-    for i, mm in enumerate(b.campione([50, 120, 250, 400, 750, 1000, 1500, 2000, 80, 3000], 10)):
-        metri = round(mm / 1000, 3)
+    # 8. acqua necessaria per produrre biomassa
+    for i, (litri, grammi) in enumerate(b.campione([(400, 500), (300, 250), (500, 100), (250, 1000),
+                                                     (400, 250), (600, 50), (350, 500), (200, 2000),
+                                                     (450, 200), (300, 800)], 10)):
+        totale = round(litri * grammi / 1000, 1)
         arg.quantita(
-            f'Una pianta è alta {numero_it(mm)} mm. Quanti metri sono?',
-            metri, 'm',
-            [round(mm / 100, 3), mm * 10, mm, round(mm / 10000, 4)],
-            f'1 m vale 1000 mm: {numero_it(mm)} : 1000 = {numero_it(metri)} m.',
-            ['1 m = 1000 mm.', f'{numero_it(mm)} : 1000.', f'{numero_it(metri)} m.'],
+            f"Per produrre 1 kg di biomassa secca una pianta traspira {numero_it(litri)} L d'acqua. Quanti litri servono per {numero_it(grammi)} g di biomassa secca?",
+            totale, "L",
+            [round(litri * grammi, 1), round(litri / grammi * 1000, 3), round(totale * 2, 1), round(totale / 2, 1)],
+            f"{numero_it(grammi)} g sono {numero_it(round(grammi / 1000, 3))} kg, quindi servono {numero_it(litri)} · {numero_it(round(grammi / 1000, 3))} = {numero_it(totale)} L.",
+            ["Si convertono i grammi in chilogrammi.", f"{numero_it(grammi)} g = {numero_it(round(grammi / 1000, 3))} kg.", f"{numero_it(litri)} · {numero_it(round(grammi / 1000, 3))} = {numero_it(totale)} L."],
             forma(i),
         )
 
@@ -351,7 +354,6 @@ def aggiungi(b):
             spiegazione,
             ['Deserto: spine e fusti carnosi.', 'Conifere: aghi per resistere a freddo e siccità.', 'Ogni ambiente seleziona adattamenti diversi.'],
         )
-
 
     # 17. ossigeno liberato
     for i, (ml, ore) in enumerate(b.campione([(10, 5), (20, 3), (5, 8), (15, 4), (25, 2), (12, 10),

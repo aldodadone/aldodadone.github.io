@@ -83,15 +83,23 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 6. acqua nel corpo umano
-    for i, massa in enumerate(b.campione([40, 45, 50, 55, 60, 65, 70, 75, 80, 90], 10)):
-        acqua = round(massa * 0.6, 1)
+    # 6. quoziente respiratorio
+    respirazione = [(10, 7), (20, 20), (10, 8), (20, 17), (10, 9), (20, 15),
+                    (30, 30), (15, 10.5), (40, 32), (25, 17.5)]
+    for i, (o2, co2) in enumerate(b.campione(respirazione, 10)):
+        quoziente = round(co2 / o2, 2)
+        if quoziente >= 0.98:
+            substrato = "carboidrati"
+        elif quoziente <= 0.75:
+            substrato = "lipidi"
+        else:
+            substrato = "una miscela di carboidrati e lipidi"
         arg.quantita(
-            f'Nel corpo umano l\'acqua è circa il 60% della massa. Quanti chilogrammi d\'acqua contiene una persona di {numero_it(massa)} kg?',
-            acqua, 'kg',
-            [round(massa * 0.4, 1), round(massa * 0.7, 1), massa, round(massa * 0.5, 1)],
-            f'Il 60% di {numero_it(massa)} kg è {numero_it(acqua)} kg d\'acqua.',
-            ['Il 60% si calcola moltiplicando per 0,6.', f'{numero_it(massa)} · 0,6.', f'Si ottengono {numero_it(acqua)} kg.'],
+            f"In un esperimento un animale consuma {numero_it(o2)} mol di O₂ e libera {numero_it(co2)} mol di CO₂. Qual è il suo quoziente respiratorio (CO₂/O₂)?",
+            quoziente, "",
+            [round(o2 / co2, 2), round(quoziente * 2, 2), round(2 * quoziente - 1, 2), round(1 - quoziente, 2)],
+            f"Il quoziente respiratorio è il rapporto fra CO₂ prodotto e O₂ consumato: {numero_it(co2)} : {numero_it(o2)} = {numero_it(quoziente)}. Un valore così indica {substrato}.",
+            ["Si rapportano le moli di CO₂ e di O₂.", f"QR = {numero_it(co2)} : {numero_it(o2)}.", f"QR = {numero_it(quoziente)}, tipico di {substrato}."],
             forma(i),
         )
 

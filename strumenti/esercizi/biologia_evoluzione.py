@@ -50,15 +50,17 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 4. età dal numero di emivite
+    # 4. età di un reperto dalla percentuale di carbonio-14
     for i, emivite in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10)):
+        percentuale = round(100 / 2 ** emivite, 4)
         anni = 5730 * emivite
+        articolo = "lo" if numero_it(percentuale).startswith("0") else "il"
         arg.quantita(
-            f'Il carbonio-14 ha un tempo di dimezzamento di 5730 anni. Quanti anni sono passati se sono trascorse {numero_it(emivite)} emivite?',
-            anni, 'anni',
-            [round(anni / 2, 0), anni * 2, 5730, emivite * 1000],
-            f'Si moltiplica il tempo di dimezzamento per il numero di emivite: {numero_it(emivite)} · 5730 = {numero_it(anni)} anni.',
-            ['Ogni emivita vale 5730 anni.', f'{numero_it(emivite)} · 5730.', f'{numero_it(anni)} anni.'],
+            f"In un reperto resta {articolo} {numero_it(percentuale)}% del carbonio-14 iniziale. Quanti anni sono passati? (emivita del carbonio-14: 5730 anni)",
+            anni, "anni",
+            [anni + 5730, round(anni / 2, 0), anni * 2, round(anni * 1.5, 0)],
+            f"Il {numero_it(percentuale)}% corrisponde a {numero_it(emivite)} dimezzamenti (100 : 2^{numero_it(emivite)}), quindi {numero_it(emivite)} · 5730 = {numero_it(anni)} anni.",
+            ["Ogni emivita lascia metà del carbonio-14.", f"100 : 2^{numero_it(emivite)} = {numero_it(percentuale)}%.", f"L'età è {numero_it(emivite)} · 5730 = {numero_it(anni)} anni."],
             forma(i),
         )
 
@@ -99,28 +101,27 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 8. crescita di una popolazione
-    for i, n in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 10, 12], 10)):
+    # 8. tempo di raddoppio di una popolazione
+    for i, tasso in enumerate(b.campione([1, 2, 3.5, 4, 5, 7, 10, 14, 20, 35], 10)):
+        anni = round(70 / tasso, 1)
         arg.quantita(
-            f'Una popolazione di {numero_it(2)} individui raddoppia a ogni generazione. Quanti individui ci sono dopo {numero_it(n)} generazioni?',
-            2 * 2 ** n, 'individui',
-            [2 * n, 2 ** n, 2 * 2 ** (n - 1) if n > 1 else 4, 2 * n * 2],
-            f'La crescita è esponenziale: 2 · 2^{numero_it(n)} = {numero_it(2 * 2 ** n)} individui.',
-            ['Ogni generazione raddoppia il numero.', f'2 · 2^{numero_it(n)}.', f'{numero_it(2 * 2 ** n)} individui.'],
+            f"Una popolazione cresce del {numero_it(tasso)}% ogni anno. Con la regola del 70 (anni di raddoppio ≈ 70 : tasso percentuale), in quanti anni raddoppia?",
+            anni, "anni",
+            [round(tasso * 10, 1), round(100 / tasso, 1), round(70 * tasso, 1), round(anni / 3, 2)],
+            f"Si divide 70 per il tasso percentuale: 70 : {numero_it(tasso)} ≈ {numero_it(anni)} anni.",
+            ["La regola del 70 vale per le crescite esponenziali.", f"70 : {numero_it(tasso)}.", f"Il raddoppio richiede circa {numero_it(anni)} anni."],
             forma(i),
         )
 
-    # 9. calo percentuale di una popolazione
-    for i, (n, calo) in enumerate(b.campione([(1000, 10), (2000, 20), (500, 40), (800, 25),
-                                               (1200, 50), (400, 10), (3000, 5), (600, 30),
-                                               (1500, 20), (900, 25)], 10)):
-        dopo = round(n * (1 - calo / 100), 1)
+    # 9. orologio molecolare
+    for i, divergenza in enumerate(b.campione([1, 2, 3, 4, 5, 6, 7, 8, 10, 12], 10)):
+        milioni = round(divergenza / 2, 1)
         arg.quantita(
-            f'Una popolazione di {numero_it(n)} individui diminuisce del {numero_it(calo)}% in un anno. Quanti individui restano dopo un anno?',
-            dopo, 'individui',
-            [round(n * calo / 100, 1), round(n + n * calo / 100, 1), n, round(dopo / 2, 1)],
-            f'Si sottrae la perdita: {numero_it(n)} − {numero_it(round(n * calo / 100, 1))} = {numero_it(dopo)} individui.',
-            ['La perdita è la percentuale del totale.', f'Perdita = {numero_it(round(n * calo / 100, 1))}.', f'Restano {numero_it(dopo)} individui.'],
+            f"Due specie mostrano una divergenza del {numero_it(divergenza)}% nelle sequenze di un gene. Se ogni ramo accumula l'1% di differenze ogni milione di anni, da quanti milioni di anni si sono separate?",
+            milioni, "milioni di anni",
+            [divergenza, divergenza * 2, round(divergenza / 4, 2), round(divergenza * 10, 1)],
+            f"Le differenze si sommano sui due rami, che divergono del 2% ogni milione di anni: {numero_it(divergenza)} : 2 = {numero_it(milioni)} milioni di anni.",
+            ["Ogni ramo accumula differenze per conto proprio.", f"La divergenza cresce del 2% per milione di anni.", f"{numero_it(divergenza)} : 2 = {numero_it(milioni)} milioni di anni."],
             forma(i),
         )
 
@@ -349,7 +350,6 @@ def aggiungi(b):
             spiegazione,
             ['Primati: scimpanzé il parente più vicino.', 'Bipedismo prima dell\'encefalizzazione.', 'Homo sapiens compare in Africa.'],
         )
-
 
     # 18. orologio molecolare
     for i, (differenze, tasso) in enumerate(b.campione([(24, 3), (15, 5), (36, 4), (50, 5), (18, 6),

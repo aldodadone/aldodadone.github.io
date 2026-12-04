@@ -17,7 +17,7 @@ def aggiungi(b):
         return 'completamento' if i % 3 == 0 else 'scelta'
 
     # 1. crescita di una colonia
-    for i, (iniziali, generazioni) in enumerate(b.campione([(10, 3), (100, 2), (50, 4), (1, 10), (20, 5),
+    for i, (iniziali, generazioni) in enumerate(b.campione([(10, 3), (100, 2), (50, 4), (3, 10), (20, 5),
                                                              (200, 3), (5, 6), (500, 2), (30, 4), (1000, 3)], 10)):
         finali = iniziali * 2 ** generazioni
         arg.quantita(
@@ -57,8 +57,8 @@ def aggiungi(b):
         )
 
     # 4. replicazione virale
-    for i, (virioni, cicli) in enumerate(b.campione([(1, 12), (10, 6), (100, 3), (1000, 4), (5, 8),
-                                                     (50, 5), (200, 2), (1, 20)], 8)):
+    for i, (virioni, cicli) in enumerate(b.campione([(2, 12), (10, 6), (100, 3), (1000, 4), (5, 8),
+                                                     (50, 5), (200, 2), (3, 20)], 8)):
         copie = virioni * 2 ** cicli
         arg.quantita(
             f'Un virus raddoppia il numero di copie a ogni ciclo di replicazione. Da {numero_it(virioni)} virioni, quante copie ci sono dopo {numero_it(cicli)} cicli?',
@@ -93,17 +93,19 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 7. riduzione percentuale di una popolazione
-    for i, (prima, dopo) in enumerate(b.campione([(1000, 100), (500, 50), (2000, 500), (800, 200),
-                                                    (400, 40), (10000, 1000), (600, 150), (250, 25),
-                                                    (1200, 300), (900, 90)], 10)):
-        riduzione = round((prima - dopo) / prima * 100, 2)
+    # 7. tempo di generazione
+    for i, (inizio, fine, ore) in enumerate(b.campione([(100, 800, 6), (50, 400, 4), (200, 1600, 8),
+                                                         (10, 640, 6), (500, 4000, 10), (25, 200, 3),
+                                                         (40, 1280, 9), (80, 640, 3), (60, 480, 4),
+                                                         (150, 1200, 3)], 10)):
+        generazioni = math.log2(fine / inizio)
+        minuti = round(ore * 60 / generazioni, 1)
         arg.quantita(
-            f'Dopo un trattamento i batteri passano da {numero_it(prima)} a {numero_it(dopo)}. Qual è la riduzione percentuale?',
-            riduzione, '%',
-            [round(dopo / prima * 100, 2), round((prima - dopo) / dopo * 100, 2), prima - dopo, round(riduzione * 2, 2)],
-            f'La riduzione è {numero_it(prima - dopo)} su {numero_it(prima)}, cioè {numero_it(riduzione)}%.',
-            ['Riduzione = (iniziale − finale) / iniziale · 100.', f'{numero_it(prima - dopo)} : {numero_it(prima)} · 100.', f'{numero_it(riduzione)}%.'],
+            f"Una colonia passa da {numero_it(inizio)} a {numero_it(fine)} batteri in {numero_it(ore)} ore. Qual è il tempo di generazione in minuti?",
+            minuti, "minuti",
+            [round(minuti * 2, 1), round(ore * 60, 0), round(ore * 60 / (fine / inizio), 1), round(ore * 60 / generazioni / 2, 1)],
+            f"Il numero finale è {numero_it(round(fine / inizio, 0))} volte quello iniziale, cioè 2^{numero_it(generazioni)}: {numero_it(ore)} ore divise in {numero_it(generazioni)} generazioni danno {numero_it(minuti)} minuti l'una.",
+            ["Si contano le generazioni dal rapporto finale/iniziale.", f"{numero_it(fine)} : {numero_it(inizio)} = {numero_it(round(fine / inizio, 0))} = 2^{numero_it(generazioni)}.", f"{numero_it(ore * 60)} minuti : {numero_it(generazioni)} = {numero_it(minuti)} minuti."],
             forma(i),
         )
 
@@ -122,15 +124,15 @@ def aggiungi(b):
             forma(i),
         )
 
-    # 9. risposta immunitaria
-    for i, (giorni, raddoppio) in enumerate(b.campione([(6, 2), (9, 3), (10, 2), (12, 4), (8, 2), (15, 3), (14, 2), (20, 5)], 8)):
-        volte = 2 ** (giorni // raddoppio)
+    # 9. soglia di immunità di gregge
+    for i, r0 in enumerate(b.campione([2, 2.5, 3, 3.5, 4, 5, 6, 10], 8)):
+        soglia = round((1 - 1 / r0) * 100, 1)
         arg.quantita(
-            f'Dopo la vaccinazione gli anticorpi raddoppiano ogni {numero_it(raddoppio)} giorni. Di quante volte aumentano in {numero_it(giorni)} giorni?',
-            volte, 'volte',
-            [giorni // raddoppio, volte * 2, round(volte / 2, 0), giorni],
-            f'Ci sono {numero_it(giorni // raddoppio)} raddoppi: 2^{numero_it(giorni // raddoppio)} = {numero_it(volte)} volte.',
-            ['Si conta quanti raddoppi avvengono.', f'{numero_it(giorni)} : {numero_it(raddoppio)} = {numero_it(giorni // raddoppio)} raddoppi.', f'2^{numero_it(giorni // raddoppio)} = {numero_it(volte)}.'],
+            f"In un'epidemia con numero di riproduzione di base R₀ = {numero_it(r0)}, la soglia di immunità di gregge è (1 − 1/R₀) · 100. Quale percentuale della popolazione deve essere immune?",
+            soglia, "%",
+            [round(100 / r0, 1), round(soglia - 10, 1), round(soglia + 10, 1), round(r0 * 10, 1)],
+            f"Il rapporto 1 : {numero_it(r0)} vale {numero_it(round(1 / r0, 3))}, quindi 1 − {numero_it(round(1 / r0, 3))} = {numero_it(round(1 - 1 / r0, 3))}, cioè {numero_it(soglia)}% di immuni.",
+            ["La soglia cresce con la contagiosità del patogeno.", f"1 − 1/{numero_it(r0)} = {numero_it(round(1 - 1 / r0, 3))}.", f"Serve il {numero_it(soglia)}% della popolazione immune."],
             forma(i),
         )
 
