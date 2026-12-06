@@ -604,22 +604,25 @@
     var box = document.getElementById('portfolio');
     if (!box) return;
 
+    /* quando il portfolio è composto la copertina fa da apertura: la scheda
+       introduttiva della pagina sparisce, per non ripetere lo stesso titolo */
+    var testa = document.getElementById('testa-portfolio');
+    if (testa) testa.hidden = !!(stato.nome && M.quadro(stato, adesso()).chiuso);
+
     if (!stato.nome) {
-      box.innerHTML = '<div class="o-lavoro"><p class="o-occhiello">Portfolio</p>' +
-        '<h2>Il percorso non è ancora iniziato</h2>' +
-        '<p class="o-aiuto" style="max-width:40em;font-size:16px">Il portfolio si compone quando le otto unità sono chiuse. Puoi aprire il percorso e cominciare dalla prima.</p>' +
-        '<div class="o-riga"><a class="o-btn o-btn--pieno" href="percorso.html">Apri il percorso</a></div></div>';
+      box.innerHTML = '<div class="o-card o-card--piatto">' +
+        '<p class="o-aiuto" style="font-size:16px;max-width:42em">Il percorso non è ancora iniziato su questo dispositivo. Il portfolio si compone quando le otto unità sono chiuse: si comincia dalla prima.</p>' +
+        '<div class="o-azioni" style="margin-top:18px"><a class="o-btn o-btn--pieno" href="percorso.html">Inizia il percorso</a></div>' +
+        '</div>';
       return;
     }
 
     var q = M.quadro(stato, adesso());
     if (!q.chiuso) {
-      box.innerHTML = '<div class="o-lavoro">' +
-        '<p class="o-occhiello">Portfolio</p>' +
-        '<h2>Non ancora disponibile</h2>' +
-        '<p class="o-aiuto" style="max-width:40em;font-size:16px">Il portfolio si compone soltanto quando tutte le unità sono chiuse. Al momento risultano concluse ' + q.completate + ' unità su ' + M.TOTALE + '.</p>' +
+      box.innerHTML = '<div class="o-card o-card--piatto">' +
+        '<p class="o-aiuto" style="font-size:16px;max-width:42em">Il portfolio non è ancora disponibile: si compone soltanto quando tutte le unità sono chiuse. Al momento risultano concluse ' + q.completate + ' unità su ' + M.TOTALE + '.</p>' +
         '<div class="o-progresso" style="margin-top:16px"><span class="o-progresso__barra" style="width:' + Math.round((q.completate / q.totale) * 100) + '%"></span></div>' +
-        '<div class="o-riga" style="margin-top:20px"><a class="o-btn o-btn--pieno" href="percorso.html">Torna al percorso</a></div>' +
+        '<div class="o-azioni" style="margin-top:18px"><a class="o-btn o-btn--vuoto" href="percorso.html">Torna al percorso</a></div>' +
         '</div>';
       return;
     }

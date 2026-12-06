@@ -31,12 +31,29 @@
 
 <main id="contenuto">
 
-  <section class="o-wrap o-blocco o-blocco--primo">
-    <h1 style="margin:0">Le otto unità</h1>
-    <p class="o-lead" style="margin-top:18px">Ogni unità propone una commessa, un tempo minimo di elaborazione e una verifica scritta del proprio lavoro. L’unità successiva si apre quando il tempo è trascorso e la verifica è completa.</p>
-    <div class="o-progresso" style="margin-top:26px"><span class="o-progresso__barra" data-barra style="width:0%"></span></div>
-    <p class="o-progresso__nota" data-avanzamento>Nessuna unità chiusa.</p>
-    <p class="o-aiuto" style="margin-top:10px">Lo stato del percorso è conservato su questo dispositivo. Non ci sono account e nulla viene inviato altrove; i file scaricati sono l’unica copia durevole.</p>
+  <div class="o-wrap">
+    <section class="o-hero o-hero--pagina" aria-labelledby="titolo">
+      <div class="o-hero__disegno" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="o-hero__testo">
+        <p class="o-occhiello">Percorso</p>
+        <h1 id="titolo">Le otto unità</h1>
+        <p class="o-lead">Ogni unità propone una commessa, un tempo minimo di elaborazione e una verifica scritta del proprio lavoro. L’unità successiva si apre quando il tempo è trascorso e la verifica è completa.</p>
+      </div>
+    </section>
+
+    <div class="o-fatti">
+      <span class="o-fatto">8 unità</span>
+      <span class="o-fatto">7 giorni per unità</span>
+      <span class="o-fatto">300 parole minime</span>
+    </div>
+  </div>
+
+  <section class="o-wrap o-blocco o-blocco--primo" id="stato">
+    <div class="o-card o-card--piatto">
+      <div class="o-progresso"><span class="o-progresso__barra" data-barra style="width:0%"></span></div>
+      <p class="o-progresso__nota" data-avanzamento>Nessuna unità chiusa.</p>
+      <p class="o-aiuto" style="margin-top:10px">Lo stato del percorso è conservato su questo dispositivo. Non ci sono account e nulla viene inviato altrove; i file scaricati sono l’unica copia durevole.</p>
+    </div>
   </section>
 
   <section class="o-wrap o-blocco">
@@ -50,7 +67,17 @@
   </section>
 
   <section class="o-wrap o-blocco">
-    <p class="o-aiuto">Hai i file delle unità ma non lo stato del percorso? Si reimportano dalle <a href="impostazioni.html">impostazioni</a>.</p>
+    <div class="o-chiusura">
+      <span class="o-chiusura__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>
+      <div class="o-chiusura__testo">
+        <p class="o-occhiello">Ripristino</p>
+        <h2>Hai i file, non lo stato?</h2>
+        <p>Se hai cambiato browser o cancellato i dati, carica i file <span class="o-mono">.md</span> delle unità dalle impostazioni: lo stato del percorso e il portfolio vengono ricostruiti.</p>
+        <div class="o-azioni">
+          <a class="o-btn o-btn--vuoto" href="impostazioni.html">Apri le impostazioni</a>
+        </div>
+      </div>
+    </div>
   </section>
 
 </main>

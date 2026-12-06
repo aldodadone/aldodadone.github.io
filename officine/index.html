@@ -31,15 +31,97 @@
 
 <main id="contenuto">
 
-  <section class="o-wrap o-apertura o-apertura--sola">
-    <h1 class="o-logotipo o-logotipo--grande">
-      <span class="o-logotipo__riga">Officine</span>
-      <span class="o-logotipo__nome">Asva</span>
-    </h1>
-    <p class="o-lead" style="margin-top:26px">Otto unità di lavoro per chi fa grafica. Ogni unità parte da una commessa scritta e dura sette giorni: dentro c’è il lavoro, e alla fine una verifica da fare da soli. Quando si chiude l’ottava resta un portfolio.</p>
-    <div class="o-azioni" style="margin-top:28px">
-      <a class="o-btn o-btn--pieno o-btn--grande" href="percorso.html">Apri il percorso</a>
-      <a class="o-btn o-btn--vuoto o-btn--grande" href="guida.html">Guida e domande</a>
+  <div class="o-wrap">
+    <section class="o-hero o-hero--sola" aria-labelledby="titolo">
+      <div class="o-hero__disegno" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="o-hero__testo">
+        <p class="o-occhiello">Percorso per chi fa grafica</p>
+        <h1 class="o-logotipo o-logotipo--grande" id="titolo">
+          <span class="o-logotipo__riga">Officine</span>
+          <span class="o-logotipo__nome">Asva</span>
+        </h1>
+        <p class="o-lead">Otto unità di lavoro per chi fa grafica. Ogni unità parte da una commessa scritta e dura sette giorni: dentro c’è il lavoro, e alla fine una verifica da fare da soli. Quando si chiude l’ottava resta un portfolio.</p>
+        <div class="o-azioni">
+          <a class="o-btn o-btn--pieno o-btn--grande" href="percorso.html">Inizia il percorso</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="o-fatti">
+      <span class="o-fatto">8 unità</span>
+      <span class="o-fatto">7 giorni per unità</span>
+      <span class="o-fatto">una verifica scritta</span>
+      <span class="o-fatto">portfolio finale</span>
+    </div>
+  </div>
+
+  <section class="o-wrap o-blocco o-blocco--primo" id="unita">
+    <h2 class="o-sezione-t"><span class="o-livello">8</span><span class="o-sezione-t__testo">Otto unità, una dopo l’altra. Ogni commessa prepara la successiva.</span></h2>
+    <div class="o-unita-griglia">
+      <article class="o-unita">
+        <span class="o-unita__num">1</span>
+        <div class="o-unita__testo">
+          <h3>Gerarchia</h3>
+          <p>Stabilire che cosa si legge per primo, e perché.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">2</span>
+        <div class="o-unita__testo">
+          <h3>Tipografia</h3>
+          <p>Scegliere i caratteri, ordinarli, dosare corpo e interlinea.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">3</span>
+        <div class="o-unita__testo">
+          <h3>Gabbia e spazi</h3>
+          <p>Costruire un ordine senza occupare ogni centimetro.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">4</span>
+        <div class="o-unita__testo">
+          <h3>Colore e contrasto</h3>
+          <p>Scegliere pochi colori e verificarne la leggibilità.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">5</span>
+        <div class="o-unita__testo">
+          <h3>Immagine e ritaglio</h3>
+          <p>Decidere che cosa mostrare e che cosa escludere.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">6</span>
+        <div class="o-unita__testo">
+          <h3>Il manifesto</h3>
+          <p>Portare il progetto al formato reale e alla stampa.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">7</span>
+        <div class="o-unita__testo">
+          <h3>Dal manifesto al social</h3>
+          <p>Ricondurre un sistema visivo a formati diversi.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">8</span>
+        <div class="o-unita__testo">
+          <h3>La campagna</h3>
+          <p>Ricostruire il processo, non soltanto il risultato.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -66,13 +148,16 @@
   </section>
 
   <section class="o-wrap o-blocco">
-    <div class="o-card o-card--fatta">
-      <p class="o-occhiello">Alla fine</p>
-      <h2 style="font-size:clamp(26px,3.2vw,38px)">Attestato e portfolio</h2>
-      <p class="o-card__testo" style="margin-top:12px;max-width:40em">Con l’ottava unità chiusa si genera l’attestato di partecipazione, con nome, date e un codice. Il portfolio mette in fila gli otto file, immagini dei lavori comprese, nell’ordine del processo.</p>
-      <div class="o-azioni" style="margin-top:22px">
-        <a class="o-btn o-btn--pieno" href="percorso.html">Comincia dalla prima unità</a>
-        <a class="o-btn o-btn--vuoto" href="guida.html">Leggi la guida</a>
+    <div class="o-chiusura">
+      <span class="o-chiusura__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>
+      <div class="o-chiusura__testo">
+        <p class="o-occhiello">Alla fine</p>
+        <h2>Attestato e portfolio</h2>
+        <p>Con l’ottava unità chiusa si genera l’attestato di partecipazione, con nome, date e un codice. Il portfolio mette in fila gli otto file, immagini dei lavori comprese, nell’ordine del processo.</p>
+        <div class="o-azioni">
+          <a class="o-btn o-btn--pieno" href="percorso.html">Comincia dalla prima unità</a>
+          <a class="o-btn o-btn--vuoto" href="guida.html">Leggi la guida</a>
+        </div>
       </div>
     </div>
   </section>

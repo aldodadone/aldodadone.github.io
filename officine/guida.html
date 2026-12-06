@@ -31,12 +31,24 @@
 
 <main id="contenuto">
 
-  <section class="o-wrap o-blocco o-blocco--primo">
-    <h1 style="margin:0">Come funziona</h1>
-    <p class="o-lead" style="margin-top:18px">Le regole del percorso e che cosa succede dentro un’unità. In fondo ci sono le risposte alle domande che mi fanno più spesso, e come scrivermi.</p>
-  </section>
+  <div class="o-wrap">
+    <section class="o-hero o-hero--pagina" aria-labelledby="titolo">
+      <div class="o-hero__disegno" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="o-hero__testo">
+        <p class="o-occhiello">Guida</p>
+        <h1 id="titolo">Come funziona</h1>
+        <p class="o-lead">Le regole del percorso e che cosa succede dentro un’unità. In fondo ci sono le risposte alle domande che mi fanno più spesso, e come scrivermi.</p>
+      </div>
+    </section>
 
-  <section class="o-wrap o-blocco" id="regole">
+    <div class="o-fatti">
+      <span class="o-fatto">4 passaggi per unità</span>
+      <span class="o-fatto">8 unità</span>
+      <span class="o-fatto">11 domande</span>
+    </div>
+  </div>
+
+  <section class="o-wrap o-blocco o-blocco--primo" id="regole">
     <div class="o-blocco__testa">
       <p class="o-occhiello">Le regole</p>
       <h2>Quattro passaggi, sempre gli stessi</h2>
@@ -67,21 +79,73 @@
   </section>
 
   <section class="o-wrap o-blocco" id="unita">
-    <div class="o-blocco__testa">
-      <p class="o-occhiello">La sequenza</p>
-      <h2>Le otto unità</h2>
-      <p>Dai fondamenti alla campagna completa. Ogni unità dà per scontata la precedente: non si può anticipare né sostituire.</p>
+    <h2 class="o-sezione-t"><span class="o-livello">8</span><span class="o-sezione-t__testo">La sequenza: dai fondamenti alla campagna completa. Ogni unità dà per scontata la precedente.</span></h2>
+    <div class="o-unita-griglia">
+      <article class="o-unita">
+        <span class="o-unita__num">1</span>
+        <div class="o-unita__testo">
+          <h3>Gerarchia</h3>
+          <p>Far capire che cosa si legge per primo, e perché.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">2</span>
+        <div class="o-unita__testo">
+          <h3>Tipografia</h3>
+          <p>Scegliere i caratteri, ordinarli, dosare corpo e interlinea.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">3</span>
+        <div class="o-unita__testo">
+          <h3>Gabbia e spazi</h3>
+          <p>Costruire un ordine senza occupare ogni centimetro.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">4</span>
+        <div class="o-unita__testo">
+          <h3>Colore e contrasto</h3>
+          <p>Scegliere pochi colori e verificarne la leggibilità.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">5</span>
+        <div class="o-unita__testo">
+          <h3>Immagine e ritaglio</h3>
+          <p>Decidere che cosa mostrare e che cosa escludere.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">6</span>
+        <div class="o-unita__testo">
+          <h3>Il manifesto</h3>
+          <p>Portare il progetto al formato reale e alla stampa.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">7</span>
+        <div class="o-unita__testo">
+          <h3>Dal manifesto al social</h3>
+          <p>Ricondurre un sistema visivo a formati diversi.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
+      <article class="o-unita">
+        <span class="o-unita__num">8</span>
+        <div class="o-unita__testo">
+          <h3>La campagna</h3>
+          <p>Ricostruire il processo, non soltanto il risultato.</p>
+          <small>7 giorni · verifica scritta</small>
+        </div>
+      </article>
     </div>
-    <ol class="o-tappe">
-      <li class="o-tappa"><span class="o-tappa__num">1</span><div><h3 class="o-tappa__tit">Gerarchia</h3><p class="o-tappa__hint">Far capire che cosa si legge per primo, e perché.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">2</span><div><h3 class="o-tappa__tit">Tipografia</h3><p class="o-tappa__hint">Scegliere i caratteri, ordinarli, dosare corpo e interlinea.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">3</span><div><h3 class="o-tappa__tit">Gabbia e spazi</h3><p class="o-tappa__hint">Costruire un ordine senza occupare ogni centimetro.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">4</span><div><h3 class="o-tappa__tit">Colore e contrasto</h3><p class="o-tappa__hint">Scegliere pochi colori e verificarne la leggibilità.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">5</span><div><h3 class="o-tappa__tit">Immagine e ritaglio</h3><p class="o-tappa__hint">Decidere che cosa mostrare e che cosa escludere.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">6</span><div><h3 class="o-tappa__tit">Il manifesto</h3><p class="o-tappa__hint">Portare il progetto al formato reale e alla stampa.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">7</span><div><h3 class="o-tappa__tit">Dal manifesto al social</h3><p class="o-tappa__hint">Ricondurre un sistema visivo a formati diversi.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-      <li class="o-tappa"><span class="o-tappa__num">8</span><div><h3 class="o-tappa__tit">La campagna</h3><p class="o-tappa__hint">Ricostruire il processo, non soltanto il risultato.</p></div><span class="o-tappa__stato">7 giorni</span></li>
-    </ol>
   </section>
 
   <section class="o-wrap o-blocco" id="chiusura">
@@ -219,13 +283,16 @@
   </section>
 
   <section class="o-wrap o-blocco">
-    <div class="o-card o-card--fatta">
-      <p class="o-occhiello">Prima di cominciare</p>
-      <h2 style="font-size:clamp(26px,3.2vw,38px)">Quando vuoi, si parte</h2>
-      <p class="o-card__testo" style="margin-top:12px;max-width:40em">Il percorso si apre quando vuoi e non scade. Se vuoi un riscontro sul lavoro, scrivimi: lo concordiamo.</p>
-      <div class="o-azioni" style="margin-top:22px">
-        <a class="o-btn o-btn--pieno" href="percorso.html">Apri il percorso</a>
-        <a class="o-btn o-btn--vuoto" href="mailto:aldodadone@ik.me?subject=Officine%20Asva">Scrivimi</a>
+    <div class="o-chiusura">
+      <span class="o-chiusura__icona" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>
+      <div class="o-chiusura__testo">
+        <p class="o-occhiello">Prima di cominciare</p>
+        <h2>Quando vuoi, si parte</h2>
+        <p>Il percorso si apre quando vuoi e non scade. Se vuoi un riscontro sul lavoro, scrivimi: lo concordiamo.</p>
+        <div class="o-azioni">
+          <a class="o-btn o-btn--pieno" href="percorso.html">Inizia il percorso</a>
+          <a class="o-btn o-btn--vuoto" href="mailto:aldodadone@ik.me?subject=Officine%20Asva">Scrivimi</a>
+        </div>
       </div>
     </div>
   </section>

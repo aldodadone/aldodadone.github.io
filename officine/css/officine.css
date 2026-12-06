@@ -207,20 +207,9 @@ p:last-child{margin-bottom:0}
 .o-card__testo{margin:0;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--crema) 82%,var(--fondo))}
 .o-card__vai{display:inline-block;margin-top:18px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--crema) 30%,transparent)}
 .o-card__vai:hover{text-decoration-color:var(--terracotta)}
-.o-card--fatta::after{content:"";position:absolute;z-index:0;right:-70px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:var(--senape);opacity:.22}
 .o-griglia{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
 .o-griglia--tre{grid-template-columns:repeat(3,1fr)}
 .o-griglia--quattro{grid-template-columns:repeat(4,1fr)}
-
-/* 9 · Apertura ------------------------------------------------------------ */
-.o-apertura{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:64px 56px;position:relative}
-.o-apertura__testo>*+*{margin-top:22px}
-.o-apertura h1{margin:0}
-.o-apertura .o-lead{margin:0}
-.o-apertura__figura{position:relative;display:grid;place-items:center}
-.o-sigillo{width:min(100%,340px);height:auto;filter:drop-shadow(0 24px 40px rgba(11,7,20,.55))}
-.o-sigillo rect{transform-box:fill-box;transform-origin:center}
-.o-apertura.o-apertura--sola{grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding-block:56px 40px}
 
 /* 10 · Blocchi ------------------------------------------------------------ */
 .o-blocco{padding-block:64px;border-top:1px solid var(--linea)}
@@ -323,8 +312,6 @@ p:last-child{margin-bottom:0}
 @keyframes pulsa{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .o-card:hover{transform:translateY(-3px);box-shadow:var(--ombra)}
-  .o-sigillo rect:nth-of-type(2){transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .o-sigillo:hover rect:nth-of-type(2){transform:scale(1.05)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -345,9 +332,6 @@ p:last-child{margin-bottom:0}
   .o-brand{height:40px;padding:0 14px;font-size:17px}
   .o-nav a{height:40px;padding:0 14px;font-size:14.5px}
   .o-nav__lista{gap:6px}
-  .o-apertura{grid-template-columns:1fr;gap:28px;padding-block:44px}
-  .o-apertura__figura{order:-1;justify-items:start}
-  .o-sigillo{width:min(64%,220px)}
   .o-griglia,.o-griglia--tre,.o-griglia--quattro{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:680px){
@@ -632,3 +616,97 @@ html[data-movimento="ridotto"]{scroll-behavior:auto}
 .o-piede__link a{font-weight:700;text-decoration:none}
 .o-piede__link a:hover{text-decoration:underline;text-underline-offset:4px}
 .o-piede__link a[aria-current="page"]{color:var(--senape-chiaro)}
+
+/* 26 · Presentazione: apertura a scheda, dati, elenco delle unità --------
+   La struttura viene dalla pagina del corso di italiano: una scheda di
+   apertura con occhiello, titolo e testo; sotto, le pillole con i numeri;
+   poi le sezioni con il distintivo e le schede in due colonne. */
+.o-hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  margin:14px 0 18px;padding:36px 40px 40px;
+  border-radius:var(--r-xxl);
+  background:var(--sup-1);
+  background-image:linear-gradient(160deg,var(--sup-2),var(--sup-1) 62%);
+  border:1px solid color-mix(in srgb,var(--crema) 10%,transparent);
+}
+.o-hero__testo{position:relative;z-index:2;max-width:36em;display:grid;gap:18px;justify-items:start}
+.o-hero__testo .o-occhiello{margin:0}
+.o-hero__testo h1{margin:0}
+.o-hero--pagina .o-hero__testo h1{font-size:clamp(38px,5vw,60px);line-height:1.03}
+.o-hero__testo .o-lead{margin:0}
+.o-hero__testo .o-azioni{margin:6px 0 0;width:100%}
+.o-hero__disegno{position:absolute;z-index:1;right:-90px;bottom:-110px;width:420px;height:420px;pointer-events:none}
+.o-hero__disegno span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:block;border-radius:50%;border:2px solid;background:none}
+.o-hero__disegno span:nth-child(1){width:400px;height:400px;border-color:var(--senape);opacity:.42}
+.o-hero__disegno span:nth-child(2){width:272px;height:272px;border-color:var(--terracotta);opacity:.6}
+.o-hero__disegno span:nth-child(3){width:146px;height:146px;border-color:var(--acqua);opacity:.7}
+
+.o-fatti{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.o-fatto{
+  display:inline-flex;align-items:center;min-height:40px;padding:6px 15px;
+  border-radius:var(--r-pill);background:var(--sup-0);
+  box-shadow:0 0 0 1.5px var(--linea) inset;
+  font:700 14.5px/1.3 var(--testi);color:var(--crema);
+}
+
+.o-sezione-t{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+  margin:0 2px 18px;font:700 15px/1.45 var(--testi);letter-spacing:0;color:var(--tenue);
+}
+.o-sezione-t__testo{flex:1;min-width:11em}
+.o-livello{
+  flex:none;padding:8px 13px;border-radius:var(--r-s);
+  background:var(--senape);color:var(--prugna);
+  font:500 22px/1 var(--titoli);
+}
+
+.o-unita-griglia{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.o-unita{
+  display:flex;align-items:flex-start;gap:14px;padding:16px;
+  border-radius:var(--r-l);background:var(--sup-0);border:1px solid var(--linea);
+}
+.o-unita__num{
+  display:grid;place-items:center;flex:none;width:46px;height:46px;
+  border-radius:16px;background:color-mix(in srgb,var(--senape) 16%,var(--fondo));
+  color:var(--senape-chiaro);font:500 19px/1 var(--titoli);
+}
+.o-unita__testo{flex:1;min-width:0}
+.o-unita h3{margin:0;font-size:17px;line-height:1.25}
+.o-unita p{margin:3px 0 8px;font-size:14.5px;line-height:1.4;color:var(--tenue)}
+.o-unita small{font:800 12.5px/1.3 var(--testi);color:var(--tenue)}
+
+@media (max-width:900px){
+  .o-unita-griglia{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .o-hero{padding:24px 22px 28px;border-radius:var(--r-xl)}
+  .o-hero__disegno{right:-120px;bottom:-140px;width:330px;height:330px}
+  .o-hero__disegno span:nth-child(1){width:320px;height:320px}
+  .o-hero__disegno span:nth-child(2){width:215px;height:215px}
+  .o-hero__disegno span:nth-child(3){width:114px;height:114px}
+  .o-fatto{min-height:36px;font-size:14px;padding:5px 13px}
+  .o-livello{font-size:19px;padding:7px 11px}
+}
+
+/* 27 · Scheda di chiusura ------------------------------------------------
+   La scheda che chiude le pagine, sul modello di quella che chiude il corso
+   di italiano: icona tonda, occhiello, titolo e una o due azioni. */
+.o-chiusura{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:24px 26px;border-radius:var(--r-xxl);
+  background:var(--sup-2);border:1px solid color-mix(in srgb,var(--acqua) 30%,transparent);
+}
+.o-chiusura__icona{
+  display:grid;place-items:center;flex:none;width:56px;height:56px;
+  border-radius:18px;background:var(--acqua);color:var(--notte);
+}
+.o-chiusura__icona svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.o-chiusura__testo{min-width:0}
+.o-chiusura .o-occhiello{color:var(--acqua-chiaro);margin-bottom:4px}
+.o-chiusura h2{font-size:clamp(24px,2.8vw,32px);line-height:1.1;margin:0 0 8px}
+.o-chiusura p{max-width:44em;margin:0 0 1em;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--crema) 86%,var(--fondo))}
+.o-chiusura p:last-child{margin-bottom:0}
+.o-chiusura .o-azioni{margin-top:18px}
+@media (max-width:680px){
+  .o-chiusura{flex-direction:column;gap:14px;padding:20px;border-radius:var(--r-xl)}
+}
