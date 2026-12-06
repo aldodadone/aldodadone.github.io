@@ -256,6 +256,9 @@
       : '<div class="o-timer o-timer--chiuso"><span class="o-timer__valore">Tempo dell’unità concluso</span>' +
         '<p class="o-timer__nota">L’unità resta disponibile finché la verifica non è completa. Alla chiusura si apre la successiva.</p></div>';
 
+    /* il modulo di studio sta prima della commessa: stessa unità, altro registro */
+    var modulo = (window.Moduli && window.Moduli.blocco) ? window.Moduli.blocco(n) : '';
+
     var elencoCriteri = d.criteri.map(function (c, i) {
       return '<li><label class="o-criterio"><input type="checkbox" data-criterio="' + i + '"' + (criteri[i] ? ' checked' : '') + '>' +
         '<span class="o-criterio__testo">' + esc(c) + '</span></label></li>';
@@ -268,6 +271,7 @@
         '<p class="o-aiuto" style="font-size:16px">' + esc(d.sintesi) + '</p>' +
       '</div>' +
       tempo +
+      modulo +
       '<div class="o-brief"><p>' + esc(d.brief) + '</p></div>' +
       '<div>' +
         '<h3 style="margin-bottom:8px">Gli elaborati</h3>' +
