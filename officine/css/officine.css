@@ -1,0 +1,634 @@
+/* ==========================================================================
+   OFFICINE ASVA · design system
+   Nato da css/style.css del sito: stessi colori, stesse font, stesse
+   proporzioni e stessa idea di superficie. Cambia il clima: fondo scuro,
+   carte calde, forme squircle.
+   Nessun colore nuovo: tutto viene dalla palette del sito.
+   ========================================================================== */
+
+/* 1 · Font (gli stessi file già presenti in /fonts) ----------------------- */
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(../../fonts/fredoka-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../../fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../../fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../../fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(../../fonts/fredoka-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../../fonts/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../../fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../../fonts/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* 2 · Token --------------------------------------------------------------- */
+:root{
+  /* la palette, identica a quella del sito */
+  --crema:#FBF6EC;
+  --prugna:#2B2240;
+  --notte:#1F1830;
+  --terracotta:#E4572E;
+  --terracotta-scuro:#B83F1C;
+  --acqua:#17A398;
+  --acqua-scuro:#0E7C73;
+  --senape:#F3B33D;
+  --senape-chiaro:#FDE9C2;
+  --acqua-chiaro:#D3F0EC;
+  --terracotta-chiaro:#FAD9CC;
+
+  /* fondo e superfici (valori di ripiego per i browser senza color-mix) */
+  --fondo:var(--prugna);
+  --testo:var(--crema);
+  --tenue:#CDC3DB;
+  --linea:#4A4064;
+  --occhiello:#F4A68E;
+  --sup-0:#332A47;
+  --sup-1:#3D3356;
+  --sup-2:#363A55;
+  --sup-3:#45304C;
+
+  /* raggi: la geometria squircle */
+  --r-xs:10px; --r-s:14px; --r-m:20px; --r-l:26px;
+  --r-xl:34px; --r-xxl:44px; --r-pill:999px;
+
+  /* tipografia */
+  --titoli:Fredoka,"Trebuchet MS",sans-serif;
+  --testi:Nunito,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+
+  /* misure */
+  --larghezza:1080px;
+  --ombra:0 18px 40px -30px #0B0714;
+
+  color-scheme:dark;
+}
+@supports (color:color-mix(in srgb,red,blue)){
+  :root{
+    --fondo:color-mix(in srgb,var(--prugna) 84%,var(--notte));
+    --sup-0:color-mix(in srgb,var(--crema) 5%,var(--fondo));
+    --sup-1:color-mix(in srgb,var(--senape) 9%,var(--fondo));
+    --sup-2:color-mix(in srgb,var(--acqua) 9%,var(--fondo));
+    --sup-3:color-mix(in srgb,var(--terracotta) 9%,var(--fondo));
+    --linea:color-mix(in srgb,var(--crema) 14%,var(--fondo));
+  }
+}
+/* squircle vero, dove il browser lo sa fare */
+@supports (corner-shape:squircle){
+  .o-btn,.o-card,.o-tappa,.o-tappa__num,.o-criterio,.o-criterio input,
+  .o-progresso,.o-nota,.o-attestato,.o-swatch__colore,
+  .o-marchio,.o-brand,.o-nav a,.o-volto,.o-ds-nome{corner-shape:squircle}
+}
+
+/* 3 · Base ---------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--fondo);
+  color:var(--testo);
+  font:400 18px/1.65 var(--testi);
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(120% 70% at 88% -12%,color-mix(in srgb,var(--senape) 13%,transparent),transparent 62%),
+    radial-gradient(90% 60% at 4% 4%,color-mix(in srgb,var(--acqua) 9%,transparent),transparent 58%);
+  background-repeat:no-repeat;
+}
+@supports not (color:color-mix(in srgb,red,blue)){
+  body{background-image:none}
+}
+img,svg{max-width:100%}
+img{display:block}
+a{color:inherit}
+::selection{background:var(--senape);color:var(--prugna)}
+:focus-visible{outline:3px solid var(--acqua);outline-offset:3px;border-radius:var(--r-xs)}
+.o-salta{position:absolute;left:-9999px;top:0;background:var(--senape);color:var(--prugna);padding:12px 20px;border-radius:0 0 var(--r-m) 0;font-weight:800;z-index:30}
+.o-salta:focus{left:0}
+.o-wrap{max-width:var(--larghezza);margin:0 auto;padding-inline:28px}
+.o-solo-lettori{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 4 · Tipografia ---------------------------------------------------------- */
+h1,h2,h3,h4{margin:0;font-family:var(--titoli);font-weight:500;line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(46px,7vw,88px)}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.06}
+h3{font-family:var(--testi);font-weight:800;font-size:21px;line-height:1.3;letter-spacing:0}
+h4{font-family:var(--testi);font-weight:800;font-size:17px;line-height:1.35;letter-spacing:0}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.o-lead{font-size:clamp(19px,1.7vw,22px);line-height:1.55;max-width:32em;color:color-mix(in srgb,var(--crema) 88%,var(--fondo))}
+.o-occhiello{margin:0 0 12px;font:800 13px/1.4 var(--testi);letter-spacing:.14em;text-transform:uppercase;color:var(--occhiello)}
+.o-tenue{color:var(--tenue)}
+.o-piccolo{font-size:15px;line-height:1.55}
+.o-mono{font-family:var(--mono);font-size:.86em;letter-spacing:-.01em}
+
+/* 5 · Testata e navigazione ------------------------------------------------
+   Pillole appoggiate in alto, come nel corso di italiano: il marchio a
+   sinistra, le pagine della sezione a destra. La testata non ha bordo: il
+   fondo sfuma e il contenuto le passa sotto senza disturbare la lettura. */
+.o-testata{
+  position:sticky;top:0;z-index:20;padding:10px 0 14px;
+  background:linear-gradient(color-mix(in srgb,var(--fondo) 94%,transparent) 68%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+}
+.o-testata__dentro{display:flex;align-items:center;gap:10px}
+/* pillole tonde di vetro: stessa misura e stesso materiale del corso di italiano */
+.o-marchio,.o-brand,.o-nav a{
+  border-radius:var(--r-pill);
+  background:color-mix(in srgb,var(--fondo) 84%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--crema) 15%,transparent) inset,0 6px 18px -6px #0B0714;
+}
+.o-marchio{
+  display:grid;place-items:center;width:44px;height:44px;flex:none;
+  text-decoration:none;transition:box-shadow .18s;
+}
+.o-marchio svg{width:24px;height:24px;flex:none}
+.o-marchio:hover,.o-brand:hover{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--senape) 50%,transparent) inset,0 6px 18px -6px #0B0714}
+.o-brand{
+  display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;flex:none;
+  font:500 20px/1 var(--titoli);letter-spacing:-.02em;text-decoration:none;
+  transition:box-shadow .18s;
+}
+.o-brand b{font-weight:500;color:var(--senape)}
+.o-brand[aria-current="page"]{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--senape) 55%,transparent) inset,0 6px 18px -6px #0B0714}
+.o-nav{margin-left:auto;min-width:0}
+.o-nav__lista{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.o-nav a{
+  display:flex;align-items:center;height:44px;padding:0 17px;
+  font:800 15px/1 var(--testi);white-space:nowrap;text-decoration:none;
+  color:color-mix(in srgb,var(--crema) 86%,var(--fondo));
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.o-nav a:hover{background:var(--sup-1);color:var(--crema);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--senape) 45%,transparent) inset,0 6px 18px -6px #0B0714}
+.o-nav a[aria-current="page"]{background:var(--senape);color:var(--prugna);box-shadow:0 0 0 1.5px var(--senape) inset,0 8px 18px -10px var(--senape)}
+/* guida e impostazioni hanno il loro simbolo, come nel corso di italiano:
+   punto interrogativo e rotella davanti alla parola */
+.o-nav a.o-icona{gap:9px;padding:0 15px}
+.o-nav a.o-icona svg{
+  width:22px;height:22px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* 6 · Bottoni ------------------------------------------------------------- */
+.o-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 24px;border:2px solid transparent;border-radius:var(--r-m);
+  font:800 17px/1.15 var(--testi);text-decoration:none;cursor:pointer;background:none;color:inherit;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s,border-color .18s,box-shadow .18s;
+}
+.o-btn:hover{transform:translateY(-2px)}
+.o-btn:active{transform:translateY(0) scale(.99)}
+.o-btn[aria-disabled="true"],.o-btn:disabled{opacity:.45;pointer-events:none}
+.o-btn--pieno{background:var(--senape);color:var(--prugna);box-shadow:0 14px 28px -18px var(--senape)}
+.o-btn--pieno:hover{background:var(--senape-chiaro)}
+.o-btn--acqua{background:var(--acqua);color:var(--notte);box-shadow:0 14px 28px -18px var(--acqua)}
+.o-btn--acqua:hover{background:var(--acqua-chiaro)}
+.o-btn--terracotta{background:var(--terracotta);color:var(--notte);box-shadow:0 14px 28px -18px var(--terracotta)}
+.o-btn--terracotta:hover{background:var(--terracotta-chiaro)}
+.o-btn--vuoto{border-color:#6B5F87;color:var(--crema)}
+.o-btn--vuoto:hover{border-color:var(--senape);background:var(--sup-1)}
+.o-btn--fantasma{background:var(--sup-0);color:var(--crema)}
+.o-btn--fantasma:hover{background:var(--sup-1)}
+.o-btn--piccolo{padding:9px 16px;font-size:14px;border-radius:var(--r-s)}
+.o-btn--grande{padding:17px 30px;font-size:19px}
+.o-btn--blocco{width:100%}
+.o-azioni{display:flex;flex-wrap:wrap;gap:12px}
+
+/* 7 · Volti ---------------------------------------------------------------- */
+.o-volto{width:44px;height:44px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--sup-1);font:500 20px/1 var(--titoli);color:var(--crema);flex:none}
+
+/* 8 · Carte --------------------------------------------------------------- */
+.o-card{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:26px 26px 24px;border-radius:var(--r-xl);
+  background:var(--sup-1);border:1px solid color-mix(in srgb,var(--crema) 8%,transparent);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;
+}
+.o-card--2{background:var(--sup-2)}
+.o-card--3{background:var(--sup-3)}
+.o-card--piatto{background:var(--sup-0)}
+.o-card>*{position:relative;z-index:1}
+.o-card__num{display:grid;place-items:center;width:42px;height:42px;margin-bottom:18px;border-radius:var(--r-s);background:color-mix(in srgb,var(--fondo) 55%,transparent);font:500 19px/1 var(--titoli);color:var(--crema)}
+.o-card__tit{margin:0 0 8px;font-size:21px}
+.o-card__testo{margin:0;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--crema) 82%,var(--fondo))}
+.o-card__vai{display:inline-block;margin-top:18px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,var(--crema) 30%,transparent)}
+.o-card__vai:hover{text-decoration-color:var(--terracotta)}
+.o-card--fatta::after{content:"";position:absolute;z-index:0;right:-70px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:var(--senape);opacity:.22}
+.o-griglia{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+.o-griglia--tre{grid-template-columns:repeat(3,1fr)}
+.o-griglia--quattro{grid-template-columns:repeat(4,1fr)}
+
+/* 9 · Apertura ------------------------------------------------------------ */
+.o-apertura{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:64px 56px;position:relative}
+.o-apertura__testo>*+*{margin-top:22px}
+.o-apertura h1{margin:0}
+.o-apertura .o-lead{margin:0}
+.o-apertura__figura{position:relative;display:grid;place-items:center}
+.o-sigillo{width:min(100%,340px);height:auto;filter:drop-shadow(0 24px 40px rgba(11,7,20,.55))}
+.o-sigillo rect{transform-box:fill-box;transform-origin:center}
+.o-apertura.o-apertura--sola{grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding-block:56px 40px}
+
+/* 10 · Blocchi ------------------------------------------------------------ */
+.o-blocco{padding-block:64px;border-top:1px solid var(--linea)}
+.o-blocco--primo{border-top:0}
+.o-blocco__testa{max-width:38em;margin-bottom:34px}
+.o-blocco__testa h2{margin-bottom:14px}
+.o-blocco__testa p{color:var(--tenue);margin:0}
+
+/* 11 · Roadmap ------------------------------------------------------------ */
+.o-tappe{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:tappa}
+.o-tappa{
+  display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;
+  padding:18px 20px;border-radius:var(--r-l);
+  background:var(--sup-0);border:1px solid transparent;
+  transition:background .2s,transform .2s;
+}
+.o-tappa:hover{transform:translateX(3px)}
+.o-tappa__num{
+  width:46px;height:46px;flex:none;display:grid;place-items:center;
+  border-radius:var(--r-m);background:color-mix(in srgb,var(--fondo) 60%,transparent);
+  font:500 18px/1 var(--titoli);color:var(--crema);
+}
+.o-tappa__tit{margin:0;font-size:18px;font-weight:800}
+.o-tappa__hint{margin:2px 0 0;font-size:15px;color:var(--tenue)}
+.o-tappa__stato{font:800 13px/1.3 var(--testi);letter-spacing:.06em;text-transform:uppercase;color:var(--tenue);white-space:nowrap}
+.o-tappa--corrente{background:var(--sup-1);border-color:color-mix(in srgb,var(--senape) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--senape) 10%,transparent)}
+.o-tappa--corrente .o-tappa__num{background:var(--senape);color:var(--prugna)}
+.o-tappa--corrente .o-tappa__stato{color:var(--senape-chiaro)}
+.o-tappa--fatta .o-tappa__num{background:var(--acqua);color:var(--notte)}
+.o-tappa--fatta .o-tappa__stato{color:var(--acqua-chiaro)}
+.o-tappa--bloccata{opacity:.62}
+.o-tappa--bloccata .o-tappa__num{background:transparent;border:1px dashed color-mix(in srgb,var(--crema) 22%,transparent)}
+.o-progresso{height:12px;border-radius:var(--r-pill);background:var(--sup-0);overflow:hidden;border:1px solid var(--linea)}
+.o-progresso__barra{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--terracotta),var(--senape))}
+.o-progresso__nota{margin:10px 0 0;font-size:14px;color:var(--tenue)}
+
+/* 12 · Criteri (le caselle dell'autovalutazione) --------------------------- */
+.o-criteri{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.o-criterio{display:flex;gap:14px;align-items:flex-start;padding:13px 16px;border-radius:var(--r-s);background:var(--sup-0);cursor:pointer;transition:background .18s}
+.o-criterio:hover{background:var(--sup-1)}
+.o-criterio input{
+  appearance:none;-webkit-appearance:none;flex:none;
+  width:26px;height:26px;margin:0;border-radius:9px;
+  border:2px solid color-mix(in srgb,var(--crema) 30%,transparent);
+  background:transparent;cursor:pointer;display:grid;place-items:center;
+  transition:background .18s,border-color .18s;
+}
+.o-criterio input:checked{background:var(--acqua);border-color:var(--acqua)}
+.o-criterio input:checked::after{content:"";width:11px;height:6px;margin-top:-3px;border-left:2.5px solid var(--notte);border-bottom:2.5px solid var(--notte);transform:rotate(-45deg)}
+.o-criterio input:focus-visible{outline:3px solid var(--senape);outline-offset:3px}
+.o-criterio:has(input:checked){background:color-mix(in srgb,var(--acqua) 13%,var(--fondo))}
+.o-criterio__testo{font-size:16px;line-height:1.5;padding-top:1px}
+
+/* 13 · Note, avvisi, attestato -------------------------------------------- */
+.o-nota{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px 22px;border-radius:var(--r-l);background:var(--sup-1);border:1px solid color-mix(in srgb,var(--senape) 22%,transparent)}
+.o-nota__icona{width:38px;height:38px;display:grid;place-items:center;border-radius:var(--r-s);background:var(--senape);color:var(--prugna);font:800 18px/1 var(--testi);flex:none}
+.o-nota__tit{margin:0 0 4px;font-size:16px;font-weight:800}
+.o-nota p{margin:0;font-size:16px;line-height:1.55;color:color-mix(in srgb,var(--crema) 86%,var(--fondo))}
+.o-nota--acqua{background:var(--sup-2);border-color:color-mix(in srgb,var(--acqua) 30%,transparent)}
+.o-nota--acqua .o-nota__icona{background:var(--acqua);color:var(--notte)}
+
+.o-attestato{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  padding:34px 34px;border-radius:var(--r-xxl);
+  background:color-mix(in srgb,var(--crema) 4%,var(--fondo));
+  border:2px dashed color-mix(in srgb,var(--senape) 40%,transparent);
+}
+.o-attestato__marca{
+  display:grid;justify-items:start;gap:12px;flex:none;
+  padding-right:26px;border-right:1px solid color-mix(in srgb,var(--senape) 34%,transparent);
+}
+.o-attestato__marca::after{content:"";width:42px;height:2px;background:var(--senape);border-radius:2px}
+.o-attestato__tit{margin:0 0 6px;font-family:var(--titoli);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.o-attestato__testo{margin:0 0 14px;font-size:16px;color:var(--tenue)}
+
+/* 14 · Pie' di pagina ----------------------------------------------------- */
+.o-piede{border-top:1px solid var(--linea);margin-top:24px;padding:28px 0 34px;color:var(--tenue);font-size:15px}
+.o-piede__dentro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.o-piede a{text-decoration:none;font-weight:700}
+.o-piede a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 15 · Catalogo del design system (pagina design-system.html) ------------- */
+.o-ds-testa{padding-block:56px 24px}
+.o-ds-sezione{padding-block:48px;border-top:1px solid var(--linea)}
+.o-ds-sezione h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.o-ds-sezione>.o-ds-intro{color:var(--tenue);max-width:44em;margin:0 0 26px}
+.o-ds-nome{margin:26px 0 10px;padding:4px 10px;display:inline-block;border-radius:var(--r-xs);background:var(--sup-0);font:700 12.5px/1.5 var(--mono);color:var(--tenue);letter-spacing:0}
+.o-riga,.o-ds-riga{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.o-ds-banco{padding:26px;border-radius:var(--r-xl);background:var(--sup-0);border:1px solid var(--linea)}
+.o-ds-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.o-swatch{border-radius:var(--r-l);overflow:hidden;background:var(--sup-0);border:1px solid var(--linea)}
+.o-swatch__colore{height:82px;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.o-swatch__nome{padding:10px 12px 0;font-weight:800;font-size:14px}
+.o-swatch__hex{padding:0 12px 11px;font:700 12.5px/1.5 var(--mono);color:var(--tenue)}
+.o-swatch--chiaro .o-swatch__nome,
+.o-swatch--chiaro .o-swatch__hex{color:var(--crema)}
+
+/* 16 · Movimento ---------------------------------------------------------- */
+@keyframes pulsa{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .o-card:hover{transform:translateY(-3px);box-shadow:var(--ombra)}
+  .o-sigillo rect:nth-of-type(2){transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .o-sigillo:hover rect:nth-of-type(2){transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* 17 · Adattamenti -------------------------------------------------------- */
+@media (max-width:900px){
+  .o-nav{
+    margin-left:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);
+  }
+  .o-nav::-webkit-scrollbar{display:none}
+  .o-nav__lista{width:max-content;padding-right:22px}
+  .o-marchio{width:40px;height:40px}
+  .o-marchio svg{width:22px;height:22px}
+  .o-brand{height:40px;padding:0 14px;font-size:17px}
+  .o-nav a{height:40px;padding:0 14px;font-size:14.5px}
+  .o-nav__lista{gap:6px}
+  .o-apertura{grid-template-columns:1fr;gap:28px;padding-block:44px}
+  .o-apertura__figura{order:-1;justify-items:start}
+  .o-sigillo{width:min(64%,220px)}
+  .o-griglia,.o-griglia--tre,.o-griglia--quattro{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  /* sul telefono le pagine non entrano in fila: vanno a capo tutte intere,
+     invece di scorrere di lato con le parole tagliate a metà */
+  .o-testata{padding:8px 0 10px}
+  .o-testata__dentro{flex-wrap:wrap;gap:6px 8px}
+  .o-nav{flex:1 1 100%;margin-left:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .o-nav__lista{width:auto;padding-right:0;gap:6px;flex-wrap:wrap}
+  .o-marchio{width:36px;height:36px}
+  .o-brand{height:36px;padding:0 12px;font-size:16px}
+  .o-nav a{height:36px;padding:0 12px;font-size:14px}
+  .o-nav a.o-icona{padding:0 11px}
+  .o-wrap{padding-inline:20px}
+  .o-griglia,.o-griglia--tre,.o-griglia--quattro{grid-template-columns:1fr}
+  .o-tappa{grid-template-columns:auto 1fr;gap:14px;padding:16px}
+  .o-tappa__stato{grid-column:2;justify-self:start;margin-top:-6px}
+  .o-attestato{grid-template-columns:1fr;gap:20px;padding:26px 24px;border-radius:var(--r-xl)}
+  .o-attestato__marca{padding-right:0;border-right:0}
+  .o-blocco{padding-block:48px}
+  .o-testata{padding:8px 0 12px}
+  .o-nav a.o-icona span{display:none}
+  html{scroll-padding-top:104px}
+}
+@media (max-width:440px){
+  .o-btn{width:100%}
+  .o-azioni{flex-direction:column;align-items:stretch}
+}
+
+/* 18 · Il percorso: campi, tempo, storico, portfolio ---------------------- */
+.o-campo{display:grid;gap:8px;margin:0 0 18px}
+.o-campo label{font-weight:800;font-size:15px}
+.o-campo input,.o-campo textarea{
+  width:100%;padding:14px 16px;border-radius:var(--r-s);
+  border:1px solid color-mix(in srgb,var(--linea) 90%,var(--crema));
+  background:color-mix(in srgb,var(--fondo) 82%,var(--crema) 4%);
+  color:var(--testo);font:400 17px/1.55 var(--testi);
+}
+.o-campo textarea{min-height:280px;resize:vertical;border-radius:var(--r-m)}
+.o-campo input:focus,.o-campo textarea:focus{outline:3px solid var(--acqua);outline-offset:2px;border-color:transparent}
+.o-campo input::placeholder,.o-campo textarea::placeholder{color:color-mix(in srgb,var(--tenue) 70%,var(--fondo))}
+.o-contatore{margin:10px 0 0;font:700 14.5px/1.4 var(--testi);color:var(--tenue)}
+.o-contatore--ok{color:var(--acqua-chiaro)}
+.o-aiuto{margin:0;font-size:14.5px;line-height:1.5;color:var(--tenue)}
+
+.o-timer{display:grid;gap:4px;padding:18px 20px;border-radius:var(--r-l);background:var(--sup-1);border:1px solid color-mix(in srgb,var(--senape) 26%,transparent)}
+.o-timer__valore{font:500 clamp(24px,3.2vw,34px)/1.15 var(--titoli)}
+.o-timer__nota{margin:0;font-size:14.5px;line-height:1.5;color:var(--tenue)}
+.o-timer--attesa{background:var(--sup-2);border-color:color-mix(in srgb,var(--acqua) 32%,transparent)}
+.o-timer--chiuso{background:var(--sup-0);border-color:var(--linea)}
+
+.o-lavoro{display:grid;gap:22px;padding:28px;border-radius:var(--r-xxl);background:var(--sup-0);border:1px solid var(--linea)}
+@media (max-width:680px){.o-lavoro{padding:20px;border-radius:var(--r-xl)}}
+.o-lavoro__testa{display:grid;gap:12px}
+.o-lavoro__testa h2{margin:0}
+.o-brief{padding:22px 24px;border-radius:var(--r-l);background:color-mix(in srgb,var(--crema) 5%,var(--fondo));border-left:3px solid var(--senape)}
+.o-brief p{margin:0;font-size:16.5px;line-height:1.65}
+
+.o-storico{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.o-storico li{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:var(--r-m);background:var(--sup-0);border:1px solid var(--linea)}
+.o-storico__tit{font-weight:800}
+.o-storico__meta{display:block;font-size:14px;color:var(--tenue);font-weight:400}
+
+.o-portfolio{display:grid;gap:22px}
+.o-portfolio__unita{padding:28px;border-radius:var(--r-xl);background:var(--sup-0);border:1px solid var(--linea);break-inside:avoid}
+.o-portfolio__unita h3{margin-bottom:4px}
+.o-portfolio__testo{white-space:pre-wrap;font-size:16.5px;line-height:1.65}
+.o-portfolio__elenco{margin:12px 0 0;padding-left:20px;font-size:15.5px;color:var(--tenue)}
+.o-copertina{display:grid;gap:10px;padding:38px 34px;border-radius:var(--r-xxl);background:var(--sup-1);border:1px solid color-mix(in srgb,var(--senape) 26%,transparent)}
+.o-copertina h1{font-size:clamp(34px,5vw,60px)}
+
+/* 18b · Elaborati --------------------------------------------------------- */
+.o-elaborati{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0}
+.o-elaborato{margin:0;border:1px solid var(--linea);border-radius:var(--r-s);overflow:hidden;background:var(--sup-0)}
+.o-elaborato img{display:block;width:100%;height:160px;object-fit:cover;background:var(--sup-1)}
+.o-elaborato figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;font:700 12.5px/1.3 var(--testi);color:var(--tenue)}
+.o-elaborato figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-elaborato__togli{border:0;background:transparent;color:var(--terracotta-chiaro);font:700 18px/1 var(--testi);cursor:pointer;padding:0 3px;border-radius:var(--r-xs);flex:none}
+.o-elaborato__togli:hover{color:var(--crema)}
+.o-elaborato__togli:focus-visible{outline:2px solid var(--acqua);outline-offset:2px}
+.o-portfolio .o-elaborati{margin-top:14px}
+.o-portfolio .o-elaborato img{height:210px;object-fit:contain;padding:8px}
+
+/* 19 · Stampa del portfolio ---------------------------------------------- */
+@page{margin:16mm 14mm}
+@media print{
+  :root{
+    --fondo:#FFFFFF;--testo:#1B1626;--tenue:#4A4064;--linea:#C9BFD8;--occhiello:#B83F1C;
+    --sup-0:#FFFFFF;--sup-1:#FFFFFF;--sup-2:#FFFFFF;--sup-3:#FFFFFF;
+  }
+  body{background:#fff!important;background-image:none!important;font-size:10pt;line-height:1.45}
+  .o-testata,.o-piede,.o-salta,.o-azioni,.o-btn,.o-progresso,.o-noprint{display:none!important}
+  .o-wrap{max-width:none;padding:0}
+  .o-blocco{padding:0;border-top:0}
+  main{display:block}
+  a{color:#1B1626!important;text-decoration:none}
+  h1,h2,h3,h4,.o-copertina h1{color:#1B1626!important}
+
+  /* il senape sulla carta non si legge: la prima riga passa al terracotta scuro */
+  .o-logotipo__riga{color:#B83F1C!important}
+  .o-logotipo__nome{color:#1B1626!important}
+
+  /* copertina: pagina sua */
+  .o-copertina{
+    background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0;
+    padding:8mm 0 10mm;gap:5mm;break-after:page;
+    min-height:232mm;align-content:center;justify-items:start;
+  }
+  .o-copertina h1{font-size:34pt;line-height:1.05;margin:2mm 0 0}
+  .o-copertina .o-lead{font-size:12pt;color:#4A4064!important}
+
+  /* attestato: pagina sua */
+  .o-attestato{
+    background:#fff!important;border:1px solid #C9BFD8!important;box-shadow:none!important;
+    border-radius:4px;padding:18mm 14mm;gap:12mm;break-after:page;
+    min-height:118mm;align-content:center;margin-top:58mm;
+  }
+  .o-attestato .o-logotipo,.o-copertina .o-logotipo{--unita:12px}
+  .o-attestato__marca{border-right:1px solid #C9BFD8!important}
+  .o-attestato__marca::after{background:#B83F1C!important}
+  .o-attestato__tit{font-size:19pt}
+  .o-attestato__testo{font-size:11pt}
+
+  /* la griglia a schermo lascia pagine vuote in stampa: qui si torna a blocchi */
+  .o-portfolio{display:block;gap:0}
+  .o-portfolio__unita{
+    background:#fff!important;border:0!important;border-top:2px solid #1B1626!important;
+    box-shadow:none!important;border-radius:0;
+    padding:4mm 0 0;
+  }
+  .o-portfolio__unita:first-of-type{break-before:auto;page-break-before:auto}
+  .o-portfolio__unita h3{font-size:15.5pt;margin:0 0 .8mm;break-after:avoid;page-break-after:avoid}
+  .o-portfolio__unita h4{break-after:avoid;page-break-after:avoid}
+  p,li{orphans:2;widows:2}
+  .o-portfolio__unita h4{font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#4A4064!important;margin:1.5mm 0 .8mm}
+  .o-portfolio__unita .o-aiuto{font-size:9pt;margin:0 0 2mm}
+  .o-portfolio__testo{font-size:9.6pt;line-height:1.28;margin:0}
+  .o-portfolio__elenco{column-count:1;column-width:auto;font-size:9.5pt;line-height:1.4;margin-top:1.5mm}
+  .o-occhiello{font-size:8pt;margin-bottom:1mm}
+
+  /* in stampa il lavoro sta di fianco alla commessa: il foglio non si allunga */
+  .o-elaborati{display:flex;flex-wrap:wrap;gap:4mm;margin:2mm 0 0;align-items:flex-start}
+  .o-elaborato{flex:0 0 auto;max-width:48%;border:1px solid #C9BFD8!important;background:#fff!important;border-radius:2px;break-inside:avoid}
+  .o-portfolio .o-elaborato img{height:62mm;width:auto;max-width:100%;object-fit:contain;padding:1.5mm;background:#fff!important}
+  .o-portfolio__commessa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4mm 6mm;align-items:start}
+  .o-portfolio__commessa>h4{grid-column:1 / -1;margin:0 0 1mm!important}
+  .o-portfolio__commessa .o-elaborati{flex-direction:column;gap:3mm;margin:0}
+  .o-portfolio__commessa .o-elaborato{max-width:37mm}
+  .o-portfolio .o-portfolio__commessa .o-elaborato img{height:auto;width:37mm;padding:.8mm}
+  .o-portfolio__autovalutazione{margin-top:3mm!important}
+  .o-elaborato figcaption{font-size:8pt;color:#4A4064!important;padding:1.5mm 2mm}
+  .o-elaborato__togli{display:none!important}
+
+  .o-card,.o-lavoro{background:#fff!important;border:1px solid #C9BFD8!important;box-shadow:none!important;border-radius:4px;break-inside:avoid}
+}
+
+/* 20 · Pulsante che apre la scelta dei file ------------------------------ */
+label.o-btn{cursor:pointer}
+label.o-btn:focus-within{outline:3px solid var(--acqua);outline-offset:3px}
+
+/* 21 · Logotipo ----------------------------------------------------------- */
+.o-logotipo{
+  --unita:16px;
+  display:inline-flex;flex-direction:column;align-items:flex-start;margin:0;
+  font-family:var(--titoli);font-weight:500;text-transform:uppercase;line-height:1;
+}
+.o-logotipo__riga{
+  font-size:calc(var(--unita) * .8);letter-spacing:.3em;line-height:1;
+  color:var(--senape);margin:0 0 .8em;padding-right:.3em;
+}
+.o-logotipo__nome{
+  font-size:calc(var(--unita) * 3.6);letter-spacing:-.01em;line-height:.84;
+  color:var(--testo);margin:0;
+}
+.o-logotipo--grande{--unita:clamp(15px,2.3vw,21px)}
+.o-logotipo--piccolo{--unita:10px}
+.o-logotipo--piccolo .o-logotipo__riga{letter-spacing:.2em}
+h1.o-logotipo{font-size:inherit;letter-spacing:0;line-height:1}
+
+/* 22 · Domande frequenti -------------------------------------------------- */
+.o-faq-gruppo{display:grid;gap:10px;margin-top:22px}
+.o-faq{
+  border:1px solid var(--linea);border-radius:var(--r-l);background:var(--sup-0);
+  overflow:hidden;
+}
+.o-faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:17px 22px;list-style:none;cursor:pointer;
+  font:800 17px/1.4 var(--testi);color:var(--testo);
+}
+.o-faq summary::-webkit-details-marker{display:none}
+.o-faq summary::after{
+  content:"";flex:none;width:9px;height:9px;margin-top:-4px;
+  border-right:2px solid var(--senape);border-bottom:2px solid var(--senape);
+  transform:rotate(45deg);transition:transform .25s;
+}
+.o-faq[open] summary::after{transform:rotate(-135deg);margin-top:2px}
+.o-faq[open] summary{border-bottom:1px solid var(--linea)}
+.o-faq__testo{padding:16px 22px 20px}
+.o-faq__testo p{margin:0 0 .75em;font-size:16px;line-height:1.6}
+.o-faq__testo p:last-child{margin-bottom:0}
+
+/* 23 · Impostazioni ------------------------------------------------------- */
+.o-impostazioni{display:grid;gap:14px;max-width:780px;margin:0}
+.o-impostazione{
+  margin:0;padding:20px 22px 18px;border-radius:var(--r-l);
+  background:var(--sup-0);border:1px solid var(--linea);
+}
+.o-impostazione legend{padding:0 8px;margin-left:-8px;font:800 15px/1.4 var(--testi)}
+.o-impostazione__nota{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--tenue)}
+.o-scelte{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.o-scelta{position:relative;display:inline-flex}
+.o-scelta input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o-scelta span{
+  display:block;padding:9px 16px;border-radius:var(--r-s);
+  border:1px solid var(--linea);background:transparent;
+  font:800 15px/1.3 var(--testi);color:var(--tenue);
+  transition:background .18s,border-color .18s,color .18s;
+}
+.o-scelta:hover span{border-color:color-mix(in srgb,var(--crema) 34%,transparent);color:var(--testo)}
+.o-scelta:has(input:checked) span{background:var(--senape);border-color:var(--senape);color:var(--prugna)}
+.o-scelta:has(input:focus-visible) span{outline:3px solid var(--acqua);outline-offset:2px}
+
+/* 24 · Accessibilità: testo, contrasto, movimento ------------------------- */
+html[data-testo="grande"] body{font-size:20px}
+html[data-testo="grande"] h1{font-size:clamp(44px,6.6vw,82px)}
+html[data-testo="grande"] h2{font-size:clamp(35px,4.7vw,54px)}
+html[data-testo="grande"] .o-lead{font-size:clamp(20px,1.9vw,24px)}
+html[data-testo="grande"] .o-card__testo,
+html[data-testo="grande"] .o-aiuto,
+html[data-testo="grande"] .o-piccolo,
+html[data-testo="grande"] .o-tappa__hint,
+html[data-testo="grande"] .o-faq__testo p,
+html[data-testo="grande"] .o-portfolio__testo,
+html[data-testo="grande"] .o-criterio__testo,
+html[data-testo="grande"] .o-brief p{font-size:18px}
+html[data-testo="grande"] .o-tappa__tit{font-size:19.5px}
+html[data-testo="grande"] .o-faq summary{font-size:16px}
+html[data-testo="grande"] .o-campo input,
+html[data-testo="grande"] .o-campo textarea{font-size:19px}
+
+html[data-testo="massimo"] body{font-size:22px}
+html[data-testo="massimo"] h1{font-size:clamp(47px,7vw,88px)}
+html[data-testo="massimo"] h2{font-size:clamp(38px,5vw,58px)}
+html[data-testo="massimo"] .o-lead{font-size:clamp(22px,2.1vw,26px)}
+html[data-testo="massimo"] .o-card__testo,
+html[data-testo="massimo"] .o-aiuto,
+html[data-testo="massimo"] .o-piccolo,
+html[data-testo="massimo"] .o-tappa__hint,
+html[data-testo="massimo"] .o-faq__testo p,
+html[data-testo="massimo"] .o-portfolio__testo,
+html[data-testo="massimo"] .o-criterio__testo,
+html[data-testo="massimo"] .o-brief p{font-size:20px}
+html[data-testo="massimo"] .o-tappa__tit{font-size:21px}
+html[data-testo="massimo"] .o-faq summary{font-size:17px}
+html[data-testo="massimo"] .o-campo input,
+html[data-testo="massimo"] .o-campo textarea{font-size:21px}
+
+html[data-contrasto="alto"]{
+  --testo:#FFFFFF;
+  --tenue:#EFE9F7;
+  --linea:rgba(255,255,255,.4);
+  --sup-0:#2E2545;
+  --sup-1:#372C53;
+  --sup-2:#2F3552;
+  --sup-3:#3C2B47;
+}
+html[data-contrasto="alto"] body{background-image:none}
+html[data-contrasto="alto"] .o-btn--vuoto,
+html[data-contrasto="alto"] .o-marchio,html[data-contrasto="alto"] .o-brand,html[data-contrasto="alto"] .o-nav a{border-color:#FFFFFF}
+html[data-contrasto="alto"] .o-logotipo__riga{color:#FFD166}
+html[data-contrasto="alto"] .o-tappa--bloccata{opacity:.8}
+
+html[data-movimento="ridotto"] *,
+html[data-movimento="ridotto"] *::before,
+html[data-movimento="ridotto"] *::after{animation:none!important;transition:none!important}
+html[data-movimento="ridotto"]{scroll-behavior:auto}
+
+/* 25 · Collegamenti nel pie' di pagina ------------------------------------ */
+.o-piede__link{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--linea)}
+.o-piede__link a{font-weight:700;text-decoration:none}
+.o-piede__link a:hover{text-decoration:underline;text-underline-offset:4px}
+.o-piede__link a[aria-current="page"]{color:var(--senape-chiaro)}
