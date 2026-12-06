@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design system · Officine Asva</title>
+<meta name="description" content="I pezzi dell'interfaccia delle Officine Asva: palette del sito, tipografia, bottoni, chip, etichette, carte, roadmap e criteri di autovalutazione.">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/officine.css">
+<script src="impostazioni.js"></script>
+</head>
+<body>
+<a class="o-salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="o-testata">
+  <div class="o-wrap o-testata__dentro">
+    <a class="o-marchio" href="../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+    </a>
+    <a class="o-brand" href="index.html">Officine <b>Asva</b></a>
+    <nav class="o-nav" aria-label="Pagine di Officine Asva">
+      <ul class="o-nav__lista">
+        <li><a href="percorso.html">Percorso</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a class="o-icona" href="guida.html" aria-label="Guida e domande"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2V14M12 17h.01"/></svg><span>Guida</span></a></li>
+        <li><a class="o-icona" href="impostazioni.html" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.7-.7.7 2.7 2.7.7-.7 2.7 2.3 1.5-2.3 1.6.7 2.7-2.7.7-.7 2.7-2.7-.7L12 21.2l-1.6-2.3-2.7.7-.7-2.7-2.7-.7.7-2.7L2.8 12l2.3-1.6-.7-2.7 2.7-.7.7-2.7 2.7.7z" stroke-linejoin="round"/></svg><span>Impostazioni</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto">
+
+  <section class="o-wrap o-ds-testa">
+    <h1 style="margin:0">I pezzi<br>delle Officine</h1>
+    <p class="o-lead" style="margin-top:20px">Gli stessi colori e le stesse font del sito, in versione serale. Qui si vede come sono fatti i bottoni, le carte, i moduli e tutto il resto, così il percorso può crescere senza perdere la voce.</p>
+    <div class="o-azioni" style="margin-top:26px">
+      <a class="o-btn o-btn--pieno" href="index.html">Torna alle Officine</a>
+      <a class="o-btn o-btn--vuoto" href="#palette">Vai alla palette</a>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="palette">
+    <h2>Palette</h2>
+    <p class="o-ds-intro">Gli undici colori del sito, senza aggiunte. Le superfici delle carte sono prugna mescolato con senape, acqua e terracotta: cambia la temperatura, non la tavolozza.</p>
+    <div class="o-ds-swatches">
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#FBF6EC"></div><div class="o-swatch__nome">Crema</div><div class="o-swatch__hex">#FBF6EC</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#FDE9C2"></div><div class="o-swatch__nome">Senape chiaro</div><div class="o-swatch__hex">#FDE9C2</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#F3B33D"></div><div class="o-swatch__nome">Senape</div><div class="o-swatch__hex">#F3B33D</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#FAD9CC"></div><div class="o-swatch__nome">Terracotta chiaro</div><div class="o-swatch__hex">#FAD9CC</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#E4572E"></div><div class="o-swatch__nome">Terracotta</div><div class="o-swatch__hex">#E4572E</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#B83F1C"></div><div class="o-swatch__nome">Terracotta scuro</div><div class="o-swatch__hex">#B83F1C</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#D3F0EC"></div><div class="o-swatch__nome">Acqua chiaro</div><div class="o-swatch__hex">#D3F0EC</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#17A398"></div><div class="o-swatch__nome">Acqua</div><div class="o-swatch__hex">#17A398</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#0E7C73"></div><div class="o-swatch__nome">Acqua scuro</div><div class="o-swatch__hex">#0E7C73</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#2B2240"></div><div class="o-swatch__nome">Prugna</div><div class="o-swatch__hex">#2B2240</div></div>
+      <div class="o-swatch"><div class="o-swatch__colore" style="background:#1F1830"></div><div class="o-swatch__nome">Notte</div><div class="o-swatch__hex">#1F1830</div></div>
+    </div>
+    <p class="o-ds-nome">--crema · --senape · --terracotta · --acqua · --prugna · --notte</p>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="tipografia">
+    <h2>Tipografia</h2>
+    <p class="o-ds-intro">Fredoka per i titoli, Nunito per tutto il resto: le stesse font del sito, caricate dai file già in <span class="o-mono">/fonts</span>.</p>
+    <div class="o-ds-banco">
+      <p class="o-ds-nome">h1 · Fredoka 500</p>
+      <h1>Officine Asva</h1>
+      <p class="o-ds-nome">h2 · Fredoka 500</p>
+      <h2>Otto settimane in fila</h2>
+      <p class="o-ds-nome">h3 · Nunito 800</p>
+      <h3>Il manifesto dello sportello</h3>
+      <p class="o-ds-nome">.o-lead</p>
+      <p class="o-lead">Un allenamento per chi fa grafica e vuole smettere di improvvisare.</p>
+      <p class="o-ds-nome">testo corrente · Nunito 400</p>
+      <p>La settimana dopo si sblocca quando la precedente è chiusa. Serve a non saltare proprio la parte in cui si impara qualcosa di scomodo.</p>
+      <p class="o-ds-nome">.o-occhiello</p>
+      <p class="o-occhiello">Come funziona</p>
+      <p class="o-ds-nome">.o-piccolo · .o-tenue · .o-mono</p>
+      <p class="o-piccolo o-tenue">Una nota piccola, in tono minore. <span class="o-mono">--r-xl: 34px</span></p>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="logotipo">
+    <h2>Logotipo</h2>
+    <p class="o-ds-intro">Le Officine non hanno un simbolo: il nome è il marchio. «Officine» in maiuscolo spaziato color senape, «Asva» grande in crema, Fredoka 500. Due misure: una per l'apertura, una per le attestazioni.</p>
+    <div class="o-ds-banco" style="display:grid;gap:28px">
+      <div>
+        <p class="o-ds-nome">.o-logotipo--grande</p>
+        <p class="o-logotipo o-logotipo--grande"><span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></p>
+      </div>
+      <div>
+        <p class="o-ds-nome">.o-logotipo--piccolo</p>
+        <p class="o-logotipo o-logotipo--piccolo"><span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></p>
+      </div>
+      <div>
+        <p class="o-ds-nome">Regole d'uso</p>
+        <ul class="o-portfolio__elenco" style="padding-left:18px;font-size:15.5px">
+          <li>Maiuscolo, spaziatura ampia sulla prima riga e nessuna aggiunta sulla seconda.</li>
+          <li>Due colori soli, senape e crema, presi dalla palette.</li>
+          <li>Non si ruota e non si aggiungono cerchi, cornici o ombre.</li>
+          <li>Sotto i 40 px di altezza del nome si usa la versione piccola, senza rimpicciolire la grande.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="bottoni">
+    <h2>Bottoni</h2>
+    <p class="o-ds-intro">Quattro colori, tre misure. Il senape è l'azione principale, gli altri servono a non ripeterla due volte nella stessa schermata.</p>
+    <div class="o-ds-banco">
+      <p class="o-ds-nome">.o-btn--pieno · .o-btn--acqua · .o-btn--terracotta</p>
+      <div class="o-ds-riga">
+        <a class="o-btn o-btn--pieno" href="#bottoni">Guarda la roadmap</a>
+        <a class="o-btn o-btn--acqua" href="#bottoni">Continua</a>
+        <a class="o-btn o-btn--terracotta" href="#bottoni">Rifai</a>
+      </div>
+      <p class="o-ds-nome">.o-btn--vuoto · .o-btn--fantasma</p>
+      <div class="o-ds-riga">
+        <a class="o-btn o-btn--vuoto" href="#bottoni">Come funziona</a>
+        <a class="o-btn o-btn--fantasma" href="#bottoni">Salva il progresso</a>
+      </div>
+      <p class="o-ds-nome">.o-btn--piccolo · .o-btn--grande · .o-btn[aria-disabled]</p>
+      <div class="o-ds-riga">
+        <a class="o-btn o-btn--pieno o-btn--piccolo" href="#bottoni">Segna come fatta</a>
+        <a class="o-btn o-btn--pieno o-btn--grande" href="#bottoni">Inizia la settimana 1</a>
+        <a class="o-btn o-btn--vuoto" href="#bottoni" aria-disabled="true">Si apre dopo la 1</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="carte">
+    <h2>Carte e superfici</h2>
+    <p class="o-ds-intro">Tre tinte, ognuna presa dalla palette. Il numero in alto a sinistra è sempre un quadrato squircle, non un cerchio.</p>
+    <div class="o-griglia o-griglia--tre">
+      <article class="o-card">
+        <span class="o-card__num">1</span>
+        <h3 class="o-card__tit">Superficie senape</h3>
+        <p class="o-card__testo">Per la prima scheda di un gruppo, o per quello che va letto per primo.</p>
+      </article>
+      <article class="o-card o-card--2">
+        <span class="o-card__num">2</span>
+        <h3 class="o-card__tit">Superficie acqua</h3>
+        <p class="o-card__testo">Per il secondo passo, o per le cose già fatte.</p>
+      </article>
+      <article class="o-card o-card--3">
+        <span class="o-card__num">3</span>
+        <h3 class="o-card__tit">Superficie terracotta</h3>
+        <p class="o-card__testo">Per il terzo passo, o per gli avvisi che chiedono attenzione.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="roadmap">
+    <h2>Roadmap e progresso</h2>
+    <p class="o-ds-intro">Tre stati: fatta, corrente, bloccata. La settimana corrente si illumina di senape e ha un anello tenue intorno; quelle bloccate restano leggibili ma spente, perché si deve capire dove si va.</p>
+    <div class="o-progresso" role="img" aria-label="Esempio di progresso: tre settimane su otto"><span class="o-progresso__barra" style="width:37.5%"></span></div>
+    <p class="o-progresso__nota">Settimana 4 di 8 · il progresso si salva su questo dispositivo</p>
+    <ol class="o-tappe">
+      <li class="o-tappa o-tappa--fatta">
+        <span class="o-tappa__num">1</span>
+        <div><h3 class="o-tappa__tit">Gerarchia</h3><p class="o-tappa__hint">Far capire subito cosa viene prima.</p></div>
+        <span class="o-tappa__stato">Fatta</span>
+      </li>
+      <li class="o-tappa o-tappa--fatta">
+        <span class="o-tappa__num">2</span>
+        <div><h3 class="o-tappa__tit">Tipografia</h3><p class="o-tappa__hint">Scegliere, dimensionare, spaziare.</p></div>
+        <span class="o-tappa__stato">Fatta</span>
+      </li>
+      <li class="o-tappa o-tappa--corrente">
+        <span class="o-tappa__num">3</span>
+        <div><h3 class="o-tappa__tit">Griglia e spazi bianchi</h3><p class="o-tappa__hint">Mettere ordine senza riempire ogni centimetro.</p></div>
+        <span class="o-tappa__stato">Aperta</span>
+      </li>
+      <li class="o-tappa o-tappa--bloccata">
+        <span class="o-tappa__num">4</span>
+        <div><h3 class="o-tappa__tit">Colore e contrasto</h3><p class="o-tappa__hint">Due o tre colori usati bene.</p></div>
+        <span class="o-tappa__stato">Bloccata</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="criteri">
+    <h2>Criteri di autovalutazione</h2>
+    <p class="o-ds-intro">Caselle squadrate che si riempiono d'acqua. Quando sono tutte spunte, la settimana si chiude e si apre la successiva.</p>
+    <div class="o-ds-banco">
+      <p class="o-ds-nome">.o-criterio</p>
+      <ul class="o-criteri">
+        <li><label class="o-criterio"><input type="checkbox" checked><span class="o-criterio__testo">Un solo elemento comanda, gli altri lo seguono</span></label></li>
+        <li><label class="o-criterio"><input type="checkbox"><span class="o-criterio__testo">Letto da tre metri, funziona ancora</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="tempo">
+    <h2>Tempo e campi</h2>
+    <p class="o-ds-intro">Il tempo residuo dell'unità e i campi della verifica. Il contatore delle parole segnala in acqua quando la soglia è raggiunta.</p>
+    <div class="o-ds-banco">
+      <p class="o-ds-nome">.o-timer · .o-timer--attesa</p>
+      <div class="o-timer">
+        <span class="o-timer__valore">Tempo residuo: 4 giorni e 3 ore</span>
+        <p class="o-timer__nota">L'unità rimane aperta sette giorni. La successiva non si apre prima che questo tempo sia trascorso.</p>
+      </div>
+      <div class="o-timer o-timer--attesa" style="margin-top:12px">
+        <span class="o-timer__valore">L'unità 2 si apre tra 2 giorni</span>
+        <p class="o-timer__nota">Il tempo dell'unità deve trascorrere per intero.</p>
+      </div>
+      <p class="o-ds-nome">.o-campo · .o-contatore</p>
+      <div class="o-campo" style="max-width:520px">
+        <label for="esempio-relazione">Relazione di autovalutazione</label>
+        <textarea id="esempio-relazione" placeholder="Che cosa hai deciso, in che ordine, e perché."></textarea>
+      </div>
+      <p class="o-contatore o-contatore--ok">312 parole su 300</p>
+      <p class="o-ds-nome">.o-storico</p>
+      <ul class="o-storico">
+        <li>
+          <div><span class="o-storico__tit">Unità 1 · Gerarchia</span><span class="o-storico__meta">Chiusa il 12 gennaio 2027 · 341 parole</span></div>
+          <span class="o-btn o-btn--vuoto o-btn--piccolo">Scarica il file</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="o-wrap o-ds-sezione" id="note">
+    <h2>Note e attestato</h2>
+    <p class="o-ds-intro">Le note segnalano il punto critico di ogni unità; l'attestato è volutamente sobrio, con il bordo tratteggiato di un foglio da compilare.</p>
+    <div class="o-nota">
+      <span class="o-nota__icona" aria-hidden="true">i</span>
+      <div>
+        <p class="o-nota__tit">Il punto critico</p>
+        <p>Se tutte le righe hanno lo stesso peso, il manifesto perde la propria gerarchia.</p>
+      </div>
+    </div>
+    <div class="o-nota o-nota--acqua" style="margin-top:12px">
+      <span class="o-nota__icona" aria-hidden="true">✓</span>
+      <div>
+        <p class="o-nota__tit">Settimana chiusa</p>
+        <p>Hai spuntato tutti i criteri: da lunedì si passa alla successiva.</p>
+      </div>
+    </div>
+    <div class="o-attestato" style="margin-top:28px">
+      <div class="o-attestato__marca"><span class="o-logotipo o-logotipo--piccolo"><span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></span></div>
+      <div>
+        <h3 class="o-attestato__tit">Attestato di partecipazione</h3>
+        <p class="o-attestato__testo">Nome, date del percorso e codice. Si scarica in PDF quando l'ottava settimana è chiusa.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="o-piede">
+  <div class="o-wrap o-piede__dentro">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+  <nav class="o-wrap o-piede__link" aria-label="Il sito">
+    <a href="../formazione.html">Formazione</a>
+    <a href="../grafica.html">Grafica</a>
+    <a href="../progetti.html">Progetti</a>
+    <a href="../consulenza.html">Consulenza</a>
+    <a href="../studenti/index.html">Studenti</a>
+    <a href="../contatti.html">Contatti</a>
+  </nav>
+</footer>
+
+</body>
+</html>
