@@ -2,7 +2,7 @@
    OFFICINE ASVA · design system
    Nato da css/style.css del sito: stessi colori, stesse font, stesse
    proporzioni e stessa idea di superficie. Cambia il clima: fondo scuro,
-   carte calde, forme squircle.
+   carte calde, angoli arrotondati.
    Nessun colore nuovo: tutto viene dalla palette del sito.
    ========================================================================== */
 
@@ -42,7 +42,7 @@
   --sup-2:#363A55;
   --sup-3:#45304C;
 
-  /* raggi: la geometria squircle */
+  /* raggi degli angoli */
   --r-xs:10px; --r-s:14px; --r-m:20px; --r-l:26px;
   --r-xl:34px; --r-xxl:44px; --r-pill:999px;
 
@@ -67,13 +67,6 @@
     --linea:color-mix(in srgb,var(--crema) 14%,var(--fondo));
   }
 }
-/* squircle vero, dove il browser lo sa fare */
-@supports (corner-shape:squircle){
-  .o-btn,.o-card,.o-tappa,.o-tappa__num,.o-criterio,.o-criterio input,
-  .o-progresso,.o-nota,.o-attestato,.o-swatch__colore,
-  .o-marchio,.o-brand,.o-nav a,.o-volto,.o-ds-nome{corner-shape:squircle}
-}
-
 /* 3 · Base ---------------------------------------------------------------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
