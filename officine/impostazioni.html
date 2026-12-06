@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impostazioni · Officine Asva</title>
+<meta name="description" content="Importare i file di lavoro per ricostruire il portfolio e scegliere dimensione del testo, contrasto e movimento.">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/officine.css">
+<script src="impostazioni.js"></script>
+</head>
+<body>
+<a class="o-salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="o-testata">
+  <div class="o-wrap o-testata__dentro">
+    <a class="o-marchio" href="../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#F3B33D"/><circle cx="18" cy="18" r="11.5" fill="#E4572E"/><circle cx="18" cy="18" r="6" fill="#17A398"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+    </a>
+    <a class="o-brand" href="index.html">Officine <b>Asva</b></a>
+    <nav class="o-nav" aria-label="Pagine di Officine Asva">
+      <ul class="o-nav__lista">
+        <li><a href="percorso.html">Percorso</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a class="o-icona" href="guida.html" aria-label="Guida e domande"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.7-.8 1.2V14M12 17h.01"/></svg><span>Guida</span></a></li>
+        <li><a class="o-icona" href="impostazioni.html" aria-current="page" aria-label="Impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.7-.7.7 2.7 2.7.7-.7 2.7 2.3 1.5-2.3 1.6.7 2.7-2.7.7-.7 2.7-2.7-.7L12 21.2l-1.6-2.3-2.7.7-.7-2.7-2.7-.7.7-2.7L2.8 12l2.3-1.6-.7-2.7 2.7-.7.7-2.7 2.7.7z" stroke-linejoin="round"/></svg><span>Impostazioni</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto">
+
+  <section class="o-wrap o-blocco o-blocco--primo">
+    <h1 style="margin:0">Impostazioni</h1>
+    <p class="o-lead" style="margin-top:18px">Il percorso, i file e la leggibilità. Quello che scegli qui resta su questo dispositivo.</p>
+  </section>
+
+  <section class="o-wrap o-blocco" id="percorso">
+    <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:10px">Il tuo percorso</h2>
+    <div class="o-card o-card--piatto" style="max-width:780px">
+      <p class="o-aiuto" data-unita-chiuse style="font-size:16px">Nessun percorso su questo dispositivo.</p>
+      <div class="o-azioni" style="margin-top:18px">
+        <a class="o-btn o-btn--vuoto o-btn--piccolo" href="percorso.html">Apri il percorso</a>
+        <a class="o-btn o-btn--vuoto o-btn--piccolo" href="portfolio.html">Vai al portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="o-wrap o-blocco" id="importazione">
+    <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:10px">Importare i file del portfolio</h2>
+    <p class="o-aiuto" style="max-width:46em;margin-bottom:20px">Se hai cambiato browser, computer o cancellato i dati, carica qui i file <span class="o-mono">.md</span> scaricati alla chiusura delle unità. Dentro c’è tutto, immagini dei lavori comprese: lo stato viene ricostruito e il portfolio torna con lo stesso codice di attestato.</p>
+    <div id="importa"></div>
+  </section>
+
+  <section class="o-wrap o-blocco" id="accessibilita">
+    <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:10px">Accessibilità</h2>
+    <p class="o-aiuto" style="max-width:46em;margin-bottom:22px">Tre preferenze, valide per tutte le pagine delle Officine su questo dispositivo. Non sostituiscono lo zoom del browser: ingrandiscono i testi, non l’intera pagina.</p>
+
+    <form class="o-impostazioni" id="impostazioni">
+      <fieldset class="o-impostazione">
+        <legend>Dimensione del testo</legend>
+        <div class="o-scelte">
+          <label class="o-scelta"><input type="radio" name="testo" value="normale" checked><span>Normale</span></label>
+          <label class="o-scelta"><input type="radio" name="testo" value="grande"><span>Grande</span></label>
+          <label class="o-scelta"><input type="radio" name="testo" value="massimo"><span>Molto grande</span></label>
+        </div>
+        <p class="o-impostazione__nota">Ingrandisce testi, titoli e campi di tutta la sezione.</p>
+      </fieldset>
+
+      <fieldset class="o-impostazione">
+        <legend>Contrasto</legend>
+        <div class="o-scelte">
+          <label class="o-scelta"><input type="radio" name="contrasto" value="normale" checked><span>Normale</span></label>
+          <label class="o-scelta"><input type="radio" name="contrasto" value="alto"><span>Rinforzato</span></label>
+        </div>
+        <p class="o-impostazione__nota">Testo più chiaro, bordi più marcati e sfondo senza aloni colorati.</p>
+      </fieldset>
+
+      <fieldset class="o-impostazione">
+        <legend>Movimento</legend>
+        <div class="o-scelte">
+          <label class="o-scelta"><input type="radio" name="movimento" value="auto" checked><span>Come da sistema</span></label>
+          <label class="o-scelta"><input type="radio" name="movimento" value="ridotto"><span>Ridotto</span></label>
+        </div>
+        <p class="o-impostazione__nota">Toglie transizioni e animazioni, compreso lo scorrimento morbido.</p>
+      </fieldset>
+
+      <div class="o-riga" style="justify-content:space-between;align-items:center">
+        <button type="button" class="o-btn o-btn--vuoto o-btn--piccolo" id="ripristina-impostazioni">Ripristina</button>
+        <p class="o-aiuto" data-avviso-impostazioni role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="o-nota" style="margin-top:20px">
+      <span class="o-nota__icona" aria-hidden="true">i</span>
+      <div>
+        <p class="o-nota__tit">Come sono fatte queste pagine</p>
+        <p>Si può fare tutto da tastiera e le immagini decorative sono nascoste ai lettori di schermo. Le preferenze valgono per le Officine, non per il resto del sito.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="o-piede">
+  <div class="o-wrap o-piede__dentro">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+  </div>
+  <nav class="o-wrap o-piede__link" aria-label="Il sito">
+    <a href="../formazione.html">Formazione</a>
+    <a href="../grafica.html">Grafica</a>
+    <a href="../progetti.html">Progetti</a>
+    <a href="../consulenza.html">Consulenza</a>
+    <a href="../studenti/index.html">Studenti</a>
+    <a href="../contatti.html">Contatti</a>
+  </nav>
+</footer>
+
+<script src="motore.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
