@@ -431,8 +431,10 @@ main>section{position:relative;z-index:1}
 .voce p:last-child{margin-bottom:0}
 @media (max-width:760px){.coppia{grid-template-columns:1fr}}
 
-/* rimando agli esercizi nella home */
-.esercizi-home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:16px 56px}
-.esercizi-home .chip{margin:0;border-radius:999px;padding:6px 16px;background:var(--t1);color:var(--testo);font-weight:800;font-size:15px;line-height:1.35}
-.esercizi-home .btn{font-size:18px;padding-inline:30px;gap:0;justify-content:center}
-.esercizi-home .nota-esercizi{margin:0;font-size:14px;color:var(--tenue)}
+/* rimando agli esercizi e alle Officine nella home */
+.esercizi-home,.officine-home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:16px 56px}
+.esercizi-home .chip,.officine-home .chip{margin:0;border-radius:999px;padding:6px 16px;background:var(--t1);color:var(--testo);font-weight:800;font-size:15px;line-height:1.35}
+.esercizi-home .btn,.officine-home .btn{font-size:18px;padding-inline:30px;gap:0;justify-content:center}
+.esercizi-home .nota-esercizi,.officine-home .nota-esercizi{margin:0;font-size:14px;color:var(--tenue)}
+.officine-home .etichette{justify-content:center;margin:0}
+.officine-home .testo{max-width:36em;margin:0;font-size:17px;line-height:1.6}

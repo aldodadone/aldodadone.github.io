@@ -755,7 +755,8 @@ html[data-movimento="ridotto"]{scroll-behavior:auto}
 }
 
 .o-mod__fig{margin:2px 0 0;display:grid;gap:10px}
-.o-mod__fig svg{display:block;width:100%;height:auto;border-radius:var(--r-l);border:1px solid var(--linea);background:var(--sup-0)}
+.o-mod__media{overflow:hidden;border-radius:var(--r-l);border:1px solid var(--linea);background:var(--sup-0);isolation:isolate}
+.o-mod__media svg,.o-mod__media img{display:block;width:100%;height:auto}
 .o-mod__fig figcaption{font-size:14px;line-height:1.55;color:var(--tenue);max-width:46em}
 .o-mod__fig figcaption b{color:var(--crema);font-weight:800}
 

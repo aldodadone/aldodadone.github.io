@@ -29,7 +29,7 @@
     if (!f) return '';
     var dentro = f.svg || f.html || '';
     if (!dentro) return '';
-    return '<figure class="o-mod__fig">' + dentro +
+    return '<figure class="o-mod__fig"><div class="o-mod__media">' + dentro + '</div>' +
       (f.didascalia ? '<figcaption>' + f.didascalia + '</figcaption>' : '') +
       '</figure>';
   }
