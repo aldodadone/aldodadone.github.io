@@ -17,13 +17,15 @@
       titolo: 'Gerarchia',
       sintesi: 'Stabilire che cosa si legge per primo, e perché.',
       giorni: 7,
-      brief: 'Ti passo un lavoro vero. Il centro di ascolto «Ponte», qui a Roma, apre uno sportello gratuito per ragazze e ragazzi dai 16 ai 25 anni e mi ha chiesto un manifesto A3 da attaccare nelle scuole del quartiere. Lo stampano in bianco e nero: niente fotografie, niente logo, solo tipografia. Dentro ci devono stare tre cose: che cosa offre lo sportello, a chi si rivolge, come si prende appuntamento. Chi passa davanti deve capirlo subito, senza leggere tutto.',
+      brief: 'Da: Giulia Ferraro — centro di ascolto «Ponte»\nOggetto: manifesto A3 per lo sportello giovani\n\nBuongiorno, le scrivo per un lavoro piccolo e urgente. Il centro di ascolto «Ponte», qui a Roma, apre uno sportello gratuito per ragazze e ragazzi dai 16 ai 25 anni e vuole farsi trovare dalle scuole del quartiere.\n\nServe un manifesto A3 da attaccare nelle bacheche e nelle portinerie. Lo stampiamo in bianco e nero, in copisteria, su carta riciclata 90 g: niente fotografie, niente logo, solo tipografia. Dentro devono stare tre cose — che cosa offre lo sportello, a chi si rivolge, come si prende appuntamento — e chi passa davanti deve capirle in pochi secondi.\n\nIl testo è nostro e non va cambiato; l’impaginazione è tutta sua. Consegna: PDF pronto per la stampa entro venerdì 20 marzo. Se ha bisogno di un confronto sono in sede il martedì mattina, altrimenti scriva pure qui.\n\nGrazie, Giulia Ferraro',
       criteri: [
-        'Guardalo due secondi: si capisce di che cosa si tratta?',
-        'C’è un elemento che comanda e gli altri stanno al loro posto, senza litigare.',
-        'Gli spazi tra i blocchi seguono una misura sola, non una diversa per ogni buco.',
-        'Stampato, il testo si legge a un metro e anche a tre.',
-        'Togli un elemento: se non manca niente, era decorazione.'
+        'Guardato due secondi, il foglio dice di che cosa si tratta senza che si legga altro.',
+        'Un elemento comanda, e gli altri due stanno almeno un gradino sotto, per misura o per peso.',
+        'Le distanze tra i blocchi seguono una misura sola, ricavata dal margine e non scelta a occhio.',
+        'Stampato in bianco e nero, il testo si legge a un metro e a tre, e non perde niente in scala di grigi.',
+        'Il file è un A3 in scala 1:1, con 3 mm di abbondanza e nessun testo oltre i 5 mm dal taglio.',
+        'Tolto un elemento qualsiasi, il foglio peggiora: nessuno è decorazione.',
+        'La gerarchia resta la stessa anche riducendo il foglio alla metà, come in una fotocopia.'
       ],
       nota: 'Tre testi su un A3. La difficoltà sta nel decidere quale il lettore incontra per ultimo.'
     },
@@ -32,13 +34,15 @@
       titolo: 'Tipografia',
       sintesi: 'Scegliere i caratteri, ordinarli, dosare corpo e interlinea.',
       giorni: 7,
-      brief: 'Il cinema Farnese organizza una rassegna di quattro film sul lavoro e mi ha chiesto il programma di sala. A5, due pagine: titoli, orari, una sinossi breve per ogni film e due righe di presentazione. Si stampa in digitale su carta riciclata, ma la stessa cosa la leggono anche sul telefono, quindi tieni d’occhio due dimensioni di lettura diverse.',
+      brief: 'Da: Marta De Santis — cinema Farnese\nOggetto: programma di sala per la rassegna sul lavoro\n\nBuongiorno, il Farnese organizza a marzo una rassegna di quattro film sul lavoro e vorremmo il programma di sala da distribuire all’ingresso. Formato A5, due pagine: copertina con titolo e date, interno con titoli, orari, una sinossi di quattro righe per film e due righe di presentazione della rassegna.\n\nSi stampa in digitale su carta riciclata, ma la stessa cosa la leggono anche dal telefono, aprendo il PDF: tenga conto di due dimensioni di lettura diverse. Gli orari sono definitivi; le sinossi le scriviamo noi e le mando entro lunedì.\n\nConsegna: PDF per la stampa e una versione leggibile a schermo entro il 12 marzo. Il preventivo della copisteria è già chiuso, quindi niente formati fuori misura.\n\nGrazie, Marta De Santis',
       criteri: [
-        'Sai spiegarmi perché hai scelto quei caratteri, e la risposta non è «mi piacevano».',
+        'Sai spiegare perché hai scelto quei caratteri, e la risposta non è «mi piacevano».',
         'In tutto il programma usi due famiglie o due tagli, non tre.',
         'Titoli, testi e didascalie si distinguono senza bisogno del colore.',
-        'La riga non è troppo lunga e l’interlinea lascia respirare il testo.',
-        'Ridotto alla misura del telefono si legge ancora, senza zoom.'
+        'La riga sta tra 45 e 75 caratteri e l’interlinea tra 120% e 145% del corpo.',
+        'Ridotto alla larghezza di un telefono, il testo si legge senza zoom.',
+        'Gli orari sono tutti allineati sulla stessa colonna e si trovano in un colpo d’occhio.',
+        'In stampa il corpo del testo non scende sotto i 9 punti.'
       ],
       nota: 'Il programma si prova alla dimensione vera, sul foglio e sul telefono. Sul monitor grande funziona sempre.'
     },
@@ -47,13 +51,15 @@
       titolo: 'Gabbia e spazi',
       sintesi: 'Costruire un ordine senza occupare ogni centimetro.',
       giorni: 7,
-      brief: 'L’associazione Arte & Moda fa una mostra di tre giorni dentro un ex mercato. Mi serve un pieghevole a tre ante: chiuso 10×21 cm, aperto 30×21. Dentro ci vanno il programma, la mappa dei due piani e le informazioni pratiche. Stai attento alla piega: il margine interno non è come gli altri tre.',
+      brief: 'Da: Elena Ricci — associazione Arte & Moda\nOggetto: pieghevole a tre ante per la mostra di marzo\n\nBuongiorno, l’associazione Arte & Moda fa una mostra di tre giorni dentro un ex mercato e ci serve un pieghevole a tre ante: chiuso 10 × 21 cm, aperto 30 × 21. Dentro ci vanno il programma delle tre giornate, la mappa dei due piani e le informazioni pratiche (indirizzo, orari, ingresso).\n\nStia attento alla piega: il margine interno non è come gli altri tre, e l’ultima volta il testo ci è finito dentro. La mappa la forniamo noi, è un disegno semplice che si può rifare; il programma è definitivo.\n\nConsegna: PDF con le abbondanze entro il 28 febbraio, perché stampiamo la settimana dopo. Budget di stampa: 400 copie in offset piccolo formato, due colori.\n\nGrazie, Elena Ricci',
       criteri: [
         'La gabbia è la stessa sul fronte e sul retro, e tiene anche quando cambia l’anta.',
-        'Dalla parte della piega il margine è più largo: il testo non ci finisce dentro.',
-        'I blocchi stanno sulla gabbia; se uno esce, sai dirmi perché.',
+        'Dalla parte della piega il margine è più largo di quello esterno, e nessuna riga lo attraversa.',
+        'I blocchi stanno sulla gabbia; se uno esce, sai dirmi perché e che cosa lo tiene fermo.',
         'Il bianco è distribuito apposta, non è quello che avanza.',
-        'La mappa si capisce senza legenda lunga.'
+        'La mappa si capisce senza legenda lunga e regge la stampa in due colori.',
+        'Chiuso a 10 × 21, il pieghevole si apre senza che il testo cada nella piega.',
+        'Nel PDF le quote sono quelle dichiarate: 300 × 210 mm aperti, 3 mm di abbondanza per lato.'
       ],
       nota: 'La gabbia non si vede. Quando manca, però, si sente: l’occhio trova gli allineamenti anche senza misurarli.'
     },
@@ -62,13 +68,15 @@
       titolo: 'Colore e contrasto',
       sintesi: 'Scegliere pochi colori e verificarne la leggibilità.',
       giorni: 7,
-      brief: 'Il festival «Voci» mi ha chiesto una locandina 50×70 per quattro incontri pubblici. C’è un vincolo che non si discute: la attaccano anche in posti con poca luce e ci devono leggere anche le persone ipovedenti. Tre colori al massimo, nero del testo compreso. Il resto lo decidi tu. Il contrasto, però, lo misuri: non lo guardi.',
+      brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: locandina 50 × 70 per quattro incontri\n\nBuongiorno, per la quarta edizione del festival «Voci» ci serve una locandina 50 × 70 per quattro incontri pubblici. La attacchiamo anche in posti con poca luce — androni, portinerie, fermate — e ci devono leggere anche le persone ipovedenti: è un vincolo che non si discute.\n\nTre colori al massimo, nero del testo compreso: fondo, testo e un accento. Il resto lo decide lei. Il contrasto però lo misuri e ce lo dichiari: non lo guardi soltanto. Il programma e il titolo sono definitivi; il resto del testo lo possiamo asciugare se serve.\n\nConsegna: PDF per la stampa entro il 5 aprile, con una scheda di una pagina che riporti i rapporti di contrasto misurati.\n\nGrazie, Paolo Neri',
       criteri: [
-        'Il contrasto tra testo e fondo l’hai misurato con uno strumento e sta sopra la soglia.',
+        'Il contrasto tra testo e fondo è misurato, sta sopra 4,5:1 e i valori sono riportati nella scheda.',
         'I tre colori hanno un ruolo ciascuno e lo tengono fino in fondo.',
         'Nessuna informazione è affidata al solo colore.',
-        'Stampata in scala di grigi si capisce ancora tutto.',
-        'Da tre metri, con poca luce, la prima riga si legge.'
+        'Stampata in scala di grigi, la locandina si capisce ancora tutta.',
+        'Da tre metri, con poca luce, la prima riga si legge.',
+        'L’accento non supera il dieci per cento della superficie.',
+        'Il file dichiara i colori in CMYK con il profilo usato, e i valori corrispondono a quelli misurati.'
       ],
       nota: 'Un colore acceso sembra più leggibile di quanto sia. Il contrasto si misura, non si guarda.'
     },
@@ -77,13 +85,15 @@
       titolo: 'Immagine e ritaglio',
       sintesi: 'Decidere che cosa mostrare e che cosa escludere.',
       giorni: 7,
-      brief: 'Una cooperativa sociale pubblica il rapporto annuale. Ti passo quattro fotografie: formati diversi e qualità diversa, perché è quello che avevano. La copertina è A4 e ne usa una sola. Poi mi serve la stessa copertina in quadrato per il web, da usare come anteprima.',
+      brief: 'Da: Chiara Bonetti — cooperativa «Terra Comune»\nOggetto: copertina del rapporto annuale, A4 e quadrato\n\nBuongiorno, pubblichiamo il rapporto annuale e ci serve la copertina. Le passo quattro fotografie: formati diversi e qualità diversa, perché è quello che abbiamo. La copertina è A4 e ne usa una sola; poi mi serve la stessa copertina in quadrato per il web, da usare come anteprima.\n\nLa foto deve dire qualcosa del rapporto, non soltanto stare bene nella pagina. Il titolo è «Il lavoro che resta» e va sopra l’immagine o accanto, decida lei. Le didascalie le scriviamo noi.\n\nConsegna: PDF A4 con 3 mm di abbondanza e JPG quadrato 2000 × 2000 entro il 18 maggio. Se una foto non basta per la stampa me lo dica subito, così ne cerchiamo un’altra.\n\nGrazie, Chiara Bonetti',
       criteri: [
-        'La foto che hai scelto dice qualcosa del rapporto, non è solo quella che stava meglio nella pagina.',
-        'Sai dirmi che cosa hai tagliato via e perché.',
-        'Per la stampa in A4 la risoluzione basta: niente immagine sfocata o sgranata.',
-        'Nel quadrato il soggetto principale c’è ancora.',
-        'Il testo non cade su una parte dell’immagine che lo rende illeggibile.'
+        'La foto scelta dice qualcosa del rapporto, non è solo quella che stava meglio nella pagina.',
+        'Sai dire che cosa hai tagliato via e perché, con il formato di partenza e quello di arrivo.',
+        'Per la stampa in A4 la risoluzione basta: almeno 2.480 × 3.508 pixel, nessuna immagine sgranata.',
+        'Nel quadrato il soggetto principale c’è ancora, e non è un ritaglio automatico.',
+        'Il testo non cade su una parte dell’immagine che lo rende illeggibile, e il contrasto è verificato.',
+        'Il quadrato non è l’A4 ridotto: la composizione è rifatta per quel formato.',
+        'Nel PDF la foto è in CMYK, a 300 ppi effettivi, con 3 mm di abbondanza.'
       ],
       nota: 'Ritagliare è rinunciare. Se non sai dire che cosa hai tolto, non hai ancora deciso che cosa mostri.'
     },
@@ -92,13 +102,15 @@
       titolo: 'Il manifesto',
       sintesi: 'Portare il progetto al formato reale e alla stampa.',
       giorni: 7,
-      brief: 'Campagna di affissione per un centro antiviolenza. Formato 70×100, quadricromia, 3 mm di abbondanza per lato. Il testo è già approvato: non si tocca, nemmeno una virgola. Mi consegni il file di stampa e una prova di lettura fatta dalla strada, non dal monitor.',
+      brief: 'Da: Serena Vitale — centro antiviolenza «La Casa»\nOggetto: campagna di affissione 70 × 100\n\nBuongiorno, parte la campagna di affissione in città e ci serve un manifesto 70 × 100, quadricromia, 3 mm di abbondanza per lato. Il testo è già approvato dal direttivo e dalle avvocate: non si tocca, nemmeno una virgola, e non possiamo aggiungere informazioni.\n\nL’affissione parte il 6 giugno e resta su per tre settimane, in strade con traffico e in due fermate della metro. Ci serve il file di stampa e una prova di lettura fatta dalla strada, non dal monitor: da quanto lontano si legge, con che luce, in quanto tempo.\n\nConsegna: PDF/X-4 e la prova documentata in una pagina entro il 20 maggio. Il fornitore di stampa vuole il profilo colore dichiarato.\n\nGrazie, Serena Vitale',
       criteri: [
-        'Formato, abbondanze e profilo colore sono giusti nel file.',
-        'I testi stanno dentro la distanza di sicurezza dal taglio.',
-        'La scala dei caratteri è pensata per la strada, non per lo schermo.',
-        'Il file è pronto per la stampa: niente elementi fuori area, immagini in CMYK.',
-        'La prova a distanza è documentata: da quanto lontano, con che luce, in quanto tempo l’hai letta.'
+        'Formato, abbondanze e profilo colore sono giusti nel file: 700 × 1000 mm, 3 mm per lato.',
+        'I testi stanno dentro la distanza di sicurezza dal taglio, con almeno 5 mm di margine.',
+        'La scala dei caratteri è pensata per la strada: la prima riga si legge da dieci metri.',
+        'Il file è pronto: immagini in CMYK, nessun elemento fuori area, nero del testo a solo K.',
+        'La copertura totale d’inchiostro sta sotto il 300%, dichiarata nel PDF.',
+        'La prova a distanza è documentata: distanza, luce, tempo di lettura, che cosa non si è letto.',
+        'Il testo approvato è rimasto identico, parola per parola, e si legge senza aggiunte.'
       ],
       nota: 'La leggibilità si verifica uscendo dalla stanza. Al monitor va tutto bene, ed è esattamente il problema.'
     },
@@ -107,13 +119,15 @@
       titolo: 'Dal manifesto al social',
       sintesi: 'Ricondurre un sistema visivo a formati diversi.',
       giorni: 7,
-      brief: 'Dalla locandina del festival «Voci» tiriamo fuori i formati social: un post 4:5, una storia 9:16 e la copertina dell’evento. Non voglio la locandina rimpicciolita, voglio il sistema ricomposto, in modo che si capisca che è sempre lo stesso festival.',
+      brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: formati social dalla locandina\n\nBuongiorno, dalla locandina tiriamo fuori i formati social: un post 4:5, una storia 9:16 e la copertina dell’evento. Non voglio la locandina rimpicciolita: voglio il sistema ricomposto, in modo che si capisca che è sempre lo stesso festival anche senza il logo.\n\nIl testo lo riscriviamo insieme, ma lei mi proponga le versioni brevi: nella storia il carattere deve restare grande, e le informazioni in basso vanno tenute lontane dal campo della risposta. I formati servono entro il 2 aprile, la pubblicazione parte il 3.\n\nConsegna: PNG 1080 × 1350, 1080 × 1920 e 1200 × 628, più una pagina con le regole del sistema (colori, caratteri, misure, aree sicure).\n\nGrazie, Paolo Neri',
       criteri: [
-        'Metti i tre formati uno accanto all’altro: si vede che sono della stessa famiglia.',
+        'Messi uno accanto all’altro, i tre formati si riconoscono come la stessa famiglia.',
         'Nessuno dei tre è un ritaglio o una riduzione di un altro.',
-        'Titoli e testi stanno dentro le aree di sicurezza: la storia non li taglia.',
+        'Titoli e testi stanno dentro le aree sicure: nella storia il campo della risposta non li copre.',
         'Sul telefono, alla dimensione vera, si legge senza zoom.',
-        'Sai spiegarmi perché un formato è diverso dall’altro.'
+        'Sai spiegare perché un formato è diverso dall’altro, e la differenza è una decisione, non un residuo.',
+        'Le regole sono scritte in una pagina: colori con i valori, caratteri con i corpi, misure e margini.',
+        'I file sono esportati nelle misure dichiarate, senza deformazioni e con il testo leggibile a dimensione reale.'
       ],
       nota: 'Cambia formato e guarda. Se ti serve il marchio per capire che è sempre lo stesso festival, il sistema non regge.'
     },
@@ -122,13 +136,15 @@
       titolo: 'La campagna',
       sintesi: 'Ricostruire il processo, non soltanto il risultato.',
       giorni: 7,
-      brief: 'Ultimo lavoro, e lo scegli tu: un ente, un’associazione, un progetto che ti interessa, sui temi del sito. Sei tavole: contesto, ricerca, concept, sistema visivo, applicazioni, verifica. Mi interessa il percorso più del poster: devo capire come sei arrivato lì.',
+      brief: 'Da: ufficio commesse\nOggetto: ultimo lavoro, la committenza la scegli tu\n\nUltimo incarico del percorso, e questa volta la scelta è tua: un ente, un’associazione, un progetto che ti interessa, sui temi del sito. Prima di cominciare scrivimi in mezza pagina chi è, che cosa fa e perché quel lavoro vale la pena.\n\nMi servono sei tavole: contesto, problema, ricerca, concept, sistema visivo con le applicazioni, verifica. Mi interessa il percorso più del poster: devo capire come sei arrivato lì, che cosa hai scartato e perché.\n\nSe il committente è reale, chiedigli un riscontro alla fine e riportalo; se non lo è, la verifica si fa con qualcuno che assomigli al pubblico. Consegna: sei tavole in PDF entro la fine dell’unità, con i criteri di verifica dichiarati prima delle soluzioni.\n\nA presto',
       criteri: [
-        'Il contesto e il problema arrivano prima delle soluzioni.',
-        'Ogni scelta visiva è collegata a una decisione che sai raccontare.',
-        'Il sistema tiene su almeno tre applicazioni diverse.',
-        'Alla fine c’è una verifica, con criteri che hai dichiarato prima.',
-        'Le tavole si capiscono senza che tu le spieghi a voce.'
+        'Il contesto e il problema arrivano prima delle soluzioni, e il problema è scritto in una frase verificabile.',
+        'La ricerca contiene anche i tentativi scartati, non solo le cose che hanno funzionato.',
+        'Ogni scelta visiva è collegata a una decisione che sai raccontare in due righe.',
+        'Il sistema tiene su almeno tre applicazioni diverse, e le regole sono scritte.',
+        'I criteri di verifica sono dichiarati prima delle soluzioni, non dopo.',
+        'Alla fine c’è una verifica con un esito, compreso quello negativo, e che cosa cambieresti.',
+        'Le sei tavole si capiscono senza che tu le spieghi a voce, e ognuna contiene almeno un elemento visivo.'
       ],
       nota: 'Una presentazione si giudica da quanto è difficile contestarla. La gradevolezza viene dopo.'
     }

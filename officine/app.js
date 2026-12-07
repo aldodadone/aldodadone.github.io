@@ -272,7 +272,9 @@
       '</div>' +
       tempo +
       modulo +
-      '<div class="o-brief"><p>' + esc(d.brief) + '</p></div>' +
+      '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
+        return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
+      }).join('') + '</div>' +
       '<div>' +
         '<h3 style="margin-bottom:8px">Gli elaborati</h3>' +
         '<p class="o-aiuto" style="margin-bottom:12px">Carica le immagini del lavoro, fino a otto. Finiscono nel portfolio e nel file dell’unità; restano su questo dispositivo.</p>' +
@@ -592,7 +594,9 @@
       '<p class="o-aiuto">Aperta il ' + M.formattaData(r.avvio) + ' · chiusa il ' + M.formattaData(r.chiusa) + ' · ' + r.parole + ' parole</p>' +
       '<div class="o-portfolio__commessa">' +
         '<h4 style="margin:18px 0 6px">Commessa</h4>' +
-        '<p>' + esc(r.brief) + '</p>' +
+        String(r.brief).split(/\n{2,}/).map(function (blocco) {
+          return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
+        }).join('') +
         elaboratiHtml(r.n) +
       '</div>' +
       '<h4 style="margin:18px 0 6px">Criteri verificati</h4>' +

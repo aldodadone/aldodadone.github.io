@@ -8,7 +8,7 @@
   Moduli.registra(7, {
     titolo: 'Dal manifesto al social: ricomporre, non ridurre',
     lead: 'Un sistema visivo non è una locandina: è l’insieme delle regole che permettono di ricomporla in altri formati. Il post 4:5, la storia 9:16 e la copertina dell’evento non sono ritagli: sono lo stesso festival, ricomposto con ciò che resta quando il formato cambia.',
-    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di formati, tre applicazioni a confronto'],
+    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di formati, due esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Principio',
@@ -46,6 +46,7 @@
           'Riscrivere non significa tagliare a metà. Significa decidere che cosa è indispensabile in quel formato e che cosa può stare nella descrizione, nel testo del post o nel link. Un formato piccolo che contiene tutte le informazioni è un formato illeggibile: la selezione è parte del progetto, non una resa.',
           'Anche la gerarchia si adatta. Nella locandina il titolo comanda; nella storia può comandare la data, perché chi guarda ha già visto il titolo altrove. Il sistema tiene insieme gli elementi, non le priorità: le priorità si decidono sul contesto d’uso, e cambiano con il formato.',
           'Attenzione a non deformare: allargare o stringere un’immagine per farla entrare nel formato è un intervento che si vede subito, e che nessun testo giustifica. Se l’immagine non entra si ricompone; se il soggetto non entra si cambia immagine. La proporzione è parte del contenuto, non un dettaglio tecnico.',
+          'Un conto pratico: nella locandina il titolo ha quaranta caratteri e li regge; nel post 4:5, alla larghezza del feed, ne stanno ventisei su due righe; nella storia diciotto, perché la colonna è stretta e l’occhio guarda in fretta. Non è un limite tecnico da aggirare rimpicciolendo il carattere: è il formato che chiede un altro testo, più corto o meglio spezzato.',
           'Anche la quantità di testo cambia il formato: una storia con tre righe si legge, una con otto no, perché il pollice copre la parte bassa e l’occhio non torna indietro. Meglio una frase sola, scritta bene, che un paragrafo ridotto a caratteri minuscoli per farlo entrare.'
         ],
         esempio: {
@@ -63,6 +64,7 @@
           'Nel festival «Voci» la costante può essere il fondo notte con il titolo in senape: è sufficiente ed è riconoscibile anche in miniatura. Se invece la costante è un’immagine, va verificata nel ritaglio più stretto, perché è lì che si rompe: un dettaglio che funziona in orizzontale può diventare irriconoscibile in verticale.',
           'La costanza vale anche per le proporzioni. Se nella locandina il titolo occupa il quaranta per cento dell’altezza, nel post non può occuparne il dieci: il rapporto tra gli elementi è parte del sistema, non un dettaglio di impaginazione. È questo che rende un sistema un sistema e non una raccolta di file.',
           'La costante va verificata anche nei colori: se il fondo notte sul post diventa un viola più chiaro per «stare meglio nel feed», il sistema si è già rotto. Le differenze di resa tra schermi esistono, e sono un motivo in più per tenere i valori fissi e controllarli, invece di correggerli a occhio su ogni dispositivo.',
+          'I sistemi di identità visiva, quelli che reggono cento supporti diversi, nascono negli anni Sessanta: le Olimpiadi di Monaco del 1972, con il programma di Otl Aicher, sono il caso di scuola — un alfabeto di segni, colori e griglie che funziona su un poster, su un biglietto e su una segnaletica senza essere ridisegnato ogni volta. Il social ha aggiunto formati, non ha cambiato il problema: un sistema si giudica da quanto resta riconoscibile quando cambia la cornice.',
           'Una costante tipografica regge bene i cambi di formato: un titolo in Fredoka maiuscolo resta riconoscibile anche quando cambia il colore di fondo, mentre un colore senza il carattere si confonde con il resto del feed. Se devi scegliere una sola costante da difendere, scegli quella tipografica.'
         ],
         domanda: 'Qual è la tua costante: un colore, un segno o un trattamento tipografico? Prova a descriverla in una riga che potrebbe stare in un manuale d’uso.'
@@ -82,6 +84,11 @@
       },
       {
         occhiello: 'Verifica',
+        esempio: {
+          titolo: 'Dove finisce il testo in una storia',
+          html: '<div class="o-es"><div class="o-es--due"><div style="display:grid;gap:8px;justify-items:start"><p class="o-es__targhetta" style="margin:0">9:16 · area sicura</p><div style="position:relative;width:168px;height:298px;border-radius:10px;background:linear-gradient(160deg,#332A47,#1F1830);overflow:hidden"><div style="position:absolute;inset:0;border:1px dashed rgba(251,246,236,.45)"></div><div style="position:absolute;left:0;right:0;top:0;height:14%;background:rgba(251,246,236,.10)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:20%;background:rgba(251,246,236,.10)"></div><div style="position:absolute;left:10%;right:10%;top:26%;display:grid;gap:7px"><div style="height:8px;border-radius:2px;background:rgba(251,246,236,.92)"></div><div style="height:8px;width:78%;border-radius:2px;background:rgba(251,246,236,.92)"></div><div style="height:5px;width:88%;border-radius:2px;background:rgba(251,246,236,.40)"></div></div></div></div><div style="display:grid;gap:10px;align-content:start"><p style="margin:0;font:400 12.5px/1.55 var(--testi);color:#F1E9DB">Le due bande chiare sono le zone che l’interfaccia copre: in alto il nome dell’account, in basso il campo della risposta. Il tratteggio è il confine dell’area sicura.</p><p style="margin:0;font:400 12.5px/1.55 var(--testi);color:#F1E9DB">Su 1080 × 1920 pixel, l’area sicura comoda sta tra i 250 e i 320 pixel dal bordo inferiore e un centinaio da quello superiore. Tutto ciò che sta fuori si perde, e non sempre nello stesso modo: dipende dal telefono di chi guarda.</p><p style="margin:0;font:400 12.5px/1.55 var(--testi);color:#F1E9DB">Per questo la prova si fa con il formato aperto su un telefono vero, non con l’anteprima dell’editor, che mostra la storia sempre intera e sempre al centro.</p></div></div><p class="o-es__nota">Un titolo che finisce sotto il campo della risposta non è un dettaglio: è un titolo che metà del pubblico non legge, e nessuno ti dirà che l’ha perso.</p></div>',
+          didascalia: 'L’area sicura non è un margine estetico: è lo spazio che l’interfaccia non copre. Si disegna nel file, con le guide, prima di comporre.'
+        },
         titolo: 'Provare sul telefono',
         paragrafi: [
           'La verifica si fa sul telefono, alla dimensione vera, con il pollice sopra lo schermo. Si guarda il post nel feed, la storia a schermo intero, la copertina nella lista degli eventi. Ogni prova ha la sua domanda: si legge senza zoom? il titolo si vede in miniatura? la data sta sopra l’interfaccia?',
@@ -110,7 +117,7 @@
   Moduli.registra(8, {
     titolo: 'La campagna: ricostruire il processo',
     lead: 'L’ultima unità non chiede un poster: chiede di raccontare come ci sei arrivato. Sei tavole, un problema dichiarato, una ricerca, un concept, un sistema, le applicazioni e una verifica con criteri stabiliti prima. Il portfolio si giudica dalla solidità del percorso, non dalla bravura dell’immagine finale.',
-    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'uno schema del processo, la griglia delle sei tavole'],
+    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'uno schema del processo, tre esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Metodo',
@@ -135,12 +142,19 @@
           'La seconda tavola è il problema, e va scritto in una frase. «Le persone dai 18 ai 25 anni non sanno che lo sportello esiste» è un problema; «migliorare la comunicazione» non lo è. Il problema deve essere verificabile: se non si può dire che cosa significherebbe risolverlo, non è un problema, è un’intenzione.',
           'Dal problema discendono i vincoli: il budget, i formati, i tempi, i materiali già approvati, le parole che l’ente usa e quelle che non vuole usare. I vincoli non sono ostacoli da nascondere: sono la parte del progetto che dimostra che hai lavorato dentro una situazione reale, e non dentro un esercizio.',
           'Un modo per rendere il problema verificabile è chiedersi che cosa si potrebbe misurare: quante persone chiamano, quante si presentano, quante sanno che il servizio esiste. Non serve un’indagine statistica: basta dichiarare che cosa cambierebbe e come lo si vedrebbe. Senza questa frase la verifica finale non ha nulla da verificare.',
+          'La ricerca si dimensiona, e i numeri aiutano a non dispersi: tre o quattro fonti citabili, cinque conversazioni con persone del pubblico giusto, una decina di progetti simili guardati per capire che cosa è già stato fatto. Pochi materiali, scelti, non una bibliografia. Una ricerca che non ha escluso niente non ha ancora deciso che cosa stava cercando.',
+          'L’errore più frequente nella tavola del problema è la frase generica: «il pubblico non conosce l’associazione». Non è verificabile e non dice che cosa fare. Una formulazione utile contiene un soggetto, un comportamento osservabile e una conseguenza: «i ragazzi tra i 16 e i 25 anni del quartiere non sanno che lo sportello è gratuito, e per questo non entrano». Da lì discendono le scelte, compreso il formato: se il problema è la conoscenza, serve un manifesto in strada; se è la fiducia, serve altro.',
           'Il problema, una volta scritto, va tenuto davanti per tutto il progetto: è il criterio con cui si scarta un’idea bella ma inutile. Quando un concept piace a tutti e non risolve il problema, di solito è perché il problema era scritto in modo generico. Rileggerlo ogni volta che si prende una decisione è noioso, e funziona.'
         ],
         domanda: 'Scrivi il problema del tuo progetto in una frase sola, con un soggetto e un verbo. Poi scrivi come sapresti che è risolto: che cosa dovrebbe cambiare, e dove lo vedresti?'
       },
       {
         occhiello: 'Tavole 3 e 4',
+        esempio: {
+          titolo: 'La tavola di ricerca: quattro caselle',
+          html: '<div class="o-es"><div class="o-es__foglio" style="padding:18px;display:grid;gap:10px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="border:1px solid #E4D8C6;border-radius:6px;padding:10px;display:grid;gap:6px;align-content:start"><p class="o-es__targhetta" style="margin:0">Fonti</p><div style="height:5px;border-radius:2px;background:rgba(43,34,64,.22)"></div><div style="height:5px;width:82%;border-radius:2px;background:rgba(43,34,64,.22)"></div><div style="height:5px;width:64%;border-radius:2px;background:rgba(43,34,64,.22)"></div></div><div style="border:1px solid #E4D8C6;border-radius:6px;padding:10px;display:grid;gap:6px;align-content:start"><p class="o-es__targhetta" style="margin:0">Osservazioni</p><div style="height:5px;border-radius:2px;background:rgba(43,34,64,.22)"></div><div style="height:5px;width:74%;border-radius:2px;background:rgba(43,34,64,.22)"></div><div style="height:5px;width:58%;border-radius:2px;background:rgba(43,34,64,.22)"></div></div><div style="border:1px solid #E4D8C6;border-radius:6px;padding:10px;display:grid;gap:6px;align-content:start"><p class="o-es__targhetta" style="margin:0">Tentativi scartati</p><div style="height:5px;border-radius:2px;background:rgba(184,63,28,.30)"></div><div style="height:5px;width:80%;border-radius:2px;background:rgba(184,63,28,.30)"></div><div style="height:5px;width:52%;border-radius:2px;background:rgba(184,63,28,.30)"></div></div><div style="border:1px solid rgba(23,163,152,.45);border-radius:6px;padding:10px;display:grid;gap:6px;align-content:start;background:rgba(23,163,152,.06)"><p class="o-es__targhetta" style="margin:0;color:#17A398;opacity:1">Concept</p><div style="height:5px;border-radius:2px;background:rgba(43,34,64,.28)"></div><div style="height:5px;width:70%;border-radius:2px;background:rgba(43,34,64,.28)"></div></div></div></div><p class="o-es__nota">Quattro caselle, una gerarchia: prima che cosa hai guardato, poi che cosa hai visto, poi che cosa hai buttato, infine la frase che tiene tutto. Se la casella dei tentativi scartati è vuota, la ricerca non è finita.</p></div>',
+          didascalia: 'Una tavola di ricerca si giudica dalla terza casella. I tentativi andati male dicono che cosa hai capito; senza, resta un elenco di cose viste.'
+        },
         titolo: 'Ricerca e concept',
         paragrafi: [
           'La ricerca non è un elenco di link. È quello che hai guardato per capire: le persone, i luoghi, i materiali già prodotti, i progetti simili fatti da altri. Bastano poche cose scelte bene: tre interviste brevi, una passeggiata nel quartiere, una raccolta di manifesti concorrenti. La quantità non sostituisce la scelta.',

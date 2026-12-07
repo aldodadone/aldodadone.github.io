@@ -8,7 +8,7 @@
   Moduli.registra(3, {
     titolo: 'Gabbia e spazi: l’ordine che non si vede',
     lead: 'La gabbia non si vede, ma si sente: è l’accordo invisibile che tiene allineate le parti di un foglio. Insieme ai margini, alla piega e al bianco decide dove il testo si posa e quanto respira. Il pieghevole a tre ante mostra perché è una questione di misure, non di intuizione.',
-    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di gabbia, un pieghevole impaginato'],
+    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di gabbia, tre esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Fondamenti',
@@ -64,12 +64,19 @@
           'Il bianco non è lo spazio che avanza: è una quantità che si decide. Ha tre funzioni: separare i gruppi, dare respiro alla lettura, indicare una gerarchia. Un titolo circondato di bianco comanda; lo stesso titolo incastrato tra due blocchi non comanda, anche se è più grande.',
           'La proporzione conta più della quantità. Un foglio con margini al cinque per cento sembra pieno; uno con margini al quindici sembra composto. Ma il margine generoso non basta se il bianco interno è distribuito male: serve che gli spazi interni siano coerenti tra loro, cioè che nascano da una misura sola e non da un numero diverso per ogni buco.',
           'C’è poi un bianco che lavora per sottrazione: togliere un filetto, un riquadro, uno sfondo, e lasciare che sia la distanza a separare. È il bianco più difficile, perché richiede fiducia nella composizione, ed è quello che distingue un foglio ordinato da un foglio decorato. Prima di aggiungere una linea, conviene chiedersi se basterebbe uno spazio in più.',
+          'Il bianco si misura in millimetri, come il testo. In un A5 una colonna sotto i 38 mm costringe a una riga troppo corta; tra una colonna e l’altra serve un gutter di 4-6 mm, che a occhio sembra sempre troppo e sulla carta sembra giusto. Il margine verso la piega si calcola una volta e mezzo l’altro: 20 mm contro 13, non 20 contro 18. Sono numeri da scrivere nel file, non da aggiustare a vista sullo schermo.',
+          'La gabbia come strumento di progetto ha anche una data: il 1961, quando Müller-Brockmann pubblica Grid Systems e la trasforma in un metodo insegnabile, con il modulo quadrato come unità di misura. La lezione di quel libro non è il numero di colonne: è l’idea che margini e intervalli siano un sistema di misure legate fra loro, non una serie di buchi da tappare uno alla volta.',
           'Il bianco ha anche una misura minima che dipende dal formato: in un A5 un margine di dieci millimetri è già stretto, in un A3 è quasi invisibile. La proporzione resta la stessa, la percezione no. Chi impagina formati diversi con lo stesso margine in millimetri ottiene due progetti che sembrano fatti da mani diverse, anche quando il carattere e i colori sono identici.'
         ],
         domanda: 'Guarda il tuo layout e conta quanti elementi separano cose che potrebbero essere separate dal bianco: filetti, riquadri, sfondi. Se ne togliessi uno, che cosa perderebbe il foglio?'
       },
       {
         occhiello: 'Eccezioni',
+        esempio: {
+          titolo: 'La stessa eccezione, due volte',
+          html: '<div class="o-es"><div class="o-es--due"><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Uscita dichiarata</p><div class="o-es__foglio" style="padding:0;display:grid"><div style="height:96px;background:#17A398"></div><div style="padding:14px 16px;display:grid;gap:7px"><div style="height:7px;width:72%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:88%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:64%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:80%;border-radius:2px;background:rgba(43,34,64,.24)"></div></div><div style="height:1px;margin:0 16px 12px;background:rgba(184,63,28,.55)"></div></div></div><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Uscita per caso</p><div class="o-es__foglio" style="padding:0;display:grid"><div style="height:96px;margin-left:18px;background:#17A398"></div><div style="padding:14px 16px;display:grid;gap:7px"><div style="height:7px;width:72%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:88%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:64%;border-radius:2px;background:rgba(43,34,64,.24)"></div><div style="height:7px;width:80%;border-radius:2px;background:rgba(43,34,64,.24)"></div></div></div></div></div><p class="o-es__nota">A sinistra il blocco esce dalla gabbia fino al taglio, e sotto il testo torna sulla stessa linea guida: l’eccezione è una scelta con una regola. A destra il blocco esce di 18 mm e trascina con sé i margini, che ora non corrispondono più a niente.</p></div>',
+          didascalia: 'Un’eccezione si riconosce dal fatto che il resto tiene. Se l’elemento che esce è l’unico a spostarsi, la gabbia è ancora il riferimento; se anche gli altri si spostano, la gabbia non esiste.'
+        },
         titolo: 'Quando uscire dalla gabbia',
         paragrafi: [
           'La gabbia serve anche quando si rompe. Un elemento che esce dalla gabbia si nota, e questo è il punto: l’eccezione ha senso se indica qualcosa, per esempio un’immagine che sfonda il margine per dare ampiezza, o un numero che esce dal blocco e diventa un segno grafico.',
@@ -110,7 +117,7 @@
   Moduli.registra(4, {
     titolo: 'Colore e contrasto: pochi colori, misurati',
     lead: 'Il colore non è la parte decorativa del progetto: è un’informazione. Tre colori con tre ruoli, un contrasto misurato con uno strumento e nessun dato affidato al solo colore. Sono le condizioni che rendono una locandina leggibile con poca luce, da lontano e per chi non distingue tutte le tinte.',
-    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'una locandina, una tabella di contrasti reali'],
+    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'una locandina e tre esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Ruoli',
@@ -130,6 +137,11 @@
       },
       {
         occhiello: 'Leggibilità',
+        esempio: {
+          titolo: 'Tre coppie, tre rapporti misurati',
+          html: '<div class="o-es"><div class="o-es--tre"><div style="display:grid;gap:8px"><div class="o-es__foglio" style="background:#2B2240;padding:16px;display:grid;gap:8px;min-height:118px;align-content:center"><p class="o-es__targhetta" style="margin:0;color:#B8A9D0;opacity:1">Crema su prugna</p><p style="margin:0;font:700 15px/1.3 var(--testi);color:#FBF6EC">Martedì e giovedì, 15–19</p></div><p style="margin:0;font:700 12px/1.3 var(--testi);color:#FBF6EC">13,87 : 1 <span style="font-weight:400;color:#B8A9D0">· oltre 7, va bene ovunque</span></p></div><div style="display:grid;gap:8px"><div class="o-es__foglio" style="background:#17A398;padding:16px;display:grid;gap:8px;min-height:118px;align-content:center"><p class="o-es__targhetta" style="margin:0;color:#1F1830;opacity:.75">Crema su acqua</p><p style="margin:0;font:700 15px/1.3 var(--testi);color:#FBF6EC">Martedì e giovedì, 15–19</p></div><p style="margin:0;font:700 12px/1.3 var(--testi);color:#FBF6EC">2,90 : 1 <span style="font-weight:400;color:#B8A9D0">· sotto anche il 3 dei titoli</span></p></div><div style="display:grid;gap:8px"><div class="o-es__foglio" style="background:#FBF6EC;padding:16px;display:grid;gap:8px;min-height:118px;align-content:center;border:1px solid #E4D8C6"><p class="o-es__targhetta" style="margin:0;color:#8A7F92;opacity:1">Senape su crema</p><p style="margin:0;font:700 15px/1.3 var(--testi);color:#F3B33D">Martedì e giovedì, 15–19</p></div><p style="margin:0;font:700 12px/1.3 var(--testi);color:#FBF6EC">1,72 : 1 <span style="font-weight:400;color:#B8A9D0">· non si legge a nessun corpo</span></p></div></div><p class="o-es__nota">Tre colori del progetto, tre verdetti diversi. La senape su crema sembra un accento elegante e vale meno di due a uno: è il caso in cui l’occhio, da solo, avrebbe detto sì.</p></div>',
+          didascalia: 'Il rapporto si calcola sulla luminanza relativa dei due colori, non sulla loro differenza percepita a occhio. Soglie: 4,5:1 per il testo normale, 3:1 per quello grande, 7:1 per il livello più alto.'
+        },
         titolo: 'Il contrasto si misura',
         paragrafi: [
           'Il contrasto tra testo e fondo si misura con una formula che produce un rapporto, e il rapporto si confronta con soglie note. Per il testo normale la soglia è 4,5 a 1; per il testo grande, che nelle linee guida corrisponde a circa 24 pixel o a 18,5 punti in grassetto, è 3 a 1; per gli elementi grafici significativi, come i bordi e le icone, è ancora 3 a 1.',
@@ -148,6 +160,7 @@
         occhiello: 'Accessibilità',
         titolo: 'Il colore non è un’informazione da solo',
         paragrafi: [
+          'Il colore come sistema, e non come elenco di preferenze, ha due testi di riferimento: l’Arte del colore di Itten (1961) e Interaction of Color di Albers (1963). Itten mise in fila i contrasti — di tono, di quantità, di simultaneità — e spiegò perché due colori vicini si cambiano a vicenda; Albers fece della prova il metodo: si guarda che cosa succede mettendo lo stesso colore su fondi diversi, invece di fidarsi del colore isolato. È la ragione per cui una tinta si sceglie sempre con accanto il fondo che la ospiterà, e non da sola su un campione.',
           'Circa un uomo su dodici ha una forma di daltonismo, e la forma più comune confonde rosso e verde. Se un’informazione è affidata soltanto al colore — una riga rossa per gli errori, un pallino verde per i posti disponibili — quella parte del pubblico non riceve l’informazione, anche quando i colori sono ben contrastati.',
           'Le soluzioni sono semplici e non peggiorano il progetto: aggiungere una parola, una forma, una posizione, un simbolo. «Disponibile, verde» funziona anche in bianco e nero; un pallino verde da solo no. Lo stesso vale per le mappe, i grafici e le legende: la legenda deve restare leggibile anche stampata in grigi.',
           'Il test è brutale e utile: convertire il progetto in scala di grigi. Se le informazioni restano distinguibili, il colore sta facendo il suo lavoro di sostegno; se spariscono, il colore stava facendo tutto il lavoro, e il progetto non è finito.',
@@ -181,6 +194,7 @@
         paragrafi: [
           'La locandina del festival «Voci» vive in posti con poca luce: androni, vetrine, muri di periferia. In quelle condizioni il contrasto percepito cala, i colori scuri si fondono con lo sfondo e i dettagli si perdono. Un progetto che funziona in studio può sparire in strada, e non è colpa della stampa.',
           'La distanza è l’altra variabile. A tre metri si leggono i corpi grandi e i contrasti forti; a dieci, soltanto le masse. Se un’informazione deve essere letta da lontano, va scritta grande e isolata, non affidata a un colore acceso su fondo scuro che a distanza diventa una macchia.',
+          'Anche l’illuminazione si può stimare, e cambia il risultato. Un androne o un sottopasso stanno tra 20 e 50 lux, un corridoio scolastico tra 100 e 200, un ufficio tra 300 e 500: ogni volta che la luce si dimezza il contrasto percepito scende, e un testo che a 300 lux stava a 4,5:1 può sembrare insufficiente a 50. Per questo la soglia si verifica con i numeri della norma e poi si controlla sul posto, di sera, dove la locandina sarà appesa. E per questo, in ambienti difficili, si sale di un gradino: 7:1 invece di 4,5:1, e corpi più grandi di quelli che servirebbero in una stanza illuminata.',
           'Infine la luce cambia il colore: al tramonto tutto diventa più caldo, sotto i led freddi tutto diventa più blu, e la carta patinata riflette le luci della strada. Per questo la prova si fa fuori, alla luce vera, e non soltanto stampando un provino da guardare in ufficio.',
           'C’è una prova che costa poco e dice molto: guardare la locandina da dentro una stanza, attraverso una vetrina. Il vetro riflette, la luce cambia, il contrasto cala: è la condizione in cui molte locandine vengono viste davvero, e quella in cui un progetto troppo fine si perde. Se da lì si legge la prima riga, il manifesto è pronto per la strada.'
         ],

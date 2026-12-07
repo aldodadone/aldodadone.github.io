@@ -8,7 +8,7 @@
   Moduli.registra(5, {
     titolo: 'Immagine e ritaglio: decidere che cosa mostrare',
     lead: 'Una fotografia in un progetto non riempie uno spazio: afferma qualcosa. Sceglierla, ritagliarla, dimensionarla e farle sostenere il testo sono quattro decisioni distinte, e ognuna toglie qualcosa. La copertina del rapporto annuale serve a imparare a dire che cosa si è lasciato fuori.',
-    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di ritagli, una tabella di misure'],
+    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema di ritagli, due esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Scelta',
@@ -17,6 +17,8 @@
           'In una copertina la fotografia ha un compito: dire di che cosa parla il rapporto. La cooperativa ha quattro immagini, di formati e qualità diverse, e questo è già un dato di progetto. Non si potrà scegliere quella che sta meglio nella pagina e poi adattare il senso: si dovrà scegliere quella che dice qualcosa e verificare se regge la stampa.',
           'Il primo filtro è il contenuto: che cosa mostra, chi c’è, che cosa succede. Il secondo è la pertinenza: quella scena parla del lavoro della cooperativa o è soltanto una bella fotografia di persone? Il terzo è la qualità tecnica, che arriva dopo, perché una foto giusta e mediocre si può spesso salvare, mentre una foto sbagliata e perfetta resta sbagliata.',
           'C’è un errore frequente: scegliere l’immagine che riempie meglio lo spazio. Lo spazio si progetta dopo; il senso no. Se la foto racconta l’accoglienza e la copertina parla di numeri, il lettore riceve due messaggi e non sa quale seguire.',
+          'La fotografia come documento, e non come decorazione, ha una tradizione precisa: la fotografia «oggettiva» della scuola svizzera degli anni Cinquanta, che preferiva il dettaglio tecnico alla messa in scena, e il reportage di Cartier-Bresson, che chiamava «momento decisivo» l’istante in cui forma e contenuto coincidono. Da lì viene l’idea che una foto scelta per una copertina debba avere un contenuto riconoscibile e un punto focale chiaro: il resto è composizione.',
+          'Un conto che dice quanto margine di ritaglio hai: un A4 a 300 punti per pollice chiede 2.480 × 3.508 pixel, cioè circa 8,7 megapixel. Una foto da 24 megapixel concede due o tre ritagli senza perdere qualità; una da 8 megapixel non ne concede nessuno. Prima di innamorarti del dettaglio da estrarre, guarda i pixel che hai: il ritaglio si progetta sul file, non sulla speranza.',
           'Un criterio che funziona: immaginare la didascalia prima di scegliere. Se in una riga si riesce a dire che cosa mostra la foto e perché è lì, la scelta è argomentabile; se la didascalia è «una foto di persone», la foto sta decorando la pagina.',
           'Vale la pena chiedersi, prima di guardare le immagini, che cosa deve capire chi apre il rapporto: che l’associazione lavora con le persone, che i numeri crescono, che il territorio risponde. La risposta cambia la foto: una scena di gruppo dice relazione, un dettaglio di mani dice lavoro, un ambiente vuoto dice solitudine. Nessuna di queste è più bella delle altre, ma soltanto una è giusta per quel rapporto.'
         ],
@@ -71,6 +73,11 @@
       },
       {
         occhiello: 'Convivenza',
+        esempio: {
+          titolo: 'Testo e immagine: tre convivenze',
+          html: '<div class="o-es"><div class="o-es--tre"><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Banda piena</p><div class="o-es__foglio" style="padding:0;overflow:hidden"><div style="height:74px;background:linear-gradient(135deg,#8A7F92,#2B2240)"></div><div style="padding:10px 12px"><p style="margin:0;font:700 11px/1.35 var(--testi);color:#1F1830">Quattro incontri, aprile</p></div></div><p class="o-es__nota" style="font-size:11.5px">La foto sta sopra, il testo su carta: nessun rischio di leggibilità.</p></div><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Velo</p><div class="o-es__foglio" style="padding:0;overflow:hidden;background:linear-gradient(135deg,#8A7F92,#2B2240);display:grid;align-content:end;min-height:118px"><p style="margin:10px;padding:7px 9px;border-radius:5px;background:rgba(31,24,48,.82);font:700 11px/1.35 var(--testi);color:#FBF6EC">Quattro incontri, aprile</p></div><p class="o-es__nota" style="font-size:11.5px">Il velo scuro sotto il testo alza il contrasto locale: funziona se resta discreto.</p></div><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Testo sulla foto</p><div class="o-es__foglio" style="padding:0;overflow:hidden;background:linear-gradient(135deg,#8A7F92,#2B2240);display:grid;align-content:end;min-height:118px"><p style="margin:10px;font:700 11px/1.35 var(--testi);color:#FBF6EC">Quattro incontri, aprile</p></div><p class="o-es__nota" style="font-size:11.5px">Regge solo su una zona uniforme e scura: la prova si fa guardando la foto, non il file.</p></div></div><p class="o-es__nota">Le tre soluzioni non sono equivalenti: la prima è la più sicura, la seconda è la più elegante, la terza è quella che si paga con una verifica in più.</p></div>',
+          didascalia: 'Il testo sopra un’immagine non si giudica dal contrasto medio della foto: si giudica nella zona esatta in cui cade il testo, riga per riga.'
+        },
         titolo: 'Testo sopra l’immagine',
         paragrafi: [
           'Il testo sopra un’immagine vive di contrasto locale, non globale. Una foto può essere mediamente scura e avere una zona chiara proprio dove cade la parola: il contrasto misurato sull’intera immagine non dice nulla. Si guarda la zona, non la media.',
@@ -85,6 +92,7 @@
         titolo: 'Tre verifiche e una domanda',
         paragrafi: [
           'Le prove sono tre. La prima: stampare la copertina in A4, alla dimensione vera, e guardarla da un metro e mezzo. La seconda: ritagliare la stessa immagine in quadrato e guardarla sul telefono, dove il soggetto deve restare riconoscibile anche in miniatura. La terza: chiedere a qualcuno che non conosce il progetto che cosa vede, senza spiegare.',
+          'Documentare le prove costa dieci minuti e cambia il lavoro: per ogni prova si annotano la misura reale, la luce, il tempo di lettura e che cosa si è perso. Non serve un report: bastano quattro righe con i numeri. La differenza tra «mi sembra che si legga» e «a un metro si legge in due secondi, sotto la finestra» è tutta lì, e si sente quando la copertina arriva in tipografia.',
           'La prova del quadrato è la più severa, perché il formato piccolo toglie dettaglio: quello che resta è il soggetto principale. Se nel quadrato si vede una schiena e non un volto, il ritaglio non ha funzionato, anche se nella versione A4 era perfetto.',
           'Documentare le prove serve alla verifica dell’unità: che cosa è stato tagliato, perché, e che cosa si è controllato. La risposta più utile non è «ho scelto la foto più bella», ma «ho scelto questa perché mostra l’attività di cui parla il rapporto, ho tagliato lo sfondo perché distraeva, e nel quadrato il volto resta leggibile».',
           'Una prova che si dimentica spesso è la stampa in bianco e nero: molte copie di un rapporto vengono fotocopiate o stampate su stampanti d’ufficio senza colore. Se l’immagine funziona soltanto per il contrasto di tinte, in grigi diventa una macchia; se funziona per la composizione, resta leggibile. È lo stesso principio del modulo sul colore, applicato a una fotografia.'
@@ -111,7 +119,7 @@
   Moduli.registra(6, {
     titolo: 'Il manifesto: dal file alla strada',
     lead: 'Un manifesto non si giudica sul monitor: si giudica dalla strada, con la luce vera e la fretta di chi passa. Prima di arrivarci servono un formato, un’abbondanza, un’area di sicurezza, un colore dichiarato e una prova di lettura fatta uscendo dalla stanza.',
-    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'uno schema tecnico, una tabella di distanze'],
+    dati: ['6 sezioni', 'circa 24 minuti di lettura', 'uno schema tecnico, due esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Formato',
@@ -121,6 +129,7 @@
           'Per l’affissione urbana esistono formati standard, come il 6 × 3 metri dei grandi impianti, ma per un centro antiviolenza il riferimento è il manifesto da strada, 70 × 100, oppure il 100 × 140. Quello che conta è sapere dove sarà appeso: su un muro di periferia, in una stazione, in un ambulatorio. Il contesto decide la distanza, la distanza decide la scala.',
           'La proporzione del foglio ha anche un effetto sul tono: il verticale stringe e concentra, l’orizzontale apre e racconta. Un manifesto verticale con un testo breve sembra un avviso; lo stesso testo su un orizzontale sembra una scena. La scelta va fatta prima di impaginare, non dopo.',
           'Un errore di formato si paga due volte: la prima in stampa, la seconda in lettura. Un 70 × 100 progettato come una pagina di rivista, con tre colonne di testo e un corpo da dieci punti, si vede bene da vicino e sparisce da lontano; un A3 progettato come un manifesto da strada, con un titolo da ottanta punti, si legge benissimo in corridoio e risulta povero in mano. Il formato e la distanza sono la stessa decisione presa da due lati.',
+          'Il 70 × 100 non è una misura nata per la grafica: è il foglio dell’affissione italiana, quello dei manifesti del cinema e delle campagne pubbliche del Novecento, e ancora oggi è la misura con cui si ragiona in strada. Il 100 × 140 e il 140 × 200 crescono in altezza, il 6 × 3 metri dei pannelli urbani lavora a decine di metri di distanza. Conoscere la famiglia dei formati aiuta a scegliere: un’immagine pensata per il 70 × 100 non si adatta al 6 × 3 senza essere ridisegnata.',
           'Anche il supporto conta: un manifesto su carta riciclata assorbe e perde definizione nei tratti sottili, uno su patinata tiene i mezzi toni ma riflette la luce. Se il manifesto deve stare in un posto umido o all’aperto, la scelta della carta e della plastificazione fa parte del progetto, non della produzione: cambia il contrasto, cambia la durata, cambia il modo in cui il colore invecchia.'
         ],
         esempio: {
@@ -163,11 +172,17 @@
       },
       {
         occhiello: 'Stampa',
+        esempio: {
+          titolo: 'Il nero: tre ricette, tre usi',
+          html: '<div class="o-es"><div class="o-es--tre"><div style="display:grid;gap:8px"><div class="o-es__foglio" style="padding:0;overflow:hidden"><div style="height:64px;background:#000000"></div><div style="padding:9px 11px"><p style="margin:0;font:700 11px/1.3 var(--testi);color:#1F1830">0 / 0 / 0 / 100</p><p style="margin:2px 0 0;font:400 10.5px/1.4 var(--testi);color:#2B2240">Testo piccolo</p></div></div><p class="o-es__nota" style="font-size:11.5px">Un solo inchiostro: è il nero del testo, quello che resta nitido anche a corpo piccolo.</p></div><div style="display:grid;gap:8px"><div class="o-es__foglio" style="padding:0;overflow:hidden"><div style="height:64px;background:#08060C"></div><div style="padding:9px 11px"><p style="margin:0;font:700 11px/1.3 var(--testi);color:#1F1830">60 / 40 / 40 / 100</p><p style="margin:2px 0 0;font:400 10.5px/1.4 var(--testi);color:#2B2240">Grandi pieni</p></div></div><p class="o-es__nota" style="font-size:11.5px">Nero ricco: più denso, si usa nei grandi campi neri e non nel testo.</p></div><div style="display:grid;gap:8px"><div class="o-es__foglio" style="padding:0;overflow:hidden"><div style="height:64px;background:#000000;display:grid;place-items:center"><span style="font:800 9px/1 var(--testi);letter-spacing:.1em;color:#F3B33D">REGISTRO</span></div><div style="padding:9px 11px"><p style="margin:0;font:700 11px/1.3 var(--testi);color:#1F1830">100 / 100 / 100 / 100</p><p style="margin:2px 0 0;font:400 10.5px/1.4 var(--testi);color:#2B2240">Da evitare</p></div></div><p class="o-es__nota" style="font-size:11.5px">Quattro pieni sovrapposti: sfonda la copertura e stampa male, su carta patinata soprattutto.</p></div></div><p class="o-es__nota">Le tre ricette sembrano lo stesso nero sullo schermo, e non lo sono sulla carta. La differenza si decide nel file, prima di mandarlo in stampa.</p></div>',
+          didascalia: 'I valori sono le percentuali di ciano, magenta, giallo e nero. Il nero ricco si usa per i pieni, il nero a solo inchiostro K per tutto ciò che deve restare leggibile.'
+        },
         titolo: 'Il colore nel file di stampa',
         paragrafi: [
           'Il manifesto si consegna in quadricromia, con il profilo colore che la stampa richiede e il nero impostato di conseguenza. Il nero del testo piccolo sta al cento per cento di inchiostro nero, senza gli altri tre: un nero ricco su un corpo piccolo rischia di sporcarsi e di perdere definizione.',
           'I neri ricchi servono per i grandi pieni, dove la densità conta. La somma degli inchiostri va tenuta sotto il limite dichiarato dalla stampa, spesso intorno al trecento per cento. Le immagini vanno convertite in CMYK con il profilo giusto e poi controllate: una foto convertita male perde saturazione e diventa spenta.',
           'Il PDF di stampa è un formato, non una garanzia: va esportato con i caratteri incorporati, i livelli appiattiti, le immagini alla risoluzione giusta e l’abbondanza inclusa. Un PDF «leggero» o «per il web» non è un file di stampa, anche se si apre bene sullo schermo.',
+          'Un numero che evita le ristampe: la copertura totale d’inchiostro, cioè la somma delle quattro percentuali in un punto, non dovrebbe superare il 300-320% su carta patinata e il 260-280% su carta non patinata, altrimenti il foglio si imbarca e asciuga male. Un nero ricco costruito con 60/40/40/100 sta nel limite; un nero fatto con quattro pieni al 100% lo sfonda, stampa sporco e, sulle macchine più vecchie, non asciuga mai.',
           'Un dettaglio che causa ristampe: le immagini in RGB inserite in un file in quadricromia. Il programma le converte, ma con criteri che non conosci; il risultato può essere più spento o più contrastato del previsto. La conversione va fatta prima, con il profilo giusto, e verificata a schermo con la simulazione della carta attiva.'
         ],
         domanda: 'Apri il tuo file e controlla il colore del testo più piccolo: è nero pieno o nero ricco? Se è ricco, che cosa rischia in stampa su un corpo da dieci punti?'
