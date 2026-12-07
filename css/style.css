@@ -282,9 +282,9 @@ main{overflow-x:clip}
   .lavoro:hover figcaption b{background-size:100% 3px}
   /* pulsanti: compare un pallino a destra */
   .btn{transition:padding .3s,filter .15s,background .15s}
-  .btn::after{content:"";width:0;height:10px;border-radius:50%;background:currentColor;transition:width .3s,margin .3s;flex:none}
+  .btn::after{content:"";width:0;height:10px;margin-left:0;border-radius:50%;background:currentColor;transition:width .3s,margin .3s;flex:none}
   .btn:hover{padding-right:22px}
-  .btn:hover::after{width:10px}
+  .btn:hover::after{width:10px;margin-left:10px}
   /* menu: pallino terracotta sotto la voce */
   nav a{position:relative}
   nav a:hover{background:none}
