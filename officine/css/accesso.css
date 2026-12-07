@@ -1,0 +1,42 @@
+/* Accesso riservato --------------------------------------------------------
+   Finché la pagina non è sbloccata resta visibile solo il modulo qui sotto. */
+
+html[data-blocco]{overflow:hidden}
+html[data-blocco] body{overflow:hidden}
+html[data-blocco] body > :not(.o-accesso){display:none!important}
+
+.o-accesso{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;overflow:auto;
+  background:var(--fondo);
+  background-image:
+    radial-gradient(120% 70% at 88% -12%,color-mix(in srgb,var(--senape) 13%,transparent),transparent 62%),
+    radial-gradient(90% 60% at 4% 4%,color-mix(in srgb,var(--acqua) 9%,transparent),transparent 58%);
+  background-repeat:no-repeat;
+}
+@supports not (color:color-mix(in srgb,red,blue)){
+  .o-accesso{background-image:none}
+}
+.o-accesso__riquadro{
+  width:min(430px,100%);margin:auto;padding:32px 30px 30px;
+  background:var(--sup-0);border:1.5px solid var(--linea);border-radius:var(--r-l);
+  box-shadow:0 24px 60px -40px #0B0714;
+}
+.o-accesso__titolo{
+  margin:0 0 12px;font-family:var(--titoli);font-weight:500;font-size:clamp(30px,5vw,40px);
+  line-height:1.05;letter-spacing:-.01em;
+}
+.o-accesso__testo{margin:0 0 22px;color:var(--tenue);font-size:17px;line-height:1.55}
+.o-accesso__testo a{color:var(--senape)}
+.o-accesso__etichetta{display:block;margin:0 0 8px;font-weight:800;font-size:14px;letter-spacing:.02em}
+.o-accesso__campo{
+  width:100%;margin:0 0 8px;padding:13px 16px;
+  background:var(--sup-1);border:1.5px solid #6B5F87;border-radius:var(--r-s);
+  color:var(--crema);font:400 18px/1.3 var(--testi);
+}
+.o-accesso__campo:focus{outline:none;border-color:var(--acqua);box-shadow:0 0 0 3px color-mix(in srgb,var(--acqua) 30%,transparent)}
+@supports not (color:color-mix(in srgb,red,blue)){
+  .o-accesso__campo:focus{box-shadow:0 0 0 3px var(--acqua)}
+}
+.o-accesso__errore{margin:0 0 16px;color:var(--terracotta-chiaro);font-size:15px;font-weight:700}
+.o-accesso__errore[hidden]{display:none}
+.o-accesso__riquadro .o-btn{margin-top:6px}
