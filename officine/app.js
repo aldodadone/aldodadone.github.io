@@ -208,7 +208,7 @@
   }
 
   function segno(q) {
-    return (q.chiuso ? 'fine' : '') + '|' + (q.corrente || '') + '|' + (q.attesa ? q.attesa.unita : '');
+    return (q.chiuso ? 'fine' : '') + '|' + (q.corrente || '');
   }
 
   function contatore(parole) {
@@ -267,12 +267,12 @@
       '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
         return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
       }).join('') +
-        (d.serve ? '<p class="o-brief__serve"><span>Serve dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
+        (d.serve ? '<p class="o-brief__serve"><span>Prerequisiti dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
       '</div>' +
       materialiUnita(n) +
       '<div>' +
-        '<h3 style="margin-bottom:8px">Gli elaborati</h3>' +
-        '<p class="o-aiuto" style="margin-bottom:12px">Carica le immagini del lavoro, fino a otto. Finiscono nel portfolio e nel file dell’unità; restano su questo dispositivo.</p>' +
+        '<h3 style="margin-bottom:8px">Elaborati grafici</h3>' +
+        '<p class="o-aiuto" style="margin-bottom:12px">Carica fino a otto immagini degli elaborati. Finiscono nel portfolio e nel file dell’unità; restano su questo dispositivo.</p>' +
         '<div class="o-elaborati" data-elaborati></div>' +
         '<div class="o-riga" style="margin-top:14px;align-items:center">' +
           '<label class="o-btn o-btn--vuoto o-btn--piccolo">Aggiungi immagini' +
@@ -324,11 +324,11 @@
         '<span class="o-materiali__tit">' + esc(m.titolo) + '</span></a></li>';
     }).join('');
     return '<div class="o-materiali">' +
-      '<h3 style="margin-bottom:8px">Materiali della commessa</h3>' +
-      '<p class="o-aiuto" style="margin-bottom:12px">Gli allegati arrivati con la richiesta. Scaricali prima di cominciare: la consegna li dà per letti.</p>' +
+              '<h3 style="margin-bottom:8px">Allegati della commessa</h3>' +
+      '<p class="o-aiuto" style="margin-bottom:12px">I file che accompagnano la richiesta. Vanno letti prima di cominciare: la consegna li dà per acquisiti.</p>' +
       '<ul class="o-materiali__elenco">' + voci + '</ul>' +
       (d.materialiZip
-        ? '<p style="margin:14px 0 0"><a class="o-btn o-btn--vuoto o-btn--piccolo" href="' + d.materialiZip + '" download>Scarica tutti i materiali (ZIP)</a></p>'
+        ? '<p style="margin:14px 0 0"><a class="o-btn o-btn--vuoto o-btn--piccolo" href="' + d.materialiZip + '" download>Scarica tutti gli allegati (ZIP)</a></p>'
         : '') +
       '</div>';
   }
@@ -346,7 +346,7 @@
       '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
         return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
       }).join('') +
-        (d.serve ? '<p class="o-brief__serve"><span>Serve dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
+        (d.serve ? '<p class="o-brief__serve"><span>Prerequisiti dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
       '</div>' +
       materialiUnita(n) +
       '<div>' +
@@ -370,7 +370,6 @@
       bottone.addEventListener('click', function () {
         stato.vista = Number(bottone.getAttribute('data-vai'));
         scrivi();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         renderPercorso();
       });
     });
@@ -380,25 +379,6 @@
     var scelta = Number(stato.vista);
     if (scelta >= 1 && scelta <= M.TOTALE) return scelta;
     return q.corrente || 1;
-  }
-
-  function vistaAttesa(a) {
-    var n = a.unita - 1;
-    var ms = a.fino ? a.fino - adesso() : 0;
-    var titolo = 'L’unità ' + n + ' è conclusa';
-    return '<div class="o-lavoro">' +
-      '<p class="o-occhiello">Verifica chiusa</p>' +
-      '<h2>' + titolo + '</h2>' +
-      '<p class="o-aiuto" style="max-width:42em;font-size:16px">La relazione e i criteri sono salvati, e il file di lavoro è stato generato. Puoi scaricarlo di nuovo dall’elenco qui sotto.</p>' +
-      '<div class="o-timer o-timer--attesa">' +
-        '<span class="o-timer__valore" data-fine="' + a.fino + '" data-prefisso="L’unità ' + a.unita + ' si apre tra " data-fine-testo="L’unità ' + a.unita + ' si apre adesso">L’unità ' + a.unita + ' si apre tra ' + M.formattaTempo(ms) + '</span>' +
-        '<p class="o-timer__nota">Il tempo deve trascorrere per intero. È questo che rende il percorso settimanale.</p>' +
-      '</div>' +
-      '<div class="o-riga">' +
-        '<button class="o-btn o-btn--vuoto" data-scarica="' + n + '">Scarica il file dell’unità ' + n + '</button>' +
-        '<a class="o-btn o-btn--fantasma" href="index.html">Torna alla presentazione</a>' +
-      '</div>' +
-      '</div>';
   }
 
   function vistaFine() {
@@ -557,7 +537,6 @@
         scrivi();
         var file = M.componiFile(stato, n, lavori[n]);
         if (file) scarica(M.nomeFile(n), file);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
         renderPercorso();
       });
     }
@@ -568,7 +547,7 @@
   function bloccoImport() {
     return '<div class="o-lavoro" style="gap:14px">' +
       '<div>' +
-        '<p class="o-occhiello">Ripristino</p>' +
+        '<p class="o-occhiello">Importazione</p>' +
         '<h3 style="font-size:20px;margin-bottom:6px">Importare i file di lavoro</h3>' +
         '<p class="o-aiuto" style="max-width:46em">Se hai cambiato browser o cancellato i dati, carica qui i file .md scaricati alla chiusura delle unità: vengono ricostruiti lo stato e il portfolio. Le unità già presenti non vengono sovrascritte.</p>' +
       '</div>' +
@@ -778,13 +757,6 @@
 
   function ciclo() {
     window.setInterval(function () {
-      tutti('[data-fine]').forEach(function (el) {
-        var fine = Number(el.getAttribute('data-fine'));
-        if (!fine) return;
-        var prefisso = el.getAttribute('data-prefisso') || '';
-        var ms = fine - Date.now();
-        el.textContent = ms > 0 ? prefisso + M.formattaTempo(ms) : (el.getAttribute('data-fine-testo') || prefisso);
-      });
       var q = M.quadro(stato, adesso());
       if (segno(q) !== firma) renderPercorso();
     }, 15000);

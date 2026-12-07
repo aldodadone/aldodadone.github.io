@@ -72,7 +72,7 @@
       <p class="o-ds-nome">.o-lead</p>
       <p class="o-lead">Un allenamento per chi fa grafica e vuole smettere di improvvisare.</p>
       <p class="o-ds-nome">testo corrente · Nunito 400</p>
-      <p>La settimana dopo si sblocca quando la precedente è chiusa. Serve a non saltare proprio la parte in cui si impara qualcosa di scomodo.</p>
+      <p>Le unità non si bloccano: si consiglia un ordine, ma si può entrare in qualunque unità e tornarci quando serve.</p>
       <p class="o-ds-nome">.o-occhiello</p>
       <p class="o-occhiello">Come funziona</p>
       <p class="o-ds-nome">.o-piccolo · .o-tenue · .o-mono</p>
@@ -122,7 +122,7 @@
       <p class="o-ds-nome">.o-btn--piccolo · .o-btn--grande · .o-btn[aria-disabled]</p>
       <div class="o-ds-riga">
         <a class="o-btn o-btn--pieno o-btn--piccolo" href="#bottoni">Segna come fatta</a>
-        <a class="o-btn o-btn--pieno o-btn--grande" href="#bottoni">Inizia la settimana 1</a>
+        <a class="o-btn o-btn--pieno o-btn--grande" href="#bottoni">Inizia l'unità 1</a>
         <a class="o-btn o-btn--vuoto" href="#bottoni" aria-disabled="true">Si apre dopo la 1</a>
       </div>
     </div>
@@ -152,36 +152,36 @@
 
   <section class="o-wrap o-ds-sezione" id="roadmap">
     <h2>Roadmap e progresso</h2>
-    <p class="o-ds-intro">Tre stati: fatta, corrente, bloccata. La settimana corrente si illumina di senape e ha un anello tenue intorno; quelle bloccate restano leggibili ma spente, perché si deve capire dove si va.</p>
-    <div class="o-progresso" role="img" aria-label="Esempio di progresso: tre settimane su otto"><span class="o-progresso__barra" style="width:37.5%"></span></div>
-    <p class="o-progresso__nota">Settimana 4 di 8 · il progresso si salva su questo dispositivo</p>
+    <p class="o-ds-intro">Tre stati: chiusa, in corso, da svolgere. L'unità in corso si illumina di senape e ha un anello tenue intorno; quelle ancora da svolgere restano leggibili ma spente, perché si deve capire dove si va.</p>
+    <div class="o-progresso" role="img" aria-label="Esempio di progresso: due unità su otto"><span class="o-progresso__barra" style="width:37.5%"></span></div>
+    <p class="o-progresso__nota">Unità 3 di 8 · il progresso si salva su questo dispositivo</p>
     <ol class="o-tappe">
       <li class="o-tappa o-tappa--fatta">
         <span class="o-tappa__num">1</span>
-        <div><h3 class="o-tappa__tit">Gerarchia</h3><p class="o-tappa__hint">Far capire subito cosa viene prima.</p></div>
-        <span class="o-tappa__stato">Fatta</span>
+        <div><h3 class="o-tappa__tit">Gerarchia visiva</h3><p class="o-tappa__hint">Definire i livelli di lettura.</p></div>
+        <span class="o-tappa__stato">Chiusa</span>
       </li>
       <li class="o-tappa o-tappa--fatta">
         <span class="o-tappa__num">2</span>
-        <div><h3 class="o-tappa__tit">Tipografia</h3><p class="o-tappa__hint">Scegliere, dimensionare, spaziare.</p></div>
-        <span class="o-tappa__stato">Fatta</span>
+        <div><h3 class="o-tappa__tit">Tipografia</h3><p class="o-tappa__hint">Scegliere i caratteri e dosare corpo e interlinea.</p></div>
+        <span class="o-tappa__stato">Chiusa</span>
       </li>
       <li class="o-tappa o-tappa--corrente">
         <span class="o-tappa__num">3</span>
-        <div><h3 class="o-tappa__tit">Griglia e spazi bianchi</h3><p class="o-tappa__hint">Mettere ordine senza riempire ogni centimetro.</p></div>
+        <div><h3 class="o-tappa__tit">Gabbia tipografica</h3><p class="o-tappa__hint">Costruire la gabbia e dosare i bianchi.</p></div>
         <span class="o-tappa__stato">Aperta</span>
       </li>
       <li class="o-tappa o-tappa--bloccata">
         <span class="o-tappa__num">4</span>
-        <div><h3 class="o-tappa__tit">Colore e contrasto</h3><p class="o-tappa__hint">Due o tre colori usati bene.</p></div>
-        <span class="o-tappa__stato">Bloccata</span>
+        <div><h3 class="o-tappa__tit">Colore e contrasto</h3><p class="o-tappa__hint">Pochi colori, contrasto misurato.</p></div>
+        <span class="o-tappa__stato">Da svolgere</span>
       </li>
     </ol>
   </section>
 
   <section class="o-wrap o-ds-sezione" id="criteri">
     <h2>Criteri di autovalutazione</h2>
-    <p class="o-ds-intro">Caselle squadrate che si riempiono d'acqua. Quando sono tutte spunte, la settimana si chiude e si apre la successiva.</p>
+    <p class="o-ds-intro">Caselle squadrate che si riempiono d'acqua. Quando sono tutte spunte, l'unità si chiude e si genera il file di lavoro.</p>
     <div class="o-ds-banco">
       <p class="o-ds-nome">.o-criterio</p>
       <ul class="o-criteri">
@@ -192,18 +192,9 @@
   </section>
 
   <section class="o-wrap o-ds-sezione" id="tempo">
-    <h2>Tempo e campi</h2>
-    <p class="o-ds-intro">Il tempo residuo dell'unità e i campi della verifica. Il contatore delle parole segnala in acqua quando la soglia è raggiunta.</p>
+    <h2>Campi della verifica</h2>
+    <p class="o-ds-intro">I campi della relazione e della verifica. Il contatore delle parole segnala in acqua quando la soglia è raggiunta.</p>
     <div class="o-ds-banco">
-      <p class="o-ds-nome">.o-timer · .o-timer--attesa</p>
-      <div class="o-timer">
-        <span class="o-timer__valore">Tempo residuo: 4 giorni e 3 ore</span>
-        <p class="o-timer__nota">L'unità rimane aperta sette giorni. La successiva non si apre prima che questo tempo sia trascorso.</p>
-      </div>
-      <div class="o-timer o-timer--attesa" style="margin-top:12px">
-        <span class="o-timer__valore">L'unità 2 si apre tra 2 giorni</span>
-        <p class="o-timer__nota">Il tempo dell'unità deve trascorrere per intero.</p>
-      </div>
       <p class="o-ds-nome">.o-campo · .o-contatore</p>
       <div class="o-campo" style="max-width:520px">
         <label for="esempio-relazione">Relazione di autovalutazione</label>
@@ -213,7 +204,7 @@
       <p class="o-ds-nome">.o-storico</p>
       <ul class="o-storico">
         <li>
-          <div><span class="o-storico__tit">Unità 1 · Gerarchia</span><span class="o-storico__meta">Chiusa il 12 gennaio 2027 · 341 parole</span></div>
+          <div><span class="o-storico__tit">Unità 1 · Gerarchia visiva</span><span class="o-storico__meta">Chiusa il 12 gennaio 2027 · 341 parole</span></div>
           <span class="o-btn o-btn--vuoto o-btn--piccolo">Scarica il file</span>
         </li>
       </ul>
@@ -241,7 +232,7 @@
       <div class="o-attestato__marca"><span class="o-logotipo o-logotipo--piccolo"><span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></span></div>
       <div>
         <h3 class="o-attestato__tit">Attestato di partecipazione</h3>
-        <p class="o-attestato__testo">Nome, date del percorso e codice. Si scarica in PDF quando l'ottava settimana è chiusa.</p>
+        <p class="o-attestato__testo">Nome, date del percorso e codice. Si scarica in PDF quando l'ottava unità è chiusa.</p>
       </div>
     </div>
   </section>

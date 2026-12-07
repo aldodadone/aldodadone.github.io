@@ -7,25 +7,23 @@
 (function (radice) {
   'use strict';
 
-  var GIORNO = 24 * 60 * 60 * 1000;
   var PAROLE_MINIME = 300;
   var TOTALE = 8;
 
   var UNITA = [
     {
       n: 1,
-      titolo: 'Gerarchia',
-      sintesi: 'Stabilire che cosa si legge per primo, e perché.',
-      giorni: 2,
+      titolo: 'Gerarchia visiva',
+      sintesi: 'Definire i livelli di lettura e l’ordine con cui il manifesto si presenta.',
       brief: 'Da: Giulia Ferraro — centro di ascolto «Ponte»\nOggetto: manifesto A3 per lo sportello giovani\n\nBuongiorno, le scrivo per un lavoro piccolo e urgente. Il centro di ascolto «Ponte», qui a Roma, apre uno sportello gratuito per ragazze e ragazzi dai 16 ai 25 anni e vuole farsi trovare dalle scuole del quartiere.\n\nServe un manifesto A3 da attaccare nelle bacheche e nelle portinerie. Lo stampiamo in bianco e nero, in copisteria, su carta riciclata 90 g: niente fotografie, niente logo, solo tipografia. Dentro devono stare tre cose — che cosa offre lo sportello, a chi si rivolge, come si prende appuntamento — e chi passa davanti deve capirle in pochi secondi.\n\nIl testo è nostro e non va cambiato; l’impaginazione è tutta sua. Consegna: PDF pronto per la stampa entro venerdì 20 marzo. Se ha bisogno di un confronto sono in sede il martedì mattina, altrimenti scriva pure qui.\n\nGrazie, Giulia Ferraro',
       criteri: [
-        'Guardato due secondi, il foglio dice di che cosa si tratta senza che si legga altro.',
-        'Un elemento comanda, e gli altri due stanno almeno un gradino sotto, per misura o per peso.',
+        'Osservato per due secondi, il manifesto comunica l’argomento senza che si legga il resto.',
+        'Un solo elemento domina la gerarchia; gli altri stanno almeno un livello sotto, per corpo o per peso.',
         'Le distanze tra i blocchi seguono una misura sola, ricavata dal margine e non scelta a occhio.',
         'Stampato in bianco e nero, il testo si legge a un metro e a tre, e non perde niente in scala di grigi.',
         'Il file è un A3 in scala 1:1, con 3 mm di abbondanza e nessun testo oltre i 5 mm dal taglio.',
-        'Tolto un elemento qualsiasi, il foglio peggiora: nessuno è decorazione.',
-        'La gerarchia resta la stessa anche riducendo il foglio alla metà, come in una fotocopia.'
+        'Rimosso un elemento qualsiasi, l’impaginato perde efficacia: nessun elemento è decorativo.',
+        'La gerarchia resta leggibile anche riducendo il formato alla metà, come in una fotocopia A5.'
       ],
       nota: 'Tre testi su un A3. La difficoltà sta nel decidere quale il lettore incontra per ultimo.'
     },
@@ -33,33 +31,31 @@
       n: 2,
       titolo: 'Tipografia',
       sintesi: 'Scegliere i caratteri, ordinarli, dosare corpo e interlinea.',
-      giorni: 2,
       brief: 'Da: Marta De Santis — cinema Farnese\nOggetto: programma di sala per la rassegna sul lavoro\n\nBuongiorno, il Farnese organizza a marzo una rassegna di quattro film sul lavoro e vorremmo il programma di sala da distribuire all’ingresso. Formato A5, due pagine: copertina con titolo e date, interno con titoli, orari, una sinossi di quattro righe per film e due righe di presentazione della rassegna.\n\nSi stampa in digitale su carta riciclata, ma la stessa cosa la leggono anche dal telefono, aprendo il PDF: tenga conto di due dimensioni di lettura diverse. Gli orari sono definitivi; le sinossi le scriviamo noi e le mando entro lunedì.\n\nConsegna: PDF per la stampa e una versione leggibile a schermo entro il 12 marzo. Il preventivo della copisteria è già chiuso, quindi niente formati fuori misura.\n\nGrazie, Marta De Santis',
       criteri: [
-        'Sai spiegare perché hai scelto quei caratteri, e la risposta non è «mi piacevano».',
-        'In tutto il programma usi due famiglie o due tagli, non tre.',
-        'Titoli, testi e didascalie si distinguono senza bisogno del colore.',
-        'La riga sta tra 45 e 75 caratteri e l’interlinea tra 120% e 145% del corpo.',
+        'Sai motivare la scelta dei caratteri con argomenti tipografici e non con il gusto personale.',
+        'Nel programma usi al massimo due famiglie, o due tagli della stessa famiglia.',
+        'Titoli, testi e didascalie si distinguono per corpo e peso, senza ricorrere al colore.',
+        'La misura di riga sta tra 45 e 75 caratteri e l’interlinea tra il 120% e il 145% del corpo.',
         'Ridotto alla larghezza di un telefono, il testo si legge senza zoom.',
-        'Gli orari sono tutti allineati sulla stessa colonna e si trovano in un colpo d’occhio.',
+        'Gli orari sono allineati su un’unica colonna e si individuano a colpo d’occhio.',
         'In stampa il corpo del testo non scende sotto i 9 punti.'
       ],
       nota: 'Il programma si prova alla dimensione vera, sul foglio e sul telefono. Sul monitor grande funziona sempre.'
     },
     {
       n: 3,
-      titolo: 'Gabbia e spazi',
-      sintesi: 'Costruire un ordine senza occupare ogni centimetro.',
-      giorni: 2,
+      titolo: 'Gabbia tipografica',
+      sintesi: 'Costruire una griglia di impaginazione e dosare i bianchi.',
       brief: 'Da: Elena Ricci — associazione Arte & Moda\nOggetto: pieghevole a tre ante per la mostra di marzo\n\nBuongiorno, l’associazione Arte & Moda fa una mostra di tre giorni dentro un ex mercato e ci serve un pieghevole a tre ante: chiuso 10 × 21 cm, aperto 30 × 21. Dentro ci vanno il programma delle tre giornate, la mappa dei due piani e le informazioni pratiche (indirizzo, orari, ingresso).\n\nStia attento alla piega: il margine interno non è come gli altri tre, e l’ultima volta il testo ci è finito dentro. La mappa la forniamo noi, è un disegno semplice che si può rifare; il programma è definitivo.\n\nConsegna: PDF con le abbondanze entro il 28 febbraio, perché stampiamo la settimana dopo. Budget di stampa: 400 copie in offset piccolo formato, due colori.\n\nGrazie, Elena Ricci',
       criteri: [
-        'La gabbia è la stessa sul fronte e sul retro, e tiene anche quando cambia l’anta.',
+        'La gabbia tipografica resta la stessa su fronte e retro e regge il cambio di anta.',
         'Dalla parte della piega il margine è più largo di quello esterno, e nessuna riga lo attraversa.',
-        'I blocchi stanno sulla gabbia; se uno esce, sai dirmi perché e che cosa lo tiene fermo.',
-        'Il bianco è distribuito apposta, non è quello che avanza.',
-        'La mappa si capisce senza legenda lunga e regge la stampa in due colori.',
+        'I blocchi seguono la gabbia; ogni deroga è motivata e coerente con il resto dell’impaginato.',
+        'I bianchi sono dosati secondo la gabbia, non sono lo spazio che avanza.',
+        'La mappa è leggibile senza legenda estesa e regge la stampa a due colori.',
         'Chiuso a 10 × 21, il pieghevole si apre senza che il testo cada nella piega.',
-        'Nel PDF le quote sono quelle dichiarate: 300 × 210 mm aperti, 3 mm di abbondanza per lato.'
+        'Nel PDF le misure corrispondono a quelle dichiarate: 300 × 210 mm aperto, 3 mm di abbondanza per lato.'
       ],
       nota: 'La gabbia non si vede. Quando manca, però, si sente: l’occhio trova gli allineamenti anche senza misurarli.'
     },
@@ -67,7 +63,6 @@
       n: 4,
       titolo: 'Colore e contrasto',
       sintesi: 'Scegliere pochi colori e verificarne la leggibilità.',
-      giorni: 2,
       brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: locandina 50 × 70 per quattro incontri\n\nBuongiorno, per la quarta edizione del festival «Voci» ci serve una locandina 50 × 70 per quattro incontri pubblici. La attacchiamo anche in posti con poca luce — androni, portinerie, fermate — e ci devono leggere anche le persone ipovedenti: è un vincolo che non si discute.\n\nTre colori al massimo, nero del testo compreso: fondo, testo e un accento. Il resto lo decide lei. Il contrasto però lo misuri e ce lo dichiari: non lo guardi soltanto. Il programma e il titolo sono definitivi; il resto del testo lo possiamo asciugare se serve.\n\nConsegna: PDF per la stampa entro il 5 aprile, con una scheda di una pagina che riporti i rapporti di contrasto misurati.\n\nGrazie, Paolo Neri',
       criteri: [
         'Il contrasto tra testo e fondo è misurato, sta sopra 4,5:1 e i valori sono riportati nella scheda.',
@@ -75,7 +70,7 @@
         'Nessuna informazione è affidata al solo colore.',
         'Stampata in scala di grigi, la locandina si capisce ancora tutta.',
         'Da tre metri, con poca luce, la prima riga si legge.',
-        'L’accento non supera il dieci per cento della superficie.',
+        'Il colore d’accento non supera il 10% della superficie.',
         'Il file dichiara i colori in CMYK con il profilo usato, e i valori corrispondono a quelli misurati.'
       ],
       nota: 'Un colore acceso sembra più leggibile di quanto sia. Il contrasto si misura, non si guarda.'
@@ -84,12 +79,11 @@
       n: 5,
       titolo: 'Immagine e ritaglio',
       sintesi: 'Decidere che cosa mostrare e che cosa escludere.',
-      giorni: 2,
       brief: 'Da: Chiara Bonetti — cooperativa «Terra Comune»\nOggetto: copertina del rapporto annuale, A4 e quadrato\n\nBuongiorno, pubblichiamo il rapporto annuale e ci serve la copertina. Le passo quattro fotografie: formati diversi e qualità diversa, perché è quello che abbiamo. La copertina è A4 e ne usa una sola; poi mi serve la stessa copertina in quadrato per il web, da usare come anteprima.\n\nLa foto deve dire qualcosa del rapporto, non soltanto stare bene nella pagina. Il titolo è «Il lavoro che resta» e va sopra l’immagine o accanto, decida lei. Le didascalie le scriviamo noi.\n\nConsegna: PDF A4 con 3 mm di abbondanza e JPG quadrato 2000 × 2000 entro il 18 maggio. Se una foto non basta per la stampa me lo dica subito, così ne cerchiamo un’altra.\n\nGrazie, Chiara Bonetti',
       criteri: [
         'La foto scelta dice qualcosa del rapporto, non è solo quella che stava meglio nella pagina.',
         'Sai dire che cosa hai tagliato via e perché, con il formato di partenza e quello di arrivo.',
-        'Per la stampa in A4 la risoluzione basta: almeno 2.480 × 3.508 pixel, nessuna immagine sgranata.',
+        'Per la stampa in A4 la risoluzione è sufficiente: almeno 2.480 × 3.508 pixel, senza immagini sgranate.',
         'Nel quadrato il soggetto principale c’è ancora, e non è un ritaglio automatico.',
         'Il testo non cade su una parte dell’immagine che lo rende illeggibile, e il contrasto è verificato.',
         'Il quadrato non è l’A4 ridotto: la composizione è rifatta per quel formato.',
@@ -99,15 +93,14 @@
     },
     {
       n: 6,
-      titolo: 'Il manifesto',
-      sintesi: 'Portare il progetto al formato reale e alla stampa.',
-      giorni: 2,
+      titolo: 'Manifesto e stampa',
+      sintesi: 'Portare il progetto al formato reale e alla produzione.',
       brief: 'Da: Serena Vitale — centro antiviolenza «La Casa»\nOggetto: campagna di affissione 70 × 100\n\nBuongiorno, parte la campagna di affissione in città e ci serve un manifesto 70 × 100, quadricromia, 3 mm di abbondanza per lato. Il testo è già approvato dal direttivo e dalle avvocate: non si tocca, nemmeno una virgola, e non possiamo aggiungere informazioni.\n\nL’affissione parte il 6 giugno e resta su per tre settimane, in strade con traffico e in due fermate della metro. Ci serve il file di stampa e una prova di lettura fatta dalla strada, non dal monitor: da quanto lontano si legge, con che luce, in quanto tempo.\n\nConsegna: PDF/X-4 e la prova documentata in una pagina entro il 20 maggio. Il fornitore di stampa vuole il profilo colore dichiarato.\n\nGrazie, Serena Vitale',
       criteri: [
         'Formato, abbondanze e profilo colore sono giusti nel file: 700 × 1000 mm, 3 mm per lato.',
         'I testi stanno dentro la distanza di sicurezza dal taglio, con almeno 5 mm di margine.',
         'La scala dei caratteri è pensata per la strada: la prima riga si legge da dieci metri.',
-        'Il file è pronto: immagini in CMYK, nessun elemento fuori area, nero del testo a solo K.',
+        'Il file è pronto: immagini in CMYK, nessun elemento fuori area, testo in nero a sola quadricromia K.',
         'La copertura totale d’inchiostro sta sotto il 300%, dichiarata nel PDF.',
         'La prova a distanza è documentata: distanza, luce, tempo di lettura, che cosa non si è letto.',
         'Il testo approvato è rimasto identico, parola per parola, e si legge senza aggiunte.'
@@ -118,14 +111,13 @@
       n: 7,
       titolo: 'Dal manifesto al social',
       sintesi: 'Ricondurre un sistema visivo a formati diversi.',
-      giorni: 2,
       brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: formati social dalla locandina\n\nBuongiorno, dalla locandina tiriamo fuori i formati social: un post 4:5, una storia 9:16 e la copertina dell’evento. Non voglio la locandina rimpicciolita: voglio il sistema ricomposto, in modo che si capisca che è sempre lo stesso festival anche senza il logo.\n\nIl testo lo riscriviamo insieme, ma lei mi proponga le versioni brevi: nella storia il carattere deve restare grande, e le informazioni in basso vanno tenute lontane dal campo della risposta. I formati servono entro il 2 aprile, la pubblicazione parte il 3.\n\nConsegna: PNG 1080 × 1350, 1080 × 1920 e 1200 × 628, più una pagina con le regole del sistema (colori, caratteri, misure, aree sicure).\n\nGrazie, Paolo Neri',
       criteri: [
         'Messi uno accanto all’altro, i tre formati si riconoscono come la stessa famiglia.',
         'Nessuno dei tre è un ritaglio o una riduzione di un altro.',
         'Titoli e testi stanno dentro le aree sicure: nella storia il campo della risposta non li copre.',
         'Sul telefono, alla dimensione vera, si legge senza zoom.',
-        'Sai spiegare perché un formato è diverso dall’altro, e la differenza è una decisione, non un residuo.',
+        'Sai motivare la differenza tra un formato e l’altro: è una decisione progettuale, non un residuo.',
         'Le regole sono scritte in una pagina: colori con i valori, caratteri con i corpi, misure e margini.',
         'I file sono esportati nelle misure dichiarate, senza deformazioni e con il testo leggibile a dimensione reale.'
       ],
@@ -133,9 +125,8 @@
     },
     {
       n: 8,
-      titolo: 'La campagna',
-      sintesi: 'Ricostruire il processo, non soltanto il risultato.',
-      giorni: 2,
+      titolo: 'Campagna e processo',
+      sintesi: 'Ricostruire il processo progettuale, non soltanto il risultato.',
       brief: 'Da: ufficio commesse\nOggetto: ultimo lavoro, la committenza la scegli tu\n\nUltimo incarico del percorso, e questa volta la scelta è tua: un ente, un’associazione, un progetto che ti interessa, sui temi del sito. Prima di cominciare scrivimi in mezza pagina chi è, che cosa fa e perché quel lavoro vale la pena.\n\nMi servono sei tavole: contesto, problema, ricerca, concept, sistema visivo con le applicazioni, verifica. Mi interessa il percorso più del poster: devo capire come sei arrivato lì, che cosa hai scartato e perché.\n\nSe il committente è reale, chiedigli un riscontro alla fine e riportalo; se non lo è, la verifica si fa con qualcuno che assomigli al pubblico. Consegna: sei tavole in PDF entro la fine dell’unità, con i criteri di verifica dichiarati prima delle soluzioni.\n\nA presto',
       criteri: [
         'Il contesto e il problema arrivano prima delle soluzioni, e il problema è scritto in una frase verificabile.',
@@ -144,7 +135,7 @@
         'Il sistema tiene su almeno tre applicazioni diverse, e le regole sono scritte.',
         'I criteri di verifica sono dichiarati prima delle soluzioni, non dopo.',
         'Alla fine c’è una verifica con un esito, compreso quello negativo, e che cosa cambieresti.',
-        'Le sei tavole si capiscono senza che tu le spieghi a voce, e ognuna contiene almeno un elemento visivo.'
+        'Le sei tavole sono comprensibili senza spiegazione a voce e ognuna contiene almeno un elemento visivo.'
       ],
       nota: 'Una presentazione si giudica da quanto è difficile contestarla. La gradevolezza viene dopo.'
     }
@@ -152,14 +143,14 @@
 
   /* Quello che la commessa dà per già fatto, e gli allegati che la accompagnano. */
   var SERVE = {
-    1: 'Non serve nulla: la prima unità parte da un foglio bianco.',
-    2: 'Serve la scelta tipografica dell’unità 1: le due famiglie del manifesto restano quelle del programma.',
-    3: 'Serve il manifesto dell’unità 1: la gabbia del pieghevole riprende i suoi margini e le sue distanze.',
-    4: 'Serve il programma di sala dell’unità 2: i tre colori della locandina nascono dal suo impianto.',
-    5: 'Serve la locandina dell’unità 4: la copertina della campagna usa la stessa famiglia e lo stesso fondo.',
-    6: 'Serve il pieghevole dell’unità 3: il manifesto riprende la gabbia e i margini già verificati.',
-    7: 'Serve la locandina del festival dell’unità 4: i formati social sono ricomposizioni di quella.',
-    8: 'Servono tutte le unità precedenti: la campagna riusa caratteri, colori e regole già verificati.'
+    1: 'Nessun prerequisito: la prima unità parte da un foglio bianco.',
+    2: 'La scelta tipografica dell’unità 1: le due famiglie del manifesto restano quelle del programma.',
+    3: 'Il manifesto dell’unità 1: la gabbia tipografica del pieghevole riprende margini e distanze.',
+    4: 'Il programma di sala dell’unità 2: i tre colori della locandina nascono dal suo impianto tipografico.',
+    5: 'La locandina dell’unità 4: la copertina della campagna usa la stessa famiglia e lo stesso fondo.',
+    6: 'Il pieghevole dell’unità 3: il manifesto riprende la gabbia e i margini già verificati.',
+    7: 'La locandina del festival dell’unità 4: i formati social sono ricomposizioni di quella.',
+    8: 'Tutte le unità precedenti: la campagna riusa caratteri, colori e regole già verificati.'
   };
 
   var MATERIALI = {
@@ -210,11 +201,6 @@
     return stato.unita[n] || null;
   }
 
-  function durataUnita(n) {
-    var d = UNITA[n - 1];
-    return (d ? d.giorni : 2) * GIORNO;
-  }
-
   function contaParole(testo) {
     if (!testo) return 0;
     var t = String(testo).replace(/<[^>]*>/g, ' ').trim();
@@ -249,11 +235,6 @@
     return u;
   }
 
-  function fineFinestra(stato, n) {
-    var u = unitaDi(stato, n);
-    return u && u.avvio ? u.avvio + durataUnita(n) : null;
-  }
-
   /* Ogni unità è sempre accessibile: il percorso propone un ordine, non lo impone.
      La funzione resta perché il resto del motore la interroga. */
   function sbloccata(stato, n) {
@@ -283,18 +264,13 @@
       if (u && u.chiusa) completate++;
     }
     var corrente = null;
-    var attesa = null;
     for (var j = 1; j <= TOTALE; j++) {
       var v = unitaDi(stato, j);
       if (v && v.chiusa) continue;
-      if (sbloccata(stato, j, adesso)) {
-        corrente = j;
-      } else {
-        attesa = { unita: j, fino: fineFinestra(stato, j - 1) };
-      }
+      corrente = j;
       break;
     }
-    return { completate: completate, totale: TOTALE, corrente: corrente, attesa: attesa, chiuso: completate === TOTALE };
+    return { completate: completate, totale: TOTALE, corrente: corrente, chiuso: completate === TOTALE };
   }
 
   function formattaData(ts) {
@@ -313,17 +289,6 @@
     return d.getFullYear() + '-' + due(d.getMonth() + 1) + '-' + due(d.getDate());
   }
 
-  function formattaTempo(ms) {
-    if (ms === null || ms === undefined) return '—';
-    if (ms <= 0) return 'concluso';
-    var g = Math.floor(ms / GIORNO);
-    var h = Math.floor((ms % GIORNO) / 3600000);
-    var m = Math.floor((ms % 3600000) / 60000);
-    if (g > 0) return g + (g === 1 ? ' giorno' : ' giorni') + (h > 0 ? ' e ' + h + (h === 1 ? ' ora' : ' ore') : '');
-    if (h > 0) return h + (h === 1 ? ' ora' : ' ore') + ' e ' + m + ' min';
-    return m + ' min';
-  }
-
   /* ---- file di lavoro di una unità -------------------------------------- */
 
   function componiFile(stato, n, elaborati) {
@@ -336,7 +301,6 @@
     righe.push('Partecipante: ' + (stato.nome || '—'));
     righe.push('Unità aperta il: ' + dataISO(u.avvio));
     righe.push('Unità chiusa il: ' + dataISO(u.chiusa));
-    righe.push('Durata prevista dall’unità: ' + d.giorni + ' giorni');
     righe.push('Parole dell’autovalutazione: ' + (u.parole || contaParole(u.testo)) + ' (minimo ' + PAROLE_MINIME + ')');
     righe.push('');
     righe.push('## La commessa');
@@ -635,22 +599,18 @@
   }
 
   var Motore = {
-    GIORNO: GIORNO,
     PAROLE_MINIME: PAROLE_MINIME,
     TOTALE: TOTALE,
     UNITA: UNITA,
     statoIniziale: statoIniziale,
     unitaDi: unitaDi,
-    durataUnita: durataUnita,
     contaParole: contaParole,
     apri: apri,
-    fineFinestra: fineFinestra,
     sbloccata: sbloccata,
     puoChiudere: puoChiudere,
     chiudi: chiudi,
     quadro: quadro,
     formattaData: formattaData,
-    formattaTempo: formattaTempo,
     componiFile: componiFile,
     nomeFile: nomeFile,
     riepilogo: riepilogo,
