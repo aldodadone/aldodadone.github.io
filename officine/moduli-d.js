@@ -46,7 +46,7 @@
           'Riscrivere non significa tagliare a metà. Significa decidere che cosa è indispensabile in quel formato e che cosa può stare nella descrizione, nel testo del post o nel link. Un formato piccolo che contiene tutte le informazioni è un formato illeggibile: la selezione è parte del progetto, non una resa.',
           'Anche la gerarchia si adatta. Nella locandina il titolo comanda; nella storia può comandare la data, perché chi guarda ha già visto il titolo altrove. Il sistema tiene insieme gli elementi, non le priorità: le priorità si decidono sul contesto d’uso, e cambiano con il formato.',
           'Attenzione a non deformare: allargare o stringere un’immagine per farla entrare nel formato è un intervento che si vede subito, e che nessun testo giustifica. Se l’immagine non entra si ricompone; se il soggetto non entra si cambia immagine. La proporzione è parte del contenuto, non un dettaglio tecnico.',
-          'Un conto pratico: nella locandina il titolo ha quaranta caratteri e li regge; nel post 4:5, alla larghezza del feed, ne stanno ventisei su due righe; nella storia diciotto, perché la colonna è stretta e l’occhio guarda in fretta. Non è un limite tecnico da aggirare rimpicciolendo il carattere: è il formato che chiede un altro testo, più corto o meglio spezzato.',
+          'Nella locandina il titolo ha quaranta caratteri e li regge; nel post 4:5, alla larghezza del feed, ne stanno ventisei su due righe; nella storia diciotto, perché la colonna è stretta e l’occhio guarda in fretta. Non è un limite tecnico da aggirare rimpicciolendo il carattere: è il formato che chiede un altro testo, più corto o meglio spezzato.',
           'Anche la quantità di testo cambia il formato: una storia con tre righe si legge, una con otto no, perché il pollice copre la parte bassa e l’occhio non torna indietro. Meglio una frase sola, scritta bene, che un paragrafo ridotto a caratteri minuscoli per farlo entrare.'
         ],
         esempio: {
@@ -123,7 +123,7 @@
         occhiello: 'Metodo',
         titolo: 'Il processo è il contenuto',
         paragrafi: [
-          'Una campagna non è un manifesto più grande: è un insieme di decisioni che tengono insieme più applicazioni. Per questo l’ultima unità chiede di ricostruire il processo, non di produrre un’immagine: sei tavole che mostrano da dove sei partito, che cosa hai scoperto, quale idea hai scelto, come l’hai tradotta in un sistema, dove l’hai applicata e come hai verificato che funzionasse.',
+          'Una campagna non è un manifesto più grande: è una serie di decisioni che tengono insieme più applicazioni. Per questo l’ultima unità chiede di ricostruire il processo, non di produrre un’immagine: sei tavole che mostrano da dove sei partito, che cosa hai scoperto, quale idea hai scelto, come l’hai tradotta in un sistema, dove l’hai applicata e come hai verificato che funzionasse.',
           'Il processo non è una sequenza rigida. Capita di tornare indietro: la ricerca cambia il concept, un’applicazione rivela che il sistema non regge. Quello che conta è che il percorso sia ricostruibile: chi guarda le tavole deve poter seguire il filo, anche quando il filo ha fatto un giro.',
           'Il committente lo scegli tu, e la scelta è già parte del lavoro: un ente, un’associazione, un progetto che ti interessa, sui temi del sito. La condizione è che ci sia un problema reale da risolvere, non soltanto uno spazio da riempire con una grafica.',
           'La differenza tra un esercizio e un progetto sta nella conseguenza: un progetto ha qualcuno che lo userà, un luogo in cui vivrà, una persona che potrebbe non capirlo. Scegliere un committente reale, anche piccolo, rende il lavoro più difficile e più vero: le decisioni hanno un costo, e il portfolio lo mostra.'
@@ -142,7 +142,6 @@
           'La seconda tavola è il problema, e va scritto in una frase. «Le persone dai 18 ai 25 anni non sanno che lo sportello esiste» è un problema; «migliorare la comunicazione» non lo è. Il problema deve essere verificabile: se non si può dire che cosa significherebbe risolverlo, non è un problema, è un’intenzione.',
           'Dal problema discendono i vincoli: il budget, i formati, i tempi, i materiali già approvati, le parole che l’ente usa e quelle che non vuole usare. I vincoli non sono ostacoli da nascondere: sono la parte del progetto che dimostra che hai lavorato dentro una situazione reale, e non dentro un esercizio.',
           'Un modo per rendere il problema verificabile è chiedersi che cosa si potrebbe misurare: quante persone chiamano, quante si presentano, quante sanno che il servizio esiste. Non serve un’indagine statistica: basta dichiarare che cosa cambierebbe e come lo si vedrebbe. Senza questa frase la verifica finale non ha nulla da verificare.',
-          'La ricerca si dimensiona, e i numeri aiutano a non dispersi: tre o quattro fonti citabili, cinque conversazioni con persone del pubblico giusto, una decina di progetti simili guardati per capire che cosa è già stato fatto. Pochi materiali, scelti, non una bibliografia. Una ricerca che non ha escluso niente non ha ancora deciso che cosa stava cercando.',
           'L’errore più frequente nella tavola del problema è la frase generica: «il pubblico non conosce l’associazione». Non è verificabile e non dice che cosa fare. Una formulazione utile contiene un soggetto, un comportamento osservabile e una conseguenza: «i ragazzi tra i 16 e i 25 anni del quartiere non sanno che lo sportello è gratuito, e per questo non entrano». Da lì discendono le scelte, compreso il formato: se il problema è la conoscenza, serve un manifesto in strada; se è la fiducia, serve altro.',
           'Il problema, una volta scritto, va tenuto davanti per tutto il progetto: è il criterio con cui si scarta un’idea bella ma inutile. Quando un concept piace a tutti e non risolve il problema, di solito è perché il problema era scritto in modo generico. Rileggerlo ogni volta che si prende una decisione è noioso, e funziona.'
         ],
@@ -158,12 +157,13 @@
         titolo: 'Ricerca e concept',
         paragrafi: [
           'La ricerca non è un elenco di link. È quello che hai guardato per capire: le persone, i luoghi, i materiali già prodotti, i progetti simili fatti da altri. Bastano poche cose scelte bene: tre interviste brevi, una passeggiata nel quartiere, una raccolta di manifesti concorrenti. La quantità non sostituisce la scelta.',
+          'La ricerca si dimensiona, e i numeri aiutano a non dispersi: tre o quattro fonti citabili, cinque conversazioni con persone del pubblico giusto, una decina di progetti simili guardati per capire che cosa è già stato fatto. Pochi materiali, scelti, non una bibliografia. Una ricerca che non ha escluso niente non ha ancora deciso che cosa stava cercando.',
           'Dal materiale raccolto si estrae il concept: una frase che tiene insieme il problema e l’idea. «Non sei solo, ma non lo sai» è un concept; «comunicazione empatica e inclusiva» è una categoria. Il concept deve poter essere detto in una riga e deve poter essere sbagliato: se nessuno può contestarlo, non dice niente.',
           'Il concept si traduce in una scelta visiva: un’immagine, un gesto tipografico, un colore. È il passaggio in cui molti progetti si perdono, perché la scelta visiva viene fatta per gusto e poi si cerca una spiegazione. L’ordine giusto è il contrario: prima la ragione, poi la forma che la rende visibile.',
           'La ricerca si documenta con poco: due pagine di appunti, tre fotografie, una citazione. Quello che conta non è la quantità di materiale, è la traccia del ragionamento: che cosa hai guardato, che cosa hai scartato, che cosa ti ha fatto cambiare idea. La tavola di ricerca serve a questo, non a dimostrare che hai letto molto.',
           'Una tavola di ricerca fatta bene contiene anche i tentativi andati male: il manifesto che sembrava forte e non diceva niente, la foto scartata perché fuori tema, la frase che il committente ha rifiutato. Sono le tracce che rendono credibile il resto, perché dimostrano che la scelta è stata fatta tra alternative e non per mancanza di alternative.'
         ],
-        domanda: 'Qual è il concepto del tuo progetto in una riga? Se dovessi mostrarlo a una persona esterna, che cosa dovrebbe capire senza che tu dica altro?'
+        domanda: 'Qual è il concetto del tuo progetto in una riga? Se dovessi mostrarlo a una persona esterna, che cosa dovrebbe capire senza che tu dica altro?'
       },
       {
         occhiello: 'Tavole 5 e 6',
@@ -201,7 +201,7 @@
         occhiello: 'Portfolio',
         titolo: 'Che cosa resta dopo la verifica',
         paragrafi: [
-          'La verifica non chiude soltanto l’unità: chiude il percorso. Alla fine resta un portfolio di otto lavori, e l’ultimo è quello in cui il processo si vede meglio. È il pezzo che vale la pena mostrare, perché dimostra una cosa che un poster da solo non dimostra: che sai prendere decisioni e spiegarle.',
+          'La verifica non chiude soltanto l’unità: chiude il percorso. Alla fine resta un portfolio di otto lavori, e l’ultimo è quello in cui il processo si vede meglio. È il pezzo da mostrare, perché dimostra una cosa che un poster da solo non dimostra: che sai prendere decisioni e spiegarle.',
           'Rileggendo le otto unità si vede una progressione: la gerarchia ha insegnato a decidere le priorità, la tipografia a scegliere gli strumenti, la gabbia a costruire l’ordine, il colore a misurare, l’immagine a rinunciare, il manifesto a consegnare, i formati a ricomporre. L’ultima unità le mette insieme, e per questo la sua verifica è più severa.',
           'La domanda da tenere per ultima è quella che un committente vero farebbe: che cosa hai risolto, e come lo so? Se la risposta sta nelle tavole, senza che tu debba parlare, il percorso è finito. Se serve la tua voce, manca ancora una tavola, oppure una prova.',
           'Se il progetto ha un committente reale, la verifica più forte è la sua reazione: che cosa ha capito, che cosa ha chiesto di cambiare, che cosa non ha notato. Non è una prova di gradimento, è la prova che il progetto comunica. Un committente che chiede «e adesso dove lo metto?» ha capito il progetto meglio di uno che dice «bello».',
@@ -213,7 +213,7 @@
     chiusura: {
       titolo: 'Prima di aprire le sei tavole',
       paragrafi: [
-        'L’ultima unità si progetta scrivendo, prima ancora che disegnando. Quattro righe che valgono come indice del lavoro e come traccia della relazione finale.'
+        'L’ultima unità si progetta scrivendo, prima ancora di disegnare. Quattro righe che valgono come indice del lavoro e come traccia della relazione finale.'
       ],
       numerato: true,
       elenco: [

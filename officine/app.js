@@ -604,6 +604,9 @@
       '</div>' +
       '<h4 style="margin:18px 0 6px">Criteri verificati</h4>' +
       '<ul class="o-portfolio__elenco">' + criteri + '</ul>' +
+      (r.criteriParziali
+        ? '<p class="o-aiuto">Unità chiusa quando i criteri erano ' + r.criteri.length + ': i ' + (r.criteriAttuali - r.criteri.length) + ' aggiunti dopo non erano previsti e non sono verificati qui.</p>'
+        : '') +
       '<h4 class="o-portfolio__autovalutazione" style="margin:18px 0 6px">Autovalutazione</h4>' +
       '<p class="o-portfolio__testo">' + esc(r.testo) + '</p>' +
       '<h4 style="margin:18px 0 6px">Nota metodologica</h4>' +

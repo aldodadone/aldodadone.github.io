@@ -188,7 +188,7 @@
     if (!u.criteri) u.criteri = [];
     /* se l’unità ha più criteri di quando è stata aperta, la verifica si allinea:
        le caselle già segnate restano, quelle nuove partono da verificare */
-    if (u.criteri.length < attesi) {
+    if (!u.chiusa && u.criteri.length < attesi) {
       var nuove = attesi - u.criteri.length;
       for (var k = 0; k < nuove; k++) u.criteri.push(false);
       u.criteriNuovi = (u.criteriNuovi || 0) + nuove;
@@ -222,6 +222,7 @@
     if (!puoChiudere(u)) return null;
     u.chiusa = adesso;
     u.parole = contaParole(u.testo);
+    u.criteriChiusura = u.criteri.length;
     return u;
   }
 
@@ -306,11 +307,16 @@
       });
       righe.push('');
     }
+    var verifica = criteriVerificati(u, n);
     righe.push('## I criteri verificati');
     righe.push('');
-    d.criteri.forEach(function (c, i) {
-      righe.push((u.criteri && u.criteri[i] ? '- [x] ' : '- [ ] ') + c);
+    verifica.elenco.forEach(function (c) {
+      righe.push((c.fatto ? '- [x] ' : '- [ ] ') + c.testo);
     });
+    if (verifica.parziale) {
+      righe.push('');
+      righe.push('Unità chiusa quando i criteri erano ' + verifica.elenco.length + ': i ' + (d.criteri.length - verifica.elenco.length) + ' aggiunti dopo non erano previsti e non sono verificati qui.');
+    }
     righe.push('');
     righe.push('## Autovalutazione');
     righe.push('');
@@ -332,6 +338,23 @@
 
   /* ---- riepilogo e portfolio -------------------------------------------- */
 
+  /* I criteri in vigore quando l’unità è stata chiusa: se l’elenco è cresciuto
+     dopo, la chiusura resta valida per quelli previsti allora, e i nuovi non
+     vengono attribuiti a chi non li ha mai visti. */
+  function criteriVerificati(u, n) {
+    var d = UNITA[n - 1];
+    if (!d) return { elenco: [], parziale: false };
+    var usati = d.criteri.length;
+    if (u && u.chiusa) {
+      var allora = u.criteriChiusura || (u.criteri ? u.criteri.length : 0);
+      if (allora > 0 && allora < usati) usati = allora;
+    }
+    var elenco = d.criteri.slice(0, usati).map(function (c, i) {
+      return { testo: c, fatto: !!(u && u.criteri && u.criteri[i]) };
+    });
+    return { elenco: elenco, parziale: usati < d.criteri.length };
+  }
+
   function riepilogo(stato) {
     var out = [];
     for (var i = 1; i <= TOTALE; i++) {
@@ -347,9 +370,9 @@
         avvio: u.avvio,
         chiusa: u.chiusa,
         parole: u.parole || contaParole(u.testo),
-        criteri: d.criteri.map(function (c, k) {
-          return { testo: c, fatto: !!(u.criteri && u.criteri[k]) };
-        }),
+        criteri: criteriVerificati(u, i).elenco,
+        criteriParziali: criteriVerificati(u, i).parziale,
+        criteriAttuali: d.criteri.length,
         testo: String(u.testo || '').trim()
       });
     }
@@ -517,6 +540,7 @@
       avvio: avvio,
       chiusa: chiusa,
       criteri: verifiche,
+      criteriFile: criteri.length,
       testo: corpo,
       parole: contaParole(corpo),
       elaborati: lavori
@@ -536,6 +560,10 @@
       parole: dati.parole,
       chiusa: dati.chiusa
     };
+    /* un file scritto con meno criteri dice quanti ne erano in vigore allora */
+    if (dati.criteriFile && dati.criteriFile < dati.criteri.length) {
+      stato.unita[dati.n].criteriChiusura = dati.criteriFile;
+    }
     if (!stato.nome && dati.nome) stato.nome = dati.nome;
     if (!stato.iniziato || dati.avvio < stato.iniziato) stato.iniziato = dati.avvio;
     return { esito: 'importato', n: dati.n, elaborati: dati.elaborati || [] };
