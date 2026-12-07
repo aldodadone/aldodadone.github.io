@@ -243,18 +243,10 @@
 
   function vistaUnita(n, u) {
     var d = M.UNITA[n - 1];
-    var fine = u.avvio + d.giorni * M.GIORNO;
-    var restante = fine - adesso();
     var parole = M.contaParole(u.testo);
     var criteri = u.criteri;
     var tuttiVerificati = criteri.every(Boolean);
     var pronta = tuttiVerificati && parole >= M.PAROLE_MINIME;
-
-    var tempo = restante > 0
-      ? '<div class="o-timer"><span class="o-timer__valore" data-fine="' + fine + '" data-prefisso="Tempo residuo: " data-fine-testo="Tempo dell’unità concluso">Tempo residuo: ' + M.formattaTempo(restante) + '</span>' +
-        '<p class="o-timer__nota">L’unità rimane aperta ' + d.giorni + ' giorni. La successiva non si apre prima che questo tempo sia trascorso, anche se il lavoro è già concluso.</p></div>'
-      : '<div class="o-timer o-timer--chiuso"><span class="o-timer__valore">Tempo dell’unità concluso</span>' +
-        '<p class="o-timer__nota">L’unità resta disponibile finché la verifica non è completa. Alla chiusura si apre la successiva.</p></div>';
 
     /* il modulo di studio sta prima della commessa: stessa unità, altro registro */
     var modulo = (window.Moduli && window.Moduli.blocco) ? window.Moduli.blocco(n) : '';
@@ -265,16 +257,19 @@
     }).join('');
 
     return '<div class="o-lavoro">' +
+      navUnita(n) +
       '<div class="o-lavoro__testa">' +
-        '<p class="o-occhiello">Unità ' + n + ' di ' + M.TOTALE + ' · ' + d.giorni + ' giorni</p>' +
+        '<p class="o-occhiello">Unità ' + n + ' di ' + M.TOTALE + ' · percorso libero</p>' +
         '<h2>' + esc(d.titolo) + '</h2>' +
         '<p class="o-aiuto" style="font-size:16px">' + esc(d.sintesi) + '</p>' +
       '</div>' +
-      tempo +
       modulo +
       '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
         return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
-      }).join('') + '</div>' +
+      }).join('') +
+        (d.serve ? '<p class="o-brief__serve"><span>Serve dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
+      '</div>' +
+      materialiUnita(n) +
       '<div>' +
         '<h3 style="margin-bottom:8px">Gli elaborati</h3>' +
         '<p class="o-aiuto" style="margin-bottom:12px">Carica le immagini del lavoro, fino a otto. Finiscono nel portfolio e nel file dell’unità; restano su questo dispositivo.</p>' +
@@ -306,6 +301,85 @@
         '<p class="o-aiuto" data-manca style="max-width:28em">' + manca(parole, criteri) + '</p>' +
       '</div>' +
       '</div>';
+  }
+
+  function navUnita(n) {
+    var voci = M.UNITA.map(function (d, i) {
+      var k = i + 1;
+      var u = stato.unita && stato.unita[k];
+      var segno = u && u.chiusa ? ' is-chiusa' : (k === n ? ' is-aperta' : '');
+      return '<button type="button" class="o-unita-nav__voce' + segno + '" data-vai="' + k + '"' + (k === n ? ' aria-current="true"' : '') + '>' +
+        '<span class="o-unita-nav__n">' + ('0' + k).slice(-2) + '</span>' + esc(d.titolo) + '</button>';
+    }).join('');
+    return '<nav class="o-unita-nav" aria-label="Le otto unità">' + voci + '</nav>';
+  }
+
+  function materialiUnita(n) {
+    var d = M.UNITA[n - 1];
+    var lista = d.materiali || [];
+    if (!lista.length) return '';
+    var voci = lista.map(function (m) {
+      return '<li><a href="' + m.file + '" download>' +
+        '<span class="o-materiali__tipo">' + esc(m.tipo) + '</span>' +
+        '<span class="o-materiali__tit">' + esc(m.titolo) + '</span></a></li>';
+    }).join('');
+    return '<div class="o-materiali">' +
+      '<h3 style="margin-bottom:8px">Materiali della commessa</h3>' +
+      '<p class="o-aiuto" style="margin-bottom:12px">Gli allegati arrivati con la richiesta. Scaricali prima di cominciare: la consegna li dà per letti.</p>' +
+      '<ul class="o-materiali__elenco">' + voci + '</ul>' +
+      (d.materialiZip
+        ? '<p style="margin:14px 0 0"><a class="o-btn o-btn--vuoto o-btn--piccolo" href="' + d.materialiZip + '" download>Scarica tutti i materiali (ZIP)</a></p>'
+        : '') +
+      '</div>';
+  }
+
+  function vistaChiusa(n, u) {
+    var d = M.UNITA[n - 1];
+    var verifica = M.criteriVerificati(u, n);
+    return '<div class="o-lavoro">' +
+      navUnita(n) +
+      '<div class="o-lavoro__testa">' +
+        '<p class="o-occhiello">Unità ' + n + ' di ' + M.TOTALE + ' · chiusa il ' + M.formattaData(u.chiusa) + '</p>' +
+        '<h2>' + esc(d.titolo) + '</h2>' +
+        '<p class="o-aiuto" style="font-size:16px">' + esc(d.sintesi) + '</p>' +
+      '</div>' +
+      '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
+        return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
+      }).join('') +
+        (d.serve ? '<p class="o-brief__serve"><span>Serve dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
+      '</div>' +
+      materialiUnita(n) +
+      '<div>' +
+        '<h3 style="margin-bottom:8px">I criteri verificati</h3>' +
+        '<ul class="o-portfolio__elenco">' + verifica.elenco.map(function (c) {
+          return '<li>' + (c.fatto ? '✓ ' : '— ') + esc(c.testo) + '</li>';
+        }).join('') + '</ul>' +
+      '</div>' +
+      '<div>' +
+        '<h3 style="margin-bottom:8px">Autovalutazione</h3>' +
+        '<p class="o-portfolio__testo">' + esc(String(u.testo || '').trim()) + '</p>' +
+      '</div>' +
+      '<div class="o-riga">' +
+        '<button class="o-btn o-btn--vuoto" data-scarica="' + n + '">Scarica il file dell’unità ' + n + '</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function collegaNav() {
+    tutti('[data-vai]').forEach(function (bottone) {
+      bottone.addEventListener('click', function () {
+        stato.vista = Number(bottone.getAttribute('data-vai'));
+        scrivi();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderPercorso();
+      });
+    });
+  }
+
+  function unitaScelta(q) {
+    var scelta = Number(stato.vista);
+    if (scelta >= 1 && scelta <= M.TOTALE) return scelta;
+    return q.corrente || 1;
   }
 
   function vistaAttesa(a) {
@@ -347,7 +421,7 @@
     if (b) b.style.width = Math.round((q.completate / q.totale) * 100) + '%';
     if (t) {
       t.textContent = q.completate === 0
-        ? 'Nessuna unità chiusa. La prima resta aperta ' + M.UNITA[0].giorni + ' giorni.'
+        ? 'Nessuna unità chiusa. Tutte le unità sono già aperte.'
         : q.completate + (q.completate === 1 ? ' unità chiusa' : ' unità chiuse') + ' su ' + q.totale + '.';
     }
   }
@@ -397,15 +471,21 @@
       return;
     }
 
-    if (q.corrente) {
-      var u = M.apri(stato, q.corrente, adesso());
-      scrivi();
-      pannello.innerHTML = vistaUnita(q.corrente, u);
-      collegaUnita(q.corrente, u);
-      collegaElaborati(q.corrente);
-    } else if (q.attesa) {
-      pannello.innerHTML = vistaAttesa(q.attesa);
+    var n = unitaScelta(q);
+    var gia = stato.unita && stato.unita[n];
+    if (gia && gia.chiusa) {
+      pannello.innerHTML = vistaChiusa(n, gia);
+      collegaNav();
+      aggiornaStorico(q);
+      return;
     }
+
+    var u = M.apri(stato, n, adesso());
+    scrivi();
+    pannello.innerHTML = vistaUnita(n, u);
+    collegaUnita(n, u);
+    collegaElaborati(n);
+    collegaNav();
     aggiornaStorico(q);
   }
 
@@ -473,6 +553,7 @@
       bottone.addEventListener('click', function () {
         if (!M.puoChiudere(u)) return;
         M.chiudi(stato, n, adesso());
+        stato.vista = Math.min(n + 1, M.TOTALE);
         scrivi();
         var file = M.componiFile(stato, n, lavori[n]);
         if (file) scarica(M.nomeFile(n), file);

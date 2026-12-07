@@ -413,7 +413,48 @@ p:last-child{margin-bottom:0}
 
 /* 19 · Stampa del portfolio ---------------------------------------------- */
 @page{margin:16mm 14mm}
+/* le otto unità, tutte raggiungibili --------------------------------------- */
+.o-unita-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.o-unita-nav__voce{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px;border:1px solid var(--linea);border-radius:999px;
+  background:transparent;color:var(--tenue);
+  font:500 13px/1.2 var(--testi);cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s
+}
+.o-unita-nav__voce:hover{border-color:var(--senape);color:var(--testo)}
+.o-unita-nav__voce.is-aperta{background:var(--senape);border-color:var(--senape);color:var(--notte);font-weight:700}
+.o-unita-nav__voce.is-chiusa{color:var(--testo);border-color:color-mix(in srgb,var(--acqua) 55%,transparent)}
+.o-unita-nav__n{font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.75}
+
+/* quello che la commessa dà per già fatto --------------------------------- */
+.o-brief .o-brief__serve{
+  display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;
+  margin:6px 0 0;padding:12px 16px;
+  border-left:3px solid var(--senape);border-radius:0 8px 8px 0;
+  background:var(--sup-1);font-size:15px;line-height:1.5
+}
+.o-brief__serve span{
+  font:700 10.5px/1.4 var(--testi);letter-spacing:.1em;text-transform:uppercase;color:var(--senape)
+}
+
+/* allegati della commessa -------------------------------------------------- */
+.o-materiali{padding:20px;border:1px solid var(--linea);border-radius:12px;background:var(--sup-0)}
+.o-materiali__elenco{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.o-materiali__elenco a{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;
+  border:1px solid var(--linea);border-radius:8px;
+  color:var(--testo);text-decoration:none
+}
+.o-materiali__elenco a:hover{border-color:var(--senape);background:var(--sup-1)}
+.o-materiali__tipo{
+  flex:0 0 auto;padding:4px 6px;border-radius:4px;background:var(--senape);color:var(--notte);
+  font:700 10px/1 var(--testi);letter-spacing:.1em
+}
+.o-materiali__tit{font-size:15px;line-height:1.35}
+
 @media print{
+  .o-unita-nav,.o-materiali{display:none!important}
   :root{
     --fondo:#FFFFFF;--testo:#1B1626;--tenue:#4A4064;--linea:#C9BFD8;--occhiello:#B83F1C;
     --sup-0:#FFFFFF;--sup-1:#FFFFFF;--sup-2:#FFFFFF;--sup-3:#FFFFFF;

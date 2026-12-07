@@ -16,7 +16,7 @@
       n: 1,
       titolo: 'Gerarchia',
       sintesi: 'Stabilire che cosa si legge per primo, e perché.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Giulia Ferraro — centro di ascolto «Ponte»\nOggetto: manifesto A3 per lo sportello giovani\n\nBuongiorno, le scrivo per un lavoro piccolo e urgente. Il centro di ascolto «Ponte», qui a Roma, apre uno sportello gratuito per ragazze e ragazzi dai 16 ai 25 anni e vuole farsi trovare dalle scuole del quartiere.\n\nServe un manifesto A3 da attaccare nelle bacheche e nelle portinerie. Lo stampiamo in bianco e nero, in copisteria, su carta riciclata 90 g: niente fotografie, niente logo, solo tipografia. Dentro devono stare tre cose — che cosa offre lo sportello, a chi si rivolge, come si prende appuntamento — e chi passa davanti deve capirle in pochi secondi.\n\nIl testo è nostro e non va cambiato; l’impaginazione è tutta sua. Consegna: PDF pronto per la stampa entro venerdì 20 marzo. Se ha bisogno di un confronto sono in sede il martedì mattina, altrimenti scriva pure qui.\n\nGrazie, Giulia Ferraro',
       criteri: [
         'Guardato due secondi, il foglio dice di che cosa si tratta senza che si legga altro.',
@@ -33,7 +33,7 @@
       n: 2,
       titolo: 'Tipografia',
       sintesi: 'Scegliere i caratteri, ordinarli, dosare corpo e interlinea.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Marta De Santis — cinema Farnese\nOggetto: programma di sala per la rassegna sul lavoro\n\nBuongiorno, il Farnese organizza a marzo una rassegna di quattro film sul lavoro e vorremmo il programma di sala da distribuire all’ingresso. Formato A5, due pagine: copertina con titolo e date, interno con titoli, orari, una sinossi di quattro righe per film e due righe di presentazione della rassegna.\n\nSi stampa in digitale su carta riciclata, ma la stessa cosa la leggono anche dal telefono, aprendo il PDF: tenga conto di due dimensioni di lettura diverse. Gli orari sono definitivi; le sinossi le scriviamo noi e le mando entro lunedì.\n\nConsegna: PDF per la stampa e una versione leggibile a schermo entro il 12 marzo. Il preventivo della copisteria è già chiuso, quindi niente formati fuori misura.\n\nGrazie, Marta De Santis',
       criteri: [
         'Sai spiegare perché hai scelto quei caratteri, e la risposta non è «mi piacevano».',
@@ -50,7 +50,7 @@
       n: 3,
       titolo: 'Gabbia e spazi',
       sintesi: 'Costruire un ordine senza occupare ogni centimetro.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Elena Ricci — associazione Arte & Moda\nOggetto: pieghevole a tre ante per la mostra di marzo\n\nBuongiorno, l’associazione Arte & Moda fa una mostra di tre giorni dentro un ex mercato e ci serve un pieghevole a tre ante: chiuso 10 × 21 cm, aperto 30 × 21. Dentro ci vanno il programma delle tre giornate, la mappa dei due piani e le informazioni pratiche (indirizzo, orari, ingresso).\n\nStia attento alla piega: il margine interno non è come gli altri tre, e l’ultima volta il testo ci è finito dentro. La mappa la forniamo noi, è un disegno semplice che si può rifare; il programma è definitivo.\n\nConsegna: PDF con le abbondanze entro il 28 febbraio, perché stampiamo la settimana dopo. Budget di stampa: 400 copie in offset piccolo formato, due colori.\n\nGrazie, Elena Ricci',
       criteri: [
         'La gabbia è la stessa sul fronte e sul retro, e tiene anche quando cambia l’anta.',
@@ -67,7 +67,7 @@
       n: 4,
       titolo: 'Colore e contrasto',
       sintesi: 'Scegliere pochi colori e verificarne la leggibilità.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: locandina 50 × 70 per quattro incontri\n\nBuongiorno, per la quarta edizione del festival «Voci» ci serve una locandina 50 × 70 per quattro incontri pubblici. La attacchiamo anche in posti con poca luce — androni, portinerie, fermate — e ci devono leggere anche le persone ipovedenti: è un vincolo che non si discute.\n\nTre colori al massimo, nero del testo compreso: fondo, testo e un accento. Il resto lo decide lei. Il contrasto però lo misuri e ce lo dichiari: non lo guardi soltanto. Il programma e il titolo sono definitivi; il resto del testo lo possiamo asciugare se serve.\n\nConsegna: PDF per la stampa entro il 5 aprile, con una scheda di una pagina che riporti i rapporti di contrasto misurati.\n\nGrazie, Paolo Neri',
       criteri: [
         'Il contrasto tra testo e fondo è misurato, sta sopra 4,5:1 e i valori sono riportati nella scheda.',
@@ -84,7 +84,7 @@
       n: 5,
       titolo: 'Immagine e ritaglio',
       sintesi: 'Decidere che cosa mostrare e che cosa escludere.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Chiara Bonetti — cooperativa «Terra Comune»\nOggetto: copertina del rapporto annuale, A4 e quadrato\n\nBuongiorno, pubblichiamo il rapporto annuale e ci serve la copertina. Le passo quattro fotografie: formati diversi e qualità diversa, perché è quello che abbiamo. La copertina è A4 e ne usa una sola; poi mi serve la stessa copertina in quadrato per il web, da usare come anteprima.\n\nLa foto deve dire qualcosa del rapporto, non soltanto stare bene nella pagina. Il titolo è «Il lavoro che resta» e va sopra l’immagine o accanto, decida lei. Le didascalie le scriviamo noi.\n\nConsegna: PDF A4 con 3 mm di abbondanza e JPG quadrato 2000 × 2000 entro il 18 maggio. Se una foto non basta per la stampa me lo dica subito, così ne cerchiamo un’altra.\n\nGrazie, Chiara Bonetti',
       criteri: [
         'La foto scelta dice qualcosa del rapporto, non è solo quella che stava meglio nella pagina.',
@@ -101,7 +101,7 @@
       n: 6,
       titolo: 'Il manifesto',
       sintesi: 'Portare il progetto al formato reale e alla stampa.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Serena Vitale — centro antiviolenza «La Casa»\nOggetto: campagna di affissione 70 × 100\n\nBuongiorno, parte la campagna di affissione in città e ci serve un manifesto 70 × 100, quadricromia, 3 mm di abbondanza per lato. Il testo è già approvato dal direttivo e dalle avvocate: non si tocca, nemmeno una virgola, e non possiamo aggiungere informazioni.\n\nL’affissione parte il 6 giugno e resta su per tre settimane, in strade con traffico e in due fermate della metro. Ci serve il file di stampa e una prova di lettura fatta dalla strada, non dal monitor: da quanto lontano si legge, con che luce, in quanto tempo.\n\nConsegna: PDF/X-4 e la prova documentata in una pagina entro il 20 maggio. Il fornitore di stampa vuole il profilo colore dichiarato.\n\nGrazie, Serena Vitale',
       criteri: [
         'Formato, abbondanze e profilo colore sono giusti nel file: 700 × 1000 mm, 3 mm per lato.',
@@ -118,7 +118,7 @@
       n: 7,
       titolo: 'Dal manifesto al social',
       sintesi: 'Ricondurre un sistema visivo a formati diversi.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: Paolo Neri — festival «Voci»\nOggetto: formati social dalla locandina\n\nBuongiorno, dalla locandina tiriamo fuori i formati social: un post 4:5, una storia 9:16 e la copertina dell’evento. Non voglio la locandina rimpicciolita: voglio il sistema ricomposto, in modo che si capisca che è sempre lo stesso festival anche senza il logo.\n\nIl testo lo riscriviamo insieme, ma lei mi proponga le versioni brevi: nella storia il carattere deve restare grande, e le informazioni in basso vanno tenute lontane dal campo della risposta. I formati servono entro il 2 aprile, la pubblicazione parte il 3.\n\nConsegna: PNG 1080 × 1350, 1080 × 1920 e 1200 × 628, più una pagina con le regole del sistema (colori, caratteri, misure, aree sicure).\n\nGrazie, Paolo Neri',
       criteri: [
         'Messi uno accanto all’altro, i tre formati si riconoscono come la stessa famiglia.',
@@ -135,7 +135,7 @@
       n: 8,
       titolo: 'La campagna',
       sintesi: 'Ricostruire il processo, non soltanto il risultato.',
-      giorni: 7,
+      giorni: 2,
       brief: 'Da: ufficio commesse\nOggetto: ultimo lavoro, la committenza la scegli tu\n\nUltimo incarico del percorso, e questa volta la scelta è tua: un ente, un’associazione, un progetto che ti interessa, sui temi del sito. Prima di cominciare scrivimi in mezza pagina chi è, che cosa fa e perché quel lavoro vale la pena.\n\nMi servono sei tavole: contesto, problema, ricerca, concept, sistema visivo con le applicazioni, verifica. Mi interessa il percorso più del poster: devo capire come sei arrivato lì, che cosa hai scartato e perché.\n\nSe il committente è reale, chiedigli un riscontro alla fine e riportalo; se non lo è, la verifica si fa con qualcuno che assomigli al pubblico. Consegna: sei tavole in PDF entro la fine dell’unità, con i criteri di verifica dichiarati prima delle soluzioni.\n\nA presto',
       criteri: [
         'Il contesto e il problema arrivano prima delle soluzioni, e il problema è scritto in una frase verificabile.',
@@ -150,6 +150,57 @@
     }
   ];
 
+  /* Quello che la commessa dà per già fatto, e gli allegati che la accompagnano. */
+  var SERVE = {
+    1: 'Non serve nulla: la prima unità parte da un foglio bianco.',
+    2: 'Serve la scelta tipografica dell’unità 1: le due famiglie del manifesto restano quelle del programma.',
+    3: 'Serve il manifesto dell’unità 1: la gabbia del pieghevole riprende i suoi margini e le sue distanze.',
+    4: 'Serve il programma di sala dell’unità 2: i tre colori della locandina nascono dal suo impianto.',
+    5: 'Serve la locandina dell’unità 4: la copertina della campagna usa la stessa famiglia e lo stesso fondo.',
+    6: 'Serve il pieghevole dell’unità 3: il manifesto riprende la gabbia e i margini già verificati.',
+    7: 'Serve la locandina del festival dell’unità 4: i formati social sono ricomposizioni di quella.',
+    8: 'Servono tutte le unità precedenti: la campagna riusa caratteri, colori e regole già verificati.'
+  };
+
+  var MATERIALI = {
+    1: [],
+    2: [
+      { file: 'materiali/unita-2/sinossi-orari.pdf', titolo: 'Sinossi e orari della rassegna', tipo: 'PDF' },
+      { file: 'materiali/unita-2/sinossi-orari.txt', titolo: 'Sinossi e orari, testo semplice', tipo: 'TXT' },
+      { file: 'materiali/unita-2/leggi-mi.txt', titolo: 'Nota di accompagnamento', tipo: 'TXT' }
+    ],
+    3: [
+      { file: 'materiali/unita-3/mappa-due-piani.svg', titolo: 'Mappa dei due piani, vettoriale', tipo: 'SVG' },
+      { file: 'materiali/unita-3/mappa-due-piani.pdf', titolo: 'Mappa dei due piani', tipo: 'PDF' },
+      { file: 'materiali/unita-3/leggi-mi.txt', titolo: 'Nota di accompagnamento', tipo: 'TXT' }
+    ],
+    4: [],
+    5: [
+      { file: 'materiali/unita-5/01-ortaggi-2480x1653.jpg', titolo: 'Ortaggi, la foto migliore (2480 × 1653)', tipo: 'JPG' },
+      { file: 'materiali/unita-5/02-incontro-1200x800.jpg', titolo: 'Incontro in cooperativa (1200 × 800)', tipo: 'JPG' },
+      { file: 'materiali/unita-5/03-serra-1600x2400.jpg', titolo: 'In serra, verticale (1600 × 2400)', tipo: 'JPG' },
+      { file: 'materiali/unita-5/04-scatole-1600x1600.jpg', titolo: 'Chiusura delle scatole (1600 × 1600)', tipo: 'JPG' },
+      { file: 'materiali/unita-5/leggi-mi.txt', titolo: 'Nota di accompagnamento', tipo: 'TXT' }
+    ],
+    6: [
+      { file: 'materiali/unita-6/testo-approvato.pdf', titolo: 'Testo approvato, versione definitiva', tipo: 'PDF' },
+      { file: 'materiali/unita-6/testo-approvato.txt', titolo: 'Testo approvato, da copiare', tipo: 'TXT' },
+      { file: 'materiali/unita-6/leggi-mi.txt', titolo: 'Nota di accompagnamento', tipo: 'TXT' }
+    ],
+    7: [
+      { file: 'materiali/unita-7/locandina-voci.pdf', titolo: 'Locandina «Voci», quarta edizione (PDF)', tipo: 'PDF' },
+      { file: 'materiali/unita-7/locandina-voci.svg', titolo: 'Locandina «Voci», file vettoriale', tipo: 'SVG' },
+      { file: 'materiali/unita-7/leggi-mi.txt', titolo: 'Nota di accompagnamento', tipo: 'TXT' }
+    ],
+    8: []
+  };
+
+  UNITA.forEach(function (d) {
+    d.serve = SERVE[d.n] || '';
+    d.materiali = MATERIALI[d.n] || [];
+    d.materialiZip = d.materiali.length ? 'materiali/unita-' + d.n + '.zip' : null;
+  });
+
   function statoIniziale() {
     return { versione: 1, nome: '', iniziato: null, unita: {} };
   }
@@ -161,7 +212,7 @@
 
   function durataUnita(n) {
     var d = UNITA[n - 1];
-    return (d ? d.giorni : 7) * GIORNO;
+    return (d ? d.giorni : 2) * GIORNO;
   }
 
   function contaParole(testo) {
@@ -203,12 +254,10 @@
     return u && u.avvio ? u.avvio + durataUnita(n) : null;
   }
 
-  function sbloccata(stato, n, adesso) {
-    if (n <= 1) return true;
-    var precedente = unitaDi(stato, n - 1);
-    if (!precedente || !precedente.chiusa) return false;
-    var fine = fineFinestra(stato, n - 1);
-    return fine !== null && adesso >= fine;
+  /* Ogni unità è sempre accessibile: il percorso propone un ordine, non lo impone.
+     La funzione resta perché il resto del motore la interroga. */
+  function sbloccata(stato, n) {
+    return n >= 1 && n <= TOTALE;
   }
 
   function puoChiudere(u) {
@@ -305,6 +354,18 @@
         var nome = String(e.nome || '').replace(/[\[\]()]/g, ' ').trim();
         righe.push('![Elaborato ' + (i + 1) + (nome ? ' · ' + nome : '') + '](' + e.dati + ')');
       });
+      righe.push('');
+    }
+    if (d.serve) {
+      righe.push('## Serve dall’unità precedente');
+      righe.push('');
+      righe.push(d.serve);
+      righe.push('');
+    }
+    if (d.materiali && d.materiali.length) {
+      righe.push('## Materiali allegati alla commessa');
+      righe.push('');
+      d.materiali.forEach(function (m) { righe.push('- ' + m.titolo + ' · ' + m.file); });
       righe.push('');
     }
     var verifica = criteriVerificati(u, n);
@@ -593,6 +654,7 @@
     componiFile: componiFile,
     nomeFile: nomeFile,
     riepilogo: riepilogo,
+    criteriVerificati: criteriVerificati,
     codiceAttestato: codiceAttestato,
     datePercorso: datePercorso,
     dataISO: dataISO,
