@@ -174,16 +174,28 @@
   /* crea il record dell'unità con l'orario di apertura, se non esiste già */
   function apri(stato, n, adesso) {
     if (!stato.unita) stato.unita = {};
+    var attesi = UNITA[n - 1] ? UNITA[n - 1].criteri.length : 0;
     if (!stato.unita[n]) {
       stato.unita[n] = {
         avvio: adesso,
-        criteri: (UNITA[n - 1] ? UNITA[n - 1].criteri : []).map(function () { return false; }),
+        criteri: [],
         testo: '',
         parole: 0,
         chiusa: null
       };
     }
-    return stato.unita[n];
+    var u = stato.unita[n];
+    if (!u.criteri) u.criteri = [];
+    /* se l’unità ha più criteri di quando è stata aperta, la verifica si allinea:
+       le caselle già segnate restano, quelle nuove partono da verificare */
+    if (u.criteri.length < attesi) {
+      var nuove = attesi - u.criteri.length;
+      for (var k = 0; k < nuove; k++) u.criteri.push(false);
+      u.criteriNuovi = (u.criteriNuovi || 0) + nuove;
+    } else if (u.criteri.length > attesi) {
+      u.criteri = u.criteri.slice(0, attesi);
+    }
+    return u;
   }
 
   function fineFinestra(stato, n) {
@@ -491,7 +503,8 @@
       for (var k = 0; k < dati.criteri.length; k++) {
         if (normalizza(dati.criteri[k]) === normalizza(c.testo)) { indice = k; break; }
       }
-      if (indice === -1 && criteri.length === dati.criteri.length) indice = posizione;
+      /* i file scritti con una versione precedente dei criteri si riconoscono dalla posizione */
+      if (indice === -1 && posizione < dati.criteri.length) indice = posizione;
       if (indice > -1 && c.fatto) verifiche[indice] = true;
     });
 

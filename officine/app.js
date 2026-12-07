@@ -289,6 +289,9 @@
       '<div>' +
         '<h3 style="margin-bottom:8px">Verifica dei criteri</h3>' +
         '<p class="o-aiuto" style="margin-bottom:12px">Segna un criterio soltanto se il lavoro lo soddisfa. I criteri non sono una graduatoria: sono condizioni.</p>' +
+        (u.criteriNuovi && !tuttiVerificati
+          ? '<p class="o-aiuto" style="margin:0 0 10px">Questa unità era aperta con meno criteri: le verifiche già fatte restano, i ' + u.criteriNuovi + ' nuovi sono in fondo all’elenco e vanno verificati anche loro per chiudere.</p>'
+          : '') +
         '<ul class="o-criteri">' + elencoCriteri + '</ul>' +
       '</div>' +
       '<div>' +
