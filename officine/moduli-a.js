@@ -9,7 +9,7 @@
   Moduli.registra(1, {
     titolo: 'La gerarchia: decidere che cosa si legge per primo',
     lead: 'Un manifesto si guarda due secondi prima di decidere se vale la pena leggerlo. La gerarchia è il modo in cui il progetto prende quella decisione al posto di chi passa: dice che cosa arriva per primo, che cosa sostiene, che cosa può aspettare. Non si nota quando c’è; si nota quando manca.',
-    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema, un esempio impaginato'],
+    dati: ['6 sezioni', 'circa 22 minuti di lettura', 'uno schema, due esempi impaginati'],
     sezioni: [
       {
         occhiello: 'Percezione',
@@ -63,6 +63,11 @@
         nota: {
           titolo: 'Se tutto è lontano, niente è vicino',
           testo: 'Aggiungere spazio intorno a ogni elemento non produce ordine: produce dispersione. Lo spazio lavora per contrasto, come le misure e i colori. Se il foglio è tutto arioso, il gruppo non si forma; se è tutto stretto, il gruppo non si separa. È la differenza tra le distanze a informare.'
+        },
+        esempio: {
+          titolo: 'Le stesse tre righe, con due spaziazioni',
+          html: '<div class="o-es"><div class="o-es--due"><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Distanze uguali</p><div class="o-es__foglio" style="padding:9%;display:grid;gap:10px"><p style="margin:0;font:800 16px/1.15 var(--testi);color:#1F1830">Sportello giovani</p><p style="margin:0;font:400 12px/1.45 var(--testi);color:#2B2240">Ascolto gratuito per ragazze e ragazzi dai 16 ai 25 anni.</p><p style="margin:0;font:800 10.5px/1.4 var(--testi);letter-spacing:.09em;text-transform:uppercase;color:#B83F1C">Martedì e giovedì, 15–19</p></div></div><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Distanze graduate</p><div class="o-es__foglio" style="padding:9%;display:grid"><p style="margin:0 0 6px;font:800 16px/1.15 var(--testi);color:#1F1830">Sportello giovani</p><p style="margin:0;font:400 12px/1.45 var(--testi);color:#2B2240">Ascolto gratuito per ragazze e ragazzi dai 16 ai 25 anni.</p><p style="margin:34px 0 0;font:800 10.5px/1.4 var(--testi);letter-spacing:.09em;text-transform:uppercase;color:#B83F1C">Martedì e giovedì, 15–19</p></div></div></div><p class="o-es__nota">A sinistra le tre righe distano uguale, e l’orario sembra appartenere alla frase. A destra la distanza cresce con la distanza del significato: titolo, spiegazione, informazione pratica.</p></div>',
+          didascalia: 'Nessuna riga è cambiata, né il carattere né il colore: cambia solo lo spazio tra i blocchi. È la prova che la gerarchia si costruisce anche senza toccare il testo.'
         },
         domanda: 'Guarda un tuo layout e misura con l’occhio due distanze: quella tra titolo e sottotitolo e quella tra sottotitolo e testo. Sono uguali? Che cosa dice al lettore questa uguaglianza?'
       },
@@ -166,6 +171,11 @@
           'Le cifre meritano un pensiero a parte. In un programma di sala gli orari si leggono in colonna, quindi servono cifre della stessa larghezza, dette tabellari; nei titoli si possono usare cifre proporzionali, più armoniose. Molti caratteri prevedono entrambe le versioni: è un’impostazione, non un caso.',
           'La regola che tiene insieme tutto è questa: ogni strumento deve fare un lavoro distinto. Se il titolo è più grande, più pesante e anche in maiuscoletto, gli altri due strumenti non aggiungono informazione; se due elementi usano lo stesso strumento per ragioni diverse, il lettore non sa quale sia il più importante.'
         ],
+        esempio: {
+          titolo: 'La stessa locandina, ordinata in due modi',
+          html: '<div class="o-es"><div class="o-es--due"><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Gerarchia affidata al colore</p><div class="o-es__foglio" style="padding:9%;display:grid;gap:9px"><p style="margin:0;font:700 13px/1.4 var(--testi);color:#B83F1C">Rassegna di quattro film sul lavoro</p><p style="margin:0;font:700 13px/1.4 var(--testi);color:#0E7C73">Dal 4 al 7 marzo, cinema Farnese</p><p style="margin:0;font:700 13px/1.4 var(--testi);color:#2B2240">Ingresso 6 euro, ridotto 4</p><p style="margin:0;font:700 13px/1.4 var(--testi);color:#6B5E80">Programma di sala</p></div></div><div style="display:grid;gap:8px"><p class="o-es__targhetta" style="margin:0">Gerarchia affidata a peso e misura</p><div class="o-es__foglio" style="padding:9%;display:grid;gap:7px"><p style="margin:0;font:800 17px/1.2 var(--testi);color:#1F1830">Quattro film sul lavoro</p><p style="margin:0;font:400 12.5px/1.45 var(--testi);color:#2B2240">Dal 4 al 7 marzo, cinema Farnese</p><p style="margin:6px 0 0;font:800 10.5px/1.4 var(--testi);letter-spacing:.09em;text-transform:uppercase;color:#B83F1C">Ingresso 6 euro · ridotto 4</p><p style="margin:0;font:400 10.5px/1.4 var(--testi);color:#2B2240">Programma di sala</p></div></div></div><p class="o-es__nota">A sinistra quattro colori allo stesso peso: quattro concorrenti, e in fotocopia in bianco e nero non resta niente. A destra il peso e la misura fanno il lavoro, e il colore resta un rinforzo.</p></div>',
+          didascalia: 'Se la gerarchia si regge solo sul colore, chi non distingue quel colore non la vede, e una stampa in economia la cancella del tutto.'
+        },
         domanda: 'Nel tuo lavoro, quali informazioni stai distinguendo soltanto con il colore? Immagina il foglio stampato in bianco e nero: che cosa resta riconoscibile e che cosa si confonde?'
       },
       {
