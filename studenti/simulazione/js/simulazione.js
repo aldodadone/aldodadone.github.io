@@ -1,0 +1,400 @@
+// Prova finale del semestre filtro: 31 domande in 50 minuti, +1 / 0 / −0,1.
+// Tutto resta sul dispositivo: nessun invio, nessun account.
+import { esc, normalizza } from '../../js/comune.js';
+
+const LETTERE = ['A', 'B', 'C', 'D', 'E'];
+const MINUTI = 50;
+const SOGLIA = 18;
+const PENALITA = 0.1;
+const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const palco = document.getElementById('palco');
+const barra = document.getElementById('barra');
+const contatore = document.getElementById('contatore');
+const timerBox = document.getElementById('timer');
+const consegna = document.getElementById('consegna');
+const sessioneBox = document.getElementById('sessione');
+const briciolaMateria = document.getElementById('briciola-materia');
+
+let prova = null;
+let indice = 0;
+let risposte = new Map();
+let segnate = new Set();
+let avvio = 0;
+let scadenza = 0;
+let intervallo = 0;
+let finita = false;
+let confermaAperta = false;
+let filtroErrori = false;
+
+function orologio(ms) {
+  const totale = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(totale / 60)}:${String(totale % 60).padStart(2, '0')}`;
+}
+
+function decimale(valore, cifre = 1) {
+  return Number(valore).toLocaleString('it-IT', { minimumFractionDigits: cifre, maximumFractionDigits: cifre });
+}
+
+function plurale(n, singolare, plurale) {
+  return `${n} ${n === 1 ? singolare : plurale}`;
+}
+
+function rispostaData(domanda) {
+  return (risposte.get(domanda.id) ?? '').trim();
+}
+
+function corretta(domanda, data) {
+  if (!data) return false;
+  if (domanda.tipo === 'scelta') return Number(data) === domanda.risposta;
+  return domanda.risposte.some((r) => normalizza(r) === normalizza(data));
+}
+
+function etichetta(domanda, data) {
+  if (!data) return 'nessuna';
+  if (domanda.tipo === 'scelta') {
+    const k = Number(data);
+    return `${LETTERE[k]}. ${esc(domanda.opzioni[k])}`;
+  }
+  return esc(data);
+}
+
+function rispostaGiusta(domanda) {
+  if (domanda.tipo === 'scelta') return `${LETTERE[domanda.risposta]}. ${esc(domanda.opzioni[domanda.risposta])}`;
+  return esc(domanda.risposte[0]);
+}
+
+function calcola() {
+  const unita = prova.unita.map((u) => ({ ...u, totale: 0, corrette: 0, errate: 0, omesse: 0 }));
+  let corrette = 0;
+  let errate = 0;
+  let omesse = 0;
+
+  for (const domanda of prova.domande) {
+    const u = unita.find((x) => x.id === domanda.unita);
+    if (u) u.totale += 1;
+    const data = rispostaData(domanda);
+    if (!data) {
+      omesse += 1;
+      if (u) u.omesse += 1;
+      continue;
+    }
+    if (corretta(domanda, data)) {
+      corrette += 1;
+      if (u) u.corrette += 1;
+    } else {
+      errate += 1;
+      if (u) u.errate += 1;
+    }
+  }
+
+  const grezzo = Math.round((corrette - errate * PENALITA) * 100) / 100;
+  const voto = Math.max(0, Math.round((grezzo / prova.domande.length) * 30 * 100) / 100);
+  return { corrette, errate, omesse, grezzo, voto, unita, superata: voto >= SOGLIA };
+}
+
+function areaRisposta(domanda) {
+  const data = risposte.get(domanda.id) ?? '';
+  if (domanda.tipo === 'scelta') {
+    return `<fieldset class="opzioni-gruppo">
+      <legend class="solo-lettori">Scegli una risposta</legend>
+      ${domanda.opzioni
+        .map(
+          (opzione, k) => `<label class="opzione">
+            <input type="radio" name="risposta" value="${k}"${data === String(k) ? ' checked' : ''}>
+            <span class="tasto" aria-hidden="true">${LETTERE[k]}</span>
+            <span>${esc(opzione)}</span>
+          </label>`,
+        )
+        .join('')}
+    </fieldset>`;
+  }
+  return `<div class="risposta-testo">
+    <input name="risposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+      value="${esc(data)}" placeholder="Scrivi la risposta" aria-labelledby="domanda">
+  </div>
+  <p class="risposta-aiuto">Maiuscole e minuscole non contano; per i decimali puoi usare la virgola o il punto.</p>`;
+}
+
+function disegnaSessione() {
+  if (!sessioneBox || !prova) return;
+  const date = prova.domande.filter((d) => rispostaData(d)).length;
+  sessioneBox.innerHTML = `
+    <h2>Sessione</h2>
+    <dl>
+      <div><dt>Risposte date</dt><dd>${date}</dd></div>
+      <div><dt>Segnate</dt><dd>${segnate.size}</dd></div>
+      <div><dt>Rimanenti</dt><dd>${prova.domande.length - date}</dd></div>
+    </dl>
+    <div class="prova-griglia" id="griglia" role="group" aria-label="Vai a una domanda"></div>
+    <p class="prova-legenda">
+      <span><i class="datta"></i> Risposta data</span>
+      <span><i class="segnata"></i> Segnata</span>
+    </p>
+    <p class="nota">Il timer non si ferma. Le domande senza risposta valgono 0; quelle errate −0,1.</p>
+    <a href="index.html">Cambia materia</a>`;
+
+  const griglia = sessioneBox.querySelector('#griglia');
+  griglia.innerHTML = prova.domande
+    .map((domanda, k) => {
+      const data = rispostaData(domanda);
+      const classi = [data ? 'datta' : '', segnate.has(domanda.id) ? 'segnata' : ''].filter(Boolean).join(' ');
+      const etichetta = `Domanda ${k + 1}${data ? ', risposta data' : ''}${segnate.has(domanda.id) ? ', segnata' : ''}`;
+      return `<button type="button" data-vai="${k}" aria-current="${k === indice}" aria-label="${etichetta}"${classi ? ` class="${classi}"` : ''}>${k + 1}</button>`;
+    })
+    .join('');
+  griglia.querySelectorAll('button').forEach((bottone) => {
+    bottone.addEventListener('click', () => vai(Number(bottone.dataset.vai)));
+  });
+}
+
+function mostraDomanda() {
+  const domanda = prova.domande[indice];
+  const segnata = segnate.has(domanda.id);
+  confermaAperta = false;
+
+  palco.innerHTML = `<article class="esercizio">
+    <p class="et-meta">${esc(prova.nome)} · Unità ${domanda.unita} · ${domanda.tipo === 'scelta' ? 'Risposta multipla' : 'Completamento'}</p>
+    <p class="domanda" id="domanda" tabindex="-1">${esc(domanda.domanda)}</p>
+    <form class="rispondi" novalidate>
+      <div class="area-risposta">${areaRisposta(domanda)}</div>
+      <div class="azioni-esercizio">
+        <button type="button" class="btn btn-vuoto" id="indietro"${indice === 0 ? ' disabled' : ''}>← Indietro</button>
+        <button type="button" class="btn btn-vuoto" id="segna" aria-pressed="${segnata}">${segnata ? 'Segnata' : 'Segna'}</button>
+        ${
+          indice === prova.domande.length - 1
+            ? '<button type="button" class="btn btn-pieno" id="ultima">Consegna →</button>'
+            : '<button type="button" class="btn btn-pieno" id="avanti">Avanti →</button>'
+        }
+      </div>
+    </form>
+  </article>`;
+
+  const form = palco.querySelector('form');
+  form.addEventListener('input', (ev) => {
+    const campo = ev.target;
+    if (!campo.name) return;
+    if (domanda.tipo === 'scelta' && campo.checked) risposte.set(domanda.id, campo.value);
+    if (domanda.tipo === 'testo') risposte.set(domanda.id, campo.value);
+    disegnaSessione();
+  });
+  form.querySelector('#indietro').addEventListener('click', () => vai(indice - 1));
+  form.querySelector('#avanti')?.addEventListener('click', () => vai(indice + 1));
+  form.querySelector('#ultima')?.addEventListener('click', conferma);
+  form.querySelector('#segna').addEventListener('click', () => {
+    if (segnate.has(domanda.id)) segnate.delete(domanda.id);
+    else segnate.add(domanda.id);
+    mostraDomanda();
+  });
+
+  if (briciolaMateria) briciolaMateria.textContent = prova.nome;
+  contatore.textContent = `${indice + 1} di ${prova.domande.length}`;
+  disegnaSessione();
+}
+
+function vai(n) {
+  if (n < 0 || n >= prova.domande.length) return;
+  indice = n;
+  mostraDomanda();
+  const player = document.querySelector('.player');
+  const y = player.getBoundingClientRect().top + window.scrollY - 96;
+  window.scrollTo({ top: Math.max(y, 0), behavior: RIDOTTO ? 'auto' : 'smooth' });
+}
+
+function conferma() {
+  const date = prova.domande.filter((d) => rispostaData(d)).length;
+  confermaAperta = true;
+  palco.innerHTML = `<div class="riepilogo">
+    <h2>Consegnare la prova?</h2>
+    <p class="sommario">Hai risposto a ${plurale(date, 'domanda', 'domande')} su ${prova.domande.length}. Le omesse valgono 0, le errate −0,1. Dopo la consegna non puoi più modificare le risposte.</p>
+    <div class="azioni-esercizio">
+      <button type="button" class="btn btn-pieno" id="si">Consegna</button>
+      <button type="button" class="btn btn-vuoto" id="no">Annulla</button>
+    </div>
+  </div>`;
+  palco.querySelector('#si').addEventListener('click', () => concludi(false));
+  palco.querySelector('#no').addEventListener('click', mostraDomanda);
+  palco.querySelector('#no').focus();
+}
+
+function metriche(esito, tempo) {
+  const voci = [
+    ['Voto stimato', `${decimale(esito.voto)}/30`],
+    ['Punteggio grezzo', `${decimale(esito.grezzo, esito.grezzo % 1 === 0 ? 0 : 1)}/${prova.domande.length}`],
+    ['Corrette', esito.corrette],
+    ['Errate', esito.errate],
+    ['Omesse', esito.omesse],
+    ['Tempo', tempo],
+  ];
+  return voci.map(([voce, valore]) => `<div class="prova-metrica"><span>${voce}</span><b>${valore}</b></div>`).join('');
+}
+
+function unita(esito) {
+  return esito.unita
+    .map((u) => {
+      const quota = u.totale ? Math.round((u.corrette / u.totale) * 100) : 0;
+      return `<li>
+        <div class="riga"><span>U${u.id} · ${esc(u.titolo)}</span><span>${u.corrette}/${u.totale}</span></div>
+        <div class="barra"><span style="width:${quota}%"></span></div>
+      </li>`;
+    })
+    .join('');
+}
+
+function disegnaCorrezione() {
+  const box = document.getElementById('correzione');
+  if (!box) return;
+  const righe = prova.domande
+    .map((domanda, k) => {
+      const data = rispostaData(domanda);
+      return { domanda, k, data, giusta: corretta(domanda, data) };
+    })
+    .filter((riga) => !filtroErrori || !riga.giusta);
+
+  box.innerHTML = righe
+    .map(
+      ({ domanda, k, data, giusta }) => `<article class="prova-riga${giusta ? '' : ' errata'}">
+        <div class="testata"><span>${k + 1}</span><span>${giusta ? 'Corretta' : data ? 'Errata' : 'Omessa'}</span><span>U${domanda.unita}</span></div>
+        <p class="domanda-riga">${esc(domanda.domanda)}</p>
+        <p class="tua">La tua risposta: <b>${etichetta(domanda, data)}</b></p>
+        ${giusta ? '' : `<p>Risposta giusta: <b>${rispostaGiusta(domanda)}</b></p>`}
+        <p class="spiega">${esc(domanda.spiegazione)}</p>
+      </article>`,
+    )
+    .join('');
+}
+
+function disegnaEsito(esito, durata, automatica) {
+  const tempo = orologio(durata);
+  palco.innerHTML = `<div class="riepilogo">
+    ${automatica ? '<p class="avviso errore">Tempo scaduto: la prova è stata consegnata automaticamente.</p>' : ''}
+    <p class="occhiello">${esc(prova.nome)}</p>
+    <h2>${esito.superata ? 'Prova superata' : 'Prova non superata'}</h2>
+    <p class="punteggio">${decimale(esito.voto)}/30</p>
+    <p class="sommario">Soglia ${SOGLIA}/30 · ${plurale(esito.corrette, 'corretta', 'corrette')}, ${plurale(esito.errate, 'errata', 'errate')}, ${plurale(esito.omesse, 'omessa', 'omesse')} · tempo ${tempo}</p>
+    <div class="prova-metriche">${metriche(esito, tempo)}</div>
+    <h3>Accuratezza per unità</h3>
+    <ul class="prova-unita">${unita(esito)}</ul>
+    <div class="azioni-esercizio">
+      <button type="button" class="btn btn-pieno" id="riprova">Riprova</button>
+      <a class="btn btn-vuoto" href="index.html">Cambia materia</a>
+      <a class="btn btn-vuoto" href="../index.html">Tutte le materie</a>
+    </div>
+  </div>
+  <div class="prova-filtro">
+    <h2 class="prova-titolo">Correzione</h2>
+    <button type="button" class="filtro" id="filtro" aria-pressed="${filtroErrori}">${filtroErrori ? 'Mostra tutte' : 'Solo errori e omesse'}</button>
+  </div>
+  <div id="correzione"></div>`;
+
+  disegnaCorrezione();
+  document.getElementById('filtro').addEventListener('click', () => {
+    filtroErrori = !filtroErrori;
+    const bottone = document.getElementById('filtro');
+    bottone.setAttribute('aria-pressed', String(filtroErrori));
+    bottone.textContent = filtroErrori ? 'Mostra tutte' : 'Solo errori e omesse';
+    disegnaCorrezione();
+  });
+  document.getElementById('riprova').addEventListener('click', ricomincia);
+
+  sessioneBox.innerHTML = `<h2>Risultato</h2>
+    <dl>
+      <div><dt>Voto</dt><dd>${decimale(esito.voto)}/30</dd></div>
+      <div><dt>Grezzo</dt><dd>${decimale(esito.grezzo, esito.grezzo % 1 === 0 ? 0 : 1)}/${prova.domande.length}</dd></div>
+      <div><dt>Tempo</dt><dd>${tempo}</dd></div>
+    </dl>
+    <p class="nota">La correzione resta in questa pagina: nessun risultato viene inviato o salvato.</p>
+    <a href="index.html">Cambia materia</a>`;
+}
+
+function concludi(automatica) {
+  if (finita) return;
+  finita = true;
+  confermaAperta = false;
+  window.clearInterval(intervallo);
+  const durata = Math.min(Date.now() - avvio, MINUTI * 60 * 1000);
+  barra.hidden = true;
+  disegnaEsito(calcola(), durata, automatica);
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function aggiornaTimer() {
+  const resta = scadenza - Date.now();
+  timerBox.textContent = orologio(resta);
+  timerBox.classList.toggle('urgente', resta <= 5 * 60 * 1000);
+  if (resta <= 0) concludi(true);
+}
+
+function avviaTimer() {
+  avvio = Date.now();
+  scadenza = avvio + MINUTI * 60 * 1000;
+  aggiornaTimer();
+  intervallo = window.setInterval(aggiornaTimer, 500);
+}
+
+function ricomincia() {
+  risposte = new Map();
+  segnate = new Set();
+  indice = 0;
+  finita = false;
+  filtroErrori = false;
+  confermaAperta = false;
+  barra.hidden = false;
+  avviaTimer();
+  mostraDomanda();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+consegna.addEventListener('click', conferma);
+
+document.addEventListener('keydown', (ev) => {
+  if (finita) return;
+  const bersaglio = ev.target;
+  if (bersaglio && /^(input|textarea|select)$/i.test(bersaglio.tagName)) return;
+  if (confermaAperta) {
+    if (ev.key === 'Escape') mostraDomanda();
+    return;
+  }
+  if (/^[1-5]$/.test(ev.key)) {
+    const radios = palco.querySelectorAll('input[name="risposta"]');
+    if (!radios.length) return;
+    ev.preventDefault();
+    radios[Number(ev.key) - 1]?.click();
+    return;
+  }
+  if (ev.key === 'ArrowLeft') vai(indice - 1);
+  if (ev.key === 'ArrowRight') vai(indice + 1);
+});
+
+(async () => {
+  let dati;
+  try {
+    const id = new URLSearchParams(window.location.search).get('m');
+    if (!/^[a-z]+$/.test(id || '')) throw new Error('materia non indicata');
+    const risposta = await fetch(`../dati/simulazione/${id}.json`);
+    if (!risposta.ok) throw new Error('dati non disponibili');
+    dati = await risposta.json();
+  } catch (e) {
+    palco.innerHTML = `<div class="riepilogo">
+      <h2>La prova non si carica</h2>
+      <p class="sommario">Se hai aperto il file direttamente, avvia il sito da un server locale (per esempio <code>python3 -m http.server</code>).</p>
+      <div class="azioni-esercizio"><a class="btn btn-pieno" href="index.html">Torna alla simulazione</a></div>
+    </div>`;
+    return;
+  }
+
+  prova = dati && dati.domande ? dati : null;
+  if (!prova) {
+    palco.innerHTML = `<div class="riepilogo">
+      <h2>Materia non trovata</h2>
+      <p class="sommario">Scegli una delle tre prove dalla pagina della simulazione.</p>
+      <div class="azioni-esercizio"><a class="btn btn-pieno" href="index.html">Scegli la prova</a></div>
+    </div>`;
+    return;
+  }
+
+  document.title = `Prova di ${prova.nome} · Aldo Dadone`;
+  barra.hidden = false;
+  avviaTimer();
+  mostraDomanda();
+})();
