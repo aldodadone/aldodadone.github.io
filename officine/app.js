@@ -307,11 +307,30 @@
     var voci = M.UNITA.map(function (d, i) {
       var k = i + 1;
       var u = stato.unita && stato.unita[k];
-      var segno = u && u.chiusa ? ' is-chiusa' : (k === n ? ' is-aperta' : '');
-      return '<button type="button" class="o-unita-nav__voce' + segno + '" data-vai="' + k + '"' + (k === n ? ' aria-current="true"' : '') + '>' +
-        '<span class="o-unita-nav__n">' + ('0' + k).slice(-2) + '</span>' + esc(d.titolo) + '</button>';
+      return '<li role="none"><button type="button" role="option" class="o-unita-scelta__voce' +
+        (k === n ? ' is-scelta' : '') + '" data-vai="' + k + '" aria-selected="' + (k === n) + '">' +
+        '<span class="o-unita-scelta__n">' + ('0' + k).slice(-2) + '</span>' +
+        '<span class="o-unita-scelta__tit">' + esc(d.titolo) + '</span>' +
+        (u && u.chiusa ? '<span class="o-unita-scelta__fatta" aria-label="chiusa">✓</span>' : '') +
+        '</button></li>';
     }).join('');
-    return '<nav class="o-unita-nav" aria-label="Le otto unità">' + voci + '</nav>';
+
+    var d = M.UNITA[n - 1];
+
+    /* una tendina sola, a ogni larghezza: un bottone che apre l’elenco delle
+       unità. Non è un <select> nativo perché quello, dentro certe cornici,
+       non si apre: così il menù è nostro e funziona ovunque. */
+    return '<div class="o-unita-scelta" data-tendina>' +
+      '<span class="o-unita-scelta__et">Unità ' + n + ' di ' + M.TOTALE + '</span>' +
+      '<button type="button" class="o-unita-scelta__bottone" data-apri-tendina' +
+        ' aria-expanded="false" aria-controls="unita-lista">' +
+        '<span class="o-unita-scelta__val">' + ('0' + n).slice(-2) + ' · ' + esc(d.titolo) + '</span>' +
+        '<span class="o-unita-scelta__freccia" aria-hidden="true"></span>' +
+      '</button>' +
+      '<ul class="o-unita-scelta__lista" id="unita-lista" role="listbox" aria-label="Scegli l’unità da aprire" hidden>' +
+        voci +
+      '</ul>' +
+      '</div>';
   }
 
   function materialiUnita(n) {
@@ -372,6 +391,66 @@
         scrivi();
         renderPercorso();
       });
+    });
+  }
+
+  /* la tendina delle unità: gli ascolti stanno sul documento, così valgono
+     anche per il pannello ridisegnato dopo ogni scelta */
+  function chiudiTendina() {
+    tutti('[data-tendina]').forEach(function (t) {
+      var b = t.querySelector('[data-apri-tendina]');
+      var l = t.querySelector('.o-unita-scelta__lista');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      if (l) l.hidden = true;
+      t.classList.remove('is-aperto');
+    });
+  }
+
+  function alternaTendina(bottone) {
+    var tendina = bottone.closest('[data-tendina]');
+    var lista = tendina.querySelector('.o-unita-scelta__lista');
+    if (bottone.getAttribute('aria-expanded') === 'true') { chiudiTendina(); return; }
+    chiudiTendina();
+    bottone.setAttribute('aria-expanded', 'true');
+    lista.hidden = false;
+    tendina.classList.add('is-aperto');
+    var scelta = lista.querySelector('.is-scelta');
+    if (scelta) scelta.focus({ preventScroll: true });
+  }
+
+  function collegaTendina() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var voce = t.closest('.o-unita-scelta__voce');
+      if (voce) {
+        var n = Number(voce.getAttribute('data-vai'));
+        chiudiTendina();
+        if (!n || n < 1 || n > M.TOTALE || n === Number(stato.vista)) return;
+        stato.vista = n;
+        scrivi();
+        renderPercorso();
+        return;
+      }
+      var bottone = t.closest('[data-apri-tendina]');
+      if (bottone) { alternaTendina(bottone); return; }
+      if (!t.closest('[data-tendina]')) chiudiTendina();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') chiudiTendina();
+      if (!e.target || !e.target.closest) return;
+      var lista = e.target.closest('.o-unita-scelta__lista');
+      if (!lista) return;
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var voci = tutti('.o-unita-scelta__voce', lista);
+      var i = voci.indexOf(document.activeElement);
+      if (i === -1) return;
+      e.preventDefault();
+      var p = e.key === 'ArrowDown' ? i + 1 : i - 1;
+      if (p < 0) p = voci.length - 1;
+      if (p >= voci.length) p = 0;
+      voci[p].focus();
     });
   }
 
@@ -463,6 +542,7 @@
     var u = M.apri(stato, n, adesso());
     scrivi();
     pannello.innerHTML = vistaUnita(n, u);
+    if (window.Lettore && window.Lettore.monta) window.Lettore.monta(pannello);
     collegaUnita(n, u);
     collegaElaborati(n);
     collegaNav();
@@ -770,6 +850,7 @@
     }
 
     aggiornaRiepilogo();
+    collegaTendina();
 
     if (document.getElementById('pannello')) {
       renderPercorso();

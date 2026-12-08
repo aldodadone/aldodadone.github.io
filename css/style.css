@@ -73,10 +73,10 @@ nav a:hover{background:var(--t2)}
 .ritratto img{width:100%;height:auto}
 
 /* tre porte */
-.porte{padding-block:96px 40px}
+.porte{padding-block:64px 40px}
 .porte h2,.lavori h2,.contatti h2{font-size:clamp(44px,5vw,64px);margin-bottom:16px}
 .intro{max-width:36em;color:var(--tenue);margin:0 0 44px}
-.griglia3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.griglia3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .porta{border-radius:28px;padding:32px 30px 30px;display:flex;flex-direction:column;text-decoration:none}
 .porta:nth-child(1){background:var(--t1)} .porta:nth-child(2){background:var(--t2)} .porta:nth-child(3){background:var(--t3)}
 .porta p{margin:0 0 24px;flex:1}
@@ -154,9 +154,9 @@ nav a[aria-current="page"]{background:var(--t1)}
 .ciclo li::before{content:counter(c);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fondo);font-weight:800;margin-bottom:16px}
 .ciclo b{display:block;font-size:19px;margin-bottom:6px}
 .ciclo p{margin:0;font-size:16px;line-height:1.55}
-.schede{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.schede{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .schede.due{grid-template-columns:repeat(2,1fr)}
-.scheda{border-radius:28px;padding:30px 28px;background:var(--t1)}
+.scheda{border-radius:28px;padding:30px 28px;background:var(--t1);display:flex;flex-direction:column}
 .scheda:nth-child(3n+2){background:var(--t2)} .scheda:nth-child(3n){background:var(--t3)}
 .scheda p{margin:0 0 12px}
 .scheda p:last-child{margin-bottom:0}
@@ -431,10 +431,86 @@ main>section{position:relative;z-index:1}
 .voce p:last-child{margin-bottom:0}
 @media (max-width:760px){.coppia{grid-template-columns:1fr}}
 
-/* rimando agli esercizi e alle Officine nella home */
-.esercizi-home,.officine-home{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-block:16px 56px}
-.esercizi-home .chip,.officine-home .chip{margin:0;border-radius:999px;padding:6px 16px;background:var(--t1);color:var(--testo);font-weight:800;font-size:15px;line-height:1.35}
-.esercizi-home .btn,.officine-home .btn{font-size:18px;padding-inline:30px;gap:10px;justify-content:center}
-.esercizi-home .nota-esercizi,.officine-home .nota-esercizi{margin:0;font-size:14px;color:var(--tenue)}
-.officine-home .etichette{justify-content:center;margin:0}
-.officine-home .testo{max-width:36em;margin:0;font-size:17px;line-height:1.6}
+/* rimando agli esercizi e alle Officine nella home: due schede su una riga
+   sola, di pari altezza, invece di due blocchi centrati uno sotto l'altro */
+.strade{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;padding-block:8px 40px}
+.strada{
+  display:flex;flex-direction:column;gap:8px;
+  border-radius:28px;padding:30px 30px 28px;
+  background:var(--t1);text-decoration:none;
+}
+.strada:nth-child(2){background:var(--t2)}
+.strada h3{margin:0;font-size:22px}
+.strada .occhiello{margin:0 0 2px}
+.strada .testo{margin:0;font-size:17px;line-height:1.6;max-width:34em}
+.strada .vai{margin-top:auto;padding-top:18px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.strada:hover .vai,.strada:focus-visible .vai{text-decoration-color:var(--terracotta)}
+@media (max-width:760px){
+  .strade{grid-template-columns:1fr;padding-block:8px 24px}
+}
+
+/* ===== menù a fumetto =====================================================
+   Lo stesso fumetto su tutte le pagine: bordo pieno, ombra netta, coda in
+   alto a destra e entrata breve. Il <details> resta usabile anche senza
+   JavaScript; menu.js aggiunge la chiusura con clic fuori, Esc e resize. */
+.menu summary{
+  list-style:none;cursor:pointer;font-weight:800;font-size:16px;
+  padding:8px 18px;border:2.5px solid var(--testo);border-radius:999px;
+  box-shadow:3px 3px 0 var(--terracotta);
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+}
+.menu summary:hover{background:var(--t2)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::marker{content:""}
+.menu[open] summary{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--terracotta);background:var(--t1)}
+.menu ul{
+  position:absolute;right:0;top:56px;z-index:20;
+  min-width:230px;margin:0;padding:10px;list-style:none;
+  background:var(--fondo);border:2.5px solid var(--testo);
+  border-radius:20px 20px 6px 20px;
+  box-shadow:6px 6px 0 var(--terracotta);
+  transform-origin:top right;
+  animation:fumetto-entra .18s ease both;
+}
+.menu ul::before{
+  content:"";position:absolute;top:-9px;right:24px;width:14px;height:14px;
+  background:var(--fondo);border-left:2.5px solid var(--testo);border-top:2.5px solid var(--testo);
+  transform:rotate(45deg);border-radius:4px 0 0 0;
+}
+.menu a{display:block;padding:11px 14px;border-radius:12px;font-weight:700;font-size:16.5px;text-decoration:none}
+.menu a:hover{background:var(--t2)}
+nav a[aria-current="true"],.menu a[aria-current="true"]{background:var(--t1)}
+@keyframes fumetto-entra{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .menu ul{animation:none}
+  .menu summary{transition:none}
+}
+
+/* ===== barra contestuale delle aree ======================================
+   Sotto il menù generale, una riga con le sezioni dell'area in cui ci si
+   trova (per ora gli esercizi). Il menù generale resta sempre lo stesso;
+   questa riga dice dove sei e porta alle altre sezioni in un clic. */
+.contesto{display:block;background:var(--fondo);border-top:2px solid var(--linea)}
+.contesto .wrap{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.contesto .wrap::-webkit-scrollbar{display:none}
+.contesto ul{gap:6px}
+.contesto a{
+  display:block;white-space:nowrap;text-decoration:none;
+  padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;
+  background:var(--t1);
+}
+.contesto a:hover{background:var(--t2)}
+.contesto a[aria-current]{background:var(--testo);color:var(--fondo)}
+@media (max-width:600px){
+  .contesto .wrap{padding-inline:20px;padding-block:6px}
+  .contesto a{font-size:13.5px;padding:5px 11px}
+}
+
+/* ===== stati: hover, focus, voce corrente ================================
+   Le schede intere sono cliccabili, quindi devono mostrare dove si trova
+   il fuoco anche quando a essere toccato è solo il collegamento dentro. */
+.porta:focus-visible,.strada:focus-visible,.contatto:focus-visible,
+.scheda:focus-within{outline:3px solid var(--acqua);outline-offset:4px}
+.porta:focus-visible .vai,.contatto:focus-visible .valore{text-decoration-color:var(--terracotta)}
+.menu summary:focus-visible{outline-offset:4px}
+.menu ul li+li{margin-top:2px}
