@@ -1,0 +1,48 @@
+/* Prova finale: componenti della simulazione, sui token di style.css. */
+/* --- prova finale --- */
+.prova{padding-block:24px 72px}
+.prova .barra-sessione{flex-wrap:wrap;gap:10px 14px}
+.prova .barra-sessione .contatore{margin-right:auto}
+.prova .barra-sessione .btn{padding:8px 18px;font-size:15px}
+.prova-timer{display:inline-flex;align-items:center;border-radius:999px;background:var(--t2);padding:8px 16px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prova-timer.urgente{background:var(--t3);color:var(--terracotta-scuro)}
+.prova-griglia{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.prova-griglia button{display:grid;place-items:center;height:32px;border:2px solid var(--linea);border-radius:10px;background:var(--fondo);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.prova-griglia button:hover{border-color:var(--testo)}
+.prova-griglia button.datta{background:var(--t2);border-color:var(--acqua)}
+.prova-griglia button.segnata{background:var(--t1);border-color:var(--senape)}
+.prova-griglia button[aria-current="true"]{outline:3px solid var(--testo);outline-offset:1px}
+.prova-legenda{display:grid;gap:6px;margin:14px 0 0;font-size:13px;font-weight:700;color:var(--tenue)}
+.prova-legenda span{display:flex;align-items:center;gap:8px}
+.prova-legenda i{width:12px;height:12px;border-radius:4px;background:var(--t2);border:2px solid var(--acqua)}
+.prova-legenda i.segnata{background:var(--t1);border-color:var(--senape)}
+.prova-metriche{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 0}
+@media (min-width:700px){.prova-metriche{grid-template-columns:repeat(3,1fr)}}
+.prova-metrica{border-radius:18px;background:var(--t1);padding:14px 16px}
+.prova-metrica:nth-child(2n){background:var(--t2)}
+.prova-metrica:nth-child(3n){background:var(--t3)}
+.prova-metrica b{display:block;font-family:var(--titoli);font-weight:500;font-size:26px;line-height:1.1}
+.prova-metrica span{font-size:14px;font-weight:700;color:var(--tenue)}
+.riepilogo h3{margin-top:28px}
+.prova-unita{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prova-unita li{border-radius:16px;background:var(--t2);padding:12px 14px}
+.prova-unita .riga{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:14px;font-weight:800}
+.prova-unita .riga span:last-child{white-space:nowrap}
+.prova-unita .barra{height:8px;border-radius:999px;background:color-mix(in srgb,var(--testo) 12%,transparent);margin-top:8px;overflow:hidden}
+.prova-unita .barra span{display:block;height:100%;border-radius:999px;background:var(--acqua)}
+.prova-filtro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:40px}
+.prova-titolo{font-size:clamp(28px,3.6vw,40px)}
+.prova-riga{border:2px solid var(--linea);border-radius:20px;padding:18px 20px;margin-top:10px;background:var(--fondo)}
+.prova-riga.errata{background:var(--t3);border-color:var(--terracotta)}
+.prova-riga .testata{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--occhiello)}
+.prova-riga p{margin:6px 0 0}
+.prova-riga .domanda-riga{font-weight:800;font-size:17px;line-height:1.45}
+.prova-riga .spiega{font-size:15px;color:var(--tenue)}
+@media (max-width:900px){
+  .prova .player-griglia{grid-template-columns:1fr}
+  .prova .sessione{display:block;position:static;order:2}
+  .prova-griglia{grid-template-columns:repeat(8,1fr)}
+}
+@media (max-width:600px){
+  .prova-griglia{grid-template-columns:repeat(7,1fr)}
+}
