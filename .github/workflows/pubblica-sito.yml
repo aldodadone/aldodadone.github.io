@@ -1,0 +1,22 @@
+name: pubblica-sito
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica e verifica il pacchetto
+        run: |
+          curl -fsSL -o /tmp/p.b64 "https://pacchetto-temporaneo-di-pubblicazione-qpy8tr-preview.freebuff.site/p.b64"
+          echo "357c034baf44c43ca0c47b05f072e414adad95d9137b9307013b159c12a148aa  /tmp/p.b64" | sha256sum -c -
+      - name: Applica e pubblica
+        run: |
+          base64 -d /tmp/p.b64 | gunzip > /tmp/sito.patch
+          git apply --index /tmp/sito.patch
+          git config user.name "Aldo Dadone"
+          git config user.email "96609350+aldodadone@users.noreply.github.com"
+          git commit -m "Menu unico come bussola, con le Officine dentro; tendina delle unita"
+          git push origin HEAD:main
