@@ -1,0 +1,39 @@
+name: Migliorie sito
+on:
+  push:
+    paths:
+      - .github/workflows/pubblica-2.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica, genera le immagini e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/migliorie.py
+          python3 -m http.server 8123 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          CHROME=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null; then CHROME="$c"; break; fi
+          done
+          if [ -z "$CHROME" ]; then echo "Chrome non trovato"; exit 1; fi
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=4000 --window-size=1200,630 --screenshot=/tmp/og.png http://127.0.0.1:8123/og.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=4000 --window-size=180,180 --screenshot=/tmp/icona.png http://127.0.0.1:8123/icona.html
+          pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          Image.open('/tmp/og.png').convert('RGB').save('img/og.jpg', quality=88, optimize=True, progressive=True)
+          Image.open('/tmp/icona.png').convert('RGB').save('img/icona-180.png', optimize=True)
+          PY
+          rm -f og.html icona.html strumenti/migliorie.py .github/workflows/pubblica-2.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Approfondisce il sito: pagina Chi sono, tema chiaro e scuro, dati leggeri, nuova immagine per i link"
+          git push origin HEAD:main
