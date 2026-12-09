@@ -445,7 +445,7 @@ main>section{position:relative;z-index:1}
 .strada .testo{margin:0;font-size:17px;line-height:1.6;max-width:34em}
 .strada:nth-child(1){--bottone-scheda:var(--terracotta-scuro);--bottone-testo:var(--crema)}
 .strada:nth-child(2){--bottone-scheda:var(--acqua-scuro);--bottone-testo:var(--crema)}
-.strada .btn{margin-top:auto;align-self:flex-start;padding:12px 22px;font-size:16px}
+.strada .btn{margin-top:auto;align-self:flex-start}
 .strada .btn-pieno{background:var(--bottone-scheda);color:var(--bottone-testo)}
 .strada:hover .btn-pieno,.strada:focus-visible .btn-pieno{filter:brightness(1.08)}
 @media (prefers-color-scheme:dark){
