@@ -8,14 +8,14 @@
       invio: "Invio…",
       attesa: "Invio in corso…",
       ok: "Grazie, il messaggio è partito. Ti rispondo presto.",
-      errore: "Qualcosa non ha funzionato. Scrivimi a EMAIL oppure riprova.",
+      errore: "Il messaggio non è partito. Scrivimi a <a href=\"mailto:EMAIL\">EMAIL</a> oppure riprova.",
       bottone: "Invia il messaggio"
     },
     en: {
       invio: "Sending…",
       attesa: "Sending…",
       ok: "Thank you, the message is on its way. I will reply soon.",
-      errore: "Something went wrong. Write to EMAIL or try again.",
+      errore: "The message did not go out. Write to <a href=\"mailto:EMAIL\">EMAIL</a> or try again.",
       bottone: "Send the message"
     }
   };
@@ -41,15 +41,21 @@
       stato.textContent = testo.attesa;
       if (bottone) bottone.textContent = testo.invio;
 
-      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(dati)
-      })
-        .then(function (risposta) {
+      var limite = new Promise(function (_, rifiuta) {
+        setTimeout(function () { rifiuta(new Error("tempo scaduto")); }, 12000);
+      });
+
+      Promise.race([
+        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(dati)
+        }).then(function (risposta) {
           if (!risposta.ok) throw new Error("stato " + risposta.status);
           return risposta.json();
-        })
+        }),
+        limite
+      ])
         .then(function (esito) {
           if (String(esito.success) !== "true") throw new Error("rifiutato");
           stato.classList.add("ok");
@@ -58,7 +64,7 @@
         })
         .catch(function () {
           stato.classList.add("errore");
-          stato.textContent = testo.errore.replace("EMAIL", email);
+          stato.innerHTML = testo.errore.replace("EMAIL", email);
         })
         .then(function () {
           modulo.removeAttribute("aria-busy");
