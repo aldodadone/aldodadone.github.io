@@ -1,0 +1,24 @@
+name: Modulo di contatto
+on:
+  push:
+    paths:
+      - .github/workflows/contatti.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/contatti.py
+          rm -f strumenti/contatti.py .github/workflows/contatti.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Modulo di contatto nelle pagine Scrivimi"
+          git push origin HEAD:main
