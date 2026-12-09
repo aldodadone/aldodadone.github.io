@@ -559,8 +559,6 @@ nav a[aria-current="true"],.menu a[aria-current="true"]{background:var(--t1)}
 
 /* modulo di contatto */
 .modulo{max-width:680px;margin-top:26px}
-.riga-modulo{display:grid;gap:18px}
-@media (min-width:720px){.riga-modulo{grid-template-columns:1fr 1fr}}
 .campo{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
 .campo label{font-weight:600;font-size:15px;letter-spacing:.01em}
 .campo input,.campo select,.campo textarea{
@@ -574,11 +572,7 @@ nav a[aria-current="true"],.menu a[aria-current="true"]{background:var(--t1)}
 .campo select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,var(--tenue) 50%),linear-gradient(135deg,var(--tenue) 50%,transparent 51%);background-size:7px 7px,7px 7px;background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%;background-repeat:no-repeat;padding-right:44px}
 .nota-modulo{font-size:14px;color:var(--tenue);margin:0 0 16px;max-width:52ch}
 .invio{margin:0}
-.esca{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .stato-modulo{margin:14px 0 0;font-weight:600;font-size:16px;min-height:1px}
-.stato-modulo.errore{color:#B0443B}
-:root[data-theme="dark"] .stato-modulo.errore{color:#E0B96B}
-.modulo[aria-busy="true"] button{opacity:.6;pointer-events:none}
 
 /* numeri e note della pagina Chi sono */
 .numeri{list-style:none;display:grid;gap:18px;padding:0;margin:28px 0 0}

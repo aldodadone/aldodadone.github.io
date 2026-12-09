@@ -9,8 +9,8 @@
       copia: "Copia il testo",
       copiato: "Testo copiato. Incollalo in una mail.",
       nonCopia: "Non riesco a copiare: seleziona il testo e copialo a mano.",
-      righe: function (nome, email, tipo, messaggio) {
-        return "Nome: " + nome + "\nEmail: " + email + "\nTipo di richiesta: " + tipo + "\n\n" + messaggio;
+      righe: function (nome, tipo, messaggio) {
+        return "Nome: " + nome + "\nTipo di richiesta: " + tipo + "\n\n" + messaggio;
       }
     },
     en: {
@@ -18,8 +18,8 @@
       copia: "Copy the text",
       copiato: "Text copied. Paste it into a mail.",
       nonCopia: "I cannot copy it: select the text and copy it by hand.",
-      righe: function (nome, email, tipo, messaggio) {
-        return "Name: " + nome + "\nEmail: " + email + "\nRequest: " + tipo + "\n\n" + messaggio;
+      righe: function (nome, tipo, messaggio) {
+        return "Name: " + nome + "\nRequest: " + tipo + "\n\n" + messaggio;
       }
     }
   };
@@ -38,10 +38,9 @@
     modulo.addEventListener("submit", function (evento) {
       evento.preventDefault();
       var nome = modulo.elements.nome.value.trim();
-      var email = modulo.elements.email.value.trim();
       var tipo = modulo.elements.tipo ? modulo.elements.tipo.value : "";
       var messaggio = modulo.elements.messaggio.value.trim();
-      var corpo = testo.righe(nome, email, tipo, messaggio);
+      var corpo = testo.righe(nome, tipo, messaggio);
       var oggetto = oggettoBase + (tipo ? " · " + tipo : "");
       var link = "mailto:" + destinatario
         + "?subject=" + encodeURIComponent(oggetto)
