@@ -1,0 +1,24 @@
+name: Modulo con la posta
+on:
+  push:
+    paths:
+      - .github/workflows/formmail.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/formmail.py
+          rm -f strumenti/formmail.py .github/workflows/formmail.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Modulo: nessun servizio esterno, il messaggio si apre nella posta"
+          git push origin HEAD:main
