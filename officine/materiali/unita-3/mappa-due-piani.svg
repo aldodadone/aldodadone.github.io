@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
-<rect width="297" height="210" fill="#FBF6EC"/>
-<text x="20.00" y="20.00" font-family="Helvetica, Arial, sans-serif" font-size="6.00" font-weight="700" fill="#1F1830" text-anchor="start">Ex mercato · via del Pigneto 12, Roma</text>
+<rect width="297" height="210" fill="#F7F6F3"/>
+<text x="20.00" y="20.00" font-family="Helvetica, Arial, sans-serif" font-size="6.00" font-weight="700" fill="#0C1420" text-anchor="start">Ex mercato · via del Pigneto 12, Roma</text>
 <text x="20.00" y="26.50" font-family="Helvetica, Arial, sans-serif" font-size="3.60" font-weight="400" fill="#6B6278" text-anchor="start">Mappa dei due piani · disegno schematico, non in scala · quote indicative in metri</text>
 <text x="20.00" y="36.00" font-family="Helvetica, Arial, sans-serif" font-size="4.20" font-weight="700" fill="#6B6278" text-anchor="start">PIANO TERRA</text>
 <rect x="20.00" y="40.00" width="120.00" height="95.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
 <rect x="20.00" y="104.00" width="120.00" height="10.00" fill="#EFE6D6" stroke="#8A7F92" stroke-width="0.45" stroke-dasharray="1.2 1"/>
 <text x="80.00" y="110.00" font-family="Helvetica, Arial, sans-serif" font-size="3.00" font-weight="400" fill="#6B6278" text-anchor="middle">corridoio</text>
 <rect x="20.00" y="40.00" width="34.00" height="64.00" fill="#FBF1DD" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="37.00" y="75.05" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Ingresso</text>
-<text x="37.00" y="79.30" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">e atrio</text>
+<text x="37.00" y="75.05" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Ingresso</text>
+<text x="37.00" y="79.30" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">e atrio</text>
 <rect x="54.00" y="40.00" width="52.00" height="64.00" fill="#E7F2F0" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="80.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Sala mostre A</text>
+<text x="80.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Sala mostre A</text>
 <rect x="106.00" y="40.00" width="34.00" height="30.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="123.00" y="55.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Bookshop</text>
+<text x="123.00" y="55.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Bookshop</text>
 <rect x="106.00" y="70.00" width="34.00" height="34.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="123.00" y="87.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Bar</text>
+<text x="123.00" y="87.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Bar</text>
 <rect x="20.00" y="114.00" width="30.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="35.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Servizi</text>
+<text x="35.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Servizi</text>
 <rect x="50.00" y="114.00" width="36.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="68.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Deposito</text>
+<text x="68.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Deposito</text>
 <rect x="86.00" y="114.00" width="54.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="113.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Scale e ascensore</text>
+<text x="113.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Scale e ascensore</text>
 <text x="160.00" y="36.00" font-family="Helvetica, Arial, sans-serif" font-size="4.20" font-weight="700" fill="#6B6278" text-anchor="start">PRIMO PIANO</text>
 <rect x="160.00" y="40.00" width="120.00" height="95.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
 <rect x="160.00" y="104.00" width="120.00" height="10.00" fill="#EFE6D6" stroke="#8A7F92" stroke-width="0.45" stroke-dasharray="1.2 1"/>
 <text x="220.00" y="110.00" font-family="Helvetica, Arial, sans-serif" font-size="3.00" font-weight="400" fill="#6B6278" text-anchor="middle">corridoio</text>
 <rect x="160.00" y="40.00" width="46.00" height="64.00" fill="#E7F2F0" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="183.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Sala mostre B</text>
+<text x="183.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Sala mostre B</text>
 <rect x="206.00" y="40.00" width="40.00" height="64.00" fill="#E7F2F0" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="226.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Sala mostre C</text>
+<text x="226.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Sala mostre C</text>
 <rect x="246.00" y="40.00" width="34.00" height="64.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="263.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Laboratorio</text>
+<text x="263.00" y="72.92" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Laboratorio</text>
 <rect x="160.00" y="114.00" width="30.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="175.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Servizi</text>
+<text x="175.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Servizi</text>
 <rect x="190.00" y="114.00" width="36.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="208.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Ufficio</text>
+<text x="208.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Ufficio</text>
 <rect x="226.00" y="114.00" width="30.00" height="21.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="241.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Scale e ascensore</text>
+<text x="241.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Scale e ascensore</text>
 <rect x="256.00" y="114.00" width="24.00" height="21.00" fill="#DDEBE4" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="268.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="middle">Terrazza</text>
-<text x="20.00" y="155.00" font-family="Helvetica, Arial, sans-serif" font-size="3.80" font-weight="700" fill="#1F1830" text-anchor="start">Legenda</text>
+<text x="268.00" y="125.42" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="middle">Terrazza</text>
+<text x="20.00" y="155.00" font-family="Helvetica, Arial, sans-serif" font-size="3.80" font-weight="700" fill="#0C1420" text-anchor="start">Legenda</text>
 <rect x="20.00" y="159.00" width="8.00" height="5.00" fill="#E7F2F0" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="31.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="start">sale mostra</text>
+<text x="31.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="start">sale mostra</text>
 <rect x="55.00" y="159.00" width="8.00" height="5.00" fill="#FBF1DD" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="66.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="start">ingresso e atrio</text>
+<text x="66.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="start">ingresso e atrio</text>
 <rect x="100.00" y="159.00" width="8.00" height="5.00" fill="#DDEBE4" stroke="#8A7F92" stroke-width="0.45"/>
-<text x="111.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="start">terrazza (primo piano)</text>
+<text x="111.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="start">terrazza (primo piano)</text>
 <rect x="160.00" y="159.00" width="8.00" height="5.00" fill="#FFFFFF" stroke="#8A7F92" stroke-width="0.45" stroke-dasharray="1.2 1"/>
-<text x="171.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#1F1830" text-anchor="start">corridoio e scale</text>
+<text x="171.00" y="163.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#0C1420" text-anchor="start">corridoio e scale</text>
 <text x="20.00" y="190.00" font-family="Helvetica, Arial, sans-serif" font-size="3.40" font-weight="400" fill="#6B6278" text-anchor="start">Servizi igienici su entrambi i piani. Ascensore accanto alle scale. Ingresso dal cortile, senza gradini.</text>
 </svg>

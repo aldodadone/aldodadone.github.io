@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500mm" height="700mm" viewBox="0 0 500 700">
-<rect width="500" height="700" fill="#1F1830"/>
-<rect x="0" y="674" width="500" height="26" fill="#B83F1C"/>
-<text x="45" y="55" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FBF6EC">FESTIVAL VOCI · QUARTA EDIZIONE</text>
-<text x="39" y="195" font-family="Helvetica, Arial, sans-serif" font-size="195" font-weight="700" letter-spacing="-6" fill="#F3B33D">VOCI</text>
-<text x="45" y="240" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#FBF6EC">Quattro incontri sul lavoro</text>
-<rect x="45" y="252" width="90" height="3" fill="#B83F1C"/>
-<text x="41" y="330" font-family="Helvetica, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="-2" fill="#F3B33D">4 — 7</text>
-<text x="45" y="355" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#FBF6EC">marzo 2026</text>
-<text x="45" y="400" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#FBF6EC">Biblioteca di quartiere</text>
-<text x="45" y="420" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#FBF6EC">via del Pigneto 12, Roma</text>
-<text x="45" y="447" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F3B33D">Ingresso libero · incontri alle 18.30</text>
-<rect x="0" y="605" width="500" height="40" fill="#F3B33D"/>
-<text x="45" y="628" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1F1830">QUATTRO SERE · 18.30 · BIBLIOTECA DI QUARTIERE</text>
-<text x="45" y="690" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FBF6EC">voci.festival.it</text>
+<rect width="500" height="700" fill="#0C1420"/>
+<rect x="0" y="674" width="500" height="26" fill="#7C5E22"/>
+<text x="45" y="55" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#F7F6F3">FESTIVAL VOCI · QUARTA EDIZIONE</text>
+<text x="39" y="195" font-family="Helvetica, Arial, sans-serif" font-size="195" font-weight="700" letter-spacing="-6" fill="#A9853F">VOCI</text>
+<text x="45" y="240" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F7F6F3">Quattro incontri sul lavoro</text>
+<rect x="45" y="252" width="90" height="3" fill="#7C5E22"/>
+<text x="41" y="330" font-family="Helvetica, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="-2" fill="#A9853F">4 — 7</text>
+<text x="45" y="355" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F7F6F3">marzo 2026</text>
+<text x="45" y="400" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#F7F6F3">Biblioteca di quartiere</text>
+<text x="45" y="420" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#F7F6F3">via del Pigneto 12, Roma</text>
+<text x="45" y="447" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#A9853F">Ingresso libero · incontri alle 18.30</text>
+<rect x="0" y="605" width="500" height="40" fill="#A9853F"/>
+<text x="45" y="628" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#0C1420">QUATTRO SERE · 18.30 · BIBLIOTECA DI QUARTIERE</text>
+<text x="45" y="690" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F7F6F3">voci.festival.it</text>
 </svg>
