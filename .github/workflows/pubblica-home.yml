@@ -1,0 +1,25 @@
+name: pubblica-home
+on: push
+permissions:
+  contents: write
+jobs:
+  applica:
+    if: ${{ !contains(github.event.head_commit.message, 'bottoni in palette') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Applica il patch
+        env:
+          B64: |
+            H4sICMzaGGsCA3AuZGlmZgC1Vt9z4jgMfuev0PCyZcApKbSwoct0H25u7mnvXu7lZh+EoySeJnbOdliuTP/3lROgQH/s9m6OYQZblj5Jn2SZVGUZCJErD3gpnbt0/p+SIl7B6nTfUzqlDeBMTuZxHEVZih/xYwzxeHwznfaEEOcIveFw+Azl7g7EdDoZzWEYfuIZsKRCpZeOpFdGb2vjVFgklkr0ak2LB9H6TuLHHkTOW0wRism2QpsrnYwXmdFeOPVAydVVvTlSioyUhaKyNAdlGMOZjifnzUtg8azeLEqlSRSk8sIncXSzqHAjvqnUF8lkStVjTxxw1qh2KMKbOsHGm0WNaap03griOcO16N86uPl4vPC08SIlaSy2OTecqA0+u5PDVpgsc+STKWOc2QhfKHmvybmkzWwfUVKYNdk2rtFelBnZOLFWTq1K6kI+R5OmNDZZo70QwpO1KI33OHjsDfcg2heCaS3Ti3iwFWLF54YjdLIgPj23ZHljzWDxpNgSvtOTlqpXwK9eBUf5d/NOXIhWXj8rD5Yq18JRmSVZSRvhPFq/L1oSM50QOuq4J24CxSeoolakzXaF8j63hiu2C+E09MHimNiTkI/T39XsAPta5Z78ZqpkspOVDT0VuuAijsbzgHlXUaoQLmpLGVnXVbYNp6IkRXs/2PaGAIk1xifa+Iu/UuR6+XD+qV8GvP7XAbyn7I401vRaUWrb5Lqtyr/x+oN++LFT/rZeTxwGHvpf/5ck3+Hsv+YG+1o/jafZzbjecIUBdv5om1uVsn1V81yl0A5NpV0SZ/Ywp1alkffJPPT9tJ2Sj730+IVo53BU+Krkwf602b0Ns6trvgWzKJpNbq7oenL6Nhypdw/DkSC8CtfjUTyFYfdzdxcCD5/bGmSJzn3qH4Z5f/k7X5K8VOB8k5L26vayXh4MisnyF0dWKo/eWAKjwwS9vWT5c9CWzv7y1zD9XARfsiwoR/BHgzo1sG6Milp0sbN0Neq9Mc/P/vJPVIBl+YFe8hm0l6Hfn9nyDYbDLf4plA7jEvcr3EN17dSHgi8605RlSrLZEb/95ZtsftlZwGe3xnMqmWp+G5yBVEFukTWxo1K8QuVvVY0WQQFPzRSrUJ4jW5BGw4nDEagS6r2XzNgqvPqGRdoxDeEIONRQCp58fAtIE3PDa2mqmnj7QKBJ8uhDqwgQLN+FPOh0KiXxWCeorcnJ+30ku7IO386CvazQcQLMFB5yCE6OkBu9BzfgGxOdUPhyp43AdJ02aglBH05DthynsT4zpWIulMaS3u6+z1JytqF16EDrO9ruLfOTfmNh9/+Md73vqhDSdzYKAAA=
+        run: |
+          set -e
+          printf '%s' "$B64" | base64 -d | gunzip > /tmp/p.diff
+          printf '%s  %s\n' "7880f25632f4e67da0b426202b7ad97d90252868d67ae1717733eb6758b82eb5" "/tmp/p.diff" | sha256sum -c -
+          git apply /tmp/p.diff
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git commit -am "Home: i due rimandi diventano bottoni in palette, testo Officine piu breve"
+          git push origin HEAD:main
