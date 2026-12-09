@@ -579,3 +579,13 @@ nav a[aria-current="true"],.menu a[aria-current="true"]{background:var(--t1)}
 .stato-modulo.errore{color:#B0443B}
 :root[data-theme="dark"] .stato-modulo.errore{color:#E0B96B}
 .modulo[aria-busy="true"] button{opacity:.6;pointer-events:none}
+
+/* numeri e note della pagina Chi sono */
+.numeri{list-style:none;display:grid;gap:18px;padding:0;margin:28px 0 0}
+@media (min-width:720px){.numeri{grid-template-columns:repeat(2,1fr)}}
+.numeri li{background:var(--t1);border-radius:14px;padding:20px 22px}
+.numeri b{display:block;font-family:var(--titoli);font-size:34px;line-height:1.1;color:var(--terracotta)}
+.numeri span{display:block;margin-top:6px;color:var(--tenue);font-size:15px}
+:root[data-theme="dark"] .numeri b{color:var(--senape)}
+.nota-cert{color:var(--tenue);font-size:15px;margin:16px 0 0;max-width:70ch}
+@media print{.numeri li{background:none;border:1px solid #999}}
