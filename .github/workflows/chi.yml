@@ -1,0 +1,24 @@
+name: Chi sono aggiornata
+on:
+  push:
+    paths:
+      - .github/workflows/chi.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/chi.py
+          rm -f strumenti/chi.py .github/workflows/chi.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Chi sono: profilo, numeri, nuove tappe e qualifiche"
+          git push origin HEAD:main
