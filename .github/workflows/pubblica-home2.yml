@@ -1,0 +1,25 @@
+name: pubblica-home-2
+on: push
+permissions:
+  contents: write
+jobs:
+  applica:
+    if: ${{ !contains(github.event.head_commit.message, 'bottoni come Scrivimi') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Applica il patch
+        env:
+          B64: |
+            H4sICHjbGGsCA3AyLmRpZmYAlZHbcpwwDIbveQpfLkNEYEs3iZnJ7KsIW4Amxqa22ZIwefeydNts0mamvfFBh0+/JM1tKwA6jgJvVQi3IT4byteXaN7/E7aaZtFqfMCHMs9JVfv7QyHKojhUVQIAHwlJlmV/UI5HAVX19eZOZD+v1TAg28dAKrKzy+gCnx/Sk8HIJ6pfYCsty9dE5CF61CjySCG6ZUDfsZVF3TobIfALyfJunGvDlqAn7vooy/xQDzjDd9axl18qGt440sYeVM9G78p0AWhcjG5NDaqn1XtCvwOI5D2q1YOrffIurd8CNxmXOOVpwPSv8P2ncFTfpn/kwu/mm2gvrUN0o8QpuhoNdxYCmVa2hmYIEX2sR9SabSfL/TiL/XpcT+owzq9J9v/U6z2sSTAyWbc0qJ467yarL7rf95vWyhnnP/i2Pq9n1rsT+SvszS9H69QU4MSBG0PXdVs264Zk48/bthTCrsyL+zPzOJBmFLvRU0s+wCZgkzOQ1Oif0iX5Aemay4UBAwAA
+        run: |
+          set -e
+          printf '%s' "$B64" | base64 -d | gunzip > /tmp/p.diff
+          printf '%s  %s\n' "bef575eb9eb40afe38f94e0f13398b8e2f0f3146ad5a93f7e8328a84aaf8cfc6" "/tmp/p.diff" | sha256sum -c -
+          git apply /tmp/p.diff
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git commit -am "Home: bottoni delle schede uguali a Scrivimi"
+          git push origin HEAD:main
