@@ -42,6 +42,27 @@ export function statoArgomento(progresso, materia, arg, esercizi) {
   };
 }
 
+// Come statoArgomento, ma conosce solo il numero di esercizi (indice).
+export function statoIndice(progresso, materia, arg, totale) {
+  const s = progresso?.[materia]?.[arg];
+  const esiti = s?.esiti ?? {};
+  let fatti = 0;
+  let corretti = 0;
+  for (const k of Object.keys(esiti)) {
+    if (Object.prototype.hasOwnProperty.call(esiti, k)) {
+      fatti++;
+      if (esiti[k]) corretti++;
+    }
+  }
+  return {
+    fatti,
+    corretti,
+    totale,
+    ultimo: s?.ultimo ?? null,
+    aggiornato: s?.aggiornato ?? 0
+  };
+}
+
 export function registraEsito(materia, arg, id, corretto) {
   const p = leggiProgresso();
   if (!p[materia]) p[materia] = {};

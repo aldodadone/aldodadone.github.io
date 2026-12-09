@@ -1140,3 +1140,14 @@ html[data-testo="massimo"] .o-let .o-mod__domanda p{font-size:21px}
 .o-unita-scelta__voce.is-scelta .o-unita-scelta__fatta{color:var(--notte)}
 @media (prefers-reduced-motion:reduce){.o-unita-scelta__lista{animation:none}}
 @media print{.o-unita-scelta{display:none!important}}
+
+/* pulsante del tema chiaro/scuro */
+
+.marchio{white-space:nowrap}
+.testata nav a{white-space:nowrap}
+
+/* pulsante del tema chiaro/scuro */
+.tema{width:38px;height:38px;flex:none;display:grid;place-items:center;border:2px solid var(--testo);border-radius:10px;background:none;color:inherit;padding:0;cursor:pointer}
+.tema svg{width:19px;height:19px;transition:transform .25s ease}
+.tema:hover{background:var(--t2)}
+.tema[aria-pressed="true"] svg{transform:rotate(-25deg)}

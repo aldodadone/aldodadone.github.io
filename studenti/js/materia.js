@@ -1,14 +1,16 @@
 // Pagina della materia: riempie progresso e stati, filtra per livello.
-import { leggiProgresso, statoArgomento } from './comune.js';
+// Legge solo l'indice: i dati completi si caricano nel player.
+import { leggiProgresso, statoIndice } from './comune.js';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 
 (async () => {
-  let dati;
+  let materia;
   try {
-    const risposta = await fetch(`../dati/${MATERIA}.json`);
-    if (!risposta.ok) throw new Error('dati non disponibili');
-    dati = await risposta.json();
+    const risposta = await fetch('../dati/indice.json');
+    if (!risposta.ok) throw new Error('indice non disponibile');
+    materia = (await risposta.json()).materie.find((m) => m.id === MATERIA);
+    if (!materia) throw new Error('materia non trovata');
   } catch (e) {
     const avviso = document.getElementById('avviso-dati');
     if (avviso) avviso.hidden = false;
@@ -18,17 +20,17 @@ const MATERIA = document.body.dataset.materia || 'matematica';
   // conteggi della materia, così non restano indietro quando la banca cresce
   const conteggi = document.querySelector('.dati-materia');
   if (conteggi) {
-    const totale = dati.argomenti.reduce((n, a) => n + a.esercizi.length, 0);
-    conteggi.textContent = `${totale} esercizi · ${dati.argomenti.length} argomenti`;
+    const totale = materia.argomenti.reduce((n, a) => n + a.n, 0);
+    conteggi.textContent = `${totale} esercizi · ${materia.argomenti.length} argomenti`;
   }
 
   const progresso = leggiProgresso();
 
   document.querySelectorAll('.argomento').forEach((riga) => {
     const id = riga.dataset.arg;
-    const arg = dati.argomenti.find((a) => a.id === id);
+    const arg = materia.argomenti.find((a) => a.id === id);
     if (!arg) return;
-    const s = statoArgomento(progresso, dati.materia.id, id, arg.esercizi);
+    const s = statoIndice(progresso, MATERIA, id, arg.n);
     const stato = riga.querySelector('.stato');
     const barra = riga.querySelector('.barra span');
 

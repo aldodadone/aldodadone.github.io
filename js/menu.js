@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var LARGO = 960;
+  var LARGO = 1065;
 
   function tutti() {
     return [].slice.call(document.querySelectorAll('details.menu'));

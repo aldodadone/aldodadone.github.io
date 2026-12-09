@@ -1,32 +1,20 @@
-// Pagina iniziale della sezione: conteggi, "riprendi" e ricerca fra gli argomenti.
-import { leggiProgresso, statoArgomento } from './comune.js';
+// Pagina iniziale della sezione: conteggi, «riprendi» e ricerca fra gli argomenti.
+// Legge solo l'indice, pochi KB: i dati completi servono solo nel player.
+import { leggiProgresso, statoIndice } from './comune.js';
 
-// Le materie già pubblicate. Per aggiungerne una basta una voce qui.
-const MATERIE = [
-  { id: 'matematica', cartella: 'matematica', dati: 'dati/matematica.json' },
-  { id: 'fisica', cartella: 'fisica', dati: 'dati/fisica.json' },
-  { id: 'chimica', cartella: 'chimica', dati: 'dati/chimica.json' },
-  { id: 'biologia', cartella: 'biologia', dati: 'dati/biologia.json' }
-];
-
-async function caricaMateria(voce) {
-  const risposta = await fetch(voce.dati);
-  if (!risposta.ok) throw new Error(voce.id);
-  return { ...voce, dati: await risposta.json() };
-}
+const INDICE = 'dati/indice.json';
 
 function vociRicerca(materie) {
   const voci = [];
   for (const m of materie) {
-    for (const a of m.dati.argomenti) {
-      const testi = a.esercizi.map((e) => e.domanda).join(' ');
+    for (const a of m.argomenti) {
       voci.push({
         id: a.id,
         nome: a.nome,
         livello: a.livello,
-        materia: m.dati.materia.nome,
+        materia: m.nome,
         cartella: m.cartella,
-        cerca: `${m.dati.materia.nome} ${a.nome} ${a.descr} ${testi}`.toLowerCase()
+        cerca: `${m.nome} ${a.nome} ${a.descr}`.toLowerCase()
       });
     }
   }
@@ -68,14 +56,15 @@ function mostraSuggerimenti(box, voci, query) {
 (async () => {
   const cerca = document.getElementById('cerca');
   const box = document.getElementById('suggerimenti');
-  const riprendiBlocco = document.getElementById('blocco-riprendi');
 
-  const esiti = await Promise.allSettled(MATERIE.map(caricaMateria));
-  const materie = esiti.filter((r) => r.status === 'fulfilled').map((r) => r.value);
-
-  if (!materie.length) {
+  let materie = [];
+  try {
+    const risposta = await fetch(INDICE);
+    if (!risposta.ok) throw new Error('indice non disponibile');
+    materie = (await risposta.json()).materie;
+  } catch (e) {
     if (box) {
-      box.innerHTML = '<li><p class="vuoto">Gli esercizi non si caricano. Ricarica la pagina o apri il file da un server locale.</p></li>';
+      box.innerHTML = '<li><p class="vuoto">Gli esercizi non si caricano. Ricarica la pagina o apri il sito da un server.</p></li>';
       box.hidden = false;
     }
     return;
@@ -83,9 +72,9 @@ function mostraSuggerimenti(box, voci, query) {
 
   // conteggi sulle schede delle materie
   for (const m of materie) {
-    const totale = m.dati.argomenti.reduce((n, a) => n + a.esercizi.length, 0);
+    const totale = m.argomenti.reduce((n, a) => n + a.n, 0);
     document.querySelectorAll(`[data-conta="${m.id}"]`).forEach((el) => {
-      el.textContent = `${totale} esercizi · ${m.dati.argomenti.length} argomenti`;
+      el.textContent = `${totale} esercizi · ${m.argomenti.length} argomenti`;
     });
   }
 
@@ -93,8 +82,8 @@ function mostraSuggerimenti(box, voci, query) {
   const progresso = leggiProgresso();
   let ultimo = null;
   for (const m of materie) {
-    for (const a of m.dati.argomenti) {
-      const s = statoArgomento(progresso, m.dati.materia.id, a.id, a.esercizi);
+    for (const a of m.argomenti) {
+      const s = statoIndice(progresso, m.id, a.id, a.n);
       if (s.fatti > 0 && s.fatti < s.totale) {
         if (!ultimo || s.aggiornato > ultimo.stato.aggiornato) {
           ultimo = { arg: a, stato: s, materia: m };
@@ -102,11 +91,12 @@ function mostraSuggerimenti(box, voci, query) {
       }
     }
   }
+  const riprendiBlocco = document.getElementById('blocco-riprendi');
   if (ultimo && riprendiBlocco) {
     document.getElementById('riprendi').href =
       `${ultimo.materia.cartella}/allenamento.html?a=${encodeURIComponent(ultimo.arg.id)}`;
     document.getElementById('riprendi-titolo').textContent =
-      `${ultimo.materia.dati.materia.nome} · ${ultimo.arg.nome}`;
+      `${ultimo.materia.nome} · ${ultimo.arg.nome}`;
     document.getElementById('riprendi-stato').textContent =
       `${ultimo.stato.fatti} di ${ultimo.stato.totale} esercizi fatti · ${ultimo.stato.corretti} corretti`;
     riprendiBlocco.hidden = false;

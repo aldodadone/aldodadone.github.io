@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Esercizi · Aldo Dadone</title>
-<meta name="description" content="Esercizi di matematica, fisica, chimica, biologia, inglese, psicologia, diritto ed economia per studenti delle superiori e dell'università. Gratis, senza account, con il progresso salvato sul dispositivo.">
+<meta name="description" content="Esercizi di matematica, fisica, chimica e biologia per studenti delle superiori e dell'università. Gratis, senza account, con il progresso salvato sul dispositivo.">
 <meta property="og:title" content="Esercizi · Aldo Dadone">
 <meta property="og:description" content="Un esercizio alla volta, con la spiegazione dell'errore. Gratis e senza account.">
 <meta property="og:type" content="website">
@@ -13,6 +13,11 @@
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/studenti.css">
+<link rel="canonical" href="https://aldodadone.github.io/studenti/">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -23,6 +28,7 @@
       Aldo Dadone
     </a>
     <nav aria-label="Pagine"><ul><li><a href="../formazione.html">Formazione</a></li><li><a href="../grafica.html">Grafica</a></li><li><a href="../progetti.html">Progetti</a></li><li><a href="../consulenza.html">Consulenza</a></li><li><a href="../studenti/index.html" aria-current="page">Studenti</a></li><li><a href="../officine/index.html">Officine</a></li><li><a href="../contatti.html">Contatti</a></li></ul></nav>
+    <button class="tema" type="button" aria-label="Tema scuro" aria-pressed="false" title="Passa al tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button>
     <details class="menu"><summary>Menu</summary><ul><li><a href="../formazione.html">Formazione</a></li><li><a href="../grafica.html">Grafica</a></li><li><a href="../progetti.html">Progetti</a></li><li><a href="../consulenza.html">Consulenza</a></li><li><a href="../studenti/index.html" aria-current="page">Studenti</a></li><li><a href="../officine/index.html">Officine Asva</a></li><li><a href="../contatti.html">Contatti</a></li><li><a href="../en/index.html" lang="en" hreflang="en">English</a></li></ul></details>
   </div>
 <nav class="contesto" aria-label="Sezioni degli esercizi"><div class="wrap"><ul><li><a href="index.html" aria-current="page">Esercizi</a></li><li><a href="matematica/index.html">Matematica</a></li><li><a href="fisica/index.html">Fisica</a></li><li><a href="chimica/index.html">Chimica</a></li><li><a href="biologia/index.html">Biologia</a></li><li><a href="simulazione/index.html">Simulazione</a></li></ul></div></nav>
@@ -106,9 +112,11 @@
   <div class="wrap">
     <span>© 2026 Aldo Dadone</span>
     <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+    <span><a href="../chi-sono.html">Chi sono</a></span>
   </div>
 </footer>
 <script type="module" src="js/hub.js"></script>
 <script src="../js/menu.js" defer></script>
+<script src="../js/tema.js" defer></script>
 </body>
 </html>
