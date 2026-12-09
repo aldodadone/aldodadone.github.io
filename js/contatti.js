@@ -1,75 +1,80 @@
-/* invio del modulo di contatto senza uscire dalla pagina */
+/* il modulo prepara il messaggio e apre il programma di posta del visitatore */
 (function () {
   var moduli = document.querySelectorAll(".modulo");
   if (!moduli.length) return;
 
   var testi = {
     it: {
-      invio: "Invio…",
-      attesa: "Invio in corso…",
-      ok: "Grazie, il messaggio è partito. Ti rispondo presto.",
-      errore: "Il messaggio non è partito. Scrivimi a <a href=\"mailto:EMAIL\">EMAIL</a> oppure riprova.",
-      bottone: "Invia il messaggio"
+      apre: "Ho aperto il tuo programma di posta con il messaggio già scritto. Premi invio nella mail.",
+      copia: "Copia il testo",
+      copiato: "Testo copiato. Incollalo in una mail.",
+      nonCopia: "Non riesco a copiare: seleziona il testo e copialo a mano.",
+      righe: function (nome, email, tipo, messaggio) {
+        return "Nome: " + nome + "\nEmail: " + email + "\nTipo di richiesta: " + tipo + "\n\n" + messaggio;
+      }
     },
     en: {
-      invio: "Sending…",
-      attesa: "Sending…",
-      ok: "Thank you, the message is on its way. I will reply soon.",
-      errore: "The message did not go out. Write to <a href=\"mailto:EMAIL\">EMAIL</a> or try again.",
-      bottone: "Send the message"
+      apre: "I opened your mail program with the message ready. Press send in the mail.",
+      copia: "Copy the text",
+      copiato: "Text copied. Paste it into a mail.",
+      nonCopia: "I cannot copy it: select the text and copy it by hand.",
+      righe: function (nome, email, tipo, messaggio) {
+        return "Name: " + nome + "\nEmail: " + email + "\nRequest: " + tipo + "\n\n" + messaggio;
+      }
     }
   };
 
   Array.prototype.forEach.call(moduli, function (modulo) {
     var lingua = modulo.dataset.lingua === "en" ? "en" : "it";
     var testo = testi[lingua];
-    var email = modulo.dataset.email;
-    var bottone = modulo.querySelector("button[type=submit]");
+    var destinatario = modulo.dataset.email;
+    var oggettoBase = modulo.dataset.oggetto || "Messaggio dal sito";
     var stato = modulo.querySelector(".stato-modulo");
+    var ripiego = modulo.querySelector(".ripiego");
+    var copia = modulo.querySelector(".copia");
+    var statoCopia = modulo.querySelector(".stato-copia");
+    var bottoneCopia = modulo.querySelector("[data-copia]");
 
     modulo.addEventListener("submit", function (evento) {
       evento.preventDefault();
-      if (stato.classList.contains("ok")) return;
-      var dati = {};
-      Array.prototype.forEach.call(modulo.elements, function (campo) {
-        if (campo.name) dati[campo.name] = campo.value;
-      });
-      if (dati._honey) return;
+      var nome = modulo.elements.nome.value.trim();
+      var email = modulo.elements.email.value.trim();
+      var tipo = modulo.elements.tipo ? modulo.elements.tipo.value : "";
+      var messaggio = modulo.elements.messaggio.value.trim();
+      var corpo = testo.righe(nome, email, tipo, messaggio);
+      var oggetto = oggettoBase + (tipo ? " · " + tipo : "");
+      var link = "mailto:" + destinatario
+        + "?subject=" + encodeURIComponent(oggetto)
+        + "&body=" + encodeURIComponent(corpo);
 
-      modulo.setAttribute("aria-busy", "true");
-      stato.classList.remove("errore", "ok");
-      stato.textContent = testo.attesa;
-      if (bottone) bottone.textContent = testo.invio;
-
-      var limite = new Promise(function (_, rifiuta) {
-        setTimeout(function () { rifiuta(new Error("tempo scaduto")); }, 12000);
-      });
-
-      Promise.race([
-        fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(dati)
-        }).then(function (risposta) {
-          if (!risposta.ok) throw new Error("stato " + risposta.status);
-          return risposta.json();
-        }),
-        limite
-      ])
-        .then(function (esito) {
-          if (String(esito.success) !== "true") throw new Error("rifiutato");
-          stato.classList.add("ok");
-          stato.textContent = testo.ok;
-          modulo.reset();
-        })
-        .catch(function () {
-          stato.classList.add("errore");
-          stato.innerHTML = testo.errore.replace("EMAIL", email);
-        })
-        .then(function () {
-          modulo.removeAttribute("aria-busy");
-          if (bottone) bottone.textContent = testo.bottone;
-        });
+      stato.textContent = testo.apre;
+      if (ripiego) ripiego.hidden = false;
+      if (copia) copia.value = corpo;
+      if (statoCopia) statoCopia.textContent = "";
+      window.location.href = link;
     });
+
+    if (bottoneCopia && copia) {
+      bottoneCopia.addEventListener("click", function () {
+        copia.select();
+        var fatto = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(copia.value).then(function () {
+            statoCopia.textContent = testo.copiato;
+          }).catch(function () {
+            statoCopia.textContent = testo.nonCopia;
+          });
+          fatto = true;
+        }
+        if (!fatto) {
+          try {
+            document.execCommand("copy");
+            statoCopia.textContent = testo.copiato;
+          } catch (errore) {
+            statoCopia.textContent = testo.nonCopia;
+          }
+        }
+      });
+    }
   });
 })();
