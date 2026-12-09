@@ -1,0 +1,18 @@
+name: fix contatti
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Applica e pubblica
+        run: |
+          python3 strumenti/fix-contatti.py
+          rm -f strumenti/fix-contatti.py .github/workflows/fix-contatti.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Modulo contatti: tolto il campo email, ripulito il CSS"
+          git push
