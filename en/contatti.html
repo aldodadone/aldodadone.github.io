@@ -52,6 +52,43 @@
     </div>
   </section>
 
+  <section class="wrap blocco" aria-labelledby="t-form">
+    <h2 id="t-form">Write to me here</h2>
+    <p class="intro">Four lines are enough. If you prefer, send a normal email: the address is above.</p>
+    <form class="modulo" action="https://formsubmit.co/aldodadone@ik.me" method="post" data-email="aldodadone@ik.me" data-lingua="en">
+      <div class="riga-modulo">
+        <div class="campo">
+          <label for="nome">Full name</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="tipo">What do you need</label>
+        <select id="tipo" name="tipo">
+          <option>A course</option>
+          <option>A consultation</option>
+          <option>A design job</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="messaggio">Message</label>
+        <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
+      </div>
+      <input class="esca" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="Message from the website">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <p class="nota-modulo">I use your data only to reply. I do not share it.</p>
+      <p class="invio"><button class="btn btn-pieno" type="submit">Send the message</button></p>
+      <p class="stato-modulo" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section class="wrap blocco" aria-labelledby="t-aiuto">
     <h2 id="t-aiuto">To help me reply</h2>
     <p class="intro">In your first email, it helps to know:</p>
@@ -82,5 +119,6 @@
 </footer>
 <script src="../js/menu.js" defer></script>
 <script src="../js/tema.js" defer></script>
+<script src="../js/contatti.js" defer></script>
 </body>
 </html>
