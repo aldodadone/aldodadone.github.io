@@ -1,0 +1,24 @@
+name: Materiali didattici
+on:
+  push:
+    paths:
+      - .github/workflows/progetti.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/progetti.py
+          rm -f strumenti/progetti.py .github/workflows/progetti.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Progetti: due materiali didattici"
+          git push origin HEAD:main
