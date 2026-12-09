@@ -54,8 +54,8 @@
 
   <section class="wrap blocco" aria-labelledby="t-form">
     <h2 id="t-form">Scrivimi qui</h2>
-    <p class="intro">Quattro righe bastano. Se preferisci, scrivi una mail normale: l'indirizzo è qui sopra.</p>
-    <form class="modulo" action="https://formsubmit.co/aldodadone@ik.me" method="post" data-email="aldodadone@ik.me" data-lingua="it">
+    <p class="intro">Scrivi quattro righe. Poi il pulsante apre il tuo programma di posta con il messaggio già pronto: controlli e premi invio.</p>
+    <form class="modulo" action="mailto:aldodadone@ik.me" method="post" enctype="text/plain" data-email="aldodadone@ik.me" data-lingua="it" data-oggetto="Messaggio dal sito">
       <div class="riga-modulo">
         <div class="campo">
           <label for="nome">Nome e cognome</label>
@@ -79,13 +79,15 @@
         <label for="messaggio">Messaggio</label>
         <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
       </div>
-      <input class="esca" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" value="Messaggio dal sito">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
       <p class="nota-modulo">Uso i tuoi dati solo per risponderti. Non li passo a nessuno.</p>
-      <p class="invio"><button class="btn btn-pieno" type="submit">Invia il messaggio</button></p>
+      <p class="invio"><button class="btn btn-pieno" type="submit">Apri la mail con il messaggio</button></p>
       <p class="stato-modulo" role="status" aria-live="polite"></p>
+      <div class="ripiego" hidden>
+        <p class="nota-modulo">Il programma di posta non si è aperto? Copia il testo qui sotto e invialo a <a href="mailto:aldodadone@ik.me">aldodadone@ik.me</a>.</p>
+        <textarea class="copia" rows="9" readonly aria-label="Testo del messaggio"></textarea>
+        <p class="invio"><button class="btn btn-vuoto" type="button" data-copia>Copia il testo</button></p>
+        <p class="stato-copia" role="status" aria-live="polite"></p>
+      </div>
     </form>
   </section>
 

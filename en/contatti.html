@@ -54,8 +54,8 @@
 
   <section class="wrap blocco" aria-labelledby="t-form">
     <h2 id="t-form">Write to me here</h2>
-    <p class="intro">Four lines are enough. If you prefer, send a normal email: the address is above.</p>
-    <form class="modulo" action="https://formsubmit.co/aldodadone@ik.me" method="post" data-email="aldodadone@ik.me" data-lingua="en">
+    <p class="intro">Write four lines. Then the button opens your mail program with the message ready: check it and press send.</p>
+    <form class="modulo" action="mailto:aldodadone@ik.me" method="post" enctype="text/plain" data-email="aldodadone@ik.me" data-lingua="en" data-oggetto="Message from the website">
       <div class="riga-modulo">
         <div class="campo">
           <label for="nome">Full name</label>
@@ -79,13 +79,15 @@
         <label for="messaggio">Message</label>
         <textarea id="messaggio" name="messaggio" rows="6" required></textarea>
       </div>
-      <input class="esca" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="_subject" value="Message from the website">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
       <p class="nota-modulo">I use your data only to reply. I do not share it.</p>
-      <p class="invio"><button class="btn btn-pieno" type="submit">Send the message</button></p>
+      <p class="invio"><button class="btn btn-pieno" type="submit">Open the mail with the message</button></p>
       <p class="stato-modulo" role="status" aria-live="polite"></p>
+      <div class="ripiego" hidden>
+        <p class="nota-modulo">The mail program did not open? Copy the text below and send it to <a href="mailto:aldodadone@ik.me">aldodadone@ik.me</a>.</p>
+        <textarea class="copia" rows="9" readonly aria-label="Message text"></textarea>
+        <p class="invio"><button class="btn btn-vuoto" type="button" data-copia>Copy the text</button></p>
+        <p class="stato-copia" role="status" aria-live="polite"></p>
+      </div>
     </form>
   </section>
 

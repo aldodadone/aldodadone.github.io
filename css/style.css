@@ -589,3 +589,8 @@ nav a[aria-current="true"],.menu a[aria-current="true"]{background:var(--t1)}
 :root[data-theme="dark"] .numeri b{color:var(--senape)}
 .nota-cert{color:var(--tenue);font-size:15px;margin:16px 0 0;max-width:70ch}
 @media print{.numeri li{background:none;border:1px solid #999}}
+
+/* modulo: testo pronto da copiare */
+.ripiego{margin-top:20px}
+.copia{font:inherit;font-size:15px;line-height:1.5;color:var(--testo);background:var(--t1);border:2px solid var(--linea);border-radius:10px;padding:12px 14px;width:100%;min-height:180px;resize:vertical}
+.stato-copia{margin:10px 0 0;font-size:14px;color:var(--tenue)}
