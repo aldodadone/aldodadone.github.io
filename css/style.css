@@ -835,3 +835,4 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 .corso dd{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:var(--tenue)}
 @media (max-width:960px){.corsi{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.corsi{grid-template-columns:1fr;gap:10px}.corso{border-radius:18px;padding:18px}}
+.servizio .ruolo{font-size:14.5px;line-height:1.5;color:var(--tenue);margin-top:-4px}
