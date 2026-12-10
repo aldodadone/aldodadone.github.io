@@ -591,10 +591,30 @@ main>section{position:relative;z-index:1}
    Finita l'entrata, lo sfondo illustrato continua a muoversi piano: così
    la pagina non resta ferma. Con «riduci le animazioni» si ferma tutto. */
 @keyframes respira-ora{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+/* il ritratto non si muove: si muove quello che gli sta attorno */
+@keyframes gira-piano{to{transform:rotate(360deg)}}
+@keyframes punto-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes vola{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes appare-aereo{to{opacity:1}}
+.gira-piano{transform-box:view-box;transform-origin:1010px 240px}
+.aereo-fermo{display:block}
+.sfondo-wrap.fermo .punto circle{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
-  .sfondo-wrap{animation:respira-ora 18s ease-in-out infinite}
-  .ritratto .medaglione,.invito .medaglione{animation:respira-ora 22s ease-in-out infinite}
-  .contatti .cerchi,.invito .cerchi{animation:respira-ora 26s ease-in-out infinite}
+  .sfondo-wrap{animation:respira-ora 18s ease-in-out 2.4s infinite}
+  .sfondo-wrap.fermo{animation:none}
+  .contatti .cerchi,.invito .cerchi{animation:respira-ora 26s ease-in-out 2.4s infinite}
+  /* formazione: le frecce girano piano, dopo che il giro si è disegnato */
+  .gira-piano{animation:gira-piano 90s linear 3s infinite}
+  /* progetti: la mappa sta ferma, pulsano solo i punti colorati */
+  .sfondo-wrap.fermo .punto circle{animation:punto-pulsa 9s ease-in-out infinite}
+  .sfondo-wrap.fermo .punto-b circle{animation-delay:1.5s}
+  .sfondo-wrap.fermo .punto-c circle{animation-delay:3s}
+  /* contatti: l'aereo resta a mezz'aria e fluttua */
+  .aereo-fermo{opacity:0;animation:appare-aereo .01s linear 1.6s both,vola 8s ease-in-out 1.7s infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  .aereo-fermo{opacity:1;animation:none}
+  .gira-piano,.sfondo-wrap.fermo .punto circle{animation:none}
 }
 /* un'illustrazione piccola per le pagine che non ne avevano una */
 .sfondo-wrap.ornamento{left:auto;right:0;width:min(620px,64%);opacity:.55}
