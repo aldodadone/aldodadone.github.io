@@ -882,3 +882,25 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 .per-chi{padding-bottom:112px!important}
 @media (max-width:600px){.per-chi{padding-bottom:80px!important}}
 .per-chi{padding-top:72px!important}@media (max-width:600px){.per-chi{padding-top:48px!important}}
+
+/* Loghi delle realtà con cui lavoro: riga ferma, tessere chiare */
+.per-chi .loghi-titolo{margin:44px 0 14px;font-size:14px;font-weight:600;color:var(--tenue)}
+.loghi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.loghi li{height:88px;border-radius:18px;background:#FFFFFF;border:1px solid var(--linea);display:flex;align-items:center;justify-content:center;padding:14px 18px;box-sizing:border-box}
+.loghi img{display:block;max-width:100%;max-height:40px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.72;transition:filter .25s ease,opacity .25s ease}
+.loghi li:hover img{filter:none;opacity:1}
+:root[data-theme="dark"] .loghi li{background:#F1F0EC;border-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .loghi li{background:#F1F0EC;border-color:transparent}}
+@media (max-width:1000px){.loghi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.per-chi .loghi-titolo{margin-top:32px}.loghi{gap:8px}.loghi li{height:68px;border-radius:14px;padding:10px 12px}.loghi img{max-height:30px}}
+@media (hover:none){.loghi img{filter:none;opacity:1}}
+/* equilibrio ottico tra i loghi */
+.loghi li:nth-child(1) img{max-height:34px}
+.loghi li:nth-child(2) img{max-height:50px}
+.loghi li:nth-child(3) img{max-height:42px}
+.loghi li:nth-child(4) img{max-height:30px}
+.loghi li:nth-child(5) img{max-height:34px}
+.loghi li:nth-child(6) img{max-height:26px}
+@media (max-width:600px){
+.loghi li:nth-child(1) img{max-height:26px}.loghi li:nth-child(2) img{max-height:38px}.loghi li:nth-child(3) img{max-height:32px}
+.loghi li:nth-child(4) img{max-height:22px}.loghi li:nth-child(5) img{max-height:26px}.loghi li:nth-child(6) img{max-height:20px}}
