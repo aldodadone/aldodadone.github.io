@@ -1260,3 +1260,43 @@ html[data-testo="massimo"] .o-let .o-mod__domanda p{font-size:21px}
 
 /* illustrazioni ferme: le corone non respirano e il marchio non gira */
 .o-hero__disegno span,.o-hero__disegno span:nth-child(2),.o-hero__disegno span:nth-child(3),.o-marchio svg{animation:none!important}
+
+/* ===== allineamento con il resto del sito ================================
+   Stesse forme (pillole tonde, angoli morbidi ma contenuti), stessa scala di
+   testi, pulsanti e spazi. Niente archi decorativi sopra il testo. */
+:root{--r-pill:999px;--r-s:12px;--r-m:16px;--r-l:20px;--r-xl:22px;--r-xxl:24px}
+.o-hero__disegno{display:none!important}
+.o-hero{background-image:none;padding:32px 36px 34px}
+.o-marchio{border-radius:50%}
+.o-lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6}
+/* un solo stile di occhiello: anche la riga del logotipo */
+.o-logotipo__riga{font:800 13px/1.4 var(--testi);letter-spacing:.14em;margin-bottom:6px;padding-right:0}
+/* riquadri delle icone e dei numeri: cerchi, come nel resto del sito */
+.o-card__num,.o-chiusura__icona,.o-nota__icona,.o-tappa__num,.o-unita__num{border-radius:50%}
+.o-chiusura__icona{width:48px;height:48px}
+.o-livello{border-radius:999px}
+/* pulsanti: una sola misura, più una piccola */
+.o-btn,.o-btn--grande{padding:12px 24px;font-size:16px;font-weight:700;line-height:1.25}
+.o-btn--piccolo{padding:8px 16px;font-size:14.5px}
+.o-fatto{min-height:34px;padding:5px 14px;font-size:14px}
+@media (max-width:680px){
+  :root{--r-l:18px;--r-xl:18px;--r-xxl:20px}
+  .o-hero{padding:22px 20px;margin:10px 0 14px}
+  .o-hero__testo{gap:14px}
+  .o-hero--pagina .o-hero__testo h1{font-size:clamp(30px,8.5vw,38px)}
+  .o-logotipo--grande{--unita:14px}
+  .o-lead{font-size:16.5px}
+  .o-card,.o-chiusura{padding:20px}
+  .o-card__tit{font-size:19px}
+  .o-card__testo{font-size:15.5px}
+  .o-btn,.o-btn--grande{width:100%;justify-content:center;padding:12px 20px;font-size:16px}
+  .o-blocco{padding-block:48px}
+  .o-chiusura{gap:14px}
+  .o-chiusura__icona{width:40px;height:40px}
+  .o-chiusura__icona svg{width:20px;height:20px}
+  .o-marchio,.o-brand,.o-nav a{height:38px}
+  .o-marchio{width:38px}
+}
+/* occhielli: lo stesso senape in tutte le schede */
+.o-chiusura .o-occhiello,.o-card .o-occhiello{color:var(--occhiello)}
+:root{--larghezza:1180px}
