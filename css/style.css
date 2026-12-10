@@ -772,3 +772,27 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
   .storie-freccia:disabled{opacity:0;pointer-events:none}
   .storie-freccia:focus-visible{outline:3px solid var(--acqua);outline-offset:2px}
 }
+
+/* ===== temi d'aula: fisarmonica compatta sul telefono (js/temi.js) ===== */
+.tema-apri{all:unset;display:flex;align-items:center;gap:10px;width:100%;cursor:default}
+.tema-apri svg{display:none}
+.tema-apri:focus-visible{outline:3px solid var(--acqua);outline-offset:4px;border-radius:8px}
+@media (max-width:600px){
+  .temi-attivi .schede-temi{gap:0;border-top:1.5px solid var(--linea)}
+  .temi-attivi .schede-temi li{background:none!important;border-radius:0;padding:0;border-bottom:1.5px solid var(--linea)}
+  .temi-attivi .schede-temi h3{margin:0;font-size:17px}
+  .temi-attivi .schede-temi h3::before{display:none}
+  .temi-attivi .tema-apri{cursor:pointer;padding:15px 2px}
+  .temi-attivi .tema-apri span{flex:1;display:flex;align-items:center;gap:12px}
+  .temi-attivi .tema-apri span::before{content:"";width:11px;height:11px;flex:none;border-radius:50%;background:var(--senape)}
+  .temi-attivi .schede-temi li:nth-child(3n+2) .tema-apri span::before{background:var(--acqua)}
+  .temi-attivi .schede-temi li:nth-child(3n) .tema-apri span::before{background:var(--terracotta)}
+  .temi-attivi .tema-apri svg{display:block;width:20px;height:20px;flex:none;color:var(--tenue);transition:transform .3s ease}
+  .temi-attivi .aperto .tema-apri svg{transform:rotate(180deg)}
+  .temi-attivi .tema-corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .temi-attivi .tema-corpo>div{overflow:hidden}
+  .temi-attivi .aperto .tema-corpo{grid-template-rows:1fr}
+  .temi-attivi .tema-corpo p{padding:0 2px 16px 25px;font-size:15.5px;color:var(--tenue)}
+}
+@media (min-width:601px){.tema-apri span{display:contents}}
+@media (prefers-reduced-motion:reduce){.temi-attivi .tema-corpo,.temi-attivi .tema-apri svg{transition:none}}
