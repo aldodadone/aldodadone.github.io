@@ -93,3 +93,22 @@ input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
   .sito-piede .dentro{padding-inline:20px}
 }
 @media (prefers-reduced-motion:reduce){.sito-menu summary{transition:none}}
+
+/* stesso stile leggero del sito: pillola, nessuna ombra netta */
+.sito-menu summary{border:2px solid var(--sito-testo);border-radius:999px;box-shadow:none;padding:8px 20px;transition:background-color .2s ease,color .2s ease}
+.sito-menu[open] summary{transform:none;box-shadow:none;background:var(--sito-testo);color:var(--sito-superficie)}
+.sito-menu .menu-pannello{border:1.5px solid var(--sito-linea);border-radius:22px;box-shadow:0 18px 40px -18px rgba(18,26,38,.35)}
+.sito-menu .menu-pannello::before{display:none}
+.sito-menu .menu-pannello a{border-radius:999px}
+
+/* ===== alleggerimento ====================================================
+   Niente vetro sfocato, niente sfondo topografico a tutto schermo, niente
+   parallasse e niente animazioni decorative infinite: pesano sui telefoni.
+   Restano solo i segnali che servono (audio in riproduzione, registrazione). */
+.glass,.chip,.ib,.foot,.trbar>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.glass,.chip,.ib,.trbar>div{background:var(--frost)!important}
+.foot{background:var(--snow)!important}
+#topo{display:none!important}
+.lay{transform:none!important}
+.aur,.aur.b,.glint,.sven.idle,.rain,.tl .run{animation:none!important}
+.top .guide,.top .brand,.ib{border-radius:999px!important}

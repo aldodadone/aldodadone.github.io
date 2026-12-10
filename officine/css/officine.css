@@ -117,14 +117,12 @@ p:last-child{margin-bottom:0}
 .o-testata{
   position:sticky;top:0;z-index:20;padding:10px 0 14px;
   background:linear-gradient(color-mix(in srgb,var(--fondo) 94%,transparent) 68%,transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
 }
 .o-testata__dentro{display:flex;align-items:center;gap:10px}
 /* pillole tonde di vetro: stessa misura e stesso materiale del corso di italiano */
 .o-marchio,.o-brand,.o-sito,.o-nav a{
   border-radius:var(--r-pill);
   background:color-mix(in srgb,var(--fondo) 84%,transparent);
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
   box-shadow:0 0 0 1.5px color-mix(in srgb,var(--crema) 15%,transparent) inset,0 6px 18px -6px #0A1018;
 }
 .o-marchio{
@@ -1240,3 +1238,25 @@ html[data-testo="massimo"] .o-let .o-mod__domanda p{font-size:21px}
   .o-testata__dentro{grid-template-rows:64px auto}
   .o-testata__dentro>.o-nav .o-nav__lista{gap:6px}
 }
+
+/* ===== alleggerimento: stesse forme e stessi effetti del resto del sito ===
+   Pulsanti a pillola, niente vetro sfocato (pesante sui telefoni), niente
+   aloni colorati e niente spostamenti: al passaggio cambia solo il colore. */
+.o-testata,.o-marchio,.o-brand,.o-sito,.o-nav a{-webkit-backdrop-filter:none;backdrop-filter:none}
+.o-testata{background:var(--fondo)}
+.o-marchio,.o-brand,.o-sito,.o-nav a{background:var(--sup-0,var(--fondo));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--crema) 15%,transparent) inset}
+.o-marchio:hover,.o-brand:hover,.o-brand[aria-current="page"],.o-nav a:hover,.o-sito:hover{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--senape) 50%,transparent) inset}
+.o-nav a[aria-current="page"]{box-shadow:none}
+.o-btn,.o-btn--piccolo{border-radius:999px;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.o-btn:hover,.o-btn:active{transform:none}
+.o-btn--pieno,.o-btn--acqua,.o-btn--terracotta{box-shadow:none}
+.o-card:hover{transform:none;box-shadow:none}
+.menu summary{border:2px solid var(--testo);border-radius:999px;box-shadow:none;padding:8px 20px;transition:background-color .2s ease,color .2s ease}
+.menu[open] summary{transform:none;box-shadow:none;background:var(--testo);color:var(--fondo)}
+.tema{border-radius:50%}
+.menu .menu-pannello{border:1.5px solid var(--linea);border-radius:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.menu .menu-pannello::before{display:none}
+.menu .menu-pannello a{border-radius:999px}
+
+/* illustrazioni ferme: le corone non respirano e il marchio non gira */
+.o-hero__disegno span,.o-hero__disegno span:nth-child(2),.o-hero__disegno span:nth-child(3),.o-marchio svg{animation:none!important}

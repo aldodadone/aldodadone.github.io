@@ -273,33 +273,6 @@ main{overflow-x:clip}
 .cornice-img img{display:block;width:100%;height:auto}
 .porta,.scheda,.contatto{position:relative;overflow:hidden;isolation:isolate}
 .porta>*,.scheda>*,.contatto>*{position:relative;z-index:1}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  /* card: un cerchio senape cresce dall'angolo */
-  .porta::before,.scheda::before,.contatto::before{content:"";position:absolute;z-index:0;right:-60px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:var(--senape);opacity:.35;transform:scale(0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .porta:hover::before,.scheda:hover::before,.contatto:hover::before{transform:scale(7)}
-  /* lavori: zoom nella cornice e titolo sottolineato */
-  .lavoro .cornice-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .lavoro:hover .cornice-img img{transform:scale(1.06)}
-  .lavoro figcaption b{display:inline;background:linear-gradient(var(--terracotta),var(--terracotta)) left bottom/0 3px no-repeat;transition:background-size .4s}
-  .lavoro:hover figcaption b{background-size:100% 3px}
-  /* pulsanti: compare un pallino a destra */
-  .btn{transition:padding .3s,filter .15s,background .15s}
-  .btn::after{content:"";width:0;height:10px;margin-left:0;border-radius:50%;background:currentColor;transition:width .3s,margin .3s;flex:none}
-  .btn:hover{padding-right:22px}
-  .btn:hover::after{width:10px;margin-left:10px}
-  /* menu: pallino terracotta sotto la voce */
-  nav a{position:relative}
-  nav a:hover{background:none}
-  nav a[aria-current="page"]:hover{background:var(--t1)}
-  nav a::after{content:"";position:absolute;left:50%;bottom:-2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--terracotta);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-  nav a:hover::after{transform:scale(1)}
-  /* foto: gli anelli si allargano uno dopo l'altro */
-  .medaglione>circle{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .ritratto:hover .medaglione>circle:nth-of-type(1),.invito:hover .medaglione>circle:nth-of-type(1){transform:scale(1.04)}
-  .ritratto:hover .medaglione>circle:nth-of-type(2),.invito:hover .medaglione>circle:nth-of-type(2){transform:scale(1.06);transition-delay:.05s}
-  .ritratto:hover .medaglione>circle:nth-of-type(3),.invito:hover .medaglione>circle:nth-of-type(3){transform:scale(1.14);transition-delay:.1s}
-}
-
 /* --- ritocchi richiesti --- */
 .medaglione{overflow:visible}
 .contatto .icona{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:var(--fondo)}
@@ -315,32 +288,6 @@ main{overflow-x:clip}
 .schede.due:has(.servizio){align-items:start}
 @media (hover:none){.perchi{grid-template-rows:1fr}.perchi-tit::after{display:none}}
 @media (prefers-reduced-motion:reduce){.perchi{transition:none}}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  /* ogni card cresce con il cerchio del proprio colore */
-  .porta:nth-child(1)::before,.scheda:nth-child(3n+1)::before,.contatto:nth-child(1)::before{background:var(--senape)}
-  .porta:nth-child(2)::before,.scheda:nth-child(3n+2)::before,.contatto:nth-child(2)::before{background:var(--acqua)}
-  .porta:nth-child(3)::before,.scheda:nth-child(3n)::before{background:var(--terracotta)}
-  /* lavori: anche una leggera rotazione, alternata */
-  .lavoro{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  .lavoro:hover{transform:rotate(-1.5deg)}
-  .lavoro:nth-child(even):hover{transform:rotate(1.5deg)}
-  /* consulenza in home: le voci si allargano */
-  .consulenza-home li{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
-  .consulenza-home li:hover{transform:translateY(-2px)}
-}
-
-/* la foto non cresce: si allarga la finestra circolare insieme al cerchio terracotta */
-.medaglione .clip-cerchio{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .ritratto:hover .medaglione .clip-cerchio,.invito:hover .medaglione .clip-cerchio{transform:scale(1.06);transition-delay:.05s}
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .ritratto:hover .medaglione>circle:nth-of-type(1),.invito:hover .medaglione>circle:nth-of-type(1){transform:scale(1.07)}
-  .ritratto:hover .medaglione>circle:nth-of-type(2),.invito:hover .medaglione>circle:nth-of-type(2),
-  .ritratto:hover .medaglione .clip-cerchio,.invito:hover .medaglione .clip-cerchio{transform:scale(1.1)}
-  .ritratto:hover .medaglione>circle:nth-of-type(3),.invito:hover .medaglione>circle:nth-of-type(3){transform:scale(1.18)}
-}
-
 /* etichette delle competenze sopra i titoli */
 .etichette{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 20px;padding:0;max-width:min(640px,100%)}
 .etichette li{border-radius:999px;padding:5px 14px;font-weight:800;font-size:14px;line-height:1.4;background:var(--t1)}
@@ -586,40 +533,11 @@ main>section{position:relative;z-index:1}
 .copia{font:inherit;font-size:15px;line-height:1.5;color:var(--testo);background:var(--t1);border:2px solid var(--linea);border-radius:10px;padding:12px 14px;width:100%;min-height:180px;resize:vertical}
 .stato-copia{margin:10px 0 0;font-size:14px;color:var(--tenue)}
 
-/* ===== movimento continuo ===============================================
-   Finita l'entrata, lo sfondo illustrato continua a muoversi piano: così
-   la pagina non resta ferma. Con «riduci le animazioni» si ferma tutto. */
-@keyframes respira-ora{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
-/* il ritratto non si muove: si muove quello che gli sta attorno */
-@keyframes gira-piano{to{transform:rotate(360deg)}}
-@keyframes punto-pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@keyframes vola{0%,100%{translate:0 0}50%{translate:0 -9px}}
+/* illustrazioni ferme: niente movimento continuo, che pesa sui telefoni.
+   L'aereo dei contatti compare una volta e resta lì. */
 @keyframes appare-aereo{to{opacity:1}}
-.gira-piano{transform-box:view-box;transform-origin:1010px 240px}
 .aereo-fermo{display:block}
-.sfondo-wrap.fermo .punto circle{transform-box:fill-box;transform-origin:center}
-/* lo sfondo intero si muove solo su schermi grandi con mouse: sui telefoni
-   un livello così grande sempre in movimento fa sparire e ricomparire la
-   pagina (il browser esaurisce la memoria grafica) */
-@media (prefers-reduced-motion:no-preference) and (min-width:601px) and (hover:hover){
-  .sfondo-wrap{animation:respira-ora 18s ease-in-out 2.4s infinite}
-  .sfondo-wrap.fermo{animation:none}
-  .contatti .cerchi,.invito .cerchi{animation:respira-ora 26s ease-in-out 2.4s infinite}
-}
-@media (prefers-reduced-motion:no-preference){
-  /* formazione: le frecce girano piano, dopo che il giro si è disegnato */
-  .gira-piano{animation:gira-piano 90s linear 3s infinite}
-  /* progetti: la mappa sta ferma, pulsano solo i punti colorati */
-  .sfondo-wrap.fermo .punto circle{animation:punto-pulsa 9s ease-in-out infinite}
-  .sfondo-wrap.fermo .punto-b circle{animation-delay:1.5s}
-  .sfondo-wrap.fermo .punto-c circle{animation-delay:3s}
-  /* contatti: l'aereo resta a mezz'aria e fluttua */
-  .aereo-fermo{opacity:0;animation:appare-aereo .01s linear 1.6s both,vola 8s ease-in-out 1.7s infinite}
-}
-@media (prefers-reduced-motion:reduce){
-  .aereo-fermo{opacity:1;animation:none}
-  .gira-piano,.sfondo-wrap.fermo .punto circle{animation:none}
-}
+@media (prefers-reduced-motion:no-preference){.aereo-fermo{opacity:0;animation:appare-aereo .01s linear 1.6s both}}
 /* un'illustrazione piccola per le pagine che non ne avevano una */
 .sfondo-wrap.ornamento{left:auto;right:0;width:min(620px,64%);opacity:.55}
 .sfondo-wrap.ornamento .sfondo{width:100%}
@@ -642,30 +560,8 @@ main>section{position:relative;z-index:1}
   padding:10px 20px;border-radius:10px;background:var(--testo);color:var(--fondo);
   font-weight:800;font-size:16px;line-height:1.2;
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .materia .btn-inizia{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-  .materia:hover .btn-inizia{transform:translateX(3px)}
-}
 @media print{.menu,.contesto,.sfondo-wrap.ornamento{display:none!important}}
 
-/* ===== link delle schede =================================================
-   Niente sottolineatura e niente freccia: una pillola color crema con un
-   pallino senape, come i cerchi del marchio. Passandoci sopra la pillola
-   si scurisce e il pallino si allarga. */
-body .vai.vai{
-  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
-  margin-top:auto;padding:9px 18px 9px 14px;border-radius:999px;
-  background:var(--fondo);color:var(--testo);
-  font-weight:800;font-size:15.5px;line-height:1.2;text-decoration:none;
-  transition:background .2s ease,color .2s ease;
-}
-body .vai.vai::before{
-  content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--senape);
-  transition:transform .3s cubic-bezier(.3,1.6,.5,1);
-}
-:is(a:hover,a:focus-visible)>.vai.vai,:is(a:hover,a:focus-visible)>*>.vai.vai,a.vai.vai:is(:hover,:focus-visible){background:var(--testo);color:var(--fondo)}
-:is(a:hover,a:focus-visible)>.vai.vai::before,:is(a:hover,a:focus-visible)>*>.vai.vai::before,a.vai.vai:is(:hover,:focus-visible)::before{transform:scale(1.3)}
-@media (prefers-reduced-motion:reduce){body .vai.vai,body .vai.vai::before{transition:none}}
 
 /* ===== home: formatore e progettista didattico =========================== */
 .apertura .ruolo{
@@ -704,8 +600,8 @@ body .vai.vai::before{
 /* con chi lavoro */
 .per-chi .temi{margin-top:8px}
 .per-chi .nomi{margin:24px 0 0;color:var(--tenue);max-width:40em}
-.altri-lavori .vai{margin-top:0}
-.banda .vai.vai{margin-top:8px}
+.banda .banda-azione{margin:8px 0 0}
+.altri-lavori{margin-top:24px}
 @media (max-width:960px){
   .schede-temi,.storie{grid-template-columns:1fr 1fr}
 }
@@ -717,7 +613,6 @@ body .vai.vai::before{
   .numeri-home b{font-size:28px}
   .numeri-home span{font-size:14px}
 }
-.altri-lavori .vai.vai{background:var(--t1)}
 .per-chi{padding-bottom:88px}
 @media (max-width:600px){.per-chi{padding-bottom:64px}}
 /* citazione nella fascia «Chi sono» */
@@ -726,3 +621,46 @@ body .vai.vai::before{
 .banda .citazione blockquote::before{content:"“";display:block;font-size:1.8em;line-height:.6;color:var(--senape);margin-bottom:12px}
 .banda .citazione figcaption{margin-top:20px;font-weight:700;font-size:16px;color:var(--senape)}
 .banda .citazione cite{font-style:italic}
+
+/* ===== un solo sistema per pulsanti ed effetti ===========================
+   Tutto è tondo e leggero: pulsanti a pillola, nessuna ombra netta.
+   Al passaggio del mouse cambia solo il colore, niente si sposta. */
+.btn{
+  border-radius:999px;padding:12px 24px;font-size:16px;font-weight:700;line-height:1.25;
+  border:2px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.btn-pieno{background:var(--pulsante);color:var(--pulsante-testo)}
+.btn-pieno:hover{filter:none;background:color-mix(in srgb,var(--pulsante) 85%,#000)}
+.btn-vuoto,.banda .btn-vuoto{background:transparent;border-color:currentColor}
+.btn-vuoto:hover,.banda .btn-vuoto:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
+/* link nelle schede: la stessa pillola, più piccola */
+body .vai.vai{
+  display:inline-flex;align-items:center;align-self:flex-start;margin-top:auto;
+  padding:7px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;
+  color:var(--testo);font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+:is(a:hover,a:focus-visible)>.vai.vai,:is(a:hover,a:focus-visible)>*>.vai.vai,a.vai.vai:is(:hover,:focus-visible){
+  background:var(--testo);border-color:var(--testo);color:var(--fondo)
+}
+.materia .btn-inizia{border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px;transition:background-color .2s ease}
+.materia:hover .btn-inizia{background:color-mix(in srgb,var(--testo) 85%,var(--fondo))}
+.filtro{border-radius:999px}
+/* comandi della testata: pillola per il Menù, cerchio per il tema */
+.menu summary{
+  border:2px solid var(--testo);border-radius:999px;box-shadow:none;padding:8px 20px;
+  transition:background-color .2s ease,color .2s ease;
+}
+.menu[open] summary{transform:none;box-shadow:none;background:var(--testo);color:var(--fondo)}
+.tema{border-radius:50%}
+.lingua{border-radius:999px}
+.lingua a,.lingua span{border-radius:999px}
+/* il foglio del menù: bordo sottile e ombra morbida */
+.menu .menu-pannello{
+  border:1.5px solid var(--linea);border-radius:22px;
+  box-shadow:0 18px 40px -18px rgba(18,26,38,.35);
+}
+.menu .menu-pannello::before{display:none}
+.menu .menu-pannello a,.menu .menu-pannello li a{border-radius:999px}
+@media (prefers-reduced-motion:reduce){.btn,body .vai.vai,.menu summary{transition:none}}
