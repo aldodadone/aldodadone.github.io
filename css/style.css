@@ -666,3 +666,57 @@ body .vai.vai::before{
 :is(a:hover,a:focus-visible)>.vai.vai,:is(a:hover,a:focus-visible)>*>.vai.vai,a.vai.vai:is(:hover,:focus-visible){background:var(--testo);color:var(--fondo)}
 :is(a:hover,a:focus-visible)>.vai.vai::before,:is(a:hover,a:focus-visible)>*>.vai.vai::before,a.vai.vai:is(:hover,:focus-visible)::before{transform:scale(1.3)}
 @media (prefers-reduced-motion:reduce){body .vai.vai,body .vai.vai::before{transition:none}}
+
+/* ===== home: formatore e progettista didattico =========================== */
+.apertura .ruolo{
+  font-family:var(--titoli);font-size:clamp(24px,2.6vw,32px);line-height:1.2;
+  margin:-12px 0 22px;color:var(--acqua);
+}
+:root[data-theme="dark"] .apertura .ruolo{color:var(--senape)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .apertura .ruolo{color:var(--senape)}}
+/* le prove subito sotto l'apertura */
+.prove{position:relative;z-index:1}
+.numeri-home{margin:0}
+@media (min-width:720px){.numeri-home{grid-template-columns:repeat(4,1fr)}}
+.numeri-home li{border-radius:24px;padding:22px 22px 20px}
+.numeri-home li:nth-child(2){background:var(--t2)}
+.numeri-home li:nth-child(3){background:var(--t3)}
+/* temi d'aula */
+.schede-temi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.schede-temi li{border-radius:28px;padding:26px 26px 24px;background:var(--t1)}
+.schede-temi li:nth-child(3n+2){background:var(--t2)}
+.schede-temi li:nth-child(3n){background:var(--t3)}
+.schede-temi h3{font-size:21px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.schede-temi h3::before{content:"";width:12px;height:12px;flex:none;border-radius:50%;background:var(--senape)}
+.schede-temi li:nth-child(3n+2) h3::before{background:var(--acqua)}
+.schede-temi li:nth-child(3n) h3::before{background:var(--terracotta)}
+.schede-temi p{margin:0;font-size:16px;line-height:1.55}
+/* storie dall'aula */
+.storie{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.storia{border-radius:28px;padding:30px 28px;background:var(--fondo);border:2px solid var(--linea);display:flex;flex-direction:column}
+.storia .quando{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--occhiello);margin:0 0 8px}
+.storia h3{font-size:23px;margin:0 0 16px}
+.storia dl{margin:0 0 20px}
+.storia dt{font-weight:800;font-size:14px;color:var(--tenue);margin-top:12px}
+.storia dt:first-child{margin-top:0}
+.storia dd{margin:4px 0 0;font-size:16px;line-height:1.55}
+.storia .esito{margin:auto 0 0;align-self:flex-start;border-radius:999px;padding:8px 16px;background:var(--t2);font-weight:800;font-size:15px}
+/* con chi lavoro */
+.per-chi .temi{margin-top:8px}
+.per-chi .nomi{margin:24px 0 0;color:var(--tenue);max-width:40em}
+.altri-lavori .vai{margin-top:0}
+.banda .vai.vai{margin-top:8px}
+@media (max-width:960px){
+  .schede-temi,.storie{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .schede-temi,.storie{grid-template-columns:1fr}
+  .apertura .ruolo{margin:-14px 0 18px}
+  .numeri-home{grid-template-columns:1fr 1fr;gap:10px}
+  .numeri-home li{padding:16px 16px 14px;border-radius:20px}
+  .numeri-home b{font-size:28px}
+  .numeri-home span{font-size:14px}
+}
+.altri-lavori .vai.vai{background:var(--t1)}
+.per-chi{padding-bottom:88px}
+@media (max-width:600px){.per-chi{padding-bottom:64px}}
