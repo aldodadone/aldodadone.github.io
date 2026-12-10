@@ -710,3 +710,47 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
   .ciclo b,.ciclo p{grid-column:2}
 }
 @media (min-width:601px) and (max-width:960px){.storie>.storia:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* ===== il percorso come linea del tempo orizzontale (js/percorso.js) ===== */
+.lt-scheda{border-radius:22px;background:var(--t1);padding:26px 28px 20px;max-width:760px;outline:none}
+.lt-scheda:focus-visible{outline:3px solid var(--acqua);outline-offset:4px}
+.lt-anno{margin:0 0 10px;font-family:var(--titoli);font-size:clamp(40px,5vw,56px);line-height:1;color:var(--occhiello);
+  transition:opacity .22s ease,transform .22s ease}
+.lt-anno.esce{opacity:0;transform:translateX(-10px)}
+.lt-anno.esce[data-verso="indietro"]{transform:translateX(10px)}
+.lt-anno.entra{opacity:0;transform:translateX(10px);transition:none}
+.lt-anno.entra[data-verso="indietro"]{transform:translateX(-10px)}
+.lt-vista{overflow:hidden;transition:height .35s ease}
+.lt-attiva .percorso.lt-tappe{display:flex;border:0;margin:0;padding:0;align-items:flex-start}
+.lt-scheda.pronta .lt-tappe{transition:transform .5s cubic-bezier(.25,.8,.25,1)}
+.lt-attiva .percorso.lt-tappe li{flex:0 0 100%;max-width:none;padding:0 2px 4px;box-sizing:border-box;transition:opacity .4s ease}
+.lt-attiva .percorso.lt-tappe li[aria-hidden="true"]{opacity:0}
+.lt-attiva .percorso.lt-tappe li::before{display:none}
+.lt-attiva .percorso .quando{font-size:14px}
+.lt-attiva .percorso b{font-size:21px;margin:2px 0 6px}
+.lt-attiva .percorso p{font-size:16.5px;line-height:1.6}
+/* la linea in basso, con le frecce ai capi */
+.lt-base{display:flex;align-items:center;gap:14px;margin-top:22px}
+.lt-freccia{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--testo);background:transparent;color:var(--testo);
+  display:grid;place-items:center;padding:0;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
+.lt-freccia svg{width:20px;height:20px}
+.lt-freccia:hover{background:color-mix(in srgb,var(--testo) 10%,transparent)}
+.lt-freccia:disabled{opacity:.25;cursor:default;background:transparent}
+.lt-freccia:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
+.lt-linea{position:relative;flex:1;height:2px;background:var(--linea);border-radius:2px;margin:0 8px}
+.lt-pieno{position:absolute;left:0;top:0;bottom:0;background:var(--senape);border-radius:2px;transition:width .5s cubic-bezier(.25,.8,.25,1)}
+.lt-linea i{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--linea);transition:background-color .3s ease,transform .3s ease}
+.lt-linea i.fatto{background:var(--senape)}
+.lt-linea i.qui{transform:scale(1.75);background:var(--senape)}
+.lt-conta{margin:10px 0 0;text-align:center;font-size:13px;color:var(--tenue)}
+@media (max-width:600px){
+  .lt-scheda{border-radius:18px;padding:20px 18px 16px}
+  .lt-attiva .percorso b{font-size:19px}
+  .lt-attiva .percorso p{font-size:16px}
+  .lt-base{gap:8px}
+  .lt-linea{margin:0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lt-anno,.lt-vista,.lt-scheda.pronta .lt-tappe,.lt-pieno,.lt-linea i,.lt-attiva .percorso.lt-tappe li{transition:none}
+}
+@media print{.lt-base,.lt-conta,.lt-anno{display:none}.lt-attiva .percorso.lt-tappe{display:block;transform:none!important}.lt-attiva .percorso.lt-tappe li[aria-hidden="true"]{opacity:1}.lt-vista{height:auto!important}}
