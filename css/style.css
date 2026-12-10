@@ -863,3 +863,17 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
   .corsi-due,.ciclo-tre{grid-template-columns:1fr}
 }
 @media (min-width:601px) and (max-width:960px){.ciclo-tre li:nth-child(2)::after{display:block}}
+
+/* Con chi lavoro: più respiro, chip piccoli su un solo rigo */
+.per-chi{padding-top:24px}
+.per-chi h2{margin-bottom:28px}
+.per-chi .temi{flex-wrap:nowrap;gap:8px;margin-top:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.per-chi .temi::-webkit-scrollbar{display:none}
+.per-chi .temi li{flex:0 0 auto;white-space:nowrap;padding:7px 14px;font-size:14px;font-weight:600;line-height:1.3}
+.per-chi .nomi{margin-top:32px}
+@media (max-width:1000px){
+  .per-chi .temi{margin-right:calc(-1 * var(--margine, 24px));padding-right:24px;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .per-chi .temi li{font-size:13px;padding:6px 12px}
+}
+.intero{white-space:nowrap}
