@@ -842,3 +842,9 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
   .contatti{padding-bottom:230px}
   .contatti .cerchi{width:240px;height:240px;right:-60px;bottom:-80px}
 }
+/* home sul telefono: ritratto piccolo in cima, niente pallini sopra il titolo */
+@media (max-width:600px){
+  .apertura .ritratto{order:-1;justify-self:start;align-self:start;width:132px;max-width:132px;margin:0 0 18px}
+  .apertura .testo{padding-bottom:8px}
+  main > .sfondo-wrap:not(.banner):not(.ornamento){display:none}
+}
