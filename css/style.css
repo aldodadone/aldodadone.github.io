@@ -848,3 +848,18 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
   .apertura .testo{padding-bottom:8px}
   main > .sfondo-wrap:not(.banner):not(.ornamento){display:none}
 }
+
+/* esercitatore: invito a proporre un laboratorio a scuola */
+.riquadro-scuola{border-radius:22px;background:var(--t2);padding:32px 34px}
+.riquadro-scuola h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 10px}
+.riquadro-scuola p{margin:0 0 22px;max-width:40em}
+.riquadro-scuola .stato-copia{margin:12px 0 0}
+.riquadro-scuola .stato-copia:empty{display:none}
+.corsi-due{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ciclo-tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.ciclo-tre{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:600px){
+  .riquadro-scuola{border-radius:18px;padding:22px 20px}
+  .corsi-due,.ciclo-tre{grid-template-columns:1fr}
+}
+@media (min-width:601px) and (max-width:960px){.ciclo-tre li:nth-child(2)::after{display:block}}
