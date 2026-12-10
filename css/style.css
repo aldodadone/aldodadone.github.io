@@ -798,3 +798,26 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 @media (prefers-reduced-motion:reduce){.temi-attivi .tema-corpo,.temi-attivi .tema-apri svg{transition:none}}
 /* sul telefono le linee decorative non passano sopra i titoli */
 @media (max-width:600px){.sfondo-wrap.banner,.sfondo-wrap.ornamento{display:none}}
+
+/* ===== chi sono: qualifiche a gruppi, linea del tempo a tutta larghezza ===== */
+.qual-gruppi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qual-gruppo{border-radius:22px;padding:22px 24px;background:var(--t1)}
+.qual-gruppo:nth-child(2){background:var(--t2)}
+.qual-gruppo:nth-child(3){background:var(--t3)}
+.qual-gruppo h3{font-size:18px;margin:0 0 12px}
+.qual-gruppo ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qual-gruppo li{font-size:15.5px;line-height:1.45}
+.qual-gruppo li b{display:block;font-weight:700}
+.qual-gruppo li span{display:block;color:var(--tenue);font-size:14.5px}
+.lt-scheda{max-width:none}
+.lt-attiva .percorso.lt-tappe li>*{max-width:46em}
+.prove + .blocco{padding-top:72px}
+@media (max-width:960px){.qual-gruppi{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .qual-gruppi{gap:10px}
+  .qual-gruppo{border-radius:18px;padding:18px}
+  .prove + .blocco{padding-top:56px}
+}
+.testa-pagina.testa-larga h1{max-width:none}
+.testa-pagina.testa-larga .lead{max-width:40em}
+@media (min-width:601px){.testa-pagina.testa-larga{min-height:0}}

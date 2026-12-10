@@ -25,6 +25,13 @@
     return { li: li, anno: m ? +m[0] : oggi, ordine: i };
   });
   tappe.sort(function (a, b) { return a.anno - b.anno || a.ordine - b.ordine; });
+  // l'anno grande sta già in alto: nella riga piccola resta solo il luogo
+  tappe.forEach(function (t) {
+    var q = t.li.querySelector('.quando');
+    if (!q) return;
+    var m = q.textContent.match(/^(\d{4})\s*·\s*(.+)$/);
+    if (m && +m[1] === t.anno) q.textContent = m[2];
+  });
   tappe.forEach(function (t) { lista.appendChild(t.li); });
 
   // struttura
