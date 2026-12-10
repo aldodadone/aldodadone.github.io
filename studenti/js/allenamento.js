@@ -221,7 +221,7 @@ function verifica() {
 
   form.querySelector('.area-feedback').innerHTML = html;
   fase = 'letto';
-  primario.textContent = indice === coda.length - 1 ? 'Vedi il riepilogo →' : 'Avanti →';
+  primario.textContent = indice === coda.length - 1 ? 'Vedi il riepilogo' : 'Avanti';
   primario.disabled = false;
   disegnaBarra();
 

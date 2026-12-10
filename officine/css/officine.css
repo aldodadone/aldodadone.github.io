@@ -1220,3 +1220,23 @@ html[data-testo="massimo"] .o-let .o-mod__domanda p{font-size:21px}
   .o-hero__disegno span:nth-child(3){animation-duration:9s}
   .o-marchio svg{animation:o-gira 60s linear infinite;transform-origin:50% 50%}
 }
+
+/* ===== testata allineata al resto del sito ===============================
+   Prima riga uguale al sito: stessa larghezza, stessa altezza, il Menù
+   nello stesso punto. Le pagine delle Officine vanno nella riga sotto. */
+.o-testata{padding:0 0 10px}
+.o-testata>.o-wrap{max-width:1180px}
+.o-testata__dentro{
+  display:grid;grid-template-columns:auto auto 1fr auto auto;
+  grid-template-rows:76px auto;align-items:center;column-gap:10px;row-gap:0;
+}
+.o-testata__dentro>.o-marchio{grid-column:1;grid-row:1}
+.o-testata__dentro>.o-brand{grid-column:2;grid-row:1}
+.o-testata__dentro>.tema{grid-column:4;grid-row:1;margin-left:0}
+.o-testata__dentro>.menu{grid-column:5;grid-row:1;margin-left:14px}
+.o-testata__dentro>.o-nav{grid-column:1/-1;grid-row:2;margin:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.o-testata__dentro>.o-nav .o-nav__lista{width:auto;padding-right:0;flex-wrap:wrap;gap:8px}
+@media (max-width:680px){
+  .o-testata__dentro{grid-template-rows:64px auto}
+  .o-testata__dentro>.o-nav .o-nav__lista{gap:6px}
+}

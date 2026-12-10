@@ -159,12 +159,12 @@ function mostraDomanda() {
     <form class="rispondi" novalidate>
       <div class="area-risposta">${areaRisposta(domanda)}</div>
       <div class="azioni-esercizio">
-        <button type="button" class="btn btn-vuoto" id="indietro"${indice === 0 ? ' disabled' : ''}>← Indietro</button>
+        <button type="button" class="btn btn-vuoto" id="indietro"${indice === 0 ? ' disabled' : ''}>Indietro</button>
         <button type="button" class="btn btn-vuoto" id="segna" aria-pressed="${segnata}">${segnata ? 'Segnata' : 'Segna'}</button>
         ${
           indice === prova.domande.length - 1
-            ? '<button type="button" class="btn btn-pieno" id="ultima">Consegna →</button>'
-            : '<button type="button" class="btn btn-pieno" id="avanti">Avanti →</button>'
+            ? '<button type="button" class="btn btn-pieno" id="ultima">Consegna</button>'
+            : '<button type="button" class="btn btn-pieno" id="avanti">Avanti</button>'
         }
       </div>
     </form>

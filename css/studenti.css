@@ -35,7 +35,7 @@
 .riprendi:hover{background:var(--t1)}
 .riprendi b{display:block;font-family:var(--titoli);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
 .riprendi span{display:block;font-size:16px;color:var(--tenue);margin-top:4px}
-.riprendi .vai{color:var(--testo);font-weight:800;margin:0;font-size:17px}
+.riprendi .vai{margin:0}
 
 /* --- materie --- */
 .materie{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:16px;list-style:none;margin:0;padding:0}
@@ -43,7 +43,7 @@
 .materia h3{font-size:21px;margin:0 0 4px}
 .materia .sigla{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--fondo);font-family:var(--titoli);font-weight:500;font-size:20px;margin-bottom:14px}
 .materia .conta{font-size:15px;color:var(--tenue);margin-top:auto}
-.materia .vai{font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;margin-top:8px}
+.materia .vai{margin-top:10px}
 .materia.spenta{background:var(--fondo);border:2px dashed var(--linea);color:var(--tenue)}
 .materia.spenta h3{color:var(--tenue)}
 .materia.spenta .sigla{background:var(--t1);color:var(--tenue)}

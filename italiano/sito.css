@@ -7,7 +7,8 @@
   --sito-bordo:2.5px;--sito-raggio:10px;
 }
 .top{background:var(--sito-fondo)}
-.top .in{padding:12px 16px;min-height:64px;gap:10px}
+.top .in,.top .in.wide{max-width:1180px;min-height:76px;padding:12px 132px 12px 28px;gap:10px}
+.top .brand{order:-1;margin-right:auto}
 .top .guide,.top .brand{
   height:40px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
   background:var(--sito-superficie);box-shadow:none;
@@ -18,11 +19,20 @@
 input.t{border:var(--sito-bordo) solid var(--sito-linea);border-radius:var(--sito-raggio);box-shadow:none}
 input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 
-/* menù a fumetto, uguale a quello del sito */
-.sito-menu{position:relative;margin-left:8px}
+/* lo stesso carattere del sito, per il solo pulsante e il suo menù */
+@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url(/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
+
+/* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
+.sito-angolo{
+  position:fixed;z-index:61;top:calc(env(safe-area-inset-top,0px) + 15px);
+  right:max(28px,calc((100vw - 1180px) / 2 + 28px));
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.sito-menu{position:relative}
 .sito-menu summary{
   list-style:none;cursor:pointer;font-weight:800;font-size:16px;white-space:nowrap;
-  padding:8px 18px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
+  padding:8px 18px;line-height:25px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
   background:var(--sito-superficie);color:var(--sito-testo);box-shadow:3px 3px 0 var(--sito-senape);
   transition:transform .12s ease,box-shadow .12s ease;
 }
@@ -71,8 +81,12 @@ input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 .salta{position:absolute;left:-9999px;top:0;z-index:70;background:var(--sito-senape);color:var(--sito-testo);padding:12px 20px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
 .salta:focus{left:0}
 
+/* nelle schermate senza contenuto (scelta della lingua) il piede non sale in cima */
+#app:empty~.sito-piede{display:none}
+
 @media (max-width:600px){
-  .top .in{padding:10px 12px;gap:8px}
+  .sito-angolo{top:calc(env(safe-area-inset-top,0px) + 9px);right:20px}
+  .top .in,.top .in.wide{min-height:64px;padding:8px 116px 8px 20px;gap:8px}
   .top .guide span{display:none}
   .top .guide{padding:0 12px}
   .sito-piede{padding:24px 0 30px}
