@@ -14,7 +14,7 @@
     b.type = 'button';
     b.className = 'storie-freccia storie-' + (dir < 0 ? 'prima' : 'dopo');
     b.setAttribute('aria-label', etichetta);
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
     b.addEventListener('click', function () {
       var card = box.querySelector('.storia');
       var passo = card ? card.offsetWidth + parseFloat(getComputedStyle(box).columnGap || 0) : box.clientWidth;

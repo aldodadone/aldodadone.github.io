@@ -796,3 +796,5 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 }
 @media (min-width:601px){.tema-apri span{display:contents}}
 @media (prefers-reduced-motion:reduce){.temi-attivi .tema-corpo,.temi-attivi .tema-apri svg{transition:none}}
+/* sul telefono le linee decorative non passano sopra i titoli */
+@media (max-width:600px){.sfondo-wrap.banner,.sfondo-wrap.ornamento{display:none}}

@@ -21,7 +21,7 @@
     b.className = 'tema-apri';
     b.setAttribute('aria-expanded', 'false');
     b.setAttribute('aria-controls', corpo.id);
-    b.innerHTML = '<span>' + h.innerHTML + '</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
+    b.innerHTML = '<span>' + h.innerHTML + '</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
     h.innerHTML = '';
     h.appendChild(b);
     b.addEventListener('click', function () {
