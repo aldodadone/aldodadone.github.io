@@ -599,10 +599,15 @@ main>section{position:relative;z-index:1}
 .gira-piano{transform-box:view-box;transform-origin:1010px 240px}
 .aereo-fermo{display:block}
 .sfondo-wrap.fermo .punto circle{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:no-preference){
+/* lo sfondo intero si muove solo su schermi grandi con mouse: sui telefoni
+   un livello così grande sempre in movimento fa sparire e ricomparire la
+   pagina (il browser esaurisce la memoria grafica) */
+@media (prefers-reduced-motion:no-preference) and (min-width:601px) and (hover:hover){
   .sfondo-wrap{animation:respira-ora 18s ease-in-out 2.4s infinite}
   .sfondo-wrap.fermo{animation:none}
   .contatti .cerchi,.invito .cerchi{animation:respira-ora 26s ease-in-out 2.4s infinite}
+}
+@media (prefers-reduced-motion:no-preference){
   /* formazione: le frecce girano piano, dopo che il giro si è disegnato */
   .gira-piano{animation:gira-piano 90s linear 3s infinite}
   /* progetti: la mappa sta ferma, pulsano solo i punti colorati */
