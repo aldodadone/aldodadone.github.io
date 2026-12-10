@@ -664,3 +664,49 @@ body .vai.vai{
 .menu .menu-pannello::before{display:none}
 .menu .menu-pannello a,.menu .menu-pannello li a{border-radius:999px}
 @media (prefers-reduced-motion:reduce){.btn,body .vai.vai,.menu summary{transition:none}}
+
+/* ===== ritmo e misure: una sola scala di spazi =============================
+   Sezioni: 88 px su desktop, 72 su tablet, 56 sul telefono. Titolo, intro e
+   contenuto sempre alla stessa distanza. Le schede con testo normale restano
+   contenute: niente riquadri enormi per due righe. */
+button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:pointer}
+.testa-pagina .azioni{margin-top:28px}
+.blocco{padding-block:88px 0}
+.blocco h2{margin-bottom:12px}
+.intro{margin-bottom:32px}
+.porta,.scheda,.contatto,.storia,.schede-temi li{border-radius:22px;padding:24px}
+.porta .icona,.contatto .icona{width:44px;height:44px;margin-bottom:16px}
+.porta p{margin-bottom:18px}
+.porta h3,.scheda h3,.storia h3{font-size:20px}
+.griglia3,.schede,.storie,.schede-temi{gap:14px}
+.schede-temi li{padding:20px 22px}
+.schede-temi h3{font-size:18px}
+/* come lavoro: una sequenza leggera, non quattro schede */
+.ciclo{gap:28px}
+.ciclo li{background:none!important;padding:0;border-radius:0;position:relative}
+.ciclo li::before{width:36px;height:36px;margin-bottom:14px;background:var(--t1);font-size:15px;position:relative;z-index:1}
+.ciclo li:nth-child(2)::before{background:var(--t2)}
+.ciclo li:nth-child(3)::before{background:var(--t3)}
+.ciclo li::after{content:"";position:absolute;top:17px;left:48px;right:-20px;height:2px;background:var(--linea)}
+.ciclo li:last-child::after{display:none}
+.ciclo b{font-size:18px}
+.ciclo p{font-size:15.5px;color:var(--tenue)}
+@media (max-width:960px){
+  .blocco{padding-top:72px}
+  .ciclo{grid-template-columns:1fr 1fr;row-gap:28px}
+  .ciclo li:nth-child(2)::after{display:none}
+}
+@media (max-width:600px){
+  .blocco{padding-top:56px}
+  .intro{margin-bottom:24px}
+  .porta,.scheda,.contatto,.storia,.schede-temi li{border-radius:18px;padding:18px}
+  .griglia3,.schede,.storie,.schede-temi{gap:10px}
+  .porta h3,.scheda h3,.storia h3{font-size:19px}
+  .ciclo{grid-template-columns:1fr;gap:0}
+  .ciclo li{display:grid;grid-template-columns:36px 1fr;column-gap:14px;padding-bottom:20px}
+  .ciclo li::before{grid-row:1/3;margin:0}
+  .ciclo li::after,.ciclo li:nth-child(2)::after{display:block;top:40px;bottom:4px;left:17px;right:auto;width:2px;height:auto}
+  .ciclo li:last-child::after{display:none}
+  .ciclo b,.ciclo p{grid-column:2}
+}
+@media (min-width:601px) and (max-width:960px){.storie>.storia:last-child:nth-child(odd){grid-column:1/-1}}
