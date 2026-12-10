@@ -720,3 +720,9 @@ body .vai.vai::before{
 .altri-lavori .vai.vai{background:var(--t1)}
 .per-chi{padding-bottom:88px}
 @media (max-width:600px){.per-chi{padding-bottom:64px}}
+/* citazione nella fascia «Chi sono» */
+.banda .citazione{margin:0}
+.banda .citazione blockquote{font-size:clamp(30px,3.2vw,42px);line-height:1.18}
+.banda .citazione blockquote::before{content:"“";display:block;font-size:1.8em;line-height:.6;color:var(--senape);margin-bottom:12px}
+.banda .citazione figcaption{margin-top:20px;font-weight:700;font-size:16px;color:var(--senape)}
+.banda .citazione cite{font-style:italic}
