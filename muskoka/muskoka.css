@@ -583,3 +583,14 @@ footer{margin-top:48px}
   .stampa{max-width:none;padding:12px}
 }
 @media (prefers-reduced-motion:reduce){.stampa *{transition:none!important}}
+/* stampa di esempio: isole, linee d'acqua, cottage */
+.stampa .p-c8{opacity:.1}
+.stampa .p-lago{fill-rule:evenodd}
+.stampa .p-dentro{fill:none;stroke:var(--surface);stroke-width:.8;opacity:.45}
+.stampa .p-sfuma-0{stop-color:var(--surface);stop-opacity:0}
+.stampa .p-sfuma-1{stop-color:var(--surface);stop-opacity:1}
+.stampa .p-alone{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.stampa .p-casa{fill:var(--ink)}
+.stampa .p-guida{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+.stampa .p-etichetta{font-family:var(--font-sans);font-size:15px;font-weight:700;fill:var(--ink)}
+.stampa .p-pillola{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}

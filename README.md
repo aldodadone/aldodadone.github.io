@@ -26,3 +26,4 @@ La mappa dell'Unione europea nella pagina Progetti è adattata da [MapSVG](https
 La cartella `muskoka/` contiene la pagina in inglese per i servizi rivolti al Muskoka, nel design system «Muskoka · Quattro stagioni» (la palette cambia con la stagione). Per ora non è collegata dal menù né dalla sitemap e chiede ai motori di ricerca di non indicizzarla.
 I caratteri Fraunces e Nunito sono distribuiti con licenza [SIL Open Font License 1.1](https://openfontlicense.org/).
 Lo sfondo della pagina Muskoka è una rielaborazione grafica dei dati [Natural Earth](https://www.naturalearthdata.com/) (pubblico dominio): laghi, baia e fiumi addolciti, con curve concentriche attorno all'acqua.
+La stampa di esempio di Lake Muskoka nella pagina `muskoka/cottages/` usa la sagoma del lago e delle isole da OpenStreetMap: © OpenStreetMap contributors, licenza [ODbL](https://opendatacommons.org/licenses/odbl/).
