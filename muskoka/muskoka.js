@@ -83,10 +83,10 @@
       }
       box.classList.toggle('pieno', n < 2);
       aggiorna();
+      segnaAttive();
     }
 
     function aggiorna() {
-      segnaAttive();
       var max = binario.scrollWidth - binario.clientWidth;
       indietro.disabled = binario.scrollLeft <= 4;
       avanti.disabled = binario.scrollLeft >= max - 4;
@@ -105,11 +105,19 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); indietro.click(); }
     });
 
-    var attesa;
+    /* durante lo scorrimento si aggiornano solo frecce e punti; le schede
+       cambiano stato una volta sola, quando lo scorrimento si è fermato */
+    var attesa, fermo;
     binario.addEventListener('scroll', function () {
       cancelAnimationFrame(attesa);
       attesa = requestAnimationFrame(aggiorna);
+      clearTimeout(fermo);
+      fermo = setTimeout(segnaAttive, 140);
     }, { passive: true });
+    binario.addEventListener('scrollend', function () {
+      clearTimeout(fermo);
+      segnaAttive();
+    });
 
     /* schede di altezza molto diversa: il carosello prende l'altezza di
        quella in vista, così sotto le schede corte non resta un vuoto */
@@ -117,7 +125,8 @@
     function adatta(scheda) {
       var cs = getComputedStyle(binario);
       var extra = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      binario.style.height = (scheda.offsetHeight + extra) + 'px';
+      var h = (scheda.offsetHeight + extra) + 'px';
+      if (binario.style.height !== h) binario.style.height = h;
     }
 
     /* le schede che si vedono per intero in orizzontale sono "attive";
@@ -129,6 +138,8 @@
         var dentro = q.left >= r.left - 2 && q.right <= r.right + 2;
         s.classList.toggle('attiva', dentro);
         s.classList.toggle('lontana', !dentro);
+        /* "vista" resta: grafici e icone si disegnano una volta e non si azzerano */
+        if (dentro) s.classList.add('vista');
       });
       if (variabile) {
         var a = binario.querySelector('.attiva');
@@ -145,8 +156,12 @@
       schede.forEach(function (s) { misura.observe(s); });
     }
 
-    var ritardo;
+    /* sul telefono la barra del browser che compare e scompare cambia solo
+       l'altezza: si ricalcola solo quando cambia la larghezza */
+    var ritardo, larghezza = window.innerWidth;
     window.addEventListener('resize', function () {
+      if (window.innerWidth === larghezza) return;
+      larghezza = window.innerWidth;
       clearTimeout(ritardo);
       ritardo = setTimeout(costruisciPunti, 150);
     });
