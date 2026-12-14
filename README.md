@@ -20,3 +20,8 @@ La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `i
 ## Crediti
 
 La mappa dell'Unione europea nella pagina Progetti è adattata da [MapSVG](https://mapsvg.com/) (pacchetto `@svg-maps/world`), con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it): i 27 paesi sono stati uniti in un'unica forma e i contorni leggermente smussati.
+
+## Muskoka
+
+La cartella `muskoka/` contiene la pagina in inglese per i servizi rivolti al Muskoka, nel design system «Muskoka · Quattro stagioni» (la palette cambia con la stagione). Per ora non è collegata dal menù né dalla sitemap e chiede ai motori di ricerca di non indicizzarla.
+I caratteri Fraunces e Nunito sono distribuiti con licenza [SIL Open Font License 1.1](https://openfontlicense.org/).
