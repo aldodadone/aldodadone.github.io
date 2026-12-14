@@ -354,3 +354,27 @@ footer a{color:inherit}
   .carosello[data-per="1,1,1"] .binario{grid-auto-columns:92%}
   .freccia{width:42px;height:42px}
 }
+
+/* caroselli minimi: niente punti né frecce sotto, solo due freccette ai lati */
+.carosello[data-comandi="minimi"] .binario{padding-bottom:14px}
+.lati .lato{
+  position:absolute;top:calc(50% - 7px);transform:translateY(-50%);z-index:2;
+  width:30px;height:30px;display:grid;place-items:center;padding:0;cursor:pointer;
+  color:var(--ink-muted);background:color-mix(in srgb,var(--surface-raised) 88%,transparent);
+  border:0;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.08);
+  opacity:1;transition:opacity .3s var(--curva),color .2s var(--curva);
+}
+.lati .lato svg{width:15px;height:15px}
+.lati .lato.indietro{left:-14px}
+.lati .lato.indietro svg{transform:rotate(180deg)}
+.lati .lato.avanti{right:-14px}
+.lati .lato:hover:not(:disabled){color:var(--ink)}
+.lati .lato:disabled{opacity:0;pointer-events:none}
+.lati .lato:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.carosello.pieno .lati{display:none}
+@media (max-width:600px){
+  .lati .lato.indietro{left:-12px}
+  .lati .lato.avanti{right:-12px}
+}
+@media (prefers-reduced-motion:reduce){.lati .lato{transition:none}}
+.lati .punti{display:none!important}

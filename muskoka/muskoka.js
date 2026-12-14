@@ -21,14 +21,25 @@
       s.setAttribute('aria-label', (i + 1) + ' of ' + schede.length);
     });
 
+    /* due stili: comandi sotto (punti + frecce) oppure solo due freccette
+       ai lati, che compaiono quando c'è altro da quella parte */
+    var minimi = box.getAttribute('data-comandi') === 'minimi';
     var comandi = document.createElement('div');
-    comandi.className = 'comandi';
-    comandi.innerHTML =
-      '<div class="punti" role="group" aria-label="Choose a slide"></div>' +
-      '<div class="frecce">' +
-      '<button type="button" class="freccia indietro" aria-label="Previous">' + FRECCIA + '</button>' +
-      '<button type="button" class="freccia avanti" aria-label="Next">' + FRECCIA + '</button>' +
-      '</div>';
+    if (minimi) {
+      comandi.className = 'lati';
+      comandi.innerHTML =
+        '<div class="punti" hidden></div>' +
+        '<button type="button" class="lato indietro" aria-label="Previous">' + FRECCIA + '</button>' +
+        '<button type="button" class="lato avanti" aria-label="Next">' + FRECCIA + '</button>';
+    } else {
+      comandi.className = 'comandi';
+      comandi.innerHTML =
+        '<div class="punti" role="group" aria-label="Choose a slide"></div>' +
+        '<div class="frecce">' +
+        '<button type="button" class="freccia indietro" aria-label="Previous">' + FRECCIA + '</button>' +
+        '<button type="button" class="freccia avanti" aria-label="Next">' + FRECCIA + '</button>' +
+        '</div>';
+    }
     box.appendChild(comandi);
     var punti = comandi.querySelector('.punti');
     var indietro = comandi.querySelector('.indietro');
