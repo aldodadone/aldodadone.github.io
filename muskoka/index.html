@@ -13,9 +13,9 @@
 <meta property="og:image" content="https://aldodadone.github.io/img/og.jpg">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fraunces-soft-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="muskoka.css?v=202612140815">
+<link rel="stylesheet" href="muskoka.css?v=202612140835">
 <script src="stagione.js?v=202612140730"></script>
-<script src="muskoka.js?v=202612140820" defer></script>
+<script src="muskoka.js?v=202612140830" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Skip to content</a>
@@ -28,19 +28,7 @@
 
 <main id="contenuto">
   <section class="apertura">
-    <svg class="sassi" viewBox="0 0 480 300" aria-hidden="true">
-      <rect class="p" x="24" y="-28" width="144" height="236" rx="28"/>
-      <rect class="ss" x="184" y="92" width="200" height="176" rx="28"/>
-      <rect class="a" x="400" y="172" width="96" height="96" rx="48"/>
-      <path class="rip" d="M220 200 q64 -40 128 0"/>
-      <path class="rip" d="M244 176 q40 -24 80 0"/>
-      <path class="rip" d="M264 156 q20 -12 40 0"/>
-      <path class="rip" d="M200 226 q84 -46 168 0"/>
-      <rect class="ps" x="24" y="220" width="96" height="48" rx="24"/>
-      <rect class="s" x="128" y="228" width="40" height="40" rx="20"/>
-      <rect class="p" x="400" y="40" width="56" height="56" rx="28"/>
-    </svg>
-    <div class="wrap">
+    <div class="wrap apertura-griglia">
       <div class="testo">
         <p class="luoghi entra">Bracebridge · Huntsville · Gravenhurst · Lake of Bays</p>
         <h1 class="entra entra-2">Clear stories for the people who look after Muskoka</h1>
@@ -49,13 +37,25 @@
           <a class="btn btn-primario" href="#contatti">Book a free 30-minute call</a>
           <a class="btn btn-secondario" href="#concepts">See concept studies</a>
         </div>
-        <ul class="chips entra entra-3" aria-label="What I bring together">
-          <li class="chip">Graphic design</li>
-          <li class="chip chip-2">Grant-ready storytelling</li>
-          <li class="chip chip-3">Honest sustainability communication</li>
-          <li class="chip chip-2">Training</li>
+        <ul class="garanzie entra entra-3" aria-label="Good to know">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Fixed prices in CA$</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 14c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5z"/><path d="M12 12c0-3.4 2.6-5.6 6-5.6 0 3.4-2.6 5.6-6 5.6z"/></svg>Training included</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v2.5M5.6 9.6l1.7 1.7M18.4 9.6l-1.7 1.7"/></svg>Replies by your next morning</li>
         </ul>
       </div>
+      <figure class="ritratto" aria-label="Portrait of Aldo Dadone">
+        <svg viewBox="0 0 600 640" role="img" aria-label="Aldo Dadone">
+          <defs>
+            <clipPath id="taglio-ritratto"><path d="M300 150C428 146 540 230 536 368C532 500 432 606 300 604C160 602 64 500 66 362C68 222 172 154 300 150Z"/><rect x="-50" y="-60" width="700" height="430"/></clipPath>
+          </defs>
+          <path class="r-dietro" d="M318 176C448 186 566 270 548 404C532 524 418 628 290 616C152 604 52 494 76 356C98 226 196 168 318 176Z"/>
+          <path class="r-sasso" d="M300 150C428 146 540 230 536 368C532 500 432 606 300 604C160 602 64 500 66 362C68 222 172 154 300 150Z"/>
+          <image href="../img/foto_cta.webp" x="40" y="66" width="520" height="522" clip-path="url(#taglio-ritratto)"/>
+          <path class="r-onda" d="M420 600q50-26 100 0"/><path class="r-onda" d="M442 580q28-15 56 0"/>
+          <circle class="r-ciottolo" cx="92" cy="560" r="26"/>
+          <circle class="r-ciottolo2" cx="540" cy="150" r="16"/>
+        </svg>
+      </figure>
     </div>
   </section>
 
@@ -63,7 +63,7 @@
     <div class="wrap">
       <h2 id="t-servizi">Three ways I can help</h2>
       <p class="intro">Each one has a fixed price, so you know the cost before we start. Every project begins with a conversation about what you actually need.</p>
-      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Services">
+      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Services" data-comandi="minimi">
       <div class="binario griglia">
         <article class="card">
           <div class="sasso" aria-hidden="true"></div>
@@ -103,7 +103,10 @@
         </article>
       </div>
       </div>
-      <p class="nota-prezzi">Also available: brand starter kits for makers and small businesses (logo, labels, social templates) from CA$1,200, and workshops for staff and volunteers on inclusive communication. Every package includes a one-hour online training session for your team. Prices in Canadian dollars; the final quote depends on the scope we agree together.</p>
+      <div class="extra">
+        <p class="incluso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 14c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5z"/><path d="M12 12c0-3.4 2.6-5.6 6-5.6 0 3.4-2.6 5.6-6 5.6z"/></svg>Every package includes a one-hour online training session for your team.</p>
+        <p class="nota-prezzi">Also available: brand starter kits for makers and small businesses (logo, labels, social templates) from CA$1,200, and workshops for staff and volunteers on inclusive communication. Prices in Canadian dollars; the final quote depends on the scope we agree together.</p>
+      </div>
     </div>
   </section>
 
@@ -113,7 +116,7 @@
       <blockquote class="tesi">
         <p>One person, from the data to the document. I understand what you do, measure it honestly, make it clear and beautiful, and help your team carry on without me.</p>
       </blockquote>
-      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Why work with me">
+      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Why work with me" data-comandi="minimi">
         <ol class="binario ragioni">
         <li>
           <span class="segno"><svg class="icona" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 9c5 0 7 7 11 7"/><path pathLength="1" d="M5 23c5 0 7-7 11-7"/><path pathLength="1" d="M16 16h11"/><path pathLength="1" d="M23 12l4 4-4 4"/></svg></span>
@@ -159,7 +162,7 @@
       <h2 id="t-concept">Concept studies</h2>
       <p class="intro">These are self-initiated concepts, not client work. They show how I would approach real Muskoka needs, using public data and fictional examples. No organisation commissioned or endorsed them.</p>
 
-      <div class="carosello" data-per="1,1,1" role="region" aria-roledescription="carousel" aria-label="Concept studies" data-altezza="variabile">
+      <div class="carosello" data-per="1,1,1" role="region" aria-roledescription="carousel" aria-label="Concept studies" data-altezza="variabile" data-comandi="minimi">
       <div class="binario concetti">
       <article class="concept">
         <header class="concept-testa">
@@ -231,15 +234,15 @@
         <figure class="tavola">
           <div class="post-fila">
             <div class="post" data-theme="autunno">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
+              <svg viewBox="0 0 100 46" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
               <b>Quiet weeks on the lake</b><small>Autumn</small>
             </div>
             <div class="post" data-theme="inverno">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
+              <svg viewBox="0 0 100 46" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
               <b>The fire’s on. The trails are open.</b><small>Winter</small>
             </div>
             <div class="post" data-theme="primavera">
-              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
+              <svg viewBox="0 0 100 46" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
               <b>First paddle of the year</b><small>Spring</small>
             </div>
           </div>
@@ -264,7 +267,7 @@
     <div class="wrap">
       <h2 id="t-lavori">Work I’ve done</h2>
       <p class="intro">For more than seven years I’ve worked with non-profits, schools, European projects and training providers in Italy and across Europe.</p>
-      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Work I have done" data-larghezza="stretta">
+      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Work I have done" data-larghezza="stretta" data-comandi="minimi">
         <ul class="binario elenco">
           <li>
             <p class="cat">Sustainability · Training</p>
@@ -304,7 +307,16 @@
           </li>
         </ul>
       </div>
-      <p class="certificazioni tenue">Certifications include Graphic Design (CalArts), Project Management (UC Irvine, IBM), Social Change Management (Politecnico di Milano), Enterprise Design Thinking (IBM) and training in diversity, equity and intercultural mediation.</p>
+      <div class="certificazioni">
+        <p class="cert-tit">Certifications and training</p>
+        <ul class="chips">
+          <li class="chip">Graphic Design · CalArts</li>
+          <li class="chip chip-2">Project Management · UC Irvine, IBM</li>
+          <li class="chip chip-3">Social Change Management · Politecnico di Milano</li>
+          <li class="chip chip-2">Enterprise Design Thinking · IBM</li>
+          <li class="chip">Diversity, equity and intercultural mediation</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -331,11 +343,22 @@
   </section>
 
   <section class="sezione" aria-labelledby="t-storia">
-    <div class="wrap"><div class="storia">
-      <h2 id="t-storia">Why Muskoka</h2>
-      <p>Muskoka is where I hope to build my life. Until then, I work remotely from Rome, and I’d rather start by being useful: learning how the community works, and helping the people who keep it going.</p>
-      <p class="tenue">I know Muskoka is more than summer and cottages. I’d like to work with those who look after it all year round.</p>
-    </div></div>
+    <div class="wrap">
+      <div class="banda-lago">
+        <div class="storia">
+          <h2 id="t-storia">Why Muskoka</h2>
+          <p>Muskoka is where I hope to build my life. Until then, I work remotely from Rome, and I’d rather start by being useful: learning how the community works, and helping the people who keep it going.</p>
+          <p class="tenue">I know Muskoka is more than summer and cottages. I’d like to work with those who look after it all year round.</p>
+        </div>
+        <svg class="increspature" viewBox="0 0 320 260" aria-hidden="true">
+          <ellipse class="i1" cx="170" cy="150" rx="140" ry="62"/>
+          <ellipse class="i2" cx="170" cy="150" rx="100" ry="44"/>
+          <ellipse class="i3" cx="170" cy="150" rx="60" ry="26"/>
+          <path class="i-sasso" d="M160 136c14-6 32-2 34 10s-12 20-28 19-26-7-24-16 6-10 18-13z"/>
+          <circle class="i-goccia" cx="236" cy="70" r="9"/>
+        </svg>
+      </div>
+    </div>
   </section>
 
   <div class="wrap">

@@ -164,7 +164,7 @@
 
   var gruppi = [
     '.sezione h2', '.sezione .intro', '.tesi', '.onesta', '.carosello',
-    '.nota-prezzi', '.numeri > li', '.certificazioni', '.storia p', '.invito'
+    '.extra', '.certificazioni', '.banda-lago', '.invito'
   ];
   var elementi = document.querySelectorAll(gruppi.join(','));
   for (var i = 0; i < elementi.length; i++) {
