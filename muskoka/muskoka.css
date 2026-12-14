@@ -559,3 +559,27 @@ footer{margin-top:48px}
   .invito{margin-top:32px;padding:36px 22px 140px}
   footer{margin-top:36px}
 }
+
+/* ===== pagina cottage: la stampa del lago di esempio ===== */
+.stampa{margin:0;background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:16px 16px 14px;max-width:420px;justify-self:end;width:100%}
+.stampa-svg{display:block;width:100%;height:auto;border-radius:14px}
+.stampa .p-fondo{fill:var(--surface);transition:fill .5s var(--curva)}
+.stampa .p-c{fill:none;stroke:var(--secondary);stroke-width:1.6;transition:stroke .5s var(--curva)}
+.stampa .p-c0{opacity:.85}.stampa .p-c1{opacity:.72}.stampa .p-c2{opacity:.6}.stampa .p-c3{opacity:.5}
+.stampa .p-c4{opacity:.4}.stampa .p-c5{opacity:.3}.stampa .p-c6{opacity:.22}.stampa .p-c7{opacity:.15}
+.stampa .p-lago{fill:var(--primary);transition:fill .5s var(--curva)}
+.stampa .p-tit{font-family:var(--font-display);font-size:40px;fill:var(--ink);transition:fill .5s var(--curva)}
+.stampa .p-sotto{font-family:var(--font-sans);font-size:15px;font-weight:600;letter-spacing:.04em;fill:var(--ink-muted)}
+.stampa figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.stampa-nota{font-size:13px;font-weight:600;color:var(--ink-muted)}
+.stagioni{display:flex;flex-wrap:wrap;gap:6px}
+.stagione{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 7px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-raised);color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s}
+.stagione i{width:12px;height:12px;border-radius:50%;display:block}
+.stagione[aria-pressed="true"]{border-color:var(--ink);background:var(--surface)}
+.stagione:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (max-width:960px){.stampa{justify-self:stretch;max-width:380px}}
+@media (max-width:600px){
+  .pagina-cottage .apertura-griglia{gap:20px}
+  .stampa{max-width:none;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.stampa *{transition:none!important}}
