@@ -350,8 +350,9 @@ footer a{color:inherit}
 @media (max-width:960px){.carosello{--per:var(--per-t,2)}}
 @media (max-width:600px){
   .carosello{--per:1;--gap:14px}
-  .carosello .binario{grid-auto-columns:86%;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
-  .carosello[data-per="1,1,1"] .binario{grid-auto-columns:92%}
+  /* telefono: la scheda attiva sta al centro, con le vicine che spuntano ai due lati */
+  .carosello .binario{grid-auto-columns:82vw;margin-inline:-20px;padding-inline:9vw;scroll-padding-inline:9vw}
+  .carosello .binario>*{scroll-snap-align:center}
   .freccia{width:42px;height:42px}
 }
 
@@ -373,8 +374,10 @@ footer a{color:inherit}
 .lati .lato:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .carosello.pieno .lati{display:none}
 @media (max-width:600px){
-  .lati .lato.indietro{left:-12px}
-  .lati .lato.avanti{right:-12px}
+  /* le freccette stanno nello spazio tra una scheda e l'altra, non sul testo */
+  .lati .lato{width:28px;height:28px}
+  .lati .lato.indietro{left:calc(4.5vw - 34px)}
+  .lati .lato.avanti{right:calc(4.5vw - 34px)}
 }
 @media (prefers-reduced-motion:reduce){.lati .lato{transition:none}}
 .lati .punti{display:none!important}
