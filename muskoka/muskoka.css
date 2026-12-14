@@ -493,3 +493,71 @@ footer a{color:inherit}
   .incluso{font-size:14px;border-radius:20px}
 }
 .sezione:has(.banda-lago){padding-bottom:0}
+
+/* ===== sfondo: mappa dei laghi del Muskoka a increspature =====
+   Laghi, baia e fiumi da Natural Earth (pubblico dominio), addolciti;
+   attorno all'acqua le curve concentriche del motivo "sassi e increspature".
+   Ferma, nei colori della stagione, quasi invisibile. */
+.mappa-sfondo{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.06}
+.mappa-sfondo .m-curva{fill:none;stroke:var(--secondary);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.mappa-sfondo .m-c0{opacity:.9}.mappa-sfondo .m-c1{opacity:.75}.mappa-sfondo .m-c2{opacity:.6}
+.mappa-sfondo .m-c3{opacity:.45}.mappa-sfondo .m-c4{opacity:.32}.mappa-sfondo .m-c5{opacity:.2}
+.mappa-sfondo .m-fiumi{fill:none;stroke:var(--secondary);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mappa-sfondo .m-baia{fill:var(--secondary);fill-opacity:.45;fill-rule:evenodd}
+.mappa-sfondo .m-laghi{fill:var(--secondary);fill-rule:evenodd}
+@media print{.mappa-sfondo{display:none}}
+
+/* ===== spazi più compatti: sezioni, interlinea, schede ===== */
+body{line-height:1.6}
+p{margin:0 0 12px}
+.apertura{padding:36px 0 40px}
+.apertura .lead{margin:18px 0 22px;line-height:1.55}
+.azioni{margin-bottom:18px}
+.sezione{padding:56px 0 0}
+.sezione:last-of-type{padding-bottom:0}
+h2{margin-bottom:8px}
+.intro{margin-bottom:22px;line-height:1.55}
+.card{padding:22px 20px 20px}
+.card h3{margin:10px 0 6px}
+.card p{line-height:1.55;margin-bottom:10px}
+.card ul{margin-bottom:12px;line-height:1.45}
+.card li{margin-bottom:5px}
+.prezzo{padding-top:12px}
+.carosello .binario{padding-bottom:12px}
+.carosello[data-comandi="minimi"] .binario{padding-bottom:12px}
+.tesi{margin:4px 0 24px}
+.ragioni li{padding:20px 20px 18px}
+.ragioni p{line-height:1.55}
+.segno{margin-bottom:2px}
+.onesta{margin-top:14px;padding:18px 22px}
+.extra{margin-top:12px}
+.concept{padding:26px 28px}
+.concept dd{line-height:1.5}
+.tavola{padding:20px}
+.tavola-sotto{margin-bottom:14px}
+.carosello .elenco li{padding:20px 20px 20px}
+.elenco .desc{line-height:1.5}
+.carosello .passi li{padding:18px 20px 20px}
+.passi li::before{margin-bottom:8px}
+.passi p{line-height:1.5}
+.carosello:has(.pratico){margin-top:14px}
+.pratico div{padding:18px 20px}
+.pratico p{line-height:1.5}
+.certificazioni{margin-top:18px}
+.banda-lago{padding:40px 44px}
+.storia p{line-height:1.6}
+.invito{margin-top:40px;padding:44px 40px}
+footer{margin-top:48px}
+@media (max-width:600px){
+  body{line-height:1.55}
+  .apertura{padding:16px 0 28px}
+  .sezione{padding-top:44px}
+  .intro{margin-bottom:18px}
+  .card{padding:20px 18px 18px}
+  .concept{padding:20px 18px}
+  .tesi{margin-bottom:18px}
+  .tesi p{font-size:21px;line-height:1.35;padding-left:20px}
+  .banda-lago{padding:28px 20px}
+  .invito{margin-top:32px;padding:36px 22px 140px}
+  footer{margin-top:36px}
+}
