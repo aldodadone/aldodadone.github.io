@@ -1,23 +1,140 @@
-/* Muskoka · animazioni d'entrata: ogni elemento appare una volta sola,
-   quando entra nello schermo. Niente movimento continuo. © 2026 Aldo Dadone */
+/* Muskoka · © 2026 Aldo Dadone
+   1. Caroselli orizzontali: le liste lunghe scorrono di lato, con frecce,
+      punti e la scheda non visibile per intero leggermente attenuata.
+   2. Animazioni d'entrata: ogni blocco appare una volta sola, quando entra
+      nello schermo. Niente movimento continuo. */
 (function () {
   'use strict';
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calmo || !('IntersectionObserver' in window)) return;
+
+  /* ---------- 1. caroselli ---------- */
+  var FRECCIA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+
+  function carosello(box) {
+    var binario = box.querySelector('.binario');
+    if (!binario) return;
+    var schede = Array.prototype.slice.call(binario.children);
+    binario.setAttribute('tabindex', '0');
+    schede.forEach(function (s, i) {
+      s.setAttribute('role', 'group');
+      s.setAttribute('aria-roledescription', 'slide');
+      s.setAttribute('aria-label', (i + 1) + ' of ' + schede.length);
+    });
+
+    var comandi = document.createElement('div');
+    comandi.className = 'comandi';
+    comandi.innerHTML =
+      '<div class="punti" role="group" aria-label="Choose a slide"></div>' +
+      '<div class="frecce">' +
+      '<button type="button" class="freccia indietro" aria-label="Previous">' + FRECCIA + '</button>' +
+      '<button type="button" class="freccia avanti" aria-label="Next">' + FRECCIA + '</button>' +
+      '</div>';
+    box.appendChild(comandi);
+    var punti = comandi.querySelector('.punti');
+    var indietro = comandi.querySelector('.indietro');
+    var avanti = comandi.querySelector('.avanti');
+
+    function passo() {
+      if (schede.length < 2) return binario.clientWidth;
+      return schede[1].offsetLeft - schede[0].offsetLeft;
+    }
+    function perVista() {
+      return Math.max(1, Math.round((binario.clientWidth + 2) / passo()));
+    }
+    function pagine() { return Math.ceil(schede.length / perVista()); }
+    function vaiA(p) {
+      var max = binario.scrollWidth - binario.clientWidth;
+      var x = Math.min(max, p * perVista() * passo());
+      binario.scrollTo({ left: x, behavior: calmo ? 'auto' : 'smooth' });
+    }
+    function paginaAttuale() {
+      var max = binario.scrollWidth - binario.clientWidth;
+      if (binario.scrollLeft >= max - 4) return pagine() - 1;
+      return Math.round(binario.scrollLeft / (perVista() * passo()));
+    }
+
+    function costruisciPunti() {
+      var n = pagine();
+      punti.innerHTML = '';
+      for (var i = 0; i < n; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'punto';
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ' of ' + n);
+        (function (k) { b.addEventListener('click', function () { vaiA(k); }); })(i);
+        punti.appendChild(b);
+      }
+      box.classList.toggle('pieno', n < 2);
+      aggiorna();
+    }
+
+    function aggiorna() {
+      var max = binario.scrollWidth - binario.clientWidth;
+      indietro.disabled = binario.scrollLeft <= 4;
+      avanti.disabled = binario.scrollLeft >= max - 4;
+      var p = paginaAttuale();
+      var bottoni = punti.children;
+      for (var i = 0; i < bottoni.length; i++) {
+        if (i === p) bottoni[i].setAttribute('aria-current', 'true');
+        else bottoni[i].removeAttribute('aria-current');
+      }
+    }
+
+    indietro.addEventListener('click', function () { vaiA(Math.max(0, paginaAttuale() - 1)); });
+    avanti.addEventListener('click', function () { vaiA(Math.min(pagine() - 1, paginaAttuale() + 1)); });
+    binario.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); avanti.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); indietro.click(); }
+    });
+
+    var attesa;
+    binario.addEventListener('scroll', function () {
+      cancelAnimationFrame(attesa);
+      attesa = requestAnimationFrame(aggiorna);
+    }, { passive: true });
+
+    /* le schede che si vedono per intero sono "attive"; le altre si attenuano */
+    if ('IntersectionObserver' in window) {
+      var vista = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) {
+          var dentro = v.intersectionRatio > 0.85;
+          v.target.classList.toggle('attiva', dentro);
+          v.target.classList.toggle('lontana', !dentro);
+        });
+      }, { root: binario, threshold: [0, 0.85, 1] });
+      schede.forEach(function (s) { vista.observe(s); });
+    } else {
+      schede.forEach(function (s) { s.classList.add('attiva'); });
+    }
+
+    var ritardo;
+    window.addEventListener('resize', function () {
+      clearTimeout(ritardo);
+      ritardo = setTimeout(costruisciPunti, 150);
+    });
+    costruisciPunti();
+  }
+
+  var scatole = document.querySelectorAll('.carosello');
+  for (var c = 0; c < scatole.length; c++) carosello(scatole[c]);
+
+  /* ---------- 2. animazioni d'entrata ---------- */
+  if (calmo || !('IntersectionObserver' in window)) {
+    for (var k = 0; k < scatole.length; k++) scatole[k].classList.add('visibile');
+    return;
+  }
 
   var gruppi = [
-    '.sezione h2', '.sezione .intro', '.tesi', '.ragioni > li', '.onesta',
-    '.griglia > .card', '.nota-prezzi', '.concept', '.numeri > li', '.elenco > li',
-    '.certificazioni', '.passi > li', '.pratico > div', '.storia p', '.invito'
+    '.sezione h2', '.sezione .intro', '.tesi', '.onesta', '.carosello',
+    '.nota-prezzi', '.numeri > li', '.certificazioni', '.storia p', '.invito'
   ];
   var elementi = document.querySelectorAll(gruppi.join(','));
   for (var i = 0; i < elementi.length; i++) {
     var el = elementi[i];
     el.classList.add('rivela');
-    /* sfalsa i fratelli dello stesso gruppo: 70 ms l'uno, al massimo 6 */
     var n = 0, p = el.previousElementSibling;
     while (p && n < 6) { if (p.tagName === el.tagName) n++; p = p.previousElementSibling; }
-    el.style.setProperty('--ritardo', (n * 70) + 'ms');
+    el.style.setProperty('--ritardo', (el.classList.contains('carosello') ? 0 : n * 70) + 'ms');
   }
   document.documentElement.classList.add('anima');
 
