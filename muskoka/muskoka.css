@@ -234,3 +234,50 @@ footer a{color:inherit}
   body{background:#fff}
   .card,.concept,.numeri li{box-shadow:none;border:1px solid #bbb}
 }
+
+/* ===== perché lavorare con me ===== */
+.tesi{margin:8px 0 36px;padding:0;max-width:30em}
+.tesi p{font-family:var(--font-display);font-weight:400;font-size:clamp(23px,2.5vw,30px);line-height:1.35;color:var(--ink);margin:0;position:relative;padding-left:28px}
+.tesi p::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:999px;background:var(--accent)}
+.ragioni{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:r}
+.ragioni li{counter-increment:r;position:relative;background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:24px 24px 22px}
+.ragioni li::before{content:counter(r);display:grid;place-items:center;width:44px;height:38px;margin-bottom:6px;font-family:var(--font-display);font-size:18px;color:var(--primary-ink);background:var(--primary-soft);border-radius:48% 52% 45% 55%/55% 48% 52% 45%}
+.ragioni li:nth-child(3n+2)::before{background:var(--secondary-soft);color:var(--secondary);border-radius:55% 45% 52% 48%/48% 55% 45% 52%}
+.ragioni li:nth-child(3n)::before{background:var(--accent-soft);color:var(--accent-ink);border-radius:45% 55% 48% 52%/52% 45% 55% 48%}
+.ragioni h3{margin:8px 0 8px;font-size:20px}
+.ragioni p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-muted)}
+.onesta{margin-top:24px;border-radius:var(--radius-lg);background:var(--secondary-soft);padding:22px 26px;max-width:760px}
+.onesta h3{margin:0 0 6px;font-size:19px}
+.onesta p{margin:0;font-size:15.5px;line-height:1.65}
+@media (max-width:960px){.ragioni{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.ragioni{grid-template-columns:1fr}}
+
+/* ===== grafici: anelli e barre ===== */
+.anelli .valore{stroke-dasharray:263.9;stroke-dashoffset:calc(263.9 - var(--v))}
+.barra i{transform-origin:left center}
+
+/* ===== animazioni leggere: solo d'entrata, una volta ===== */
+@media (prefers-reduced-motion:no-preference){
+  .anima .rivela{opacity:0;transform:translateY(18px);transition:opacity .7s var(--curva) var(--ritardo,0ms),transform .7s var(--curva) var(--ritardo,0ms)}
+  .anima .rivela.visibile{opacity:1;transform:none}
+  .anima .concept.rivela .valore{stroke-dashoffset:263.9;transition:stroke-dashoffset 1.3s var(--curva) .35s}
+  .anima .concept.rivela.visibile .valore{stroke-dashoffset:calc(263.9 - var(--v))}
+  .anima .concept.rivela .anelli li:nth-child(2) .valore{transition-delay:.5s}
+  .anima .concept.rivela .anelli li:nth-child(3) .valore{transition-delay:.65s}
+  .anima .concept.rivela .barra i{transform:scaleX(0);transition:transform 1.1s var(--curva) .35s}
+  .anima .concept.rivela.visibile .barra i{transform:none}
+  .anima .concept.rivela .barre li:nth-child(2) .barra i{transition-delay:.45s}
+  .anima .concept.rivela .barre li:nth-child(3) .barra i{transition-delay:.55s}
+  .anima .concept.rivela .barre li:nth-child(4) .barra i{transition-delay:.65s}
+  .anima .concept.rivela .post{opacity:0;transform:translateY(12px) scale(.97);transition:opacity .6s var(--curva),transform .6s var(--curva)}
+  .anima .concept.rivela.visibile .post{opacity:1;transform:none}
+  .anima .concept.rivela.visibile .post:nth-child(1){transition-delay:.3s}
+  .anima .concept.rivela.visibile .post:nth-child(2){transition-delay:.42s}
+  .anima .concept.rivela.visibile .post:nth-child(3){transition-delay:.54s}
+}
+/* al passaggio: solo l'ombra e il sasso, il resto resta fermo */
+.card,.ragioni li,.numeri li{transition:box-shadow .3s var(--curva)}
+.card:hover,.ragioni li:hover,.numeri li:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px rgba(0,0,0,.09)}
+.card .sasso{transition:transform .5s var(--curva)}
+.card:hover .sasso{transform:scale(1.08) rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.card .sasso,.card,.ragioni li,.numeri li{transition:none}.card:hover .sasso{transform:none}}
