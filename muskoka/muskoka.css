@@ -109,10 +109,24 @@ p{margin:0 0 14px}
 .nota-prezzi{font-size:14.5px;color:var(--ink-muted);margin-top:20px;max-width:46em}
 
 /* studi di concept */
-.concept{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:32px;margin-bottom:24px}
-.concept:nth-of-type(even) .tavola{order:-1}
+.concept{display:grid;grid-template-columns:1fr 1.05fr;grid-template-areas:"testa tavola" "dettagli tavola" "fonte tavola";grid-template-rows:auto 1fr auto;column-gap:36px;align-items:start;background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:32px;margin-bottom:24px}
+.concept-testa{grid-area:testa}
+.concept .tavola{grid-area:tavola;margin:0;align-self:center}
+.concept .fonte{grid-area:fonte}
+.concept .dettagli{grid-area:dettagli}
+.dettagli{margin-top:12px}
+.dettagli summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--secondary);padding:6px 14px 6px 12px;margin-left:-12px;border-radius:999px;transition:background-color .2s var(--curva)}
+.dettagli summary::-webkit-details-marker{display:none}
+.dettagli summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--curva)}
+.dettagli[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.dettagli summary:hover{background:var(--secondary-soft)}
+.dettagli summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:root{interpolate-size:allow-keywords}
+.dettagli::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--curva),content-visibility .45s allow-discrete}
+.dettagli[open]::details-content{block-size:auto}
+@media (prefers-reduced-motion:reduce){.dettagli::details-content{transition:none}}
 .concept h3{font-size:25px;margin-top:14px}
-.concept dl{margin:16px 0 0}
+.concept dl{margin:4px 0 0}
 .concept dt{font-weight:700;font-size:14px;color:var(--ink);margin-top:12px}
 .concept dd{margin:2px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-muted)}
 .fonte{font-size:13px;line-height:1.5;color:var(--ink-muted);margin:14px 0 0}
@@ -210,7 +224,8 @@ footer a{color:inherit}
   .griglia{grid-template-columns:1fr}
   .griglia .card{max-width:620px}
   .concept{grid-template-columns:1fr;gap:24px}
-  .concept:nth-of-type(even) .tavola{order:0}
+  .concept{grid-template-columns:1fr;grid-template-areas:"testa" "tavola" "fonte" "dettagli";grid-template-rows:none}
+  .concept .tavola{margin-top:16px}
   .numeri{grid-template-columns:repeat(2,1fr)}
   .passi{grid-template-columns:repeat(2,1fr)}
   .pratico{grid-template-columns:1fr}
@@ -317,9 +332,14 @@ footer a{color:inherit}
 .carosello .binario>.lontana{opacity:.5;transform:scale(.965)}
 
 /* le schede "Work I've done" e "Practical details" diventano carte */
-.carosello .elenco li{background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:56px 24px 24px;font-size:16px;line-height:1.65}
-.carosello .elenco li::before{left:24px;top:24px;width:26px;height:22px}
-.carosello .elenco li b{display:block;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin-bottom:6px}
+.carosello .elenco li{background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:22px 22px 24px;position:relative;overflow:hidden}
+.carosello .elenco li::before{left:auto;right:-30px;top:-30px;width:72px;height:60px;opacity:.18}
+.elenco .cat{margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.elenco .cifra{margin:0;font-family:var(--font-display);font-weight:500;font-size:34px;line-height:1.1;color:var(--primary)}
+.elenco li:nth-child(3n+2) .cifra{color:var(--secondary)}
+.elenco li:nth-child(3n) .cifra{color:var(--accent-ink)}
+.elenco h3{margin:8px 0 6px;font-size:18px;line-height:1.3}
+.elenco .desc{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-muted)}
 .carosello .passi li{background:var(--surface-raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:22px 22px 24px}
 .carosello .pratico{margin-top:0}
 .carosello:has(.pratico){margin-top:24px}
@@ -381,3 +401,24 @@ footer a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){.lati .lato{transition:none}}
 .lati .punti{display:none!important}
+
+/* concept: ogni scheda ha la sua altezza, senza allungarsi sulla più alta */
+.carosello .concetti{align-items:start}
+.carosello .concetti .concept{margin:0}
+/* telefono: schede più strette dove il contenuto è breve, testo più compatto */
+@media (max-width:600px){
+  .carosello[data-larghezza="stretta"] .binario{grid-auto-columns:70vw;padding-inline:15vw;scroll-padding-inline:15vw}
+  .concept{padding:22px 18px}
+  .concept h3{font-size:22px}
+  .concept dd{font-size:15px}
+  .elenco .cifra{font-size:30px}
+}
+@media (max-width:600px){
+  .concept{row-gap:12px}
+  .concept .tavola{margin-top:4px}
+  .concept .fonte{margin:0}
+  .dettagli{margin-top:0}
+  .tavola-sotto{line-height:1.5}
+}
+.carosello[data-altezza="variabile"] .binario{overflow-y:hidden;transition:height .45s var(--curva)}
+@media (prefers-reduced-motion:reduce){.carosello[data-altezza="variabile"] .binario{transition:none}}

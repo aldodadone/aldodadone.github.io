@@ -13,9 +13,9 @@
 <meta property="og:image" content="https://aldodadone.github.io/img/og.jpg">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/fraunces-soft-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="muskoka.css?v=202612140755">
+<link rel="stylesheet" href="muskoka.css?v=202612140815">
 <script src="stagione.js?v=202612140730"></script>
-<script src="muskoka.js?v=202612140750" defer></script>
+<script src="muskoka.js?v=202612140820" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Skip to content</a>
@@ -159,77 +159,76 @@
       <h2 id="t-concept">Concept studies</h2>
       <p class="intro">These are self-initiated concepts, not client work. They show how I would approach real Muskoka needs, using public data and fictional examples. No organisation commissioned or endorsed them.</p>
 
-      <div class="carosello" data-per="1,1,1" role="region" aria-roledescription="carousel" aria-label="Concept studies">
+      <div class="carosello" data-per="1,1,1" role="region" aria-roledescription="carousel" aria-label="Concept studies" data-altezza="variabile">
       <div class="binario concetti">
       <article class="concept">
-        <div>
+        <header class="concept-testa">
           <span class="chip chip-2">Concept · Lake associations</span>
           <h3>Lake health at a glance</h3>
+        </header>
+        <figure class="tavola">
+          <p class="tavola-tit">Our lakes in 2025</p>
+          <p class="tavola-sotto">Share of sampled sites. The first two levels can harm sensitive aquatic life.</p>
+          <ul class="anelli">
+            <li>
+              <svg viewBox="0 0 100 100" role="img" aria-label="31 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:81.8"/><text x="50" y="58" text-anchor="middle">31%</text></svg>
+              <span>calcium below 2 mg/L</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 100 100" role="img" aria-label="28 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:73.9"/><text x="50" y="58" text-anchor="middle">28%</text></svg>
+              <span>chloride above 10 mg/L</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 100 100" role="img" aria-label="94 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:248.1"/><text x="50" y="58" text-anchor="middle">94%</text></svg>
+              <span>calcium down over ten years</span>
+            </li>
+          </ul>
+        </figure>
+        <p class="fonte">Data: District of Muskoka lake water quality results for 2025, as reported by South Muskoka Doppler on 14 October 2026.</p>
+        <details class="dettagli" open>
+          <summary>How I approached it</summary>
           <dl>
             <dt>The need</dt>
             <dd>Water quality reports are rich and careful, but most members never get past the first page.</dd>
             <dt>The approach</dt>
             <dd>Three numbers, one sentence each, and a clear link to the full report. Nothing dramatic: the data speaks for itself.</dd>
           </dl>
-          <p class="fonte">Data: District of Muskoka lake water quality results for 2025, as reported by South Muskoka Doppler on 14 October 2026.</p>
-        </div>
-        <figure class="tavola" style="margin:0">
-          <p class="tavola-tit">Our lakes in 2025</p>
-          <p class="tavola-sotto">Share of sampled sites</p>
-          <ul class="anelli">
-            <li>
-              <svg viewBox="0 0 100 100" role="img" aria-label="31 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:81.8"/><text x="50" y="58" text-anchor="middle">31%</text></svg>
-              <span>calcium below 2 mg/L, low enough to stress sensitive aquatic life</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 100 100" role="img" aria-label="28 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:73.9"/><text x="50" y="58" text-anchor="middle">28%</text></svg>
-              <span>chloride above 10 mg/L, mostly from road salt</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 100 100" role="img" aria-label="94 percent"><circle class="fondo-anello" cx="50" cy="50" r="42"/><circle class="valore" cx="50" cy="50" r="42" style="--v:248.1"/><text x="50" y="58" text-anchor="middle">94%</text></svg>
-              <span>calcium lower than ten years ago, though the decline is slowing</span>
-            </li>
-          </ul>
-        </figure>
+        </details>
       </article>
 
       <article class="concept">
-        <div>
+        <header class="concept-testa">
           <span class="chip">Concept · Non-profits</span>
           <h3>Community needs on one page</h3>
+        </header>
+        <figure class="tavola">
+          <p class="tavola-tit">Working in Muskoka</p>
+          <p class="tavola-sotto">Why stable, local support matters</p>
+          <ul class="barre">
+            <li><div class="riga"><span>Median job income, Muskoka</span><b>$32,000</b></div><div class="barra"><i style="width:80%"></i></div></li>
+            <li><div class="riga"><span>Median job income, Ontario</span><b>$38,000</b></div><div class="barra"><i style="width:95%"></i></div></li>
+            <li><div class="riga"><span>Part-time or part-year workers</span><b>51%</b></div><div class="barra"><i style="width:51%"></i></div></li>
+            <li><div class="riga"><span>Renters paying 30%+ of income on housing</span><b>39.4%</b></div><div class="barra"><i style="width:39.4%"></i></div></li>
+          </ul>
+        </figure>
+        <p class="fonte">Data: Muskoka Community Foundation, Vital Signs 2023; District of Muskoka, Fast Facts 2024.</p>
+        <details class="dettagli" open>
+          <summary>How I approached it</summary>
           <dl>
             <dt>The need</dt>
             <dd>Funders and boards read dozens of applications. The context of your work has to be understood in seconds.</dd>
             <dt>The approach</dt>
             <dd>A one-page summary that puts local figures side by side, so the “why” of a project is visible before anyone reads a paragraph.</dd>
           </dl>
-          <p class="fonte">Data: Muskoka Community Foundation, Vital Signs 2023; District of Muskoka, Fast Facts 2024.</p>
-        </div>
-        <figure class="tavola" style="margin:0">
-          <p class="tavola-tit">Working in Muskoka</p>
-          <p class="tavola-sotto">Why stable, local support matters</p>
-          <ul class="barre">
-            <li><div class="riga"><span>Median employment income, Muskoka</span><b>$32,000</b></div><div class="barra"><i style="width:80%"></i></div></li>
-            <li><div class="riga"><span>Median employment income, Ontario</span><b>$38,000</b></div><div class="barra"><i style="width:95%"></i></div></li>
-            <li><div class="riga"><span>Workers employed part-time or part of the year</span><b>51%</b></div><div class="barra"><i style="width:51%"></i></div></li>
-            <li><div class="riga"><span>Renters spending 30% or more of income on housing</span><b>39.4%</b></div><div class="barra"><i style="width:39.4%"></i></div></li>
-          </ul>
-        </figure>
+        </details>
       </article>
 
       <article class="concept">
-        <div>
+        <header class="concept-testa">
           <span class="chip chip-3">Concept · Lodges</span>
           <h3>One look, four seasons</h3>
-          <dl>
-            <dt>The need</dt>
-            <dd>Summer sells itself. The rest of the year needs a reason, and a look that stays recognisable.</dd>
-            <dt>The approach</dt>
-            <dd>One set of templates with the same shapes and type, and a palette that follows the seasons. Shown here for a fictional small lodge on Lake of Bays.</dd>
-          </dl>
-          <p class="fonte">Fictional example: the lodge and its posts do not exist.</p>
-        </div>
-        <figure class="tavola" style="margin:0">
+        </header>
+        <figure class="tavola">
           <div class="post-fila">
             <div class="post" data-theme="autunno">
               <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="s1" x="68" y="-10" width="20" height="38" rx="7"/><rect class="s2" x="38" y="10" width="26" height="22" rx="7"/><circle class="s3" cx="86" cy="30" r="5"/><path class="rip" d="M42 26 q9 -6 18 0"/><path class="rip" d="M46 20 q5 -3.5 10 0"/></svg>
@@ -245,6 +244,16 @@
             </div>
           </div>
         </figure>
+        <p class="fonte">Fictional example: the lodge and its posts do not exist.</p>
+        <details class="dettagli" open>
+          <summary>How I approached it</summary>
+          <dl>
+            <dt>The need</dt>
+            <dd>Summer sells itself. The rest of the year needs a reason, and a look that stays recognisable.</dd>
+            <dt>The approach</dt>
+            <dd>One set of templates with the same shapes and type, and a palette that follows the seasons. Shown here for a fictional small lodge on Lake of Bays.</dd>
+          </dl>
+        </details>
       </article>
       </div>
       </div>
@@ -255,20 +264,45 @@
     <div class="wrap">
       <h2 id="t-lavori">Work I’ve done</h2>
       <p class="intro">For more than seven years I’ve worked with non-profits, schools, European projects and training providers in Italy and across Europe.</p>
-      <ul class="numeri">
-        <li><b>1,000+</b><span>hours of teaching and training</span></li>
-        <li><b>400</b><span>middle school students reached in one gender equality project</span></li>
-        <li><b>40 h</b><span>course I designed and taught on sustainability reporting</span></li>
-        <li><b>3 days</b><span>of full-day Erasmus+ training delivered in Slovenia</span></li>
-      </ul>
-      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Work I have done">
+      <div class="carosello" data-per="3,2,1" role="region" aria-roledescription="carousel" aria-label="Work I have done" data-larghezza="stretta">
         <ul class="binario elenco">
-        <li><b>Sustainability reporting, taught.</b> A 40-hour online course for unemployed adults: sustainability reports, ESRS and GRI standards, greenwashing and report design. I wrote all the content.</li>
-        <li><b>A school project, from classroom to report.</b> 38 hours of workshops on gender equality in middle schools, plus the project’s communication and reporting.</li>
-        <li><b>A visual identity for a network of anti-discrimination centres.</b> Logo and full communication design for a national LGBTQIA+ non-profit project.</li>
-        <li><b>European training.</b> Coach in an Erasmus+ programme on inclusion in and through sport.</li>
-        <li><b>Social media and content</b> for non-profits and a national sports and social association.</li>
-      </ul>
+          <li>
+            <p class="cat">Sustainability · Training</p>
+            <p class="cifra">40 h</p>
+            <h3>Sustainability reporting, taught</h3>
+            <p class="desc">An online course for unemployed adults on sustainability reports, ESRS and GRI standards, greenwashing and report design. I wrote all the content.</p>
+          </li>
+          <li>
+            <p class="cat">Education · Reporting</p>
+            <p class="cifra">400 students</p>
+            <h3>A school project, from classroom to report</h3>
+            <p class="desc">38 hours of workshops on gender equality in middle schools, plus the project’s communication and reporting.</p>
+          </li>
+          <li>
+            <p class="cat">Design · Non-profit</p>
+            <p class="cifra">Full identity</p>
+            <h3>A network of anti-discrimination centres</h3>
+            <p class="desc">Logo and complete communication design for a national LGBTQIA+ non-profit project.</p>
+          </li>
+          <li>
+            <p class="cat">Training · Europe</p>
+            <p class="cifra">3 days</p>
+            <h3>Erasmus+ training in Slovenia</h3>
+            <p class="desc">Full-day sessions as a coach in a European programme on inclusion in and through sport.</p>
+          </li>
+          <li>
+            <p class="cat">Teaching</p>
+            <p class="cifra">1,000+ h</p>
+            <h3>Teaching and training</h3>
+            <p class="desc">One-to-one tutoring, university admission prep and courses for adults and teachers, all online.</p>
+          </li>
+          <li>
+            <p class="cat">Communication · Non-profit</p>
+            <p class="cifra">7+ years</p>
+            <h3>Social media and content</h3>
+            <p class="desc">Content and social media for LGBTQIA+ non-profits and a national sports and social association.</p>
+          </li>
+        </ul>
       </div>
       <p class="certificazioni tenue">Certifications include Graphic Design (CalArts), Project Management (UC Irvine, IBM), Social Change Management (Politecnico di Milano), Enterprise Design Thinking (IBM) and training in diversity, equity and intercultural mediation.</p>
     </div>

@@ -7,6 +7,12 @@
   'use strict';
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* sul telefono le spiegazioni dei concept partono chiuse: prima il grafico */
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    var aperti = document.querySelectorAll('.dettagli[open]');
+    for (var d = 0; d < aperti.length; d++) aperti[d].removeAttribute('open');
+  }
+
   /* ---------- 1. caroselli ---------- */
   var FRECCIA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 
@@ -80,6 +86,7 @@
     }
 
     function aggiorna() {
+      segnaAttive();
       var max = binario.scrollWidth - binario.clientWidth;
       indietro.disabled = binario.scrollLeft <= 4;
       avanti.disabled = binario.scrollLeft >= max - 4;
@@ -104,18 +111,38 @@
       attesa = requestAnimationFrame(aggiorna);
     }, { passive: true });
 
-    /* le schede che si vedono per intero sono "attive"; le altre si attenuano */
-    if ('IntersectionObserver' in window) {
-      var vista = new IntersectionObserver(function (voci) {
-        voci.forEach(function (v) {
-          var dentro = v.intersectionRatio > 0.85;
-          v.target.classList.toggle('attiva', dentro);
-          v.target.classList.toggle('lontana', !dentro);
-        });
-      }, { root: binario, threshold: [0, 0.85, 1] });
-      schede.forEach(function (s) { vista.observe(s); });
-    } else {
-      schede.forEach(function (s) { s.classList.add('attiva'); });
+    /* schede di altezza molto diversa: il carosello prende l'altezza di
+       quella in vista, così sotto le schede corte non resta un vuoto */
+    var variabile = box.getAttribute('data-altezza') === 'variabile';
+    function adatta(scheda) {
+      var cs = getComputedStyle(binario);
+      var extra = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      binario.style.height = (scheda.offsetHeight + extra) + 'px';
+    }
+
+    /* le schede che si vedono per intero in orizzontale sono "attive";
+       le altre si attenuano. Si calcola a ogni scorrimento. */
+    function segnaAttive() {
+      var r = binario.getBoundingClientRect();
+      schede.forEach(function (s) {
+        var q = s.getBoundingClientRect();
+        var dentro = q.left >= r.left - 2 && q.right <= r.right + 2;
+        s.classList.toggle('attiva', dentro);
+        s.classList.toggle('lontana', !dentro);
+      });
+      if (variabile) {
+        var a = binario.querySelector('.attiva');
+        if (a) adatta(a);
+      }
+    }
+
+    if (variabile && 'ResizeObserver' in window) {
+      /* se una scheda cambia altezza (es. si apre la spiegazione), il carosello la segue */
+      var misura = new ResizeObserver(function () {
+        var a = binario.querySelector('.attiva');
+        if (a) adatta(a);
+      });
+      schede.forEach(function (s) { misura.observe(s); });
     }
 
     var ritardo;
