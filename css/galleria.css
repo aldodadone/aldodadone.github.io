@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Grafica · galleria dei lavori
+   Schede in griglia: ognuna apre sotto di sé un pannello a tutta larghezza
+   con una o più serie di immagini da scorrere. La griglia è «dense», così le
+   schede che seguono riempiono la riga e il pannello scende da solo.
+   ========================================================================== */
+.galleria{padding-top:40px}
+.galleria>h2{margin-bottom:24px}
+.filtri{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));z-index:5;background:var(--fondo);display:none;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -28px 20px;padding:10px 28px;-webkit-overflow-scrolling:touch}
+.js .filtri{display:flex}
+.filtri::-webkit-scrollbar{display:none}
+.filtri button,.serie-scelta button{flex:none;font:700 16px/1.3 var(--testi);color:var(--testo);background:var(--t1);border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+.filtri button span{font-weight:500;color:var(--tenue);margin-left:5px}
+.filtri button:hover,.serie-scelta button:hover{background:var(--linea)}
+.filtri button[aria-pressed="true"],.serie-scelta button[aria-pressed="true"]{background:var(--testo);color:var(--fondo)}
+.filtri button[aria-pressed="true"] span{color:inherit}
+
+.opere{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;grid-auto-flow:dense}
+.opere>li[hidden]{display:none}
+.opera{scroll-margin-top:150px}
+.opera-apri{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:24px;overflow:hidden;background:var(--tinta);color:var(--testo);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tinta-1{--tinta:var(--t1)} .tinta-2{--tinta:var(--t2)} .tinta-3{--tinta:var(--t3)}
+.opera-img{display:block;position:relative;width:100%;aspect-ratio:4/3;flex:none}
+.opera-img img{position:absolute;inset:22px 22px 6px;width:calc(100% - 44px);height:calc(100% - 28px);object-fit:contain}
+.opera-testo{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 22px 20px;width:100%;box-sizing:border-box;margin-top:auto}
+.opera-testo b{font-weight:800;font-size:19px;line-height:1.3}
+.opera-testo small{grid-column:1;color:var(--tenue);font-size:16px;line-height:1.4}
+.opera-segno{grid-column:2;grid-row:1/3;width:36px;height:36px;border-radius:50%;background:var(--fondo);display:grid;place-items:center}
+.opera-segno svg{width:16px;height:16px;transition:transform .25s}
+.opera-apri[aria-expanded="true"]{box-shadow:inset 0 0 0 3px var(--testo)}
+.opera-apri[aria-expanded="true"] .opera-segno svg{transform:rotate(45deg)}
+.opera-apri:hover .opera-segno{background:var(--testo);color:var(--fondo)}
+.opera-apri:focus-visible{border-radius:24px}
+
+.pannello{grid-column:1/-1;border-radius:28px;background:var(--tinta);padding:32px 0 26px;min-width:0;container-type:inline-size;scroll-margin-top:150px}
+.js .pannello:not(.aperto){display:none}
+.js .pannello.aperto{animation:pannello-entra .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pannello-entra{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.pannello-testa{display:grid;grid-template-columns:1fr auto;gap:0 24px;padding:0 32px;align-items:start}
+.pannello-testa h3{font-family:var(--titoli);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 10px;overflow-wrap:anywhere}
+.pannello-testa p{margin:0;max-width:44em}
+.pannello-testa .per{color:var(--tenue);font-size:16px;margin-top:8px}
+.tondo{width:46px;height:46px;border-radius:50%;border:0;background:var(--fondo);color:var(--testo);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.tondo:hover:not(:disabled){background:var(--testo);color:var(--fondo)}
+.tondo:disabled{opacity:.35;cursor:default}
+.tondo svg{width:20px;height:20px}
+.tondo:focus-visible{border-radius:50%}
+.pannello-testa .tondo{display:none}
+.js .pannello-testa .tondo{display:grid;grid-column:2;grid-row:1}
+.serie-scelta{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding:22px 32px 0}
+.serie-scelta::-webkit-scrollbar{display:none}
+.js .serie-scelta{display:flex}
+.serie-scelta button{background:var(--fondo)}
+.js .serie-tit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.serie-tit{padding:0 32px;margin:22px 0 0}
+.js .serie[hidden],.js .serie[data-poi]:not(.vista){display:none}
+
+/* --r = proporzione dell'immagine più larga della serie */
+.nastro{--h:min(62svh,560px,calc(84cqw / var(--r)));display:flex;align-items:center;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:22px 32px 16px;-webkit-overflow-scrolling:touch}
+.nastro::-webkit-scrollbar{display:none}
+.nastro:focus-visible{border-radius:20px;outline-offset:-4px}
+.nastro figure{flex:none;margin:0;scroll-snap-align:center}
+.nastro figure:first-child{margin-left:auto} .nastro figure:last-child{margin-right:auto}
+.nastro button{display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}
+.nastro img{display:block;height:var(--h);width:auto;border-radius:14px;background:var(--fondo)}
+.nastro figcaption{display:none}
+html:not(.js) .nastro figcaption{display:block;font-size:15px;color:var(--tenue);margin-top:8px}
+.comandi{display:none;align-items:center;gap:10px;padding:0 32px;min-height:46px}
+.js .comandi{display:flex}
+.comandi p{margin:0 auto 0 6px;font-size:16px;line-height:1.35;min-width:0}
+.comandi .conto{font-variant-numeric:tabular-nums;color:var(--tenue);margin-right:10px;white-space:nowrap}
+.comandi.sola .tondo,.comandi.sola .conto{display:none}
+.comandi.sola p{margin-left:0}
+
+/* a tutto schermo */
+.schermo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0C1420;color:#F1F0EC;overflow:hidden}
+.schermo[open]{display:flex;flex-direction:column}
+.schermo::backdrop{background:#0C1420}
+.schermo .scena{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.schermo .scena::-webkit-scrollbar{display:none}
+.schermo .scena div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:12px;box-sizing:border-box;min-width:0;min-height:0}
+.schermo .scena img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;min-height:0}
+.schermo .barra{display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left)) 10px}
+.schermo .barra.giu{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.schermo .barra p{margin:0 auto 0 6px;font-size:16px;line-height:1.35;min-width:0}
+.schermo .conto{color:#9FAABB;font-variant-numeric:tabular-nums;margin-right:10px;white-space:nowrap}
+.schermo .tondo{background:#24334A;color:#F1F0EC}
+.schermo .tondo:hover:not(:disabled){background:#F1F0EC;color:#121A26}
+.schermo.sola .giu .tondo,.schermo.sola .conto{display:none}
+html:has(.schermo[open]){overflow:hidden}
+
+@media (max-width:960px){.opere{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  .galleria{padding-top:28px}
+  .filtri{top:calc(64px + env(safe-area-inset-top,0px));margin-inline:-20px;padding-inline:20px;margin-bottom:12px}
+  .opere{gap:12px}
+  .opera,.pannello{scroll-margin-top:138px}
+  .opera-apri{border-radius:20px}
+  .opera-img{aspect-ratio:1/1}
+  .opera-img img{inset:14px 14px 2px;width:calc(100% - 28px);height:calc(100% - 16px)}
+  .opera-testo{display:block;padding:10px 14px 16px}
+  .opera-testo b{display:block;font-size:16px;overflow-wrap:break-word;hyphens:auto}
+  .opera-testo small{display:block;font-size:14px;margin-top:2px}
+  .opera-segno{display:none}
+  .opera-apri:focus-visible{border-radius:20px}
+  .pannello{margin-inline:-12px;border-radius:24px;padding:24px 0 18px}
+  .pannello-testa,.serie-tit{padding-inline:20px}
+  .serie-scelta,.nastro,.comandi{padding-inline:20px}
+  .nastro{gap:12px;--h:min(62svh,460px,calc(86cqw / var(--r)))}
+  .comandi p{order:-1;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.js .pannello.aperto{animation:none}.opera-segno svg{transition:none}}
