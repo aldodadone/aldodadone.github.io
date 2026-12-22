@@ -148,7 +148,10 @@
     b.setAttribute('aria-expanded', su);
     pannelloDi(b).classList.toggle('aperto', su);
   }
+  var altra = document.querySelector('.lingua a');
   function indirizzo(id) {
+    /* cambiando lingua si resta sul lavoro aperto */
+    if (altra) altra.hash = id || '';
     history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
   }
   function chiudi(b, fuoco) {

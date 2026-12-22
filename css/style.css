@@ -137,7 +137,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .porte{padding-top:64px}
   .contatti{padding-block:80px 160px}
   .cerchi{width:300px;height:300px;right:-90px;bottom:-110px}
-  .lingua{display:none}
 }
 
 /* pagine interne */
@@ -904,3 +903,14 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 @media (max-width:600px){
 .loghi li:nth-child(1) img{max-height:26px}.loghi li:nth-child(2) img{max-height:38px}.loghi li:nth-child(3) img{max-height:32px}
 .loghi li:nth-child(4) img{max-height:22px}.loghi li:nth-child(5) img{max-height:26px}.loghi li:nth-child(6) img{max-height:20px}}
+
+/* telefono: del selettore resta solo la lingua in cui si può passare */
+@media (max-width:600px){
+  .testata{gap:8px}
+  .testata .marchio{font-size:17px;gap:9px;margin-right:auto;white-space:nowrap}
+  .testata .tema,.testata .menu,.testata .lingua{margin-left:0}
+  .testata .lingua span{display:none}
+  .testata .lingua a{padding:0;min-width:40px;height:36px;display:grid;place-items:center}
+  .testata .menu summary{padding-inline:14px}
+}
+@media (max-width:379px){.testata .marchio{font-size:0;gap:0}}
