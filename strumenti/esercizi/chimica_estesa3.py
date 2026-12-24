@@ -63,9 +63,9 @@ def aggiungi(b):
 
     for i, (moli, n) in enumerate([(1, 1), (2, 1), (1, 2), (3, 2), (0.5, 1), (4, 3), (2, 2), (0.25, 2),
                                    (5, 1), (1.5, 3)]):
-        carica = round(moli * n * 96500, 2)
+        carica = round(moli * 96500, 2)
         q(arg, i, f'Quanta carica elettrica trasportano {numero_it(moli)} mol di elettroni? (F = 96500 C/mol)',
-          carica, 'C', [round(moli * 96500, 2), round(n * 96500, 2), round(carica / 2, 2)],
+          carica, 'C', [round(carica * 2, 2), round(96500 / moli, 2), round(carica / 2, 2)],
           f'La carica è moli per la costante di Faraday: {numero_it(moli)} · 96500 = {numero_it(carica)} C.',
           ['Una mole di elettroni porta 96500 C.', f'{numero_it(moli)} · 96500.', f'La carica è {numero_it(carica)} C.'])
 
@@ -139,9 +139,9 @@ def aggiungi(b):
           ['La base forte è dissociata completamente.', f'pOH = {numero_it(pOH)}.', f'pH = 14 − pOH = {numero_it(ph)}.'])
 
     for i, (ph, valore) in enumerate([(1, 0.1), (2, 0.01), (3, 0.001), (4, 0.0001), (5, 0.00001), (6, 0.000001)]):
-        oh = round(10 ** -(14 - ph) * 1, 12)
+        oh = round(10 ** -(14 - ph), 15)
         q(arg, i, f'Una soluzione ha pH {numero_it(ph)}. Qual è la concentrazione di ioni OH⁻?',
-          oh, 'mol/L', [round(10 ** -ph, 12), round(14 - ph, 2), round(oh * 10, 12)],
+          oh, 'mol/L', [round(10 ** -ph, 12), round(14 - ph, 2), round(oh * 10, 15)],
           f'Il pOH è {14 - ph}, quindi [OH⁻] = 10⁻{14 - ph} = {numero_it(oh)} mol/L.',
           ['pOH = 14 − pH.', f'pOH = {14 - ph}.', f'[OH⁻] = {numero_it(oh)} mol/L.'])
 

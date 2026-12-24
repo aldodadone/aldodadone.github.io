@@ -1,14 +1,13 @@
 // Player degli esercizi: una domanda alla volta, correzione automatica,
 // progresso salvato solo su questo dispositivo.
 import {
-  leggiProgresso,
-  statoArgomento,
+  esitiSalvati,
   registraEsito,
-  normalizza,
   verificaNumero,
+  verificaTesto,
   numeroIt,
   esc
-} from './comune.js';
+} from './comune.js?v=202612241900';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
@@ -31,6 +30,8 @@ let tutto = false;
 let materiaNome = 'Esercizi';
 const esiti = new Map();
 const scelte = new Map();
+// quanti degli esiti in elenco arrivano da una volta precedente
+let ripresi = 0;
 
 function scorriAlPlayer() {
   const player = document.querySelector('.player');
@@ -48,8 +49,8 @@ function disegnaBarra() {
     puntiBox.innerHTML = coda
       .map((e, k) => {
         let classe = 'punto';
+        if (k === indice) classe += ' ora';
         if (esiti.has(e.id)) classe += esiti.get(e.id) ? ' ok' : ' no';
-        else if (k === indice) classe += ' ora';
         return `<span class="${classe}"></span>`;
       })
       .join('');
@@ -81,6 +82,31 @@ function disegnaBarra() {
   }
 }
 
+// Il campo e l'aiuto per una risposta numerica scritta a mano.
+function campoNumero(esercizio, atteso, contato) {
+  const negativo = atteso < 0;
+  const piccolo = atteso !== 0 && Math.abs(atteso) < 0.001;
+  const aiuti = [];
+  if (negativo) aiuti.push('Scrivi anche il segno meno: qui il risultato è negativo.');
+  if (piccolo) aiuti.push('Le potenze di dieci si scrivono così: 3*10^-4.');
+  if (!contato) aiuti.push('Se il risultato ha molte cifre puoi arrotondare: va bene un valore vicino a quello esatto.');
+  aiuti.push('Per i decimali usa la virgola o il punto.');
+  return `<div class="risposta-num">
+      <input name="risposta" type="text" inputmode="${negativo || piccolo ? 'text' : 'decimal'}" autocomplete="off" spellcheck="false"
+        placeholder="Scrivi il risultato" aria-labelledby="domanda" aria-describedby="aiuto-risposta">
+      ${esercizio.unita ? `<span class="unita">${esc(esercizio.unita)}</span>` : ''}
+    </div>
+    <p class="risposta-aiuto" id="aiuto-risposta">${aiuti.join(' ')}</p>`;
+}
+
+// La risposta giusta come si mostra a chi studia, con l'unità di misura.
+function testoGiusto(esercizio) {
+  if (esercizio.tipo === 'scelta') return esercizio.opzioni[esercizio.risposta];
+  const unita = esercizio.unita ? ` ${esercizio.unita}` : '';
+  if (esercizio.tipo === 'numero') return `${numeroIt(esercizio.risposta)}${unita}`;
+  return `${String(esercizio.risposte?.[0] ?? '').replace(/^-(?=\d)/, '−')}${unita}`;
+}
+
 function areaRisposta(esercizio) {
   if (esercizio.tipo === 'scelta') {
     return `<fieldset class="opzioni-gruppo">
@@ -96,16 +122,10 @@ function areaRisposta(esercizio) {
         .join('')}
     </fieldset>`;
   }
-  if (esercizio.tipo === 'numero') {
-    const negativo = Number(esercizio.risposta) < 0;
-    return `<div class="risposta-num">
-      <input name="risposta" type="text" inputmode="${negativo ? 'text' : 'decimal'}" autocomplete="off" spellcheck="false"
-        placeholder="Scrivi il risultato" aria-labelledby="domanda">
-      ${esercizio.unita ? `<span class="unita">${esc(esercizio.unita)}</span>` : ''}
-    </div>
-    <p class="risposta-aiuto">${negativo
-      ? 'Scrivi anche il segno meno: qui il risultato è negativo. Per i decimali puoi usare la virgola o il punto.'
-      : 'Se il risultato è un decimale puoi usare la virgola o il punto.'}</p>`;
+  if (esercizio.tipo === 'numero') return campoNumero(esercizio, Number(esercizio.risposta), false);
+  if (typeof esercizio.valore === 'number') {
+    // tolleranza zero: è una quantità che si conta, e un numero vicino non basta
+    return campoNumero(esercizio, esercizio.valore, !esercizio.tolleranza);
   }
   return `<div class="risposta-testo">
     <input name="risposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -187,10 +207,7 @@ function verifica() {
   } else {
     const input = form.querySelector('input[name="risposta"]');
     dato = input.value.trim();
-    const normalizzato = normalizza(dato);
-    corretto =
-      normalizzato !== '' &&
-      (esercizio.risposte || []).some((r) => normalizza(r) === normalizzato);
+    corretto = verificaTesto(dato, esercizio);
     input.disabled = true;
   }
 
@@ -198,19 +215,15 @@ function verifica() {
   scelte.set(esercizio.id, dato);
   registraEsito(MATERIA, esercizio._arg, esercizio.id, corretto);
 
-  const giusta = esercizio.tipo === 'scelta' ? esercizio.opzioni[esercizio.risposta] : esercizio.risposte?.[0];
-
   let html = `<div class="feedback${corretto ? '' : ' errore'}" tabindex="-1" role="status">`;
   html += `<b>${corretto ? '✓ Corretto' : '✗ Non ancora'}</b>`;
   if (!corretto) {
-    const valoreGiusto =
-      esercizio.tipo === 'numero'
-        ? `${numeroIt(esercizio.risposta)}${esercizio.unita ? ` ${esercizio.unita}` : ''}`
-        : giusta;
-    html += `<p class="giusta-risposta">La risposta giusta è: <strong>${esc(valoreGiusto)}</strong>${
+    html += `<p class="giusta-risposta">La risposta giusta è: <strong>${esc(testoGiusto(esercizio))}</strong>${
       dato ? ` — tu avevi scritto: ${esc(dato)}` : ''
     }</p>`;
   }
+  // quando la risposta non è fra le opzioni, si dice sempre qual era
+  if (esercizio.vera) html += `<p class="risposta-vera">La risposta che mancava fra le opzioni è: <strong>${esc(esercizio.vera)}</strong></p>`;
   if (esercizio.spiegazione) html += `<p>${esercizio.spiegazione}</p>`;
   if (esercizio.passaggi && esercizio.passaggi.length) {
     html += `<details><summary>I passaggi</summary><ol>${esercizio.passaggi
@@ -221,7 +234,7 @@ function verifica() {
 
   form.querySelector('.area-feedback').innerHTML = html;
   fase = 'letto';
-  primario.textContent = indice === coda.length - 1 ? 'Vedi il riepilogo' : 'Avanti';
+  primario.textContent = successivo() === -1 ? 'Vedi il riepilogo' : 'Avanti';
   primario.disabled = false;
   disegnaBarra();
 
@@ -229,12 +242,18 @@ function verifica() {
   if (feedback) feedback.focus({ preventScroll: false });
 }
 
+// Il prossimo esercizio ancora da fare: quelli già svolti non si ripropongono.
+function successivo() {
+  return coda.findIndex((e, k) => k > indice && !esiti.has(e.id));
+}
+
 function avanti() {
-  if (indice >= coda.length - 1) {
+  const prossimo = successivo();
+  if (prossimo === -1) {
     riepilogo();
     return;
   }
-  indice++;
+  indice = prossimo;
   mostra();
   if (ridotto === false) scorriAlPlayer();
 }
@@ -247,18 +266,17 @@ function riepilogo() {
   let html = `<div class="riepilogo">
     <h2>Sessione conclusa</h2>
     <p class="punteggio">${corretti} su ${totale}</p>
+    ${ripresi ? `<p class="sommario">Il conto comprende ${ripresi === 1 ? 'una risposta data' : `${ripresi} risposte date`} nelle sessioni precedenti.</p>` : ''}
     <p class="sommario">${tutto ? 'Tutti gli argomenti' : esc(coda[0]?._argNome ?? '')} · progresso salvato su questo dispositivo.</p>`;
 
   if (sbagliati.length) {
     html += '<ul class="errori">';
     for (const e of sbagliati) {
       const dato = scelte.get(e.id) ?? '';
-      const giusta = e.tipo === 'scelta' ? e.opzioni[e.risposta] : e.tipo === 'numero'
-        ? `${numeroIt(e.risposta)}${e.unita ? ` ${e.unita}` : ''}`
-        : e.risposte?.[0];
+      const giusta = e.vera ? `${testoGiusto(e)} (era ${e.vera})` : testoGiusto(e);
       html += `<li>
         <b>${esc(e.domanda)}</b>
-        <p>La tua risposta: ${esc(dato || 'nessuna')}</p>
+        <p>${dato ? `La tua risposta: ${esc(dato)}` : 'Sbagliata in una sessione precedente'}</p>
         <p class="tua">Risposta giusta: ${esc(giusta)}</p>
       </li>`;
     }
@@ -299,6 +317,7 @@ function collegaRiepilogo() {
       const errori = coda.filter((e) => esiti.has(e.id) && esiti.get(e.id) === false);
       esiti.clear();
       scelte.clear();
+      ripresi = 0;
       coda = errori;
       indice = 0;
       mostra();
@@ -310,6 +329,7 @@ function collegaRiepilogo() {
     ricomincia.addEventListener('click', () => {
       esiti.clear();
       scelte.clear();
+      ripresi = 0;
       indice = 0;
       mostra();
       scorriAlPlayer();
@@ -380,21 +400,21 @@ function avviso(messaggio) {
     return;
   }
 
-  // riprendi dal primo esercizio non ancora fatto
-  if (!tutto) {
-    const progresso = leggiProgresso();
-    const s = statoArgomento(progresso, MATERIA, coda[0]._arg, coda);
-    const mappaEsiti = progresso?.[MATERIA]?.[coda[0]._arg]?.esiti ?? {};
-    const primoNonFatto = coda.findIndex((e) => !(e.id in mappaEsiti));
-    if (primoNonFatto > 0) indice = primoNonFatto;
-    if (s.fatti === s.totale) {
-      // argomento già completo: si ricomincia da capo, con un avviso
-      const nota = document.getElementById('nota-ripresa');
-      if (nota) {
-        nota.textContent = `Hai già completato questo argomento (${s.corretti} su ${s.totale}). Se ricominci, gli esiti vengono sovrascritti.`;
-        nota.hidden = false;
-      }
+  // riprendi dal primo esercizio non ancora fatto, tenendo il conto di prima
+  const salvati = esitiSalvati(MATERIA, coda);
+  const primoNonFatto = coda.findIndex((e) => !salvati.has(e.id));
+  const nota = document.getElementById('nota-ripresa');
+  if (primoNonFatto === -1) {
+    // tutto già completo: si ricomincia da capo, con un avviso
+    if (nota) {
+      const giuste = Array.from(salvati.values()).filter(Boolean).length;
+      nota.textContent = `Hai già completato ${tutto ? 'tutti gli argomenti' : 'questo argomento'} (${giuste} su ${coda.length}). Se ricominci, gli esiti vengono sovrascritti.`;
+      nota.hidden = false;
     }
+  } else if (salvati.size) {
+    for (const [id, esito] of salvati) esiti.set(id, esito);
+    ripresi = salvati.size;
+    indice = primoNonFatto;
   }
 
   mostra();

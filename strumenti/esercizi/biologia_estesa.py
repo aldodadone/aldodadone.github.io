@@ -6,6 +6,7 @@ per l'esercizio. Nei gruppi di calcolo la quinta opzione segue la regola delle
 scienze (una volta su cinque è davvero la risposta).
 """
 
+from articoli import con_articolo, maiuscola
 from comune import numero_it
 
 
@@ -31,7 +32,7 @@ def quattro(righe, k, indice, giusta):
 def tabella(arg, righe, domanda, rovescio, dettaglio, passi):
     """Tre domande per voce: la definizione, il nome e il dettaglio."""
     for k, (voce, cosa, extra) in enumerate(righe):
-        nota = f'{voce}: {cosa}. {extra}'
+        nota = f'{maiuscola(con_articolo(voce))} {cosa}. {maiuscola(extra)}.'
         altre = quattro(righe, k, 1, cosa)
         if len(altre) == 4:
             arg.scelta_quinta(domanda(voce), cosa, altre, nota, passi)
@@ -76,9 +77,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, biomolecole,
-        lambda v: f'Che cosa caratterizza {v} fra le biomolecole?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} fra le biomolecole?',
         lambda c: f'Quale biomolecola o struttura corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['Si riconosce la biomolecola dalla sua funzione.', 'Zuccheri: energia rapida; lipidi: riserva e membrane; proteine: strutture e enzimi.', 'DNA e RNA conservano e trasmettono l’informazione.'],
     )
 
@@ -142,9 +143,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, cellula,
-        lambda v: f'Che cosa caratterizza {v} nella cellula?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nella cellula?',
         lambda c: f'Quale struttura o processo ha questa funzione: «{c}»?',
-        lambda v: f'Quale caratteristica è giusta per {v}?',
+        lambda v: f'Quale caratteristica è giusta per {con_articolo(v)}?',
         ['Ogni organulo ha una funzione precisa.', 'La mitosi produce due cellule identiche; la meiosi quattro aploidi.', 'La teoria cellulare vale per tutti gli organismi.'],
     )
 
@@ -209,9 +210,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, membrana,
-        lambda v: f'Che cosa caratterizza {v} nella membrana o nel trasporto?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nella membrana o nel trasporto?',
         lambda c: f'Quale struttura o processo corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è vero per {v}?',
+        lambda v: f'Quale dettaglio è vero per {con_articolo(v)}?',
         ['La membrana è un doppio strato di fosfolipidi con proteine.', 'Il trasporto passivo segue il gradiente, quello attivo consuma ATP.', 'Osmosi, endocitosi ed esocitosi sono movimenti di acqua e vescicole.'],
     )
 
@@ -280,9 +281,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, metabolismo,
-        lambda v: f'Che cosa caratterizza {v} nel metabolismo?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nel metabolismo?',
         lambda c: f'Quale processo o molecola corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['Glicolisi nel citoplasma, respirazione nei mitocondri, fotosintesi nei cloroplasti.', 'Catabolismo libera energia, anabolismo la consuma.', 'Gli enzimi abbassano l’energia di attivazione.'],
     )
 
@@ -339,13 +340,13 @@ def aggiungi(b):
         ('genoma', 'è l’insieme del DNA di un organismo', 'negli eucarioti è nel nucleo'),
         ('plasmidio', 'è un piccolo DNA circolare dei batteri', 'si trasferisce facilmente'),
         ('appaiamento delle basi', 'unisce A con T e G con C nel DNA', 'è tenuto da legami a idrogeno'),
-        ('semiconservativa', 'la replicazione del DNA lo è', 'ogni nuova elica ha un filamento vecchio e uno nuovo'),
+        ('replicazione semiconservativa', 'conserva un filamento vecchio in ogni nuova elica', 'ogni nuova elica ha un filamento vecchio e uno nuovo'),
     ]
     tabella(
         arg, genetica,
-        lambda v: f'Che cosa fa {v} nel DNA o nella sintesi delle proteine?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nella genetica molecolare?',
         lambda c: f'Quale molecola o processo corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['DNA → RNA → proteina: trascrizione e traduzione.', 'A si appaia con T, G con C.', 'Le mutazioni cambiano la sequenza del DNA.'],
     )
 
@@ -373,7 +374,7 @@ def aggiungi(b):
     for i, (amminoacidi, legami_idrogeno) in enumerate([(10, 27), (20, 54), (5, 12), (30, 80), (15, 40),
                                                         (25, 66), (40, 100), (8, 22), (50, 130), (12, 33),
                                                         (18, 48), (22, 60), (35, 90), (45, 120), (60, 150)]):
-        q(arg, i, f'Quanti legami a idrogeno tiene insieme un tratto di DNA con {numero_it(legami_idrogeno)} legami in tutto, se ogni coppia A-T ne ha 2 e ogni coppia G-C ne ha 3? Quante coppie di basi sono circa?',
+        q(arg, i, f'Un tratto di DNA è tenuto insieme da {numero_it(legami_idrogeno)} legami a idrogeno. Contando in media 2,5 legami per coppia, quante coppie di basi ci sono circa?',
           round(legami_idrogeno / 2.5, 2), 'coppie', [legami_idrogeno, legami_idrogeno * 2, round(legami_idrogeno / 3, 2), round(legami_idrogeno / 2, 2)],
           f'In media ogni coppia ha circa 2,5 legami a idrogeno: {numero_it(legami_idrogeno)} : 2,5 = {numero_it(round(legami_idrogeno / 2.5, 2))}.',
           ['A-T ha 2 legami, G-C ne ha 3.', 'In media si contano circa 2,5 legami per coppia.', f'Le coppie sono circa {numero_it(round(legami_idrogeno / 2.5, 2))}.'])
@@ -387,7 +388,7 @@ def aggiungi(b):
     # ---------------- ereditarietà ----------------
     arg = b.argomento_esistente('ereditarieta')
     ereditarieta = [
-        ('gene dominante', 'si manifesta anche in un solo esemplare', 'si indica con la lettera maiuscola'),
+        ('gene dominante', 'si manifesta anche in una sola copia', 'si indica con la lettera maiuscola'),
         ('gene recessivo', 'si manifesta solo se presente in doppia copia', 'si indica con la lettera minuscola'),
         ('omozigote', 'ha i due alleli uguali', 'può essere AA oppure aa'),
         ('eterozigote', 'ha due alleli diversi', 'è Aa e può essere portatore'),
@@ -418,7 +419,7 @@ def aggiungi(b):
         arg, ereditarieta,
         lambda v: f'Che cosa significa il termine «{v}»?',
         lambda c: f'Quale termine corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['Dominante si vede con un allele solo, recessivo con due.', 'Mendel: alleli che si separano e caratteri indipendenti.', 'Le malattie legate al sesso stanno sul cromosoma X.'],
     )
 

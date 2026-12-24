@@ -1,5 +1,6 @@
 """Altri esercizi di biologia: evoluzione, animali, piante, ecologia, microbi."""
 
+from articoli import con_articolo
 from biologia_estesa import q, tabella
 from comune import numero_it
 
@@ -37,9 +38,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, evoluzione,
-        lambda v: f'Che cosa caratterizza {v} nello studio dell’evoluzione?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nello studio dell’evoluzione?',
         lambda c: f'Quale concetto evolutivo corrisponde a «{c}»?',
-        lambda v: f'Quale esempio o dettaglio è giusto per {v}?',
+        lambda v: f'Quale esempio o dettaglio è giusto per {con_articolo(v)}?',
         ['La selezione naturale agisce sulla variabilità già presente.', 'Deriva genetica e flusso genico cambiano le frequenze senza selezione.', 'Omologia e analogia distinguono origine e funzione.'],
     )
 
@@ -106,9 +107,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, animali,
-        lambda v: f'Che cosa caratterizza {v} fra gli animali?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} fra gli animali?',
         lambda c: f'Quale gruppo o carattere animale corrisponde a «{c}»?',
-        lambda v: f'Quale esempio o dettaglio è giusto per {v}?',
+        lambda v: f'Quale esempio o dettaglio è giusto per {con_articolo(v)}?',
         ['I gruppi animali si distinguono per simmetria, cavità e scheletro.', 'Vertebrati: pesci, anfibi, rettili, uccelli, mammiferi.', 'Omeotermi mantengono la temperatura, eterotermi no.'],
     )
 
@@ -173,9 +174,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, piante,
-        lambda v: f'Che cosa caratterizza {v} nelle piante?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nelle piante?',
         lambda c: f'Quale organo, tessuto o processo della pianta corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['Radice assorbe, fusto sostiene, foglia fotosintetizza.', 'Xilema porta l’acqua verso l’alto, floema gli zuccheri.', 'Angiosperme con fiore e frutto, gimnosperme con semi nudi.'],
     )
 
@@ -239,9 +240,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, ecologia,
-        lambda v: f'Che cosa caratterizza {v} in ecologia?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} in ecologia?',
         lambda c: f'Quale concetto ecologico corrisponde a «{c}»?',
-        lambda v: f'Quale esempio o dettaglio è giusto per {v}?',
+        lambda v: f'Quale esempio o dettaglio è giusto per {con_articolo(v)}?',
         ['Energia: produttori, consumatori, decompositori.', 'A ogni livello trofico si perde circa il 90% dell’energia.', 'Habitat è il luogo, nicchia è il ruolo.'],
     )
 
@@ -306,9 +307,9 @@ def aggiungi(b):
     ]
     tabella(
         arg, microbi,
-        lambda v: f'Che cosa caratterizza {v} nella microbiologia?',
+        lambda v: f'Che cosa caratterizza {con_articolo(v)} nella microbiologia?',
         lambda c: f'Quale struttura, cellula o processo corrisponde a «{c}»?',
-        lambda v: f'Quale dettaglio è giusto per {v}?',
+        lambda v: f'Quale dettaglio è giusto per {con_articolo(v)}?',
         ['Batteri: procarioti; virus: non cellulari; funghi: eucarioti.', 'Gli antibiotici agiscono sui batteri, non sui virus.', 'L’immunità attiva si costruisce, quella passiva si riceve.'],
     )
 

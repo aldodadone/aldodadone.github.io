@@ -142,21 +142,21 @@ def aggiungi(b):
         ('rame', 63, 69, 65, 31, 63.62),
         ('boro', 10, 20, 11, 80, 10.8),
         ('litio', 6, 7.5, 7, 92.5, 6.93),
-        ('bromo', 79, 50.7, 81, 49.3, 79.9),
+        ('bromo', 79, 50.7, 81, 49.3, 79.99),
         ('argento', 107, 51.8, 109, 48.2, 107.96),
         ('carbonio', 12, 98.9, 13, 1.1, 12.01),
         ('azoto', 14, 99.6, 15, 0.4, 14.0),
         ('ossigeno', 16, 99.8, 18, 0.2, 16.0),
         ('potassio', 39, 93.3, 41, 6.7, 39.13),
-        ('silicio', 28, 92.2, 29, 4.7, 28.09),
+        ('gallio', 69, 60.1, 71, 39.9, 69.8),
     ]
     for i, (nome, m1, p1, m2, p2, media) in enumerate(b.campione(miscele, 12)):
         arg.quantita(
-            f'Il {nome} è formato dagli isotopi di massa {numero_it(m1)} ({numero_it(p1)}%) e {numero_it(m2)} ({numero_it(p2)}%). Qual è la sua massa atomica media?',
+            f'{"L’" if nome[0] in "aeiou" else "Il "}{nome} è formato dagli isotopi di massa {numero_it(m1)} ({numero_it(p1)}%) e {numero_it(m2)} ({numero_it(p2)}%). Qual è la sua massa atomica media?',
             media, 'u',
             [round((m1 + m2) / 2, 2), m1, m2, round(media * 2, 2)],
-            f'La media è pesata sulle abbondanze: {numero_it(m1)} · {numero_it(round(p1 / 100, 3))} + {numero_it(m2)} · {numero_it(round(p2 / 100, 3))} = {numero_it(media)} u.',
-            ['Si moltiplica la massa di ogni isotopo per la sua abbondanza in frazione.', f'{numero_it(m1)} · {numero_it(round(p1 / 100, 3))} + {numero_it(m2)} · {numero_it(round(p2 / 100, 3))}.', f'La massa atomica media è {numero_it(media)} u.'],
+            f'La media è pesata sulle abbondanze: {numero_it(m1)} · {numero_it(p1 / 100, 3)} + {numero_it(m2)} · {numero_it(p2 / 100, 3)} = {numero_it(media)} u.',
+            ['Si moltiplica la massa di ogni isotopo per la sua abbondanza in frazione.', f'{numero_it(m1)} · {numero_it(p1 / 100, 3)} + {numero_it(m2)} · {numero_it(p2 / 100, 3)}.', f'La massa atomica media è {numero_it(media)} u.'],
             forma(i),
         )
 

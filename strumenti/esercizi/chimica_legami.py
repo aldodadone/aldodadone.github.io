@@ -71,7 +71,7 @@ def aggiungi(b):
             [tipo] + altri + ['Legame a idrogeno'],
             tipo,
             f'La differenza di elettronegatività è {numero_it(delta)}: {"oltre 1,9 il legame è ionico" if tipo == "Ionico" else "fra 0,4 e 1,9 il legame è covalente polare" if tipo == "Covalente polare" else "sotto 0,4 il legame è covalente puro"}.',
-            [f'ΔEN = {numero_it(ea)} − {numero_it(ec)} = {numero_it(delta)}.', 'Oltre 1,9 gli elettroni passano del tutto: legame ionico.', 'Fra 0,4 e 1,9 sono condivisi ma spostati: covalente polare; sotto 0,4 è puro.'],
+            [f'ΔEN = {numero_it(max(ea, ec))} − {numero_it(min(ea, ec))} = {numero_it(delta)}.', 'Oltre 1,9 gli elettroni passano del tutto: legame ionico.', 'Fra 0,4 e 1,9 sono condivisi ma spostati: covalente polare; sotto 0,4 è puro.'],
         )
 
     # 4. elettroni di valenza totali in una molecola

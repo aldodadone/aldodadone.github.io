@@ -171,7 +171,7 @@ def aggiungi(m):
         arg.numero(
             f'Qual è l\'ascissa del vertice della parabola y = {a}x² {"+" if b >= 0 else "−"} {abs(b)}x?',
             xv,
-            spiegazione=f'L\'ascissa del vertice è −b/(2a) = {abs(b)}/(2 · {a}) = {xv}.',
+            spiegazione=f'L\'ascissa del vertice è −b/(2a) = {f"−{b}" if b > 0 else abs(b)}/(2 · {a}) = {xv}.',
             passaggi=['Per una parabola y = ax² + bx + c l\'ascissa del vertice è −b/(2a).', f'Qui b = {b} e a = {a}.', f'−({b})/(2 · {a}) = {xv}.'],
         )
 

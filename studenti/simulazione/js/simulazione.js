@@ -1,6 +1,6 @@
 // Prova finale del semestre filtro: 31 domande in 50 minuti, +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, normalizza } from '../../js/comune.js';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612241900';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const MINUTI = 50;
@@ -26,6 +26,52 @@ let intervallo = 0;
 let finita = false;
 let confermaAperta = false;
 let filtroErrori = false;
+let ripresa = false;
+
+// La prova in corso resta sul dispositivo: se la pagina si ricarica si riparte
+// da dove si era, con il timer che intanto non si è fermato.
+const CHIAVE = 'aldodadone.prova.v1';
+const UN_GIORNO = 24 * 60 * 60 * 1000;
+
+function salvaProva() {
+  if (!prova || finita) return;
+  try {
+    localStorage.setItem(
+      `${CHIAVE}.${prova.id}`,
+      JSON.stringify({ indice, avvio, scadenza, risposte: [...risposte], segnate: [...segnate] }),
+    );
+  } catch (e) {
+    /* navigazione privata: la prova vale solo finché la pagina resta aperta */
+  }
+}
+
+function dimenticaProva() {
+  try {
+    localStorage.removeItem(`${CHIAVE}.${prova.id}`);
+  } catch (e) {
+    /* niente da togliere */
+  }
+}
+
+function riprendiProva() {
+  try {
+    const s = JSON.parse(localStorage.getItem(`${CHIAVE}.${prova.id}`) || 'null');
+    if (!s || !(s.scadenza > 0) || Date.now() - s.scadenza > UN_GIORNO) return false;
+    if (s.scadenza - Date.now() > MINUTI * 60 * 1000) return false;
+    const note = new Set(prova.domande.map((d) => d.id));
+    risposte = new Map(s.risposte.filter(([id]) => note.has(id)));
+    segnate = new Set(s.segnate.filter((id) => note.has(id)));
+    indice = Math.min(Math.max(Number(s.indice) || 0, 0), prova.domande.length - 1);
+    avvio = s.avvio;
+    scadenza = s.scadenza;
+    return true;
+  } catch (e) {
+    risposte = new Map();
+    segnate = new Set();
+    indice = 0;
+    return false;
+  }
+}
 
 function orologio(ms) {
   const totale = Math.max(0, Math.ceil(ms / 1000));
@@ -47,7 +93,7 @@ function rispostaData(domanda) {
 function corretta(domanda, data) {
   if (!data) return false;
   if (domanda.tipo === 'scelta') return Number(data) === domanda.risposta;
-  return domanda.risposte.some((r) => normalizza(r) === normalizza(data));
+  return verificaTesto(data, domanda);
 }
 
 function etichetta(domanda, data) {
@@ -131,7 +177,7 @@ function disegnaSessione() {
       <span><i class="datta"></i> Risposta data</span>
       <span><i class="segnata"></i> Segnata</span>
     </p>
-    <p class="nota">Il timer non si ferma. Le domande senza risposta valgono 0; quelle errate −0,1.</p>
+    <p class="nota">Il timer non si ferma. Se la pagina si ricarica, la prova riprende da dove eri. Le domande senza risposta valgono 0; quelle errate −0,1.</p>
     <a href="index.html">Cambia materia</a>`;
 
   const griglia = sessioneBox.querySelector('#griglia');
@@ -153,7 +199,7 @@ function mostraDomanda() {
   const segnata = segnate.has(domanda.id);
   confermaAperta = false;
 
-  palco.innerHTML = `<article class="esercizio">
+  palco.innerHTML = `${ripresa ? '<p class="avviso" role="status">Hai ripreso la prova da dove eri. Il timer intanto è andato avanti.</p>' : ''}<article class="esercizio">
     <p class="et-meta">${esc(prova.nome)} · Unità ${domanda.unita} · ${domanda.tipo === 'scelta' ? 'Risposta multipla' : 'Completamento'}</p>
     <p class="domanda" id="domanda" tabindex="-1">${esc(domanda.domanda)}</p>
     <form class="rispondi" novalidate>
@@ -176,6 +222,7 @@ function mostraDomanda() {
     if (!campo.name) return;
     if (domanda.tipo === 'scelta' && campo.checked) risposte.set(domanda.id, campo.value);
     if (domanda.tipo === 'testo') risposte.set(domanda.id, campo.value);
+    salvaProva();
     disegnaSessione();
   });
   form.querySelector('#indietro').addEventListener('click', () => vai(indice - 1));
@@ -189,12 +236,14 @@ function mostraDomanda() {
 
   if (briciolaMateria) briciolaMateria.textContent = prova.nome;
   contatore.textContent = `${indice + 1} di ${prova.domande.length}`;
+  salvaProva();
   disegnaSessione();
 }
 
 function vai(n) {
   if (n < 0 || n >= prova.domande.length) return;
   indice = n;
+  ripresa = false;
   mostraDomanda();
   const player = document.querySelector('.player');
   const y = player.getBoundingClientRect().top + window.scrollY - 96;
@@ -310,6 +359,7 @@ function disegnaEsito(esito, durata, automatica) {
 function concludi(automatica) {
   if (finita) return;
   finita = true;
+  dimenticaProva();
   confermaAperta = false;
   window.clearInterval(intervallo);
   const durata = Math.min(Date.now() - avvio, MINUTI * 60 * 1000);
@@ -325,11 +375,14 @@ function aggiornaTimer() {
   if (resta <= 0) concludi(true);
 }
 
-function avviaTimer() {
-  avvio = Date.now();
-  scadenza = avvio + MINUTI * 60 * 1000;
-  aggiornaTimer();
+function avviaTimer(continua = false) {
+  if (!continua) {
+    avvio = Date.now();
+    scadenza = avvio + MINUTI * 60 * 1000;
+  }
+  window.clearInterval(intervallo);
   intervallo = window.setInterval(aggiornaTimer, 500);
+  aggiornaTimer();
 }
 
 function ricomincia() {
@@ -395,6 +448,8 @@ document.addEventListener('keydown', (ev) => {
 
   document.title = `Prova di ${prova.nome} · Aldo Dadone`;
   barra.hidden = false;
-  avviaTimer();
-  mostraDomanda();
+  ripresa = riprendiProva();
+  avviaTimer(ripresa);
+  // se nel frattempo il tempo è scaduto, avviaTimer ha già consegnato
+  if (!finita) mostraDomanda();
 })();

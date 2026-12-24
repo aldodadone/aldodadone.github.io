@@ -338,8 +338,8 @@ def aggiungi(b):
         arg.quantita(
             f'Quanti atomi di idrogeno ci sono in una molecola di {formula}?', idrogeni, 'atomi',
             [idrogeni - 2 if idrogeni > 2 else idrogeni + 2, idrogeni + 2, idrogeni * 2, idrogeni + 4],
-            f'Il pedice dell\'idrogeno in {formula} è {idrogeni}.',
-            ['Si guarda l\'indice dopo H nella formula.', f'In {formula} H ha indice {idrogeni}.', f'Ci sono {idrogeni} atomi di idrogeno.'],
+            f'Si sommano tutti gli atomi di idrogeno scritti nella formula {formula}: in tutto sono {idrogeni}.',
+            ['Il numero in basso dopo H dice quanti sono gli idrogeni di quel gruppo; se non c\'è, vale 1.', 'Se H compare in più punti della formula, si sommano.', f'Ci sono {idrogeni} atomi di idrogeno.'],
             'completamento' if i % 3 == 0 else 'scelta',
         )
 

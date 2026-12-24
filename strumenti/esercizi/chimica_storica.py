@@ -37,12 +37,14 @@ def aggiungi(b):
                 giusta = opzioni[e['risposta']] if 0 <= e['risposta'] < len(opzioni) else opzioni[0]
                 if QUINTA not in opzioni:
                     opzioni.append(QUINTA)
+                vera = giusta
                 opzioni, giusta = quarta_variante(e['domanda'], opzioni, giusta)
                 esercizio = {
                     'tipo': 'scelta',
                     'domanda': e['domanda'],
                     'opzioni': opzioni,
                     'risposta': opzioni.index(giusta),
+                    'vera': vera,
                     'spiegazione': e['spiegazione'],
                     'passaggi': e['passaggi'],
                 }

@@ -13,6 +13,17 @@ export function leggiProgresso() {
   }
 }
 
+// Gli esiti già salvati per gli esercizi di una coda: id → giusto o sbagliato.
+export function esitiSalvati(materia, coda) {
+  const p = leggiProgresso();
+  const trovati = new Map();
+  for (const e of coda) {
+    const esiti = p?.[materia]?.[e._arg]?.esiti;
+    if (esiti && Object.prototype.hasOwnProperty.call(esiti, e.id)) trovati.set(e.id, !!esiti[e.id]);
+  }
+  return trovati;
+}
+
 function salvaProgresso(dati) {
   try {
     localStorage.setItem(CHIAVE, JSON.stringify(dati));
@@ -87,19 +98,72 @@ export function normalizza(testo) {
     .replace(/\.$/, '');
 }
 
-export function verificaNumero(valore, esercizio) {
-  // Lo studente può scrivere l'unità accanto al numero ("9,8 m/s"): la togliamo
-  // prima di convertire, perché l'unità è già indicata accanto al campo.
-  let testo = String(valore).replace(/\s+/g, '').replace(',', '.').replace(/[−–—]/g, '-');
-  const unita = String(esercizio.unita || '').replace(/\s+/g, '');
-  if (unita && testo.toLowerCase().endsWith(unita.toLowerCase())) {
-    testo = testo.slice(0, -unita.length);
+const APICI = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+// «10⁻⁵» e «10^-5» diventano la stessa cosa, e così «m/s²» e «m/s^2».
+function appiana(testo) {
+  return String(testo ?? '')
+    .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (g) => `^${g.replace(/⁻/g, '-').replace(/[^-]/g, (c) => APICI.indexOf(c))}`)
+    .replace(/[−–—]/g, '-')
+    .replace(/\s+/g, '')
+    .toLowerCase();
+}
+
+// Tutti i modi ragionevoli di leggere un numero scritto a mano: «9,8 m/s»,
+// «x = 3», «2·10^-5», «-5/9», «25.920». Più letture solo quando il punto può
+// separare le migliaia o i decimali.
+export function leggiNumeri(valore, unita = '') {
+  let testo = appiana(valore);
+  const u = appiana(unita);
+  if (u && testo.endsWith(u) && testo.length > u.length) testo = testo.slice(0, -u.length);
+  testo = testo.replace(/^[a-z]?=/, '').replace(/^≈/, '').replace(/^\+/, '');
+
+  const potenza = testo.match(/^(?:(-?[\d.,]+)[·*x×.])?10(?:\^\(?([+-]?\d+)\)?|(-\d+))$/);
+  const eNotazione = testo.match(/^(-?[\d.,]+)e([+-]?\d+)$/);
+  let esponente = 0;
+  if (potenza) {
+    esponente = Number(potenza[2] ?? potenza[3]);
+    testo = potenza[1] ?? '1';
+  } else if (eNotazione) {
+    esponente = Number(eNotazione[2]);
+    testo = eNotazione[1];
   }
-  if (testo === '') return false;
-  const v = Number(testo);
-  if (!Number.isFinite(v)) return false;
+
+  const frazione = testo.match(/^(-?\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);
+  if (frazione) {
+    const sotto = Number(frazione[2].replace(',', '.'));
+    return sotto ? [Number(frazione[1].replace(',', '.')) / sotto] : [];
+  }
+
+  const letture = [];
+  if (/^-?\d*[.,]?\d+$|^-?\d+[.,]$/.test(testo)) letture.push(Number(testo.replace(',', '.')));
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(testo)) {
+    letture.push(Number(testo.replace(/\./g, '').replace(',', '.')));
+  }
+  return letture
+    .filter(Number.isFinite)
+    .map((n) => (esponente ? Number(`${n}e${esponente}`) : n));
+}
+
+export function vicino(numeri, atteso, tolleranza) {
+  // il minimo assorbe solo gli errori di calcolo del computer
+  const margine = Math.max(tolleranza, Math.abs(atteso) * 1e-9);
+  return numeri.some((n) => Math.abs(n - atteso) <= margine);
+}
+
+export function verificaNumero(valore, esercizio) {
   const tolleranza = typeof esercizio.tolleranza === 'number' ? esercizio.tolleranza : 0.001;
-  return Math.abs(v - esercizio.risposta) <= tolleranza;
+  return vicino(leggiNumeri(valore, esercizio.unita), esercizio.risposta, tolleranza);
+}
+
+// Completamento: vale una delle forme scritte oppure, se la risposta è un
+// numero, un valore vicino a quello giusto.
+export function verificaTesto(valore, esercizio) {
+  const scritto = normalizza(valore);
+  if (scritto === '') return false;
+  if ((esercizio.risposte || []).some((r) => normalizza(r) === scritto)) return true;
+  if (typeof esercizio.valore !== 'number') return false;
+  return vicino(leggiNumeri(valore, esercizio.unita), esercizio.valore, esercizio.tolleranza || 0);
 }
 
 // I numeri si leggono all'italiana: 58,8 e non 58.8.

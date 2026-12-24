@@ -23,6 +23,8 @@ import json
 import random
 from pathlib import Path
 
+from rifinitura import rifinisci
+
 RADICE = Path(__file__).resolve().parents[2]
 DATI = RADICE / 'studenti' / 'dati'
 SNAPSHOT = Path(__file__).resolve().parent / 'matematica-storica.json'
@@ -165,6 +167,7 @@ class Banco:
             prefisso = a.id[:3]
             for k, e in enumerate(esercizi, start=1):
                 e['id'] = f'{prefisso}-{k}'
+                rifinisci(e, matematica=True)
             argomenti.append(
                 {
                     'id': a.id,

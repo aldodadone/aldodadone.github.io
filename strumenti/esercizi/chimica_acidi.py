@@ -140,12 +140,17 @@ def aggiungi(b):
         (0.1, 100, 0.5, 1), (0.05, 50, 0.05, 2),
     ], 14)):
         volume_base = round(ma * va * ratio / mb, 2)
+        # due H⁺ per mole vogliono un acido diprotico, non HCl
+        acido = 'H₂SO₄' if ratio == 2 else 'HCl'
+        moli_acido = numero_it(round(ma * va / 1000, 4))
+        moli_base = numero_it(round(ma * va * ratio / 1000, 4))
+        rapporto = f'ogni mole di {acido} libera 2 H⁺, quindi servono {moli_base} mol di base' if ratio == 2 else 'servono altrettante moli di base'
         arg.quantita(
-            f'Quanti mL di NaOH {numero_it(mb)} M servono per neutralizzare {numero_it(va)} mL di HCl {numero_it(ma)} M?',
+            f'Quanti mL di NaOH {numero_it(mb)} M servono per neutralizzare {numero_it(va)} mL di {acido} {numero_it(ma)} M?',
             volume_base, 'mL',
             [round(volume_base * 2, 2), round(volume_base / 2, 2), round(va, 2), round(volume_base * 10, 2)],
-            f'Le moli di acido sono {numero_it(round(ma * va / 1000, 4))} mol; servono altrettante moli di base, cioè {numero_it(volume_base)} mL di NaOH {numero_it(mb)} M.',
-            ['Si uguagliano le moli di H⁺ e di OH⁻.', f'n(HCl) = {numero_it(ma)} mol/L · {numero_it(round(va / 1000, 3))} L = {numero_it(round(ma * va / 1000, 4))} mol.', f'V(base) = {numero_it(round(ma * va / 1000, 4))} : {numero_it(mb)} = {numero_it(round(volume_base / 1000, 4))} L = {numero_it(volume_base)} mL.'],
+            f'Le moli di acido sono {moli_acido} mol; {rapporto}, cioè {numero_it(volume_base)} mL di NaOH {numero_it(mb)} M.',
+            ['Si uguagliano le moli di H⁺ e di OH⁻.', f'n({acido}) = {numero_it(ma)} mol/L · {numero_it(round(va / 1000, 3))} L = {numero_it(round(ma * va / 1000, 4))} mol.', f'V(base) = {moli_base} : {numero_it(mb)} = {numero_it(round(volume_base / 1000, 4))} L = {numero_it(volume_base)} mL.'],
             forma(i),
         )
 

@@ -24,9 +24,11 @@ Uso tipico, dentro un modulo di materia:
 import json
 import random
 import re
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 from quarta import QUARTA, TABELLE
+from rifinitura import rifinisci
 
 RADICE = Path(__file__).resolve().parents[2]
 DATI = RADICE / 'studenti' / 'dati'
@@ -36,26 +38,25 @@ def numero_it(x, decimali=2):
     """Numero all'italiana, senza zeri inutili: 58,8 · 3 · 1,25."""
     if isinstance(x, str):
         return x
-    if abs(x - round(x)) < 1e-9:
+    if abs(x - round(x)) < 1e-9 and (round(x) != 0 or abs(x) < 1e-15):
         return str(int(round(x)))
+    if decimali == 2 and 0.005 <= abs(x) < 10 and abs(round(x, 3) - x) < 1e-9:
+        # 0,125 e 1,875 si scrivono per intero: arrotondarli farebbe sbagliare i conti
+        decimali = 3
     if decimali == 2:
-        # i valori piccoli (0,001 m³) non devono diventare «0»
-        if abs(x) < 0.00005:
-            decimali = 6
-            # un valore che non è zero non deve stampare «0»
-            while decimali < 10 and abs(round(x, decimali)) < 1e-12:
-                decimali += 1
-        elif abs(x) < 0.005:
+        # i valori piccoli (0,001 m³ · 10⁻¹³ mol/L) non devono diventare «0» né
+        # perdere cifre: 0,0000007 non è 0,000001
+        if 0 < abs(x) < 0.005:
             decimali = 4
-            # anche qui una cifra in più serve se quattro decimali sbagliano
-            # il valore di oltre il 10% (0,00013 diventerebbe «0,0001»)
-            if abs(x) >= 0.00005 and abs(round(x, 4) - x) > 0.1 * abs(x):
-                decimali = 6 if abs(round(x, 5) - x) > 0.1 * abs(x) else 5
+            while decimali < 15 and abs(round(x, decimali) - x) > 0.01 * abs(x):
+                decimali += 1
         elif abs(x) < 0.05 and abs(round(x, 2) - x) > 0.1 * abs(x):
             # fra 0,005 e 0,05 due decimali cambiano il valore: 0,005 diventerebbe
             # «0,01», un errore del 100%. Meglio una cifra in più, 0,005.
             decimali = 3
-    testo = f'{x:.{decimali}f}'.rstrip('0').rstrip('.')
+    # 0,125 diventa 0,13: a scuola il 5 si arrotonda per eccesso
+    arrotondato = Decimal(repr(round(float(x), 15))).quantize(Decimal(1).scaleb(-decimali), rounding=ROUND_HALF_UP)
+    testo = f'{arrotondato:f}'.rstrip('0').rstrip('.')
     return testo.replace('.', ',')
 
 
@@ -114,13 +115,13 @@ def forme_numeriche(valore, unita='', decimali=2):
         return [str(valore)]
     forme = []
     # il valore esatto, con i decimali che servono (0,194 e non 0,19)
-    esatto = numero_it(valore, 4)
+    esatto = numero_it(valore, 4 if abs(valore) >= 0.005 else 2)
     forme.extend([esatto, esatto.replace(',', '.')])
     for d in (2, 1, 0):
         arrotondato = arrotonda(valore, d)
-        if abs(arrotondato - valore) > 1e-9:
+        if arrotondato != valore:
             # un arrotondamento vale come risposta solo se resta vicino al valore
-            if abs(arrotondato - valore) > 0.02 * abs(valore) + 1e-9:
+            if abs(arrotondato - valore) > 0.02 * abs(valore):
                 continue
         testo = numero_it(arrotondato, d)
         for f in (testo, testo.replace(',', '.')):
@@ -180,6 +181,8 @@ class Argomento:
                 'Escludi le opzioni che contraddicono la definizione.',
             ]
         opzioni = [o.strip() for o in opzioni]
+        # la risposta vera si conserva: se esce dalle opzioni, il player la mostra
+        vera = giusta
         if len(opzioni) == 4 and QUINTA not in opzioni:
             # nel formato esame le opzioni sono cinque: la quinta è di riserva
             # (negli esercizi numerici la aggiunge comunque il passo seguente)
@@ -213,7 +216,7 @@ class Argomento:
                     opzioni = [giusta] + sbagliate[:-1] + [QUINTA]
                 if len(set(opzioni)) != 5:
                     raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
-        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi)
+        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi, vera)
 
     def scelta_quinta(self, domanda, giusta, sbagliate, spiegazione, passaggi=None):
         """Scelta con quattro distrattori omogenei alla risposta.
@@ -227,14 +230,15 @@ class Argomento:
         """
         if len(set([giusta] + list(sbagliate))) != 5:
             raise ValueError(f'{self.id}: servono quattro distrattori diversi: {domanda[:60]}')
+        vera = giusta
         if self.banca.quinta.random() < QUOTA_QUINTA:
             opzioni = list(sbagliate) + [QUINTA]
             giusta = QUINTA
         else:
             opzioni = [giusta] + list(sbagliate)[:3] + [QUINTA]
-        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi)
+        self._consegna(domanda, opzioni, giusta, spiegazione, passaggi, vera)
 
-    def _consegna(self, domanda, opzioni, giusta, spiegazione, passaggi):
+    def _consegna(self, domanda, opzioni, giusta, spiegazione, passaggi, vera):
         mescolate = opzioni[:]
         self.banca.rng.shuffle(mescolate)
         self._aggiungi(
@@ -243,6 +247,7 @@ class Argomento:
                 'domanda': domanda,
                 'opzioni': mescolate,
                 'risposta': mescolate.index(giusta),
+                'vera': vera,
                 'spiegazione': spiegazione,
                 'passaggi': passaggi,
             },
@@ -404,8 +409,8 @@ class Banco:
         for a in self.argomenti:
             # le chiavi in ordine stabile, per diff leggibili
             a.esercizi = [
-                {chiave: e[chiave] for chiave in ('id', 'tipo', 'domanda', 'opzioni', 'risposta', 'risposte', 'spiegazione', 'passaggi') if chiave in e}
-                for e in a.esercizi
+                {chiave: e[chiave] for chiave in ('id', 'tipo', 'domanda', 'opzioni', 'risposta', 'vera', 'risposte', 'valore', 'unita', 'tolleranza', 'spiegazione', 'passaggi') if chiave in e}
+                for e in map(rifinisci, a.esercizi)
             ]
         dati = {
             'versione': 2,
