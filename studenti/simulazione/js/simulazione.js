@@ -93,7 +93,8 @@ function rispostaData(domanda) {
 function corretta(domanda, data) {
   if (!data) return false;
   if (domanda.tipo === 'scelta') return Number(data) === domanda.risposta;
-  return verificaTesto(data, domanda);
+  // qui «unita» è l'unità didattica: quella di misura si chiama «misura»
+  return verificaTesto(data, { ...domanda, unita: domanda.misura });
 }
 
 function etichetta(domanda, data) {
@@ -107,7 +108,7 @@ function etichetta(domanda, data) {
 
 function rispostaGiusta(domanda) {
   if (domanda.tipo === 'scelta') return `${LETTERE[domanda.risposta]}. ${esc(domanda.opzioni[domanda.risposta])}`;
-  return esc(domanda.risposte[0]);
+  return esc(`${domanda.risposte[0]}${domanda.misura ? ` ${domanda.misura}` : ''}`);
 }
 
 function calcola() {
@@ -423,7 +424,7 @@ document.addEventListener('keydown', (ev) => {
   let dati;
   try {
     const id = new URLSearchParams(window.location.search).get('m');
-    if (!/^[a-z]+$/.test(id || '')) throw new Error('materia non indicata');
+    if (!/^[a-z]+(-\d)?$/.test(id || '')) throw new Error('materia non indicata');
     const risposta = await fetch(`../dati/simulazione/${id}.json`);
     if (!risposta.ok) throw new Error('dati non disponibili');
     dati = await risposta.json();
@@ -440,13 +441,13 @@ document.addEventListener('keydown', (ev) => {
   if (!prova) {
     palco.innerHTML = `<div class="riepilogo">
       <h2>Materia non trovata</h2>
-      <p class="sommario">Scegli una delle tre prove dalla pagina della simulazione.</p>
+      <p class="sommario">Scegli una delle prove dalla pagina della simulazione.</p>
       <div class="azioni-esercizio"><a class="btn btn-pieno" href="index.html">Scegli la prova</a></div>
     </div>`;
     return;
   }
 
-  document.title = `Prova di ${prova.nome} · Aldo Dadone`;
+  document.title = `Prova di ${prova.nome}${prova.prova ? ` ${prova.prova}` : ''} · Aldo Dadone`;
   barra.hidden = false;
   ripresa = riprendiProva();
   avviaTimer(ripresa);
