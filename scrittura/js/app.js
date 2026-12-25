@@ -423,7 +423,6 @@
       elencoTesti.appendChild(li);
     });
     $('nessun-testo').hidden = d.testi.length > 0;
-    $('copia-tutto').hidden = !A.tutti().length;
   }
   function sposta(t) {
     var qui = A.spazio, la = altro();
@@ -495,43 +494,6 @@
       document.documentElement.dataset.colori = r.value;
       try { localStorage.setItem(COLORI, r.value); } catch (e) { /* vale per questa visita */ }
     });
-  });
-
-  $('copia-tutto').addEventListener('click', function () {
-    var testi = A.tutti().map(function (t) { return { spazio: t.spazio, titolo: t.titolo, creato: t.creato, modificato: t.modificato, parole: t.parole, html: A.contenuto(t.id), schede: A.schede(t.id) }; });
-    scarica([JSON.stringify({ formato: 'aldodadone.scrittura', versione: 2, testi: testi, fonti: A.fonti() })], 'application/json', 'I miei testi.json');
-  });
-  $('riprendi').addEventListener('change', function (e) {
-    var f = e.target.files[0];
-    e.target.value = '';
-    if (!f) return;
-    if (!salva()) return;
-    f.text().then(function (t) {
-      var nuovi, fonti = [];
-      if (/\.json$/i.test(f.name)) {
-        var d = JSON.parse(t);
-        if (d.formato !== 'aldodadone.scrittura' || !Array.isArray(d.testi)) throw new Error('formato');
-        if (Array.isArray(d.fonti)) fonti = d.fonti.filter(function (f) { return f && typeof f.id === 'string' && window.ScritturaFonti.TIPI[f.tipo]; });
-        nuovi = d.testi.map(function (x) {
-          return { spazio: SPAZI[x.spazio] ? x.spazio : x.schede && x.schede.length ? 'creativa' : A.spazio, titolo: String(x.titolo || ''), creato: +x.creato || Date.now(), modificato: +x.modificato || Date.now(), parole: +x.parole || 0, html: D.pulisci(String(x.html || '')), schede: Array.isArray(x.schede) ? x.schede.filter(function (y) { return y && typeof y.id === 'string' && typeof y.nome === 'string'; }) : [] };
-        });
-      } else {
-        nuovi = [{ titolo: f.name.replace(/\.[^.]+$/, ''), modificato: Date.now(), parole: (t.match(/[\p{L}\p{N}]+/gu) || []).length, html: D.daTesto(t) }];
-      }
-      if (!nuovi.length) throw new Error('vuoto');
-      var ultimo;
-      try {
-        nuovi.forEach(function (n) { n.id = A.nuovoId(); if ((n.spazio || A.spazio) === A.spazio) ultimo = n.id; A.salva(n, n.html); if (n.schede) A.cambiaSchede(n.id, n.schede); });
-        /* le fonti che ci sono già restano come sono */
-        if (fonti.length) A.cambiaFonti(function (l) {
-          return l.concat(fonti.filter(function (f) { return !l.some(function (x) { return x.id === f.id; }); }));
-        });
-      } catch (err) { finestra.close(); avvisa('Non c’è abbastanza spazio in questo browser per aprirli tutti.'); return; }
-      if (ultimo) apri(ultimo);
-      var altrove = nuovi.filter(function (n) { return n.spazio && n.spazio !== A.spazio; }).length;
-      finestra.close();
-      avvisa(nuovi.length === 1 && ultimo ? 'Testo aperto.' : plurale(nuovi.length, 'testo aggiunto', 'testi aggiunti') + ' ai tuoi.' + (altrove ? ' ' + (altrove === 1 ? 'Uno è' : altrove.toLocaleString('it-IT') + ' sono') + ' in ' + SPAZI[altro()].nome + '.' : ''));
-    }).catch(function () { finestra.close(); avvisa('Non riesco a leggere questo file. Funzionano i .txt e le copie scaricate da qui.'); });
   });
 
   /* ---------- controllo: acceso, spento, voci ignorate ---------- */
@@ -762,7 +724,7 @@
   window.ScritturaFoglio = {
     foglio: foglio, crea: crea, plurale: plurale, avvisa: avvisa, paragrafi: paragrafi, intervallo: intervallo,
     cambiato: cambiato, controlla: controlla, mostraPannello: mostraPannello, linguetta: linguetta, stretto: stretto, modificato: modificato,
-    testoId: function () { return testo.id; }, parole: parole, salva: salva, movimento: movimento,
+    testoId: function () { return testo.id; }, parole: parole, salva: salva, apri: apri, vuoto: vuoto, scarica: scarica, nomeFile: nomeFile, movimento: movimento,
     contenuto: function () { return { id: testo.id, titolo: titolo.value.trim(), html: foglio.innerHTML }; },
     /* tutto il testo in una volta: una versione ripresa */
     metti: function (t, html) { titolo.value = t; altezzaTitolo(); foglio.innerHTML = html; cambiato(); controlla(); salva(); },

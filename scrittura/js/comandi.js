@@ -35,6 +35,7 @@
     testi: function () { $('apri-testi').click(); },
     nuovo: function () { $('nuovo').click(); },
     versioni: function () { $('apri-versioni').click(); },
+    dispositivo: function () { $('apri-dispositivo').click(); },
     concentra: function () { $('concentra').click(); },
     impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
   };

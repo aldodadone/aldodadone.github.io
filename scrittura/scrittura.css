@@ -316,6 +316,8 @@ body{transition:background-color .35s ease,color .35s ease}
 .testo-elimina:hover{text-decoration:underline;text-underline-offset:4px}
 .finestra p{font-size:16px;line-height:1.55;color:var(--tenue);margin:0 0 18px}
 .finestra-azioni{display:flex;flex-wrap:wrap;gap:8px}
+.porta-arrivo{margin-top:26px;padding:20px 22px 22px;border-radius:24px;background:var(--t2)}.porta-arrivo h3{margin:0 0 6px;font-size:22px}.finestra .porta-arrivo p{color:inherit;margin-bottom:14px}.porta-arrivo .pillola{background:var(--foglio)}
+#finestra-dispositivo .btn{flex:1 1 200px;justify-content:center}#finestra-dispositivo .btn:disabled{opacity:.45;cursor:default}
 .apri-file{position:relative}
 .apri-file input{position:absolute;opacity:0;width:1px;height:1px}
 .apri-file:focus-within{outline:3px solid var(--acqua);outline-offset:3px}
@@ -371,7 +373,7 @@ body{transition:background-color .35s ease,color .35s ease}
   :root[data-mano="sinistra"] :is(.tutto-apri,.tutto-menu){right:auto;left:calc(16px + env(safe-area-inset-left,0px));transform-origin:0 100%}
   .tessere{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
   .tessere button{grid-column:span 2}
-  .tessere :is([data-strumento="lettura"],[data-strumento="ripetizioni"],[data-comando="versioni"],[data-comando="concentra"],[data-comando="impostazioni"]){grid-column:span 3}
+  .tessere :is([data-comando="concentra"],[data-comando="impostazioni"]){grid-column:span 3}
   .tessere button{display:grid;justify-items:center;align-content:center;gap:7px;min-height:88px;padding:10px 2px;border:0;border-radius:22px;background:var(--t1);color:inherit;font:700 14px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tessere button:nth-child(n+4):nth-child(-n+9){background:var(--t2)}
   .tessere button:nth-child(n+10){background:var(--t3)}

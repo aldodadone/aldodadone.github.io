@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612266">
-<link rel="stylesheet" href="scrittura.css?v=202612266">
-<link rel="stylesheet" href="animazioni.css?v=202612266">
+<link rel="stylesheet" href="colori.css?v=202612267">
+<link rel="stylesheet" href="scrittura.css?v=202612267">
+<link rel="stylesheet" href="animazioni.css?v=202612267">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
@@ -242,6 +242,7 @@
       <button type="button" data-solo="creativa" data-strumento="schede"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16.5c.6-1.8 1.7-2.7 3.200-2.7s2.600.9 3.200 2.7M15.5 9.5H18M15.5 13.5H18"/></svg><span>Schede</span></button>
       <button type="button" data-solo="creativa" data-strumento="ripetizioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/></svg><span>Ripetizioni</span></button>
       <button type="button" data-comando="versioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M12 4a8 8 0 1 1-7.6 5.500"/><path d="M4 4.500v5h5M12 8v4.300l3 2"/></svg><span>Versioni</span></button>
+      <button type="button" data-comando="dispositivo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M13 15H5.500A2.500 2.500 0 0 1 3 12.500v-5A2.500 2.500 0 0 1 5.500 5h9A2.500 2.500 0 0 1 17 7.500V8"/><path d="M6.500 19H12"/><rect x="15" y="10.500" width="6" height="9.500" rx="1.800"/></svg><span>Altri dispositivi</span></button>
       <button type="button" data-comando="concentra" id="tutto-concentra"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="apri" d="M4 9V7.5A3.5 3.5 0 0 1 7.5 4H9M15 4h1.5A3.5 3.5 0 0 1 20 7.5V9M20 15v1.5a3.5 3.5 0 0 1-3.5 3.5H15M9 20H7.5A3.5 3.5 0 0 1 4 16.5V15"/><path class="chiudi" d="M9 4v1.5A3.5 3.5 0 0 1 5.5 9H4M20 9h-1.5A3.5 3.5 0 0 1 15 5.5V4M15 20v-1.5a3.5 3.5 0 0 1 3.5-3.5H20M4 15h1.5A3.5 3.5 0 0 1 9 18.5V20"/></svg><span>Schermo intero</span></button>
       <button type="button" data-comando="impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle class="pieno" cx="14" cy="7" r="2.9"/><circle class="pieno" cx="10" cy="17" r="2.9"/></svg><span>Impostazioni</span></button>
     </div>
@@ -284,11 +285,25 @@
   <button type="button" class="btn btn-pieno" id="nuovo-finestra" data-dello-spazio="nuovo"></button>
   <p id="nessun-testo">Qui non c’è ancora nessun testo salvato.</p>
   <ul id="elenco-testi"></ul>
-  <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto scaricane una copia: contiene tutti e due gli spazi, e la puoi riaprire anche su un altro dispositivo.</p>
+  <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto portane una copia altrove.</p>
   <div class="finestra-azioni">
-    <button type="button" class="pillola" id="copia-tutto">Scarica una copia di tutto</button>
-    <label class="pillola apri-file">Apri un file<input type="file" id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
+    <button type="button" class="pillola" id="apri-dispositivo">Porta su un altro dispositivo</button>
+    <label class="pillola apri-file">Apri un file<input type="file" data-apri-file id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
   </div>
+</dialog>
+
+<dialog class="finestra" id="finestra-dispositivo" aria-labelledby="t-dispositivo">
+  <div class="finestra-testa"><h2 id="t-dispositivo">Altri dispositivi</h2><button type="button" class="tondo-chiudi" id="chiudi-dispositivo" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p>Non serve un account. Quello che scrivi viaggia in un file: lo mandi a te, per esempio via email, e lo apri in Semargine sull’altro dispositivo.</p>
+  <fieldset class="scelta"><legend class="solo-lettori">Che cosa porti con te</legend><div>
+    <label><input type="radio" name="porta" value="uno" checked>Questo testo</label>
+    <label><input type="radio" name="porta" value="tutto">Tutto</label></div>
+  </fieldset>
+  <p id="porta-dati" role="status"></p>
+  <div class="finestra-azioni"><button type="button" class="btn btn-pieno" id="porta-condividi" hidden>Manda il file</button><button type="button" class="btn btn-pieno" id="porta-scarica">Scarica il file</button></div>
+  <div class="porta-arrivo"><h3>Hai già il file?</h3>
+    <p>Se un testo c’è anche qui, resta la stesura più recente e l’altra va fra le versioni.</p>
+    <label class="pillola apri-file">Apri un file<input type="file" data-apri-file id="porta-apri" accept=".json,.txt,.md,application/json,text/plain"></label></div>
 </dialog>
 
 <dialog class="finestra" id="finestra-versioni" aria-labelledby="t-versioni">
@@ -300,7 +315,7 @@
       <label class="campo">Salvane una adesso, con un nome<input id="versione-nome" autocomplete="off" maxlength="80" placeholder="Prima del nuovo finale"></label>
       <button type="submit" class="btn btn-pieno">Salva questa versione</button>
     </form>
-    <p class="promemoria">Le versioni restano in questo browser e non entrano nella copia di tutto. Quelle con un nome non le tolgo mai; delle altre tengo le 40 più utili.</p>
+    <p class="promemoria">Le versioni restano in questo browser e non viaggiano con il testo quando lo porti su un altro dispositivo. Quelle con un nome non le tolgo mai; delle altre tengo le 40 più utili.</p>
   </div>
   <div id="versioni-una" hidden>
     <p id="versione-dati"></p>
@@ -342,22 +357,24 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612266" defer></script>
-<script src="js/inclusivo.js?v=202612266" defer></script>
-<script src="js/documento.js?v=202612266" defer></script>
-<script src="js/spazi.js?v=202612266" defer></script>
-<script src="js/archivio.js?v=202612266" defer></script>
-<script src="js/suoni.js?v=202612266" defer></script>
-<script src="js/fonti.js?v=202612266" defer></script>
-<script src="js/ricerca.js?v=202612266" defer></script>
-<script src="js/leggibilita.js?v=202612266" defer></script>
-<script src="js/app.js?v=202612266" defer></script>
-<script src="js/struttura.js?v=202612266" defer></script>
-<script src="js/confronto.js?v=202612266" defer></script>
-<script src="js/versioni.js?v=202612266" defer></script>
-<script src="js/studio.js?v=202612266" defer></script>
-<script src="js/storie.js?v=202612266" defer></script>
-<script src="js/comandi.js?v=202612266" defer></script>
-<script src="js/installa.js?v=202612266" defer></script>
+<script src="js/regole.js?v=202612267" defer></script>
+<script src="js/inclusivo.js?v=202612267" defer></script>
+<script src="js/documento.js?v=202612267" defer></script>
+<script src="js/spazi.js?v=202612267" defer></script>
+<script src="js/archivio.js?v=202612267" defer></script>
+<script src="js/suoni.js?v=202612267" defer></script>
+<script src="js/fonti.js?v=202612267" defer></script>
+<script src="js/ricerca.js?v=202612267" defer></script>
+<script src="js/leggibilita.js?v=202612267" defer></script>
+<script src="js/app.js?v=202612267" defer></script>
+<script src="js/struttura.js?v=202612267" defer></script>
+<script src="js/confronto.js?v=202612267" defer></script>
+<script src="js/deposito.js?v=202612267" defer></script>
+<script src="js/versioni.js?v=202612267" defer></script>
+<script src="js/studio.js?v=202612267" defer></script>
+<script src="js/storie.js?v=202612267" defer></script>
+<script src="js/trasferisci.js?v=202612267" defer></script>
+<script src="js/comandi.js?v=202612267" defer></script>
+<script src="js/installa.js?v=202612267" defer></script>
 </body>
 </html>
