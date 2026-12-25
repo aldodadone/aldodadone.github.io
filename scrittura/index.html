@@ -15,12 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="presentazione.css?v=202612253">
+<link rel="stylesheet" href="colori.css?v=202612254">
+<link rel="stylesheet" href="presentazione.css?v=202612254">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../img/icona-180.png">
 <script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{var p=localStorage.getItem("aldodadone.scrittura.colori");if(p)document.documentElement.dataset.colori=p}catch(e){}</script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -86,23 +88,23 @@
 
   <section class="wrap blocco" aria-labelledby="t-cosa">
     <h2 id="t-cosa">Che cosa fa</h2>
-    <div class="schede">
-      <article class="scheda"><h3>Ti fa notare le parole</h3><p>Evidenzia le espressioni che possono escludere qualcuno, spiega perché e suggerisce come dirlo in un altro modo. Tocchi un’alternativa e la frase cambia.</p></article>
-      <article class="scheda"><h3>Ti lascia concentrare</h3><p>A schermo intero resta solo il foglio. Puoi scegliere fra cinque temi di colore e accendere un sottofondo: pioggia, mare, camino, accordi lenti o una radio ambient.</p></article>
-      <article class="scheda"><h3>Tiene i tuoi testi con te</h3><p>Salva da solo mentre scrivi, solo nel tuo browser. Quando hai finito, scarichi il testo in Word, in PDF o come testo semplice.</p></article>
+    <div class="apribili">
+      <details class="apribile"><summary><h3>Ti fa notare le parole</h3><span class="segno" aria-hidden="true"></span></summary><p>Evidenzia le espressioni che possono escludere qualcuno, spiega perché e suggerisce come dirlo in un altro modo. Tocchi un’alternativa e la frase cambia.</p></details>
+      <details class="apribile"><summary><h3>Ti lascia concentrare</h3><span class="segno" aria-hidden="true"></span></summary><p>A schermo intero resta solo il foglio. Puoi scegliere fra cinque temi di colore e accendere un sottofondo: pioggia, mare, camino, accordi lenti o una radio ambient.</p></details>
+      <details class="apribile"><summary><h3>Tiene i tuoi testi con te</h3><span class="segno" aria-hidden="true"></span></summary><p>Salva da solo mentre scrivi, solo nel tuo browser. Quando hai finito, scarichi il testo in Word, in PDF o come testo semplice.</p></details>
     </div>
   </section>
 
   <section class="wrap blocco" aria-labelledby="t-sapere">
     <h2 id="t-sapere">Buono a sapersi</h2>
-    <div class="sapere">
-      <div><h3>Decidi sempre tu</h3><p>Il controllo riconosce le parole, non il contesto. In un dialogo un personaggio può parlare come vuole, e chi è coinvolto in prima persona ne sa più di un elenco.</p></div>
-      <div><h3>Il testo non viene inviato a nessuno</h3><p>Resta sul dispositivo che stai usando. Per questo, se cancelli i dati del browser, sparisce: ogni tanto scaricane una copia.</p></div>
-      <div><h3>Non scrive al posto tuo</h3><p>Non c’è un’intelligenza artificiale che riscrive le frasi. Le segnalazioni vengono da un elenco curato a mano.</p></div>
+    <div class="apribili">
+      <details class="apribile"><summary><h3>Decidi sempre tu</h3><span class="segno" aria-hidden="true"></span></summary><p>Il controllo riconosce le parole, non il contesto. In un dialogo un personaggio può parlare come vuole, e chi è coinvolto in prima persona ne sa più di un elenco.</p></details>
+      <details class="apribile"><summary><h3>Il testo non viene inviato a nessuno</h3><span class="segno" aria-hidden="true"></span></summary><p>Resta sul dispositivo che stai usando. Per questo, se cancelli i dati del browser, sparisce: ogni tanto scaricane una copia.</p></details>
+      <details class="apribile"><summary><h3>Non scrive al posto tuo</h3><span class="segno" aria-hidden="true"></span></summary><p>Non c’è un’intelligenza artificiale che riscrive le frasi. Le segnalazioni vengono da un elenco curato a mano.</p></details>
     </div>
   </section>
 
-  <section class="invito"><div class="wrap"><h2>Hai qualcosa da scrivere?</h2><p>Apri il foglio e comincia. Se vuoi prima farti un’idea, c’è un testo di esempio.</p><a class="btn btn-pieno" href="foglio.html">Accedi all’assistente</a></div></section>
+  <section class="wrap via" aria-labelledby="t-via"><div><h2 id="t-via">Hai qualcosa da scrivere?</h2><p>Apri il foglio e comincia, o prova con il testo di esempio.</p><a class="btn btn-pieno" href="foglio.html">Accedi all’assistente</a></div></section>
 </main>
 <footer>
   <div class="wrap">
