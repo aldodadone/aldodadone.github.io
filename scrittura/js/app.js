@@ -169,10 +169,10 @@
     $('ripristina').hidden = !ignorate || !opzioni.controllo;
     $('ripristina').textContent = 'Riattiva ' + plurale(ignorate, 'voce ignorata', 'voci ignorate');
     $('promemoria').hidden = !trovate.length;
-    $('vai-segnalazioni').hidden = !trovate.length;
+    $('vai-segnalazioni').hidden = !foglio.textContent.trim();
     $('anello').textContent = trovate.length;
     $('anello').hidden = !trovate.length;
-    $('vai-segnalazioni').textContent = plurale(trovate.length, 'segnalazione', 'segnalazioni');
+    $('vai-segnalazioni').textContent = opzioni.controllo ? plurale(trovate.length, 'segnalazione', 'segnalazioni') : 'Controllo spento';
     if (!opzioni.controllo) { esito.textContent = 'Il controllo è spento.'; return; }
     if (!foglio.textContent.trim()) { esito.textContent = 'Scrivi qualcosa: le parole su cui riflettere compaiono qui.'; return; }
     if (!trovate.length) { esito.textContent = 'Nessuna segnalazione. L’elenco non conosce tutto: una rilettura tua, o di chi è coinvolto, vale di più.'; return; }
@@ -242,6 +242,7 @@
   }
 
   function sostituisci(s, nuovo) {
+    mostraPannello(false);
     foglio.focus({ preventScroll: true });
     var sel = getSelection();
     sel.removeAllRanges();
@@ -303,7 +304,9 @@
         if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) i = k;
       });
     });
-    if (i >= 0) scegli(i, false);
+    if (i < 0) return;
+    if (stretto.matches) mostraPannello(true);
+    scegli(i, false);
   });
 
   /* ---------- pulsanti di formato ---------- */
@@ -404,7 +407,9 @@
   $('apri-testi').addEventListener('click', function () { salva(); disegnaTesti(); finestra.showModal(); });
   $('chiudi-testi').addEventListener('click', function () { finestra.close(); });
   finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
-  $('nuovo').addEventListener('click', function () { if (!salva()) return; apri(null); titolo.focus(); });
+  function nuovo() { if (!salva()) return; if (finestra.open) finestra.close(); apri(null); titolo.focus(); }
+  $('nuovo').addEventListener('click', nuovo);
+  $('nuovo-finestra').addEventListener('click', nuovo);
 
   /* ---------- scaricare e riprendere ---------- */
   function scarica(parti, tipo, nome) {
@@ -487,10 +492,18 @@
     controlla();
     esito.focus();
   });
-  $('vai-segnalazioni').addEventListener('click', function () {
-    $('pannello').scrollIntoView();
-    esito.focus({ preventScroll: true });
-  });
+  /* su schermi stretti le segnalazioni salgono dal basso, sopra il foglio */
+  var pannello = $('pannello'), stretto = window.matchMedia('(max-width:960px)');
+  function mostraPannello(si, fuoco) {
+    if (pannello.classList.contains('aperto') === si) return;
+    pannello.classList.toggle('aperto', si);
+    if (si) { esito.focus({ preventScroll: true }); return; }
+    if (fuoco) ($('vai-segnalazioni').hidden ? titolo : $('vai-segnalazioni')).focus({ preventScroll: true });
+  }
+  $('vai-segnalazioni').addEventListener('click', function () { mostraPannello(true); });
+  $('chiudi-pannello').addEventListener('click', function () { mostraPannello(false, true); });
+  $('velo').addEventListener('click', function () { mostraPannello(false); });
+  pannello.addEventListener('keydown', function (e) { if (e.key === 'Escape' && stretto.matches) { e.preventDefault(); mostraPannello(false, true); } });
 
   /* ---------- schermo intero ----------
      Dove il browser non lo permette (iPhone) il foglio occupa comunque tutta la pagina. */
@@ -502,6 +515,7 @@
     radice.classList.remove('scrivo');
     bottoneIntero.setAttribute('aria-pressed', si ? 'true' : 'false');
     bottoneIntero.lastElementChild.textContent = si ? 'Esci' : 'Schermo intero';
+    bottoneIntero.dataset.breve = si ? 'Esci' : 'Schermo';
     altezzaTitolo();
     colora();
     if (si) {
@@ -586,11 +600,6 @@
   });
   cambiaVolume();
 
-  /* sul telefono il richiamo sparisce quando l'elenco è già in vista */
-  if (window.IntersectionObserver) {
-    new IntersectionObserver(function (v) { $('vai-segnalazioni').classList.toggle('arrivato', v[0].isIntersecting); }).observe($('pannello'));
-  }
-
   $('esempio').addEventListener('click', function () {
     titolo.value = 'Invito al laboratorio (esempio)';
     altezzaTitolo();
@@ -610,5 +619,4 @@
   var d = A.leggi();
   var ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];
   apri(ultimo ? ultimo.id : null);
-  $('testa').classList.toggle('breve', !!ultimo);
 })();
