@@ -1,6 +1,6 @@
 // Pagina della materia: riempie progresso e stati, filtra per livello.
 // Legge solo l'indice: i dati completi si caricano nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612251930';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612252200';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 
@@ -51,13 +51,16 @@ const MATERIA = document.body.dataset.materia || 'matematica';
     filtro.addEventListener('click', () => {
       const valore = filtro.dataset.filtro;
       filtri.forEach((f) => f.setAttribute('aria-pressed', String(f === filtro)));
-      let visibili = 0;
-      document.querySelectorAll('#argomenti li').forEach((li) => {
-        li.hidden = valore !== 'tutti' && li.dataset.livello !== valore;
-        if (!li.hidden) visibili++;
-      });
-      const vuoto = document.getElementById('senza-livello');
-      if (vuoto) vuoto.hidden = visibili > 0;
+      const righe = Array.from(document.querySelectorAll('#argomenti li'));
+      window.passaggio('riordina', () => {
+        let visibili = 0;
+        righe.forEach((li) => {
+          li.hidden = valore !== 'tutti' && li.dataset.livello !== valore;
+          if (!li.hidden) visibili++;
+        });
+        const vuoto = document.getElementById('senza-livello');
+        if (vuoto) vuoto.hidden = visibili > 0;
+      }, righe);
     });
   });
 })();

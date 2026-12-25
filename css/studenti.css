@@ -221,7 +221,7 @@
 .res-testa{--ok:#1FA08C;--no:#D9772F;--salto:#7C89A0;background:#16233B;color:#F7F6F3;border-radius:28px;padding:30px}
 .res-luogo{margin:0;font-weight:700;font-size:16px;color:#C6CEDB}
 .res-testa h2{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:4px 0 24px}
-.res-testa h2:focus{outline:none}
+.prepara h2:focus,.res-testa h2:focus,.riepilogo h2:focus{outline:none}
 .res-corpo{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;align-items:center}
 .res-anello{position:relative}
 .res-anello svg{display:block;width:100%}
@@ -317,3 +317,63 @@
 [data-carattere="chiaro"] body{font-family:"Atkinson Hyperlegible","Inter",sans-serif}
 [data-carattere="chiaro"] main :is(h1,h2,h3,b,p,select,input,.punteggio){font-family:"Atkinson Hyperlegible","Inter",sans-serif}
 @media print{.lettura,.ascolta{display:none!important}}
+
+/* --- passaggi animati (js/passaggi.js) ---
+   Testata, chip e barra restano fermi; si muove solo il contenuto. Le cose che
+   continuano da un passo all'altro hanno un nome, così il browser le accompagna. */
+@view-transition{navigation:auto}
+header{view-transition-name:testata}
+.posizione ol>li:nth-child(1){view-transition-name:passo-1}
+.posizione ol>li:nth-child(2){view-transition-name:passo-2}
+.posizione ol>li:nth-child(3){view-transition-name:passo-3}
+.sfondo-wrap.ornamento{view-transition-name:ornamento}
+.barra-sessione{view-transition-name:barra}
+.punto.ora,.prova-griglia [aria-current="true"]{view-transition-name:punto-ora}
+@media (min-width:901px){.sessione{view-transition-name:sessione}}
+/* l'ornamento si disegna una volta sola, non a ogni pagina */
+[data-arrivo] .ornamento .sfondo *{animation:none!important}
+::view-transition{background:var(--fondo);pointer-events:none}
+::view-transition-group(*){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(*),::view-transition-new(*){animation-duration:.24s}
+::view-transition-group(testata){z-index:1}
+::view-transition-group(passo-1),::view-transition-group(passo-2),::view-transition-group(passo-3){z-index:2}
+::view-transition-old(root){animation:passo-via .14s ease-in both}
+::view-transition-new(root){animation:passo-entra .28s cubic-bezier(.2,.8,.2,1) .08s both}
+[data-passaggio="avanti"]{--via-x:-36px;--entra-x:36px}
+[data-passaggio="indietro"]{--via-x:36px;--entra-x:-36px}
+[data-passaggio="dentro"]{--via-s:1.02;--entra-s:.97}
+[data-passaggio="fuori"]{--via-s:.97;--entra-s:1.02}
+@keyframes passo-via{to{opacity:0;transform:translateX(var(--via-x,0)) scale(var(--via-s,1))}}
+@keyframes passo-entra{from{opacity:0;transform:translateX(var(--entra-x,0)) scale(var(--entra-s,1))}}
+/* quello che compare dentro la pagina: correzione, tendine, dettagli, risultato */
+@keyframes sale{from{opacity:0;transform:translateY(10px)}}
+@keyframes scende{from{opacity:0;transform:translateY(-8px)}}
+@keyframes cresce{from{transform:scaleX(0)}}
+@keyframes disegna-arco{from{stroke-dasharray:0 327}}
+.feedback{scroll-margin:220px 0 110px;animation:sale .3s cubic-bezier(.2,.8,.2,1) both}
+.tendina-voci,.lettura-pannello{animation:scende .2s ease both}
+.quante-altre:not([hidden]),.quante-nota.errore,.avviso.ripresa,#senza-livello:not([hidden]),#blocco-riprendi:not([hidden]){animation:scende .24s ease both}
+.arco{animation:disegna-arco .8s cubic-bezier(.3,.7,.2,1) .15s both}
+.res-barra i,.prova-unita .barra span{transform-origin:left;animation:cresce .6s cubic-bezier(.2,.8,.2,1) .2s both}
+.finisci,.filtro,.scelta-voce span,.prova-griglia button,.punto{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+/* i dettagli si aprono spingendo giù il resto, invece di saltare */
+@supports (interpolate-size:allow-keywords){
+  .feedback details,.res-domande details{interpolate-size:allow-keywords}
+  :is(.feedback,.res-domande) details::details-content{block-size:0;overflow:clip;transition:block-size .26s ease,content-visibility .26s allow-discrete}
+  :is(.feedback,.res-domande) details[open]::details-content{block-size:auto}
+}
+/* la scritta di attesa compare solo se l'attesa c'è davvero */
+#palco>div.esercizio>*{animation:appare .2s ease .5s both}
+/* la frase si riempie con i dati: il suo posto è già tenuto, così niente salta */
+.componi[hidden]{display:block!important;visibility:hidden}
+#componi[hidden]{min-height:330px}
+#quante-prova[hidden]{min-height:110px}
+.componi:not([hidden])>*{animation:appare .24s ease}
+/* meno movimento: chiesto al dispositivo, oppure dal pannello Aa */
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .feedback,.tendina-voci,.lettura-pannello,.quante-altre,.quante-nota,.avviso,#blocco-riprendi,.arco,.res-barra i,.prova-unita .barra span,.componi>*,.argomento .barra span,.materia{animation:none!important;transition:none!important}
+  :is(.feedback,.res-domande) details::details-content{transition:none}
+}
+[data-moto="fermo"]{scroll-behavior:auto}
+[data-moto="fermo"] *,[data-moto="fermo"] *::before,[data-moto="fermo"] *::after,[data-moto="fermo"] details::details-content{animation:none!important;transition:none!important}
