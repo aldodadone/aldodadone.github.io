@@ -24,7 +24,7 @@
 .prova-metrica b{display:block;font-family:var(--titoli);font-weight:500;font-size:26px;line-height:1.1}
 .prova-metrica span{font-size:14px;font-weight:700;color:var(--tenue)}
 .riepilogo h3{margin-top:28px}
-.prova-unita{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prova-unita{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .prova-unita li{border-radius:16px;background:var(--t2);padding:12px 14px}
 .prova-unita .riga{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:14px;font-weight:800}
 .prova-unita .riga span:last-child{white-space:nowrap}
