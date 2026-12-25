@@ -5,12 +5,18 @@
 #albero-mondo{position:relative;min-height:100%}
 #albero-fili{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .filo path{fill:none;stroke-linecap:round}
+/* tutto il movimento sta qui: i nodi si spostano con transform e opacity, i rami si allungano */
+.filo{transition:opacity .4s ease var(--dopo,0s)}
+.filo path{transition:d .7s cubic-bezier(.25,.75,.25,1),stroke-dashoffset 1s cubic-bezier(.35,.1,.25,1) var(--dopo,0s),stroke .5s ease}
+.filo:not(.legame) .spento,.filo .pieno{stroke-dasharray:1 1.1;stroke-dashoffset:0}
+.filo.germoglio{opacity:0}
+.filo.germoglio path,.filo:not(.vivo) .pieno{stroke-dashoffset:1.05!important}
 .filo .spento{stroke:color-mix(in srgb,var(--testo) 24%,var(--fondo))}
 .filo .pieno{stroke:var(--pulsante)}
-.filo .foglia{fill:var(--acqua)}
+.filo .foglia{fill:var(--acqua);opacity:0;transition:opacity .5s ease calc(var(--dopo,0s) + .6s),transform .7s cubic-bezier(.25,.75,.25,1)}.con-foglia .foglia{opacity:1}
 .filo:is(.tronco,.legame) .foglia,.filo.legame .pieno{display:none}
 .filo.legame .spento{stroke:var(--acqua);stroke-width:2.500;stroke-dasharray:1 9}
-.nodo{position:absolute;left:0;top:0;width:0;height:0;cursor:pointer}
+.nodo{position:absolute;left:0;top:0;width:0;height:0;cursor:pointer;transition:transform .7s cubic-bezier(.25,.75,.25,1),opacity .4s ease}
 .nodo button{position:absolute;left:-32px;top:-32px;width:64px;height:64px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--fondo);color:inherit;cursor:pointer;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--testo) 30%,var(--fondo));transition:background-color .7s ease,box-shadow .7s ease,color .5s ease}
 .nodo button:focus-visible{outline:3px solid var(--acqua);outline-offset:4px;border-radius:50%}
 .nodo svg{width:28px;height:28px}
@@ -19,12 +25,8 @@
 .nodo.pronto button{box-shadow:inset 0 0 0 3px var(--pulsante)}
 .nodo.attivo button{background:var(--t1);color:inherit;box-shadow:inset 0 0 0 3px var(--pulsante),0 0 0 9px color-mix(in srgb,var(--pulsante) 18%,transparent)}
 .nodo.gemma button{box-shadow:none;border:3px dashed color-mix(in srgb,var(--testo) 55%,var(--fondo))}
-/* i petali: spuntano quando la risposta c'è */
-.nodo .corolla{position:absolute;left:-46px;top:-46px;width:92px;height:92px;fill:var(--acqua);transform:scale(.6);opacity:0;transition:transform .7s cubic-bezier(.25,.75,.25,1),opacity .4s ease}
-.nodo.ramo .corolla{left:-52px;top:-52px;width:104px;height:104px}
-.nodo.acceso:not(.attivo) .corolla{transform:none;opacity:1}
-.nodo>span:not(.plop){position:absolute;top:48px;left:0;transform:translateX(-50%);width:max-content;max-width:min(118px,var(--largo,118px));padding:2px 5px;border-radius:9px;background:var(--fondo);text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
-.nodo.ramo>span:not(.plop){top:54px;max-width:min(150px,38vw)}
+.nodo>span:not(.plop){position:absolute;top:38px;left:0;transform:translateX(-50%);width:max-content;max-width:min(118px,var(--largo,118px));padding:2px 5px;border-radius:9px;background:var(--fondo);text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
+.nodo.ramo>span:not(.plop){top:42px;max-width:min(150px,38vw)}
 .nodo b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;font-weight:600}
 .nodo:is(.ramo,.gemma) b{font-size:16px}
 .nodo.pronto b{color:var(--tenue)}
@@ -34,7 +36,7 @@
 .nodo.fuori.muto{pointer-events:none}
 .nodo.azione button{left:0;top:-23px;transform:translateX(-50%);width:max-content;height:46px;padding:4px 20px;border-radius:23px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--testo) 40%,var(--fondo));font:600 15px/1.2 var(--testi)}
 :is(.nodo.radice,.nodo.azione) button:focus-visible{border-radius:26px}
-#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 76px));border-radius:26px;background:var(--fondo);box-shadow:0 0 14px 10px var(--fondo);opacity:0}
+#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 76px));border-radius:26px;background:var(--fondo);box-shadow:0 0 14px 10px var(--fondo);transition:transform .7s cubic-bezier(.25,.75,.25,1)}
 #albero-chiede{display:block;text-align:center;font:600 25px/1.2 var(--titoli);text-wrap:balance}
 #albero-campo{display:block;box-sizing:border-box;width:100%;min-height:0;margin:8px 0 0;padding:6px 4px;border:0;border-radius:0;outline:0;background:none;color:inherit;text-align:center;resize:none;overflow:hidden;font:400 20px/1.45 var(--testi);caret-color:var(--pulsante)}
 #albero-campo::placeholder{color:var(--tenue);opacity:1}
@@ -78,5 +80,5 @@
 .tappe button:focus-visible{outline-offset:-3px;border-radius:14px}
 /* l'invito sul foglio ancora vuoto */
 .inviti{position:relative;margin-top:-104px;display:flex;flex-wrap:wrap;gap:10px;pointer-events:none}.inviti .btn{pointer-events:auto}
-@media (prefers-reduced-motion:reduce){.nodo *,.racconto,.tappe *,#albero-domanda *{transition:none!important}:root:root :is(.racconto *,.tappe i::before){animation:none!important}}
+@media (prefers-reduced-motion:reduce){.nodo,.nodo *,.filo,.filo *,#albero-domanda,.racconto,.tappe *,#albero-domanda *{transition:none!important}:root:root :is(.racconto *,.tappe i::before){animation:none!important}}
 @media print{.inviti{display:none!important}}

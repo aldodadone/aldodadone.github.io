@@ -55,7 +55,7 @@
     legami: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2.500 19c.5-3 2-4.500 4.500-4.500s4 1.500 5 3c1-1.500 2.500-3 5-3s4 1.500 4.500 4.500"/>',
     quando: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', altro: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', piu: '<path d="M12 5v14M5 12h14"/>'
   };
-  var FOGLIA = 'M0 0C2-11 13-15 22-12C20-2 11 4 0 0Z', COROLLA = '<svg class="corolla" viewBox="-50 -50 100 100" aria-hidden="true">' + [0, 45, 90, 135, 180, 225, 270, 315].map(function (g) { return '<ellipse cy="-33" rx="12" ry="16" transform="rotate(' + g + ')"/>'; }).join('') + '</svg>', NS = 'http://www.w3.org/2000/svg';
+  var FOGLIA = 'M0 0C2-11 13-15 22-12C20-2 11 4 0 0Z', NS = 'http://www.w3.org/2000/svg';
 
   /* ---------- quello che c'è scritto ---------- */
   function tipoDi(s) { return TIPI[s.tipo] ? s.tipo : 'personaggio'; }
@@ -111,8 +111,8 @@
   var campo = $('albero-campo'), gocce = $('albero-gocce'), chiede = $('albero-chiede');
   var N = {}, F = {}; /* nodi e fili: ognuno insegue il suo posto */
   var vivo = false, aperto = null, attivo = null, nuovo = null, visti = {}, saltati = {}, testoFermo = [], detto = false;
-  var sboccio = 0, alto = 0, meta = null, gira = 0, ultimo = 0, altezza = 0;
-  var RIGA = 146, PASSO = 166, RACCONTO = 84, BINARIO = 54, spina = null, racconto = null, tappe = $('albero-tappe');
+  var alto = 0, altezza = 0, assesta = 0;
+  var RIGA = 146, PASSO = 166, RACCONTO = 84, BINARIO = 54, PASSAGGIO = 700, racconto = null, tappe = $('albero-tappe');
 
   function scheda(id) {
     return elenco().filter(function (s) { return s.id === id; })[0] || (nuovo && nuovo.id === id ? nuovo : null);
@@ -193,15 +193,14 @@
       var con = pezzi(risposta(s, tratto(s, 'legami'))).map(function (x) { return x.toLocaleLowerCase('it'); });
       l.forEach(function (z) {
         if (z === s || !z.nome || con.indexOf(z.nome.toLocaleLowerCase('it')) < 0 || F['l' + z.id + s.id] && fili.some(function (f) { return f.k === 'l' + z.id + s.id; })) return;
-        fili.push({ k: 'l' + s.id + z.id, a: s.id, b: z.id, modo: 'legame', v: 0.75 });
+        fili.push({ k: 'l' + s.id + z.id, a: s.id, b: z.id, modo: 'legame', lato: indice(l, s.id) % 2 ? 1 : -1, v: 0.75 });
       });
     });
 
     altezza = y + 200;
-    rendi(vuole, fili);
     racconta(dice);
+    rendi(vuole, fili);
     segnaTappe(apertura, punto);
-    muovi();
     document.dispatchEvent(new CustomEvent('scrittura:gradino'));
   }
   function narra(s, n, y) {
@@ -280,27 +279,29 @@
   function indice(l, id) { return l.map(function (s) { return s.id; }).indexOf(id); }
   function titolo() { return $('titolo').value.trim() || 'La tua storia'; }
 
+  /* Qui si scrive solo dove deve arrivare ogni cosa: il movimento lo fa il browser
+     (transizioni in albero.css), così resta fluido anche sui telefoni meno veloci. */
   function rendi(vuole, fili) {
-    var ora = performance.now(), dopo = null, nuovi = 0, tieni = {};
+    var dopo = null, nuovi = [], tieni = {}, mezzo = scena.clientWidth / 2 - (aperto ? BINARIO / 2 : 0);
     vuole.forEach(function (w) {
       var n = N[w.k];
       tieni[w.k] = true;
-      if (!n) {
-        /* nasce già al suo posto: prima ci arriva il ramo, poi sboccia in punta */
-        n = N[w.k] = { k: w.k, x: w.x, y: w.y, s: 0, o: 1, quando: ora + nuovi * 130 };
-        if (w.tipo === 'giunto') n.s = 1; else nuovi++;
+      if (!n || n.via) {
+        if (n) n.e.remove();
+        n = N[w.k] = { k: w.k };
         if (w.tipo !== 'giunto') {
           n.e = crea('div', 'nodo');
           n.b = crea('button');
           n.b.type = 'button';
           n.e.appendChild(n.b);
-          if (w.icona) { n.t = crea('span'); n.t.setAttribute('aria-hidden', 'true'); n.e.appendChild(n.t); n.e.insertAdjacentHTML('afterbegin', COROLLA); }
+          if (w.icona) { n.t = crea('span'); n.t.setAttribute('aria-hidden', 'true'); n.e.appendChild(n.t); }
           n.e.addEventListener('click', function (e) { e.stopPropagation(); tocca(n.k); });
           casa.insertBefore(n.e, dopo ? dopo.nextSibling : casa.firstChild);
+          n.nuovo = true;
+          nuovi.push(n);
         }
       }
-      if (n.via) { n.via = false; n.quando = ora; }
-      n.tx = w.x; n.ty = w.y; n.ts = 1; n.to = w.v;
+      n.tx = w.x; n.ty = w.y; n.to = w.v;
       if (!n.e) return;
       dopo = n.e;
       n.e.className = 'nodo ' + w.tipo + (w.acceso ? ' acceso' : '') + (w.pronto ? ' pronto' : '') + (w.attivo ? ' attivo' : '') + (w.muto ? ' muto' : '') + (w.fuori ? ' fuori' : '');
@@ -308,126 +309,117 @@
       n.b.setAttribute('aria-label', w.aria);
       if (w.tipo === 'ramo') n.b.setAttribute('aria-expanded', w.espanso ? 'true' : 'false');
       if (!w.icona) { n.b.textContent = w.testo; return; }
+      n.sotto = !w.attivo && !w.muto;
+      if (n.dice === w.testo + '|' + w.sotto) return;
+      n.dice = w.testo + '|' + w.sotto;
       n.t.textContent = '';
       n.t.appendChild(crea('b', '', w.testo));
       if (w.sotto) n.t.appendChild(crea('small', '', w.sotto));
-      n.th = w.attivo || w.muto ? 0 : n.t.offsetTop + n.t.offsetHeight - 2; /* i rami dopo partono da sotto l'etichetta */
     });
     Object.keys(N).forEach(function (k) {
       var n = N[k];
       if (tieni[k] || n.via) return;
       if (!n.e) { delete N[k]; return; }
-      /* chi se ne va rientra nel ramo da cui era nato */
-      var da = N[k.split(/[/#]/)[0]];
-      n.via = true; n.ts = 0; n.to = 0; n.quando = 0;
-      if (da && da !== n) { n.tx = da.tx; n.ty = da.ty; }
+      n.via = true;
       if (n.e.contains(document.activeElement)) scena.focus({ preventScroll: true });
+      n.e.style.transitionDelay = '';
+      n.e.style.opacity = 0;
+      setTimeout(function () { n.e.remove(); if (N[k] === n) delete N[k]; }, P.movimento() ? 400 : 0);
     });
-    var restano = {};
+    /* chi nasce parte già al suo posto, appena più piccolo */
+    function posto(n, scala) { return 'translate(' + (mezzo + n.tx) + 'px,' + n.ty + 'px)' + (scala ? ' scale(' + scala + ')' : ''); }
+    nuovi.forEach(function (n) { n.e.style.opacity = 0; n.e.style.transform = posto(n, 0.7); });
+    /* i rami dopo partono da sotto l'etichetta. Le misure tutte insieme, una volta sola */
+    vuole.forEach(function (w) { var n = N[w.k]; n.th = n.t && n.sotto ? n.t.offsetTop + n.t.offsetHeight - 2 : 0; });
+
+    var restano = {}, spuntano = [];
     fili.forEach(function (w) {
+      var f = F[w.k], a = N[w.a], b = N[w.b];
       restano[w.k] = true;
-      var f = F[w.k];
-      if (!f) {
-        f = F[w.k] = { p: 0, c: 0, o: 0 };
-        f.g = document.createElementNS(NS, 'g');
-        f.g.setAttribute('class', 'filo ' + w.modo);
-        f.g.innerHTML = '<path class="spento"' + (w.modo === 'legame' ? '' : ' pathLength="1"') + '/><path class="pieno" pathLength="1" stroke-dasharray="1 1"/><path class="foglia" d="' + FOGLIA + '"/>';
+      if (!f || f.via) {
+        if (f) f.g.remove();
+        f = F[w.k] = { g: document.createElementNS(NS, 'g') };
+        f.g.innerHTML = '<path class="spento"' + (w.modo === 'legame' ? '' : ' pathLength="1"') + '/><path class="pieno" pathLength="1"/><path class="foglia" d="' + FOGLIA + '"/>';
         f.spento = f.g.children[0]; f.luce = f.g.children[1]; f.foglia = f.g.children[2];
         fogli.appendChild(f.g);
+        f.g.setAttribute('class', 'filo germoglio ' + w.modo);
+        spuntano.push(f);
       }
-      f.w = w; f.via = false;
-      if (w.modo === 'ramo' || w.modo === 'tratto') N[w.b].filo = f;
+      f.w = w;
       f.spento.style.strokeWidth = f.luce.style.strokeWidth = w.spesso || '';
-    });
-    Object.keys(F).forEach(function (k) { if (!restano[k]) F[k].via = true; });
-  }
-
-  /* ---------- il movimento ---------- */
-  function muovi() { if (!gira) { ultimo = performance.now(); gira = requestAnimationFrame(giro); } }
-  function giro(t) {
-    var dt = Math.min(0.05, Math.max(0.001, (t - ultimo) / 1000)), fermo = !P.movimento();
-    ultimo = t;
-    var m = fermo ? 1 : 1 - Math.exp(-dt * 4.6), lento = fermo ? 1 : 1 - Math.exp(-dt * 2.8), resta = 0;
-    function verso(o, k, a, q, scala) { var d = a - o[k]; o[k] += d * q; if (Math.abs(d) * (scala || 1) > 0.3) resta++; else o[k] = a; }
-    /* una molla vera: arriva, passa di poco, si assesta */
-    function molla(o, k, a, dura, frena, scala) {
-      if (fermo) { o[k] = a; return; }
-      var v = 'v' + k, d = a - o[k];
-      o[v] = (o[v] || 0) + (dura * d - frena * (o[v] || 0)) * dt;
-      o[k] += o[v] * dt;
-      if (Math.abs(d) * scala > 0.3 || Math.abs(o[v]) * scala > 2) resta++; else { o[k] = a; o[v] = 0; }
-    }
-    /* l'albero si sposta di lato per far posto al percorso */
-    var centro = { x: scena.clientWidth / 2 - (aperto ? BINARIO / 2 : 0) };
-    if (!spina) spina = { x: centro.x };
-    molla(spina, 'x', centro.x, 42, 11, 1);
-    var mezzo = spina.x;
-    Object.keys(N).forEach(function (k) {
-      var n = N[k];
-      if (!fermo && t < n.quando) { resta++; if (n.e) n.e.style.visibility = 'hidden'; return; }
-      molla(n, 'x', n.tx, 46, 11, 1); molla(n, 'y', n.ty, 46, 11, 1);
-      if (n.via) verso(n, 's', 0, m, 40);
-      else if (n.s || !n.filo || n.filo.p > 0.8) molla(n, 's', n.ts, 120, 10.5, 40);
-      else resta++;
-      verso(n, 'o', n.to, m, 40);
-      if (!n.e) return;
-      if (n.t) { if (n.h === undefined) n.h = n.th; verso(n, 'h', n.th, m, 1); }
-      if (n.via && n.s < 0.04) { n.e.remove(); delete N[k]; return; }
-      n.e.style.transform = 'translate(' + (mezzo + n.x) + 'px,' + n.y + 'px) scale(' + Math.max(0, n.s) + ')';
-      n.e.style.opacity = n.o * Math.max(0, Math.min(1, n.s * 1.6));
-      n.e.style.visibility = '';
+      var d = curva(w, mezzo + a.tx, a.ty + (w.a === 'radice' ? 26 : w.modo === 'tratto' ? a.th || 0 : 0), mezzo + b.tx, b.ty - (w.modo === 'ramo' || w.modo === 'tratto' ? 29 : 0));
+      if (f.d === d.d) return;
+      f.d = d.d;
+      f.spento.setAttribute('d', d.d);
+      f.luce.setAttribute('d', d.d);
+      f.foglia.style.transform = 'translate(' + d.x + 'px,' + d.y + 'px) scaleX(' + (w.verso || 1) + ') rotate(-12deg)';
     });
     Object.keys(F).forEach(function (k) {
-      var f = F[k], w = f.w, a = N[w.a], b = N[w.b];
-      if (!a || !b || f.via && f.o < 0.03) { if (f.via || !a || !b) { f.g.remove(); delete F[k]; } return; }
-      var pronto = fermo || t >= b.quando;
-      if (!pronto) { resta++; f.g.style.opacity = 0; return; }
-      verso(f, 'p', 1, lento * 1.3, 40); verso(f, 'c', w.pieno ? 1 : 0, lento, 40); verso(f, 'o', f.via ? 0 : w.v, m, 40);
-      var x1 = mezzo + a.x, y1 = a.y + (w.a === 'radice' ? 26 : w.modo === 'tratto' ? a.h || 0 : 0), x2 = mezzo + b.x, y2 = b.y - (w.modo === 'ramo' || w.modo === 'tratto' ? 29 : 0), d; /* fino al bordo, non dietro l'icona */
-      if (w.modo === 'tronco') { d = 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2; }
-      else if (w.modo === 'legame') { var gx = (x1 + x2) / 2, su = Math.abs(x2 - x1) < 30 ? (x1 < mezzo ? -74 : 74) : 0; d = 'M' + x1 + ' ' + y1 + 'Q' + (gx + su) + ' ' + ((y1 + y2) / 2 - (su ? 0 : 46)) + ' ' + x2 + ' ' + y2; }
-      else {
-        var my = (y1 + y2) / 2;
-        d = 'M' + x1 + ' ' + y1 + 'C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2;
-        var q = w.foglia ? Math.max(0, f.c * 2 - 1) : 0;
-        f.foglia.setAttribute('transform', 'translate(' + (x1 + x2) / 2 + ' ' + my + ') scale(' + w.verso * q + ' ' + q + ') rotate(-12)');
-      }
-      f.spento.setAttribute('d', d); f.luce.setAttribute('d', d);
-      if (w.modo !== 'legame') { f.spento.style.strokeDasharray = f.p < 1 ? f.p + ' 2' : ''; f.spento.style.visibility = f.p < 0.02 ? 'hidden' : ''; }
-      f.luce.style.strokeDashoffset = 1 - Math.min(f.c, f.p); f.luce.style.visibility = f.c < 0.02 ? 'hidden' : '';
-      f.g.style.opacity = f.o;
+      var f = F[k];
+      if (restano[k] || f.via) return;
+      f.via = true;
+      f.g.style.transitionDelay = '';
+      f.g.style.opacity = 0;
+      setTimeout(function () { f.g.remove(); if (F[k] === f) delete F[k]; }, P.movimento() ? 400 : 0);
+    });
+
+    /* si cresce dal titolo alle punte; il nodo si apre quando il ramo gli arriva sotto */
+    function turno(f) { return N[f.w.a].ty + (f.w.modo === 'tronco' ? 0 : f.w.modo === 'legame' ? 1e4 : 1); }
+    spuntano.sort(function (f, g) { return turno(f) - turno(g); }).forEach(function (f, i) {
+      f.dopo = Math.min(i * 90, 1100);
+      if (f.w.modo !== 'tronco' && N[f.w.b].nuovo) N[f.w.b].dopo = f.dopo + 420;
+    });
+
+    void casa.offsetWidth; /* da qui in poi si va: chi è nuovo ha già il suo punto di partenza */
+    var mosso = P.movimento();
+    vuole.forEach(function (w) {
+      var n = N[w.k];
+      if (!n.e) return;
+      n.e.style.transitionDelay = n.nuovo && mosso ? (n.dopo || 0) + 'ms' : '';
+      n.e.style.transform = posto(n);
+      n.e.style.opacity = n.to;
+      n.nuovo = false;
+    });
+    fili.forEach(function (w) {
+      var f = F[w.k], nasce = spuntano.indexOf(f) >= 0;
+      f.g.style.setProperty('--dopo', (nasce && mosso ? f.dopo : 0) + 'ms');
+      f.g.style.opacity = w.v;
+      f.g.setAttribute('class', 'filo ' + w.modo + (w.pieno ? ' vivo' : '') + (w.foglia ? ' con-foglia' : ''));
     });
     if (racconto) racconto.e.style.transform = 'translate(' + mezzo + 'px,' + racconto.y + 'px) translate(-50%,' + (racconto.sotto ? '0' : 'calc(-100% - 50px)') + ')';
     /* la domanda sta attaccata al suo ramo */
     if (attivo) {
-      var n = N[chiave()];
-      var s = { v: sboccio }; verso(s, 'v', 1, m, 40); sboccio = s.v;
-      if (n) {
-        var largo = fiore.offsetWidth, x = Math.max(14, Math.min(scena.clientWidth - largo - BINARIO - 8, mezzo + n.x - largo / 2));
-        fiore.style.transform = 'translate(' + x + 'px,' + (n.y + 46 + (1 - sboccio) * 24) + 'px)';
-      }
-      fiore.style.opacity = sboccio;
+      var n = N[chiave()], largo = fiore.offsetWidth;
+      fiore.style.transform = 'translate(' + Math.max(14, Math.min(scena.clientWidth - largo - BINARIO - 8, mezzo + n.tx - largo / 2)) + 'px,' + (n.ty + 46) + 'px)';
     }
-    /* lo sguardo segue, finché non si scorre con le dita */
-    if (meta !== null) {
-      var qui = scena.scrollTop, va = Math.max(0, Math.min(meta, mondo.offsetHeight - scena.clientHeight)), g = va - qui;
-      if (Math.abs(g) < 1.5) { scena.scrollTop = va; meta = null; } else { scena.scrollTop = qui + (Math.abs(g * m) < 1 ? Math.sign(g) : g * m); resta++; }
+    stendi();
+    clearTimeout(assesta);
+    assesta = setTimeout(function () { if (vivo) stendi(true); }, PASSAGGIO + 300);
+  }
+  /* un ramo vero non è mai dritto né uguale a un altro: ognuno ha la sua piega, sempre la stessa */
+  function curva(w, x1, y1, x2, y2) {
+    var dx = x2 - x1, dy = y2 - y1, caso = 0;
+    for (var i = 0; i < w.k.length; i++) caso = (caso * 31 + w.k.charCodeAt(i)) % 97;
+    var piega = (caso / 96 - 0.5) * 2;
+    function q(v) { return Math.round(v * 10) / 10; }
+    if (w.modo === 'legame') {
+      var su = Math.abs(dx) < 30 ? (w.lato || -1) * 74 : 0;
+      return { d: 'M' + q(x1) + ' ' + q(y1) + 'Q' + q((x1 + x2) / 2 + su) + ' ' + q((y1 + y2) / 2 - (su ? 0 : 46)) + ' ' + q(x2) + ' ' + q(y2) };
     }
-    if (resta && vivo) gira = requestAnimationFrame(giro);
-    else { gira = 0; if (vivo) stendi(true); }
+    var c1x = x1 + dx * 0.1 + piega * 7, c1y = y1 + dy * 0.62, c2x = x2 - dx * 0.16 - piega * 6, c2y = y2 - dy * 0.46;
+    if (w.modo === 'tronco') { c1x = x1 + piega * 5; c1y = y1 + dy / 3; c2x = x2 - piega * 5; c2y = y2 - dy / 3; }
+    return { d: 'M' + q(x1) + ' ' + q(y1) + 'C' + q(c1x) + ' ' + q(c1y) + ' ' + q(c2x) + ' ' + q(c2y) + ' ' + q(x2) + ' ' + q(y2),
+      x: q((x1 + 3 * c1x + 3 * c2x + x2) / 8), y: q((y1 + 3 * c1y + 3 * c2y + y2) / 8) };
   }
   /* la scena si allunga subito e si accorcia da ferma, così non salta */
   function stendi(ferma) {
-    var h = Math.max(altezza + scena.clientHeight * (attivo ? 0.6 : 0.1), scena.clientHeight);
+    var h = Math.max(altezza + (attivo ? scena.clientHeight * 0.6 : 96), scena.clientHeight);
     if (ferma || h > mondo.offsetHeight) mondo.style.height = h + 'px';
   }
   function guarda(k) {
-    stendi();
     var n = N[k];
-    meta = n ? Math.max(0, n.ty - Math.max(aperto ? 168 : 104, scena.clientHeight * 0.2)) : 0;
-    muovi();
+    scena.scrollTo({ top: n ? Math.max(0, n.ty - Math.max(aperto ? 168 : 104, scena.clientHeight * 0.2)) : 0, behavior: P.movimento() ? 'smooth' : 'instant' });
   }
-  ['wheel', 'touchmove'].forEach(function (x) { scena.addEventListener(x, function () { meta = null; }, { passive: true }); });
 
   /* ---------- le domande ---------- */
   function chiave() { return attivo === 'nome' ? aperto : aperto + '/' + attivo; }
@@ -442,8 +434,8 @@
     var s = scheda(aperto), d = tratto(s, id);
     attivo = id;
     visti[s.id + '/' + id] = true;
-    sboccio = 0;
     fiore.hidden = false;
+    if (P.movimento()) fiore.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: 120, easing: 'ease-out', fill: 'backwards' });
     chiede.textContent = d.chiede;
     campo.value = risposta(s, d);
     campo.placeholder = d.aiuto || '';
@@ -479,7 +471,7 @@
   /* la risposta entra nel suo ramo, e il pensiero passa al ramo dopo */
   function avanti() {
     var s = scheda(aperto), l = tratti(s), i = l.map(function (d) { return d.id; }).indexOf(attivo);
-    if (!risposta(s, l[i])) saltati[s.id + '/' + attivo] = true; else plop(chiave()); /* sboccia */
+    if (!risposta(s, l[i])) saltati[s.id + '/' + attivo] = true; else plop(chiave());
     var p = l.slice(i + 1).concat(l.slice(0, i)).filter(function (d) { return !risposta(s, d) && !saltati[s.id + '/' + d.id] && nato(s, d); })[0];
     if (p) { chiedi(p.id); return; }
     raccogli();
@@ -561,12 +553,11 @@
     Object.keys(N).forEach(function (k) { if (N[k].e) N[k].e.remove(); });
     Object.keys(F).forEach(function (k) { F[k].g.remove(); });
     N = {}; F = {};
-    spina = null;
     S.entra(scena, 'nell-albero', indietro);
     disponi();
     /* il titolo sale dal suo posto sul foglio */
-    var r = $('titolo').getBoundingClientRect(), n = N.radice;
-    n.s = 1; n.x = 0; n.y = Math.max(40, Math.min(r.top + r.height / 2, scena.clientHeight * 0.6));
+    var q = $('titolo').getBoundingClientRect(), n = N.radice;
+    if (P.movimento()) n.e.animate([{ transform: 'translate(' + scena.clientWidth / 2 + 'px,' + Math.max(40, Math.min(q.top + q.height / 2, scena.clientHeight * 0.6)) + 'px)', opacity: 1 }, { opacity: 1 }], { duration: PASSAGGIO, easing: 'cubic-bezier(.25,.75,.25,1)' });
     scena.scrollTop = 0;
     mondo.style.height = '';
     stendi();

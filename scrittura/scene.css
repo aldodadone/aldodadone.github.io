@@ -8,8 +8,7 @@
 .in-scena :is(.barra,.carta>*,.pannello-lingua>*){opacity:0}
 .in-scena main{opacity:.12}
 .in-scena .tutto{opacity:0}
-.scena{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease;
-  -webkit-mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px));mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px))}
+.scena{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease}
 .su{position:fixed;z-index:17;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:none;align-items:center;gap:6px;max-width:min(60vw,260px);min-height:50px;padding:8px 20px 8px 12px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);box-shadow:0 6px 18px rgba(12,20,32,.18);font:700 16px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s ease}
 .su:focus-visible{border-radius:999px}
 .su svg{flex:none;width:22px;height:22px}
