@@ -12,7 +12,8 @@
     ['spazi', 'Spazi tra lettere e righe', [['', 'Normali'], ['ampi', 'Ampi']]],
     ['carattere', 'Carattere', [['', 'Del sito'], ['chiaro', 'Lettere più distinte']]],
     ['ascolta', 'Ascolta le domande', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Sì, piano']]],
-    ['parole', 'Spiega le parole difficili', [['', 'No'], ['si', 'Sì']]]
+    ['parole', 'Spiega le parole difficili', [['', 'No'], ['si', 'Sì']]],
+    ['moto', 'Animazioni', [['', 'Sì'], ['fermo', 'No']]]
   ];
 
   var scelte = {};
@@ -24,7 +25,7 @@
   } catch (e) { /* senza memoria valgono solo per questa pagina */ }
 
   function applica() {
-    ['testo', 'spazi', 'carattere'].forEach(function (nome) {
+    ['testo', 'spazi', 'carattere', 'moto'].forEach(function (nome) {
       if (scelte[nome]) radice.dataset[nome] = scelte[nome];
       else delete radice.dataset[nome];
     });

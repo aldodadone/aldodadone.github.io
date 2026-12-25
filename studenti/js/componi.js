@@ -1,7 +1,7 @@
 // Scelta rapida: che cosa fare, di quale materia, su quale argomento e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612252245';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612252245';
+import { esc } from './comune.js?v=202612252330';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612252330';
 
 const CHIAVE = 'aldodadone.scelta.v2';
 const COSA = [
@@ -62,14 +62,20 @@ export function componi(form, materie) {
   aggiornaMaterie(ricordo.materia);
   aggiornaArgomenti(ricordo.argomento);
 
-  cosa.addEventListener('change', () => {
+  // le parole che restano scivolano al loro nuovo posto invece di saltare
+  const riordina = (cambia) => window.passaggio('riordina', cambia, [
+    ...form.querySelectorAll('.campo,.insieme'), nota, form.querySelector('.btn'),
+    ...document.querySelectorAll('main>section:not(:first-of-type)')
+  ].filter((el) => el.getClientRects().length));
+
+  cosa.addEventListener('change', () => riordina(() => {
     quante.value = numeri[cosa.value];
     aggiornaMaterie(materia.value);
     aggiornaArgomenti(argomento.value);
-  });
+  }));
   // le voci che valgono per ogni materia restano scelte
-  materia.addEventListener('change', () => aggiornaArgomenti(argomento.value));
-  argomento.addEventListener('change', scriviNota);
+  materia.addEventListener('change', () => riordina(() => aggiornaArgomenti(argomento.value)));
+  argomento.addEventListener('change', () => riordina(scriviNota));
   quante.addEventListener('focus', () => quante.select());
   quante.addEventListener('input', () => {
     numeri[cosa.value] = quante.value;
@@ -91,6 +97,8 @@ export function componi(form, materie) {
     } catch (e) {
       /* navigazione privata: la scelta vale solo adesso */
     }
+    // le parole scelte diventano i chip in alto della pagina che si apre
+    window.passaggio.porta(cosa.value === 'prova' ? { 3: materia } : { 2: materia, 3: argomento });
     if (cosa.value === 'prova') {
       window.location.href = `simulazione/prova.html?m=${materia.value}&n=${n}`;
       return;

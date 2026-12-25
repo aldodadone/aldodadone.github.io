@@ -1,11 +1,12 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612252245';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252245';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252245';
+import { esc } from '../../js/comune.js?v=202612252330';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252330';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252330';
 
-const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// i cambi di vista passano da js/passaggi.js, caricato nell'<head>
+const { passaggio } = window;
 const ELENCO = 'private.html';
 const CHIAVE_VISTE = 'aldodadone.private.viste.v1';
 
@@ -142,13 +143,15 @@ const nomeParte = (p) => `Parte ${p + 1} di ${test.parti.length}`;
 
 function avviaParte(p) {
   Object.assign(stato, { parte: p, indice: primaDi(p), fase: 'prova', scadenza: Date.now() + durata(p) });
+  confermaAperta = false;
   avviaTimer();
-  mostraDomanda();
-  inCima();
+  passaggio('dentro', () => {
+    barra.hidden = false;
+    tornaAllaDomanda();
+  });
 }
 
 function avviaTimer() {
-  barra.hidden = false;
   window.clearInterval(intervallo);
   intervallo = window.setInterval(aggiornaTimer, 500);
   aggiornaTimer();
@@ -162,6 +165,7 @@ function aggiornaTimer() {
 }
 
 function chiudiParte(scaduta) {
+  if (stato.fase !== 'prova') return;
   window.clearInterval(intervallo);
   confermaAperta = false;
   stato.usati[stato.parte] = Math.min(durata(stato.parte), Date.now() - (stato.scadenza - durata(stato.parte)));
@@ -172,8 +176,10 @@ function chiudiParte(scaduta) {
   }
   stato.fase = 'pausa';
   salva();
-  mostraPausa();
-  inCima();
+  passaggio('dentro', () => {
+    mostraPausa();
+    inCima();
+  });
 }
 
 function mostraPausa() {
@@ -187,14 +193,22 @@ function mostraPausa() {
     <p class="sommario">${plurale(inParte(prossima).length, 'domanda', 'domande')} in ${parte.minuti} minuti. Alla parte precedente non si torna più. Il tempo è fermo finché non cominci.</p>
     <div class="azioni-esercizio"><button type="button" class="btn btn-pieno" id="comincia">Comincia</button></div>
   </div>`;
-  palco.querySelector('#comincia').addEventListener('click', () => avviaParte(prossima));
+  palco.querySelector('#comincia').addEventListener('click', () => {
+    if (stato.fase === 'pausa') avviaParte(prossima);
+  });
   palco.querySelector('h2').focus({ preventScroll: true });
   sessioneBox.innerHTML = '';
 }
 
 function inCima() {
-  const y = document.querySelector('.player').getBoundingClientRect().top + window.scrollY - 96;
-  window.scrollTo({ top: Math.max(y, 0), behavior: RIDOTTO ? 'auto' : 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function tornaAllaDomanda({ ferma = false } = {}) {
+  if (stato.fase !== 'prova') return; // il tempo è scaduto durante il passaggio
+  mostraDomanda();
+  if (!ferma) inCima();
+  palco.querySelector('#domanda').focus({ preventScroll: true });
 }
 
 // --- domanda ---
@@ -278,12 +292,12 @@ function mostraDomanda() {
 }
 
 function vai(k) {
-  if (domande[k]?.parte !== stato.parte) return;
+  if (stato.fase !== 'prova' || (k === stato.indice && !confermaAperta) || domande[k]?.parte !== stato.parte) return;
   const stessoBrano = domande[k].brano && domande[k].brano.id === domande[stato.indice].brano?.id;
+  const tipo = k < stato.indice ? 'indietro' : 'avanti';
   stato.indice = k;
-  mostraDomanda();
   // con un brano già aperto la pagina resta ferma: si continua a leggere da lì
-  if (!stessoBrano) inCima();
+  passaggio(tipo, () => tornaAllaDomanda({ ferma: stessoBrano }));
 }
 
 function disegnaSessione() {
@@ -323,11 +337,20 @@ function casella(d) {
 }
 
 function conferma() {
-  if (stato.fase !== 'prova') return;
+  if (stato.fase !== 'prova' || confermaAperta) return;
+  confermaAperta = true;
+  passaggio('dentro', chiediConferma);
+}
+
+function annulla() {
+  passaggio('fuori', tornaAllaDomanda);
+}
+
+function chiediConferma() {
+  if (stato.fase !== 'prova') return; // il tempo è scaduto proprio adesso
   const gruppo = inParte(stato.parte);
   const date = gruppo.filter((d) => data(d) !== undefined).length;
   const ultima = stato.parte === test.parti.length - 1;
-  confermaAperta = true;
   palco.innerHTML = `<div class="riepilogo">
     <h2>${ultima ? 'Consegnare la prova?' : 'Chiudere questa parte?'}</h2>
     <p class="sommario">Hai risposto a ${plurale(date, 'domanda', 'domande')} su ${gruppo.length}. Le omesse valgono 0, le errate −${numero(valori(test, test.parti[stato.parte]).errata)}. Dopo non puoi più modificare le risposte.</p>
@@ -337,8 +360,9 @@ function conferma() {
     </div>
   </div>`;
   palco.querySelector('#si').addEventListener('click', () => chiudiParte(false));
-  palco.querySelector('#no').addEventListener('click', mostraDomanda);
-  palco.querySelector('#no').focus();
+  palco.querySelector('#no').addEventListener('click', annulla);
+  inCima();
+  palco.querySelector('#no').focus({ preventScroll: true });
 }
 
 // --- risultato ---
@@ -379,6 +403,14 @@ function barraEsito(nome, destra, quota, sotto = '') {
 function concludi() {
   stato.fase = 'finita';
   dimentica();
+  passaggio('dentro', () => {
+    disegnaEsito();
+    inCima();
+    palco.querySelector('h2').focus({ preventScroll: true });
+  });
+}
+
+function disegnaEsito() {
   barra.hidden = true;
   const esito = calcola();
   const tempo = orologio(stato.usati.reduce((n, t) => n + t, 0));
@@ -389,7 +421,7 @@ function concludi() {
   palco.innerHTML = `<div class="riepilogo">
     ${avviso ? `<p class="avviso errore">${avviso}</p>` : ''}
     <p class="occhiello">${esc(test.ateneo)} · ${esc(test.corso)}</p>
-    <h2>${titoloEsito(esito)}</h2>
+    <h2 tabindex="-1">${titoloEsito(esito)}</h2>
     <p class="punteggio">${numero(esito.punti)}/${massimo}</p>
     <p class="sommario">${rigaSoglia(esito)} Superarla non basta per entrare: contano i posti e i punteggi degli altri.</p>
     <div class="prova-metriche">${metriche.map(([v, n]) => `<div class="prova-metrica"><span>${v}</span><b>${n}</b></div>`).join('')}</div>
@@ -425,7 +457,7 @@ function concludi() {
     soloErrori = !soloErrori;
     ev.target.setAttribute('aria-pressed', String(soloErrori));
     ev.target.textContent = soloErrori ? 'Mostra tutte' : 'Solo errori e omesse';
-    disegnaCorrezione();
+    passaggio('riordina', disegnaCorrezione);
   });
   document.getElementById('riprova').addEventListener('click', nuovaProva);
   sessioneBox.innerHTML = `<h2>Risultato</h2>
@@ -435,7 +467,6 @@ function concludi() {
     </dl>
     <p class="nota">La correzione resta in questa pagina: nessun risultato viene inviato o salvato.</p>
     <a href="${ELENCO}">Cambia università</a>`;
-  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function disegnaCorrezione() {
@@ -485,7 +516,7 @@ consegna.addEventListener('click', conferma);
 document.addEventListener('keydown', (ev) => {
   if (stato?.fase !== 'prova' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   if (confermaAperta) {
-    if (ev.key === 'Escape') mostraDomanda();
+    if (ev.key === 'Escape') annulla();
     return;
   }
   const radio = ev.target.matches?.('input[type="radio"]');
@@ -534,8 +565,10 @@ document.addEventListener('keydown', (ev) => {
     return;
   }
   avviso = 'Hai ripreso la prova da dove eri. Il timer intanto è andato avanti.';
-  const { parte } = stato;
   avviaTimer();
   // se il tempo era già scaduto, avviaTimer ha chiuso la parte
-  if (stato.fase === 'prova' && stato.parte === parte) mostraDomanda();
+  if (stato.fase === 'prova') {
+    barra.hidden = false;
+    passaggio('dentro', mostraDomanda);
+  }
 })();

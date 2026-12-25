@@ -1,7 +1,7 @@
 // Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
 // sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
-import { esc } from '../../js/comune.js?v=202612252245';
-import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612252245';
+import { esc } from '../../js/comune.js?v=202612252330';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612252330';
 
 const CHIAVE = 'aldodadone.privata.scelta.v1';
 const form = document.getElementById('scegli-privata');
@@ -57,8 +57,11 @@ const richiesto = PRIVATE.find((t) => t.id === (new URLSearchParams(window.locat
 riempi(ateneo, atenei.map((a) => [a, a]), richiesto.ateneo);
 cambiaAteneo(richiesto.id);
 
-ateneo.addEventListener('change', () => cambiaAteneo());
-corso.addEventListener('change', disegna);
+// le parole che restano scivolano al loro nuovo posto invece di saltare
+const riordina = (cambia) =>
+  window.passaggio('riordina', cambia, [...form.querySelectorAll('.campo,.btn'), scheda].filter((el) => el.getClientRects().length));
+ateneo.addEventListener('change', () => riordina(() => cambiaAteneo()));
+corso.addEventListener('change', () => riordina(disegna));
 form.addEventListener('submit', (ev) => {
   ev.preventDefault();
   try {
@@ -66,6 +69,8 @@ form.addEventListener('submit', (ev) => {
   } catch (e) {
     /* navigazione privata: la scelta vale solo adesso */
   }
+  // l'ateneo scelto diventa il chip in alto della pagina che si apre
+  window.passaggio.porta({ 3: ateneo });
   window.location.href = `privata.html?t=${corso.value}`;
 });
 form.hidden = false;

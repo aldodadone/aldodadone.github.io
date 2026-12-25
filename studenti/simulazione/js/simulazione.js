@@ -1,13 +1,14 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612252245';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612252245';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252245';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612252330';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612252330';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252330';
 
 const SOGLIA = 18;
 const PENALITA = 0.1;
-const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// i cambi di vista passano da js/passaggi.js, caricato nell'<head>
+const { passaggio } = window;
 
 const palco = document.getElementById('palco');
 const barra = document.getElementById('barra');
@@ -327,6 +328,7 @@ function mostraDomanda() {
     if (segnate.has(domanda.id)) segnate.delete(domanda.id);
     else segnate.add(domanda.id);
     mostraDomanda();
+    palco.querySelector('#segna').focus({ preventScroll: true });
   });
 
   if (briciolaMateria) briciolaMateria.textContent = prova.nome;
@@ -337,17 +339,32 @@ function mostraDomanda() {
 
 function vai(n) {
   if (n < 0 || n >= prova.domande.length) return;
+  const tipo = n < indice ? 'indietro' : 'avanti';
   indice = n;
   ripresa = false;
+  passaggio(tipo, tornaAllaDomanda);
+}
+
+function inCima() {
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function tornaAllaDomanda() {
+  if (finita) return; // il tempo è scaduto durante il passaggio
   mostraDomanda();
-  const player = document.querySelector('.player');
-  const y = player.getBoundingClientRect().top + window.scrollY - 96;
-  window.scrollTo({ top: Math.max(y, 0), behavior: RIDOTTO ? 'auto' : 'smooth' });
+  inCima();
+  palco.querySelector('#domanda').focus({ preventScroll: true });
 }
 
 function conferma() {
-  const date = prova.domande.filter((d) => rispostaData(d)).length;
+  if (finita || confermaAperta) return;
   confermaAperta = true;
+  passaggio('dentro', chiediConferma);
+}
+
+function chiediConferma() {
+  if (finita) return; // il tempo è scaduto proprio adesso
+  const date = prova.domande.filter((d) => rispostaData(d)).length;
   palco.innerHTML = `<div class="riepilogo">
     <h2>Consegnare la prova?</h2>
     <p class="sommario">Hai risposto a ${plurale(date, 'domanda', 'domande')} su ${prova.domande.length}. Le omesse valgono 0, le errate −0,1. Dopo la consegna non puoi più modificare le risposte.</p>
@@ -357,8 +374,13 @@ function conferma() {
     </div>
   </div>`;
   palco.querySelector('#si').addEventListener('click', () => concludi(false));
-  palco.querySelector('#no').addEventListener('click', mostraDomanda);
-  palco.querySelector('#no').focus();
+  palco.querySelector('#no').addEventListener('click', annulla);
+  inCima();
+  palco.querySelector('#no').focus({ preventScroll: true });
+}
+
+function annulla() {
+  passaggio('fuori', tornaAllaDomanda);
 }
 
 function metriche(esito, tempo) {
@@ -413,7 +435,7 @@ function disegnaEsito(esito, durata, automatica) {
   palco.innerHTML = `<div class="riepilogo">
     ${automatica ? '<p class="avviso errore">Tempo scaduto: la prova è stata consegnata automaticamente.</p>' : ''}
     <p class="occhiello">${esc(prova.nome)}</p>
-    <h2>${esito.superata ? 'Prova superata' : 'Prova non superata'}</h2>
+    <h2 tabindex="-1">${esito.superata ? 'Prova superata' : 'Prova non superata'}</h2>
     <p class="punteggio">${decimale(esito.voto)}/30</p>
     <p class="sommario">Soglia ${SOGLIA}/30 · ${plurale(esito.corrette, 'corretta', 'corrette')}, ${plurale(esito.errate, 'errata', 'errate')}, ${plurale(esito.omesse, 'omessa', 'omesse')} · tempo ${tempo}</p>
     <div class="prova-metriche">${metriche(esito, tempo)}</div>
@@ -437,7 +459,7 @@ function disegnaEsito(esito, durata, automatica) {
     const bottone = document.getElementById('filtro');
     bottone.setAttribute('aria-pressed', String(filtroErrori));
     bottone.textContent = filtroErrori ? 'Mostra tutte' : 'Solo errori e omesse';
-    disegnaCorrezione();
+    passaggio('riordina', disegnaCorrezione);
   });
   document.getElementById('riprova').addEventListener('click', ricomincia);
 
@@ -458,9 +480,12 @@ function concludi(automatica) {
   confermaAperta = false;
   window.clearInterval(intervallo);
   const durata = Math.min(Date.now() - avvio, durataMs);
-  barra.hidden = true;
-  disegnaEsito(calcola(), durata, automatica);
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  passaggio('dentro', () => {
+    barra.hidden = true;
+    disegnaEsito(calcola(), durata, automatica);
+    inCima();
+    palco.querySelector('h2').focus({ preventScroll: true });
+  });
 }
 
 function aggiornaTimer() {
@@ -488,10 +513,11 @@ function ricomincia() {
   finita = false;
   filtroErrori = false;
   confermaAperta = false;
-  barra.hidden = false;
   avviaTimer();
-  mostraDomanda();
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  passaggio('dentro', () => {
+    barra.hidden = false;
+    tornaAllaDomanda();
+  });
 }
 
 consegna.addEventListener('click', conferma);
@@ -501,7 +527,7 @@ document.addEventListener('keydown', (ev) => {
   const bersaglio = ev.target;
   if (bersaglio && /^(input|textarea|select)$/i.test(bersaglio.tagName)) return;
   if (confermaAperta) {
-    if (ev.key === 'Escape') mostraDomanda();
+    if (ev.key === 'Escape') annulla();
     return;
   }
   if (/^[1-5]$/.test(ev.key)) {
@@ -560,5 +586,5 @@ document.addEventListener('keydown', (ev) => {
   if (!ripresa) pescaDomande();
   avviaTimer(ripresa);
   // se nel frattempo il tempo è scaduto, avviaTimer ha già consegnato
-  if (!finita) mostraDomanda();
+  if (!finita) passaggio('dentro', mostraDomanda);
 })();

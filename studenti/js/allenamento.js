@@ -8,7 +8,7 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612252245';
+} from './comune.js?v=202612252330';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
@@ -19,7 +19,6 @@ const barra = document.getElementById('barra');
 const puntiBox = document.getElementById('punti');
 const contatore = document.getElementById('contatore');
 const sessioneBox = document.getElementById('sessione');
-const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let dati = null;
 let banca = [];
@@ -35,6 +34,9 @@ const saltate = new Set();
 // tempo passato sulla sessione, anche se è stata interrotta e ripresa
 let trascorso = 0;
 let ripartita = 0;
+
+// i cambi di vista passano da js/passaggi.js, caricato nell'<head>
+const { passaggio } = window;
 
 const CHIAVE_SESSIONE = 'aldodadone.sessione.v1';
 
@@ -119,8 +121,10 @@ function avvia(domande) {
   saltate.clear();
   trascorso = 0;
   ripartita = Date.now();
-  mostra();
-  scorriAlPlayer();
+  passaggio('dentro', () => {
+    mostra();
+    scorriAlPlayer();
+  });
 }
 
 function riprendi(s) {
@@ -138,8 +142,10 @@ function riprendi(s) {
     return;
   }
   indice = s.indice;
-  mostra();
-  scorriAlPlayer();
+  passaggio('dentro', () => {
+    mostra();
+    scorriAlPlayer();
+  });
 }
 
 // I tre argomenti che vanno peggio, o ancora poco provati. Prima le domande
@@ -197,7 +203,7 @@ function scegli() {
         <button type="button" class="btn btn-pieno" id="riprendi">Riprendi</button></div>`
       : ''
   }<form class="esercizio prepara" novalidate>
-    <h2>${esc(nome)}</h2>
+    <h2 tabindex="-1">${esc(nome)}</h2>
     ${salvati.size ? `<p class="prepara-stato">Finora hai fatto ${salvati.size} domande su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>` : ''}
     <fieldset><legend>Quante domande vuoi fare?</legend>
       <div class="scelta-fila" id="quante"></div>
@@ -268,7 +274,7 @@ function scorriAlPlayer() {
   const player = document.querySelector('.player');
   if (!player) return;
   const y = player.getBoundingClientRect().top + window.scrollY - 124;
-  window.scrollTo({ top: Math.max(y, 0), behavior: ridotto ? 'auto' : 'smooth' });
+  window.scrollTo({ top: Math.max(y, 0), behavior: 'instant' });
 }
 
 function disegnaBarra() {
@@ -404,6 +410,7 @@ function mostra() {
     else if (fase === 'rispondi') verifica();
   });
   form.querySelector('#salta').addEventListener('click', () => {
+    if (fase !== 'rispondi') return;
     saltate.add(esercizio.id);
     avanti();
   });
@@ -411,10 +418,9 @@ function mostra() {
   salvaSessione();
   disegnaBarra();
 
-  if (!ridotto && window.matchMedia('(min-width: 900px)').matches) {
-    const primo = form.querySelector('input[name="risposta"]');
-    if (primo) primo.focus({ preventScroll: true });
-  }
+  // si riparte dalla domanda; al computer si può scegliere subito da tastiera
+  const primo = window.matchMedia('(min-width: 900px)').matches && form.querySelector('input[name="risposta"]');
+  (primo || palco.querySelector('#domanda')).focus({ preventScroll: true });
 }
 
 function verifica() {
@@ -479,7 +485,11 @@ function verifica() {
   disegnaBarra();
 
   const feedback = form.querySelector('.feedback');
-  if (feedback) feedback.focus({ preventScroll: false });
+  if (feedback) {
+    feedback.focus({ preventScroll: true });
+    // la correzione arriva sotto gli occhi, senza spostare più del necessario
+    feedback.scrollIntoView({ block: 'nearest' });
+  }
 }
 
 // Il prossimo esercizio ancora da fare, senza quelli già svolti o saltati.
@@ -493,9 +503,12 @@ function avanti() {
     resoconto();
     return;
   }
+  fase = 'cambio'; // un secondo tocco durante il passaggio non conta
   indice = prossimo;
-  mostra();
-  if (ridotto === false) scorriAlPlayer();
+  passaggio('avanti', () => {
+    mostra();
+    scorriAlPlayer();
+  });
 }
 
 // ---------------------------------------------------------- resoconto finale
@@ -564,6 +577,10 @@ function giustaPerEsteso(e) {
 
 function resoconto() {
   fase = 'fine';
+  passaggio('dentro', disegnaResoconto);
+}
+
+function disegnaResoconto() {
   trascorso = tempo();
   ripartita = 0;
   // con delle saltate la sessione resta da parte: si può ancora completare
@@ -642,8 +659,11 @@ function resoconto() {
 function collegaResoconto(corretti, sbagliati, daFare) {
   document.getElementById('nuova').addEventListener('click', () => {
     dimenticaSessione();
-    scegli();
-    scorriAlPlayer();
+    passaggio('fuori', () => {
+      scegli();
+      scorriAlPlayer();
+      palco.querySelector('h2').focus({ preventScroll: true });
+    });
   });
   document.getElementById('rifai')?.addEventListener('click', () => avvia(mescola(sbagliati)));
   document.getElementById('saltate')?.addEventListener('click', () => {
@@ -651,8 +671,10 @@ function collegaResoconto(corretti, sbagliati, daFare) {
     saltate.clear();
     indice = coda.indexOf(daFare[0]);
     ripartita = Date.now();
-    mostra();
-    scorriAlPlayer();
+    passaggio('dentro', () => {
+      mostra();
+      scorriAlPlayer();
+    });
   });
   document.getElementById('codice').addEventListener('click', async () => {
     const etichetta = tutto ? 'tutti' : coda[0]._arg;
@@ -721,7 +743,11 @@ function avviso(messaggio) {
       return;
     }
     dimenticaSessione();
-    scegli();
+    passaggio('fuori', () => {
+      scegli();
+      scorriAlPlayer();
+      palco.querySelector('h2').focus({ preventScroll: true });
+    });
   });
   // dalla scelta rapida si parte subito, a meno che ci sia una sessione a metà
   const quante = parametri.get('n');
@@ -730,7 +756,7 @@ function avviso(messaggio) {
     avvia(tutto && parametri.get('deboli') === '1' ? piuUtili(n) : mescola(banca).slice(0, n));
     return;
   }
-  scegli();
+  passaggio('dentro', scegli);
 })();
 
 document.addEventListener('keydown', (ev) => {

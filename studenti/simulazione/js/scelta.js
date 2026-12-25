@@ -1,5 +1,5 @@
 // Pagina della prova finale: il numero di domande vale per tutte le materie.
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612252245';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612252330';
 
 const form = document.getElementById('quante-prova');
 const { quante } = form.elements;
