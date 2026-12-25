@@ -20,7 +20,8 @@ La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `i
 ## Assistente alla scrittura
 
 La cartella `scrittura/` contiene l'editor con il controllo del linguaggio inclusivo, online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
-Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file.
+Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file. I temi di colore sono in `scrittura/colori.css`.
+I suoni d'ambiente sono generati dal browser (`scrittura/js/suoni.js`). La radio [Party Vibe](https://www.partyvibe.com/ambient-radio-station/) invita a inserire il suo streaming in altri siti; altre, come SomaFM, lo vietano senza un permesso scritto: prima di aggiungerne una, controllare le sue condizioni.
 
 ## Crediti
 

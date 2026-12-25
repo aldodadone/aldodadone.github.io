@@ -10,6 +10,7 @@
   var lista = $('segnalazioni'), esito = $('esito'), interruttore = $('controllo');
   var elencoTesti = $('elenco-testi'), finestra = $('finestra-testi');
 
+  var radice = document.documentElement;
   var testo = null;         /* { id, titolo, modificato, parole } */
   var daSalvare = false;
   var trovate = [];         /* segnalazioni con il loro Range */
@@ -46,6 +47,7 @@
   function segnaStato(frase, errore) {
     stato.textContent = frase;
     stato.classList.toggle('errore', !!errore);
+    stato.classList.toggle('in-corso', daSalvare && !errore);
   }
   function modificato() {
     daSalvare = true;
@@ -64,6 +66,7 @@
     if (salvata && testo.modificato && salvata.modificato > testo.modificato) {
       testo = { id: A.nuovoId() };
       titolo.value = (titolo.value.trim() || 'Senza titolo') + ' (copia)';
+      altezzaTitolo();
       avvisa('Questo testo era aperto anche in un’altra scheda. Ho salvato la tua versione come copia.');
     }
     testo.titolo = titolo.value.trim();
@@ -153,7 +156,7 @@
     if (!evidenzia) return;
     CSS.highlights.delete('segnala');
     CSS.highlights.delete('scelta');
-    if (!trovate.length) return;
+    if (!trovate.length || radice.classList.contains('concentra')) return;
     var h = new Highlight();
     trovate.forEach(function (s, i) { if (i !== scelta) h.add(s.range); });
     CSS.highlights.set('segnala', h);
@@ -167,6 +170,8 @@
     $('ripristina').textContent = 'Riattiva ' + plurale(ignorate, 'voce ignorata', 'voci ignorate');
     $('promemoria').hidden = !trovate.length;
     $('vai-segnalazioni').hidden = !trovate.length;
+    $('anello').textContent = trovate.length;
+    $('anello').hidden = !trovate.length;
     $('vai-segnalazioni').textContent = plurale(trovate.length, 'segnalazione', 'segnalazioni');
     if (!opzioni.controllo) { esito.textContent = 'Il controllo è spento.'; return; }
     if (!foglio.textContent.trim()) { esito.textContent = 'Scrivi qualcosa: le parole su cui riflettere compaiono qui.'; return; }
@@ -180,6 +185,7 @@
     var apri = crea('button', 'segnalazione-apri');
     apri.type = 'button';
     apri.setAttribute('aria-expanded', 'false');
+    li.dataset.tema = s.tema;
     apri.appendChild(crea('span', 'segnalazione-tema', TEMI[s.tema]));
     var frase = crea('span', 'segnalazione-frase');
     frase.append(s.contesto[0], crea('mark', '', s.trovato), s.contesto[1]);
@@ -266,7 +272,16 @@
     }
   });
   foglio.addEventListener('input', cambiato);
-  titolo.addEventListener('input', function () { modificato(); aggiornaConta(); });
+  titolo.addEventListener('input', function () {
+    if (/\n/.test(titolo.value)) titolo.value = titolo.value.replace(/\s*\n\s*/g, ' ');
+    altezzaTitolo();
+    modificato();
+    aggiornaConta();
+  });
+  /* un titolo lungo va a capo, invece di sparire */
+  function altezzaTitolo() { titolo.style.height = 'auto'; titolo.style.height = titolo.scrollHeight + 'px'; }
+  window.addEventListener('resize', altezzaTitolo);
+  if (document.fonts) document.fonts.ready.then(altezzaTitolo);
   titolo.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); foglio.focus(); } });
 
   foglio.addEventListener('paste', function (e) {
@@ -341,6 +356,7 @@
     var v = id && A.voce(id);
     testo = v ? { id: v.id, creato: v.creato, modificato: v.modificato } : { id: A.nuovoId(), creato: Date.now() };
     titolo.value = v ? v.titolo || '' : '';
+    altezzaTitolo();
     /* si ripulisce anche ciò che arriva dalla memoria: può venire da un backup */
     foglio.innerHTML = v ? D.pulisci(A.contenuto(id)) : '';
     if (v) A.apri(id);
@@ -413,8 +429,21 @@
     if (b.dataset.scarica === 'testo') scarica([D.semplice(foglio, titolo.value.trim())], 'text/plain;charset=utf-8', nomeFile('.txt'));
     if (b.dataset.scarica === 'stampa') window.print();
   });
-  document.addEventListener('pointerdown', function (e) { if (!menuScarica.contains(e.target)) menuScarica.open = false; });
-  menuScarica.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menuScarica.open = false; menuScarica.firstElementChild.focus(); } });
+  /* le tendine si chiudono toccando fuori o con Esc */
+  [].forEach.call(document.querySelectorAll('.tendina'), function (t) {
+    document.addEventListener('pointerdown', function (e) { if (!t.contains(e.target)) t.open = false; });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Escape' && t.open) { e.preventDefault(); t.open = false; t.firstElementChild.focus(); } });
+  });
+
+  /* ---------- colori ---------- */
+  var COLORI = 'aldodadone.scrittura.colori';
+  [].forEach.call(document.querySelectorAll('input[name="colori"]'), function (r) {
+    r.checked = r.value === (document.documentElement.dataset.colori || 'casa');
+    r.addEventListener('change', function () {
+      document.documentElement.dataset.colori = r.value;
+      try { localStorage.setItem(COLORI, r.value); } catch (e) { /* vale per questa visita */ }
+    });
+  });
 
   $('copia-tutto').addEventListener('click', function () {
     var testi = A.leggi().testi.map(function (t) { return { titolo: t.titolo, creato: t.creato, modificato: t.modificato, parole: t.parole, html: A.contenuto(t.id) }; });
@@ -463,8 +492,108 @@
     esito.focus({ preventScroll: true });
   });
 
+  /* ---------- schermo intero ----------
+     Dove il browser non lo permette (iPhone) il foglio occupa comunque tutta la pagina. */
+  var bottoneIntero = $('concentra');
+  function pieno() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function concentra(si) {
+    if (radice.classList.contains('concentra') === si) return;
+    radice.classList.toggle('concentra', si);
+    radice.classList.remove('scrivo');
+    bottoneIntero.setAttribute('aria-pressed', si ? 'true' : 'false');
+    bottoneIntero.lastElementChild.textContent = si ? 'Esci' : 'Schermo intero';
+    altezzaTitolo();
+    colora();
+    if (si) {
+      var chiedi = radice.requestFullscreen || radice.webkitRequestFullscreen;
+      if (chiedi) { var p = chiedi.call(radice); if (p) p.catch(function () { /* resta il foglio a tutta pagina */ }); }
+      foglio.focus();
+      seguiRiga();
+    } else if (pieno()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    }
+  }
+  bottoneIntero.addEventListener('click', function () { concentra(!radice.classList.contains('concentra')); });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (e) {
+    document.addEventListener(e, function () { if (!pieno()) concentra(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.tendina[open]')) concentra(false);
+    if (e.key === 'Tab') radice.classList.remove('scrivo');
+  });
+  /* mentre si scrive i comandi svaniscono, e la riga resta a metà schermo */
+  foglio.addEventListener('input', function () {
+    if (!radice.classList.contains('concentra')) return;
+    radice.classList.add('scrivo');
+    seguiRiga();
+  });
+  ['pointermove', 'pointerdown'].forEach(function (e) {
+    document.addEventListener(e, function () { radice.classList.remove('scrivo'); }, { passive: true });
+  });
+  function seguiRiga() {
+    var sel = getSelection();
+    if (!sel.rangeCount || !foglio.contains(sel.anchorNode)) return;
+    var r = sel.getRangeAt(0).getClientRects()[0];
+    if (!r) { var n = sel.anchorNode; r = (n.nodeType === 1 ? n : n.parentNode).getBoundingClientRect(); }
+    var scarto = r.bottom - innerHeight * 0.55;
+    if (Math.abs(scarto) > 24) window.scrollBy({ top: scarto, behavior: 'instant' });
+  }
+
+  /* ---------- suoni ---------- */
+  var S = window.ScritturaSuoni, VOLUME = 'aldodadone.scrittura.volume';
+  var volume = $('volume'), statoRadio = $('radio-stato'), radioScelta = null;
+  var bottoniRadio = [].slice.call(document.querySelectorAll('[data-radio]'));
+  function segnaSuoni() {
+    $('suoni').classList.toggle('suona', !!document.querySelector('[data-suono][aria-pressed="true"]') || radioScelta !== null);
+  }
+  [].forEach.call(document.querySelectorAll('[data-suono]'), function (b) {
+    b.addEventListener('click', function () {
+      var si = b.getAttribute('aria-pressed') !== 'true';
+      try { S[si ? 'accendi' : 'spegni'](b.dataset.suono); } catch (e) { avvisa('Questo browser non riesce a creare i suoni.'); return; }
+      b.setAttribute('aria-pressed', si ? 'true' : 'false');
+      segnaSuoni();
+    });
+  });
+  function ascolta(url) {
+    if (radioScelta === url) { S.spegniRadio(); return; }
+    S.accendiRadio(url);
+    radioScelta = url;
+    segnaRadio();
+  }
+  function segnaRadio() {
+    bottoniRadio.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.radio === radioScelta ? 'true' : 'false'); });
+    $('radio-tua').querySelector('button').textContent = radioScelta && radioScelta === $('radio-url').value.trim() ? 'Ferma' : 'Ascolta';
+    segnaSuoni();
+  }
+  S.suCambioRadio(function (stato) {
+    if (stato === 'spenta' || stato === 'errore') radioScelta = null;
+    statoRadio.textContent = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'La radio non risponde. Riprova più tardi, o scegli un suono d’ambiente.' }[stato];
+    segnaRadio();
+  });
+  bottoniRadio.forEach(function (b) { b.addEventListener('click', function () { ascolta(b.dataset.radio); }); });
+  $('radio-url').addEventListener('input', segnaRadio);
+  $('radio-tua').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var url = $('radio-url').value.trim();
+    if (!/^https:\/\//i.test(url)) { statoRadio.textContent = 'Serve un indirizzo che comincia con https://'; return; }
+    ascolta(url);
+  });
+  function cambiaVolume() { S.volume(volume.value / 100); volume.style.setProperty('--quanto', volume.value + '%'); }
+  try { if (localStorage.getItem(VOLUME) !== null) volume.value = localStorage.getItem(VOLUME); } catch (e) { /* si parte dal volume medio */ }
+  volume.addEventListener('input', function () {
+    cambiaVolume();
+    try { localStorage.setItem(VOLUME, volume.value); } catch (e) { /* vale per questa visita */ }
+  });
+  cambiaVolume();
+
+  /* sul telefono il richiamo sparisce quando l'elenco è già in vista */
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (v) { $('vai-segnalazioni').classList.toggle('arrivato', v[0].isIntersecting); }).observe($('pannello'));
+  }
+
   $('esempio').addEventListener('click', function () {
     titolo.value = 'Invito al laboratorio (esempio)';
+    altezzaTitolo();
     foglio.innerHTML = D.pulisci('<p>Ciao a tutti! Sabato apriamo il laboratorio di scrittura del quartiere. Aspettiamo gli studenti, gli anziani e chiunque abbia una storia da raccontare.</p><h2>Come funziona</h2><p>I partecipanti scrivono in piccoli gruppi. La sala è accessibile anche ai disabili, e l’anno scorso con noi c’era Marta, costretta in sedia a rotelle dopo un incidente.</p><ul><li>Porta un quaderno.</li><li>I volontari ti accolgono all’ingresso.</li></ul>');
     cambiato();
     controlla();
@@ -481,4 +610,5 @@
   var d = A.leggi();
   var ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];
   apri(ultimo ? ultimo.id : null);
+  $('testa').classList.toggle('breve', !!ultimo);
 })();
