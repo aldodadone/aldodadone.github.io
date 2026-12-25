@@ -7,10 +7,12 @@
   var radice = document.documentElement;
   var qui = document.currentScript ? document.currentScript.src : '';
   var voce = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  // [nome, etichetta, scelte]: etichette e scelte brevi, ogni voce sta su una riga
+  // [nome, etichetta, scelte]: etichette e scelte brevi, ogni voce sta su una riga.
+  // Le grandezze del testo si mostrano con una A sempre più grande.
   var GRUPPI = [
-    ['testo', 'Testo', [['', 'Normale'], ['grande', 'Grande'], ['massimo', 'Massimo']]],
-    ['spazi', 'Spazi', [['', 'Normali'], ['ampi', 'Ampi']]],
+    ['vista', 'Interfaccia', [['', 'Normale'], ['compatta', 'Compatta']]],
+    ['testo', 'Testo', [['piccolo', 'Piccolo', 13], ['', 'Normale', 16], ['grande', 'Grande', 20], ['massimo', 'Massimo', 25]]],
+    ['spazi', 'Spazi', [['stretti', 'Stretti'], ['', 'Normali'], ['ampi', 'Ampi']]],
     ['carattere', 'Lettere', [['', 'Del sito'], ['chiaro', 'Più distinte']]],
     ['ascolta', 'Ascolto', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Piano']]],
     ['parole', 'Parole difficili', [['', 'No'], ['si', 'Spiega']]],
@@ -26,7 +28,7 @@
   } catch (e) { /* senza memoria valgono solo per questa pagina */ }
 
   function applica() {
-    ['testo', 'spazi', 'carattere', 'moto'].forEach(function (nome) {
+    ['vista', 'testo', 'spazi', 'carattere', 'moto'].forEach(function (nome) {
       if (scelte[nome]) radice.dataset[nome] = scelte[nome];
       else delete radice.dataset[nome];
     });
@@ -211,7 +213,8 @@
         }
         return '<fieldset aria-label="' + g[1] + '">' + etichetta + '<div class="scelta-fila">' + g[2].map(function (v) {
           return '<label class="scelta-voce"><input type="radio" name="' + g[0] + '" value="' + v[0] + '"' +
-            ((scelte[g[0]] || '') === v[0] ? ' checked' : '') + '><span>' + v[1] + '</span></label>';
+            ((scelte[g[0]] || '') === v[0] ? ' checked' : '') + '><span>' +
+            (v[2] ? '<i aria-hidden="true" style="font-size:' + v[2] + 'px">A</i><small class="solo-lettori">' + v[1] + '</small>' : v[1]) + '</span></label>';
         }).join('') + '</div></fieldset>';
       }).join('') + '</form>';
     tema.before(d);
@@ -223,7 +226,9 @@
       if (ev.target.name === 'parole') {
         Array.prototype.forEach.call(document.querySelectorAll('[data-parole]'), function (s) { delete s.dataset.parole; });
       }
-      applica();
+      // la pagina si ridispone sotto gli occhi, senza scatti
+      if (/^(vista|testo|spazi|carattere)$/.test(ev.target.name)) window.passaggio('riordina', applica);
+      else applica();
       aggiorna();
     });
     d.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); });

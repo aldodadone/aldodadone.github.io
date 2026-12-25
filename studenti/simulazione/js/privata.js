@@ -1,9 +1,9 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612252300';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252300';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252300';
+import { esc } from '../../js/comune.js?v=202612260030';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612260030';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260030';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;

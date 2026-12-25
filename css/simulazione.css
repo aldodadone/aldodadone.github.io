@@ -24,7 +24,7 @@
 .prova-metrica b{display:block;font-family:var(--titoli);font-weight:500;font-size:26px;line-height:1.1}
 .prova-metrica span{font-size:14px;font-weight:700;color:var(--tenue)}
 .riepilogo h3{margin-top:28px}
-.prova-unita{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prova-unita{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .prova-unita li{border-radius:16px;background:var(--t2);padding:12px 14px}
 .prova-unita .riga{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:14px;font-weight:800}
 .prova-unita .riga span:last-child{white-space:nowrap}
@@ -66,3 +66,19 @@
 .griglia-nome+.prova-griglia{margin-top:8px}
 .prova .sessione:empty{display:none}
 .prova-unita .soglia{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--tenue)}
+/* interfaccia compatta */
+[data-vista="compatta"] #scheda-test{margin-top:14px}
+[data-vista="compatta"] #scheda-test h3{font-size:17px;margin-top:14px}
+[data-vista="compatta"] .sezioni-test{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+[data-vista="compatta"] .sezioni-test li{padding:6px 12px;border-radius:12px;font-size:14px;gap:8px}
+[data-vista="compatta"] .sezioni-test b{font-size:19px}
+[data-vista="compatta"] .parte-dati{margin-top:4px;font-size:14px;line-height:1.45}
+[data-vista="compatta"] .sezioni-test+.parte-dati{margin-top:10px}
+[data-vista="compatta"] .brano{margin:2px 0 10px;border-radius:14px}
+[data-vista="compatta"] .brano summary{padding:8px 12px;font-size:17px}
+[data-vista="compatta"] .brano-testo{padding:0 12px 4px;font-size:15.5px;line-height:1.5}
+[data-vista="compatta"] .brano-testo p{margin-bottom:8px}
+[data-vista="compatta"] .brano .ascolta{margin:0 12px 8px}
+[data-vista="compatta"] .griglia-nome{margin-top:10px}
+[data-vista="compatta"] .griglia-nome+.prova-griglia{margin-top:4px}
+[data-vista="compatta"] .prova-unita .soglia{margin-top:3px}
