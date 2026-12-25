@@ -1,0 +1,33 @@
+/* I temi di colore dell'assistente: ogni valore è chiaro,scuro.
+   La versione segue il pulsante del sole, come nel resto del sito.
+   I browser che non conoscono light-dark() tengono i colori di style.css. */
+:root{--foglio:var(--fondo)}
+@supports (color:light-dark(#000,#fff)){
+  :root:root:root,.tondi[data-colori="casa"]{
+    --fondo:light-dark(#F1EDE4,#121A26); --foglio:light-dark(#FDFCF9,#1A2433); --testo:light-dark(#16233B,#F1F0EC); --tenue:light-dark(#4C586B,#A9B3C2); --linea:light-dark(#DDD8CB,#2F3D50); --t1:light-dark(#E9E0CD,#243247); --t2:light-dark(#DCE8E3,#1F3533); --t3:light-dark(#DDE5EF,#382E1E); --senape:light-dark(#A9853F,#C9A75C); --acqua:light-dark(#1F6A63,#7FB3AC); --terracotta:light-dark(#1D3557,#8FB0DA); --pulsante:light-dark(#1D3557,#C9A75C); --pulsante-testo:light-dark(#F7F6F3,#121A26); --occhiello:light-dark(#72561D,#E0B96B);
+  }
+  :root:root:root[data-colori="salvia"],.tondi[data-colori="salvia"]{
+    --fondo:light-dark(#E7EEE4,#13201B); --foglio:light-dark(#FBFDF9,#1B2A24); --testo:light-dark(#1C3029,#ECF2EC); --tenue:light-dark(#4A5E55,#A6B8AE); --linea:light-dark(#CBD8C9,#31463C); --t1:light-dark(#D5E4D1,#264036); --t2:light-dark(#F2E6CB,#3A3220); --t3:light-dark(#D2E4E7,#203A3E); --senape:light-dark(#5E8C6A,#8FC49C); --acqua:light-dark(#A9731F,#DDB36A); --terracotta:light-dark(#2F6E7A,#84BCC6); --pulsante:light-dark(#2C5A45,#9CCBA8); --pulsante-testo:light-dark(#FBFDF9,#13201B); --occhiello:light-dark(#356044,#9CCBA8);
+  }
+  :root:root:root[data-colori="pesca"],.tondi[data-colori="pesca"]{
+    --fondo:light-dark(#FAEBE1,#251917); --foglio:light-dark(#FFFBF7,#31221F); --testo:light-dark(#40231F,#F8ECE6); --tenue:light-dark(#704D45,#C9AFA6); --linea:light-dark(#EBD0C2,#4F3932); --t1:light-dark(#F9D9C6,#4A322B); --t2:light-dark(#F9E5B8,#43361D); --t3:light-dark(#F4D3D8,#492D36); --senape:light-dark(#D9734E,#F09B78); --acqua:light-dark(#B97A12,#E5B85C); --terracotta:light-dark(#A8475E,#E58FA2); --pulsante:light-dark(#9C4229,#F2A585); --pulsante-testo:light-dark(#FFFBF7,#251917); --occhiello:light-dark(#8F3B23,#F2A585);
+  }
+  :root:root:root[data-colori="glicine"],.tondi[data-colori="glicine"]{
+    --fondo:light-dark(#EEE9F6,#1B1828); --foglio:light-dark(#FDFCFF,#252136); --testo:light-dark(#2A2344,#F0EDF8); --tenue:light-dark(#584F75,#B4ADCB); --linea:light-dark(#D6CDE7,#3F3858); --t1:light-dark(#E0D5F3,#382F55); --t2:light-dark(#F7DAE6,#472E43); --t3:light-dark(#D4E2F5,#293955); --senape:light-dark(#7E63B8,#B39DE6); --acqua:light-dark(#C4608D,#EA9CBE); --terracotta:light-dark(#3F6FB0,#8FB4EA); --pulsante:light-dark(#54408C,#BBA6EC); --pulsante-testo:light-dark(#FDFCFF,#1B1828); --occhiello:light-dark(#5C4498,#BBA6EC);
+  }
+  :root:root:root[data-colori="mare"],.tondi[data-colori="mare"]{
+    --fondo:light-dark(#E3EFF3,#0E1E27); --foglio:light-dark(#FAFEFF,#162B36); --testo:light-dark(#12303D,#E8F3F6); --tenue:light-dark(#425F6C,#9FB9C4); --linea:light-dark(#C3DAE1,#2B4756); --t1:light-dark(#CAE4EB,#1F3E4C); --t2:light-dark(#FCE3CD,#413326); --t3:light-dark(#D4E8D7,#204037); --senape:light-dark(#2C8199,#79C3D6); --acqua:light-dark(#C76425,#F3A878); --terracotta:light-dark(#3F8566,#8BCBAD); --pulsante:light-dark(#0F566B,#8CD0E1); --pulsante-testo:light-dark(#FAFEFF,#0E1E27); --occhiello:light-dark(#125C73,#8CD0E1);
+  }
+}
+
+/* evidenziazioni nel testo: qui i browser non leggono sempre le variabili */
+.foglio::highlight(segnala){background-color:rgba(201,167,92,.32)}
+.foglio::highlight(scelta){background-color:rgb(201,167,92);color:#16181F}
+:root[data-colori="salvia"] .foglio::highlight(segnala){background-color:rgba(143,196,156,.32)}
+:root[data-colori="salvia"] .foglio::highlight(scelta){background-color:rgb(143,196,156);color:#16181F}
+:root[data-colori="pesca"] .foglio::highlight(segnala){background-color:rgba(240,155,120,.32)}
+:root[data-colori="pesca"] .foglio::highlight(scelta){background-color:rgb(240,155,120);color:#16181F}
+:root[data-colori="glicine"] .foglio::highlight(segnala){background-color:rgba(179,157,230,.32)}
+:root[data-colori="glicine"] .foglio::highlight(scelta){background-color:rgb(179,157,230);color:#16181F}
+:root[data-colori="mare"] .foglio::highlight(segnala){background-color:rgba(121,195,214,.32)}
+:root[data-colori="mare"] .foglio::highlight(scelta){background-color:rgb(121,195,214);color:#16181F}
