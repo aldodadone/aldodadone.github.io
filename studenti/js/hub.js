@@ -1,7 +1,7 @@
 // Pagina iniziale della sezione: scelta rapida, conteggi e «riprendi».
 // Legge solo l'indice, pochi KB: i dati completi servono solo nel player.
-import { componi } from './componi.js?v=202612251300';
-import { leggiProgresso, statoIndice } from './comune.js?v=202612251300';
+import { componi } from './componi.js?v=202612251345';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612251345';
 
 const INDICE = 'dati/indice.json';
 
