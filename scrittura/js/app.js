@@ -585,7 +585,42 @@
     $('suoni').classList.toggle('suona', suona);
     $('tutto').classList.toggle('suona', suona);
     $('ferma-suoni').hidden = !suona;
+    clearTimeout(riposo);
+    if (suona && !suonava) ultimoTocco = Date.now();
+    suonava = suona;
+    if (suona) controllaRiposo();
   }
+
+  /* se chi scrive si ferma a lungo, suoni e radio si spengono: nessuno li ascolta, e la radio continua a scaricare */
+  var RIPOSO = 'aldodadone.scrittura.riposo', riposo, suonava = false, ultimoTocco = 0, spentiDaSoli = null;
+  var sceltaRiposo = [].slice.call(document.querySelectorAll('input[name="riposo"]'));
+  function minutiRiposo() { return +sceltaRiposo.filter(function (r) { return r.checked; })[0].value; }
+  function controllaRiposo() {
+    clearTimeout(riposo);
+    if (!minutiRiposo()) return;
+    var manca = ultimoTocco + minutiRiposo() * 60000 - Date.now();
+    if (manca > 0) { riposo = setTimeout(controllaRiposo, manca); return; }
+    var url = radioScelta, suoni = bottoniSuono.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    ultimoTocco = Date.now(); /* la radio ci mette qualche secondo a sfumare */
+    S.sfumaRadio();
+    suoni.forEach(function (b) { suono(b, false); });
+    spentiDaSoli = function () { if (url) { S.spegniRadio(); ascolta(url); } suoni.forEach(function (b) { suono(b, true); }); };
+  }
+  ['pointerdown', 'keydown', 'input', 'wheel'].forEach(function (che) {
+    document.addEventListener(che, function () {
+      ultimoTocco = Date.now();
+      if (!spentiDaSoli) return;
+      avvisa('Eri in pausa: ho spento l’audio.', 'Riaccendi', spentiDaSoli);
+      spentiDaSoli = null;
+    }, { passive: true, capture: true });
+  });
+  sceltaRiposo.forEach(function (r) {
+    try { if (localStorage.getItem(RIPOSO) === r.value) r.checked = true; } catch (e) { /* resta mezz’ora */ }
+    r.addEventListener('change', function () {
+      try { localStorage.setItem(RIPOSO, r.value); } catch (e) { /* vale per questa visita */ }
+      segnaSuoni();
+    });
+  });
   function suono(b, si) {
     try { S[si ? 'accendi' : 'spegni'](b.dataset.suono); } catch (e) { avvisa('Questo browser non riesce a creare i suoni.'); return; }
     b.setAttribute('aria-pressed', si ? 'true' : 'false');

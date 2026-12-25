@@ -3,14 +3,15 @@
    - Le pagine si chiedono sempre alla rete: la copia serve solo se non risponde.
    - Stili, script, caratteri e immagini si prendono dalla copia. Quando uno
      cambia, basta aggiornare il suo ?v= nelle pagine, come già si fa.
-   Le immagini della Guida e i caratteri per altri alfabeti latini (latin-ext)
-   si scaricano solo se servono.
+   Le immagini della Guida si scaricano solo se servono.
    L'elenco dei file si ricava dalle pagine stesse: qui non c'è niente da tenere
    allineato. Cambiando VERSIONE si buttano le copie vecchie.
    I testi di chi scrive non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'scrittura-5';
+const VERSIONE = 'scrittura-6';
+/* caratteri che si scaricano solo se servono: altri alfabeti latini, «Più leggibile», spessori usati solo nel resto del sito */
+const SU_RICHIESTA = /latin-ext|atkinson|inter-latin-[68]00/;
 const TINTA = 'semargine-tinta'; /* il colore della palette scelta, lasciato da js/installa.js */
 const PAGINE = ['index.html', 'foglio.html', 'guida.html'];
 const ATTESA = 4000;
@@ -35,7 +36,7 @@ async function prepara() {
   await Promise.all([...file].filter(nostra).map(async u => {
     const t = await prendi(u);
     if (!/\.css(\?|$)/.test(u)) return;
-    const altri = [...t.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map(m => m[1]).filter(x => !x.startsWith('data:') && !x.startsWith('#') && !x.includes('latin-ext'));
+    const altri = [...t.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map(m => m[1]).filter(x => !x.startsWith('data:') && !x.startsWith('#') && !SU_RICHIESTA.test(x));
     await Promise.all([...new Set(altri)].map(x => prendi(assoluto(x, u))));
   }));
 }

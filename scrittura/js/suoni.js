@@ -178,6 +178,16 @@
     r.load(); /* chiude davvero il collegamento */
     racconta(stato || 'spenta');
   }
+  /* si abbassa piano e poi si spegne */
+  function sfumaRadio() {
+    var r = radio, passi = 20;
+    if (!r) return;
+    var giu = setInterval(function () {
+      if (radio !== r) { clearInterval(giu); return; }
+      r.volume = Math.max(0, r.volume - volume / 20);
+      if (--passi <= 0) { clearInterval(giu); spegniRadio(); }
+    }, 150);
+  }
   function accendiRadio(url) {
     spegniRadio();
     var r = radio = new Audio();
@@ -198,6 +208,7 @@
     spegni: spegni,
     accendiRadio: accendiRadio,
     spegniRadio: spegniRadio,
+    sfumaRadio: sfumaRadio,
     suCambioRadio: function (fn) { racconta = fn; },
     volume: function (v) {
       volume = v * v; /* l'orecchio non sente in linea retta */
