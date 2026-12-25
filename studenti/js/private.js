@@ -15,17 +15,49 @@ export const NOMI = {
   lettura: 'Comprensione del testo'
 };
 
+// Prove che gli atenei hanno pubblicato sui loro siti: noi mettiamo solo il collegamento.
+const lum = 'https://www.lum.it/wp-content/uploads/';
+const humanitas = 'https://www.hunimed.eu/wp-content/uploads/';
+const PROVE_LUM = {
+  nota: 'Nei file la risposta giusta è sempre la A: copri le lettere o fatti mescolare le opzioni. Le prove del 2021 e del 2022 avevano meno logica e anche cultura generale.',
+  file: [
+    ['Marzo 2025', `${lum}2026/01/LUM-Medicina-2025_26Prova-marzo-QUESTIONARIO-CON-TUTTE-LE-RISPOSTE-ESATTE-IN-A.pdf`],
+    ['Febbraio 2025', `${lum}2026/01/LUM-Medicina-2025_26Prova-01-Febbraio-PDF-IN-A.pdf`],
+    ['Marzo 2024', `${lum}2026/01/LUM-Medicina-202425_Prova-02-QUESTIONARIO-CON-TUTTE-LE-RISPOSTE-ESATTE-IN-A.pdf`],
+    ['Febbraio 2024', `${lum}2026/01/LUM-Medicina-2024_25Prova-01-QUESTIONARIO-CON-TUTTE-LE-RISPOSTE-ESATTE-IN-A.pdf`],
+    ['Marzo 2023', `${lum}2026/01/Lum-Medicina-2023_Prova-01-QUESTIONARIO-CON-TUTTE-LE-RISPOSTE-ESATTE-IN-A.pdf`],
+    ['2022', `${lum}2022/04/MP_2022-LUM-Degennaro_CompitoBase-1.pdf`],
+    ['Settembre 2021', `${lum}2021/09/Prova-di-ammissione.pdf`]
+  ]
+};
+const PROVE_CATTOLICA = {
+  nota: 'Sono quesiti di logica in inglese del 2015 e 2016. La raccolta è senza risposte, la guida spiega le soluzioni.',
+  file: [
+    ['Raccolta di 3000 quesiti', 'https://international.unicatt.it/ucscinternational-MED_UniCATT_Database_3000_items.pdf'],
+    ['Guida con soluzioni', 'https://international.unicatt.it/ucscinternational-MED_UniCATT_Quesiti_commentati.pdf']
+  ]
+};
+const PROVE_HUMANITAS = {
+  nota: 'Sono esempi del 2019, in inglese: la struttura di oggi è diversa.',
+  file: [
+    ['Ragionamento, versione A', `${humanitas}2019/09/Trial_Test-Paper_1_Version_A.pdf`],
+    ['Ragionamento, versione B', `${humanitas}2019/09/Trial-Test-Paper-1_Version_B.pdf`],
+    ['Lettura', `${humanitas}2020/01/Trial-Test-2NEW.pdf`],
+    ['MEDTEC School', `${humanitas}2020/01/sample-MEDTEC-School-1.pdf`]
+  ]
+};
+
 const s = (materia, n, altro) => ({ materia, n, ...altro });
 const breve = { brano: 'breve' };
 const lungo = { brano: 'lungo' };
 
 export const PRIVATE = [
   {
-    id: 'cattolica', ateneo: 'Cattolica', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20,
+    id: 'cattolica', ateneo: 'Cattolica', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20, prove: PROVE_CATTOLICA,
     parti: [{ minuti: 65, sezioni: [s('logica', 15), s('biologia', 15), s('chimica', 15), s('fisica', 10), s('matematica', 5), s('religione', 5)] }]
   },
   {
-    id: 'cattolica-en', ateneo: 'Cattolica', corso: 'Medicine and Surgery, in inglese', lingua: 'en', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20,
+    id: 'cattolica-en', ateneo: 'Cattolica', corso: 'Medicine and Surgery, in inglese', lingua: 'en', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20, prove: PROVE_CATTOLICA,
     parti: [{ minuti: 65, sezioni: [s('logica', 20), s('biologia', 18), s('chimica', 12), s('fisica', 4), s('matematica', 4), s('cultura', 2), s('religione', 5)] }]
   },
   {
@@ -37,7 +69,7 @@ export const PRIVATE = [
     parti: [{ minuti: 100, sezioni: [s('biologia', 20), s('chimica', 20), s('fisica', 20)] }]
   },
   {
-    id: 'sanraffaele', ateneo: 'San Raffaele', corso: 'Medicina, in italiano', lingua: 'it', bando: '2026/27', giusta: 1, errata: 0.25, soglia: null,
+    id: 'sanraffaele', ateneo: 'San Raffaele', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.25, soglia: null,
     nota: 'Circa sei domande sono in inglese, come all’esame.',
     parti: [{ minuti: 60, sezioni: [s('biologia', 20, { inglese: 2 }), s('chimica', 20, { inglese: 2 }), s('fisica', 20, { inglese: 2 })] }]
   },
@@ -47,7 +79,7 @@ export const PRIVATE = [
     parti: [{ minuti: 80, sezioni: [s('logica', 26), s('lettura', 10, breve), s('biologia', 8), s('chimica', 8), s('matematica', 4), s('fisica', 4)] }]
   },
   {
-    id: 'humanitas', ateneo: 'Humanitas', corso: 'Medicine, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null,
+    id: 'humanitas', ateneo: 'Humanitas', corso: 'Medicine, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null, prove: PROVE_HUMANITAS,
     nota: 'Per entrare in graduatoria serve la soglia in ognuna delle tre parti.',
     parti: [
       { nome: 'Scientific Thinking e Academic Literacy', minuti: 45, giusta: 22, errata: 5.5, soglia: 88, sezioni: [s('scientifico', 10), s('lettura', 10, lungo)] },
@@ -56,7 +88,7 @@ export const PRIVATE = [
     ]
   },
   {
-    id: 'humanitas-medtec', ateneo: 'Humanitas', corso: 'MEDTEC School, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null,
+    id: 'humanitas-medtec', ateneo: 'Humanitas', corso: 'MEDTEC School, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null, prove: PROVE_HUMANITAS,
     nota: 'Per entrare in graduatoria serve la soglia in ognuna delle tre parti.',
     parti: [
       { nome: 'Scientific Thinking e Academic Literacy', minuti: 45, giusta: 10, errata: 2.5, soglia: 40, sezioni: [s('scientifico', 10), s('lettura', 10, lungo)] },
@@ -80,7 +112,7 @@ export const PRIVATE = [
     parti: [{ minuti: 100, sezioni: [s('lettura', 4, breve), s('logica', 5), s('biologia', 23), s('chimica', 15), s('fisica', 8), s('matematica', 5)] }]
   },
   {
-    id: 'lum', ateneo: 'LUM di Bari', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1.5, errata: 0.2, soglia: 20,
+    id: 'lum', ateneo: 'LUM di Bari', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1.5, errata: 0.2, soglia: 20, prove: PROVE_LUM,
     parti: [
       { nome: 'Logica', minuti: 70, sezioni: [s('logica', 36)] },
       { nome: 'Scienze', minuti: 30, sezioni: [s('biologia', 8), s('chimica', 8), s('fisica', 8)] }

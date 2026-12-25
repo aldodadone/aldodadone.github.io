@@ -946,3 +946,434 @@
 ~
 ? A group of 23 people must cross a river in a boat that holds 5, including the rower. The same person always rows. How many outward crossings are needed?
 ! Each trip takes 4 new people plus the rower. Besides the rower there are 22: 22 ÷ 4 = 5.5, so 6 trips. Dividing 23 by 5 forgets that the rower always takes a seat.
+
+? Quanti anni ha Sara? (1) Sara ha 4 anni più di Leo. (2) La somma delle loro età è 30. Quali informazioni bastano per rispondere?
+= Servono tutte e due insieme
+- Basta la (1), la (2) da sola no
+- Basta la (2), la (1) da sola no
+- Basta una qualunque delle due
+- Non bastano nemmeno insieme
+! Da sola, ognuna lascia molte possibilità. Insieme danno un sistema: Leo ha 13 anni e Sara 17. In questi quesiti non serve arrivare al risultato: basta capire se è unico.
+~
+? How old is Sara? (1) Sara is 4 years older than Leo. (2) The sum of their ages is 30. Which information is sufficient to answer?
+= Both together are needed
+- (1) is enough, (2) alone is not
+- (2) is enough, (1) alone is not
+- Either one is enough
+- Even both together are not enough
+! Alone, each leaves many possibilities. Together they form a system: Leo is 13 and Sara is 17. In these questions you do not need the result, only whether it is unique.
+
+? Il numero intero n è divisibile per 6? (1) n è divisibile per 12. (2) n è divisibile per 3. Quali informazioni bastano per rispondere?
+= Basta la (1), la (2) da sola no
+- Basta la (2), la (1) da sola no
+- Servono tutte e due insieme
+- Basta una qualunque delle due
+- Non bastano nemmeno insieme
+! Ogni multiplo di 12 è anche multiplo di 6, quindi la (1) basta. La (2) no: 9 è divisibile per 3 ma non per 6, mentre 12 lo è per entrambi.
+~
+? Is the integer n divisible by 6? (1) n is divisible by 12. (2) n is divisible by 3. Which information is sufficient to answer?
+= (1) is enough, (2) alone is not
+- (2) is enough, (1) alone is not
+- Both together are needed
+- Either one is enough
+- Even both together are not enough
+! Every multiple of 12 is also a multiple of 6, so (1) is enough. (2) is not: 9 is divisible by 3 but not by 6, while 12 is divisible by both.
+
+? Quanto costa un quaderno? (1) 2 quaderni e 3 penne costano 12 euro. (2) 4 quaderni e 6 penne costano 24 euro. Quali informazioni bastano per rispondere?
+= Non bastano nemmeno insieme
+- Servono tutte e due insieme
+- Basta la (1), la (2) da sola no
+- Basta la (2), la (1) da sola no
+- Basta una qualunque delle due
+! La seconda informazione è la prima raddoppiata: non aggiunge nulla. Resta una sola equazione con due incognite, e un quaderno potrebbe costare 3 euro come 1,50.
+~
+? How much does a notebook cost? (1) 2 notebooks and 3 pens cost 12 euros. (2) 4 notebooks and 6 pens cost 24 euros. Which information is sufficient to answer?
+= Even both together are not enough
+- Both together are needed
+- (1) is enough, (2) alone is not
+- (2) is enough, (1) alone is not
+- Either one is enough
+! The second piece of information is the first one doubled, so it adds nothing. We still have one equation with two unknowns: a notebook could cost 3 euros or 1.50.
+
+? Quanto vale l’area di un quadrato? (1) Il perimetro è 20 cm. (2) Il quadrato è formato da 25 quadratini di lato 1 cm. Quali informazioni bastano per rispondere?
+= Basta una qualunque delle due
+- Servono tutte e due insieme
+- Basta la (1), la (2) da sola no
+- Basta la (2), la (1) da sola no
+- Non bastano nemmeno insieme
+! Dal perimetro si ricava il lato, 5 cm, e quindi l’area di 25 cm². Anche contare i quadratini dà subito 25 cm². Ognuna delle due informazioni basta da sola.
+~
+? What is the area of a square? (1) Its perimeter is 20 cm. (2) The square is made of 25 small squares with sides of 1 cm. Which information is sufficient to answer?
+= Either one is enough
+- Both together are needed
+- (1) is enough, (2) alone is not
+- (2) is enough, (1) alone is not
+- Even both together are not enough
+! The perimeter gives the side, 5 cm, and so an area of 25 cm². Counting the small squares also gives 25 cm² at once. Each piece of information is enough on its own.
+
+? A è l’insieme dei multipli di 4 da 1 a 30, B quello dei multipli di 6 da 1 a 30. Quanti elementi ha l’unione di A e B?
+= 10
+- 2
+- 8
+- 12
+- 14
+! I multipli di 4 sono 7, quelli di 6 sono 5. Il 12 e il 24 stanno in tutti e due gli insiemi e vanno contati una volta sola: 7 + 5 − 2 = 10.
+~
+? A is the set of multiples of 4 from 1 to 30, B the set of multiples of 6 from 1 to 30. How many elements are there in the union of A and B?
+! There are 7 multiples of 4 and 5 multiples of 6. The numbers 12 and 24 are in both sets and must be counted only once: 7 + 5 − 2 = 10.
+
+? A è l’insieme dei divisori positivi di 18, B quello dei divisori positivi di 24. Quale insieme è l’intersezione di A e B?
+= {1, 2, 3, 6}
+- {2, 3, 6}
+- {1, 2, 3, 6, 9}
+- {1, 2, 3, 4, 6}
+- {6, 72}
+! I divisori di 18 sono 1, 2, 3, 6, 9, 18. Quelli di 24 sono 1, 2, 3, 4, 6, 8, 12, 24. In comune ci sono 1, 2, 3 e 6: l’1 è quello che si dimentica più spesso.
+~
+? A is the set of positive divisors of 18, B the set of positive divisors of 24. Which set is the intersection of A and B?
+= {1, 2, 3, 6}
+- {2, 3, 6}
+- {1, 2, 3, 6, 9}
+- {1, 2, 3, 4, 6}
+- {6, 72}
+! The divisors of 18 are 1, 2, 3, 6, 9, 18. Those of 24 are 1, 2, 3, 4, 6, 8, 12, 24. They share 1, 2, 3 and 6: the number 1 is the one most often forgotten.
+
+? In un disegno, il primo cerchio sta tutto dentro il secondo e il terzo non tocca gli altri due. Quale terna di insiemi rappresenta?
+= Gatti, mammiferi, rettili
+- Rose, fiori, piante
+- Numeri pari, numeri dispari, numeri interi
+- Medici, violinisti, persone laureate
+- Gatti, animali domestici, mammiferi
+! Tutti i gatti sono mammiferi e nessun rettile è un mammifero. Rose, fiori e piante sono tre cerchi uno dentro l’altro, mentre nelle altre terne il terzo insieme ha elementi in comune con i primi due.
+~
+? In a diagram, the first circle lies entirely inside the second, and the third does not touch the other two. Which three sets does it represent?
+= Cats, mammals, reptiles
+- Roses, flowers, plants
+- Even numbers, odd numbers, whole numbers
+- Doctors, violinists, graduates
+- Cats, pets, mammals
+! All cats are mammals and no reptile is a mammal. Roses, flowers and plants are three circles inside one another, while in the other groups the third set shares elements with the first two.
+
+? P è vera e Q è falsa. Quale di queste affermazioni è vera?
+= P e non Q
+- P e Q
+- Se P, allora Q
+- Non P oppure Q
+- Non P e non Q
+! «P e non Q» è vera perché sono vere tutte e due le sue parti. «Se P, allora Q» è falsa proprio in questo caso: la premessa è vera e la conseguenza è falsa.
+~
+? P is true and Q is false. Which of these statements is true?
+= P and not Q
+- P and Q
+- If P, then Q
+- Not P or Q
+- Not P and not Q
+! “P and not Q” is true because both of its parts are true. “If P, then Q” is false in exactly this case: the premise is true and the consequence is false.
+
+? «Se piove, Nadia prende l’autobus.» In quale caso questa frase è falsa?
+= Piove e Nadia va a piedi
+- Non piove e Nadia prende l’autobus
+- Non piove e Nadia va a piedi
+- Piove e Nadia prende l’autobus
+- Nadia prende l’autobus tutti i giorni
+! La frase parla solo dei giorni di pioggia: la smentisce soltanto un giorno in cui piove e Nadia non prende l’autobus. Quando non piove può fare quello che vuole.
+~
+? “If it rains, Nadia takes the bus.” In which case is this sentence false?
+= It rains and Nadia walks
+- It does not rain and Nadia takes the bus
+- It does not rain and Nadia walks
+- It rains and Nadia takes the bus
+- Nadia takes the bus every day
+! The sentence is only about rainy days: the only thing that disproves it is a day when it rains and Nadia does not take the bus. When it is dry she can do as she likes.
+
+? «La lampada è accesa se e solo se la porta è chiusa.» La lampada è spenta. Che cosa si può concludere?
+= La porta è aperta
+- La porta è chiusa
+- La lampada è rotta
+- La porta potrebbe essere aperta o chiusa
+- La porta è chiusa, ma manca la corrente
+! «Se e solo se» lega le due cose in entrambi i versi: accesa vuol dire porta chiusa, spenta vuol dire porta aperta. Se la porta fosse chiusa, la lampada sarebbe accesa.
+~
+? “The lamp is on if and only if the door is closed.” The lamp is off. What can be concluded?
+= The door is open
+- The door is closed
+- The lamp is broken
+- The door could be open or closed
+- The door is closed, but there is a power cut
+! “If and only if” links the two facts in both directions: on means closed, off means open. If the door were closed, the lamp would be on.
+
+? In un circuito la corrente passa se n è pari e, inoltre, n è multiplo di 3 oppure maggiore di 20. Con quale valore di n la corrente passa?
+= 22
+- 8
+- 14
+- 15
+- 27
+! 22 è pari e maggiore di 20: non serve che sia anche multiplo di 3. 15 e 27 sono dispari; 8 e 14 sono pari, ma non soddisfano nessuna delle altre due condizioni.
+~
+? In a circuit, current flows if n is even and, in addition, n is a multiple of 3 or greater than 20. For which value of n does current flow?
+! 22 is even and greater than 20, so it does not also need to be a multiple of 3. 15 and 27 are odd; 8 and 14 are even but meet neither of the other two conditions.
+
+? Tre recipienti contengono al massimo 8, 5 e 3 litri. Il primo è pieno, gli altri vuoti. Dal primo si riempie il secondo, dal secondo si riempie il terzo, poi il terzo si svuota nel primo. Quanti litri ci sono alla fine nel primo?
+= 6 L
+- 2 L
+- 3 L
+- 5 L
+- 8 L
+! Dopo il primo travaso i litri sono 3, 5 e 0. Dopo il secondo sono 3, 2 e 3. Infine i 3 litri del terzo tornano nel primo: 3 + 3 = 6.
+~
+? Three containers hold at most 8, 5 and 3 litres. The first is full, the others are empty. The second is filled from the first, the third is filled from the second, then the third is emptied into the first. How many litres are in the first at the end?
+! After the first step the containers hold 3, 5 and 0 litres. After the second they hold 3, 2 and 3. Finally the 3 litres in the third go back to the first: 3 + 3 = 6.
+
+? Yusuf mette in ordine di preferenza tè, caffè, cioccolata e latte, senza parità. Sappiamo solo che preferisce il tè al caffè e il tè alla cioccolata. Quanti ordini sono possibili?
+= 8
+- 2
+- 4
+- 6
+- 12
+! Gli ordini di quattro bevande sono 24. Fra tè, caffè e cioccolata il tè deve venire per primo, e questo accade in un terzo dei casi: 24 : 3 = 8. Il latte può stare ovunque.
+~
+? Yusuf ranks tea, coffee, hot chocolate and milk by preference, with no ties. We only know that he prefers tea to coffee and tea to hot chocolate. How many rankings are possible?
+! There are 24 ways to rank four drinks. Among tea, coffee and chocolate, tea must come first, which happens in one third of the cases: 24 ÷ 3 = 8. Milk can go anywhere.
+
+? Un termometro può sbagliare al massimo di 0,3 °C, in più o in meno. Al mattino segna 37,9 °C, la sera 38,3 °C. Di quanto può essere salita, al massimo, la temperatura vera?
+= 1,0 °C
+- 0,4 °C
+- 0,6 °C
+- 0,7 °C
+- 1,2 °C
+! Il caso estremo è 37,6 °C al mattino e 38,6 °C la sera: 1,0 °C di differenza. L’errore va contato due volte, perché le misure sono due.
+~
+? A thermometer can be wrong by at most 0.3 °C, either way. In the morning it reads 37.9 °C, in the evening 38.3 °C. What is the largest possible rise in the true temperature?
+! The extreme case is 37.6 °C in the morning and 38.6 °C in the evening: a difference of 1.0 °C. The error counts twice, because there are two measurements.
+
+? Cinque reparti hanno questi numeri di infermieri e pazienti: A 12 e 48, B 10 e 30, C 15 e 75, D 8 e 28, E 9 e 45. Quale reparto ha più infermieri in rapporto ai pazienti?
+= B
+- A
+- C
+- D
+- E
+! Contiamo i pazienti per ogni infermiere: A 4, B 3, C 5, D 3,5, E 5. Il rapporto migliore è quello di B. C ha più infermieri di tutti, ma anche molti più pazienti.
+~
+? Five wards have these numbers of nurses and patients: A 12 and 48, B 10 and 30, C 15 and 75, D 8 and 28, E 9 and 45. Which ward has the most nurses in relation to its patients?
+= B
+- A
+- C
+- D
+- E
+! Count the patients per nurse: A 4, B 3, C 5, D 3.5, E 5. B has the best ratio. C has the most nurses of all, but also many more patients.
+
+? Le visite di un ambulatorio, da gennaio a giugno, sono state 200, 240, 300, 360, 420 e 480. In quale mese l’aumento percentuale rispetto al mese prima è stato più alto?
+= Marzo
+- Febbraio
+- Aprile
+- Maggio
+- Giugno
+! Da febbraio a marzo si passa da 240 a 300: 60 visite in più su 240, cioè il 25%. Anche dopo l’aumento è di 60, ma su una base più grande, quindi in percentuale vale meno.
+~
+? From January to June, a clinic had 200, 240, 300, 360, 420 and 480 visits. In which month was the percentage increase over the previous month highest?
+= March
+- February
+- April
+- May
+- June
+! From February to March visits go from 240 to 300: 60 more on 240, which is 25%. Later increases are also 60, but on a larger base, so the percentage is smaller.
+
+? Dopo uno sconto del 20% una giacca costa 60 euro. Quanto costava prima?
+= 75 euro
+- 72 euro
+- 76 euro
+- 80 euro
+- 90 euro
+! 60 euro sono l’80% del prezzo iniziale: 60 : 0,8 = 75. Chi aggiunge il 20% a 60 trova 72, ma lo sconto era calcolato sul prezzo di partenza.
+~
+? After a 20% discount a jacket costs 60 euros. How much did it cost before?
+= 75 euros
+- 72 euros
+- 76 euros
+- 80 euros
+- 90 euros
+! 60 euros is 80% of the original price: 60 ÷ 0.8 = 75. Adding 20% to 60 gives 72, but the discount was calculated on the original price.
+
+? Si mescolano 4 litri di sciroppo con il 10% di zucchero e 6 litri con il 20% di zucchero. Qual è la percentuale di zucchero della miscela?
+= 16%
+- 14%
+- 15%
+- 18%
+- 30%
+! Lo zucchero vale 0,4 + 1,2 = 1,6 parti su 10: il 16%. Il 15% sarebbe giusto solo mescolando quantità uguali.
+~
+? You mix 4 litres of syrup with 10% sugar and 6 litres with 20% sugar. What is the percentage of sugar in the mixture?
+! The sugar is 0.4 + 1.2 = 1.6 parts out of 10, or 16%. The answer 15% would be right only if the two amounts were equal.
+
+? Tre nastri lunghi 84, 126 e 210 cm vanno tagliati in pezzi tutti uguali, i più lunghi possibile e senza avanzi. Quanto misura ogni pezzo?
+= 42 cm
+- 14 cm
+- 21 cm
+- 63 cm
+- 84 cm
+! Serve il massimo comune divisore: 84 = 42 · 2, 126 = 42 · 3, 210 = 42 · 5. Anche 14 e 21 dividono tutte e tre le lunghezze, ma non sono i più grandi.
+~
+? Three ribbons 84, 126 and 210 cm long must be cut into equal pieces, as long as possible and with nothing left over. How long is each piece?
+! You need the highest common factor: 84 = 42 · 2, 126 = 42 · 3, 210 = 42 · 5. Both 14 and 21 also divide all three lengths, but they are not the largest.
+
+? Quanto misura l’angolo minore tra le lancette di un orologio alle 3:30?
+= 75°
+- 70°
+- 80°
+- 90°
+- 105°
+! Alle 3:30 la lancetta dei minuti è sul 6, cioè a 180°. Quella delle ore è a metà fra 3 e 4: 90° + 15° = 105°. La differenza è 75°. L’errore tipico è lasciare la lancetta delle ore ferma sul 3.
+~
+? What is the smaller angle between the hands of a clock at 3:30?
+! At 3:30 the minute hand is on 6, at 180°. The hour hand is halfway between 3 and 4: 90° + 15° = 105°. The difference is 75°. The usual mistake is leaving the hour hand on 3.
+
+? Un cubo viene dipinto su tutte le facce e poi tagliato in 27 cubetti uguali. Quanti cubetti hanno esattamente due facce dipinte?
+= 12
+- 6
+- 8
+- 18
+- 24
+! Sono i cubetti al centro di ogni spigolo, e gli spigoli sono 12. Gli 8 cubetti agli angoli hanno tre facce dipinte, i 6 al centro delle facce ne hanno una, quello interno nessuna.
+~
+? A cube is painted on all its faces and then cut into 27 equal small cubes. How many small cubes have exactly two painted faces?
+! They are the ones in the middle of each edge, and there are 12 edges. The 8 corner cubes have three painted faces, the 6 at the centre of the faces have one, and the inner one has none.
+
+? Tre taniche A, B e C: A e B insieme contengono 14 litri, B e C 17 litri, A e C 15 litri. Quanti litri contengono in tutto?
+= 23 L
+- 20 L
+- 26 L
+- 31 L
+- 46 L
+! Sommando le tre informazioni ogni tanica è contata due volte: 14 + 17 + 15 = 46, quindi in tutto ci sono 46 : 2 = 23 litri. Non serve trovare quanto contiene ognuna.
+~
+? Three cans A, B and C: A and B together hold 14 litres, B and C 17 litres, A and C 15 litres. How many litres do they hold in all?
+! If you add the three facts, each can is counted twice: 14 + 17 + 15 = 46, so the total is 46 ÷ 2 = 23 litres. There is no need to find how much each one holds.
+
+? Due numeri interi positivi differiscono di 3 e i loro quadrati differiscono di 39. Qual è il numero maggiore?
+= 8
+- 5
+- 10
+- 13
+- 16
+! La differenza dei quadrati è la differenza per la somma: 3 · somma = 39, quindi la somma è 13. Due numeri con somma 13 e differenza 3 sono 8 e 5. Infatti 64 − 25 = 39.
+~
+? Two positive whole numbers differ by 3 and their squares differ by 39. What is the larger number?
+! The difference of the squares is the difference times the sum: 3 · sum = 39, so the sum is 13. Two numbers with sum 13 and difference 3 are 8 and 5. Indeed 64 − 25 = 39.
+
+? Un PIN ha quattro cifre. La prima è dispari e le ultime due sono uguali tra loro. Quanti PIN diversi sono possibili?
+= 500
+- 50
+- 250
+- 450
+- 5000
+! La prima cifra ha 5 possibilità e la seconda 10. Le ultime due si scelgono insieme, quindi le possibilità sono 10 e non 100: 5 · 10 · 10 = 500.
+~
+? A PIN has four digits. The first is odd and the last two are equal to each other. How many different PINs are possible?
+! The first digit has 5 possibilities and the second 10. The last two are chosen together, so there are 10 possibilities and not 100: 5 · 10 · 10 = 500.
+
+? Cinque ruote dentate sono in fila e ognuna fa girare la successiva. La prima ha 20 denti e fa 6 giri al minuto in senso orario. L’ultima ha 40 denti. Come gira?
+= 3 giri al minuto, in senso orario
+- 3 giri al minuto, in senso antiorario
+- 6 giri al minuto, in senso orario
+- 12 giri al minuto, in senso orario
+- 12 giri al minuto, in senso antiorario
+! Il verso cambia a ogni contatto: prima, terza e quinta girano allo stesso modo. In un minuto passano 20 · 6 = 120 denti, che per l’ultima ruota sono 3 giri. Le ruote in mezzo non contano.
+~
+? Five gears are in a row and each one turns the next. The first has 20 teeth and makes 6 turns a minute clockwise. The last has 40 teeth. How does it turn?
+= 3 turns a minute, clockwise
+- 3 turns a minute, anticlockwise
+- 6 turns a minute, clockwise
+- 12 turns a minute, clockwise
+- 12 turns a minute, anticlockwise
+! The direction changes at each contact, so the first, third and fifth gears turn the same way. In one minute 20 · 6 = 120 teeth go by, which is 3 turns for the last gear. The gears in between do not matter.
+
+? La somma di cinque numeri interi consecutivi è 135. Qual è il maggiore?
+= 29
+- 25
+- 27
+- 28
+- 31
+! In una fila di cinque numeri consecutivi quello in mezzo è la media: 135 : 5 = 27. Il maggiore viene due posti dopo: 29.
+~
+? The sum of five consecutive whole numbers is 135. What is the largest?
+! In a row of five consecutive numbers the middle one is the average: 135 ÷ 5 = 27. The largest comes two places later: 29.
+
+? «Nella nostra scuola chi fa colazione ha voti più alti. Quindi la colazione aiuta a studiare.» Quale informazione, se vera, rafforza di più l’argomento?
+= In una prova con gruppi estratti a sorte, chi ha ricevuto la colazione è migliorato di più
+- Chi fa colazione dorme anche un’ora in più a notte
+- Molte famiglie considerano importante la colazione
+- Chi ha voti alti di solito si sveglia prima
+- La mensa della scuola offre anche il pranzo
+! Con i gruppi estratti a sorte, sonno e abitudini di casa si distribuiscono in modo simile, quindi la differenza dipende più probabilmente dalla colazione. Il sonno in più, invece, è una spiegazione alternativa e indebolisce l’argomento.
+~
+? “In our school, students who eat breakfast get higher marks. So breakfast helps you study.” Which fact, if true, most strengthens the argument?
+= In a trial with groups chosen at random, those given breakfast improved more
+- Students who eat breakfast also sleep one hour more a night
+- Many families think breakfast is important
+- Students with high marks usually wake up earlier
+- The school canteen also serves lunch
+! With random groups, sleep and home habits are spread in a similar way, so the difference is more likely to come from breakfast. Extra sleep, on the other hand, is an alternative explanation and weakens the argument.
+
+? «La biblioteca resterà aperta anche la sera, quindi la useranno più persone che lavorano di giorno.» Quale ipotesi è data per scontata?
+= Per una parte di queste persone l’ostacolo era l’orario
+- Chi lavora di giorno legge più degli altri
+- La biblioteca non ha posto per altre persone
+- Di sera la biblioteca avrà più libri
+- Nessuna persona che lavora usa oggi la biblioteca
+! Se l’ostacolo fosse un altro, come la distanza, aprire la sera non cambierebbe nulla. L’ultima frase è troppo forte: l’argomento funziona anche se qualcuno la usa già.
+~
+? “The library will also open in the evening, so more people who work during the day will use it.” Which assumption is taken for granted?
+= For some of these people the obstacle was the opening hours
+- People who work during the day read more than others
+- The library has no room for more people
+- The library will have more books in the evening
+- No working person uses the library today
+! If the obstacle were something else, such as distance, opening in the evening would change nothing. The last sentence is too strong: the argument works even if some of them already use the library.
+
+? Una sola di queste frasi è vera: «Oggi è sabato o domenica», «Oggi non è venerdì», «Oggi non è domenica». Che giorno è?
+= Venerdì
+- Lunedì
+- Mercoledì
+- Sabato
+- Domenica
+! Di venerdì è vera solo la terza frase. Di sabato sono vere tutte e tre, di domenica le prime due, in ogni altro giorno la seconda e la terza.
+~
+? Only one of these sentences is true: “Today is Saturday or Sunday”, “Today is not Friday”, “Today is not Sunday”. What day is it?
+= Friday
+- Monday
+- Wednesday
+- Saturday
+- Sunday
+! On Friday only the third sentence is true. On Saturday all three are true, on Sunday the first two, and on any other day the second and the third.
+
+? Cinque auto occupano i posti da 1 a 5, da sinistra a destra. La verde è al posto 3. La rossa è subito a destra della blu. La bianca è a sinistra della verde. La gialla non è a un’estremità. Quale auto è al posto 2?
+= La gialla
+- La rossa
+- La blu
+- La bianca
+- La verde
+! Blu e rossa occupano due posti vicini: 1 e 2, oppure 4 e 5. Se fossero 1 e 2, la bianca non potrebbe stare a sinistra della verde. Quindi sono 4 e 5, la gialla evita l’estremità e va al 2, la bianca all’1.
+~
+? Five cars are parked in spaces 1 to 5, from left to right. The green car is in space 3. The red car is immediately to the right of the blue one. The white car is to the left of the green one. The yellow car is not at either end. Which car is in space 2?
+= The yellow one
+- The red one
+- The blue one
+- The white one
+- The green one
+! Blue and red take two neighbouring spaces: 1 and 2, or 4 and 5. If they were in 1 and 2, the white car could not be to the left of the green one. So they are in 4 and 5, the yellow car avoids the end and goes in 2, and the white one in 1.
+
+? Quale coppia di parole completa meglio la proporzione? Scrittrice : romanzo = X : Y
+= X = compositrice, Y = sinfonia
+- X = lettrice, Y = biblioteca
+- X = pennello, Y = quadro
+- X = attrice, Y = pubblico
+- X = orchestra, Y = teatro
+! La scrittrice crea il romanzo, come la compositrice crea la sinfonia. Il pennello serve a fare il quadro, ma è uno strumento e non chi lo crea.
+~
+? Which pair of words best completes the analogy? Novelist : novel = X : Y
+= X = composer, Y = symphony
+- X = reader, Y = library
+- X = paintbrush, Y = painting
+- X = actor, Y = audience
+- X = orchestra, Y = theatre
+! A novelist creates a novel, just as a composer creates a symphony. A paintbrush is used to make a painting, but it is a tool and not the person who creates it.

@@ -29,6 +29,10 @@ function parte(p, k, t) {
     <ul class="sezioni-test">${p.sezioni.map((x) => sezione(x, t)).join('')}</ul>`;
 }
 
+const ufficiali = ({ file, nota }) => `<h3>Prove pubblicate dall’ateneo</h3>
+    <ul class="prove-ufficiali">${file.map(([nome, url]) => `<li><a href="${esc(url)}" rel="noopener">${esc(nome)} (PDF)</a></li>`).join('')}</ul>
+    <p class="parte-dati">${esc(nota)}</p>`;
+
 function disegna() {
   const t = attuale();
   const chip = [`${quanteDi(t)} domande`, `${minutiDi(t)} minuti`];
@@ -38,7 +42,8 @@ function disegna() {
   scheda.innerHTML = `<ul class="etichette">${chip.map((c) => `<li>${c}</li>`).join('')}</ul>
     ${t.parti.map((p, k) => parte(p, k, t)).join('')}
     ${t.nota ? `<p class="parte-dati">${esc(t.nota)}</p>` : ''}
-    <p class="parte-dati">Struttura del bando ${esc(t.bando)}. Prima di iscriverti controlla sempre quello ufficiale.</p>`;
+    <p class="parte-dati">Struttura del bando ${esc(t.bando)}. Prima di iscriverti controlla sempre quello ufficiale.</p>
+    ${t.prove ? ufficiali(t.prove) : ''}`;
 }
 
 function cambiaAteneo(valore) {
