@@ -290,14 +290,20 @@
 .lettura summary:hover{background:var(--t2)}
 .lettura[open] summary{background:var(--testo);color:var(--fondo)}
 .lettura summary:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
-.lettura-pannello{box-sizing:border-box;position:absolute;z-index:30;top:calc(100% + 8px);right:clamp(12px,4vw,40px);width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:22px;background:var(--fondo);border:2px solid var(--testo);border-radius:26px;box-shadow:0 18px 40px rgb(0 0 0 / .22)}
+.lettura-pannello{box-sizing:border-box;position:absolute;z-index:30;top:calc(100% + 8px);right:clamp(12px,4vw,40px);width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:12px;background:var(--fondo);border:2px solid var(--testo);border-radius:26px;box-shadow:0 18px 40px rgb(0 0 0 / .22)}
 .testata:has(.lettura){position:relative}
-.lettura fieldset{border:0;margin:0;padding:0;min-width:0}
-.lettura fieldset+fieldset{margin-top:20px}
-.lettura legend{padding:0;margin-bottom:8px;font-weight:800;font-size:16px}
-.lettura .scelta-fila{gap:8px}
-.lettura p{margin:0;font-size:15px;line-height:1.5;color:var(--tenue)}
-.lettura .scelta-voce span{min-height:44px;padding:4px 16px;font-size:15px}
+/* una riga per voce: l'etichetta è un chip infilato sotto le scelte, come nella posizione */
+.lettura fieldset{display:flex;border:0;margin:0;padding:0;min-width:0}
+.lettura fieldset+fieldset{margin-top:8px}
+.lettura .etichetta{flex:none;box-sizing:border-box;display:flex;align-items:center;height:36px;padding:0 26px 0 13px;border-radius:999px;background:var(--t3);font-weight:800;font-size:14px;line-height:1.2}
+.lettura .scelta-fila{flex-wrap:nowrap;gap:0;margin-left:-16px;min-width:0;border-radius:999px;background:var(--t1);box-shadow:0 0 0 3px var(--fondo)}
+.lettura .scelta-voce span{min-height:36px;padding:0 13px;font-size:14px;line-height:1.2;white-space:nowrap}
+.lettura p{margin:0 0 0 -14px;padding:2px 0 2px 24px;font-size:14px;line-height:1.4;color:var(--tenue)}
+@media (max-width:359px){
+  .lettura-pannello{padding:10px}
+  .lettura .etichetta{padding:0 22px 0 10px;font-size:13px}
+  .lettura .scelta-voce span{padding:0 10px;font-size:13px}
+}
 .ascolta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 20px;padding:0 20px 0 17px;border:0;border-radius:999px;background:var(--t1);color:inherit;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .ascolta::before{content:"";flex:none;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .ascolta:hover{background:var(--testo);color:var(--fondo)}

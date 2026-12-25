@@ -7,12 +7,13 @@
   var radice = document.documentElement;
   var qui = document.currentScript ? document.currentScript.src : '';
   var voce = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  // [nome, etichetta, scelte]: etichette e scelte brevi, ogni voce sta su una riga
   var GRUPPI = [
-    ['testo', 'Grandezza', [['', 'Normale'], ['grande', 'Grande'], ['massimo', 'Molto grande']]],
-    ['spazi', 'Spazi tra lettere e righe', [['', 'Normali'], ['ampi', 'Ampi']]],
-    ['carattere', 'Carattere', [['', 'Del sito'], ['chiaro', 'Lettere più distinte']]],
-    ['ascolta', 'Ascolta le domande', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Sì, piano']]],
-    ['parole', 'Spiega le parole difficili', [['', 'No'], ['si', 'Sì']]],
+    ['testo', 'Testo', [['', 'Normale'], ['grande', 'Grande'], ['massimo', 'Massimo']]],
+    ['spazi', 'Spazi', [['', 'Normali'], ['ampi', 'Ampi']]],
+    ['carattere', 'Lettere', [['', 'Del sito'], ['chiaro', 'Più distinte']]],
+    ['ascolta', 'Ascolto', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Piano']]],
+    ['parole', 'Parole difficili', [['', 'No'], ['si', 'Spiega']]],
     ['moto', 'Animazioni', [['', 'Sì'], ['fermo', 'No']]]
   ];
 
@@ -204,10 +205,11 @@
     d.className = 'lettura';
     d.innerHTML = '<summary title="Aiuti alla lettura"><span aria-hidden="true">Aa</span><span class="solo-lettori">Aiuti alla lettura</span></summary>' +
       '<form class="lettura-pannello">' + GRUPPI.map(function (g) {
+        var etichetta = '<span class="etichetta"' + (g[0] === 'ascolta' && !voce ? '' : ' aria-hidden="true"') + '>' + g[1] + '</span>';
         if (g[0] === 'ascolta' && !voce) {
-          return '<fieldset><legend>' + g[1] + '</legend><p>Qui la voce non è disponibile. Apri questa pagina in un browser, per esempio Chrome o Safari.</p></fieldset>';
+          return '<fieldset>' + etichetta + '<p>Qui la voce non è disponibile. Apri questa pagina in un browser, per esempio Chrome o Safari.</p></fieldset>';
         }
-        return '<fieldset><legend>' + g[1] + '</legend><div class="scelta-fila">' + g[2].map(function (v) {
+        return '<fieldset aria-label="' + g[1] + '">' + etichetta + '<div class="scelta-fila">' + g[2].map(function (v) {
           return '<label class="scelta-voce"><input type="radio" name="' + g[0] + '" value="' + v[0] + '"' +
             ((scelte[g[0]] || '') === v[0] ? ' checked' : '') + '><span>' + v[1] + '</span></label>';
         }).join('') + '</div></fieldset>';
