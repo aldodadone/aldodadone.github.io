@@ -1,6 +1,6 @@
 # aldodadone.github.io
 
-Il sito personale di Aldo Dadone, formatore e grafico a Roma.
+Il sito personale di Aldo Dadone, formatore e progettista didattico a Roma.
 
 **Online:** [aldodadone.github.io](https://aldodadone.github.io/)
 
@@ -45,3 +45,13 @@ I caratteri Fraunces e Nunito sono distribuiti con licenza [SIL Open Font Licens
 Lo sfondo della pagina Muskoka è una rielaborazione grafica dei dati [Natural Earth](https://www.naturalearthdata.com/) (pubblico dominio): laghi, baia e fiumi addolciti, con curve concentriche attorno all'acqua.
 La stampa di esempio di Lake Muskoka nella pagina `muskoka/cottages/` usa la sagoma del lago e delle isole da OpenStreetMap: © OpenStreetMap contributors, licenza [ODbL](https://opendatacommons.org/licenses/odbl/).
 Caratteri della stampa di esempio: Great Vibes e DM Mono, entrambi con licenza SIL Open Font License 1.1.
+
+## Ritocchi da ripetere quando si aggiornano i corsi
+
+`asvanorsk/` e `italiano/` sono versioni già pronte: se si sostituiscono con una nuova `dist/`, vanno riportati a mano questi punti.
+- `italiano/sw.js`: le unità non stanno più nell'elenco iniziale. Si salvano quando si aprono o quando si scarica il loro audio (regola `pianopiano-unita` e righe in fondo al file).
+- `sito.css` e il collegamento `canonical` in `index.html`, in tutte e due le cartelle.
+
+## Carattere dei testi
+
+`fonts/inter-variabile.woff2` è Inter (SIL Open Font License 1.1) in un solo file, con i pesi da 400 a 800 e i soli segni usati nel sito. Se in una pagina serve un segno nuovo, va aggiunto al file.

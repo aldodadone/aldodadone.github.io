@@ -10,8 +10,8 @@
    ========================================================================== */
 'use strict';
 const VERSIONE = 'scrittura-6';
-/* caratteri che si scaricano solo se servono: altri alfabeti latini, «Più leggibile», spessori usati solo nel resto del sito */
-const SU_RICHIESTA = /latin-ext|atkinson|inter-latin-[68]00/;
+/* caratteri che si scaricano solo se servono: altri alfabeti latini e «Più leggibile» */
+const SU_RICHIESTA = /latin-ext|atkinson/;
 const TINTA = 'semargine-tinta'; /* il colore della palette scelta, lasciato da js/installa.js */
 const PAGINE = ['index.html', 'foglio.html', 'guida.html'];
 const ATTESA = 4000;

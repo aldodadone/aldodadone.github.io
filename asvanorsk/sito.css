@@ -20,8 +20,7 @@ input.t{border:var(--sito-bordo) solid var(--sito-linea);border-radius:var(--sit
 input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 
 /* lo stesso carattere del sito, per il solo pulsante e il suo menù */
-@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url(/fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url(/fonts/inter-variabile.woff2) format("woff2")}
 
 /* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
 .sito-angolo{
@@ -112,3 +111,6 @@ input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 .lay{transform:none!important}
 .aur,.aur.b,.glint,.sven.idle,.rain,.tl .run{animation:none!important}
 .top .guide,.top .brand,.ib{border-radius:999px!important}
+
+/* numeri delle unità: contrasto sufficiente anche con il tema scuro */
+.uc:not(.soon) .un{color:var(--fjord)}
