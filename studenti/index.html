@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="../css/studenti.css?v=202612251215">
+<link rel="stylesheet" href="../css/studenti.css?v=202612251230">
 <link rel="canonical" href="https://aldodadone.github.io/studenti/">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
@@ -71,8 +71,10 @@
     <h1 id="t-tit">Esercizi</h1>
     <p class="lead">Rispondi, leggi perché, vai avanti. Il progresso resta su questo dispositivo, senza account e senza tracciamenti.</p>
     <form class="componi frase" id="componi" aria-label="Scegli che cosa fare" hidden>
-      <p>Voglio fare <span class="campo"><select name="quante" aria-label="Quante domande"></select></span>
-        di <span class="campo"><select name="materia" aria-label="Materia"></select></span><span data-legame=" su " data-prova=", la "> su </span><span class="campo"><select name="argomento" aria-label="Argomento o prova"></select></span></p>
+      <p>Voglio fare <span class="campo"><select name="cosa" aria-label="Che cosa fare"></select></span>
+        di <span class="campo"><select name="materia" aria-label="Materia"></select></span><span data-argomento> su <span class="campo"><select name="argomento" aria-label="Argomento"></select></span></span>
+        con <span class="insieme"><input name="quante" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="10" aria-label="Quante domande" aria-describedby="quante-nota"> domande</span></p>
+      <p class="quante-nota" id="quante-nota" role="status"></p>
       <button type="submit" class="btn btn-pieno">Inizia</button>
     </form>
   </section>
@@ -131,7 +133,7 @@
     <a class="riprendi" href="simulazione/index.html">
       <span>
         <b>Simulazione del semestre filtro</b>
-        <span>Biologia, chimica e fisica · 31 domande in 50 minuti, con timer, correzione e voto in trentesimi.</span>
+        <span>Biologia, chimica e fisica · scegli quante domande, con timer, correzione e voto in trentesimi.</span>
       </span>
       <span class="vai">Apri la simulazione</span>
     </a>
@@ -155,10 +157,10 @@
     <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
   </div>
 </footer>
-<script type="module" src="js/posizione.js?v=202612251215"></script>
-<script type="module" src="js/hub.js?v=202612251215"></script>
-<script src="../js/menu.js?v=202612251215" defer></script>
-<script src="../js/tema.js?v=202612251215" defer></script>
-<script src="../js/proponi.js?v=202612251215" defer></script>
+<script type="module" src="js/posizione.js?v=202612251230"></script>
+<script type="module" src="js/hub.js?v=202612251230"></script>
+<script src="../js/menu.js?v=202612251230" defer></script>
+<script src="../js/tema.js?v=202612251230" defer></script>
+<script src="../js/proponi.js?v=202612251230" defer></script>
 </body>
 </html>

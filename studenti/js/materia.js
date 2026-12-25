@@ -1,6 +1,6 @@
 // Pagina della materia: riempie progresso e stati, filtra per livello.
 // Legge solo l'indice: i dati completi si caricano nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612251215';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612251230';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 

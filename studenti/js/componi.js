@@ -1,17 +1,13 @@
-// Scelta rapida: che cosa fare, di quale materia e su quale argomento, con tre
-// tendine e un pulsante. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612251215';
+// Scelta rapida: che cosa fare, di quale materia, su quale argomento e con
+// quante domande. Ricorda l'ultima scelta su questo dispositivo.
+import { esc } from './comune.js?v=202612251230';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612251230';
 
-const CHIAVE = 'aldodadone.scelta.v1';
-const QUANTE = [
-  ['10', '10 domande'],
-  ['20', '20 domande'],
-  ['30', '30 domande'],
-  ['tutte', 'tutte le domande'],
+const CHIAVE = 'aldodadone.scelta.v2';
+const COSA = [
+  ['allenamento', 'un allenamento'],
   ['prova', 'una prova d’esame']
 ];
-// materie della prova d'esame: due prove ciascuna
-const PROVE = ['biologia', 'chimica', 'fisica'];
 
 function riempi(campo, voci, valore) {
   campo.innerHTML = voci.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
@@ -19,58 +15,90 @@ function riempi(campo, voci, valore) {
 }
 
 export function componi(form, materie) {
-  const { quante, materia, argomento } = form.elements;
-  const legame = form.querySelector('[data-legame]');
+  const { cosa, materia, argomento, quante } = form.elements;
+  const parteArgomento = form.querySelector('[data-argomento]');
+  const nota = form.querySelector('#quante-nota');
   let ricordo = {};
   try {
     ricordo = JSON.parse(localStorage.getItem(CHIAVE)) || {};
   } catch (e) {
     /* nessun ricordo: si parte dai valori iniziali */
   }
+  // allenamento e prova hanno ciascuno il proprio numero
+  const numeri = { allenamento: '10', prova: String(DOMANDE_ESAME), ...ricordo.numeri };
+
+  const massimo = () => {
+    if (cosa.value === 'prova') return PROVE[materia.value].totale;
+    const { argomenti } = materie.find((m) => m.id === materia.value);
+    const somma = (voci) => voci.reduce((n, a) => n + a.n, 0);
+    if (argomento.value === 'tutti') return somma(argomenti);
+    // «ciò che so meno» pesca da tre argomenti
+    if (argomento.value === 'deboli') return somma([...argomenti].sort((a, b) => a.n - b.n).slice(0, 3));
+    return argomenti.find((a) => a.id === argomento.value).n;
+  };
+
+  const scriviNota = () => {
+    const tetto = massimo();
+    const n = leggiQuante(quante.value, tetto);
+    quante.removeAttribute('aria-invalid');
+    nota.classList.remove('errore');
+    nota.textContent = `Puoi scegliere da 1 a ${tetto} domande.${
+      cosa.value === 'prova' ? ` ${n ? `Avrai ${minutiPer(n)} ${minutiPer(n) === 1 ? 'minuto' : 'minuti'}: a` : 'A'}ll’esame sono ${DOMANDE_ESAME} in ${minutiPer(DOMANDE_ESAME)}.` : ''
+    }`;
+  };
 
   const aggiornaArgomenti = (valore) => {
-    const prova = quante.value === 'prova';
-    if (legame) legame.textContent = prova ? legame.dataset.prova : legame.dataset.legame;
-    if (prova) {
-      riempi(argomento, [['1', 'prima'], ['2', 'seconda']], valore);
-      return;
-    }
+    parteArgomento.hidden = cosa.value === 'prova';
     const m = materie.find((x) => x.id === materia.value);
     riempi(argomento, [['tutti', 'tutti gli argomenti'], ['deboli', 'ciò che so meno'], ...m.argomenti.map((a) => [a.id, a.nome])], valore);
+    scriviNota();
   };
   const aggiornaMaterie = (valore) => {
-    const voci = materie.filter((m) => quante.value !== 'prova' || PROVE.includes(m.id)).map((m) => [m.id, m.nome]);
-    riempi(materia, voci, valore);
+    riempi(materia, materie.filter((m) => cosa.value !== 'prova' || PROVE[m.id]).map((m) => [m.id, m.nome]), valore);
   };
 
-  riempi(quante, QUANTE, ricordo.quante);
+  riempi(cosa, COSA, ricordo.cosa);
+  quante.value = numeri[cosa.value];
   aggiornaMaterie(ricordo.materia);
   aggiornaArgomenti(ricordo.argomento);
-  quante.addEventListener('change', () => {
-    const prima = argomento.value;
+
+  cosa.addEventListener('change', () => {
+    quante.value = numeri[cosa.value];
     aggiornaMaterie(materia.value);
-    aggiornaArgomenti(prima);
-  });
-  materia.addEventListener('change', () => {
-    // le voci che valgono per ogni materia restano scelte
     aggiornaArgomenti(argomento.value);
+  });
+  // le voci che valgono per ogni materia restano scelte
+  materia.addEventListener('change', () => aggiornaArgomenti(argomento.value));
+  argomento.addEventListener('change', scriviNota);
+  quante.addEventListener('focus', () => quante.select());
+  quante.addEventListener('input', () => {
+    numeri[cosa.value] = quante.value;
+    scriviNota();
   });
 
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
+    const n = leggiQuante(quante.value, massimo());
+    if (!n) {
+      quante.setAttribute('aria-invalid', 'true');
+      nota.classList.add('errore');
+      nota.textContent = `Scrivi un numero da 1 a ${massimo()}.`;
+      quante.focus();
+      return;
+    }
     try {
-      localStorage.setItem(CHIAVE, JSON.stringify({ quante: quante.value, materia: materia.value, argomento: argomento.value }));
+      localStorage.setItem(CHIAVE, JSON.stringify({ cosa: cosa.value, materia: materia.value, argomento: argomento.value, numeri }));
     } catch (e) {
       /* navigazione privata: la scelta vale solo adesso */
     }
-    if (quante.value === 'prova') {
-      window.location.href = `simulazione/prova.html?m=${materia.value}${argomento.value === '2' ? '-2' : ''}`;
+    if (cosa.value === 'prova') {
+      window.location.href = `simulazione/prova.html?m=${materia.value}&n=${n}`;
       return;
     }
     const cartella = materie.find((m) => m.id === materia.value).cartella;
     const interi = { tutti: 'tutti=1', deboli: 'tutti=1&deboli=1' };
     const dove = interi[argomento.value] ?? `a=${encodeURIComponent(argomento.value)}`;
-    window.location.href = `${cartella}/allenamento.html?${dove}&n=${quante.value}`;
+    window.location.href = `${cartella}/allenamento.html?${dove}&n=${n}`;
   });
   form.hidden = false;
 }

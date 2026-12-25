@@ -14,9 +14,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icona.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../css/style.css?v=202612251215">
-<link rel="stylesheet" href="../../css/studenti.css?v=202612251215">
-<link rel="stylesheet" href="../../css/simulazione.css?v=202612251215">
+<link rel="stylesheet" href="../../css/style.css?v=202612251230">
+<link rel="stylesheet" href="../../css/studenti.css?v=202612251230">
+<link rel="stylesheet" href="../../css/simulazione.css?v=202612251230">
 <link rel="canonical" href="https://aldodadone.github.io/studenti/simulazione/">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
@@ -70,10 +70,8 @@
   <section class="wrap s-pagina" aria-labelledby="t-prova">
     <p class="occhiello">Semestre filtro 2026/27</p>
     <h1 id="t-prova">Prova finale</h1>
-    <p class="lead">Due prove per ogni materia. Trentuno domande in cinquanta minuti, come alla prova vera: ventuno a risposta multipla con cinque opzioni e dieci completamenti da scrivere. Alla fine la correzione, le spiegazioni e il voto in trentesimi.</p>
+    <p class="lead">Trentuno domande in cinquanta minuti, come alla prova vera: ventuno a risposta multipla con cinque opzioni e dieci completamenti da scrivere. Oppure quante ne vuoi, con il tempo in proporzione. Ogni volta cambiano, e quelle che non hai mai visto arrivano per prime. Alla fine la correzione, le spiegazioni e il voto in trentesimi.</p>
     <ul class="etichette">
-      <li>21 risposte multiple</li>
-      <li>10 completamenti</li>
       <li>+1 corretta</li>
       <li>0 omessa</li>
       <li>−0,1 errata</li>
@@ -84,59 +82,33 @@
   </section>
 
   <section class="wrap" aria-labelledby="t-materie">
-    <h2 class="titolo-sezione" id="t-materie">Prima prova</h2>
+    <h2 class="titolo-sezione" id="t-materie">Scegli la materia</h2>
+    <form class="componi frase" id="quante-prova" aria-label="Quante domande" hidden>
+      <p>Voglio una prova con <span class="insieme"><input name="quante" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="31" aria-label="Quante domande" aria-describedby="quante-nota"> domande</span></p>
+      <p class="quante-nota" id="quante-nota" role="status"></p>
+    </form>
     <ul class="materie">
       <li>
-        <a class="materia cat-sci" href="prova.html?m=biologia">
+        <a class="materia cat-sci" data-prova="biologia" href="prova.html?m=biologia">
           <span class="sigla" aria-hidden="true">B</span>
           <h3>Biologia</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
+          <span class="conta">31 domande</span>
           <span class="vai">Inizia la prova</span>
         </a>
       </li>
       <li>
-        <a class="materia cat-sci" href="prova.html?m=chimica">
+        <a class="materia cat-sci" data-prova="chimica" href="prova.html?m=chimica">
           <span class="sigla" aria-hidden="true">C</span>
           <h3>Chimica e propedeutica biochimica</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
+          <span class="conta">31 domande</span>
           <span class="vai">Inizia la prova</span>
         </a>
       </li>
       <li>
-        <a class="materia cat-sci" href="prova.html?m=fisica">
+        <a class="materia cat-sci" data-prova="fisica" href="prova.html?m=fisica">
           <span class="sigla" aria-hidden="true">F</span>
           <h3>Fisica</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
-          <span class="vai">Inizia la prova</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="wrap" aria-labelledby="t-seconda">
-    <h2 class="titolo-sezione" id="t-seconda">Seconda prova</h2>
-    <ul class="materie">
-      <li>
-        <a class="materia cat-sci" href="prova.html?m=biologia-2">
-          <span class="sigla" aria-hidden="true">B</span>
-          <h3>Biologia</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
-          <span class="vai">Inizia la prova</span>
-        </a>
-      </li>
-      <li>
-        <a class="materia cat-sci" href="prova.html?m=chimica-2">
-          <span class="sigla" aria-hidden="true">C</span>
-          <h3>Chimica e propedeutica biochimica</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
-          <span class="vai">Inizia la prova</span>
-        </a>
-      </li>
-      <li>
-        <a class="materia cat-sci" href="prova.html?m=fisica-2">
-          <span class="sigla" aria-hidden="true">F</span>
-          <h3>Fisica</h3>
-          <span class="conta">31 domande · 7 unità didattiche</span>
+          <span class="conta">31 domande</span>
           <span class="vai">Inizia la prova</span>
         </a>
       </li>
@@ -150,8 +122,9 @@
     <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
   </div>
 </footer>
-<script type="module" src="../js/posizione.js?v=202612251215"></script>
-<script src="../../js/menu.js?v=202612251215" defer></script>
-<script src="../../js/tema.js?v=202612251215" defer></script>
+<script type="module" src="js/scelta.js?v=202612251230"></script>
+<script type="module" src="../js/posizione.js?v=202612251230"></script>
+<script src="../../js/menu.js?v=202612251230" defer></script>
+<script src="../../js/tema.js?v=202612251230" defer></script>
 </body>
 </html>

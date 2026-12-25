@@ -50,6 +50,14 @@
 .frase p{margin:0;font-family:var(--titoli);font-weight:500;font-size:clamp(24px,3.4vw,36px);line-height:1.75}
 .frase .campo{display:inline-block;max-width:100%;line-height:1.3}
 .frase select{font-family:var(--titoli);font-weight:600}
+.frase input{box-sizing:border-box;width:3.4em;font:inherit;font-family:var(--titoli);font-weight:600;line-height:1.3;text-align:center;color:inherit;background:var(--t2);border:0;border-radius:999px;padding:.28em .4em}
+.frase input:hover{background:var(--t1)}
+.frase input:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
+.frase input[aria-invalid]{outline:3px solid var(--terracotta);outline-offset:3px}
+.frase .insieme{white-space:nowrap}
+.frase .quante-nota{margin-top:14px;font-family:"Inter",sans-serif;font-size:16px;font-weight:600;line-height:1.5;color:var(--tenue)}
+.frase .quante-nota.errore{color:var(--testo);font-weight:800}
+.componi+.materie{margin-top:34px}
 @media (max-width:600px){.componi .btn{width:100%}}
 
 [hidden]{display:none!important}

@@ -1,9 +1,10 @@
-// Prova finale del semestre filtro: 31 domande in 50 minuti, +1 / 0 / −0,1.
+// Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
+// quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612251215';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612251230';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251230';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
-const MINUTI = 50;
 const SOGLIA = 18;
 const PENALITA = 0.1;
 const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +18,9 @@ const sessioneBox = document.getElementById('sessione');
 const briciolaMateria = document.getElementById('briciola-materia');
 
 let prova = null;
+let gruppo = []; // tutte le domande della materia, fra cui pescare
+let quante = DOMANDE_ESAME;
+let durataMs = 0;
 let indice = 0;
 let risposte = new Map();
 let segnate = new Set();
@@ -31,6 +35,7 @@ let ripresa = false;
 // La prova in corso resta sul dispositivo: se la pagina si ricarica si riparte
 // da dove si era, con il timer che intanto non si è fermato.
 const CHIAVE = 'aldodadone.prova.v1';
+const CHIAVE_VISTE = 'aldodadone.prova.viste.v1';
 const UN_GIORNO = 24 * 60 * 60 * 1000;
 
 function salvaProva() {
@@ -53,23 +58,75 @@ function dimenticaProva() {
   }
 }
 
-// Ogni prova nuova propone le domande in un ordine diverso.
-function mescolaDomande() {
-  const d = prova.domande;
+function mescola(voci) {
+  const d = [...voci];
   for (let k = d.length - 1; k > 0; k--) {
     const j = Math.floor(Math.random() * (k + 1));
     [d[k], d[j]] = [d[j], d[k]];
   }
+  return d;
+}
+
+function leggiViste() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(`${CHIAVE_VISTE}.${prova.id}`)) || []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function segnaViste() {
+  const viste = leggiViste();
+  prova.domande.forEach((d) => viste.add(d.id));
+  // finito il giro si ricomincia da capo
+  const tutte = gruppo.every((d) => viste.has(d.id));
+  try {
+    localStorage.setItem(`${CHIAVE_VISTE}.${prova.id}`, JSON.stringify(tutte ? [] : [...viste]));
+  } catch (e) {
+    /* navigazione privata: la scelta resta casuale */
+  }
+}
+
+// Pesca le domande rispettando il peso che unità e tipo hanno all'esame. I posti
+// di un campione regolare cadono nelle caselle in proporzione: con 31 domande si
+// ottiene la divisione esatta, con meno il resto va a caso.
+function pescaDomande() {
+  const viste = leggiViste();
+  const caselle = new Map();
+  for (const d of mescola(gruppo)) {
+    const chiave = `${d.unita}.${d.tipo}`;
+    if (!caselle.has(chiave)) caselle.set(chiave, []);
+    caselle.get(chiave).push(d);
+  }
+  const prese = [];
+  const avanzi = [];
+  const passo = gruppo.length / quante;
+  let segno = Math.random() * passo;
+  let fine = 0;
+  for (const casella of mescola([...caselle.values()])) {
+    casella.sort((a, b) => viste.has(a.id) - viste.has(b.id));
+    fine += casella.length;
+    let n = 0;
+    while (segno < fine && prese.length + n < quante) {
+      n += 1;
+      segno += passo;
+    }
+    prese.push(...casella.slice(0, n));
+    avanzi.push(...casella.slice(n));
+  }
+  prova.domande = mescola([...prese, ...avanzi.slice(0, quante - prese.length)]);
+  segnaViste();
 }
 
 function riprendiProva() {
   try {
     const s = JSON.parse(localStorage.getItem(`${CHIAVE}.${prova.id}`) || 'null');
     if (!s || !(s.scadenza > 0) || Date.now() - s.scadenza > UN_GIORNO) return false;
-    if (s.scadenza - Date.now() > MINUTI * 60 * 1000) return false;
-    const note = new Set(prova.domande.map((d) => d.id));
-    if (s.ordine?.length !== note.size || !s.ordine.every((id) => note.has(id))) return false;
-    prova.domande.sort((a, b) => s.ordine.indexOf(a.id) - s.ordine.indexOf(b.id));
+    if (s.scadenza - Date.now() > durataMs) return false;
+    const perId = new Map(gruppo.map((d) => [d.id, d]));
+    if (s.ordine?.length !== quante || !s.ordine.every((id) => perId.has(id))) return false;
+    prova.domande = s.ordine.map((id) => perId.get(id));
+    const note = new Set(s.ordine);
     risposte = new Map(s.risposte.filter(([id]) => note.has(id)));
     segnate = new Set(s.segnate.filter((id) => note.has(id)));
     indice = Math.min(Math.max(Number(s.indice) || 0, 0), prova.domande.length - 1);
@@ -171,7 +228,7 @@ function areaRisposta(domanda) {
     <input name="risposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
       value="${esc(data)}" placeholder="Scrivi la risposta" aria-labelledby="domanda">
   </div>
-  <p class="risposta-aiuto">${prova.prova ? 'Scrivi una sola parola, oppure solo il numero, in cifre o in lettere, senza unità di misura. ' : ''}Maiuscole e minuscole non contano; per i decimali puoi usare la virgola o il punto.</p>`;
+  <p class="risposta-aiuto">Scrivi una sola parola, oppure solo il numero, in cifre o in lettere, senza unità di misura. Maiuscole e minuscole non contano; per i decimali puoi usare la virgola o il punto.</p>`;
 }
 
 function disegnaSessione() {
@@ -337,7 +394,7 @@ function disegnaEsito(esito, durata, automatica) {
     <h3>Accuratezza per unità</h3>
     <ul class="prova-unita">${unita(esito)}</ul>
     <div class="azioni-esercizio">
-      <button type="button" class="btn btn-pieno" id="riprova">Riprova</button>
+      <button type="button" class="btn btn-pieno" id="riprova">Un’altra prova</button>
       <a class="btn btn-vuoto" href="index.html">Cambia materia</a>
       <a class="btn btn-vuoto" href="../index.html">Tutte le materie</a>
     </div>
@@ -374,7 +431,7 @@ function concludi(automatica) {
   dimenticaProva();
   confermaAperta = false;
   window.clearInterval(intervallo);
-  const durata = Math.min(Date.now() - avvio, MINUTI * 60 * 1000);
+  const durata = Math.min(Date.now() - avvio, durataMs);
   barra.hidden = true;
   disegnaEsito(calcola(), durata, automatica);
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -383,14 +440,14 @@ function concludi(automatica) {
 function aggiornaTimer() {
   const resta = scadenza - Date.now();
   timerBox.textContent = orologio(resta);
-  timerBox.classList.toggle('urgente', resta <= 5 * 60 * 1000);
+  timerBox.classList.toggle('urgente', resta <= Math.min(5 * 60 * 1000, durataMs / 5));
   if (resta <= 0) concludi(true);
 }
 
 function avviaTimer(continua = false) {
   if (!continua) {
     avvio = Date.now();
-    scadenza = avvio + MINUTI * 60 * 1000;
+    scadenza = avvio + durataMs;
   }
   window.clearInterval(intervallo);
   intervallo = window.setInterval(aggiornaTimer, 500);
@@ -398,7 +455,7 @@ function avviaTimer(continua = false) {
 }
 
 function ricomincia() {
-  mescolaDomande();
+  pescaDomande();
   risposte = new Map();
   segnate = new Set();
   indice = 0;
@@ -435,11 +492,21 @@ document.addEventListener('keydown', (ev) => {
 (async () => {
   let dati;
   try {
-    const id = new URLSearchParams(window.location.search).get('m');
-    if (!/^[a-z]+(-\d)?$/.test(id || '')) throw new Error('materia non indicata');
-    const risposta = await fetch(`../dati/simulazione/${id}.json`);
-    if (!risposta.ok) throw new Error('dati non disponibili');
-    dati = await risposta.json();
+    const parametri = new URLSearchParams(window.location.search);
+    // i vecchi indirizzi avevano un numero in coda: biologia-2
+    const id = (parametri.get('m') || '').replace(/-\d$/, '');
+    if (!Object.hasOwn(PROVE, id)) throw new Error('materia non indicata');
+    const parti = await Promise.all(
+      PROVE[id].file.map(async (nome) => {
+        const risposta = await fetch(`../dati/simulazione/${nome}.json`);
+        if (!risposta.ok) throw new Error('dati non disponibili');
+        return risposta.json();
+      }),
+    );
+    gruppo = parti.flatMap((p) => p.domande);
+    dati = { ...parti[0], domande: [] };
+    quante = leggiQuante(parametri.get('n'), gruppo.length) || DOMANDE_ESAME;
+    durataMs = minutiPer(quante) * 60 * 1000;
   } catch (e) {
     palco.innerHTML = `<div class="riepilogo">
       <h2>La prova non si carica</h2>
@@ -459,10 +526,10 @@ document.addEventListener('keydown', (ev) => {
     return;
   }
 
-  document.title = `Prova di ${prova.nome}${prova.prova ? ` ${prova.prova}` : ''} · Aldo Dadone`;
+  document.title = `Prova di ${prova.nome} · Aldo Dadone`;
   barra.hidden = false;
   ripresa = riprendiProva();
-  if (!ripresa) mescolaDomande();
+  if (!ripresa) pescaDomande();
   avviaTimer(ripresa);
   // se nel frattempo il tempo è scaduto, avviaTimer ha già consegnato
   if (!finita) mostraDomanda();
