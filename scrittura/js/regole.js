@@ -31,7 +31,7 @@
     eta: 'Età e condizioni di vita'
   };
 
-  var MASCHILE = 'Il maschile plurale viene usato per tutte le persone, ma spesso fa pensare solo agli uomini. Se parli di un gruppo misto, puoi nominare tutti o scegliere una forma che non indichi il genere.';
+  var MASCHILE = 'Il maschile plurale viene usato per tutte le persone, ma spesso fa pensare solo agli uomini. Se parli di un gruppo misto, puoi nominare più generi o scegliere una forma che non indichi il genere.';
   var PERSONA = 'Qui una caratteristica prende il posto della persona. Aggiungere «persone» rimette al centro chi sono, non un’etichetta.';
 
   var PERSONE = [
