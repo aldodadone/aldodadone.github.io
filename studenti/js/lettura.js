@@ -13,7 +13,7 @@
     ['carattere', 'Carattere', [['', 'Del sito'], ['chiaro', 'Lettere più distinte']]],
     ['ascolta', 'Ascolta le domande', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Sì, piano']]],
     ['parole', 'Spiega le parole difficili', [['', 'No'], ['si', 'Sì']]]
-  ].filter(function (g) { return g[0] !== 'ascolta' || voce; });
+  ];
 
   var scelte = {};
   try {
@@ -29,6 +29,8 @@
       else delete radice.dataset[nome];
     });
   }
+  // i browser dentro altre app spesso non hanno la voce
+  if (!voce) delete scelte.ascolta;
   applica();
 
   // --- ascolto ---
@@ -174,6 +176,9 @@
     d.className = 'lettura';
     d.innerHTML = '<summary title="Aiuti alla lettura"><span aria-hidden="true">Aa</span><span class="solo-lettori">Aiuti alla lettura</span></summary>' +
       '<form class="lettura-pannello">' + GRUPPI.map(function (g) {
+        if (g[0] === 'ascolta' && !voce) {
+          return '<fieldset><legend>' + g[1] + '</legend><p>Qui la voce non è disponibile. Apri questa pagina in un browser, per esempio Chrome o Safari.</p></fieldset>';
+        }
         return '<fieldset><legend>' + g[1] + '</legend><div class="scelta-fila">' + g[2].map(function (v) {
           return '<label class="scelta-voce"><input type="radio" name="' + g[0] + '" value="' + v[0] + '"' +
             ((scelte[g[0]] || '') === v[0] ? ' checked' : '') + '><span>' + v[1] + '</span></label>';

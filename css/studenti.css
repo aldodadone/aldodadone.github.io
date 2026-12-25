@@ -295,6 +295,7 @@
 .lettura fieldset+fieldset{margin-top:20px}
 .lettura legend{padding:0;margin-bottom:8px;font-weight:800;font-size:16px}
 .lettura .scelta-fila{gap:8px}
+.lettura p{margin:0;font-size:15px;line-height:1.5;color:var(--tenue)}
 .lettura .scelta-voce span{min-height:44px;padding:4px 16px;font-size:15px}
 .ascolta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 20px;padding:0 20px 0 17px;border:0;border-radius:999px;background:var(--t1);color:inherit;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .ascolta::before{content:"";flex:none;width:11px;height:13px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
