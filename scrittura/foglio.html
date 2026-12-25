@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612263">
-<link rel="stylesheet" href="scrittura.css?v=202612263">
+<link rel="stylesheet" href="colori.css?v=202612264">
+<link rel="stylesheet" href="scrittura.css?v=202612264">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
@@ -181,7 +181,7 @@
         <div class="strumento-testa"><h2>Le tue fonti</h2></div>
         <div class="scorre">
           <p class="esito" id="fonti-esito" tabindex="-1"></p>
-          <button type="button" class="btn btn-pieno" id="nuova-fonte">Aggiungi una fonte</button>
+          <div class="due-pulsanti"><button type="button" class="pillola piena" id="cerca-fonte">Cerca una fonte</button><button type="button" class="pillola" id="nuova-fonte">Scrivila a mano</button></div>
           <button type="button" class="btn btn-vuoto" id="bibliografia" hidden></button>
           <ul class="segnalazioni" id="fonti"></ul>
           <p class="promemoria">Stile APA, settima edizione. Le fonti restano in questo browser e valgono per tutti i tuoi testi.</p>
@@ -274,9 +274,22 @@
   </div>
 </dialog>
 
+<dialog class="finestra finestra-fonte" id="finestra-cerca" aria-labelledby="t-cerca">
+  <form id="modulo-cerca" role="search" novalidate>
+    <div class="finestra-testa"><h2 id="t-cerca">Cerca una fonte</h2><button type="button" class="tondo-chiudi" id="chiudi-cerca" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <label class="campo">Titolo e cognome, oppure DOI o ISBN<input id="cerca-parole" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="rodari grammatica della fantasia"></label>
+    <button type="submit" class="btn btn-pieno" id="cerca-via">Cerca</button>
+  </form>
+  <p class="esito cerca-esito" id="cerca-esito" role="status"></p>
+  <ul class="segnalazioni" id="cerca-risultati"></ul>
+  <button type="button" class="btn btn-vuoto" id="cerca-mano" hidden>Scrivila a mano</button>
+  <p class="promemoria">Cerco gli articoli in Crossref e i libri in Open Library, due archivi gratuiti. Ricevono solo le parole che scrivi qui, mai il tuo testo.</p>
+</dialog>
+
 <dialog class="finestra finestra-fonte" id="finestra-fonte" aria-labelledby="t-fonte">
   <form id="modulo-fonte" novalidate>
-    <div class="finestra-testa"><h2 id="t-fonte">Nuova fonte</h2><button type="button" class="tondo-chiudi" id="chiudi-fonte" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="finestra-testa"><h2 id="t-fonte" tabindex="-1">Nuova fonte</h2><button type="button" class="tondo-chiudi" id="chiudi-fonte" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="fonte-trovata" hidden><p>Dai un’occhiata ai dati prima di salvare: negli archivi a volte manca qualcosa.</p><button type="button" class="pillola" id="torna-risultati">Torna ai risultati</button></div>
     <label class="campo">Che cos’è?<select id="fonte-tipo"></select></label>
     <fieldset class="persone" id="fonte-autori"></fieldset>
     <label class="campo campo-corto">Anno<input id="fonte-anno" autocomplete="off" inputmode="numeric" maxlength="20" placeholder="2024"></label>
@@ -289,18 +302,19 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612263" defer></script>
-<script src="js/inclusivo.js?v=202612263" defer></script>
-<script src="js/documento.js?v=202612263" defer></script>
-<script src="js/spazi.js?v=202612263" defer></script>
-<script src="js/archivio.js?v=202612263" defer></script>
-<script src="js/suoni.js?v=202612263" defer></script>
-<script src="js/fonti.js?v=202612263" defer></script>
-<script src="js/leggibilita.js?v=202612263" defer></script>
-<script src="js/app.js?v=202612263" defer></script>
-<script src="js/studio.js?v=202612263" defer></script>
-<script src="js/storie.js?v=202612263" defer></script>
-<script src="js/comandi.js?v=202612263" defer></script>
-<script src="js/installa.js?v=202612263" defer></script>
+<script src="js/regole.js?v=202612264" defer></script>
+<script src="js/inclusivo.js?v=202612264" defer></script>
+<script src="js/documento.js?v=202612264" defer></script>
+<script src="js/spazi.js?v=202612264" defer></script>
+<script src="js/archivio.js?v=202612264" defer></script>
+<script src="js/suoni.js?v=202612264" defer></script>
+<script src="js/fonti.js?v=202612264" defer></script>
+<script src="js/ricerca.js?v=202612264" defer></script>
+<script src="js/leggibilita.js?v=202612264" defer></script>
+<script src="js/app.js?v=202612264" defer></script>
+<script src="js/studio.js?v=202612264" defer></script>
+<script src="js/storie.js?v=202612264" defer></script>
+<script src="js/comandi.js?v=202612264" defer></script>
+<script src="js/installa.js?v=202612264" defer></script>
 </body>
 </html>

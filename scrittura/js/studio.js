@@ -100,10 +100,9 @@
   function mostraFonti() {
     var visti = citate(), ett = etichette(fonti), lettere = F.lettere(fonti), n = Object.keys(visti).length;
     $('fonti-esito').textContent = !fonti.length
-      ? 'Aggiungi libri, articoli o pagine web compilando pochi campi: alle regole di APA penso io.'
+      ? 'Cerca libri e articoli, o scrivi tu i dati: alle regole di APA penso io.'
       : 'Tocca una fonte per citarla nel punto in cui stai scrivendo.';
-    $('nuova-fonte').className = 'btn ' + (fonti.length ? 'btn-vuoto' : 'btn-pieno');
-    var b = $('bibliografia');
+      var b = $('bibliografia');
     b.hidden = !n;
     b.className = 'btn btn-pieno';
     b.textContent = trovaBibliografia() ? 'Aggiorna la bibliografia' : 'Crea la bibliografia';
@@ -350,10 +349,12 @@
     $('fonte-errore').textContent = '';
     vesti($('fonte-anteprima'), F.voce(bozza));
   }
-  function apriModulo(f) {
+  /* f: una fonte già salvata; trovata: i dati arrivati dalla ricerca, ancora da salvare */
+  function apriModulo(f, trovata) {
     inModifica = !!f;
-    bozza = f ? JSON.parse(JSON.stringify(f)) : { id: A.nuovoId(), tipo: 'libro' };
-    $('t-fonte').textContent = f ? 'Modifica la fonte' : 'Nuova fonte';
+    bozza = f ? JSON.parse(JSON.stringify(f)) : Object.assign({ tipo: 'libro' }, trovata && JSON.parse(JSON.stringify(trovata)), { id: A.nuovoId() });
+    $('t-fonte').textContent = f ? 'Modifica la fonte' : trovata ? 'Controlla e salva' : 'Nuova fonte';
+    $('fonte-trovata').hidden = !trovata;
     tipo.value = bozza.tipo;
     $('fonte-anno').value = bozza.anno || '';
     disegnaModulo();
@@ -363,6 +364,79 @@
   tipo.addEventListener('change', function () { bozza.tipo = tipo.value; disegnaModulo(); });
   $('fonte-anno').addEventListener('input', function (e) { bozza.anno = e.target.value; anteprima(); });
   $('nuova-fonte').addEventListener('click', function () { apriModulo(); });
+
+  /* ---------- ricerca ---------- */
+  var cercatore = $('finestra-cerca'), inCorso = null, daMano = null;
+  function giaMia(f) {
+    return fonti.some(function (x) {
+      return (f.link && (x.link || '').toLowerCase() === f.link.toLowerCase()) ||
+        (x.tipo === f.tipo && (x.anno || '') === (f.anno || '') && x.titolo.toLocaleLowerCase('it') === f.titolo.toLocaleLowerCase('it'));
+    });
+  }
+  function apriRicerca() {
+    cercatore.showModal();
+    cercatore.scrollTop = 0;
+    $('cerca-parole').select();
+  }
+  function scegli(f) {
+    cercatore.close();
+    apriModulo(null, f);
+    $('t-fonte').focus({ preventScroll: true });
+  }
+  function mostraTrovate(l) {
+    var ul = $('cerca-risultati');
+    ul.textContent = '';
+    l.forEach(function (f) {
+      var li = crea('li', 'segnalazione'), b = crea('button', 'segnalazione-apri'), testa = crea('span', 'segnalazione-tema', F.TIPI[f.tipo].nome);
+      b.type = 'button';
+      if (giaMia(f)) testa.appendChild(crea('span', 'citata', 'Già tra le tue'));
+      var chi = F.persone(f.autori).map(function (p) { return (p.nome + ' ' + p.cognome).trim(); });
+      if (chi.length > 3) chi = chi.slice(0, 2).concat('altre persone');
+      b.append(testa, crea('b', '', f.titolo), crea('span', 'trovata-dati', [chi.join(', '), f.anno || 'senza data', f.opera || f.editore].filter(Boolean).join(' · ')));
+      b.addEventListener('click', function () { scegli(f); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+  function dici(frase, mano) {
+    $('cerca-esito').textContent = frase;
+    daMano = mano || null;
+    $('cerca-mano').hidden = !mano;
+  }
+  function racconta(r) {
+    var n = r.fonti.length, muto = r.guasti.length ? ' ' + r.guasti[0] + ' non ha risposto: riprova tra poco per vedere anche il resto.' : '';
+    if (r.sbagliato) return dici('In questo ISBN c’è una cifra che non torna. Ricontrollalo.', {});
+    if (n) return dici((r.modo === 'parole' ? 'Tocca quella giusta.' : 'Trovata. Toccala per controllarla.') + muto, r.modo === 'parole' ? {} : null);
+    if (muto) return dici('Non ho trovato niente, ma' + muto, {});
+    if (r.modo === 'doi') return dici('Questo DOI non è nell’archivio. Puoi scrivere tu gli altri dati: il link lo metto io.', { tipo: 'articolo', link: 'https://doi.org/' + r.codice });
+    if (r.modo === 'isbn') return dici('Questo ISBN non è negli archivi: capita con i libri italiani. Prova con titolo e cognome, o scrivi tu i dati.', {});
+    dici('Non ho trovato niente. Prova con meno parole, per esempio il cognome e una parola del titolo. I libri italiani a volte mancano: in quel caso scrivi tu i dati.', {});
+  }
+  $('cerca-fonte').addEventListener('click', apriRicerca);
+  $('torna-risultati').addEventListener('click', function () { finestra.close(); apriRicerca(); });
+  $('chiudi-cerca').addEventListener('click', function () { cercatore.close(); });
+  $('cerca-mano').addEventListener('click', function () {
+    var dati = daMano;
+    cercatore.close();
+    apriModulo(null, dati.link ? dati : null);
+  });
+  $('modulo-cerca').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var testo = $('cerca-parole').value.trim();
+    if (inCorso) inCorso.abort();
+    mostraTrovate([]);
+    if (testo.length < 3) { inCorso = null; dici('Scrivi almeno una parola del titolo, un cognome o un codice.'); $('cerca-parole').focus(); return; }
+    if (navigator.onLine === false) { inCorso = null; dici('Per cercare serve internet. Senza rete puoi scrivere tu i dati.', {}); return; }
+    var mia = inCorso = new AbortController();
+    dici('Sto cercando…');
+    window.ScritturaRicerca.cerca(testo, mia).then(function (r) {
+      if (inCorso !== mia) return;
+      mostraTrovate(r.fonti);
+      racconta(r);
+    }, function () {
+      if (inCorso === mia) dici('Gli archivi non rispondono. Riprova tra poco, o scrivi tu i dati.', {});
+    });
+  });
   $('chiudi-fonte').addEventListener('click', function () { finestra.close(); });
 
   $('modulo-fonte').addEventListener('submit', function (e) {
