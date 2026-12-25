@@ -295,13 +295,12 @@ body{transition:background-color .35s ease,color .35s ease}
   .comandi-testo{top:env(safe-area-inset-top,0px)}
   .tavolo{padding-bottom:120px}
   .tutto{--lato:calc(16px + env(safe-area-inset-right,0px));display:block;transition:opacity .4s ease}
-  .tutto-apri{position:fixed;right:var(--lato);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;display:grid;place-items:center;width:62px;height:62px;padding:0;border:0;border-radius:24px;background:var(--pulsante);color:var(--pulsante-testo);box-shadow:0 8px 24px rgba(12,20,32,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-radius .2s ease}
+  .tutto-apri{position:fixed;right:var(--lato);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:12;display:grid;place-items:center;width:62px;height:62px;padding:0;border:0;border-radius:24px;background:var(--pulsante);color:var(--pulsante-testo);box-shadow:0 8px 24px rgba(12,20,32,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tutto-apri:focus-visible{border-radius:24px}
   .tutto-apri svg{grid-area:1/1;width:28px;height:28px;transition:opacity .2s ease,transform .2s ease}
   .tutto-apri svg:not(.chiudi){fill:currentColor}
   .tutto-apri .chiudi,.tutto-apri[aria-expanded="true"] svg:not(.chiudi){opacity:0;transform:rotate(-45deg) scale(.7)}
   .tutto-apri[aria-expanded="true"] .chiudi{opacity:1;transform:none}
-  .tutto-apri[aria-expanded="true"]{border-radius:50%}
   .tutto-conta{position:absolute;top:-6px;right:-4px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--testo);color:var(--foglio);font:700 14px/26px var(--testi);text-align:center;box-shadow:0 0 0 3px var(--fondo)}
   .tutto-apri[aria-expanded="true"] .tutto-conta,.concentra .tutto-conta{display:none}
   .tutto.suona .tutto-apri::after{content:"";position:absolute;left:-2px;top:-2px;width:14px;height:14px;border-radius:50%;background:var(--acqua);box-shadow:0 0 0 3px var(--fondo)}
@@ -363,7 +362,7 @@ body{transition:background-color .35s ease,color .35s ease}
 @media (prefers-reduced-motion:reduce){
   body,.carta,.comandi-testo,.pannello-lingua,.pannello-lingua.aperto,.barra,.segnalazione,.pillola,.colore .tondi,.interruttore input,.interruttore input::before,.pagina::before,.concentra .barra,.concentra .piede-testo{transition:none}
   .tendina-voci,.segnalazione-corpo,.finestra[open],.tutto-menu{animation:none}
-  .tutto,.tutto-apri,.tutto-apri svg{transition:none}
+  .tutto,.tutto-apri svg{transition:none}
 }
 @media print{
   .barra,.velo,.comandi-testo,.pannello-lingua,.piede-testo,.avviso,.salta,.tutto,#esempio,.pagina::before{display:none!important}
