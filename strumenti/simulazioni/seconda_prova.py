@@ -16,13 +16,13 @@ def S(unita, domanda, giusta, sbagliate, spiegazione):
             'sbagliate': sbagliate, 'spiegazione': spiegazione}
 
 
-def T(unita, domanda, risposte, spiegazione, valore=None, misura=None, tolleranza=0):
+def T(unita, domanda, risposte, spiegazione, valore=None, tolleranza=0):
+    # si risponde con una sola parola o con il solo numero, senza unità di misura
+    assert not any(' ' in r for r in risposte), domanda
     d = {'unita': unita, 'tipo': 'testo', 'domanda': domanda, 'risposte': risposte}
     if valore is not None:
         d['valore'] = valore
         d['tolleranza'] = tolleranza
-        if misura:
-            d['misura'] = misura
     d['spiegazione'] = spiegazione
     return d
 
@@ -44,7 +44,7 @@ BIOLOGIA = [
        'Trasforma l’eucromatina in eterocromatina', 'Blocca il legame dei fattori di trascrizione'],
       'L’acetilazione neutralizza la carica positiva delle lisine: gli istoni trattengono meno il DNA e la cromatina si apre.'),
     T(2, 'Nelle cellule somatiche con due cromosomi X, il cromosoma X inattivato appare come una massa di cromatina condensata detta corpo di ______.',
-      ['barr', 'corpo di barr'], 'Il corpo di Barr è un cromosoma X condensato e in gran parte silenziato: così il dosaggio dei geni si compensa.'),
+      ['Barr'], 'Il corpo di Barr è un cromosoma X condensato e in gran parte silenziato: così il dosaggio dei geni si compensa.'),
     S(3, 'Il filamento stampo di un gene contiene la sequenza 3’-TACGGA-5’. Quale mRNA ne deriva?',
       '5’-AUGCCU-3’', ['5’-UACGGA-3’', '5’-ATGCCT-3’', '3’-AUGCCU-5’', '5’-UCCGUA-3’'],
       'L’mRNA è complementare e antiparallelo allo stampo, con U al posto di T: 3’-TACGGA-5’ dà 5’-AUGCCU-3’.'),
@@ -74,7 +74,7 @@ BIOLOGIA = [
       'A oppure B', ['Solo AB', 'AB oppure 0', 'A, B, AB oppure 0', 'Solo 0'],
       'Il genitore AB trasmette l’allele A oppure B, l’altro sempre 0: i genotipi possibili sono A0 e B0.'),
     T(4, 'Nell’incrocio AaBb × AaBb, con geni su cromosomi diversi, la probabilità di un figlio aabb è ______ (scrivila come frazione).',
-      ['1/16'], 'I due geni si distribuiscono in modo indipendente: 1/4 (aa) × 1/4 (bb) = 1/16.', 0.0625, None, 0.0005),
+      ['1/16'], 'I due geni si distribuiscono in modo indipendente: 1/4 (aa) × 1/4 (bb) = 1/16.', 0.0625, 0.0005),
     S(5, 'Dove comincia la N-glicosilazione delle proteine destinate alla secrezione?',
       'Nel reticolo endoplasmatico ruvido',
       ['Nel nucleolo, prima della traduzione', 'Nella matrice mitocondriale', 'Nei perossisomi', 'Nei lisosomi secondari'],
@@ -101,9 +101,9 @@ BIOLOGIA = [
        'Guidare le vescicole dal Golgi ai lisosomi', 'Importare le proteine nella matrice mitocondriale'],
       'La SRP lega la sequenza segnale che emerge dal ribosoma e lo porta al suo recettore sul reticolo, dove la traduzione riprende.'),
     T(5, 'L’organulo che modifica, smista e impacchetta le proteine provenienti dal reticolo endoplasmatico è l’apparato di ______.',
-      ['golgi', 'apparato di golgi'], 'Le proteine attraversano il Golgi dal lato cis a quello trans, da cui partono le vescicole.'),
+      ['Golgi'], 'Le proteine attraversano il Golgi dal lato cis a quello trans, da cui partono le vescicole.'),
     T(5, 'Al termine della glicolisi, da una molecola di glucosio si ottengono due molecole di ______.',
-      ['piruvato', 'acido piruvico', 'piruvati'], 'Il glucosio ha 6 atomi di carbonio e ogni piruvato ne ha 3. Il guadagno netto è di 2 ATP e 2 NADH.'),
+      ['piruvato', 'piruvati'], 'Il glucosio ha 6 atomi di carbonio e ogni piruvato ne ha 3. Il guadagno netto è di 2 ATP e 2 NADH.'),
     T(5, 'Le proteine canale che permettono il passaggio rapido dell’acqua attraverso la membrana si chiamano ______.',
       ['acquaporine', 'acquaporina', 'aquaporine', 'aquaporina'], 'Le acquaporine lasciano passare l’acqua secondo gradiente osmotico; abbondano, per esempio, nel rene.'),
     S(6, 'Perché gli ormoni steroidei agiscono di solito su recettori intracellulari?',
@@ -152,7 +152,7 @@ CHIMICA = [
     T(1, 'Il nucleo di un atomo di carbonio-14 (Z = 6) contiene ______ neutroni.', ['8', 'otto'],
       'I neutroni sono A − Z = 14 − 6 = 8.', 8),
     T(1, 'In 36 g di acqua (massa molare 18 g/mol) ci sono ______ moli di H₂O.', ['2', 'due'],
-      'n = m : M = 36 : 18 = 2 mol.', 2, 'mol', 0.02),
+      'n = m : M = 36 : 18 = 2 mol.', 2, 0.02),
     S(2, 'Si diluiscono 100 mL di una soluzione 2 M fino al volume finale di 500 mL. Qual è la nuova concentrazione?',
       '0,4 M', ['0,2 M', '0,33 M', '1 M', '10 M'],
       'Le moli non cambiano: 2 M · 100 mL = C · 500 mL, quindi C = 0,4 M. 0,33 M verrebbe aggiungendo 500 mL, non portando a 500 mL.'),
@@ -164,9 +164,9 @@ CHIMICA = [
       'Si raggrinzisce, perché escono ioni Na⁺', 'Si gonfia, perché entrano proteine plasmatiche'],
       'La soluzione isotonica è circa allo 0,9%: quella allo 0,1% è ipotonica e l’acqua entra per osmosi, fino all’emolisi.'),
     T(2, 'Per preparare 250 mL di una soluzione 0,4 M di NaOH (massa molare 40 g/mol) servono ______ grammi di NaOH.',
-      ['4', 'quattro'], 'n = 0,4 mol/L · 0,25 L = 0,1 mol; m = 0,1 · 40 = 4 g.', 4, 'g', 0.04),
+      ['4', 'quattro'], 'n = 0,4 mol/L · 0,25 L = 0,1 mol; m = 0,1 · 40 = 4 g.', 4, 0.04),
     T(2, 'L’osmolarità di una soluzione 0,1 M di CaCl₂, considerato completamente dissociato, è ______ osmol/L.',
-      ['0,3'], 'CaCl₂ libera un Ca²⁺ e due Cl⁻, cioè tre particelle: 0,1 · 3 = 0,3 osmol/L.', 0.3, 'osmol/L', 0.003),
+      ['0,3'], 'CaCl₂ libera un Ca²⁺ e due Cl⁻, cioè tre particelle: 0,1 · 3 = 0,3 osmol/L.', 0.3, 0.003),
     S(3, 'Una reazione segue la legge v = k[A]²[B]. Se si raddoppia solo [A], la velocità:',
       'Quadruplica', ['Raddoppia', 'Triplica', 'Diventa otto volte maggiore', 'Resta invariata'],
       'La velocità dipende dal quadrato di [A]: 2² = 4. Diventerebbe otto volte maggiore raddoppiando anche [B].'),
@@ -175,7 +175,7 @@ CHIMICA = [
       'La reazione procede verso i prodotti e K aumenta', 'La reazione procede verso i reagenti e K diminuisce', 'La composizione del sistema non cambia più'],
       'Il quoziente di reazione scende sotto K e il sistema riforma prodotto. K dipende solo dalla temperatura.'),
     T(3, 'Nella reazione N₂ + 3 H₂ → 2 NH₃, per far reagire completamente 2 moli di N₂ servono ______ moli di H₂.',
-      ['6', 'sei'], 'Il rapporto fra N₂ e H₂ è 1 : 3, quindi servono 2 · 3 = 6 mol.', 6, 'mol', 0.06),
+      ['6', 'sei'], 'Il rapporto fra N₂ e H₂ è 1 : 3, quindi servono 2 · 3 = 6 mol.', 6, 0.06),
     S(4, 'Qual è il pH di una soluzione 0,001 M di NaOH a 25 °C?', '11', ['3', '10', '12', '14'],
       'NaOH è una base forte: [OH⁻] = 10⁻³ M, pOH = 3 e pH = 14 − 3 = 11.'),
     S(4, 'Qual è il numero di ossidazione del manganese in KMnO₄?', '+7', ['+2', '+4', '+5', '+8'],
@@ -184,9 +184,9 @@ CHIMICA = [
       '8,2', ['6,2', '7,2', '7,3', '10,2'],
       'pH = pKa + log([A⁻]/[HA]) = 7,2 + log 10 = 8,2.'),
     T(4, 'A 25 °C una soluzione ha [H⁺] = 10⁻³ mol/L. Il suo pOH è ______.', ['11', 'undici'],
-      'pH = 3 e pOH = 14 − 3 = 11.', 11, None, 0.05),
+      'pH = 3 e pOH = 14 − 3 = 11.', 11, 0.05),
     T(4, 'Nella pila Daniell E°(Cu²⁺/Cu) = +0,34 V ed E°(Zn²⁺/Zn) = −0,76 V. La differenza di potenziale standard è ______ V.',
-      ['1,1', '1,10'], 'ΔE° = E°(catodo) − E°(anodo) = 0,34 − (−0,76) = 1,10 V.', 1.1, 'V', 0.011),
+      ['1,1', '1,10'], 'ΔE° = E°(catodo) − E°(anodo) = 0,34 − (−0,76) = 1,10 V.', 1.1, 0.011),
     S(5, 'Nel propene, CH₃–CH=CH₂, quale ibridazione hanno i due carboni del doppio legame?', 'sp²',
       ['sp', 'sp³', 'sp³d', 'Uno sp e uno sp³'],
       'Un carbonio con un doppio legame e due legami semplici è sp². Il gruppo CH₃ è invece sp³.'),
@@ -218,7 +218,7 @@ CHIMICA = [
       ['È formato da due molecole di glucosio identiche', 'Non contiene gruppi ossidrilici liberi', 'È un polisaccaride insolubile in acqua', 'Contiene un legame peptidico al posto del glicosidico'],
       'Il legame unisce il C1 del glucosio e il C2 del fruttosio: nessuno dei due anelli può aprirsi e mostrare il gruppo carbonilico.'),
     T(7, 'Il legame covalente che si forma fra i gruppi –SH di due cisteine è detto ponte ______.',
-      ['disolfuro', 'disolfurico', 'di solfuro'], 'L’ossidazione dei due –SH forma un legame S–S, che stabilizza la struttura terziaria o quaternaria.'),
+      ['disolfuro'], 'L’ossidazione dei due –SH forma un legame S–S, che stabilizza la struttura terziaria o quaternaria.'),
     T(7, 'Il glicogeno è un polimero ramificato di ______.', ['glucosio', 'α-glucosio', 'd-glucosio', 'alfa-glucosio'],
       'Le unità di glucosio sono unite da legami α(1→4) nelle catene e α(1→6) nelle ramificazioni.'),
 ]
@@ -240,11 +240,11 @@ FISICA = [
       'Si dimezza', ['Resta uguale', 'Raddoppia', 'Si riduce a un quarto', 'Si annulla'],
       'La quantità di moto si conserva: la velocità comune è v/2. L’energia diventa ½ · 2m · (v/2)² = ¼mv², metà di quella iniziale.'),
     T(2, 'Un corpo di 2 kg viene sollevato di 5 m (g = 9,8 m/s²). La sua energia potenziale gravitazionale aumenta di ______ J.',
-      ['98'], 'ΔU = mgh = 2 · 9,8 · 5 = 98 J.', 98, 'J', 2.1),
+      ['98', 'novantotto'], 'ΔU = mgh = 2 · 9,8 · 5 = 98 J.', 98, 2.1),
     T(2, 'Una macchina compie un lavoro di 600 J in 30 s. La sua potenza media è di ______ W.',
-      ['20'], 'P = L : t = 600 : 30 = 20 W.', 20, 'W', 0.21),
+      ['20', 'venti'], 'P = L : t = 600 : 30 = 20 W.', 20, 0.21),
     T(2, 'Una molla con costante elastica 200 N/m viene allungata di 0,1 m. La forza elastica ha modulo ______ N.',
-      ['20'], 'F = kx = 200 · 0,1 = 20 N.', 20, 'N', 0.21),
+      ['20', 'venti'], 'F = kx = 200 · 0,1 = 20 N.', 20, 0.21),
     S(3, 'In un vaso, a parità di differenza di pressione, lunghezza e viscosità, il raggio si dimezza. Per la legge di Poiseuille la portata:',
       'Diventa 1/16', ['Diventa 1/2', 'Diventa 1/4', 'Diventa 1/8', 'Resta uguale'],
       'La portata è proporzionale alla quarta potenza del raggio: (1/2)⁴ = 1/16.'),
@@ -259,9 +259,9 @@ FISICA = [
       'Maggiore nella bolla più piccola', ['Maggiore nella bolla più grande', 'Uguale nelle due bolle', 'Nulla in entrambe le bolle', 'Proporzionale al quadrato del raggio'],
       'Per una bolla in un liquido Δp = 2γ/r: a raggio minore corrisponde sovrappressione maggiore. Per questo il surfattante aiuta gli alveoli piccoli a non collassare.'),
     T(3, 'In un torchio idraulico si applicano 100 N su un pistone di 2 cm². Sul pistone di 50 cm² si ottiene una forza di ______ N.',
-      ['2500'], 'Per Pascal la pressione è la stessa: F = 100 · 50 : 2 = 2500 N.', 2500, 'N', 25.3),
+      ['2500', 'duemilacinquecento'], 'Per Pascal la pressione è la stessa: F = 100 · 50 : 2 = 2500 N.', 2500, 25.3),
     T(3, 'Un liquido scorre a 0,3 m/s in un condotto di 4 cm², che si divide in rami con sezione totale di 12 cm². Nei rami la velocità media è ______ m/s.',
-      ['0,1'], 'La portata si conserva: 4 · 0,3 = 12 · v, quindi v = 0,1 m/s.', 0.1, 'm/s', 0.00101),
+      ['0,1'], 'La portata si conserva: 4 · 0,3 = 12 · v, quindi v = 0,1 m/s.', 0.1, 0.00101),
     S(4, 'Un suono di 500 Hz si propaga in aria a 340 m/s. Qual è la sua lunghezza d’onda?',
       '0,68 m', ['1,47 m', '6,8 m', '0,17 m', '170 m'], 'λ = v : f = 340 : 500 = 0,68 m.'),
     S(4, 'Se l’intensità di un suono diventa 100 volte maggiore, il livello sonoro aumenta di:',
@@ -276,9 +276,9 @@ FISICA = [
       ['L’acqua, evaporando, cede calore alla pelle', 'Il sudore è sempre più freddo dell’aria', 'Il vapore acqueo riflette la radiazione solare', 'L’evaporazione aumenta il calore specifico della pelle'],
       'Il passaggio da liquido a vapore richiede calore latente, sottratto alla pelle. Con aria molto umida funziona meno.'),
     T(5, 'Per scaldare 0,5 kg di acqua da 20 °C a 30 °C (c = 4186 J/(kg·K)) servono ______ J.',
-      ['20930'], 'Q = mcΔT = 0,5 · 4186 · 10 = 20930 J.', 20930, 'J', 212),
+      ['20930', 'ventimilanovecentotrenta'], 'Q = mcΔT = 0,5 · 4186 · 10 = 20930 J.', 20930, 212),
     T(5, 'Un gas assorbe 500 J di calore e compie 200 J di lavoro. La sua energia interna aumenta di ______ J.',
-      ['300'], 'ΔU = Q − L = 500 − 200 = 300 J.', 300, 'J', 3.03),
+      ['300', 'trecento'], 'ΔU = Q − L = 500 − 200 = 300 J.', 300, 3.03),
     S(6, 'Se si raddoppia la distanza fra due cariche puntiformi, la forza elettrica fra loro:',
       'Diventa un quarto', ['Diventa la metà', 'Raddoppia', 'Diventa un ottavo', 'Resta uguale'],
       'La forza di Coulomb è inversamente proporzionale al quadrato della distanza.'),
@@ -292,9 +292,9 @@ FISICA = [
       'Il flusso magnetico che la attraversa è sempre nullo', 'Il campo magnetico è parallelo al piano e costante'],
       'Per la legge di Faraday-Neumann conta la variazione del flusso, non il suo valore. Il verso è dato dalla legge di Lenz.'),
     T(6, 'Due resistenze di 4 Ω e 8 Ω sono in serie, collegate a un generatore ideale da 24 V. La corrente è di ______ A.',
-      ['2', 'due'], 'R = 4 + 8 = 12 Ω; I = 24 : 12 = 2 A.', 2, 'A', 0.021),
+      ['2', 'due'], 'R = 4 + 8 = 12 Ω; I = 24 : 12 = 2 A.', 2, 0.021),
     T(6, 'Una carica di 2 µC si trova in un campo elettrico di 5000 N/C. La forza che subisce ha modulo ______ N.',
-      ['0,01'], 'F = qE = 2 · 10⁻⁶ · 5000 = 0,01 N.', 0.01, 'N', 0.000101),
+      ['0,01'], 'F = qE = 2 · 10⁻⁶ · 5000 = 0,01 N.', 0.01, 0.000101),
     S(7, 'Il tecnezio-99m ha un tempo di dimezzamento di circa 6 ore. Quale frazione dei nuclei iniziali resta dopo 24 ore?',
       '1/16', ['1/4', '1/8', '1/24', 'Nessuna'], 'In 24 ore passano 4 dimezzamenti: (1/2)⁴ = 1/16, cioè circa il 6%.'),
     S(7, 'In un decadimento β⁻, il nucleo:',
@@ -304,7 +304,7 @@ FISICA = [
       '+2 diottrie', ['+0,5 diottrie', '−2 diottrie', '+5 diottrie', '−0,5 diottrie'],
       'D = 1 : f, con f in metri: 1 : 0,5 = +2 diottrie. Le lenti divergenti hanno valore negativo.'),
     T(7, 'Una soluzione lascia passare l’1% della luce incidente. La sua assorbanza è ______.',
-      ['2', 'due'], 'A = −log(T) = −log(0,01) = 2.', 2, None, 0.021),
+      ['2', 'due'], 'A = −log(T) = −log(0,01) = 2.', 2, 0.021),
 ]
 
 
@@ -327,7 +327,7 @@ def costruisci(materia, domande):
             opzioni.insert(posto, d['giusta'])
             nuovo.update(opzioni=opzioni, risposta=posto)
         else:
-            nuovo.update({c: d[c] for c in ('risposte', 'valore', 'misura', 'tolleranza') if c in d})
+            nuovo.update({c: d[c] for c in ('risposte', 'valore', 'tolleranza') if c in d})
         nuovo['spiegazione'] = d['spiegazione']
         fuori.append(nuovo)
     prova = {**base, 'id': f'{materia}-2', 'prova': 2, 'domande': fuori}

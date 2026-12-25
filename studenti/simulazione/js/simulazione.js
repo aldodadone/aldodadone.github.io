@@ -93,8 +93,8 @@ function rispostaData(domanda) {
 function corretta(domanda, data) {
   if (!data) return false;
   if (domanda.tipo === 'scelta') return Number(data) === domanda.risposta;
-  // qui «unita» è l'unità didattica: quella di misura si chiama «misura»
-  return verificaTesto(data, { ...domanda, unita: domanda.misura });
+  // qui «unita» è l'unità didattica, non quella di misura: non va tolta dalla risposta
+  return verificaTesto(data, { ...domanda, unita: undefined });
 }
 
 function etichetta(domanda, data) {
@@ -108,7 +108,7 @@ function etichetta(domanda, data) {
 
 function rispostaGiusta(domanda) {
   if (domanda.tipo === 'scelta') return `${LETTERE[domanda.risposta]}. ${esc(domanda.opzioni[domanda.risposta])}`;
-  return esc(`${domanda.risposte[0]}${domanda.misura ? ` ${domanda.misura}` : ''}`);
+  return esc(domanda.risposte[0]);
 }
 
 function calcola() {
@@ -160,7 +160,7 @@ function areaRisposta(domanda) {
     <input name="risposta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
       value="${esc(data)}" placeholder="Scrivi la risposta" aria-labelledby="domanda">
   </div>
-  <p class="risposta-aiuto">Maiuscole e minuscole non contano; per i decimali puoi usare la virgola o il punto.</p>`;
+  <p class="risposta-aiuto">${prova.prova ? 'Scrivi una sola parola, oppure solo il numero, in cifre o in lettere, senza unità di misura. ' : ''}Maiuscole e minuscole non contano; per i decimali puoi usare la virgola o il punto.</p>`;
 }
 
 function disegnaSessione() {
