@@ -1,6 +1,6 @@
 // Scelta rapida: che cosa fare, di quale materia e su quale argomento, con tre
 // tendine e un pulsante. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612250300';
+import { esc } from './comune.js?v=202612251200';
 
 const CHIAVE = 'aldodadone.scelta.v1';
 const QUANTE = [
@@ -36,7 +36,7 @@ export function componi(form, materie) {
       return;
     }
     const m = materie.find((x) => x.id === materia.value);
-    riempi(argomento, [['tutti', 'tutti gli argomenti'], ...m.argomenti.map((a) => [a.id, a.nome])], valore);
+    riempi(argomento, [['tutti', 'tutti gli argomenti'], ['deboli', 'ciò che so meno'], ...m.argomenti.map((a) => [a.id, a.nome])], valore);
   };
   const aggiornaMaterie = (valore) => {
     const voci = materie.filter((m) => quante.value !== 'prova' || PROVE.includes(m.id)).map((m) => [m.id, m.nome]);
@@ -51,7 +51,10 @@ export function componi(form, materie) {
     aggiornaMaterie(materia.value);
     aggiornaArgomenti(prima);
   });
-  materia.addEventListener('change', () => aggiornaArgomenti());
+  materia.addEventListener('change', () => {
+    // le voci che valgono per ogni materia restano scelte
+    aggiornaArgomenti(argomento.value);
+  });
 
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -65,7 +68,8 @@ export function componi(form, materie) {
       return;
     }
     const cartella = materie.find((m) => m.id === materia.value).cartella;
-    const dove = argomento.value === 'tutti' ? 'tutti=1' : `a=${encodeURIComponent(argomento.value)}`;
+    const interi = { tutti: 'tutti=1', deboli: 'tutti=1&deboli=1' };
+    const dove = interi[argomento.value] ?? `a=${encodeURIComponent(argomento.value)}`;
     window.location.href = `${cartella}/allenamento.html?${dove}&n=${quante.value}`;
   });
   form.hidden = false;

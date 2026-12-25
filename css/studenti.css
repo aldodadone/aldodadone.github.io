@@ -59,20 +59,6 @@
 .s-intro h1{font-size:clamp(44px,7vw,84px);margin:0 0 18px}
 .s-intro .lead{max-width:32em;margin:0}
 
-/* --- ricerca --- */
-.cerca-wrap{margin-top:34px}
-.cerca{display:flex;align-items:center;gap:12px;max-width:540px;border:2px solid var(--testo);border-radius:999px;padding:8px 20px;background:var(--fondo)}
-.cerca svg{width:20px;height:20px;flex:none;opacity:.55}
-.cerca input{flex:1;min-width:0;border:0;background:none;font:inherit;color:inherit;padding:8px 0}
-.cerca input:focus{outline:none}
-.cerca:focus-within{outline:3px solid var(--acqua);outline-offset:3px;border-radius:999px}
-.cerca input::-webkit-search-cancel-button{display:none}
-.suggerimenti{list-style:none;margin:14px 0 0;padding:0;max-width:540px;display:grid;gap:8px}
-.suggerimenti a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 18px;border-radius:16px;background:var(--t2);text-decoration:none;font-weight:700}
-.suggerimenti a:hover{background:var(--t1)}
-.suggerimenti small{font-weight:700;color:var(--tenue);font-size:14px}
-.suggerimenti .vuoto{margin:0;color:var(--tenue);font-size:16px}
-
 /* --- riprendi --- */
 .riprendi{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-radius:26px;background:var(--t2);padding:24px 28px;text-decoration:none}
 .riprendi:hover{background:var(--t1)}

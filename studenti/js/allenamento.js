@@ -8,7 +8,7 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612250300';
+} from './comune.js?v=202612251200';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
@@ -140,6 +140,32 @@ function riprendi(s) {
   indice = s.indice;
   mostra();
   scorriAlPlayer();
+}
+
+// I tre argomenti che vanno peggio, o ancora poco provati. Prima le domande
+// sbagliate, che non superano la metà, poi quelle mai viste, poi le altre.
+function piuUtili(quante) {
+  const salvati = esitiSalvati(MATERIA, banca);
+  const conti = new Map();
+  for (const e of banca) {
+    if (!conti.has(e._arg)) conti.set(e._arg, { giuste: 0, fatte: 0 });
+    if (!salvati.has(e.id)) continue;
+    const c = conti.get(e._arg);
+    c.fatte += 1;
+    if (salvati.get(e.id)) c.giuste += 1;
+  }
+  // con poche risposte la quota resta vicina a metà: un errore solo non basta
+  const quota = ([, c]) => (c.giuste + 1) / (c.fatte + 2);
+  const scelti = new Set(
+    mescola([...conti]).sort((a, b) => quota(a) - quota(b)).slice(0, 3).map(([id]) => id)
+  );
+  const gruppo = mescola(banca.filter((e) => scelti.has(e._arg)));
+  const n = Math.min(quante, gruppo.length);
+  const errori = gruppo.filter((e) => salvati.get(e.id) === false).slice(0, Math.ceil(n / 2));
+  const presi = new Set(errori);
+  const nuove = gruppo.filter((e) => !salvati.has(e.id));
+  const altre = gruppo.filter((e) => salvati.has(e.id) && !presi.has(e));
+  return mescola([...errori, ...nuove, ...altre].slice(0, n));
 }
 
 // ---------------------------------------------------------- scelta iniziale
@@ -701,7 +727,7 @@ function avviso(messaggio) {
   const quante = parametri.get('n');
   if (/^(\d+|tutte)$/.test(quante || '') && !sessioneInterrotta()) {
     const n = quante === 'tutte' ? banca.length : Math.max(1, Number(quante));
-    avvia(mescola(banca).slice(0, n));
+    avvia(tutto && parametri.get('deboli') === '1' ? piuUtili(n) : mescola(banca).slice(0, n));
     return;
   }
   scegli();
