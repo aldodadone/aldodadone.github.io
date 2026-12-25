@@ -1,8 +1,8 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612251300';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251300';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612251345';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251345';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const SOGLIA = 18;
@@ -19,6 +19,7 @@ const briciolaMateria = document.getElementById('briciola-materia');
 
 let prova = null;
 let gruppo = []; // tutte le domande della materia, fra cui pescare
+let pesi = new Map(); // quante domande per unità e tipo ci sono all'esame
 let quante = DOMANDE_ESAME;
 let durataMs = 0;
 let indice = 0;
@@ -58,6 +59,10 @@ function dimenticaProva() {
   }
 }
 
+function casella(d) {
+  return `${d.unita}.${d.tipo}`;
+}
+
 function mescola(voci) {
   const d = [...voci];
   for (let k = d.length - 1; k > 0; k--) {
@@ -89,32 +94,55 @@ function segnaViste() {
 
 // Pesca le domande rispettando il peso che unità e tipo hanno all'esame. I posti
 // di un campione regolare cadono nelle caselle in proporzione: con 31 domande si
-// ottiene la divisione esatta, con meno il resto va a caso.
+// ottiene la divisione esatta, con meno il resto va a caso. Le domande con lo
+// stesso `tema`, o con la stessa parola come risposta, chiedono la stessa cosa in
+// forme diverse: ne entra una sola.
+function argomenti(d) {
+  const giusta = (d.tipo === 'scelta' ? d.opzioni[d.risposta] : d.risposte[0]).toLowerCase();
+  const parola = giusta.replace(/^(il|lo|la|i|gli|le|un|una) |^l’/, '');
+  return [d.tema ?? d.id, ...(/^[a-zà-ù]{3,}$/.test(parola) ? [parola] : [])];
+}
+
 function pescaDomande() {
   const viste = leggiViste();
-  const caselle = new Map();
-  for (const d of mescola(gruppo)) {
-    const chiave = `${d.unita}.${d.tipo}`;
-    if (!caselle.has(chiave)) caselle.set(chiave, []);
-    caselle.get(chiave).push(d);
-  }
+  const caselle = new Map([...pesi.keys()].map((chiave) => [chiave, []]));
+  for (const d of mescola(gruppo)) caselle.get(casella(d)).push(d);
   const prese = [];
   const avanzi = [];
-  const passo = gruppo.length / quante;
+  const temi = new Set();
+  const uscito = (d) => argomenti(d).some((t) => temi.has(t));
+  const prendi = (d) => {
+    argomenti(d).forEach((t) => temi.add(t));
+    prese.push(d);
+  };
+  const passo = [...pesi.values()].reduce((n, p) => n + p, 0) / quante;
   let segno = Math.random() * passo;
   let fine = 0;
-  for (const casella of mescola([...caselle.values()])) {
-    casella.sort((a, b) => viste.has(a.id) - viste.has(b.id));
-    fine += casella.length;
-    let n = 0;
-    while (segno < fine && prese.length + n < quante) {
-      n += 1;
+  for (const [chiave, domande] of mescola([...caselle])) {
+    domande.sort((a, b) => viste.has(a.id) - viste.has(b.id));
+    fine += pesi.get(chiave);
+    let posti = 0;
+    while (segno < fine) {
+      posti += 1;
       segno += passo;
     }
-    prese.push(...casella.slice(0, n));
-    avanzi.push(...casella.slice(n));
+    for (const d of domande) {
+      if (posti > 0 && prese.length < quante && !uscito(d)) {
+        posti -= 1;
+        prendi(d);
+      } else avanzi.push(d);
+    }
   }
-  prova.domande = mescola([...prese, ...avanzi.slice(0, quante - prese.length)]);
+  // se una casella non basta si completa con le altre, prima i temi non ancora usciti
+  const resto = mescola(avanzi);
+  for (const nuovi of [true, false]) {
+    for (const d of resto) {
+      if (prese.length >= quante) break;
+      if (prese.includes(d) || (nuovi && uscito(d))) continue;
+      prendi(d);
+    }
+  }
+  prova.domande = mescola(prese);
   segnaViste();
 }
 
@@ -504,6 +532,8 @@ document.addEventListener('keydown', (ev) => {
       }),
     );
     gruppo = parti.flatMap((p) => p.domande);
+    // il primo gruppo ha la divisione della prova vera
+    for (const d of parti[0].domande) pesi.set(casella(d), (pesi.get(casella(d)) || 0) + 1);
     dati = { ...parti[0], domande: [] };
     quante = leggiQuante(parametri.get('n'), gruppo.length) || DOMANDE_ESAME;
     durataMs = minutiPer(quante) * 60 * 1000;

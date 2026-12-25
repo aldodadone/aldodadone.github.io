@@ -1,0 +1,4494 @@
+{
+ "biologia": [
+  {
+   "unita": 1,
+   "titolo": "Struttura batterica e caratteristica",
+   "voci": [
+    [
+     "Il pilo sessuale",
+     "collega due batteri durante la coniugazione"
+    ],
+    [
+     "Il flagello",
+     "ruota e permette al batterio di nuotare"
+    ],
+    [
+     "La capsula",
+     "circonda la parete e ostacola la fagocitosi"
+    ],
+    [
+     "Il nucleoide",
+     "contiene il cromosoma senza un involucro che lo separi dal citoplasma"
+    ],
+    [
+     "Il plasmide",
+     "è una piccola molecola di DNA circolare separata dal cromosoma"
+    ],
+    [
+     "La fimbria",
+     "è un’appendice corta che fa aderire il batterio alle superfici"
+    ],
+    [
+     "La parete di peptidoglicano",
+     "dà forma alla cellula e ne impedisce lo scoppio in ambiente ipotonico"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Processo e descrizione",
+   "voci": [
+    [
+     "La coniugazione",
+     "trasferisce DNA tra due batteri a contatto"
+    ],
+    [
+     "La trasduzione",
+     "trasferisce DNA tra batteri per mezzo di un fago"
+    ],
+    [
+     "La trasformazione",
+     "fa entrare in un batterio DNA libero presente nell’ambiente"
+    ],
+    [
+     "Il ciclo litico",
+     "termina con la rottura della cellula ospite e la liberazione dei virus"
+    ],
+    [
+     "Il ciclo lisogeno",
+     "mantiene il DNA del fago integrato nel cromosoma batterico"
+    ],
+    [
+     "La trascrizione inversa",
+     "copia in DNA il genoma a RNA di un retrovirus"
+    ],
+    [
+     "La gemmazione",
+     "fa uscire un virus avvolto da un tratto di membrana della cellula ospite"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Molecola e ruolo",
+   "voci": [
+    [
+     "Il glicogeno",
+     "immagazzina glucosio nel fegato e nei muscoli"
+    ],
+    [
+     "L’amido",
+     "immagazzina glucosio nelle piante"
+    ],
+    [
+     "La cellulosa",
+     "dà rigidità alla parete delle cellule vegetali"
+    ],
+    [
+     "Il trigliceride",
+     "conserva energia nel tessuto adiposo"
+    ],
+    [
+     "Il fosfolipide",
+     "forma il doppio strato delle membrane biologiche"
+    ],
+    [
+     "Il colesterolo",
+     "ha quattro anelli condensati e regola la fluidità delle membrane animali"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Livello di organizzazione e descrizione",
+   "voci": [
+    [
+     "La struttura primaria",
+     "è la sequenza degli amminoacidi"
+    ],
+    [
+     "La struttura secondaria",
+     "comprende le α-eliche e i foglietti β"
+    ],
+    [
+     "La struttura terziaria",
+     "è la forma tridimensionale di un’intera catena"
+    ],
+    [
+     "La struttura quaternaria",
+     "nasce dall’unione di più catene polipeptidiche"
+    ],
+    [
+     "Il dominio",
+     "è una parte della catena che si ripiega in modo autonomo"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Componente e caratteristica",
+   "voci": [
+    [
+     "Il centromero",
+     "è la regione su cui si forma il cinetocore"
+    ],
+    [
+     "Il telomero",
+     "protegge le estremità dei cromosomi lineari"
+    ],
+    [
+     "Il nucleosoma",
+     "è formato da DNA avvolto intorno a otto istoni"
+    ],
+    [
+     "L’istone H1",
+     "si lega al DNA di collegamento tra i nucleosomi"
+    ],
+    [
+     "L’eterocromatina",
+     "resta molto condensata ed è poco trascritta"
+    ],
+    [
+     "L’eucromatina",
+     "è poco condensata e ricca di geni attivi"
+    ],
+    [
+     "La condensina",
+     "è un complesso proteico che compatta i cromosomi in vista della mitosi"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Enzima e azione",
+   "voci": [
+    [
+     "L’istone acetiltransferasi",
+     "aggiunge gruppi acetile alle code istoniche e tende ad aprire la cromatina"
+    ],
+    [
+     "L’istone deacetilasi",
+     "toglie gruppi acetile dalle code istoniche e tende a compattare la cromatina"
+    ],
+    [
+     "La DNA metiltransferasi",
+     "aggiunge gruppi metile alle citosine del DNA"
+    ],
+    [
+     "L’istone metiltransferasi",
+     "aggiunge gruppi metile alle code istoniche"
+    ],
+    [
+     "L’istone demetilasi",
+     "toglie gruppi metile dalle code istoniche"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Sequenza e caratteristica",
+   "voci": [
+    [
+     "Il microsatellite",
+     "ripete in tandem unità di poche coppie di basi, da 1 a 6 circa"
+    ],
+    [
+     "Il minisatellite",
+     "ripete in tandem unità di alcune decine di coppie di basi"
+    ],
+    [
+     "L’elemento LINE",
+     "è un elemento mobile lungo che codifica una trascrittasi inversa"
+    ],
+    [
+     "L’elemento SINE",
+     "è un elemento mobile corto che sfrutta enzimi codificati da altri elementi"
+    ],
+    [
+     "Lo pseudogene",
+     "somiglia a un gene ma di norma ha perso la capacità di produrre una proteina"
+    ],
+    [
+     "Il retrovirus endogeno",
+     "deriva da un’antica infezione virale delle cellule germinali"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: chargaff",
+   "dati": 8,
+   "domanda": "In un DNA a doppio filamento la adenina è il 18% delle basi. Quanta guanina c’è?",
+   "risposta": "32%",
+   "spiegazione": "Le basi complementari sono in quantità uguali e le due coppie insieme fanno 100%: 50 − 18 = 32%."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: ponti a idrogeno",
+   "dati": 6,
+   "domanda": "Un frammento di DNA ha 100 coppie di basi, di cui 40 sono G-C. Quanti legami a idrogeno uniscono i due filamenti?",
+   "risposta": "240",
+   "spiegazione": "Tre per ogni coppia G-C e due per ogni A-T: 3 · 40 + 2 · 60 = 240."
+  },
+  {
+   "unita": 3,
+   "titolo": "Proteina e funzione",
+   "voci": [
+    [
+     "L’elicasi",
+     "apre la doppia elica rompendo i legami a idrogeno tra le basi"
+    ],
+    [
+     "La primasi",
+     "sintetizza i corti inneschi di RNA"
+    ],
+    [
+     "La topoisomerasi",
+     "scioglie i superavvolgimenti davanti alla forcella"
+    ],
+    [
+     "La DNA ligasi",
+     "salda tra loro i frammenti di Okazaki"
+    ],
+    [
+     "La telomerasi",
+     "allunga le estremità dei cromosomi con un proprio stampo di RNA"
+    ],
+    [
+     "La proteina SSB",
+     "si lega ai filamenti singoli e ne impedisce il riappaiamento"
+    ],
+    [
+     "La DNA polimerasi",
+     "aggiunge nucleotidi all’estremità 3’ del filamento in crescita"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Tipo di RNA e funzione",
+   "voci": [
+    [
+     "L’RNA messaggero",
+     "porta ai ribosomi le istruzioni per costruire una proteina"
+    ],
+    [
+     "L’RNA transfer",
+     "porta gli amminoacidi ai ribosomi"
+    ],
+    [
+     "L’RNA ribosomiale",
+     "costituisce i ribosomi e catalizza il legame peptidico"
+    ],
+    [
+     "Il microRNA",
+     "si appaia a un mRNA e ne riduce la traduzione"
+    ],
+    [
+     "L’RNA nucleare piccolo (snRNA)",
+     "riconosce i siti di taglio degli introni nello spliceosoma"
+    ],
+    [
+     "L’RNA nucleolare piccolo (snoRNA)",
+     "guida le modificazioni chimiche dell’rRNA nel nucleolo"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Sequenza e funzione",
+   "voci": [
+    [
+     "Il promotore",
+     "è il punto in cui si posiziona la RNA polimerasi per iniziare la trascrizione"
+    ],
+    [
+     "L’enhancer",
+     "aumenta la trascrizione anche a grande distanza dal gene"
+    ],
+    [
+     "Il silencer",
+     "riduce la trascrizione legando proteine che la reprimono"
+    ],
+    [
+     "L’operatore",
+     "lega il repressore negli operoni dei batteri"
+    ],
+    [
+     "L’esone",
+     "resta nell’mRNA maturo dopo lo splicing"
+    ],
+    [
+     "L’introne",
+     "è presente nel trascritto iniziale ma scompare con lo splicing"
+    ],
+    [
+     "Il terminatore",
+     "segnala alla RNA polimerasi dei batteri di staccarsi dal DNA"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Processo e descrizione",
+   "voci": [
+    [
+     "Il capping",
+     "aggiunge una guanosina metilata all’estremità 5’ del trascritto"
+    ],
+    [
+     "La poliadenilazione",
+     "aggiunge una coda di adenine all’estremità 3’ del trascritto"
+    ],
+    [
+     "Lo splicing",
+     "elimina gli introni e unisce gli esoni"
+    ],
+    [
+     "L’editing",
+     "cambia singole basi dell’RNA dopo la trascrizione"
+    ],
+    [
+     "La traduzione",
+     "costruisce una catena di amminoacidi leggendo l’mRNA"
+    ],
+    [
+     "La trascrizione",
+     "copia un tratto di DNA in RNA"
+    ],
+    [
+     "La replicazione",
+     "duplica tutto il DNA prima della divisione cellulare"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Elemento e ruolo",
+   "voci": [
+    [
+     "Il codone AUG",
+     "indica al ribosoma dove cominciare e codifica la metionina"
+    ],
+    [
+     "L’anticodone",
+     "è la tripletta del tRNA che si appaia all’mRNA"
+    ],
+    [
+     "Il sito A del ribosoma",
+     "accoglie il tRNA che porta il nuovo amminoacido"
+    ],
+    [
+     "Il sito P del ribosoma",
+     "ospita il tRNA legato alla catena in crescita"
+    ],
+    [
+     "Il sito E del ribosoma",
+     "ospita il tRNA scarico prima che si allontani"
+    ],
+    [
+     "L’amminoacil-tRNA sintetasi",
+     "lega ogni amminoacido al tRNA corretto"
+    ],
+    [
+     "Il fattore di rilascio",
+     "riconosce i codoni di stop e fa liberare la catena"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Componente e funzione",
+   "voci": [
+    [
+     "Il chaperon",
+     "aiuta le catene proteiche a ripiegarsi nel modo corretto"
+    ],
+    [
+     "Il proteasoma",
+     "demolisce in peptidi le proteine marcate per la distruzione"
+    ],
+    [
+     "L’ubiquitina",
+     "è la piccola proteina che si attacca a quelle da distruggere"
+    ],
+    [
+     "L’enzima E1",
+     "attiva l’ubiquitina consumando ATP"
+    ],
+    [
+     "L’enzima E2",
+     "riceve l’ubiquitina già attivata e la porta alla ligasi"
+    ],
+    [
+     "L’enzima E3",
+     "riconosce la proteina bersaglio e favorisce l’attacco dell’ubiquitina"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Enzima e prodotto",
+   "voci": [
+    [
+     "La RNA polimerasi I",
+     "trascrive il precursore degli rRNA 28S, 18S e 5,8S"
+    ],
+    [
+     "La RNA polimerasi II",
+     "trascrive i geni che codificano proteine"
+    ],
+    [
+     "La RNA polimerasi III",
+     "trascrive i tRNA e l’rRNA 5S"
+    ],
+    [
+     "La trascrittasi inversa",
+     "copia l’RNA in DNA"
+    ],
+    [
+     "La peptidil transferasi",
+     "forma i legami peptidici nel ribosoma"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: lunghezza della proteina",
+   "dati": 10,
+   "domanda": "La regione codificante di un mRNA, dal codone di inizio a quello di stop compresi, è lunga 150 nucleotidi. Quanti amminoacidi ha la catena appena tradotta?",
+   "risposta": "49",
+   "spiegazione": "150 : 3 = 50 codoni. Quello di stop non codifica amminoacidi: ne restano 49."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: nucleotidi per una proteina",
+   "dati": 8,
+   "domanda": "Una catena appena tradotta ha 120 amminoacidi, compresa la metionina iniziale. Quanti nucleotidi ha la regione codificante dell’mRNA, con il codone di stop?",
+   "risposta": "363",
+   "spiegazione": "Servono 120 codoni più quello di stop: (120 + 1) · 3 = 363 nucleotidi."
+  },
+  {
+   "unita": 4,
+   "titolo": "Concetto e significato",
+   "voci": [
+    [
+     "La penetranza",
+     "è la quota di persone con un certo genotipo che ne mostra il fenotipo"
+    ],
+    [
+     "L’espressività",
+     "è l’intensità con cui un fenotipo si manifesta nella singola persona"
+    ],
+    [
+     "La pleiotropia",
+     "è l’effetto di un solo gene su più caratteri"
+    ],
+    [
+     "L’epistasi",
+     "si ha quando un gene maschera l’effetto di un altro gene"
+    ],
+    [
+     "L’imprinting genomico",
+     "fa dipendere l’espressione di un gene dal genitore che lo ha trasmesso"
+    ],
+    [
+     "La codominanza",
+     "rende visibili insieme, nell’eterozigote, i prodotti di entrambi gli alleli"
+    ],
+    [
+     "La dominanza incompleta",
+     "dà all’eterozigote un fenotipo intermedio"
+    ],
+    [
+     "Il linkage",
+     "fa ereditare insieme geni vicini sullo stesso cromosoma"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Mutazione ed effetto",
+   "voci": [
+    [
+     "La mutazione missenso",
+     "cambia un amminoacido con un altro"
+    ],
+    [
+     "La mutazione nonsenso",
+     "crea un codone di stop prematuro"
+    ],
+    [
+     "La mutazione silente",
+     "cambia un codone ma non l’amminoacido"
+    ],
+    [
+     "La mutazione frameshift",
+     "sposta la cornice di lettura da quel punto in poi"
+    ],
+    [
+     "L’espansione di triplette",
+     "aumenta il numero di copie di una sequenza ripetuta di tre basi"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Alterazione ed effetto",
+   "voci": [
+    [
+     "La delezione",
+     "fa perdere un tratto di cromosoma"
+    ],
+    [
+     "La duplicazione",
+     "ripete un tratto dello stesso cromosoma"
+    ],
+    [
+     "L’inversione",
+     "capovolge un tratto all’interno dello stesso cromosoma"
+    ],
+    [
+     "La traslocazione reciproca",
+     "scambia tratti fra due cromosomi non omologhi"
+    ],
+    [
+     "La traslocazione robertsoniana",
+     "fonde i bracci lunghi di due cromosomi acrocentrici"
+    ],
+    [
+     "La poliploidia",
+     "aggiunge uno o più corredi cromosomici completi"
+    ],
+    [
+     "La trisomia",
+     "aggiunge una sola copia di un cromosoma"
+    ],
+    [
+     "La monosomia",
+     "lascia una sola copia di un cromosoma invece di due"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Sistema di riparazione e azione",
+   "voci": [
+    [
+     "La riparazione per escissione di basi",
+     "rimuove una singola base danneggiata grazie a una glicosilasi"
+    ],
+    [
+     "La riparazione per escissione di nucleotidi",
+     "taglia un tratto di filamento con dimeri di timina"
+    ],
+    [
+     "La riparazione dei mismatch",
+     "corregge le basi appaiate male sfuggite alla polimerasi"
+    ],
+    [
+     "La ricombinazione omologa",
+     "ripara le rotture dei due filamenti usando come stampo il cromatidio fratello"
+    ],
+    [
+     "La giunzione delle estremità non omologhe",
+     "riunisce direttamente due estremità rotte, senza stampo"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Condizione e causa",
+   "voci": [
+    [
+     "La sindrome di Turner",
+     "corrisponde di solito al cariotipo 45,X"
+    ],
+    [
+     "La sindrome di Klinefelter",
+     "corrisponde di solito al cariotipo 47,XXY"
+    ],
+    [
+     "La sindrome di Down",
+     "è dovuta di solito a tre copie del cromosoma 21"
+    ],
+    [
+     "La sindrome di Edwards",
+     "è dovuta di solito a tre copie del cromosoma 18"
+    ],
+    [
+     "La sindrome di Patau",
+     "è dovuta di solito a tre copie del cromosoma 13"
+    ],
+    [
+     "La malattia di Huntington",
+     "è autosomica dominante e deriva dall’espansione della tripletta CAG"
+    ],
+    [
+     "La fibrosi cistica",
+     "è autosomica recessiva e deriva da mutazioni del gene CFTR"
+    ],
+    [
+     "L’anemia falciforme",
+     "deriva dalla sostituzione di un glutammato con una valina nella β-globina"
+    ],
+    [
+     "L’emofilia A",
+     "è legata al cromosoma X e deriva dalla carenza del fattore VIII"
+    ],
+    [
+     "La fenilchetonuria",
+     "deriva dalla carenza dell’enzima fenilalanina idrossilasi"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Modalità di trasmissione e caratteristica",
+   "voci": [
+    [
+     "L’eredità autosomica dominante",
+     "richiede un solo allele mutato e riguarda allo stesso modo persone XX e XY"
+    ],
+    [
+     "L’eredità autosomica recessiva",
+     "può dare figli affetti di ogni sesso da due portatori sani"
+    ],
+    [
+     "L’eredità recessiva legata alla X",
+     "riguarda soprattutto persone XY, che ricevono l’allele dalla madre portatrice"
+    ],
+    [
+     "L’eredità dominante legata alla X",
+     "da un padre XY affetto passa a tutte le figlie XX e a nessun figlio XY"
+    ],
+    [
+     "L’eredità legata alla Y",
+     "passa da un padre XY a tutti i figli XY"
+    ],
+    [
+     "L’eredità mitocondriale",
+     "passa di norma dalla madre a tutti i figli"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: trisomie e cariotipo",
+   "dati": 5,
+   "domanda": "Quanti cromosomi ha una cellula somatica umana con una trisomia?",
+   "risposta": "47",
+   "spiegazione": "Il corredo diploide umano è 46: con una trisomia diventano 47."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: gameti possibili",
+   "dati": 8,
+   "domanda": "Quanti tipi di gameti può produrre un individuo AaBb, con geni su cromosomi diversi?",
+   "risposta": "4",
+   "spiegazione": "Conta solo i geni in eterozigosi, che qui sono 2: 2 elevato a 2 = 4."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Due portatori sani di una malattia autosomica recessiva aspettano un figlio. Qual è la probabilità che sia portatore sano?",
+   "risposta": "50%",
+   "spiegazione": "Da Aa × Aa nascono 1 AA, 2 Aa, 1 aa: i portatori sani sono 2 su 4."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Due portatori sani di una malattia autosomica recessiva aspettano un figlio. Qual è la probabilità che non sia affetto?",
+   "risposta": "75%",
+   "spiegazione": "Da Aa × Aa è affetto solo aa, 1 caso su 4: gli altri 3 non lo sono."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Una persona affetta da una malattia autosomica recessiva ha un figlio con un portatore sano. Qual è la probabilità che il figlio sia affetto?",
+   "risposta": "50%",
+   "spiegazione": "Da aa × Aa nascono metà Aa e metà aa."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Una persona con una malattia autosomica dominante, eterozigote, ha un figlio con una persona non affetta. Qual è la probabilità che il figlio sia affetto?",
+   "risposta": "50%",
+   "spiegazione": "Da Aa × aa nascono metà Aa, affetti, e metà aa."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Due persone eterozigoti per una malattia autosomica dominante a penetranza completa aspettano un figlio. Qual è la probabilità che sia affetto?",
+   "risposta": "75%",
+   "spiegazione": "Da Aa × Aa sono affetti AA e Aa: 3 casi su 4."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Un genitore è omozigote dominante AA, l’altro è recessivo aa. Quale percentuale dei figli è eterozigote?",
+   "risposta": "100%",
+   "spiegazione": "Il primo dà sempre A, il secondo sempre a: tutti i figli sono Aa."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Un genitore ha gruppo 0, l’altro gruppo A con genotipo A0. Qual è la probabilità di un figlio di gruppo 0?",
+   "risposta": "50%",
+   "spiegazione": "Il genitore A0 trasmette 0 in metà dei casi, l’altro sempre: metà dei figli è 00."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "I due genitori hanno genotipo A0 e B0. Qual è la probabilità di un figlio di gruppo AB?",
+   "risposta": "25%",
+   "spiegazione": "I quattro genotipi AB, A0, B0 e 00 sono equiprobabili: 25% ciascuno."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Entrambi i genitori hanno gruppo AB. Qual è la probabilità di un figlio di gruppo AB?",
+   "risposta": "50%",
+   "spiegazione": "Da AB × AB nascono 1 AA, 2 AB, 1 BB."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Entrambi i genitori hanno gruppo AB. Qual è la probabilità di un figlio di gruppo 0?",
+   "risposta": "0%",
+   "spiegazione": "Nessuno dei due possiede l’allele 0, quindi non può trasmetterlo."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Una donna portatrice di una malattia recessiva legata alla X e un uomo XY non affetto aspettano un figlio di cui non si conosce il cariotipo. Qual è la probabilità che sia affetto?",
+   "risposta": "25%",
+   "spiegazione": "È affetto solo il figlio XY che riceve la X mutata: 1 caso su 4."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Un uomo XY affetto da una malattia recessiva legata alla X ha figli con una donna XX senza l’allele. Quale percentuale delle figlie XX è portatrice?",
+   "risposta": "100%",
+   "spiegazione": "Il padre dà la sua unica X, mutata, a tutte le figlie XX."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Un uomo XY affetto da una malattia recessiva legata alla X ha figli con una donna XX senza l’allele. Quale percentuale dei figli XY è affetta?",
+   "risposta": "0%",
+   "spiegazione": "Ai figli XY il padre trasmette la Y; la X arriva dalla madre, che non ha l’allele."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Una donna ha una malattia mitocondriale con tutti i mitocondri mutati. Quale percentuale dei figli riceve di norma il DNA mitocondriale mutato?",
+   "risposta": "100%",
+   "spiegazione": "I mitocondri arrivano dalla cellula uovo: li ricevono tutti i figli."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Un uomo ha una malattia mitocondriale. Quale percentuale dei figli la eredita da lui, di norma?",
+   "risposta": "0%",
+   "spiegazione": "I mitocondri paterni di norma non restano nello zigote."
+  },
+  {
+   "unita": 4,
+   "titolo": "Incrocio",
+   "dati": 1,
+   "domanda": "Con dominanza incompleta, da una pianta rosa (Rr) e una bianca (rr) quale percentuale di figlie è rosa?",
+   "risposta": "50%",
+   "spiegazione": "Da Rr × rr nascono metà Rr, rosa, e metà rr, bianche."
+  },
+  {
+   "unita": 5,
+   "titolo": "Struttura cellulare e funzione",
+   "voci": [
+    [
+     "Il mitocondrio",
+     "produce la maggior parte dell’ATP con la fosforilazione ossidativa"
+    ],
+    [
+     "Il reticolo endoplasmatico ruvido",
+     "sintetizza le proteine da secernere grazie ai ribosomi che ha in superficie"
+    ],
+    [
+     "Il reticolo endoplasmatico liscio",
+     "sintetizza lipidi e accumula ioni calcio"
+    ],
+    [
+     "L’apparato di Golgi",
+     "modifica e smista le proteine che arrivano dal reticolo endoplasmatico"
+    ],
+    [
+     "Il lisosoma",
+     "digerisce macromolecole con idrolasi attive a pH acido"
+    ],
+    [
+     "Il perossisoma",
+     "ossida gli acidi grassi a catena molto lunga e degrada il perossido di idrogeno"
+    ],
+    [
+     "Il nucleolo",
+     "produce le subunità dei ribosomi"
+    ],
+    [
+     "Il centrosoma",
+     "organizza i microtubuli nelle cellule animali"
+    ],
+    [
+     "Il ribosoma",
+     "traduce l’mRNA in una catena di amminoacidi"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Tipo di trasporto e descrizione",
+   "voci": [
+    [
+     "La diffusione semplice",
+     "fa passare ossigeno e anidride carbonica direttamente attraverso i lipidi"
+    ],
+    [
+     "La diffusione facilitata",
+     "usa proteine di membrana per muovere soluti secondo gradiente"
+    ],
+    [
+     "Il trasporto attivo primario",
+     "muove soluti contro gradiente consumando direttamente ATP"
+    ],
+    [
+     "Il trasporto attivo secondario",
+     "sfrutta il gradiente di uno ione per muovere un altro soluto contro gradiente"
+    ],
+    [
+     "L’endocitosi",
+     "porta materiale dentro la cellula in vescicole nate dalla membrana"
+    ],
+    [
+     "L’esocitosi",
+     "libera all’esterno il contenuto di vescicole che si fondono con la membrana"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Proteina e funzione",
+   "voci": [
+    [
+     "La clatrina",
+     "riveste le vescicole dell’endocitosi mediata da recettore"
+    ],
+    [
+     "Il rivestimento COPI",
+     "riveste le vescicole che dal Golgi tornano al reticolo"
+    ],
+    [
+     "Il rivestimento COPII",
+     "riveste le vescicole che dal reticolo vanno al Golgi"
+    ],
+    [
+     "La dinamina",
+     "stringe il collo della vescicola e la stacca dalla membrana"
+    ],
+    [
+     "La proteina SNARE",
+     "avvicina e fa fondere la vescicola con la membrana bersaglio"
+    ],
+    [
+     "La proteina Rab",
+     "è una GTPasi che guida l’attracco della vescicola al compartimento giusto"
+    ],
+    [
+     "La proteina NSF",
+     "separa i complessi già usati nella fusione, consumando ATP"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Segnale e destinazione",
+   "voci": [
+    [
+     "La sequenza NLS",
+     "indirizza la proteina dentro il nucleo"
+    ],
+    [
+     "La sequenza NES",
+     "fa uscire la proteina dal nucleo"
+    ],
+    [
+     "La sequenza KDEL",
+     "trattiene la proteina nel lume del reticolo endoplasmatico"
+    ],
+    [
+     "Il mannosio-6-fosfato",
+     "indirizza un enzima ai lisosomi"
+    ],
+    [
+     "Il peptide segnale idrofobico",
+     "fa legare la particella SRP e porta il ribosoma sul reticolo"
+    ],
+    [
+     "La presequenza a elica anfipatica",
+     "indirizza la proteina alla matrice del mitocondrio"
+    ],
+    [
+     "La sequenza SKL",
+     "indirizza la proteina ai perossisomi"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Componente e funzione",
+   "voci": [
+    [
+     "L’importina",
+     "riconosce il segnale NLS e accompagna la proteina nel nucleo"
+    ],
+    [
+     "L’esportina",
+     "riconosce il segnale NES e accompagna la proteina nel citosol"
+    ],
+    [
+     "La GTPasi Ran",
+     "dà la direzione al trasporto legando GTP o GDP"
+    ],
+    [
+     "La proteina RanGEF",
+     "sostituisce il GDP con GTP dentro il nucleo"
+    ],
+    [
+     "La proteina RanGAP",
+     "stimola l’idrolisi del GTP nel citosol"
+    ],
+    [
+     "La nucleoporina",
+     "costituisce il poro nucleare"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Complesso e funzione",
+   "voci": [
+    [
+     "Il complesso TOM",
+     "fa attraversare alle proteine la membrana esterna"
+    ],
+    [
+     "Il complesso TIM23",
+     "porta nella matrice le proteine con presequenza"
+    ],
+    [
+     "Il complesso TIM22",
+     "inserisce nella membrana interna i trasportatori fatti nel citosol"
+    ],
+    [
+     "Il complesso SAM",
+     "inserisce nella membrana esterna le proteine a barile β"
+    ],
+    [
+     "Il complesso OXA",
+     "inserisce nella membrana interna le proteine sintetizzate nella matrice"
+    ],
+    [
+     "L’ATP sintasi",
+     "usa il gradiente di protoni per produrre ATP"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Via metabolica e descrizione",
+   "voci": [
+    [
+     "La glicolisi",
+     "divide il glucosio in due molecole di piruvato"
+    ],
+    [
+     "Il ciclo di Krebs",
+     "ossida l’acetil-CoA nella matrice mitocondriale"
+    ],
+    [
+     "La catena respiratoria",
+     "trasferisce elettroni all’ossigeno e pompa protoni"
+    ],
+    [
+     "La fermentazione lattica",
+     "rigenera NAD⁺ trasformando il piruvato in lattato"
+    ],
+    [
+     "La β-ossidazione",
+     "demolisce gli acidi grassi in unità di acetil-CoA"
+    ],
+    [
+     "La gluconeogenesi",
+     "produce glucosio da precursori diversi dagli zuccheri"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Processo e descrizione",
+   "voci": [
+    [
+     "La fagocitosi",
+     "ingloba particelle grandi come i batteri"
+    ],
+    [
+     "La pinocitosi",
+     "assume piccole gocce del liquido esterno"
+    ],
+    [
+     "La transcitosi",
+     "porta un carico da un lato all’altro della cellula"
+    ],
+    [
+     "La macroautofagia",
+     "racchiude parti della cellula in una vescicola a doppia membrana"
+    ],
+    [
+     "La mitofagia",
+     "elimina in modo selettivo i mitocondri danneggiati"
+    ],
+    [
+     "La microautofagia",
+     "fa introflettere la membrana del lisosoma per inglobare un po’ di citosol"
+    ],
+    [
+     "L’autofagia mediata da chaperon",
+     "fa passare singole proteine attraverso la membrana del lisosoma"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Proteina e caratteristica",
+   "voci": [
+    [
+     "L’actina",
+     "forma i microfilamenti"
+    ],
+    [
+     "La tubulina",
+     "forma i microtubuli"
+    ],
+    [
+     "La cheratina",
+     "forma i filamenti intermedi delle cellule epiteliali"
+    ],
+    [
+     "La lamina",
+     "forma una rete sotto l’involucro nucleare"
+    ],
+    [
+     "La miosina",
+     "scorre sui microfilamenti e permette la contrazione muscolare"
+    ],
+    [
+     "La chinesina",
+     "porta carichi lungo i microtubuli, di solito verso l’estremità più"
+    ],
+    [
+     "La dineina",
+     "porta carichi verso l’estremità meno dei microtubuli e muove le ciglia"
+    ],
+    [
+     "La distrofina",
+     "collega i microfilamenti alla membrana della fibra muscolare"
+    ],
+    [
+     "Il complesso Arp2/3",
+     "avvia ramificazioni laterali sui microfilamenti"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Componente e funzione",
+   "voci": [
+    [
+     "La particella SRP",
+     "riconosce il peptide segnale e rallenta la traduzione"
+    ],
+    [
+     "Il traslocone Sec61",
+     "forma il canale che fa entrare la catena nel reticolo"
+    ],
+    [
+     "Il chaperon BiP",
+     "si lega nel lume alle regioni idrofobiche delle catene non ancora ripiegate"
+    ],
+    [
+     "Il sistema ERAD",
+     "riporta nel citosol le proteine mal ripiegate per farle degradare"
+    ],
+    [
+     "La risposta UPR",
+     "aumenta i chaperon e frena la traduzione se si accumulano proteine mal ripiegate"
+    ],
+    [
+     "L’oligosaccaril transferasi",
+     "attacca un blocco di zuccheri alle asparagine della catena"
+    ],
+    [
+     "La peptidasi del segnale",
+     "taglia via il peptide segnale dalla catena"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Malattia e difetto cellulare",
+   "voci": [
+    [
+     "La fibrosi cistica",
+     "è causata da un canale per il cloruro difettoso"
+    ],
+    [
+     "La sindrome di Zellweger",
+     "è causata dalla mancata formazione dei perossisomi"
+    ],
+    [
+     "La malattia di Tay-Sachs",
+     "è causata dall’accumulo di gangliosidi nei lisosomi"
+    ],
+    [
+     "La malattia a cellule I",
+     "è causata dalla mancanza del mannosio-6-fosfato sugli enzimi lisosomiali"
+    ],
+    [
+     "La distrofia di Duchenne",
+     "è causata dall’assenza di distrofina funzionante"
+    ],
+    [
+     "La progeria di Hutchinson-Gilford",
+     "è causata da una lamina A alterata"
+    ],
+    [
+     "L’ipercolesterolemia familiare",
+     "è causata di solito da un recettore per le LDL difettoso"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Proteina di trasporto e funzione",
+   "voci": [
+    [
+     "La pompa Na⁺/K⁺",
+     "porta fuori tre ioni sodio e dentro due ioni potassio a ogni ciclo"
+    ],
+    [
+     "Il trasportatore SGLT",
+     "fa entrare glucosio insieme al sodio"
+    ],
+    [
+     "Il trasportatore GLUT",
+     "fa passare il glucosio secondo gradiente, senza sodio"
+    ],
+    [
+     "L’acquaporina",
+     "fa passare rapidamente l’acqua"
+    ],
+    [
+     "Il trasportatore ABC",
+     "usa ATP per espellere molecole diverse, compresi alcuni farmaci"
+    ],
+    [
+     "La pompa SERCA",
+     "riporta il calcio nel reticolo endoplasmatico"
+    ],
+    [
+     "Il canale del sodio voltaggio-dipendente",
+     "si apre con la depolarizzazione e fa salire il potenziale d’azione"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: pompa sodio potassio",
+   "dati": 6,
+   "domanda": "Una pompa Na⁺/K⁺ consuma 100 molecole di ATP. Quanti ioni Na⁺ sposta?",
+   "risposta": "300",
+   "spiegazione": "A ogni ATP corrispondono 3 Na⁺ verso l’esterno e 2 K⁺ verso l’interno: 100 · 3 = 300."
+  },
+  {
+   "unita": 6,
+   "titolo": "Giunzione e funzione",
+   "voci": [
+    [
+     "La giunzione occludente",
+     "sigilla lo spazio tra le cellule di un epitelio"
+    ],
+    [
+     "La giunzione aderente",
+     "collega i fasci di actina di due cellule vicine"
+    ],
+    [
+     "Il desmosoma",
+     "collega i filamenti intermedi di due cellule vicine"
+    ],
+    [
+     "L’emidesmosoma",
+     "ancora i filamenti intermedi alla lamina basale"
+    ],
+    [
+     "La giunzione comunicante",
+     "fa passare ioni e piccole molecole da una cellula all’altra"
+    ],
+    [
+     "Il contatto focale",
+     "collega l’actina alla matrice extracellulare tramite integrine"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Molecola e ruolo",
+   "voci": [
+    [
+     "Il collagene",
+     "resiste alla trazione con fibre a tripla elica"
+    ],
+    [
+     "L’elastina",
+     "permette a un tessuto stirato di tornare alla forma iniziale"
+    ],
+    [
+     "La fibronectina",
+     "è una glicoproteina della matrice che lega sia il collagene sia le cellule"
+    ],
+    [
+     "La laminina",
+     "è una delle componenti principali della lamina basale"
+    ],
+    [
+     "L’integrina",
+     "è il recettore di membrana che aggancia la cellula alla matrice"
+    ],
+    [
+     "La metalloproteasi",
+     "degrada i componenti della matrice extracellulare"
+    ],
+    [
+     "L’acido ialuronico",
+     "è un glicosamminoglicano non solforato che trattiene acqua"
+    ],
+    [
+     "La caderina",
+     "unisce cellule vicine in presenza di calcio"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Forma di segnalazione e descrizione",
+   "voci": [
+    [
+     "La segnalazione autocrina",
+     "agisce sulla stessa cellula che ha prodotto il segnale"
+    ],
+    [
+     "La segnalazione paracrina",
+     "agisce su cellule vicine attraverso il liquido extracellulare"
+    ],
+    [
+     "La segnalazione endocrina",
+     "usa ormoni che viaggiano nel sangue"
+    ],
+    [
+     "La segnalazione sinaptica",
+     "usa neurotrasmettitori liberati da un neurone vicino al bersaglio"
+    ],
+    [
+     "La segnalazione da contatto",
+     "richiede che le membrane delle due cellule si tocchino"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Proteina e funzione",
+   "voci": [
+    [
+     "L’adenilato ciclasi",
+     "produce cAMP a partire da ATP"
+    ],
+    [
+     "La guanilato ciclasi",
+     "produce cGMP a partire da GTP"
+    ],
+    [
+     "La fosfolipasi C",
+     "taglia il lipide PIP₂ in IP₃ e diacilglicerolo"
+    ],
+    [
+     "La proteina chinasi A",
+     "si attiva quando il cAMP si lega alle sue subunità regolatrici"
+    ],
+    [
+     "La proteina chinasi C",
+     "è attivata da diacilglicerolo e calcio"
+    ],
+    [
+     "La calmodulina",
+     "lega ioni calcio e poi regola altri enzimi"
+    ],
+    [
+     "La fosfodiesterasi",
+     "spegne il segnale degradando i nucleotidi ciclici"
+    ],
+    [
+     "La PI3-chinasi",
+     "fosforila il lipide PIP₂ trasformandolo in PIP₃"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Messaggero ed effetto",
+   "voci": [
+    [
+     "Il cAMP",
+     "attiva la proteina chinasi A"
+    ],
+    [
+     "L’IP₃",
+     "apre i canali del calcio nel reticolo endoplasmatico"
+    ],
+    [
+     "Il diacilglicerolo",
+     "resta nella membrana e contribuisce ad attivare la proteina chinasi C"
+    ],
+    [
+     "Il cGMP",
+     "aumenta nella muscolatura liscia dopo l’arrivo dell’ossido di azoto"
+    ],
+    [
+     "Lo ione Ca²⁺",
+     "si lega alla calmodulina"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Recettore e meccanismo",
+   "voci": [
+    [
+     "Il recettore accoppiato a proteine G",
+     "attraversa la membrana sette volte"
+    ],
+    [
+     "Il recettore tirosin-chinasico",
+     "si unisce in dimeri e si autofosforila"
+    ],
+    [
+     "Il recettore canale",
+     "si apre quando si lega il neurotrasmettitore e lascia passare ioni"
+    ],
+    [
+     "Il recettore per ormoni steroidei",
+     "agisce nel nucleo come fattore di trascrizione"
+    ],
+    [
+     "Il recettore di morte Fas",
+     "attiva la caspasi-8 e avvia l’apoptosi"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Proteina e ruolo",
+   "voci": [
+    [
+     "La proteina Ras",
+     "è una piccola GTPasi accesa dai recettori tirosin-chinasici"
+    ],
+    [
+     "Il fattore GEF",
+     "favorisce lo scambio di GDP con GTP e accende le GTPasi"
+    ],
+    [
+     "La proteina GAP",
+     "accelera l’idrolisi del GTP e spegne le GTPasi"
+    ],
+    [
+     "L’adattatore Grb2",
+     "riconosce le tirosine fosforilate del recettore"
+    ],
+    [
+     "La chinasi Raf",
+     "è la prima chinasi della cascata MAP attivata da Ras"
+    ],
+    [
+     "La chinasi ERK",
+     "è l’ultima chinasi della cascata MAP e può entrare nel nucleo"
+    ],
+    [
+     "L’arrestina",
+     "si lega ai recettori accoppiati a proteine G fosforilati e li desensibilizza"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Fase del ciclo cellulare ed evento",
+   "voci": [
+    [
+     "La fase G1",
+     "segue la mitosi ed è quella in cui la cellula cresce e valuta se dividersi"
+    ],
+    [
+     "La fase S",
+     "è quella in cui il DNA viene replicato"
+    ],
+    [
+     "La fase G2",
+     "precede la mitosi e permette di controllare il DNA già replicato"
+    ],
+    [
+     "La fase M",
+     "comprende mitosi e citodieresi"
+    ],
+    [
+     "La fase G0",
+     "è uno stato fuori dal ciclo, in cui la cellula non si prepara a dividersi"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Fase ed evento",
+   "voci": [
+    [
+     "La profase",
+     "vede i cromosomi condensarsi e il fuso iniziare a formarsi"
+    ],
+    [
+     "La prometafase",
+     "vede l’involucro nucleare dissolversi e i cinetocori agganciarsi ai microtubuli"
+    ],
+    [
+     "La metafase",
+     "vede i cromosomi allineati sul piano equatoriale"
+    ],
+    [
+     "L’anafase",
+     "vede i cromatidi fratelli separarsi verso i poli"
+    ],
+    [
+     "La telofase",
+     "vede riformarsi l’involucro nucleare attorno ai due gruppi di cromosomi"
+    ],
+    [
+     "La citodieresi",
+     "divide il citoplasma tra le due cellule figlie"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Fase della meiosi ed evento",
+   "voci": [
+    [
+     "La profase I",
+     "è quella in cui avviene il crossing-over"
+    ],
+    [
+     "La metafase I",
+     "è quella in cui le coppie di omologhi si allineano sul piano equatoriale"
+    ],
+    [
+     "L’anafase I",
+     "è quella in cui i cromosomi omologhi si separano"
+    ],
+    [
+     "La metafase II",
+     "è quella in cui i cromosomi si allineano uno per uno, con corredo già aploide"
+    ],
+    [
+     "L’anafase II",
+     "è quella in cui i cromatidi fratelli si separano"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Proteina e funzione",
+   "voci": [
+    [
+     "La proteina p53",
+     "risponde al danno al DNA attivando i geni che fermano il ciclo"
+    ],
+    [
+     "La proteina Rb",
+     "trattiene E2F finché non viene fosforilata"
+    ],
+    [
+     "Il fattore E2F",
+     "attiva i geni necessari per la fase S"
+    ],
+    [
+     "La ciclina D",
+     "attiva Cdk4 e Cdk6 in risposta ai fattori di crescita"
+    ],
+    [
+     "La ciclina B",
+     "attiva Cdk1 e fa entrare la cellula in mitosi"
+    ],
+    [
+     "L’inibitore p21",
+     "blocca le Cdk quando è attivata la risposta al danno"
+    ],
+    [
+     "Il complesso APC/C",
+     "fa degradare la securina attaccandole ubiquitina"
+    ],
+    [
+     "La separasi",
+     "taglia le coesine all’inizio dell’anafase"
+    ],
+    [
+     "La securina",
+     "tiene bloccata la separasi fino all’anafase"
+    ],
+    [
+     "La coesina",
+     "tiene uniti i cromatidi fratelli"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Proteina e ruolo nell’apoptosi",
+   "voci": [
+    [
+     "La proteina BCL2",
+     "impedisce la permeabilizzazione della membrana mitocondriale esterna"
+    ],
+    [
+     "La proteina BAX",
+     "forma pori nella membrana mitocondriale esterna"
+    ],
+    [
+     "Il citocromo c",
+     "esce dai mitocondri e si lega ad Apaf-1"
+    ],
+    [
+     "La caspasi-9",
+     "è l’iniziatrice della via intrinseca"
+    ],
+    [
+     "La caspasi-8",
+     "è l’iniziatrice della via estrinseca"
+    ],
+    [
+     "La caspasi-3",
+     "è un’esecutrice che taglia molti substrati della cellula"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Cellula e caratteristica",
+   "voci": [
+    [
+     "Lo spermatogonio",
+     "si divide per mitosi e mantiene la riserva di cellule germinali nel testicolo"
+    ],
+    [
+     "Lo spermatocito primario",
+     "affronta la prima divisione meiotica nel testicolo"
+    ],
+    [
+     "Lo spermatidio",
+     "è aploide e si trasforma in spermatozoo senza dividersi"
+    ],
+    [
+     "L’ovocito primario",
+     "resta fermo in profase I anche per molti anni"
+    ],
+    [
+     "L’ovocito secondario",
+     "resta fermo in metafase II e completa la meiosi se viene fecondato"
+    ],
+    [
+     "Il globulo polare",
+     "è una piccola cellula con pochissimo citoplasma"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Tipo di gene e ruolo",
+   "voci": [
+    [
+     "Il proto-oncogene",
+     "stimola la proliferazione in modo normale e regolato"
+    ],
+    [
+     "L’oncogene",
+     "è una versione alterata o iperattiva che spinge la cellula a dividersi"
+    ],
+    [
+     "L’oncosoppressore",
+     "frena la divisione, e di solito il danno si vede quando mancano entrambi gli alleli"
+    ],
+    [
+     "Il gene di riparazione del DNA",
+     "corregge i danni al genoma e limita l’accumulo di mutazioni"
+    ],
+    [
+     "Il gene housekeeping",
+     "è attivo in quasi tutte le cellule per le funzioni di base"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Tipo di cellula e capacità",
+   "voci": [
+    [
+     "La cellula totipotente",
+     "può formare un organismo intero, annessi embrionali compresi"
+    ],
+    [
+     "La cellula pluripotente",
+     "può dare tutti i tessuti del corpo, ma non la placenta"
+    ],
+    [
+     "La cellula multipotente",
+     "può dare solo i tipi cellulari di una certa famiglia, come quelli del sangue"
+    ],
+    [
+     "La cellula unipotente",
+     "si rinnova ma dà un solo tipo cellulare"
+    ],
+    [
+     "La cellula differenziata",
+     "ha già una funzione specializzata e di norma non dà altri tipi"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: cromosomi e meiosi",
+   "dati": 10,
+   "domanda": "Le cellule somatiche di una specie diploide hanno 8 cromosomi. Quanti ne ha un gamete?",
+   "risposta": "4",
+   "spiegazione": "La meiosi dimezza il corredo: 8 : 2 = 4."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: cromatidi in metafase",
+   "dati": 8,
+   "domanda": "Una cellula ha 2n = 8. Quanti cromatidi ci sono in tutto nella metafase della mitosi?",
+   "risposta": "16",
+   "spiegazione": "Dopo la fase S ogni cromosoma è formato da due cromatidi: 8 · 2 = 16."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: divisioni successive",
+   "dati": 6,
+   "domanda": "Una cellula si divide per mitosi 3 volte di seguito, e così tutte le figlie. Quante cellule si ottengono?",
+   "risposta": "8",
+   "spiegazione": "A ogni ciclo le cellule raddoppiano: 2 elevato a 3 = 8."
+  }
+ ],
+ "chimica": [
+  {
+   "unita": 1,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "Il protone",
+     "ha carica positiva e si trova nel nucleo"
+    ],
+    [
+     "Il neutrone",
+     "non ha carica e si trova nel nucleo"
+    ],
+    [
+     "L’elettrone",
+     "ha carica negativa e massa molto più piccola di quella dei nucleoni"
+    ],
+    [
+     "Il numero atomico",
+     "indica quanti protoni ci sono nel nucleo"
+    ],
+    [
+     "Il numero di massa",
+     "è la somma di protoni e neutroni"
+    ],
+    [
+     "L’orbitale",
+     "è la regione in cui è più probabile trovare un elettrone"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Numero quantico o regola e significato",
+   "voci": [
+    [
+     "Il numero quantico principale",
+     "indica il livello di energia e la dimensione dell’orbitale"
+    ],
+    [
+     "Il numero quantico secondario",
+     "indica la forma dell’orbitale"
+    ],
+    [
+     "Il numero quantico magnetico",
+     "indica l’orientazione dell’orbitale nello spazio"
+    ],
+    [
+     "Il numero quantico di spin",
+     "distingue due elettroni che stanno nello stesso orbitale"
+    ],
+    [
+     "La regola di Hund",
+     "dice che gli elettroni occupano da soli gli orbitali di uguale energia prima di appaiarsi"
+    ],
+    [
+     "Il principio di Pauli",
+     "dice che due elettroni di un atomo non possono avere tutti i numeri quantici uguali"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Proprietà e significato",
+   "voci": [
+    [
+     "L’elettronegatività",
+     "misura la tendenza di un atomo ad attrarre gli elettroni di un legame"
+    ],
+    [
+     "L’energia di ionizzazione",
+     "è l’energia necessaria per togliere un elettrone a un atomo isolato"
+    ],
+    [
+     "L’affinità elettronica",
+     "riguarda l’energia in gioco quando un atomo isolato acquista un elettrone"
+    ],
+    [
+     "Il raggio atomico",
+     "diminuisce da sinistra a destra in un periodo e aumenta scendendo in un gruppo"
+    ],
+    [
+     "La tensione superficiale",
+     "rende la superficie di un liquido simile a una pellicola tesa"
+    ],
+    [
+     "La tensione di vapore",
+     "è la pressione del vapore in equilibrio con il suo liquido"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Legame o interazione e caratteristica",
+   "voci": [
+    [
+     "Il legame ionico",
+     "è l’attrazione tra ioni di carica opposta"
+    ],
+    [
+     "Il legame covalente apolare",
+     "condivide elettroni in modo uguale tra due atomi identici"
+    ],
+    [
+     "Il legame covalente polare",
+     "condivide elettroni in modo disuguale tra atomi con diversa elettronegatività"
+    ],
+    [
+     "Il legame dativo",
+     "usa una coppia di elettroni fornita da uno solo dei due atomi"
+    ],
+    [
+     "Il legame metallico",
+     "tiene insieme cationi immersi in elettroni liberi di muoversi"
+    ],
+    [
+     "Il legame a idrogeno",
+     "coinvolge un H legato a N, O o F e un altro atomo molto elettronegativo"
+    ],
+    [
+     "La forza di London",
+     "nasce da dipoli istantanei e agisce anche tra molecole apolari"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Specie chimica e geometria",
+   "voci": [
+    [
+     "CO₂",
+     "ha geometria lineare con angolo di 180°"
+    ],
+    [
+     "BF₃",
+     "ha geometria trigonale planare con angoli di 120°"
+    ],
+    [
+     "CH₄",
+     "ha geometria tetraedrica con angoli di circa 109,5° e nessuna coppia solitaria"
+    ],
+    [
+     "NH₃",
+     "ha geometria piramidale con una coppia solitaria sull’atomo centrale"
+    ],
+    [
+     "H₂O",
+     "ha geometria piegata con due coppie solitarie sull’atomo centrale"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Composto e nome della classe",
+   "voci": [
+    [
+     "CaO",
+     "è un ossido basico"
+    ],
+    [
+     "NaOH",
+     "è un idrossido"
+    ],
+    [
+     "H₂O₂",
+     "è un perossido"
+    ],
+    [
+     "H₂SO₄",
+     "è un acido ossigenato"
+    ],
+    [
+     "HCl",
+     "in acqua dà un acido senza ossigeno"
+    ],
+    [
+     "NaHCO₃",
+     "è un sale che contiene ancora un idrogeno acido"
+    ],
+    [
+     "SO₃",
+     "è un’anidride, cioè l’ossido acido di un non metallo"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Formula e nome",
+   "voci": [
+    [
+     "NO₃⁻",
+     "è quella dello ione nitrato"
+    ],
+    [
+     "NO₂⁻",
+     "è quella dello ione nitrito"
+    ],
+    [
+     "SO₄²⁻",
+     "è quella dello ione solfato"
+    ],
+    [
+     "PO₄³⁻",
+     "è quella dello ione fosfato"
+    ],
+    [
+     "HCO₃⁻",
+     "è quella dello ione bicarbonato"
+    ],
+    [
+     "NH₄⁺",
+     "è quella dello ione ammonio"
+    ],
+    [
+     "CO₃²⁻",
+     "è quella dello ione carbonato"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Legge e contenuto",
+   "voci": [
+    [
+     "La legge di Boyle",
+     "dice che a temperatura costante pressione e volume sono inversamente proporzionali"
+    ],
+    [
+     "La legge di Charles",
+     "dice che a pressione costante il volume è proporzionale alla temperatura assoluta"
+    ],
+    [
+     "La legge di Gay-Lussac",
+     "dice che a volume costante la pressione è proporzionale alla temperatura assoluta"
+    ],
+    [
+     "La legge di Avogadro",
+     "dice che volumi uguali di gas, a pari temperatura e pressione, hanno lo stesso numero di molecole"
+    ],
+    [
+     "La legge di Dalton",
+     "dice che la pressione di una miscela è la somma delle pressioni parziali"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Grandezza e significato",
+   "voci": [
+    [
+     "L’entalpia",
+     "ha una variazione pari al calore scambiato a pressione costante"
+    ],
+    [
+     "L’entropia",
+     "è legata al numero di modi in cui energia e particelle possono distribuirsi"
+    ],
+    [
+     "L’energia libera di Gibbs",
+     "diminuisce in un processo spontaneo a temperatura e pressione costanti"
+    ],
+    [
+     "L’energia interna",
+     "ha una variazione pari al calore scambiato a volume costante"
+    ],
+    [
+     "La temperatura assoluta",
+     "è proporzionale all’energia cinetica media delle particelle di un gas perfetto"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Tipo di solido e caratteristica",
+   "voci": [
+    [
+     "Il solido ionico",
+     "è fragile e conduce corrente solo se fuso o sciolto"
+    ],
+    [
+     "Il solido metallico",
+     "conduce bene corrente e si può piegare o ridurre in lamine"
+    ],
+    [
+     "Il solido molecolare",
+     "è tenuto insieme da interazioni deboli e fonde di solito a bassa temperatura"
+    ],
+    [
+     "Il solido covalente",
+     "è una rete continua di legami forti, come nel diamante"
+    ],
+    [
+     "Il solido amorfo",
+     "non ha un reticolo ordinato, come il vetro"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: neutroni",
+   "dati": 8,
+   "domanda": "Quanti neutroni ha il nucleo di fosforo-32 (Z = 15)?",
+   "risposta": "17",
+   "spiegazione": "Neutroni = A − Z = 32 − 15 = 17."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: elettroni di uno ione",
+   "dati": 8,
+   "domanda": "Quanti elettroni ha lo ione Na⁺ (Z = 11)?",
+   "risposta": "10",
+   "spiegazione": "L’atomo neutro ha 11 elettroni; lo ione ne ha persi 1: 10."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: moli da massa",
+   "dati": 10,
+   "domanda": "Quante moli ci sono in 90 g di H₂O (massa molare 18 g/mol)?",
+   "risposta": "5 mol",
+   "spiegazione": "n = m : MM = 90 : 18 = 5 mol."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: massa molecolare",
+   "dati": 8,
+   "domanda": "Qual è la massa molecolare di H₂SO₄? (H = 1, S = 32, O = 16)",
+   "risposta": "98 u",
+   "spiegazione": "2 · 1 + 32 + 4 · 16 = 98 u."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: boyle",
+   "dati": 8,
+   "domanda": "Un gas perfetto occupa 4 L alla pressione di 3 atm. Che volume occupa a 6 atm, alla stessa temperatura?",
+   "risposta": "2 L",
+   "spiegazione": "A temperatura costante p · V non cambia: V = 4 · 3 : 6 = 2 L."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: charles",
+   "dati": 8,
+   "domanda": "Un gas perfetto occupa 2 L a 300 K. Che volume occupa a 600 K, alla stessa pressione?",
+   "risposta": "4 L",
+   "spiegazione": "A pressione costante V/T non cambia: V = 2 · 600 : 300 = 4 L."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: energia libera",
+   "dati": 8,
+   "domanda": "Una reazione ha ΔH = −100 kJ/mol e ΔS = 200 J/(mol·K). Quanto vale ΔG a 300 K?",
+   "risposta": "−160 kJ/mol",
+   "spiegazione": "ΔG = ΔH − TΔS = −100 − (60) = −160 kJ/mol. ΔS va portato in kJ."
+  },
+  {
+   "unita": 2,
+   "titolo": "Tipo di miscela e descrizione",
+   "voci": [
+    [
+     "La soluzione",
+     "è omogenea, con particelle di soluto non visibili nemmeno al microscopio"
+    ],
+    [
+     "Il colloide",
+     "ha particelle intermedie, che non si depositano ma diffondono la luce"
+    ],
+    [
+     "La sospensione",
+     "ha particelle solide abbastanza grandi da depositarsi col tempo"
+    ],
+    [
+     "L’emulsione",
+     "disperde goccioline di un liquido in un altro liquido"
+    ],
+    [
+     "L’aerosol",
+     "disperde particelle solide o goccioline in un gas"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Unità di concentrazione e definizione",
+   "voci": [
+    [
+     "La molarità",
+     "indica le moli di soluto per litro di soluzione"
+    ],
+    [
+     "La molalità",
+     "indica le moli di soluto per chilogrammo di solvente"
+    ],
+    [
+     "La frazione molare",
+     "è il rapporto tra le moli di un componente e le moli totali"
+    ],
+    [
+     "La percentuale m/m",
+     "indica i grammi di soluto in 100 g di soluzione"
+    ],
+    [
+     "La percentuale m/v",
+     "indica i grammi di soluto in 100 mL di soluzione"
+    ],
+    [
+     "L’osmolarità",
+     "indica le moli totali di particelle disciolte per litro di soluzione"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Legge o proprietà e contenuto",
+   "voci": [
+    [
+     "La legge di Henry",
+     "dice che la solubilità di un gas è proporzionale alla sua pressione parziale"
+    ],
+    [
+     "La legge di Raoult",
+     "dice che la tensione di vapore del solvente è proporzionale alla sua frazione molare"
+    ],
+    [
+     "L’innalzamento ebullioscopico",
+     "fa bollire la soluzione a temperatura più alta del solvente puro"
+    ],
+    [
+     "L’abbassamento crioscopico",
+     "fa congelare la soluzione a temperatura più bassa del solvente puro"
+    ],
+    [
+     "La pressione osmotica",
+     "è la pressione che serve a fermare il flusso di solvente attraverso una membrana semipermeabile"
+    ],
+    [
+     "Il fattore di van’t Hoff",
+     "indica quante particelle si formano per ogni unità di soluto disciolta"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Situazione ed effetto",
+   "voci": [
+    [
+     "Una soluzione ipotonica",
+     "fa entrare acqua nei globuli rossi, che possono scoppiare"
+    ],
+    [
+     "Una soluzione ipertonica",
+     "fa uscire acqua dai globuli rossi, che raggrinziscono"
+    ],
+    [
+     "Una soluzione isotonica",
+     "lascia invariato il volume dei globuli rossi"
+    ],
+    [
+     "Una soluzione satura",
+     "contiene la massima quantità di soluto che può restare disciolta in equilibrio"
+    ],
+    [
+     "Una soluzione non elettrolitica",
+     "non conduce corrente perché il soluto non forma ioni"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: molarità",
+   "dati": 10,
+   "domanda": "0,5 moli di soluto sono sciolte in 2 L di soluzione. Qual è la molarità?",
+   "risposta": "0,25 mol/L",
+   "spiegazione": "M = n : V = 0,5 : 2 = 0,25 mol/L."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: diluizione",
+   "dati": 8,
+   "domanda": "50 mL di una soluzione 1 M vengono portati a 250 mL con acqua. Qual è la nuova concentrazione?",
+   "risposta": "0,2 mol/L",
+   "spiegazione": "Le moli non cambiano: 1 · 50 : 250 = 0,2 mol/L."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: grammi per una soluzione",
+   "dati": 8,
+   "domanda": "Quanti grammi di NaOH (massa molare 40 g/mol) servono per preparare 0,5 L di soluzione 2 M?",
+   "risposta": "40 g",
+   "spiegazione": "n = 2 · 0,5 = 1 mol; massa = 1 · 40 = 40 g."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: percentuale m/v",
+   "dati": 8,
+   "domanda": "Quanti grammi di soluto ci sono in 500 mL di una soluzione al 0,9% m/v?",
+   "risposta": "4,5 g",
+   "spiegazione": "0,9% m/v = 0,9 g ogni 100 mL: 0,9 · 500 : 100 = 4,5 g."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: osmolarità",
+   "dati": 8,
+   "domanda": "Qual è l’osmolarità di una soluzione 0,15 M di NaCl? Considera i sali del tutto dissociati.",
+   "risposta": "0,3 osmol/L",
+   "spiegazione": "Ogni unità dà 2 particelle: 0,15 · 2 = 0,3 osmol/L."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: pressione parziale",
+   "dati": 8,
+   "domanda": "In una miscela di gas alla pressione totale di 100 kPa, un gas è il 20% delle moli. Qual è la sua pressione parziale?",
+   "risposta": "20 kPa",
+   "spiegazione": "Per la legge di Dalton p = frazione molare · p totale = 0,2 · 100 = 20 kPa."
+  },
+  {
+   "unita": 3,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "L’energia di attivazione",
+     "è la barriera di energia che i reagenti devono superare"
+    ],
+    [
+     "Lo stato di transizione",
+     "è la configurazione instabile di massima energia lungo il percorso di reazione"
+    ],
+    [
+     "L’intermedio di reazione",
+     "si forma in uno stadio e si consuma in uno successivo"
+    ],
+    [
+     "Il catalizzatore",
+     "accelera la reazione offrendo un percorso con barriera più bassa e si ritrova alla fine"
+    ],
+    [
+     "L’ordine di reazione",
+     "è la somma degli esponenti delle concentrazioni nella legge cinetica"
+    ],
+    [
+     "La molecolarità",
+     "è il numero di particelle che si urtano in un singolo stadio"
+    ],
+    [
+     "Il quoziente di reazione",
+     "ha la stessa forma della costante di equilibrio ma vale in ogni momento"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Intervento ed effetto su N₂ + 3 H₂ ⇌ 2 NH₃ (esotermica)",
+   "voci": [
+    [
+     "Aumentare la temperatura",
+     "fa diminuire il valore della costante di equilibrio"
+    ],
+    [
+     "Diminuire la temperatura",
+     "fa aumentare il valore della costante di equilibrio"
+    ],
+    [
+     "Aggiungere un catalizzatore",
+     "fa raggiungere prima l’equilibrio senza spostarlo"
+    ],
+    [
+     "Ridurre il volume del recipiente",
+     "aumenta la pressione e favorisce il lato con meno moli di gas"
+    ],
+    [
+     "Aumentare il volume del recipiente",
+     "riduce la pressione e favorisce il lato con più moli di gas"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Costante e significato",
+   "voci": [
+    [
+     "La costante Kps",
+     "riguarda l’equilibrio tra un sale poco solubile e i suoi ioni"
+    ],
+    [
+     "La costante Ka",
+     "misura la forza di un acido debole"
+    ],
+    [
+     "La costante Kb",
+     "misura la forza di una base debole"
+    ],
+    [
+     "La costante Kw",
+     "è il prodotto delle concentrazioni di H⁺ e OH⁻ in acqua"
+    ],
+    [
+     "La costante cinetica k",
+     "collega la velocità di reazione alle concentrazioni dei reagenti"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: legge cinetica",
+   "dati": 8,
+   "domanda": "Una reazione ha legge cinetica v = k[A]²[B]. Si moltiplica per 2 solo [A]. Per quanto si moltiplica la velocità?",
+   "risposta": "4",
+   "spiegazione": "L’esponente di [A] è 2: 2 elevato a 2 = 4."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: stechiometria",
+   "dati": 8,
+   "domanda": "Nella reazione 2 H₂ + O₂ → 2 H₂O, a 3 moli di O₂ quante moli di H₂O corrispondono?",
+   "risposta": "6 mol",
+   "spiegazione": "Dai coefficienti: 3 · 2 : 1 = 6 mol di H₂O."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: reagente limitante",
+   "dati": 8,
+   "domanda": "Nella reazione H₂ + Cl₂ → 2 HCl si fanno reagire 2 moli di H₂ e 5 moli di Cl₂. Quante moli di HCl si formano al massimo?",
+   "risposta": "4 mol",
+   "spiegazione": "Il reagente limitante è H₂, con 2 mol: se ne formano 2 · 2 = 4 mol."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: costante di equilibrio",
+   "dati": 8,
+   "domanda": "Per la reazione A + B ⇌ 2 C, all’equilibrio [A] = 2 M, [B] = 1 M e [C] = 4 M. Quanto vale Kc?",
+   "risposta": "8",
+   "spiegazione": "Kc = [C]² : ([A] · [B]) = 16 : 2 = 8."
+  },
+  {
+   "unita": 4,
+   "titolo": "Termine e definizione",
+   "voci": [
+    [
+     "L’acido di Brønsted-Lowry",
+     "cede uno ione H⁺"
+    ],
+    [
+     "La base di Brønsted-Lowry",
+     "accetta uno ione H⁺"
+    ],
+    [
+     "L’acido di Lewis",
+     "accetta una coppia di elettroni"
+    ],
+    [
+     "La base di Lewis",
+     "cede una coppia di elettroni"
+    ],
+    [
+     "Un anfolita",
+     "può sia cedere sia accettare uno ione H⁺"
+    ],
+    [
+     "La base di Arrhenius",
+     "libera ioni OH⁻ in acqua"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Soluzione e comportamento",
+   "voci": [
+    [
+     "NaCl in acqua",
+     "è neutra perché nessuno dei due ioni reagisce con l’acqua"
+    ],
+    [
+     "NH₄Cl in acqua",
+     "è acida perché il catione cede protoni all’acqua"
+    ],
+    [
+     "CH₃COONa in acqua",
+     "è basica perché l’anione accetta protoni dall’acqua"
+    ],
+    [
+     "HCl in acqua",
+     "è acida perché il soluto è un acido forte"
+    ],
+    [
+     "NaOH in acqua",
+     "è basica perché il soluto è una base forte"
+    ],
+    [
+     "CH₃COOH e CH₃COONa in acqua",
+     "resiste a piccole aggiunte di acidi o basi"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Alterazione e causa",
+   "voci": [
+    [
+     "L’acidosi respiratoria",
+     "deriva da un accumulo di CO₂ per ventilazione insufficiente"
+    ],
+    [
+     "L’alcalosi respiratoria",
+     "deriva da un’eccessiva eliminazione di CO₂ con la respirazione"
+    ],
+    [
+     "L’acidosi metabolica",
+     "deriva da una perdita di bicarbonato o da un accumulo di acidi non volatili"
+    ],
+    [
+     "L’alcalosi metabolica",
+     "deriva per esempio dalla perdita di acido con vomito prolungato"
+    ],
+    [
+     "L’acidosi mista",
+     "unisce un accumulo di CO₂ e una carenza di bicarbonato"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Elemento e funzione",
+   "voci": [
+    [
+     "L’anodo",
+     "è l’elettrodo in cui avviene l’ossidazione"
+    ],
+    [
+     "Il catodo",
+     "è l’elettrodo in cui avviene la riduzione"
+    ],
+    [
+     "Il ponte salino",
+     "mantiene neutre le due soluzioni lasciando passare ioni"
+    ],
+    [
+     "Il filo esterno",
+     "fa passare gli elettroni da un elettrodo all’altro"
+    ],
+    [
+     "L’equazione di Nernst",
+     "permette di calcolare il potenziale in condizioni non standard"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "L’ossidante",
+     "acquista elettroni e fa aumentare il numero di ossidazione di un’altra specie"
+    ],
+    [
+     "Il riducente",
+     "cede elettroni e fa diminuire il numero di ossidazione di un’altra specie"
+    ],
+    [
+     "L’ossidazione",
+     "è la perdita di elettroni"
+    ],
+    [
+     "La riduzione",
+     "è l’acquisto di elettroni"
+    ],
+    [
+     "La dismutazione",
+     "è la reazione in cui lo stesso elemento si ossida e si riduce"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Sistema e ruolo",
+   "voci": [
+    [
+     "Il sistema CO₂/HCO₃⁻",
+     "è il principale tampone del plasma ed è regolato da polmoni e reni"
+    ],
+    [
+     "Il sistema H₂PO₄⁻/HPO₄²⁻",
+     "ha pKa vicino a 7 ed è importante dentro le cellule e nelle urine"
+    ],
+    [
+     "L’emoglobina",
+     "è la proteina che tampona il pH nei globuli rossi"
+    ],
+    [
+     "L’ossigeno",
+     "è l’accettore finale di elettroni nella respirazione cellulare"
+    ],
+    [
+     "L’anidrasi carbonica",
+     "accelera la trasformazione di CO₂ e acqua in acido carbonico"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: pH acido forte",
+   "dati": 5,
+   "domanda": "Qual è il pH di una soluzione di HNO₃, acido forte, con concentrazione 10⁻¹ mol/L?",
+   "risposta": "1",
+   "spiegazione": "[H⁺] = 10⁻¹, quindi pH = 1."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: pH base forte",
+   "dati": 5,
+   "domanda": "Qual è il pH, a 25 °C, di una soluzione di KOH, base forte, con concentrazione 10⁻¹ mol/L?",
+   "risposta": "13",
+   "spiegazione": "pOH = 1, quindi pH = 14 − 1 = 13."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: pOH",
+   "dati": 8,
+   "domanda": "Una soluzione a 25 °C ha pH 2. Qual è il suo pOH?",
+   "risposta": "12",
+   "spiegazione": "pH + pOH = 14: pOH = 14 − 2 = 12."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: henderson",
+   "dati": 8,
+   "domanda": "Un tampone ha pKa 6,1 e il rapporto tra base coniugata e acido è 10. Qual è il pH?",
+   "risposta": "7,1",
+   "spiegazione": "pH = pKa + log(10) = 6,1 + 1 = 7,1."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: variazione di pH",
+   "dati": 6,
+   "domanda": "Il pH di una soluzione passa da 6 a 4. Di quante volte aumenta [H⁺]?",
+   "risposta": "100 volte",
+   "spiegazione": "Ogni unità di pH vale un fattore 10: 10 elevato a 2 = 100."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: numero di ossidazione",
+   "dati": 10,
+   "domanda": "Qual è il numero di ossidazione dell’azoto in HNO₃, senza il segno +?",
+   "risposta": "5",
+   "spiegazione": "O vale −2, H e K valgono +1 e la somma è zero: in HNO₃ resta +5."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: neutralizzazione",
+   "dati": 8,
+   "domanda": "Quanti mL di NaOH 0,1 M neutralizzano 50 mL di HCl 0,2 M?",
+   "risposta": "100 mL",
+   "spiegazione": "Moli uguali: 50 · 0,2 = V · 0,1, quindi V = 100 mL."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: potenziale di cella",
+   "dati": 7,
+   "domanda": "Una pila ha come catodo argento (E° = 0,8 V) e come anodo zinco (E° = −0,76 V). Qual è la differenza di potenziale standard?",
+   "risposta": "1,56 V",
+   "spiegazione": "ΔE° = E°(catodo) − E°(anodo) = 0,8 − (−0,76) = 1,56 V."
+  },
+  {
+   "unita": 5,
+   "titolo": "Composto e classe",
+   "voci": [
+    [
+     "CH₃–CH₂–CH₃",
+     "è un alcano"
+    ],
+    [
+     "CH₃–CH=CH₂",
+     "è un alchene"
+    ],
+    [
+     "CH₃–C≡CH",
+     "è un alchino"
+    ],
+    [
+     "CH₂=CH–CH=CH₂",
+     "è un diene coniugato"
+    ],
+    [
+     "C₆H₆ (benzene)",
+     "è un idrocarburo aromatico"
+    ],
+    [
+     "CH₃–CH₂–Cl",
+     "è un alogenuro alchilico"
+    ],
+    [
+     "C₆H₁₂ (cicloesano)",
+     "è un cicloalcano"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Specie reattiva e caratteristica",
+   "voci": [
+    [
+     "Il radicale",
+     "ha un elettrone spaiato"
+    ],
+    [
+     "Il carbocatione",
+     "ha un carbonio con carica positiva e solo sei elettroni esterni"
+    ],
+    [
+     "Il carboanione",
+     "ha un carbonio con carica negativa e una coppia solitaria"
+    ],
+    [
+     "Il nucleofilo",
+     "dona una coppia di elettroni a un centro povero di elettroni"
+    ],
+    [
+     "L’elettrofilo",
+     "cerca elettroni e accetta una coppia da un’altra specie"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Reazione e caratteristica",
+   "voci": [
+    [
+     "La sostituzione SN1",
+     "passa per un carbocatione e avviene in due stadi"
+    ],
+    [
+     "La sostituzione SN2",
+     "avviene in un solo stadio con inversione della configurazione"
+    ],
+    [
+     "L’addizione elettrofila",
+     "è tipica del doppio legame degli alcheni"
+    ],
+    [
+     "La sostituzione elettrofila aromatica",
+     "mantiene l’aromaticità dell’anello"
+    ],
+    [
+     "L’eliminazione",
+     "forma un doppio legame perdendo atomi da due carboni vicini"
+    ],
+    [
+     "La combustione completa",
+     "trasforma un idrocarburo in anidride carbonica e acqua"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "L’enantiomero",
+     "è l’immagine speculare non sovrapponibile di una molecola"
+    ],
+    [
+     "Il diastereoisomero",
+     "è uno stereoisomero che non è immagine speculare"
+    ],
+    [
+     "L’epimero",
+     "differisce per la configurazione di uno solo dei suoi vari centri chirali"
+    ],
+    [
+     "Il racemo",
+     "contiene in parti uguali due immagini speculari e non ruota la luce polarizzata"
+    ],
+    [
+     "Lo stereocentro",
+     "è il carbonio legato a quattro gruppi diversi"
+    ],
+    [
+     "La forma meso",
+     "ha centri chirali ma è achirale per una simmetria interna"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Composto e struttura",
+   "voci": [
+    [
+     "Il benzene",
+     "è un anello a sei carboni con sei elettroni π delocalizzati"
+    ],
+    [
+     "La pirimidina",
+     "è un anello aromatico a sei atomi, due dei quali di azoto"
+    ],
+    [
+     "La purina",
+     "è formata da due anelli condensati con quattro atomi di azoto"
+    ],
+    [
+     "Il naftalene",
+     "è formato da due anelli benzenici condensati"
+    ],
+    [
+     "Il ciclopropano",
+     "ha la tensione d’anello più alta fra questi composti"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: idrogeni degli alcani",
+   "dati": 6,
+   "domanda": "Quanti atomi di idrogeno ha una molecola di pentano, alcano lineare con 5 atomi di carbonio?",
+   "risposta": "12",
+   "spiegazione": "Negli alcani H = 2n + 2: 2 · 5 + 2 = 12."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: idrogeni degli alcheni",
+   "dati": 6,
+   "domanda": "Quanti atomi di idrogeno ha una molecola di 1-butene, con 4 atomi di carbonio?",
+   "risposta": "8",
+   "spiegazione": "Un alchene con un solo doppio legame ha 2n idrogeni: 2 · 4 = 8."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: ossigeno per la combustione",
+   "dati": 8,
+   "domanda": "Quante moli di O₂ servono per la combustione completa di 1 mole di metano (CH₄)?",
+   "risposta": "2 mol",
+   "spiegazione": "Servono C + H/4 moli di O₂ per ogni mole di idrocarburo: 2."
+  },
+  {
+   "unita": 6,
+   "titolo": "Formula generale e classe di composti",
+   "voci": [
+    [
+     "R–OH",
+     "è quella di un alcol"
+    ],
+    [
+     "R–O–R′",
+     "è quella di un etere"
+    ],
+    [
+     "R–SH",
+     "è quella di un tiolo"
+    ],
+    [
+     "R–CHO",
+     "è quella di un’aldeide"
+    ],
+    [
+     "R–CO–R′",
+     "è quella di un chetone"
+    ],
+    [
+     "R–COOH",
+     "è quella di un acido carbossilico"
+    ],
+    [
+     "R–COO–R′",
+     "è quella di un estere"
+    ],
+    [
+     "R–CO–NH₂",
+     "è quella di un’ammide"
+    ],
+    [
+     "R–NH₂",
+     "è quella di un’ammina primaria"
+    ],
+    [
+     "R–CO–S–R′",
+     "è quella di un tioestere"
+    ],
+    [
+     "R–CO–O–CO–R′",
+     "è quella di un’anidride"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Composto e descrizione",
+   "voci": [
+    [
+     "L’acetone",
+     "è il chetone più semplice"
+    ],
+    [
+     "La formaldeide",
+     "è l’aldeide più semplice"
+    ],
+    [
+     "L’acido acetico",
+     "è l’acido carbossilico dell’aceto"
+    ],
+    [
+     "Il glicerolo",
+     "è un alcol con tre gruppi ossidrilici"
+    ],
+    [
+     "L’urea",
+     "è la diammide dell’acido carbonico"
+    ],
+    [
+     "L’acido lattico",
+     "ha sia un gruppo ossidrilico sia uno carbossilico"
+    ],
+    [
+     "Il fenolo",
+     "ha un ossidrile legato direttamente a un anello benzenico"
+    ],
+    [
+     "L’anilina",
+     "ha un gruppo amminico legato a un anello benzenico"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Reazione e prodotto",
+   "voci": [
+    [
+     "L’esterificazione di Fischer",
+     "unisce un acido carbossilico e un alcol liberando acqua"
+    ],
+    [
+     "La saponificazione",
+     "idrolizza un estere in ambiente basico"
+    ],
+    [
+     "La condensazione di Claisen",
+     "unisce due esteri formando un β-chetoestere"
+    ],
+    [
+     "La condensazione aldolica",
+     "unisce due composti carbonilici formando un β-idrossi carbonile"
+    ],
+    [
+     "La decarbossilazione",
+     "libera CO₂ da un acido"
+    ],
+    [
+     "La transesterificazione",
+     "scambia il gruppo alcolico di un estere con quello di un altro alcol"
+    ],
+    [
+     "La formazione di una base di Schiff",
+     "unisce un’ammina primaria e un carbonile liberando acqua"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Trasformazione e prodotto",
+   "voci": [
+    [
+     "L’ossidazione di un alcol primario",
+     "dà un’aldeide e poi un acido carbossilico"
+    ],
+    [
+     "L’ossidazione di un alcol secondario",
+     "dà un chetone"
+    ],
+    [
+     "L’ossidazione di due tioli",
+     "dà un disolfuro"
+    ],
+    [
+     "La disidratazione di un alcol",
+     "dà un alchene o, in condizioni più blande, un etere"
+    ],
+    [
+     "La riduzione di un chetone",
+     "dà un alcol secondario"
+    ],
+    [
+     "La riduzione di un’aldeide",
+     "dà un alcol primario"
+    ],
+    [
+     "L’addizione di un alcol a un’aldeide",
+     "dà un emiacetale"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Tipo di isomeria ed esempio",
+   "voci": [
+    [
+     "L’isomeria di catena",
+     "distingue il butano dall’isobutano"
+    ],
+    [
+     "L’isomeria di posizione",
+     "distingue l’1-propanolo dal 2-propanolo"
+    ],
+    [
+     "L’isomeria di gruppo funzionale",
+     "distingue l’etanolo dall’etere dimetilico"
+    ],
+    [
+     "L’isomeria cis-trans",
+     "distingue le due forme del 2-butene"
+    ],
+    [
+     "L’isomeria ottica",
+     "distingue l’acido D-lattico dall’acido L-lattico"
+    ],
+    [
+     "La tautomeria cheto-enolica",
+     "distingue due forme in equilibrio, diverse per la posizione di un idrogeno e di un doppio legame"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Composto e caratteristica",
+   "voci": [
+    [
+     "L’acetil-CoA",
+     "è un tioestere che cede facilmente un gruppo acetile"
+    ],
+    [
+     "L’ubichinone",
+     "è un chinone che trasporta elettroni nella membrana mitocondriale"
+    ],
+    [
+     "La colina",
+     "ha un azoto quaternario con carica positiva e fa parte di molti fosfolipidi"
+    ],
+    [
+     "Il fosfoenolpiruvato",
+     "è la forma enolica fosforilata del piruvato"
+    ],
+    [
+     "L’acido ossalacetico",
+     "è un chetoacido con due gruppi carbossilici"
+    ],
+    [
+     "Il glutatione",
+     "è un tripeptide con un tiolo che si ossida facilmente"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Amminoacido e caratteristica",
+   "voci": [
+    [
+     "La glicina",
+     "è il più piccolo e non è chirale"
+    ],
+    [
+     "La cisteina",
+     "ha un gruppo –SH che può formare ponti disolfuro"
+    ],
+    [
+     "La prolina",
+     "ha la catena laterale chiusa ad anello con l’azoto e interrompe le α-eliche"
+    ],
+    [
+     "La lisina",
+     "ha un gruppo amminico in fondo alla catena laterale, carico positivamente a pH 7"
+    ],
+    [
+     "L’acido aspartico",
+     "ha una catena laterale corta con un gruppo carbossilico, carico negativamente a pH 7"
+    ],
+    [
+     "La serina",
+     "ha un gruppo –CH₂OH che può essere fosforilato"
+    ],
+    [
+     "La fenilalanina",
+     "è essenziale e ha un anello benzenico senza ossidrile"
+    ],
+    [
+     "La tirosina",
+     "ha un anello aromatico con un ossidrile e deriva dalla fenilalanina"
+    ],
+    [
+     "L’istidina",
+     "ha un anello imidazolico con pKa vicino a 6"
+    ],
+    [
+     "Il triptofano",
+     "ha un gruppo indolico, con due anelli condensati"
+    ],
+    [
+     "La metionina",
+     "contiene zolfo in un legame tioetere ed è codificato da AUG"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Carboidrato e caratteristica",
+   "voci": [
+    [
+     "Il glucosio",
+     "è l’aldoesoso più abbondante nel sangue"
+    ],
+    [
+     "Il fruttosio",
+     "è un chetoesoso presente nella frutta"
+    ],
+    [
+     "Il galattosio",
+     "è l’epimero del glucosio in posizione 4"
+    ],
+    [
+     "Il ribosio",
+     "è l’aldopentoso dell’RNA"
+    ],
+    [
+     "Il saccarosio",
+     "unisce glucosio e fruttosio e non è riducente"
+    ],
+    [
+     "Il lattosio",
+     "unisce galattosio e glucosio"
+    ],
+    [
+     "Il maltosio",
+     "unisce due glucosi con legame α(1→4)"
+    ],
+    [
+     "Il glicogeno",
+     "è il polisaccaride di riserva degli animali, molto ramificato"
+    ],
+    [
+     "La cellulosa",
+     "è un polimero di glucosio con legami β(1→4)"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Lipide e caratteristica",
+   "voci": [
+    [
+     "Il trigliceride",
+     "unisce glicerolo e tre acidi grassi"
+    ],
+    [
+     "Il glicerofosfolipide",
+     "unisce glicerolo, due acidi grassi e un gruppo fosfato"
+    ],
+    [
+     "La sfingomielina",
+     "contiene sfingosina e fosfocolina"
+    ],
+    [
+     "Il glicolipide cerebroside",
+     "contiene sfingosina e un solo zucchero, senza fosfato"
+    ],
+    [
+     "Il colesterolo",
+     "è il precursore degli ormoni steroidei e degli acidi biliari"
+    ],
+    [
+     "L’acido oleico",
+     "è un acido grasso con un solo doppio legame"
+    ],
+    [
+     "L’acido palmitico",
+     "è un acido grasso saturo con 16 atomi di carbonio"
+    ],
+    [
+     "L’acido arachidonico",
+     "è un acido grasso omega-6 con 20 atomi di carbonio"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Molecola e ruolo",
+   "voci": [
+    [
+     "L’ATP",
+     "è il nucleotide che cede energia idrolizzando un legame fosfoanidridico"
+    ],
+    [
+     "Il NAD⁺",
+     "accetta due elettroni e un protone, diventando la forma ridotta che va alla catena respiratoria"
+    ],
+    [
+     "Il FAD",
+     "accetta due elettroni e due protoni restando di solito legato all’enzima"
+    ],
+    [
+     "Il tocoferolo",
+     "è l’antiossidante liposolubile che protegge le membrane"
+    ],
+    [
+     "L’acido ascorbico",
+     "è un antiossidante idrosolubile che entra nella sintesi del collagene"
+    ],
+    [
+     "Il β-carotene",
+     "è un pigmento con molti doppi legami coniugati, precursore della vitamina A"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Legame e unità unite",
+   "voci": [
+    [
+     "Il legame peptidico",
+     "unisce due amminoacidi"
+    ],
+    [
+     "Il legame O-glicosidico",
+     "unisce due monosaccaridi"
+    ],
+    [
+     "Il legame fosfodiesterico",
+     "unisce due nucleotidi nello stesso filamento"
+    ],
+    [
+     "Il legame estereo",
+     "unisce un acido grasso al glicerolo"
+    ],
+    [
+     "Il ponte disolfuro",
+     "unisce le catene laterali di due cisteine"
+    ],
+    [
+     "Il legame N-glicosidico",
+     "unisce la base azotata allo zucchero di un nucleoside"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Reazione o fenomeno e descrizione",
+   "voci": [
+    [
+     "La mutarotazione",
+     "porta all’equilibrio le forme α e β di uno zucchero in acqua"
+    ],
+    [
+     "La reazione di Maillard",
+     "lega senza enzimi zuccheri riducenti e gruppi amminici"
+    ],
+    [
+     "La perossidazione lipidica",
+     "è una catena di radicali che danneggia gli acidi grassi insaturi"
+    ],
+    [
+     "La denaturazione",
+     "fa perdere a una proteina la forma, ma non la sequenza"
+    ],
+    [
+     "L’idrolisi peptidica",
+     "spezza una proteina aggiungendo acqua ai legami tra amminoacidi"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: legami peptidici",
+   "dati": 8,
+   "domanda": "Quanti legami peptidici uniscono i 5 amminoacidi di una singola catena lineare?",
+   "risposta": "4",
+   "spiegazione": "I legami sono uno in meno degli amminoacidi: 5 − 1 = 4."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: legami esterei e acqua",
+   "dati": 6,
+   "domanda": "Per idrolizzare del tutto 2 moli di trigliceridi, quante moli di acqua servono?",
+   "risposta": "6 mol",
+   "spiegazione": "Ogni trigliceride ha tre legami esterei: 2 · 3 = 6 mol di acqua."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: punto isoelettrico",
+   "dati": 6,
+   "domanda": "Un amminoacido con catena laterale neutra ha pKa 2,3 e 9,7. Qual è il punto isoelettrico?",
+   "risposta": "6",
+   "spiegazione": "È la media dei due pKa: (2,3 + 9,7) : 2 = 6."
+  }
+ ],
+ "fisica": [
+  {
+   "unita": 1,
+   "titolo": "Unità e grandezza",
+   "voci": [
+    [
+     "Il newton",
+     "misura la forza ed equivale a kg·m/s²"
+    ],
+    [
+     "Il joule",
+     "misura l’energia ed equivale a N·m"
+    ],
+    [
+     "Il watt",
+     "misura la potenza ed equivale a J/s"
+    ],
+    [
+     "Il pascal",
+     "misura la pressione ed equivale a N/m²"
+    ],
+    [
+     "L’hertz",
+     "misura la frequenza ed equivale a 1/s"
+    ],
+    [
+     "Il volt",
+     "misura la differenza di potenziale ed equivale a J/C"
+    ],
+    [
+     "Il coulomb",
+     "misura la carica elettrica ed equivale ad A·s"
+    ],
+    [
+     "L’ohm",
+     "misura la resistenza elettrica ed equivale a V/A"
+    ],
+    [
+     "Il farad",
+     "misura la capacità elettrica ed equivale a C/V"
+    ],
+    [
+     "Il weber",
+     "misura il flusso magnetico ed equivale a T·m²"
+    ],
+    [
+     "Il becquerel",
+     "misura l’attività di una sorgente radioattiva, in decadimenti al secondo"
+    ],
+    [
+     "La diottria",
+     "misura il potere di una lente ed equivale a 1/m"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "Il prodotto scalare",
+     "dà un numero e si annulla se i due vettori sono perpendicolari"
+    ],
+    [
+     "Il prodotto vettoriale",
+     "dà un vettore e si annulla se i due vettori sono paralleli"
+    ],
+    [
+     "Una grandezza estensiva",
+     "dipende dalla quantità di materia, come la massa"
+    ],
+    [
+     "Una grandezza intensiva",
+     "non dipende dalla quantità di materia, come la temperatura"
+    ],
+    [
+     "Una grandezza scalare",
+     "è descritta del tutto da un numero e da un’unità di misura"
+    ]
+   ]
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: metri al secondo",
+   "dati": 8,
+   "domanda": "Quanto vale una velocità di 36 km/h in m/s?",
+   "risposta": "10 m/s",
+   "spiegazione": "Si divide per 3,6: 36 : 3,6 = 10 m/s."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: conversioni",
+   "dati": 10,
+   "domanda": "Quanto vale 2,5 m² in cm²?",
+   "risposta": "25000 cm²",
+   "spiegazione": "Un metro quadrato è 10⁴ cm². Risultato: 25000 cm²."
+  },
+  {
+   "unita": 1,
+   "titolo": "Calcolo: pitagora",
+   "dati": 6,
+   "domanda": "Due forze perpendicolari di 6 N e 8 N agiscono sullo stesso punto. Quanto vale il modulo della risultante?",
+   "risposta": "10 N",
+   "spiegazione": "Vale il teorema di Pitagora: √(6² + 8²) = 10 N."
+  },
+  {
+   "unita": 2,
+   "titolo": "Legge o principio e contenuto",
+   "voci": [
+    [
+     "Il primo principio della dinamica",
+     "dice che senza forza risultante la velocità non cambia"
+    ],
+    [
+     "Il secondo principio della dinamica",
+     "dice che l’accelerazione è proporzionale alla forza risultante e inversamente alla massa"
+    ],
+    [
+     "Il terzo principio della dinamica",
+     "dice che due corpi si scambiano forze uguali in modulo e opposte in verso"
+    ],
+    [
+     "La legge di Hooke",
+     "dice che la forza elastica è proporzionale all’allungamento"
+    ],
+    [
+     "Il teorema dell’energia cinetica",
+     "dice che il lavoro totale è uguale alla variazione di ½mv²"
+    ],
+    [
+     "La legge di gravitazione universale",
+     "dice che due masse si attraggono in modo inverso al quadrato della distanza"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Grandezza e definizione",
+   "voci": [
+    [
+     "L’accelerazione",
+     "è la variazione di velocità nell’unità di tempo"
+    ],
+    [
+     "La quantità di moto",
+     "è il prodotto di massa e velocità"
+    ],
+    [
+     "L’impulso",
+     "è il prodotto di una forza per il tempo in cui agisce"
+    ],
+    [
+     "Il lavoro",
+     "è il prodotto scalare di forza e spostamento"
+    ],
+    [
+     "La potenza",
+     "è il lavoro compiuto nell’unità di tempo"
+    ],
+    [
+     "Il momento di una forza",
+     "è il prodotto della forza per il braccio"
+    ],
+    [
+     "L’energia cinetica",
+     "dipende dalla massa e dal quadrato della velocità"
+    ],
+    [
+     "L’energia potenziale gravitazionale",
+     "dipende dalla quota del corpo"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Moto e caratteristica",
+   "voci": [
+    [
+     "Il moto rettilineo uniforme",
+     "ha velocità costante in modulo, direzione e verso"
+    ],
+    [
+     "Il moto uniformemente accelerato",
+     "ha velocità che varia di quantità uguali in tempi uguali lungo una retta"
+    ],
+    [
+     "Il moto circolare uniforme",
+     "ha velocità costante in modulo e accelerazione diretta verso il centro"
+    ],
+    [
+     "Il moto parabolico",
+     "unisce un moto uniforme in orizzontale e uno accelerato in verticale"
+    ],
+    [
+     "Il moto armonico",
+     "ha accelerazione proporzionale allo spostamento e di verso opposto"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Forza e caratteristica",
+   "voci": [
+    [
+     "L’attrito statico",
+     "si oppone all’inizio del movimento e può crescere fino a un valore massimo"
+    ],
+    [
+     "L’attrito dinamico",
+     "si oppone allo scorrimento di un corpo già in moto su una superficie"
+    ],
+    [
+     "La forza peso",
+     "è uguale al prodotto della massa per l’accelerazione di gravità"
+    ],
+    [
+     "La forza normale",
+     "è esercitata da una superficie in direzione perpendicolare a essa"
+    ],
+    [
+     "La tensione",
+     "è trasmessa da una fune tesa lungo la sua direzione"
+    ],
+    [
+     "La forza elastica",
+     "tende a riportare una molla alla lunghezza di riposo"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Leva e caratteristica",
+   "voci": [
+    [
+     "La leva di primo genere",
+     "ha il fulcro tra le due forze, come l’articolazione che regge la testa"
+    ],
+    [
+     "La leva di secondo genere",
+     "ha la resistenza tra fulcro e potenza, come il piede sulle punte"
+    ],
+    [
+     "La leva di terzo genere",
+     "ha la potenza tra fulcro e resistenza, come l’avambraccio mosso dal bicipite"
+    ],
+    [
+     "La leva vantaggiosa",
+     "ha il braccio della potenza più lungo di quello della resistenza"
+    ],
+    [
+     "La leva indifferente",
+     "ha i due bracci della stessa lunghezza"
+    ]
+   ]
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: velocità finale",
+   "dati": 8,
+   "domanda": "Un corpo parte da fermo con accelerazione costante di 3 m/s². Che velocità ha dopo 4 s?",
+   "risposta": "12 m/s",
+   "spiegazione": "v = a · t = 3 · 4 = 12 m/s."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: spazio in accelerazione",
+   "dati": 8,
+   "domanda": "Un corpo parte da fermo con accelerazione costante di 4 m/s². Quanto spazio percorre in 3 s?",
+   "risposta": "18 m",
+   "spiegazione": "s = ½ · a · t² = ½ · 4 · 9 = 18 m."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: accelerazione media",
+   "dati": 8,
+   "domanda": "La velocità di un corpo passa da 0 m/s a 30 m/s in 6 s. Quanto vale il modulo dell’accelerazione media?",
+   "risposta": "5 m/s²",
+   "spiegazione": "a = Δv : Δt = 30 : 6 = 5 m/s², in modulo."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: velocità media",
+   "dati": 8,
+   "domanda": "Un’auto percorre 150 km in 2 h. Qual è la sua velocità media?",
+   "risposta": "75 km/h",
+   "spiegazione": "v = s : t = 150 : 2 = 75 km/h."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: caduta libera",
+   "dati": 6,
+   "domanda": "Un sasso cade da fermo senza attrito (g = 10 m/s²). Di quanti metri è sceso dopo 1 s?",
+   "risposta": "5 m",
+   "spiegazione": "h = ½ · g · t² = 5 · 1 = 5 m."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: seconda legge",
+   "dati": 8,
+   "domanda": "Una forza risultante di 12 N agisce su un corpo di 3 kg. Qual è l’accelerazione?",
+   "risposta": "4 m/s²",
+   "spiegazione": "a = F : m = 12 : 3 = 4 m/s²."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: forza con attrito",
+   "dati": 8,
+   "domanda": "Una cassa di 5 kg è spinta in orizzontale con 40 N, mentre l’attrito vale 10 N. Qual è l’accelerazione?",
+   "risposta": "6 m/s²",
+   "spiegazione": "Forza risultante 40 − 10 = 30 N; a = 30 : 5 = 6 m/s²."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: peso",
+   "dati": 6,
+   "domanda": "Quanto pesa un corpo di 5 kg, con g = 10 m/s²?",
+   "risposta": "50 N",
+   "spiegazione": "P = m · g = 5 · 10 = 50 N. Il peso è una forza e si misura in newton."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: hooke",
+   "dati": 8,
+   "domanda": "Una molla di costante 100 N/m è allungata di 0,2 m. Quanto vale la forza elastica?",
+   "risposta": "20 N",
+   "spiegazione": "F = k · x = 100 · 0,2 = 20 N."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: energia elastica",
+   "dati": 6,
+   "domanda": "Una molla di costante 100 N/m è compressa di 0,2 m. Quanta energia elastica contiene?",
+   "risposta": "2 J",
+   "spiegazione": "E = ½ · k · x² = ½ · 100 · 0,04 = 2 J."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: energia cinetica",
+   "dati": 8,
+   "domanda": "Qual è l’energia cinetica di un corpo di 2 kg che si muove a 3 m/s?",
+   "risposta": "9 J",
+   "spiegazione": "E = ½ · m · v² = ½ · 2 · 9 = 9 J."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: energia potenziale",
+   "dati": 8,
+   "domanda": "Di quanto aumenta l’energia potenziale di un corpo di 3 kg sollevato di 4 m, con g = 10 m/s²?",
+   "risposta": "120 J",
+   "spiegazione": "ΔE = m · g · h = 3 · 10 · 4 = 120 J."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: conservazione energia",
+   "dati": 6,
+   "domanda": "Un corpo cade da fermo da 5 m senza attriti (g = 10 m/s²). Con che velocità arriva a terra?",
+   "risposta": "10 m/s",
+   "spiegazione": "½mv² = mgh, quindi v = √(2 · 10 · 5) = 10 m/s. La massa non conta."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: potenza",
+   "dati": 6,
+   "domanda": "Un sollevatore alza un carico di 50 kg di 4 m in 5 s, a velocità costante (g = 10 m/s²). Che potenza media sviluppa?",
+   "risposta": "400 W",
+   "spiegazione": "L = 50 · 10 · 4 = 2000 J; P = 2000 : 5 = 400 W."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: urto anelastico",
+   "dati": 6,
+   "domanda": "Un corpo di 2 kg a 6 m/s urta un corpo fermo di 1 kg e i due restano uniti. Con che velocità proseguono, senza attriti?",
+   "risposta": "4 m/s",
+   "spiegazione": "La quantità di moto si conserva: 2 · 6 = 3 · v, quindi v = 4 m/s."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: leva",
+   "dati": 6,
+   "domanda": "In una leva un peso di 40 N agisce a 30 cm dal fulcro. Che forza serve a 10 cm dal fulcro per l’equilibrio, se entrambe sono perpendicolari alla leva?",
+   "risposta": "120 N",
+   "spiegazione": "I momenti si equilibrano: 40 · 30 = F · 10, quindi F = 120 N."
+  },
+  {
+   "unita": 2,
+   "titolo": "Calcolo: centripeta",
+   "dati": 6,
+   "domanda": "Un corpo percorre una circonferenza di raggio 2 m a velocità costante di 4 m/s. Qual è l’accelerazione centripeta?",
+   "risposta": "8 m/s²",
+   "spiegazione": "a = v² : r = 16 : 2 = 8 m/s²."
+  },
+  {
+   "unita": 3,
+   "titolo": "Legge o principio e contenuto",
+   "voci": [
+    [
+     "La legge di Stevino",
+     "dice che la pressione in un liquido cresce in proporzione alla profondità"
+    ],
+    [
+     "Il principio di Pascal",
+     "dice che una pressione applicata a un fluido chiuso si trasmette uguale in ogni punto"
+    ],
+    [
+     "Il principio di Archimede",
+     "dice che la spinta verso l’alto è pari al peso del fluido spostato"
+    ],
+    [
+     "L’equazione di continuità",
+     "dice che la velocità aumenta dove la sezione del condotto diminuisce"
+    ],
+    [
+     "Il teorema di Bernoulli",
+     "esprime la conservazione dell’energia in un fluido ideale in moto"
+    ],
+    [
+     "La legge di Poiseuille",
+     "dice che la portata laminare dipende dalla quarta potenza del raggio"
+    ],
+    [
+     "La legge di Laplace",
+     "lega la sovrappressione di una bolla alla tensione superficiale e al raggio"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "La densità",
+     "è il rapporto tra massa e volume"
+    ],
+    [
+     "La pressione",
+     "è il rapporto tra forza perpendicolare e superficie"
+    ],
+    [
+     "La portata",
+     "è il volume di fluido che attraversa una sezione nell’unità di tempo"
+    ],
+    [
+     "La viscosità",
+     "misura l’attrito interno tra gli strati di un fluido"
+    ],
+    [
+     "La capillarità",
+     "fa risalire un liquido in un tubo sottile"
+    ],
+    [
+     "La tensione superficiale",
+     "spinge una goccia ad assumere forma sferica"
+    ],
+    [
+     "La turbolenza",
+     "compare a velocità elevate, con vortici e moto disordinato"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Strumento o situazione e descrizione",
+   "voci": [
+    [
+     "Il barometro di Torricelli",
+     "misura la pressione atmosferica con una colonna di mercurio"
+    ],
+    [
+     "Il manometro",
+     "misura la differenza tra la pressione di un fluido e quella di riferimento"
+    ],
+    [
+     "Il torchio idraulico",
+     "moltiplica una forza trasmettendo la stessa pressione a una superficie maggiore"
+    ],
+    [
+     "La stenosi",
+     "è un restringimento del vaso, dove il sangue scorre più veloce"
+    ],
+    [
+     "L’aneurisma",
+     "è una dilatazione del vaso, dove il sangue scorre più lento"
+    ],
+    [
+     "Il moto laminare",
+     "procede in strati ordinati con profilo di velocità parabolico"
+    ]
+   ]
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: densità",
+   "dati": 8,
+   "domanda": "Un campione ha massa 500 g e volume 250 cm³. Qual è la sua densità?",
+   "risposta": "2 g/cm³",
+   "spiegazione": "ρ = m : V = 500 : 250 = 2 g/cm³."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: pressione",
+   "dati": 8,
+   "domanda": "Una forza di 200 N agisce perpendicolarmente su una superficie di 0,5 m². Quanto vale la pressione?",
+   "risposta": "400 Pa",
+   "spiegazione": "p = F : A = 200 : 0,5 = 400 Pa."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: stevino",
+   "dati": 8,
+   "domanda": "Quanto vale la pressione dovuta alla sola acqua (1000 kg/m³, g = 10 m/s²) a 2 m di profondità?",
+   "risposta": "20 kPa",
+   "spiegazione": "p = ρ · g · h = 1000 · 10 · 2 = 20000 Pa = 20 kPa."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: archimede",
+   "dati": 8,
+   "domanda": "Un corpo di volume 0,002 m³ è tutto immerso in acqua (1000 kg/m³, g = 10 m/s²). Quanto vale la spinta di Archimede?",
+   "risposta": "20 N",
+   "spiegazione": "S = ρ · V · g = 1000 · 0,002 · 10 = 20 N."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: galleggiamento",
+   "dati": 8,
+   "domanda": "Un corpo di densità 600 kg/m³ galleggia in acqua (1000 kg/m³). Quale percentuale del suo volume è immersa?",
+   "risposta": "60%",
+   "spiegazione": "La frazione immersa è il rapporto tra le densità: 600 : 1000 = 60%."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: peso apparente",
+   "dati": 6,
+   "domanda": "Un oggetto pesa 20 N in aria e ha volume 0,0005 m³. Quanto sembra pesare tutto immerso in acqua (1000 kg/m³, g = 10 m/s²)?",
+   "risposta": "15 N",
+   "spiegazione": "Si sottrae la spinta: 20 − 5 = 15 N."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: torchio",
+   "dati": 6,
+   "domanda": "In un torchio idraulico si applicano 50 N su un pistone di 4 cm². Che forza si ottiene su un pistone di 40 cm²?",
+   "risposta": "500 N",
+   "spiegazione": "La pressione è la stessa: F = 50 · 40 : 4 = 500 N."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: continuità",
+   "dati": 8,
+   "domanda": "Un fluido incomprimibile scorre a 3 m/s in un condotto di 6 cm². Che velocità ha dove la sezione è 2 cm²?",
+   "risposta": "9 m/s",
+   "spiegazione": "A · v è costante: 6 · 3 = 2 · v, quindi v = 9 m/s."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: portata",
+   "dati": 6,
+   "domanda": "Un rubinetto versa 6 L in 3 min. Quanto vale la portata?",
+   "risposta": "2 L/min",
+   "spiegazione": "Q = V : t = 6 : 3 = 2 L/min."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: poiseuille raggio",
+   "dati": 4,
+   "domanda": "In un vaso il raggio raddoppia, a parità di lunghezza, viscosità e differenza di pressione. Nel moto laminare, di quante volte aumenta la portata?",
+   "risposta": "16 volte",
+   "spiegazione": "La portata dipende da r⁴: 2 elevato a 4 = 16."
+  },
+  {
+   "unita": 3,
+   "titolo": "Calcolo: resistenze idrauliche",
+   "dati": 6,
+   "domanda": "Due vasi in serie hanno resistenze idrauliche 2 e 3 nelle stesse unità. Quanto vale la resistenza totale?",
+   "risposta": "5",
+   "spiegazione": "In serie le resistenze si sommano: 2 + 3 = 5."
+  },
+  {
+   "unita": 4,
+   "titolo": "Grandezza e definizione",
+   "voci": [
+    [
+     "Il periodo",
+     "è il tempo di un’oscillazione completa"
+    ],
+    [
+     "La frequenza",
+     "è il numero di oscillazioni al secondo"
+    ],
+    [
+     "L’ampiezza",
+     "è lo spostamento massimo dalla posizione di equilibrio"
+    ],
+    [
+     "La lunghezza d’onda",
+     "è la distanza tra due creste successive"
+    ],
+    [
+     "L’intensità",
+     "è l’energia che attraversa l’unità di superficie nell’unità di tempo"
+    ],
+    [
+     "La pulsazione",
+     "è uguale a 2π diviso per il periodo"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Onda o fenomeno e descrizione",
+   "voci": [
+    [
+     "L’onda longitudinale",
+     "fa oscillare il mezzo nella direzione di propagazione"
+    ],
+    [
+     "L’onda trasversale",
+     "fa oscillare il mezzo in direzione perpendicolare alla propagazione"
+    ],
+    [
+     "L’interferenza costruttiva",
+     "si ha quando le creste di due onde coincidono e l’ampiezza aumenta"
+    ],
+    [
+     "L’interferenza distruttiva",
+     "si ha quando le creste di un’onda coincidono con le valli dell’altra"
+    ],
+    [
+     "L’effetto Doppler",
+     "cambia la frequenza percepita se sorgente e osservatore si avvicinano o allontanano"
+    ],
+    [
+     "L’ultrasuono",
+     "è un’onda sonora con frequenza sopra i 20 kHz, usata nelle ecografie"
+    ]
+   ]
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: periodo e frequenza",
+   "dati": 8,
+   "domanda": "Un’oscillazione ha periodo 0,1 s. Qual è la frequenza?",
+   "risposta": "10 Hz",
+   "spiegazione": "f = 1 : T = 1 : 0,1 = 10 Hz."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: velocità dell’onda",
+   "dati": 8,
+   "domanda": "Un’onda ha frequenza 20 Hz e lunghezza d’onda 3 m. A che velocità si propaga?",
+   "risposta": "60 m/s",
+   "spiegazione": "v = λ · f = 3 · 20 = 60 m/s."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: lunghezza d’onda",
+   "dati": 8,
+   "domanda": "Un suono di 170 Hz si propaga a 340 m/s. Qual è la sua lunghezza d’onda?",
+   "risposta": "2 m",
+   "spiegazione": "λ = v : f = 340 : 170 = 2 m."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: decibel",
+   "dati": 5,
+   "domanda": "L’intensità di un suono diventa 10 volte maggiore. Di quanto aumenta il livello sonoro?",
+   "risposta": "10 dB",
+   "spiegazione": "ΔL = 10 · log(10) = 10 · 1 = 10 dB."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: inverso del quadrato",
+   "dati": 5,
+   "domanda": "Ci si allontana da una piccola sorgente sonora fino a una distanza 3 volte maggiore. Di quante volte diminuisce l’intensità?",
+   "risposta": "9 volte",
+   "spiegazione": "L’intensità dipende dall’inverso del quadrato della distanza: 3² = 9."
+  },
+  {
+   "unita": 4,
+   "titolo": "Calcolo: intensità e ampiezza",
+   "dati": 4,
+   "domanda": "L’ampiezza di un’onda diventa 2 volte maggiore, a parità di frequenza e di mezzo. Di quante volte aumenta l’intensità?",
+   "risposta": "4 volte",
+   "spiegazione": "L’intensità è proporzionale al quadrato dell’ampiezza: 2² = 4."
+  },
+  {
+   "unita": 5,
+   "titolo": "Trasformazione e caratteristica",
+   "voci": [
+    [
+     "La trasformazione isoterma",
+     "avviene a temperatura costante"
+    ],
+    [
+     "La trasformazione isobara",
+     "avviene a pressione costante"
+    ],
+    [
+     "La trasformazione isocora",
+     "avviene a volume costante, quindi senza lavoro"
+    ],
+    [
+     "La trasformazione adiabatica",
+     "avviene senza scambio di calore"
+    ],
+    [
+     "La trasformazione ciclica",
+     "riporta il gas allo stato iniziale"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Concetto e significato",
+   "voci": [
+    [
+     "Il calore specifico",
+     "è il calore che scalda di un grado l’unità di massa"
+    ],
+    [
+     "La capacità termica",
+     "è il calore che scalda di un grado un intero corpo"
+    ],
+    [
+     "Il calore latente",
+     "è il calore che fa cambiare stato all’unità di massa senza variare la temperatura"
+    ],
+    [
+     "L’energia interna",
+     "dipende solo dalla temperatura in un gas perfetto"
+    ],
+    [
+     "Il rendimento",
+     "è il rapporto tra lavoro prodotto e calore assorbito in una macchina termica"
+    ],
+    [
+     "L’entropia",
+     "non diminuisce mai in un sistema isolato"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Processo e descrizione",
+   "voci": [
+    [
+     "La conduzione",
+     "trasferisce calore per contatto, senza spostamento di materia"
+    ],
+    [
+     "La convezione",
+     "trasferisce calore con il movimento di un fluido"
+    ],
+    [
+     "L’irraggiamento",
+     "trasferisce calore con onde elettromagnetiche, anche nel vuoto"
+    ],
+    [
+     "L’evaporazione",
+     "fa passare un liquido a vapore solo dalla superficie, a qualunque temperatura"
+    ],
+    [
+     "L’ebollizione",
+     "fa passare un liquido a vapore in tutto il volume, a una temperatura precisa"
+    ],
+    [
+     "La fusione",
+     "fa passare un solido allo stato liquido"
+    ],
+    [
+     "La sublimazione",
+     "fa passare un solido direttamente a vapore"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Principio e contenuto",
+   "voci": [
+    [
+     "Il principio zero",
+     "dice che due corpi in equilibrio termico con un terzo lo sono anche tra loro"
+    ],
+    [
+     "Il primo principio",
+     "lega la variazione di energia interna a calore e lavoro"
+    ],
+    [
+     "L’enunciato di Kelvin",
+     "dice che non si può trasformare in lavoro tutto il calore preso da una sola sorgente in un ciclo"
+    ],
+    [
+     "L’enunciato di Clausius",
+     "dice che il calore non passa da solo da un corpo freddo a uno caldo"
+    ],
+    [
+     "Il teorema di Carnot",
+     "dice che il rendimento massimo dipende solo dalle temperature delle due sorgenti"
+    ]
+   ]
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: kelvin",
+   "dati": 8,
+   "domanda": "A quanti kelvin corrispondono 0 °C, usando 273 come differenza tra le scale?",
+   "risposta": "273 K",
+   "spiegazione": "T = 0 + 273 = 273 K."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: calorimetria",
+   "dati": 8,
+   "domanda": "Quanto calore serve per aumentare di 10 °C la temperatura di 2 kg di acqua? (c = 4,2 kJ/(kg·K))",
+   "risposta": "84 kJ",
+   "spiegazione": "Q = m · c · ΔT = 2 · 4,2 · 10 = 84 kJ."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: temperatura di equilibrio",
+   "dati": 8,
+   "domanda": "Si mescolano 1 kg di acqua a 20 °C e 3 kg a 60 °C, senza dispersioni. Qual è la temperatura finale?",
+   "risposta": "50 °C",
+   "spiegazione": "È la media pesata sulle masse: (1 · 20 + 3 · 60) : 4 = 50 °C."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: energia interna",
+   "dati": 8,
+   "domanda": "Un gas assorbe 800 J di calore e compie 300 J di lavoro. Di quanto aumenta la sua energia interna?",
+   "risposta": "500 J",
+   "spiegazione": "ΔU = Q − L = 800 − 300 = 500 J."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: lavoro isobaro",
+   "dati": 8,
+   "domanda": "Un gas si espande alla pressione costante di 100 kPa, da 2 L a 5 L. Quanto lavoro compie?",
+   "risposta": "300 J",
+   "spiegazione": "L = p · ΔV = 100 kPa · 3 L = 300 J, perché 1 kPa · L = 1 J."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: rendimento",
+   "dati": 8,
+   "domanda": "Una macchina termica assorbe 500 J e compie 100 J di lavoro a ogni ciclo. Qual è il suo rendimento?",
+   "risposta": "20%",
+   "spiegazione": "η = L : Q = 100 : 500 = 20%."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: carnot",
+   "dati": 8,
+   "domanda": "Una macchina di Carnot lavora tra 400 K e 300 K. Qual è il suo rendimento?",
+   "risposta": "25%",
+   "spiegazione": "η = 1 − 300 : 400 = 25%."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: gas a volume costante",
+   "dati": 8,
+   "domanda": "Un gas perfetto chiuso in un recipiente rigido ha pressione 2 atm a 300 K. Che pressione ha a 450 K?",
+   "risposta": "3 atm",
+   "spiegazione": "A volume costante p/T non cambia: p = 2 · 450 : 300 = 3 atm."
+  },
+  {
+   "unita": 5,
+   "titolo": "Calcolo: calore latente",
+   "dati": 6,
+   "domanda": "Quanto calore serve per fondere 3 kg di ghiaccio a 0 °C? (calore latente 334 kJ/kg)",
+   "risposta": "1002 kJ",
+   "spiegazione": "Q = m · λ = 3 · 334 = 1002 kJ."
+  },
+  {
+   "unita": 6,
+   "titolo": "Legge e contenuto",
+   "voci": [
+    [
+     "La legge di Coulomb",
+     "dice che la forza tra due cariche è inversa al quadrato della distanza"
+    ],
+    [
+     "La prima legge di Ohm",
+     "dice che tensione e corrente sono proporzionali"
+    ],
+    [
+     "La seconda legge di Ohm",
+     "lega la resistenza di un filo a materiale, lunghezza e sezione"
+    ],
+    [
+     "La legge di Faraday-Neumann",
+     "dice che un flusso magnetico variabile induce una forza elettromotrice"
+    ],
+    [
+     "La legge di Lenz",
+     "dice che la corrente indotta si oppone alla variazione che l’ha prodotta"
+    ],
+    [
+     "La legge di Joule",
+     "dà il calore prodotto da una corrente in una resistenza"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Grandezza e definizione",
+   "voci": [
+    [
+     "L’intensità di corrente",
+     "è la carica che attraversa una sezione nell’unità di tempo"
+    ],
+    [
+     "Il campo elettrico",
+     "è la forza per unità di carica in un punto"
+    ],
+    [
+     "Il potenziale elettrico",
+     "è l’energia potenziale per unità di carica"
+    ],
+    [
+     "La capacità",
+     "è il rapporto tra la carica di un condensatore e la tensione ai suoi capi"
+    ],
+    [
+     "La resistività",
+     "è una proprietà del materiale di un filo, indipendente da lunghezza e sezione"
+    ],
+    [
+     "Il flusso magnetico",
+     "dipende dal campo, dalla superficie attraversata e dall’angolo tra loro"
+    ],
+    [
+     "La forza elettromotrice",
+     "è il lavoro per unità di carica compiuto da un generatore"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Dispositivo o materiale e caratteristica",
+   "voci": [
+    [
+     "Il condensatore",
+     "accumula carica su due armature separate"
+    ],
+    [
+     "Il resistore",
+     "trasforma energia elettrica in calore"
+    ],
+    [
+     "Il generatore",
+     "mantiene una differenza di potenziale in un circuito"
+    ],
+    [
+     "Il conduttore",
+     "ha cariche libere di muoversi"
+    ],
+    [
+     "Il dielettrico",
+     "non conduce, si polarizza e aumenta la capacità"
+    ],
+    [
+     "L’amperometro",
+     "misura la corrente e va messo in serie"
+    ],
+    [
+     "Il voltmetro",
+     "misura la tensione e va messo in parallelo"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Fenomeno e descrizione",
+   "voci": [
+    [
+     "L’induzione elettrostatica",
+     "separa le cariche di un conduttore vicino a un corpo carico"
+    ],
+    [
+     "La polarizzazione",
+     "orienta o deforma le molecole di un isolante in un campo elettrico"
+    ],
+    [
+     "L’effetto Joule",
+     "riscalda un conduttore percorso da corrente"
+    ],
+    [
+     "L’esperimento di Oersted",
+     "mostra che una corrente elettrica devia un ago magnetico"
+    ],
+    [
+     "L’induzione elettromagnetica",
+     "genera una tensione quando cambia il flusso magnetico"
+    ],
+    [
+     "La forza di Lorentz",
+     "agisce su una carica in moto e resta perpendicolare alla velocità"
+    ]
+   ]
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: ohm corrente",
+   "dati": 8,
+   "domanda": "Una resistenza di 6 Ω è collegata a una tensione di 24 V. Che corrente la attraversa?",
+   "risposta": "4 A",
+   "spiegazione": "I = V : R = 24 : 6 = 4 A."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: ohm tensione",
+   "dati": 6,
+   "domanda": "Una corrente di 2 A attraversa una resistenza di 15 Ω. Qual è la tensione ai suoi capi?",
+   "risposta": "30 V",
+   "spiegazione": "V = R · I = 15 · 2 = 30 V."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: resistenze in serie",
+   "dati": 6,
+   "domanda": "Due resistenze di 3 Ω e 5 Ω sono in serie con un generatore ideale da 16 V. Che corrente passa?",
+   "risposta": "2 A",
+   "spiegazione": "R = 3 + 5 = 8 Ω; I = 16 : 8 = 2 A."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: resistenze in parallelo",
+   "dati": 8,
+   "domanda": "Due resistenze di 3 Ω e 6 Ω sono in parallelo. Qual è la resistenza equivalente?",
+   "risposta": "2 Ω",
+   "spiegazione": "R = (3 · 6) : (3 + 6) = 2 Ω, minore di entrambe."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: potenza elettrica",
+   "dati": 8,
+   "domanda": "Un apparecchio alimentato a 12 V assorbe 3 A. Quanta potenza usa?",
+   "risposta": "36 W",
+   "spiegazione": "P = V · I = 12 · 3 = 36 W."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: potenza su resistenza",
+   "dati": 6,
+   "domanda": "Una resistenza di 10 Ω è percorsa da 2 A. Quanta potenza dissipa?",
+   "risposta": "40 W",
+   "spiegazione": "P = R · I² = 10 · 4 = 40 W."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: energia consumata",
+   "dati": 6,
+   "domanda": "Quanta energia consuma un apparecchio da 100 W acceso per 5 h?",
+   "risposta": "0,5 kWh",
+   "spiegazione": "E = P · t = 100 · 5 = 500 Wh = 0,5 kWh."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: coulomb distanza",
+   "dati": 6,
+   "domanda": "La distanza tra due cariche puntiformi raddoppia. Di quante volte diminuisce la forza elettrica?",
+   "risposta": "4 volte",
+   "spiegazione": "La forza dipende dall’inverso del quadrato della distanza: 2² = 4."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: campo elettrico",
+   "dati": 6,
+   "domanda": "Una carica di 2 C in un campo elettrico subisce una forza di 6 N. Quanto vale il campo?",
+   "risposta": "3 N/C",
+   "spiegazione": "E = F : q = 6 : 2 = 3 N/C."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: carica del condensatore",
+   "dati": 6,
+   "domanda": "Un condensatore da 4 µF è sottoposto a 12 V. Quanta carica accumula su un’armatura?",
+   "risposta": "48 µC",
+   "spiegazione": "Q = C · V = 4 · 12 = 48 µC."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: condensatori in parallelo",
+   "dati": 6,
+   "domanda": "Due condensatori da 3 µF e 6 µF sono in parallelo. Qual è la capacità equivalente?",
+   "risposta": "9 µF",
+   "spiegazione": "In parallelo le capacità si sommano: 3 + 6 = 9 µF."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: condensatori in serie",
+   "dati": 6,
+   "domanda": "Due condensatori da 3 µF e 6 µF sono in serie. Qual è la capacità equivalente?",
+   "risposta": "2 µF",
+   "spiegazione": "In serie si sommano gli inversi: (3 · 6) : (3 + 6) = 2 µF."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: faraday",
+   "dati": 6,
+   "domanda": "Il flusso magnetico in una spira passa da 0,8 Wb a 0,2 Wb in 0,1 s. Quanto vale, in modulo, la forza elettromotrice media indotta?",
+   "risposta": "6 V",
+   "spiegazione": "|fem| = ΔΦ : Δt = 0,6 : 0,1 = 6 V."
+  },
+  {
+   "unita": 6,
+   "titolo": "Calcolo: forza su un filo",
+   "dati": 6,
+   "domanda": "Un filo lungo 0,3 m, percorso da 5 A, è perpendicolare a un campo magnetico di 2 T. Quanto vale la forza?",
+   "risposta": "3 N",
+   "spiegazione": "F = B · I · L = 2 · 5 · 0,3 = 3 N."
+  },
+  {
+   "unita": 7,
+   "titolo": "Radiazione e caratteristica",
+   "voci": [
+    [
+     "L’onda radio",
+     "ha la lunghezza d’onda maggiore ed è usata nella risonanza magnetica"
+    ],
+    [
+     "La microonda",
+     "ha lunghezza d’onda di circa un centimetro e scalda l’acqua nei forni"
+    ],
+    [
+     "La radiazione infrarossa",
+     "ha lunghezza d’onda appena maggiore del visibile ed è emessa dai corpi caldi"
+    ],
+    [
+     "La luce visibile",
+     "ha lunghezza d’onda tra circa 400 e 700 nm"
+    ],
+    [
+     "La radiazione ultravioletta",
+     "ha lunghezza d’onda appena minore del visibile e può danneggiare la pelle"
+    ],
+    [
+     "La radiazione X",
+     "nasce di solito dagli elettroni ed è usata nelle radiografie"
+    ],
+    [
+     "La radiazione gamma",
+     "è un fotone di alta energia emesso dal nucleo"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Decadimento e descrizione",
+   "voci": [
+    [
+     "Il decadimento α",
+     "emette un nucleo di elio: A cala di 4 e Z di 2"
+    ],
+    [
+     "Il decadimento β⁻",
+     "emette un elettrone: Z aumenta di 1 e A non cambia"
+    ],
+    [
+     "Il decadimento β⁺",
+     "emette un positrone: Z cala di 1 e A non cambia"
+    ],
+    [
+     "Il decadimento γ",
+     "emette un fotone: A e Z non cambiano"
+    ],
+    [
+     "L’annichilazione",
+     "trasforma un elettrone e un positrone in due fotoni, come nella PET"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Termine e significato",
+   "voci": [
+    [
+     "L’emivita",
+     "è il tempo in cui si dimezza il numero di nuclei radioattivi"
+    ],
+    [
+     "L’attività",
+     "è il numero di decadimenti al secondo"
+    ],
+    [
+     "Il fotone",
+     "è il quanto di energia della radiazione elettromagnetica"
+    ],
+    [
+     "L’isotopo",
+     "ha lo stesso Z di un altro nucleo, ma diverso numero di neutroni"
+    ],
+    [
+     "L’assorbanza",
+     "è proporzionale a concentrazione e spessore secondo Lambert-Beer"
+    ],
+    [
+     "La radiazione ionizzante",
+     "ha abbastanza energia da strappare elettroni agli atomi"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Termine ottico e significato",
+   "voci": [
+    [
+     "La riflessione",
+     "rimanda la luce con angolo uguale a quello di incidenza"
+    ],
+    [
+     "La rifrazione",
+     "devia la luce quando passa in un mezzo in cui ha velocità diversa"
+    ],
+    [
+     "La riflessione totale",
+     "si ha solo passando verso un mezzo meno rifrangente, oltre l’angolo limite"
+    ],
+    [
+     "L’indice di rifrazione",
+     "è il rapporto tra la velocità della luce nel vuoto e nel mezzo"
+    ],
+    [
+     "Il fuoco",
+     "è il punto in cui una lente convergente concentra i raggi paralleli all’asse"
+    ],
+    [
+     "La lente divergente",
+     "dà di un oggetto reale solo immagini virtuali, diritte e rimpicciolite"
+    ]
+   ]
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: emivita",
+   "dati": 8,
+   "domanda": "Un radionuclide ha emivita 2 giorni. Di 80 mg iniziali, quanti ne restano dopo 6 giorni?",
+   "risposta": "10 mg",
+   "spiegazione": "Passano 3 emivite: 80 : 2 elevato a 3 = 10 mg."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: numero di emivite",
+   "dati": 6,
+   "domanda": "L’attività di una sorgente scende da 80 a 10 MBq. Se l’emivita è 2 ore, quanto tempo è passato?",
+   "risposta": "6 h",
+   "spiegazione": "Servono 3 dimezzamenti: 3 · 2 = 6 h."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: indice di rifrazione",
+   "dati": 5,
+   "domanda": "In un materiale la luce viaggia a 2 · 10⁸ m/s. Qual è l’indice di rifrazione? (c = 3 · 10⁸ m/s)",
+   "risposta": "1,5",
+   "spiegazione": "n = c : v = 3 : 2 = 1,5."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: diottrie",
+   "dati": 8,
+   "domanda": "Una lente convergente ha distanza focale di 0,25 m. Qual è il suo potere diottrico?",
+   "risposta": "4 diottrie",
+   "spiegazione": "D = 1 : f = 1 : 0,25 = 4 diottrie."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: punti coniugati",
+   "dati": 8,
+   "domanda": "Un oggetto è a 60 cm da una lente convergente di distanza focale 20 cm. A quale distanza dalla lente si forma l’immagine?",
+   "risposta": "30 cm",
+   "spiegazione": "1/q = 1/20 − 1/60, quindi q = 30 cm."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: energia del fotone",
+   "dati": 4,
+   "domanda": "La frequenza di una radiazione raddoppia. Per quanto si moltiplica l’energia di un suo fotone?",
+   "risposta": "2",
+   "spiegazione": "E = h · f: energia e frequenza sono proporzionali, quindi il fattore è 2."
+  },
+  {
+   "unita": 7,
+   "titolo": "Calcolo: lambert-beer",
+   "dati": 6,
+   "domanda": "Una soluzione ha assorbanza 0,3. Se la concentrazione si moltiplica per 2, a parità di spessore, quanto vale l’assorbanza?",
+   "risposta": "0,6",
+   "spiegazione": "L’assorbanza è proporzionale alla concentrazione: 0,3 · 2 = 0,6."
+  }
+ ]
+}
