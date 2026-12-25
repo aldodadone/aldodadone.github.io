@@ -7,8 +7,14 @@
 .solo-lettori{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .s-pagina{padding-block:36px 96px}
 .titolo-sezione{font-family:var(--titoli);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:64px 0 20px}
-.briciola{font-size:15px;font-weight:700;color:var(--tenue);margin:0 0 24px}
-.briciola a{color:inherit}
+.briciola{margin:0 0 24px}
+.briciola ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.briciola li{min-width:0}
+.briciola a,.briciola span{display:flex;align-items:center;min-height:40px;padding:4px 16px;border:2px solid var(--linea);border-radius:999px;font-size:15px;font-weight:700;line-height:1.25;text-decoration:none;color:var(--tenue)}
+.briciola a:hover{border-color:var(--testo);color:var(--testo)}
+.briciola a:focus-visible{outline:3px solid var(--acqua);outline-offset:2px}
+.briciola [aria-current]{background:var(--t2);border-color:transparent;color:var(--testo)}
+.briciola [aria-current]::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acqua);margin-right:9px}
 [hidden]{display:none!important}
 
 /* --- apertura --- */

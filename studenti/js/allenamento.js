@@ -8,7 +8,7 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612250100';
+} from './comune.js?v=202612250200';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
@@ -173,7 +173,6 @@ function scegli() {
         <button type="button" class="btn btn-pieno" id="riprendi">Riprendi</button></div>`
       : ''
   }<form class="esercizio prepara" novalidate>
-    <p class="et-meta">${esc(materiaNome)}</p>
     <h2>${esc(nome)}</h2>
     ${salvati.size ? `<p class="prepara-stato">Finora hai fatto ${salvati.size} domande su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>` : ''}
     <fieldset><legend>Quante domande vuoi fare?</legend>

@@ -1,6 +1,6 @@
 // Prova finale del semestre filtro: 31 domande in 50 minuti, +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612250100';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612250200';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const MINUTI = 50;
