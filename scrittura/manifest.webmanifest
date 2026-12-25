@@ -20,12 +20,12 @@
     { "name": "Scrittura accademica", "short_name": "Accademica", "url": "foglio.html?spazio=accademica", "icons": [{ "src": "icone/192.png", "sizes": "192x192" }] }
   ],
   "screenshots": [
-    { "src": "schermate/telefono-scaffale.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Lo scaffale con i tuoi progetti" },
-    { "src": "schermate/telefono-albero.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "L’albero di personaggi e luoghi" },
-    { "src": "schermate/telefono-foglio.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Il foglio, senza niente intorno" },
-    { "src": "schermate/telefono-inclusivo.jpg", "sizes": "1080x2160", "type": "image/jpeg", "form_factor": "narrow", "label": "Il linguaggio inclusivo sempre con te" },
-    { "src": "schermate/computer-scaffale.jpg", "sizes": "1920x1200", "type": "image/jpeg", "form_factor": "wide", "label": "Lo scaffale con i tuoi progetti" },
-    { "src": "schermate/computer-foglio.jpg", "sizes": "1920x1200", "type": "image/jpeg", "form_factor": "wide", "label": "Il foglio, con il linguaggio inclusivo accanto" },
-    { "src": "schermate/computer-albero.jpg", "sizes": "1920x1200", "type": "image/jpeg", "form_factor": "wide", "label": "L’albero di personaggi e luoghi" }
+    { "src": "schermate/telefono-scaffale.jpg", "sizes": "720x1440", "type": "image/jpeg", "form_factor": "narrow", "label": "Lo scaffale con i tuoi progetti" },
+    { "src": "schermate/telefono-albero.jpg", "sizes": "720x1440", "type": "image/jpeg", "form_factor": "narrow", "label": "L’albero di personaggi e luoghi" },
+    { "src": "schermate/telefono-foglio.jpg", "sizes": "720x1440", "type": "image/jpeg", "form_factor": "narrow", "label": "Il foglio, senza niente intorno" },
+    { "src": "schermate/telefono-inclusivo.jpg", "sizes": "720x1440", "type": "image/jpeg", "form_factor": "narrow", "label": "Il linguaggio inclusivo sempre con te" },
+    { "src": "schermate/computer-scaffale.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Lo scaffale con i tuoi progetti" },
+    { "src": "schermate/computer-foglio.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Il foglio, con il linguaggio inclusivo accanto" },
+    { "src": "schermate/computer-albero.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "L’albero di personaggi e luoghi" }
   ]
 }

@@ -230,7 +230,7 @@
     racconto.e.appendChild(crea('span', '', d.frase));
   }
 
-  /* ---------- il percorso in miniatura, a sinistra ---------- */
+  /* ---------- il percorso in miniatura, a destra ---------- */
   function segnaTappe(s, punto) {
     tappe.hidden = !s;
     if (!s) { tappe.dataset.di = ''; return; }
@@ -249,37 +249,33 @@
     }
     /* con la tastiera aperta il percorso si stringe, ma resta tutto in vista */
     var H = Math.min(scena.clientHeight, window.visualViewport ? visualViewport.height : 1e4), tastiera = H < 480;
-    var su = tastiera ? 30 : 74, passi = l.length - 1 + (livelli.length - 1) * 0.55, passo = Math.min(50, (H - su - (tastiera ? 24 : 130)) / passi), y = su, prima = 0, qui = punto ? l.indexOf(punto) : l.length - 1, d = '', py = 0, px = 0, yq = 0;
+    var su = tastiera ? 30 : 74, passi = l.length - 1 + (livelli.length - 1) * 0.55, passo = Math.min(50, (H - su - (tastiera ? 24 : 130)) / passi), y = su, prima = 0, qui = punto ? l.indexOf(punto) : l.length - 1, d, yq = 0;
     l.forEach(function (t, i) {
       if (i) y += passo * ((t.riga || 0) !== prima ? 1.55 : 1);
       prima = t.riga || 0;
-      var x = BINARIO / 2 + (i % 2 ? 7 : -5), b = tappe.children[i + 1], v = risposta(s, t).trim();
-      d += i ? 'C' + px + ' ' + (py + y) / 2 + ' ' + x + ' ' + (py + y) / 2 + ' ' + x + ' ' + y : 'M' + x + ' ' + y;
-      px = x; py = y;
+      var b = tappe.children[i + 1], v = risposta(s, t).trim();
       if (i === qui) yq = y;
       b.className = (v ? 'fatta' : '') + (t === punto ? ' qui' : '') + (punto && prima === (punto.riga || 0) ? ' vicina' : '');
       if (t === punto) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.setAttribute('aria-label', livelli[prima][0] + ', ' + (t.nome || 'Nome') + (v ? ': scritto' : ': da scrivere'));
       b.style.height = Math.max(24, passo) + 'px';
-      b.style.transform = 'translate(' + (x - BINARIO / 2) + 'px,' + (y - Math.max(24, passo) / 2) + 'px)';
+      b.style.transform = 'translate(0,' + (y - Math.max(24, passo) / 2) + 'px)';
     });
     var svg = tappe.firstChild;
+    d = 'M' + BINARIO / 2 + ' ' + su + 'V' + y;
     svg.children[0].setAttribute('d', d);
     svg.children[1].setAttribute('d', d);
     svg.children[1].style.strokeDashoffset = 1 - (yq - su) / (y - su);
   }
 
-  /* ---------- plop: il ramo si schiaccia, rimbalza e sboccia ---------- */
+  /* ---------- plop: un cerchio solo, che si allarga dal punto toccato ---------- */
   function plop(k) {
     var n = N[k];
     if (!n || !n.b || !P.movimento()) return;
-    if (navigator.vibrate) navigator.vibrate(12);
-    n.b.animate([{ scale: '1' }, { scale: '1.18 .78', offset: 0.18 }, { scale: '.86 1.2', offset: 0.42 }, { scale: '1.07 .95', offset: 0.68 }, { scale: '1' }], { duration: 620, easing: 'ease-out' });
     var p = crea('span', 'plop');
     p.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 9; i++) { var f = crea('i'); f.style.setProperty('--g', i * 40 + 'deg'); f.style.setProperty('--l', (i % 3 ? 62 : 80) + 'px'); p.appendChild(f); }
-    n.e.appendChild(p);
-    setTimeout(function () { p.remove(); }, 1100);
+    p.addEventListener('animationend', function () { p.remove(); });
+    n.e.insertBefore(p, n.e.firstChild);
   }
   function indice(l, id) { return l.map(function (s) { return s.id; }).indexOf(id); }
   function titolo() { return $('titolo').value.trim() || 'La tua storia'; }
@@ -362,7 +358,7 @@
       if (Math.abs(d) * scala > 0.3 || Math.abs(o[v]) * scala > 2) resta++; else { o[k] = a; o[v] = 0; }
     }
     /* l'albero si sposta di lato per far posto al percorso */
-    var centro = { x: scena.clientWidth / 2 + (aperto ? BINARIO / 2 : 0) };
+    var centro = { x: scena.clientWidth / 2 - (aperto ? BINARIO / 2 : 0) };
     if (!spina) spina = { x: centro.x };
     molla(spina, 'x', centro.x, 42, 11, 1);
     var mezzo = spina.x;
@@ -407,7 +403,7 @@
       var n = N[chiave()];
       var s = { v: sboccio }; verso(s, 'v', 1, m, 40); sboccio = s.v;
       if (n) {
-        var largo = fiore.offsetWidth, x = Math.max(BINARIO + 8, Math.min(scena.clientWidth - largo - 14, mezzo + n.x - largo / 2));
+        var largo = fiore.offsetWidth, x = Math.max(14, Math.min(scena.clientWidth - largo - BINARIO - 8, mezzo + n.x - largo / 2));
         fiore.style.transform = 'translate(' + x + 'px,' + (n.y + 46 + (1 - sboccio) * 24) + 'px)';
       }
       fiore.style.opacity = sboccio;

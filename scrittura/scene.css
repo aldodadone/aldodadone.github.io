@@ -3,11 +3,11 @@
    Capitoli (js/struttura.js). L'albero ha il suo albero.css.
    ========================================================================== */
 .barra,main,.tutto{transition:opacity .9s ease}
-.in-scena :is(.barra,main){opacity:.1}
+/* il foglio resta come sagoma, senza lettere dietro a quello che si legge */
+:is(.carta,.pannello-lingua)>*{transition:opacity .9s ease}
+.in-scena :is(.barra,.carta>*,.pannello-lingua>*){opacity:0}
+.in-scena main{opacity:.12}
 .in-scena .tutto{opacity:0}
-/* il foglio resta come un'ombra di colore, senza lettere che disturbano */
-.velo-scena{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .9s ease;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
-.in-scena .velo-scena{opacity:1}
 .scena{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease;
   -webkit-mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px));mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px))}
 .su{position:fixed;z-index:17;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:none;align-items:center;gap:6px;max-width:min(60vw,260px);min-height:50px;padding:8px 20px 8px 12px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);box-shadow:0 6px 18px rgba(12,20,32,.18);font:700 16px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s ease}
@@ -33,7 +33,7 @@
 .parte::before{content:"";position:absolute;left:-29px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--fondo);box-shadow:0 0 0 3px color-mix(in srgb,var(--testo) 45%,var(--fondo))}
 .parte[data-livello="2"]:not(.capo)::before{left:-27px;width:8px;height:8px;margin-top:-4px}
 .parte.mio::before{background:var(--pulsante);box-shadow:0 0 0 3px var(--pulsante)}
-:root:not([data-animazioni="no"]) .parte.mio::before{animation:s-tappa 2.4s ease-in-out infinite}
+:root:not([data-animazioni="no"]) .parte.mio::before{animation:s-tappa 2.4s ease-in-out 2}
 @keyframes s-tappa{50%{box-shadow:0 0 0 3px var(--pulsante),0 0 0 11px color-mix(in srgb,var(--pulsante) 24%,transparent)}}
 .capo{align-items:stretch;background:color-mix(in srgb,var(--t1) 55%,var(--fondo))}
 .capo.mio{background:var(--t1)}
@@ -63,5 +63,5 @@
 /* il foglio finto che cambia misura fra lo scrittoio e il suo capitolo */
 .volo{position:fixed;z-index:18;overflow:hidden;background:var(--foglio);pointer-events:none;will-change:left,top,width,height}
 .volo-foglio,.volo-mini{position:absolute;left:0;top:0;transform-origin:0 0}
-@media (prefers-reduced-motion:reduce){.barra,main,.tutto,.scena,.velo-scena{transition:none!important}:root:root :is(.parte,.capitoli *)::before,:root:root .capitoli *{animation:none!important}}
-@media print{.scena,.velo-scena{display:none!important}}
+@media (prefers-reduced-motion:reduce){.barra,main,:is(.carta,.pannello-lingua)>*,.tutto,.scena{transition:none!important}:root:root :is(.parte,.capitoli *)::before,:root:root .capitoli *{animation:none!important}}
+@media print{.scena{display:none!important}}
