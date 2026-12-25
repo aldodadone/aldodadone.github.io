@@ -1,10 +1,10 @@
 /* La pagina che racconta l'applicazione. Il resto arriva da ../css/style.css. */
+/* gli stessi margini dello scaffale: passando dall'uno all'altra la testata non si sposta */
+.guida .wrap{box-sizing:border-box;max-width:1240px;padding-inline:max(clamp(18px,4vw,44px),env(safe-area-inset-left,0px))}
 /* apertura */
 .s-testa{position:relative;padding-block:44px 34px}
 .s-testa>:not(.tratto){position:relative}
 .s-testa h1{font-size:clamp(44px,6.4vw,80px);max-width:9em;margin-bottom:18px;text-wrap:balance}
-.s-testa .logotipo{max-width:none;margin:6px 0 26px;line-height:0}
-.logotipo .logo{width:min(560px,86%)}
 .s-lead{margin:0;max-width:33em;font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--tenue)}
 .tratto{position:absolute;right:0;top:8px;width:min(520px,46%);height:auto;overflow:visible}
 .tratto circle{stroke:none;animation:s-appare .6s ease both}
@@ -63,7 +63,7 @@
 @media (max-width:600px){
   .s-testa{padding-block:22px 22px}
   .s-testa h1{font-size:clamp(38px,11.5vw,48px)}
-  .tratto{top:-14px;right:-26px;width:170px;opacity:.8}
+  .tratto{top:4px;right:-20px;width:170px;opacity:.8}
   .s-azioni .btn{flex:1 1 100%;box-sizing:border-box;justify-content:center}
   .s-azioni{margin-bottom:20px}
   .s-lead{font-size:17px}

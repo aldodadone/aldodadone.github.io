@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Le viste che nascono dal foglio (js/scena.js): quello che hanno in comune, e i
+   Capitoli (js/struttura.js). L'albero ha il suo albero.css.
+   ========================================================================== */
+.barra,main,.tutto{transition:opacity .9s ease}
+/* il foglio resta come sagoma, senza lettere dietro a quello che si legge */
+:is(.carta,.pannello-lingua)>*{transition:opacity .9s ease}
+.in-scena :is(.barra,.carta>*,.pannello-lingua>*){opacity:0}
+.in-scena main{opacity:.12}
+.in-scena .tutto{opacity:0}
+.scena{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease}
+.su{position:fixed;z-index:17;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:none;align-items:center;gap:6px;max-width:min(60vw,260px);min-height:50px;padding:8px 20px 8px 12px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);box-shadow:0 6px 18px rgba(12,20,32,.18);font:700 16px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s ease}
+.su:focus-visible{border-radius:999px}
+.su svg{flex:none;width:22px;height:22px}
+.su span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-scena .su:not([hidden]){display:flex}
+@media (max-width:960px),(max-width:1400px) and (pointer:coarse){.su:not([hidden]){display:flex}:root:not(.in-scena) .su{z-index:12}}
+:root[data-mano="sinistra"] .su{left:auto;right:calc(16px + env(safe-area-inset-right,0px))}
+.in-scena .avviso{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- capitoli ---------- */
+.fra-capitoli .capitoli{opacity:1;pointer-events:auto;visibility:visible}
+/* il foglio vero sparisce di colpo: al suo posto c'è già quello che si compatta */
+.fra-capitoli main,.si-riapre main{opacity:0;transition:none}
+.si-riapre .capitoli{transition-duration:.45s}
+.capitoli-dentro{box-sizing:border-box;width:min(640px,100%);margin:0 auto;padding:64px 16px 130px}
+.capitoli-dentro>h2{margin:0 0 6px;padding-left:34px;font-size:32px}
+#struttura-esito{margin:0 0 20px;padding-left:34px;font-size:16px;line-height:1.45;color:var(--tenue)}
+.parti{position:relative;list-style:none;margin:0;padding:0 0 0 34px;display:grid;gap:12px}
+.parti::before{content:"";position:absolute;left:11px;top:22px;bottom:-34px;width:4px;border-radius:4px;background:color-mix(in srgb,var(--testo) 20%,var(--fondo))}
+.parte{position:relative;display:flex;align-items:center;border-radius:20px}
+.parte::before{content:"";position:absolute;left:-29px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--fondo);box-shadow:0 0 0 3px color-mix(in srgb,var(--testo) 45%,var(--fondo))}
+.parte[data-livello="2"]:not(.capo)::before{left:-27px;width:8px;height:8px;margin-top:-4px}
+.parte.mio::before{background:var(--pulsante);box-shadow:0 0 0 3px var(--pulsante)}
+:root:not([data-animazioni="no"]) .parte.mio::before{animation:s-tappa 2.4s ease-in-out 2}
+@keyframes s-tappa{50%{box-shadow:0 0 0 3px var(--pulsante),0 0 0 11px color-mix(in srgb,var(--pulsante) 24%,transparent)}}
+.capo{align-items:stretch;background:color-mix(in srgb,var(--t1) 55%,var(--fondo))}
+.capo.mio{background:var(--t1)}
+.mini{position:relative;flex:none;height:112px;overflow:hidden;border-radius:20px;background:var(--foglio)}
+.mio>.mini{height:176px}
+:is(.mini,.volo-mini) .foglio{position:absolute;left:15px;top:14px;min-height:0;max-width:none;transform-origin:0 0}
+.mini::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(transparent,var(--foglio))}
+.mini-bianco{color:var(--tenue);font-size:26px}
+.parte-vai{flex:1;min-width:0;border:0;border-radius:20px;background:none;color:inherit;font:400 16px/1.35 var(--testi);text-align:left;padding:10px 12px;min-height:48px;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.parte-vai b,.parte-vai span{display:block}.parte-vai span{font-size:14px;color:var(--tenue)}
+.capo .parte-vai{padding:14px 14px 52px;align-self:stretch;display:flex;align-items:flex-start}
+.capo .parte-vai::after{content:"";position:absolute;inset:0;border-radius:20px} /* si tocca tutto il foglietto */
+.capo .parte-dati{font-size:15px;color:inherit}.parte-dati b{margin-top:4px;font-size:15px}
+.capo .parte-vai:focus-visible{outline:0}.capo .parte-vai:focus-visible::after{outline:3px solid var(--acqua);outline-offset:3px}
+.parte-frecce{display:flex;flex:none}
+.capo .parte-frecce{position:absolute;right:4px;bottom:4px;z-index:1}
+.parte-freccia{flex:none;display:grid;place-items:center;width:44px;height:46px;padding:0;border:0;border-radius:16px;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.parte-freccia svg{width:22px;height:22px}
+.parte-freccia:disabled{opacity:.25;cursor:default}
+.capitoli-nuovi{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0 34px}
+.capitoli-nuovi button{min-height:50px;padding:8px 20px;border:2.5px dashed color-mix(in srgb,var(--testo) 55%,var(--fondo));border-radius:999px;background:var(--fondo);color:inherit;font:700 16px/1.2 var(--testi);cursor:pointer}
+.capitoli-nuovi button:focus-visible{border-radius:999px}
+:root:not([data-animazioni="no"]) .capitoli.arriva :is(.parte:not(.mio),#t-capitoli,#struttura-esito,.capitoli-nuovi){animation:s-foglietto .75s cubic-bezier(.25,.9,.3,1.15) calc(.25s + var(--i,0)*90ms) backwards}
+@keyframes s-foglietto{from{opacity:0;transform:translateY(34px) scale(.92)}}
+@media (hover:hover){.parte-freccia:not(:disabled):hover{background:color-mix(in srgb,var(--testo) 12%,transparent)}}
+
+/* il foglio finto che cambia misura fra lo scrittoio e il suo capitolo */
+.volo{position:fixed;z-index:18;overflow:hidden;background:var(--foglio);pointer-events:none;will-change:left,top,width,height}
+.volo-foglio,.volo-mini{position:absolute;left:0;top:0;transform-origin:0 0}
+@media (prefers-reduced-motion:reduce){.barra,main,:is(.carta,.pannello-lingua)>*,.tutto,.scena{transition:none!important}:root:root :is(.parte,.capitoli *)::before,:root:root .capitoli *{animation:none!important}}
+@media print{.scena{display:none!important}}

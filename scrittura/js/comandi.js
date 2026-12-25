@@ -7,7 +7,7 @@
   var P = window.ScritturaFoglio, radice = document.documentElement;
   function $(id) { return document.getElementById(id); }
 
-  var apri = $('tutto-apri'), menu = $('tutto-menu'), voci = $('tutto-voci'), scarica = $('tutto-scarica');
+  var apri = $('tutto-apri'), menu = $('tutto-menu'), voci = $('tutto-voci'), cassetti = [].slice.call(menu.querySelectorAll('.cassetto'));
   var impostazioni = $('finestra-impostazioni');
 
   function mostra(si) {
@@ -15,12 +15,18 @@
     menu.hidden = !si;
     apri.setAttribute('aria-expanded', si ? 'true' : 'false');
     apri.setAttribute('aria-label', si ? 'Chiudi i comandi' : 'Apri i comandi');
-    mostraScarica(false);
+    apriCassetto(null);
   }
-  [].forEach.call(voci.children, function (b, i) { b.style.setProperty('--i', i); });
-  function mostraScarica(si) {
-    scarica.hidden = !si;
-    voci.querySelector('[data-comando="scarica"]').setAttribute('aria-expanded', si ? 'true' : 'false');
+  [].forEach.call(menu.querySelectorAll('.tessere>button,.cassetti>*'), function (b, i) { b.style.setProperty('--i', i); });
+  /* un cassetto alla volta: quello aperto resta in luce, il resto si attenua */
+  function apriCassetto(c) {
+    cassetti.forEach(function (x) {
+      var si = x === c;
+      x.classList.toggle('aperto', si);
+      x.firstElementChild.setAttribute('aria-expanded', si ? 'true' : 'false');
+      x.lastElementChild.hidden = !si;
+    });
+    menu.classList.toggle('sceglie', !!c);
   }
   apri.addEventListener('click', function () { mostra(menu.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!$('tutto').contains(e.target)) mostra(false); });
@@ -36,6 +42,7 @@
     nuovo: function () { $('nuovo').click(); },
     versioni: function () { $('apri-versioni').click(); },
     dispositivo: function () { $('apri-dispositivo').click(); },
+    capitoli: function () { $('apri-capitoli').click(); },
     albero: function () { $('apri-albero').click(); },
     concentra: function () { $('concentra').click(); },
     impostazioni: function () { window.ScritturaPassaggi.apri(impostazioni, apri); }
@@ -43,7 +50,7 @@
   menu.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.comando === 'scarica') { mostraScarica(scarica.hidden); return; }
+    if (b.hasAttribute('aria-controls')) { apriCassetto(b.getAttribute('aria-expanded') === 'true' ? null : b.parentNode); return; }
     mostra(false);
     if (b.dataset.strumento) { P.linguetta(b.dataset.strumento); P.mostraPannello(true); }
     else if (COMANDI[b.dataset.comando]) COMANDI[b.dataset.comando]();

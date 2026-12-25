@@ -2,6 +2,7 @@
    La versione segue il pulsante del sole, come nel resto del sito.
    I browser che non conoscono light-dark() tengono i colori di style.css. */
 :root{--foglio:var(--fondo)}
+.btn-vuoto{color:var(--testo)} /* i <button> da soli sarebbero neri */
 @supports (color:light-dark(#000,#fff)){
   :root:root:root,.tondi[data-colori="malva"]{
     --fondo:light-dark(#F4ECEA,#241D22); --foglio:light-dark(#FDFBFA,#30292E); --testo:light-dark(#35252D,#F8F2F3); --tenue:light-dark(#5B4D53,#C7C1C2); --linea:light-dark(#D5CCCC,#463F43); --t1:light-dark(#DDBFC4,#604952); --t2:light-dark(#B6C8D7,#4C4E5B); --t3:light-dark(#D8C0C8,#694353); --senape:light-dark(#91797E,#DDBFC4); --acqua:light-dark(#7D818D,#B4C6D6); --terracotta:light-dark(#9D7785,#B58A99); --pulsante:light-dark(#74485A,#DDBFC4); --pulsante-testo:light-dark(#FBF7F7,#1F191D); --occhiello:light-dark(#6C4454,#DDBFC4); --s1:#DDBFC4; --s2:#B58A99; --s3:#B4C6D6;

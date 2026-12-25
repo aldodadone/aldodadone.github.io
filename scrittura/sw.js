@@ -3,12 +3,15 @@
    - Le pagine si chiedono sempre alla rete: la copia serve solo se non risponde.
    - Stili, script, caratteri e immagini si prendono dalla copia. Quando uno
      cambia, basta aggiornare il suo ?v= nelle pagine, come già si fa.
+   Le immagini della Guida e i caratteri per altri alfabeti latini (latin-ext)
+   si scaricano solo se servono.
    L'elenco dei file si ricava dalle pagine stesse: qui non c'è niente da tenere
    allineato. Cambiando VERSIONE si buttano le copie vecchie.
    I testi di chi scrive non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'scrittura-2';
+const VERSIONE = 'scrittura-5';
+const TINTA = 'semargine-tinta'; /* il colore della palette scelta, lasciato da js/installa.js */
 const PAGINE = ['index.html', 'foglio.html', 'guida.html'];
 const ATTESA = 4000;
 
@@ -27,12 +30,12 @@ async function prepara() {
   };
   for (const p of PAGINE) {
     const u = assoluto(p, self.location), html = await prendi(u);
-    for (const m of html.matchAll(/(?:src|srcset|href)="([^"]+\.(?:css|js|svg|webp|png)(?:\?[^"]*)?)"/g)) file.add(assoluto(m[1], u));
+    for (const m of html.matchAll(/(?:src|srcset|href)="([^"]+\.(?:css|js|svg|png)(?:\?[^"]*)?)"/g)) file.add(assoluto(m[1], u));
   }
   await Promise.all([...file].filter(nostra).map(async u => {
     const t = await prendi(u);
     if (!/\.css(\?|$)/.test(u)) return;
-    const altri = [...t.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map(m => m[1]).filter(x => !x.startsWith('data:') && !x.startsWith('#'));
+    const altri = [...t.matchAll(/url\(["']?([^)"']+)["']?\)/g)].map(m => m[1]).filter(x => !x.startsWith('data:') && !x.startsWith('#') && !x.includes('latin-ext'));
     await Promise.all([...new Set(altri)].map(x => prendi(assoluto(x, u))));
   }));
 }
@@ -61,10 +64,23 @@ async function daCopia(req) {
   return r;
 }
 
+/* il manifesto prende il colore della palette, così la schermata di avvio non stacca */
+async function manifesto(req) {
+  const r = await daRete(req);
+  try {
+    const t = await (await caches.open(TINTA)).match('tinta'), tinta = t && await t.text();
+    if (!/^#[0-9A-F]{6}$/.test(tinta || '')) return r;
+    const m = await r.clone().json();
+    m.background_color = m.theme_color = tinta;
+    return new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json' } });
+  } catch (e) { return r; }
+}
+
 self.addEventListener('fetch', e => {
   const r = e.request;
   /* radio e altri siti restano fuori */
   if (r.method !== 'GET' || !nostra(r.url)) return;
   if (r.mode === 'navigate') { if (r.url.startsWith(self.registration.scope)) e.respondWith(daRete(r)); return; }
+  if (/\/scrittura\/manifest\.webmanifest$/.test(new URL(r.url).pathname)) { e.respondWith(manifesto(r)); return; }
   if (/\.(css|js|woff2|svg|webp|png|webmanifest)$/.test(new URL(r.url).pathname)) e.respondWith(daCopia(r));
 });
