@@ -43,7 +43,24 @@
     } catch (e) { return []; }
   }
 
+  /* schede di personaggi e luoghi, raccolte per testo: { idTesto: [scheda] } */
+  var SCHEDE = 'aldodadone.scrittura.schede', schedeInMemoria = null;
+  function leggiSchede() {
+    if (schedeInMemoria) return schedeInMemoria;
+    try {
+      var d = JSON.parse(localStorage.getItem(SCHEDE));
+      return d && typeof d === 'object' && !Array.isArray(d) ? d : {};
+    } catch (e) { return {}; }
+  }
+
   window.ScritturaArchivio = {
+    schede: function (id) { var l = leggiSchede()[id]; return Array.isArray(l) ? l : []; },
+    cambiaSchede: function (id, l) {
+      var d = leggiSchede();
+      if (l.length) d[id] = l; else delete d[id];
+      try { localStorage.setItem(SCHEDE, JSON.stringify(d)); schedeInMemoria = null; } catch (e) { schedeInMemoria = d; }
+    },
+    schedeSalvate: function () { return !schedeInMemoria; },
     fonti: leggiFonti,
     fontiSalvate: function () { return !inMemoria; },
     /* rilegge prima di scrivere, come per i testi */

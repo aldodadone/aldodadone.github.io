@@ -23,8 +23,8 @@
    chiusa: il titolo ha la tinta della sua scheda; aperta: la scheda si accende e il testo è chiaro */
 .apribili{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .apribile{--tinta:var(--t1);--segno:var(--senape);border-radius:26px;background:var(--tinta);color:color-mix(in srgb,var(--segno) 45%,var(--testo));overflow:hidden;transition:background-color .25s ease,color .25s ease;interpolate-size:allow-keywords}
-.apribile:nth-child(2){--tinta:var(--t2);--segno:var(--acqua)}
-.apribile:nth-child(3){--tinta:var(--t3);--segno:var(--terracotta)}
+.apribile:nth-child(3n+2){--tinta:var(--t2);--segno:var(--acqua)}
+.apribile:nth-child(3n){--tinta:var(--t3);--segno:var(--terracotta)}
 .apribile summary{display:flex;align-items:center;justify-content:space-between;gap:14px;box-sizing:border-box;min-height:68px;padding:14px 16px 14px 22px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .apribile summary::-webkit-details-marker{display:none}
 .apribile summary:focus-visible{outline-offset:-4px;border-radius:26px}
@@ -44,7 +44,6 @@
 .via>div{border-radius:32px;background:var(--t1);padding:40px 44px}
 .via h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-bottom:10px}
 .via p{margin:0 0 22px}
-.apribili-due{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:860px){.apribili{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media (max-width:600px){
   .s-testa{padding-block:22px 22px}

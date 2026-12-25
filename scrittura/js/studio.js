@@ -180,7 +180,7 @@
     /* così funziona anche Annulla (Ctrl+Z) */
     document.execCommand(corsivo ? 'insertHTML' : 'insertText', false, corsivo ? html(pezzi) : F.semplice(pezzi));
   }
-  function inserisci(pezzi) {
+  function inserisci(pezzi, detto) {
     P.mostraPannello(false);
     var punto = cursore && foglio.contains(cursore.startContainer) ? cursore.cloneRange() : null;
     foglio.focus({ preventScroll: true });
@@ -201,7 +201,7 @@
     scrivi(punto, pezzi);
     P.cambiato();
     P.controlla();
-    P.avvisa('Citazione inserita.');
+    P.avvisa(detto || 'Citazione inserita.');
   }
 
   /* ---------- bibliografia in fondo al testo ---------- */
@@ -391,6 +391,9 @@
   });
 
   /* ---------- quando aggiornarsi ---------- */
+  /* serve anche a storie.js */
+  P.inserisci = inserisci;
+
   $('cita').addEventListener('mousedown', function (e) { e.preventDefault(); });
   $('cita').addEventListener('click', function () {
     P.linguetta('fonti');

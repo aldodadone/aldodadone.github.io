@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Su telefono e tablet i comandi stanno in un pulsante solo, in basso,
+   a destra o a sinistra. Temi, suoni e radio passano nelle impostazioni.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var P = window.ScritturaFoglio, radice = document.documentElement;
+  function $(id) { return document.getElementById(id); }
+
+  var apri = $('tutto-apri'), menu = $('tutto-menu'), voci = $('tutto-voci'), scarica = $('tutto-scarica');
+  var impostazioni = $('finestra-impostazioni');
+
+  function mostra(si) {
+    if (menu.hidden === !si) return;
+    menu.hidden = !si;
+    apri.setAttribute('aria-expanded', si ? 'true' : 'false');
+    apri.setAttribute('aria-label', si ? 'Chiudi i comandi' : 'Apri i comandi');
+    mostraScarica(false);
+  }
+  function mostraScarica(si) {
+    scarica.hidden = !si;
+    voci.querySelector('[data-comando="scarica"]').setAttribute('aria-expanded', si ? 'true' : 'false');
+  }
+  apri.addEventListener('click', function () { mostra(menu.hidden); });
+  document.addEventListener('pointerdown', function (e) { if (!$('tutto').contains(e.target)) mostra(false); });
+  $('tutto').addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || menu.hidden) return;
+    e.preventDefault();
+    mostra(false);
+    apri.focus();
+  });
+
+  var COMANDI = {
+    testi: function () { $('apri-testi').click(); },
+    nuovo: function () { $('nuovo').click(); },
+    concentra: function () { $('concentra').click(); },
+    impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
+  };
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.comando === 'scarica') { mostraScarica(scarica.hidden); return; }
+    mostra(false);
+    if (b.dataset.strumento) { P.linguetta(b.dataset.strumento); P.mostraPannello(true); }
+    else if (COMANDI[b.dataset.comando]) COMANDI[b.dataset.comando]();
+  });
+  new MutationObserver(function () {
+    $('tutto-concentra').lastElementChild.textContent = $('concentra').getAttribute('aria-pressed') === 'true' ? 'Esci' : 'Schermo intero';
+  }).observe($('concentra'), { attributes: true, attributeFilter: ['aria-pressed'] });
+
+  /* ---------- impostazioni ---------- */
+  $('chiudi-impostazioni').addEventListener('click', function () { impostazioni.close(); });
+  impostazioni.addEventListener('click', function (e) { if (e.target === impostazioni) impostazioni.close(); });
+
+  var MANO = 'aldodadone.scrittura.mano';
+  [].forEach.call(document.querySelectorAll('input[name="mano"]'), function (r) {
+    r.checked = r.value === (radice.dataset.mano || 'destra');
+    r.addEventListener('change', function () {
+      radice.dataset.mano = r.value;
+      try { localStorage.setItem(MANO, r.value); } catch (e) { /* vale per questa visita */ }
+    });
+  });
+
+  /* ---------- aspetto del testo, correttore, obiettivo ---------- */
+  var PREFERENZE = 'aldodadone.scrittura.preferenze', scelte = {};
+  try { scelte = JSON.parse(localStorage.getItem(PREFERENZE)) || {}; } catch (e) { scelte = {}; }
+  function ricorda(k, v) {
+    scelte[k] = v;
+    try { localStorage.setItem(PREFERENZE, JSON.stringify(scelte)); } catch (e) { /* vale per questa visita */ }
+  }
+  ['misura', 'carattere', 'spazio'].forEach(function (k) {
+    if (scelte[k]) radice.setAttribute('data-' + k, scelte[k]);
+    [].forEach.call(document.querySelectorAll('input[name="' + k + '"]'), function (r) {
+      if (scelte[k]) r.checked = r.value === scelte[k];
+      r.addEventListener('change', function () { radice.setAttribute('data-' + k, r.value); ricorda(k, r.value); });
+    });
+  });
+
+  var correttore = $('correttore');
+  function correggi(si) { P.foglio.spellcheck = si; $('titolo').spellcheck = si; }
+  correttore.checked = scelte.correttore !== false;
+  correggi(correttore.checked);
+  correttore.addEventListener('change', function () { correggi(correttore.checked); ricorda('correttore', correttore.checked); });
+
+  var obiettivo = $('obiettivo'), traguardo = $('traguardo'), prima = null;
+  function segna(n) {
+    var meta = Math.max(0, Math.round(+obiettivo.value) || 0);
+    traguardo.hidden = !meta;
+    if (meta) {
+      traguardo.style.setProperty('--quanto', Math.min(100, n / meta * 100) + '%');
+      traguardo.setAttribute('aria-valuemax', meta);
+      traguardo.setAttribute('aria-valuenow', Math.min(n, meta));
+      traguardo.setAttribute('aria-valuetext', P.plurale(n, 'parola', 'parole') + ' su ' + meta.toLocaleString('it-IT'));
+      /* solo mentre si scrive: aprire un testo già lungo non è un traguardo */
+      if (prima !== null && prima < meta && n >= meta && n - prima < 40 && document.activeElement === P.foglio) P.avvisa('Obiettivo raggiunto: ' + P.plurale(n, 'parola', 'parole') + '.');
+    }
+    prima = n;
+  }
+  if (scelte.obiettivo) obiettivo.value = scelte.obiettivo;
+  obiettivo.addEventListener('input', function () { ricorda('obiettivo', Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
+  document.addEventListener('scrittura:conta', function (e) { segna(e.detail); });
+  segna(P.parole());
+
+  /* gli stessi comandi, in un posto o nell'altro secondo lo schermo */
+  function sistema() {
+    var stretto = P.stretto.matches;
+    if (!stretto && impostazioni.open) impostazioni.close();
+    mostra(false);
+    (stretto ? $('casa-colori') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-colori'));
+    (stretto ? $('casa-testo') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-testo'));
+    (stretto ? $('casa-suoni') : document.querySelector('#suoni .tendina-voci')).appendChild($('blocco-suoni'));
+  }
+  P.stretto.addEventListener('change', sistema);
+  sistema();
+})();
