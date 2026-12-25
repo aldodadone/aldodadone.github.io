@@ -5,7 +5,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var A = window.ScritturaArchivio, K = window.ScritturaComune, SPAZI = window.ScritturaSpazi, crea = K.crea, plurale = K.plurale;
+  var A = window.ScritturaArchivio, K = window.ScritturaComune, SPAZI = window.ScritturaSpazi, T = window.ScritturaPassaggi, crea = K.crea, plurale = K.plurale;
   var radice = document.documentElement, scaffale = document.getElementById('scaffale'), scelto = null;
   function $(id) { return document.getElementById(id); }
   function vista() { return document.querySelector('input[name="vista"]:checked').value; }
@@ -49,8 +49,9 @@
     altre.type = 'button';
     altre.setAttribute('aria-label', 'Altre azioni per ' + titolo(t));
     altre.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>';
-    altre.addEventListener('click', function () { apriAzioni(t); });
+    altre.addEventListener('click', function () { apriAzioni(t, a); });
     sotto.append(p, altre);
+    li.dataset.id = t.id;
     li.append(a, sotto);
     return li;
   }
@@ -70,7 +71,7 @@
       if (v === 'tutti') nuovo.firstChild.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        $('finestra-nuovo').showModal();
+        T.apri($('finestra-nuovo'), nuovo.firstChild);
       });
       scaffale.appendChild(nuovo);
       tutti.filter(function (t) { return v === 'tutti' || t.spazio === v; })
@@ -79,38 +80,47 @@
     }
     [].forEach.call(scaffale.children, function (li, i) { li.style.setProperty('--i', i); });
   }
-  [].forEach.call(document.querySelectorAll('input[name="vista"]'), function (r) { r.addEventListener('change', disegna); });
+  /* le copertine che restano scivolano al loro nuovo posto */
+  function ridisegna(prima) {
+    var coppie = {};
+    function copertina(id) { return scaffale.querySelector('[data-id="' + id + '"]'); }
+    A.tutti().forEach(function (t) { if (/^[\w-]+$/.test(t.id)) coppie['copertina-' + t.id] = [copertina(t.id), function () { return copertina(t.id); }]; });
+    T.passa(function () { if (prima) prima(); disegna(); scaffale.classList.add('fermo'); }, coppie);
+  }
+  [].forEach.call(document.querySelectorAll('input[name="vista"]'), function (r) { r.addEventListener('change', function () { ridisegna(); }); });
 
   /* ---------- azioni su un progetto ---------- */
   var azioni = $('finestra-progetto');
-  function apriAzioni(t) {
+  function apriAzioni(t, da) {
     scelto = t;
     $('t-progetto').textContent = titolo(t);
     $('progetto-dati').textContent = SPAZI[t.spazio].progetto + ' · ' + plurale(t.parole || 0, 'parola', 'parole') + ' · ' + K.giorno(t.modificato || Date.now());
     $('progetto-apri').href = 'foglio.html?spazio=' + t.spazio + '&testo=' + encodeURIComponent(t.id);
     $('progetto-sposta').textContent = 'Sposta fra ' + (t.spazio === 'creativa' ? 'i lavori' : 'le storie');
-    azioni.showModal();
+    T.apri(azioni, da);
   }
   $('progetto-sposta').addEventListener('click', function () {
     var t = scelto, la = altro(t.spazio);
-    function vai(dove) { try { A.sposta(t.id, dove); } catch (e) { K.avvisa('Non riesco a spostarlo.'); return false; } disegna(); return true; }
-    azioni.close();
-    if (vai(la)) K.avvisa('Ora è fra ' + (la === 'creativa' ? 'le storie' : 'i lavori') + '.', 'Annulla', function () { vai(t.spazio); });
+    function vai(dove) { try { A.sposta(t.id, dove); } catch (e) { K.avvisa('Non riesco a spostarlo.'); return false; } return true; }
+    var fatto;
+    ridisegna(function () { azioni.close(); fatto = vai(la); if (fatto) detto(); });
+    function detto() { K.avvisa('Ora è fra ' + (la === 'creativa' ? 'le storie' : 'i lavori') + '.', 'Annulla', function () { ridisegna(function () { vai(t.spazio); }); }); }
   });
   $('progetto-elimina').addEventListener('click', function () {
     var t = scelto, html = A.contenuto(t.id), schede = A.schede(t.id);
-    azioni.close();
-    try { A.elimina(t.id); } catch (e) { K.avvisa('Non riesco a eliminarlo.'); return; }
-    A.cambiaSchede(t.id, []);
-    disegna();
-    K.avvisa('Progetto eliminato.', 'Annulla', function () {
-      try { A.salva(t, html); } catch (e) { K.avvisa('Non riesco a recuperarlo.'); return; }
-      A.cambiaSchede(t.id, schede);
-      disegna();
+    ridisegna(function () {
+      azioni.close();
+      try { A.elimina(t.id); } catch (e) { K.avvisa('Non riesco a eliminarlo.'); return; }
+      A.cambiaSchede(t.id, []);
+      K.avvisa('Progetto eliminato.', 'Annulla', function () {
+        ridisegna(function () {
+          try { A.salva(t, html); } catch (e) { K.avvisa('Non riesco a recuperarlo.'); return; }
+          A.cambiaSchede(t.id, schede);
+        });
+      });
     });
   });
   $('progetto-porta').addEventListener('click', function () {
-    azioni.close();
     uno = scelto.id;
     $('apri-dispositivo').click();
     uno = null;
@@ -126,10 +136,9 @@
   };
 
   /* ---------- finestre e impostazioni ---------- */
-  $('apri-impostazioni').addEventListener('click', function () { $('finestra-impostazioni').showModal(); });
+  $('apri-impostazioni').addEventListener('click', function () { T.apri($('finestra-impostazioni'), this); });
   ['finestra-nuovo', 'finestra-progetto', 'finestra-impostazioni'].forEach(function (id) {
-    var f = $(id);
-    f.addEventListener('click', function (e) { if (e.target === f || e.target.closest('[data-chiudi]')) f.close(); });
+    T.segui($(id));
   });
   [].forEach.call(document.querySelectorAll('input[name="colori"]'), function (r) {
     r.checked = r.value === (radice.dataset.colori || 'malva');
@@ -150,7 +159,23 @@
   });
 
   disegna();
+
+  /* ---------- dallo scaffale al foglio e ritorno ---------- */
+  var toccato = null;
+  document.addEventListener('click', function (e) { toccato = e.target.closest('a[href^="foglio.html"]') || toccato; }, true);
+  T.pagina({
+    parte: function (verso) { return /foglio\.html/.test(verso) && toccato ? { progetto: toccato.id === 'progetto-apri' ? azioni : toccato, titolo: toccato.querySelector('.genere + b') } : null; },
+    arriva: function (da) {
+      if (!/foglio\.html/.test(da)) return null;
+      var id = null;
+      try { id = sessionStorage.getItem('aldodadone.scrittura.aperto'); } catch (e) { id = A.leggi(/spazio=accademica/.test(da) ? 'accademica' : 'creativa').corrente; }
+      var li = [].filter.call(scaffale.children, function (x) { return x.dataset.id === id; })[0] || scaffale.firstElementChild, c = li.querySelector('.tomo');
+      scaffale.classList.add('fermo');
+      li.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      return { progetto: c, titolo: li.dataset.id ? c.querySelector('b') : null };
+    }
+  });
   /* tornando indietro dal foglio, o se un'altra scheda ha cambiato qualcosa */
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { [].forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); }); disegna(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { radice.dataset.passaggio = 'pagina'; [].forEach.call(document.querySelectorAll('dialog[open]'), function (d) { d.close(); }); disegna(); setTimeout(function () { delete radice.dataset.passaggio; }, 1200); } });
   window.addEventListener('storage', function (e) { if (e.key === null || e.key === 'aldodadone.scrittura.v1') disegna(); });
 })();

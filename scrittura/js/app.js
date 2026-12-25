@@ -9,6 +9,7 @@
   var SPAZI = window.ScritturaSpazi, spazio = SPAZI[A.spazio];
   function altro() { return A.spazio === 'creativa' ? 'accademica' : 'creativa'; }
 
+  var pannello = $('pannello');
   var foglio = $('foglio'), titolo = $('titolo'), stato = $('stato'), conta = $('conta');
   var lista = $('segnalazioni'), esito = $('esito'), interruttore = $('controllo');
   var elencoTesti = $('elenco-testi'), finestra = $('finestra-testi');
@@ -367,8 +368,9 @@
     aggiornaConta();
     controlla();
     document.dispatchEvent(new CustomEvent('scrittura:aperto', { detail: v ? v.modificato : null }));
-    arriva();
+    if (avviato) arriva(); /* all'inizio ci pensa il passaggio dallo scaffale */
   }
+  var avviato = false;
   function arriva() {
     if (movimento()) document.querySelector('.pagina').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.25,.75,.25,1)' });
   }
@@ -429,9 +431,9 @@
     });
   }
 
-  $('apri-testi').addEventListener('click', function () { salva(); disegnaTesti(); finestra.showModal(); });
-  $('chiudi-testi').addEventListener('click', function () { finestra.close(); });
-  finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
+  $('apri-testi').addEventListener('click', function () { salva(); window.ScritturaPassaggi.apri(finestra, this, disegnaTesti); });
+  $('chiudi-testi').addEventListener('click', function () { window.ScritturaPassaggi.chiudi(finestra); });
+  window.ScritturaPassaggi.segui(finestra);
   function nuovo() { if (!salva()) return; if (finestra.open) finestra.close(); apri(null); titolo.focus(); }
   $('nuovo').addEventListener('click', nuovo);
   $('nuovo-finestra').addEventListener('click', nuovo);
@@ -477,6 +479,8 @@
   /* linguette del pannello: la prima, il linguaggio inclusivo, c'è in tutti e due gli spazi */
   var linguette = [].slice.call(document.querySelectorAll('[role="tab"]'));
   function linguetta(nome) {
+    var prima = linguette.filter(function (l) { return l.getAttribute('aria-selected') === 'true'; })[0], dopo = $('l-' + nome);
+    pannello.style.setProperty('--verso', linguette.indexOf(dopo) < linguette.indexOf(prima) ? -1 : 1);
     linguette.forEach(function (l) {
       var si = l.id === 'l-' + nome;
       l.setAttribute('aria-selected', si ? 'true' : 'false');
@@ -484,9 +488,17 @@
       if (si) l.parentNode.scrollTo({ left: l.offsetLeft - (l.parentNode.clientWidth - l.offsetWidth) / 2 });
       $(l.getAttribute('aria-controls')).hidden = !si;
     });
+    segnaLinguetta();
     if (altri) { altri = null; colora(); }
     document.dispatchEvent(new CustomEvent('scrittura:linguetta', { detail: nome }));
   }
+  /* il segno scivola sotto la linguetta scelta */
+  function segnaLinguetta() {
+    var l = linguette.filter(function (x) { return x.getAttribute('aria-selected') === 'true'; })[0], su = l.parentNode.style;
+    su.setProperty('--segno-x', l.offsetLeft + 'px');
+    su.setProperty('--segno-l', l.offsetWidth + 'px');
+  }
+  if (window.ResizeObserver) { var occhio = new ResizeObserver(segnaLinguetta); linguette.forEach(function (l) { occhio.observe(l); }); }
   linguette.forEach(function (l) {
     l.addEventListener('click', function () { linguetta(l.id.slice(2)); });
     l.addEventListener('keydown', function (e) {
@@ -501,7 +513,7 @@
   });
 
   /* su schermi stretti gli strumenti salgono dal basso, sopra il foglio */
-  var pannello = $('pannello'), stretto = window.matchMedia('(max-width:960px),(max-width:1400px) and (pointer:coarse)'); /* come in scrittura.css */
+  var stretto = window.matchMedia('(max-width:960px),(max-width:1400px) and (pointer:coarse)'); /* come in scrittura.css */
   function mostraPannello(si, fuoco) {
     if (pannello.classList.contains('aperto') === si) return;
     pannello.classList.toggle('aperto', si);
@@ -690,7 +702,7 @@
   /* quello che serve a studio.js e storie.js */
   window.ScritturaFoglio = {
     foglio: foglio, crea: crea, plurale: plurale, avvisa: avvisa, paragrafi: paragrafi, intervallo: intervallo,
-    cambiato: cambiato, controlla: controlla, mostraPannello: mostraPannello, linguetta: linguetta, stretto: stretto, modificato: modificato,
+    cambiato: cambiato, controlla: controlla, mostraPannello: mostraPannello, pannelloAperto: function () { return !stretto.matches || pannello.classList.contains('aperto'); }, linguetta: linguetta, stretto: stretto, modificato: modificato,
     testoId: function () { return testo.id; }, parole: parole, salva: salva, apri: apri, vuoto: vuoto, scarica: scarica, nomeFile: nomeFile, movimento: movimento,
     contenuto: function () { return { id: testo.id, titolo: titolo.value.trim(), html: foglio.innerHTML }; },
     /* tutto il testo in una volta: una versione ripresa */
@@ -744,5 +756,24 @@
     if (v && v.spazio === A.spazio) A.apri(v.id);
     entra(A.spazio);
     if (chiesto.get('nuovo')) { apri(null); if (!stretto.matches) titolo.focus(); }
+    avviato = true;
   };
+
+  /* ---------- dal foglio allo scaffale e ritorno ---------- */
+  var carta = document.querySelector('.carta');
+  window.ScritturaPassaggi.pagina({
+    parte: function (verso) {
+      if (!/\/(index\.html)?([?#].*)?$/.test(verso)) return null;
+      try { sessionStorage.setItem('aldodadone.scrittura.aperto', testo.id); } catch (e) { /* si torna al primo posto */ }
+      /* se il foglio è lungo ne parte solo la parte che si vede, dov'è */
+      var r = carta.getBoundingClientRect(), su = Math.max(r.top, 0);
+      if (r.top < 0 || r.bottom > innerHeight) {
+        carta.style.cssText = 'position:fixed;margin:0;box-sizing:border-box;overflow:hidden;top:' + su + 'px;left:' + r.left + 'px;width:' + r.width + 'px;height:' + (Math.min(r.bottom, innerHeight) - su) + 'px';
+        carta.scrollTop = su - r.top;
+      }
+      return { progetto: carta, titolo: titolo.value ? titolo : null };
+    },
+    arriva: function (da) { return /\/(index\.html)?([?#].*)?$/.test(da) ? { progetto: carta, titolo: titolo.value ? titolo : null } : null; }
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { var y = carta.scrollTop; carta.style.cssText = ''; carta.scrollTop = 0; if (y) window.scrollTo(0, y); } });
 })();

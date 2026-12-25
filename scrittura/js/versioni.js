@@ -5,7 +5,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var A = window.ScritturaArchivio, P = window.ScritturaFoglio, D = window.ScritturaDocumento, C = window.ScritturaConfronto, crea = P.crea;
+  var A = window.ScritturaArchivio, T = window.ScritturaPassaggi, P = window.ScritturaFoglio, D = window.ScritturaDocumento, C = window.ScritturaConfronto, crea = P.crea;
   function $(id) { return document.getElementById(id); }
   var V = window.ScritturaDeposito, elenco = V.elenco, aggiungi = V.aggiungi, quante = V.quante;
   var OGNI = 10 * 60000, ORFANE = 30 * 86400000;
@@ -64,12 +64,16 @@
         b.type = 'button';
         li.style.setProperty('--i', i);
         b.append(crea('b', '', v.nome || giorno(v.quando)), crea('span', '', (v.nome ? giorno(v.quando) + ' · ' : '') + scarto(v)));
-        b.addEventListener('click', function () { mostraUna(v); });
+        b.addEventListener('click', function () {
+          T.passa(function () { mostraUna(v); }, { finestra: [finestra, laFinestra], 'titolo-finestra': [b.querySelector('b'), ilTitolo], domanda: [$('versioni-elenco'), function () { return $('versioni-una'); }] }, 'avanti');
+        });
         li.appendChild(b);
         ul.appendChild(li);
       });
     }).catch(function () { $('versioni-esito').textContent = 'Non riesco a leggere le versioni in questo browser.'; });
   }
+  function laFinestra() { return finestra; }
+  function ilTitolo() { return $('t-versioni'); }
   function mostraUna(v) {
     scelta = v;
     $('versioni-elenco').hidden = true;
@@ -109,11 +113,18 @@
   $('apri-versioni').addEventListener('click', function () {
     P.salva();
     $('versione-nome').value = '';
-    mostraElenco().then(function () { finestra.showModal(); finestra.scrollTop = 0; });
+    mostraElenco().then(function () { T.apri(finestra, $('apri-versioni')); });
   });
-  $('chiudi-versioni').addEventListener('click', function () { finestra.close(); });
-  finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
-  $('versioni-indietro').addEventListener('click', function () { mostraElenco().then(function () { $('t-versioni').focus({ preventScroll: true }); }); });
+  $('chiudi-versioni').addEventListener('click', function () { T.chiudi(finestra); });
+  T.segui(finestra);
+  $('versioni-indietro').addEventListener('click', function () { 
+    T.passa(function () {
+      $('versioni-elenco').hidden = false;
+      $('versioni-una').hidden = true;
+      $('t-versioni').textContent = 'Versioni';
+    }, { finestra: [finestra, laFinestra], domanda: [$('versioni-una'), function () { return $('versioni-elenco'); }] }, 'indietro');
+    mostraElenco().then(function () { $('t-versioni').focus({ preventScroll: true }); });
+  });
   $('riprendi-versione').addEventListener('click', function () { riprendi(scelta); });
   $('modulo-versione').addEventListener('submit', function (e) {
     e.preventDefault();

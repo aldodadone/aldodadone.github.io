@@ -3,7 +3,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var A = window.ScritturaArchivio, F = window.ScritturaFonti, L = window.ScritturaLeggibilita, D = window.ScritturaDocumento, P = window.ScritturaFoglio;
+  var A = window.ScritturaArchivio, F = window.ScritturaFonti, L = window.ScritturaLeggibilita, D = window.ScritturaDocumento, T = window.ScritturaPassaggi, P = window.ScritturaFoglio;
   var crea = P.crea, foglio = P.foglio;
   function $(id) { return document.getElementById(id); }
   function aperta(nome) { return !$('p-' + nome).hidden; }
@@ -155,7 +155,7 @@
     corpo.appendChild(gruppo);
     corpo.appendChild(vesti(crea('p', 'voce-fonte segnalazione-nota'), F.voce(f, lettera)));
     var azioni = crea('div', 'fonte-azioni');
-    [['Modifica', function () { apriModulo(f); }], ['Elimina', function () { eliminaFonte(f); }]].forEach(function (x) {
+    [['Modifica', function () { apriModulo(f, null, this); }], ['Elimina', function () { eliminaFonte(f); }]].forEach(function (x) {
       var b = crea('button', 'segnalazione-via', x[0]);
       b.type = 'button';
       b.addEventListener('click', x[1]);
@@ -351,7 +351,10 @@
     vesti($('fonte-anteprima'), F.voce(bozza));
   }
   /* f: una fonte già salvata; trovata: i dati arrivati dalla ricerca, ancora da salvare */
-  function apriModulo(f, trovata) {
+  function apriModulo(f, trovata, da) {
+    T.apri(finestra, da, function () { if (cercatore.open) cercatore.close(); preparaModulo(f, trovata); });
+  }
+  function preparaModulo(f, trovata) {
     inModifica = !!f;
     bozza = f ? JSON.parse(JSON.stringify(f)) : Object.assign({ tipo: 'libro' }, trovata && JSON.parse(JSON.stringify(trovata)), { id: A.nuovoId() });
     $('t-fonte').textContent = f ? 'Modifica la fonte' : trovata ? 'Controlla e salva' : 'Nuova fonte';
@@ -359,12 +362,12 @@
     tipo.value = bozza.tipo;
     $('fonte-anno').value = bozza.anno || '';
     disegnaModulo();
-    finestra.showModal();
-    finestra.scrollTop = 0;
+    if (!finestra.open) finestra.showModal();
+    if (trovata) $('t-fonte').focus({ preventScroll: true });
   }
   tipo.addEventListener('change', function () { bozza.tipo = tipo.value; disegnaModulo(); });
   $('fonte-anno').addEventListener('input', function (e) { bozza.anno = e.target.value; anteprima(); });
-  $('nuova-fonte').addEventListener('click', function () { apriModulo(); });
+  $('nuova-fonte').addEventListener('click', function () { apriModulo(null, null, this); });
 
   /* ---------- ricerca ---------- */
   var cercatore = $('finestra-cerca'), inCorso = null, daMano = null;
@@ -374,15 +377,12 @@
         (x.tipo === f.tipo && (x.anno || '') === (f.anno || '') && x.titolo.toLocaleLowerCase('it') === f.titolo.toLocaleLowerCase('it'));
     });
   }
-  function apriRicerca() {
-    cercatore.showModal();
-    cercatore.scrollTop = 0;
-    $('cerca-parole').select();
-  }
-  function scegli(f) {
-    cercatore.close();
-    apriModulo(null, f);
-    $('t-fonte').focus({ preventScroll: true });
+  function apriRicerca(da) {
+    T.apri(cercatore, da, function () {
+      if (finestra.open) finestra.close();
+      if (!cercatore.open) cercatore.showModal();
+      $('cerca-parole').select();
+    });
   }
   function mostraTrovate(l) {
     var ul = $('cerca-risultati');
@@ -395,7 +395,7 @@
       var chi = F.persone(f.autori).map(function (p) { return (p.nome + ' ' + p.cognome).trim(); });
       if (chi.length > 3) chi = chi.slice(0, 2).concat('altre persone');
       b.append(testa, crea('b', '', f.titolo), crea('span', 'trovata-dati', [chi.join(', '), f.anno || 'senza data', f.opera || f.editore].filter(Boolean).join(' · ')));
-      b.addEventListener('click', function () { scegli(f); });
+      b.addEventListener('click', function () { apriModulo(null, f, li); });
       li.appendChild(b);
       ul.appendChild(li);
     });
@@ -414,13 +414,12 @@
     if (r.modo === 'isbn') return dici('Questo ISBN non è negli archivi: capita con i libri italiani. Prova con titolo e cognome, o scrivi tu i dati.', {});
     dici('Non ho trovato niente. Prova con meno parole, per esempio il cognome e una parola del titolo. I libri italiani a volte mancano: in quel caso scrivi tu i dati.', {});
   }
-  $('cerca-fonte').addEventListener('click', apriRicerca);
-  $('torna-risultati').addEventListener('click', function () { finestra.close(); apriRicerca(); });
-  $('chiudi-cerca').addEventListener('click', function () { cercatore.close(); });
+  $('cerca-fonte').addEventListener('click', function () { apriRicerca(this); });
+  $('torna-risultati').addEventListener('click', function () { apriRicerca(finestra); });
+  $('chiudi-cerca').addEventListener('click', function () { T.chiudi(cercatore); });
   $('cerca-mano').addEventListener('click', function () {
     var dati = daMano;
-    cercatore.close();
-    apriModulo(null, dati.link ? dati : null);
+    apriModulo(null, dati.link ? dati : null, this);
   });
   $('modulo-cerca').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -439,7 +438,7 @@
       if (inCorso === mia) dici('Gli archivi non rispondono. Riprova tra poco, o scrivi tu i dati.', {});
     });
   });
-  $('chiudi-fonte').addEventListener('click', function () { finestra.close(); });
+  $('chiudi-fonte').addEventListener('click', function () { T.chiudi(finestra); });
 
   $('modulo-fonte').addEventListener('submit', function (e) {
     e.preventDefault();

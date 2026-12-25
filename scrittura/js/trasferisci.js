@@ -138,6 +138,10 @@
   scarica.className = puo ? 'btn btn-vuoto' : 'btn btn-pieno';
 
   function mostra() {
+    var aperta = document.querySelector('dialog[open]');
+    window.ScritturaPassaggi.apri(finestra, aperta || this, prepara);
+  }
+  function prepara() {
     P.salva();
     var ce = !!A.voce(P.testoId()), uno = document.querySelector('input[name="porta"][value="uno"]');
     uno.disabled = !ce;
@@ -145,13 +149,11 @@
     document.querySelector('input[name="porta"][value="' + (ce ? 'uno' : 'tutto') + '"]').checked = true;
     descrivi();
     chiudi();
-    finestra.showModal();
-    finestra.scrollTop = 0;
   }
   [].forEach.call(document.querySelectorAll('input[name="porta"]'), function (r) { r.addEventListener('change', descrivi); });
   $('apri-dispositivo').addEventListener('click', mostra);
-  $('chiudi-dispositivo').addEventListener('click', function () { finestra.close(); });
-  finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
+  $('chiudi-dispositivo').addEventListener('click', function () { window.ScritturaPassaggi.chiudi(finestra); });
+  window.ScritturaPassaggi.segui(finestra);
 
   function salvaFile() { P.scarica([pacchetto(scelti())], 'application/json', nome() + '.json'); }
   scarica.addEventListener('click', function () { salvaFile(); finestra.close(); P.avvisa('File scaricato. Mandalo all’altro dispositivo e aprilo da lì.'); });
@@ -164,7 +166,7 @@
     });
   });
 
-  function chiudi() { [finestra, $('finestra-testi')].forEach(function (f) { if (f && f.open) f.close(); }); }
+  function chiudi() { [finestra, $('finestra-testi'), $('finestra-progetto')].forEach(function (f) { if (f && f.open) f.close(); }); }
   [].forEach.call(document.querySelectorAll('[data-apri-file]'), function (campo) {
     campo.addEventListener('change', function () {
       var f = campo.files[0];

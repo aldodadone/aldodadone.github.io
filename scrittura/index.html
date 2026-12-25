@@ -15,10 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612268">
-<link rel="stylesheet" href="scrittura.css?v=202612268">
-<link rel="stylesheet" href="casa.css?v=202612268">
-<link rel="stylesheet" href="animazioni.css?v=202612268">
+<link rel="stylesheet" href="colori.css?v=202612269">
+<link rel="stylesheet" href="scrittura.css?v=202612269">
+<link rel="stylesheet" href="casa.css?v=202612269">
+<link rel="stylesheet" href="animazioni.css?v=202612269">
+<!-- la pagina si mostra quando i testi ci sono già, così il passaggio da una pagina all’altra trova dove arrivare -->
+<link rel="expect" href="#pronta" blocking="render">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
@@ -106,15 +108,17 @@
 </dialog>
 <div class="avviso" id="avviso" role="status" hidden></div>
 
-<script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/comune.js?v=202612268" defer></script>
-<script src="js/documento.js?v=202612268" defer></script>
-<script src="js/spazi.js?v=202612268" defer></script>
-<script src="js/archivio.js?v=202612268" defer></script>
-<script src="js/fonti.js?v=202612268" defer></script>
-<script src="js/deposito.js?v=202612268" defer></script>
-<script src="js/casa.js?v=202612268" defer></script>
-<script src="js/trasferisci.js?v=202612268" defer></script>
-<script src="js/installa.js?v=202612268" defer></script>
+<script src="../js/tema.js?v=202612101716"></script>
+<script src="js/passaggi.js?v=202612269"></script>
+<script src="js/comune.js?v=202612269"></script>
+<script src="js/documento.js?v=202612269"></script>
+<script src="js/spazi.js?v=202612269"></script>
+<script src="js/archivio.js?v=202612269"></script>
+<script src="js/fonti.js?v=202612269"></script>
+<script src="js/deposito.js?v=202612269"></script>
+<script src="js/casa.js?v=202612269"></script>
+<script src="js/trasferisci.js?v=202612269"></script>
+<script src="js/installa.js?v=202612269"></script>
+<i id="pronta" hidden></i>
 </body>
 </html>

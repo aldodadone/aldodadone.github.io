@@ -3,7 +3,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var A = window.ScritturaArchivio, P = window.ScritturaFoglio, crea = P.crea;
+  var A = window.ScritturaArchivio, T = window.ScritturaPassaggi, P = window.ScritturaFoglio, crea = P.crea;
   function $(id) { return document.getElementById(id); }
 
   /* ---------- schede di personaggi e luoghi ---------- */
@@ -84,7 +84,7 @@
           corpo.appendChild(p);
         });
         var azioni = crea('div', 'fonte-azioni');
-        [['Modifica', function () { apriModulo(s.tipo, s); }], ['Elimina', function () { elimina(s); }]].forEach(function (x) {
+        [['Modifica', function () { apriModulo(s.tipo, s, li); }], ['Elimina', function () { elimina(s); }]].forEach(function (x) {
           var a = crea('button', 'segnalazione-via', x[0]);
           a.type = 'button';
           a.addEventListener('click', x[1]);
@@ -112,17 +112,17 @@
   }
 
   var finestra = $('finestra-scheda');
-  function apriModulo(tipo, s) {
+  function apriModulo(tipo, s, da) {
     bozza = s ? JSON.parse(JSON.stringify(s)) : { id: A.nuovoId(), tipo: tipo };
     guida = null;
-    mostraModulo(s ? 'Modifica la scheda' : TIPI[tipo].nuovo);
-    apri();
+    apri(da, function () { mostraModulo(s ? 'Modifica la scheda' : TIPI[tipo].nuovo); });
   }
-  function apri() {
+  /* la finestra nasce dal pulsante, o dalla scheda, che si è toccato */
+  function apri(da, mostra) {
     salvata = false;
-    if (!finestra.open) finestra.showModal();
-    finestra.scrollTop = 0;
+    T.apri(finestra, da, mostra);
   }
+  T.segui(finestra);
   function mostraModulo(titolo) {
     var tipo = bozza.tipo, dove = $('scheda-campi');
     $('t-scheda').textContent = titolo;
@@ -133,6 +133,7 @@
     dove.textContent = '';
     TIPI[tipo].campi.forEach(function (c) {
       var l = crea('label', 'campo', c[1]), i = crea(c[3] ? 'textarea' : 'input');
+      i.dataset.campo = c[0];
       i.value = bozza[c[0]] || '';
       if (c[3]) i.rows = Math.max(2, i.value.split('\n').length);
       i.placeholder = c[2] || '';
@@ -147,16 +148,31 @@
   }
 
   /* ---------- creazione guidata ---------- */
-  function apriGuida(tipo) {
+  function apriGuida(tipo, da) {
     bozza = { id: A.nuovoId(), tipo: tipo };
     guida = { passo: 0, prima: 0, risposte: [] };
-    mostraPasso();
-    apri();
-    $('scheda-campi').querySelector('input, textarea').focus();
+    /* il fuoco va dato subito, o il telefono non apre la tastiera */
+    apri(da, function () { mostraPasso(); if (!finestra.open) finestra.showModal(); $('scheda-campi').querySelector('input, textarea').focus({ preventScroll: true }); });
+  }
+  /* Quello che si è già detto resta in vista, in cima: si tocca per tornarci */
+  function mostraFinora(passi) {
+    var ol = crea('ol', 'guida-finora');
+    ol.setAttribute('aria-label', 'Le risposte date finora');
+    guida.risposte.forEach(function (r, k) {
+      if (!r || !r.trim() || k === guida.passo) return;
+      var li = crea('li'), b = crea('button', '', r.trim());
+      b.type = 'button';
+      b.dataset.passo = k;
+      b.setAttribute('aria-label', passi[k].chiede + ' ' + r.trim() + '. Torna a questa domanda');
+      b.addEventListener('click', function () { vaiAlPasso(k); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+    return ol;
   }
   function mostraPasso() {
     var passi = GUIDA[bozza.tipo], n = guida.passo, d = passi[n], dove = $('scheda-campi');
-    $('t-scheda').textContent = TIPI[bozza.tipo].nuovo;
+    $('t-scheda').textContent = n > 0 && (guida.risposte[0] || '').trim() || TIPI[bozza.tipo].nuovo;
     $('scheda-errore').textContent = '';
     $('guida-indietro').hidden = n === 0;
     $('guida-intera').hidden = false;
@@ -178,8 +194,12 @@
       i.setAttribute('aria-describedby', 'guida-aiuto');
     }
     l.appendChild(i);
-    dove.append(barra, l);
-    if (aiuto) dove.appendChild(aiuto);
+    var finora = mostraFinora(passi), domanda = crea('div', 'guida-passo');
+    dove.appendChild(barra);
+    if (finora.children.length) dove.appendChild(finora);
+    dove.appendChild(domanda);
+    domanda.appendChild(l);
+    if (aiuto) domanda.appendChild(aiuto);
     var bottoni = (d.scelte ? d.scelte() : []).map(function (parola) {
       var b = crea('button', 'pillola', parola);
       b.type = 'button';
@@ -196,7 +216,7 @@
       scelte.setAttribute('role', 'group');
       scelte.setAttribute('aria-label', 'Risposte pronte');
       scelte.append.apply(scelte, bottoni);
-      dove.appendChild(scelte);
+      domanda.appendChild(scelte);
     }
     function aggiorna() {
       guida.risposte[n] = i.value;
@@ -208,10 +228,30 @@
   }
   function pezzi(v) { return v.split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
   function vaiAlPasso(n) {
-    guida.passo = n;
-    mostraPasso();
-    finestra.scrollTop = 0;
-    $('scheda-campi').querySelector('input, textarea').focus();
+    var da = guida ? guida.passo : bozza.guida.passo, campi = $('scheda-campi');
+    function domanda() { return campi.querySelector('.guida-passo'); }
+    function gettone(k) { return campi.querySelector('[data-passo="' + k + '"]'); }
+    function campo() { return campi.querySelector('.guida-domanda :is(input,textarea)'); }
+    var coppie = { finestra: [finestra, function () { return finestra; }], 'titolo-finestra': [$('t-scheda'), function () { return $('t-scheda'); }],
+      barra: [campi.querySelector('.guida-barra'), function () { return campi.querySelector('.guida-barra'); }], domanda: [domanda(), domanda] };
+    if (guida) {
+      /* la risposta appena data sale fra le altre; quella a cui si torna scende nel campo */
+      if ((guida.risposte[da] || '').trim()) coppie['risposta-' + da] = [campo(), function () { return gettone(da); }];
+      if (gettone(n)) coppie['risposta-' + n] = [gettone(n), campo];
+      [].forEach.call(campi.querySelectorAll('[data-passo]'), function (b) {
+        var k = b.dataset.passo;
+        if (+k !== n) coppie['risposta-' + k] = [b, function () { return gettone(k); }];
+      });
+    }
+    T.passa(function () {
+      if (!guida) { guida = bozza.guida; bozza = { id: bozza.id, tipo: bozza.tipo }; }
+      guida.passo = n;
+      mostraPasso();
+      finestra.scrollTop = 0;
+      var f = campi.querySelector('.guida-finora');
+      if (f) f.scrollLeft = f.scrollWidth;
+      campo().focus({ preventScroll: true });
+    }, coppie, n < da || !guida ? 'indietro' : 'avanti');
   }
   /* Le risposte passano nella scheda, da rileggere prima di salvare */
   function finisciGuida() {
@@ -220,21 +260,29 @@
       var v = (guida.risposte[i] || '').trim();
       if (v) fatta[d.campo] = (fatta[d.campo] ? fatta[d.campo] + '\n' : '') + (d.prima || '') + v;
     });
-    bozza = fatta;
-    guida = null;
-    mostraModulo('Rileggi e salva');
-    finestra.scrollTop = 0;
-    $('t-scheda').focus({ preventScroll: true });
+    /* ogni risposta scende nel campo della scheda che riempie */
+    var campi = $('scheda-campi'), coppie = { finestra: [finestra, function () { return finestra; }], 'titolo-finestra': [$('t-scheda'), function () { return $('t-scheda'); }] }, presi = {};
+    GUIDA[bozza.tipo].forEach(function (d, k) {
+      var b = k === guida.passo ? campi.querySelector('.guida-domanda :is(input,textarea)') : campi.querySelector('[data-passo="' + k + '"]');
+      if (!b || presi[d.campo] || !(guida.risposte[k] || '').trim()) return;
+      presi[d.campo] = true;
+      coppie['risposta-' + k] = [b, function () { return campi.querySelector('[data-campo="' + d.campo + '"]'); }];
+    });
+    T.passa(function () {
+      bozza = fatta;
+      guida = null;
+      mostraModulo('Rileggi e salva');
+      finestra.scrollTop = 0;
+      $('t-scheda').focus({ preventScroll: true });
+    }, coppie, 'avanti');
   }
   [].forEach.call(document.querySelectorAll('[data-guida]'), function (b) {
-    b.addEventListener('click', function () { apriGuida(b.dataset.guida); });
+    b.addEventListener('click', function () { apriGuida(b.dataset.guida, b); });
   });
   $('guida-intera').addEventListener('click', finisciGuida);
   $('guida-indietro').addEventListener('click', function () {
-    if (guida) return vaiAlPasso(guida.passo - 1);
-    guida = bozza.guida; /* dalla scheda da rileggere si torna alle domande, com'erano */
-    bozza = { id: bozza.id, tipo: bozza.tipo };
-    vaiAlPasso(guida.passo);
+    /* dalla scheda da rileggere si torna alle domande, com'erano */
+    vaiAlPasso(guida ? guida.passo - 1 : bozza.guida.passo);
   });
   /* Chiusa per sbaglio a metà delle domande: le risposte si riprendono */
   finestra.addEventListener('close', function () {
@@ -242,14 +290,13 @@
     if (salvata || !(g ? g.risposte.some(function (r) { return r && r.trim(); }) : b.guida)) return;
     P.avvisa('Scheda non salvata.', 'Riprendi', function () {
       bozza = b; guida = g;
-      if (g) mostraPasso(); else mostraModulo('Rileggi e salva');
-      apri();
+      apri(null, function () { if (g) mostraPasso(); else mostraModulo('Rileggi e salva'); });
     });
   });
   [].forEach.call(document.querySelectorAll('[data-nuova-scheda]'), function (b) {
-    b.addEventListener('click', function () { apriModulo(b.dataset.nuovaScheda); });
+    b.addEventListener('click', function () { apriModulo(b.dataset.nuovaScheda, null, b); });
   });
-  $('chiudi-scheda').addEventListener('click', function () { finestra.close(); });
+  $('chiudi-scheda').addEventListener('click', function () { T.chiudi(finestra); });
   function mancaNome() {
     $('scheda-errore').textContent = 'Manca il nome. Se non ce l’ha ancora, scrivi come lo chiami tu.';
     $('scheda-campi').querySelector('input').focus();
@@ -267,8 +314,13 @@
     if (i < 0) l.push(pulita); else l[i] = pulita;
     aperta = pulita.id;
     salvata = true;
-    finestra.close();
-    salva(l);
+    /* la finestra si raccoglie nella scheda che ha creato */
+    T.passa(function () {
+      finestra.close();
+      salva(l);
+      var li = document.querySelector('[data-scheda="' + pulita.id + '"]');
+      if (li && P.pannelloAperto()) li.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }, { apre: [finestra, function () { return document.querySelector('[data-scheda="' + pulita.id + '"]'); }] });
     P.avvisa(A.schedeSalvate() ? 'Scheda salvata.' : 'Questo browser non mi lascia salvare: la scheda resta solo finché non chiudi.');
   });
 

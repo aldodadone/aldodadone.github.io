@@ -73,3 +73,5 @@
   .casa-guida span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (max-width:440px){.nuovo-scelte{grid-template-columns:1fr}}
+/* tornando dal foglio la copertina riempie tutto lo spazio mentre si rimpicciolisce */
+html::view-transition-new(progetto){height:100%;object-fit:cover}

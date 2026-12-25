@@ -37,7 +37,7 @@
     versioni: function () { $('apri-versioni').click(); },
     dispositivo: function () { $('apri-dispositivo').click(); },
     concentra: function () { $('concentra').click(); },
-    impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
+    impostazioni: function () { window.ScritturaPassaggi.apri(impostazioni, apri); }
   };
   menu.addEventListener('click', function (e) {
     var b = e.target.closest('button');
@@ -52,8 +52,8 @@
   }).observe($('concentra'), { attributes: true, attributeFilter: ['aria-pressed'] });
 
   /* ---------- impostazioni ---------- */
-  $('chiudi-impostazioni').addEventListener('click', function () { impostazioni.close(); });
-  impostazioni.addEventListener('click', function (e) { if (e.target === impostazioni) impostazioni.close(); });
+  $('chiudi-impostazioni').addEventListener('click', function () { window.ScritturaPassaggi.chiudi(impostazioni); });
+  window.ScritturaPassaggi.segui(impostazioni);
 
   var MANO = 'aldodadone.scrittura.mano';
   [].forEach.call(document.querySelectorAll('input[name="mano"]'), function (r) {
