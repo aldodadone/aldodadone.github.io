@@ -1,6 +1,6 @@
 // Pagina iniziale della sezione: conteggi, «riprendi» e ricerca fra gli argomenti.
 // Legge solo l'indice, pochi KB: i dati completi servono solo nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612241900';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612250100';
 
 const INDICE = 'dati/indice.json';
 

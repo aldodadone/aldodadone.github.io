@@ -1,5 +1,6 @@
-// Player degli esercizi: una domanda alla volta, correzione automatica,
-// progresso salvato solo su questo dispositivo.
+// Player degli esercizi: si sceglie quante domande fare, poi una alla volta in
+// ordine casuale, con correzione automatica e resoconto finale. Il
+// progresso resta solo su questo dispositivo.
 import {
   esitiSalvati,
   registraEsito,
@@ -7,7 +8,7 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612241900';
+} from './comune.js?v=202612250100';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
@@ -22,6 +23,7 @@ const sessioneBox = document.getElementById('sessione');
 const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let dati = null;
+let banca = [];
 let coda = [];
 let indice = 0;
 let fase = 'rispondi';
@@ -30,13 +32,219 @@ let tutto = false;
 let materiaNome = 'Esercizi';
 const esiti = new Map();
 const scelte = new Map();
-// quanti degli esiti in elenco arrivano da una volta precedente
-let ripresi = 0;
+const saltate = new Set();
+// tempo passato sulla sessione, anche se è stata interrotta e ripresa
+let trascorso = 0;
+let ripartita = 0;
+
+const CHIAVE_SESSIONE = 'aldodadone.sessione.v1';
+
+function mescola(elenco) {
+  const copia = [...elenco];
+  for (let k = copia.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [copia[k], copia[j]] = [copia[j], copia[k]];
+  }
+  return copia;
+}
+
+function plurale(n, uno, molti) {
+  return `${n} ${n === 1 ? uno : molti}`;
+}
+
+// ---------------------------------------------------------- sessione in corso
+// Resta sul dispositivo: se la pagina si chiude, si riprende da dove si era.
+
+function chiaveSessione() {
+  return `${CHIAVE_SESSIONE}.${MATERIA}.${tutto ? 'tutti' : banca[0]._arg}`;
+}
+
+function tempo() {
+  return trascorso + (ripartita ? Date.now() - ripartita : 0);
+}
+
+function salvaSessione() {
+  try {
+    localStorage.setItem(
+      chiaveSessione(),
+      JSON.stringify({
+        ids: coda.map((e) => e.id),
+        indice,
+        esiti: [...esiti],
+        scelte: [...scelte],
+        saltate: [...saltate],
+        trascorso: tempo()
+      })
+    );
+  } catch (e) {
+    /* navigazione privata: la sessione vale finché la pagina resta aperta */
+  }
+}
+
+function dimenticaSessione() {
+  try {
+    localStorage.removeItem(chiaveSessione());
+  } catch (e) {
+    /* niente da togliere */
+  }
+}
+
+function sessioneInterrotta() {
+  try {
+    const s = JSON.parse(localStorage.getItem(chiaveSessione()) || 'null');
+    if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
+    const perId = new Map(banca.map((e) => [e.id, e]));
+    if (!s.ids.every((id) => perId.has(id))) return null;
+    const dentro = new Set(s.ids);
+    const validi = (coppie) => new Map(coppie.filter(([id]) => dentro.has(id)));
+    const ripresa = {
+      coda: s.ids.map((id) => perId.get(id)),
+      esiti: validi(s.esiti),
+      scelte: validi(s.scelte),
+      saltate: s.saltate.filter((id) => dentro.has(id)),
+      trascorso: Number(s.trascorso) || 0
+    };
+    const libera = (e) => !ripresa.esiti.has(e.id) && !ripresa.saltate.includes(e.id);
+    ripresa.indice = ripresa.coda.findIndex(libera);
+    return ripresa.esiti.size || ripresa.saltate.length ? ripresa : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function avvia(domande) {
+  coda = domande;
+  indice = 0;
+  esiti.clear();
+  scelte.clear();
+  saltate.clear();
+  trascorso = 0;
+  ripartita = Date.now();
+  mostra();
+  scorriAlPlayer();
+}
+
+function riprendi(s) {
+  coda = s.coda;
+  esiti.clear();
+  scelte.clear();
+  saltate.clear();
+  s.esiti.forEach((v, id) => esiti.set(id, v));
+  s.scelte.forEach((v, id) => scelte.set(id, v));
+  s.saltate.forEach((id) => saltate.add(id));
+  trascorso = s.trascorso;
+  ripartita = Date.now();
+  if (s.indice === -1) {
+    resoconto();
+    return;
+  }
+  indice = s.indice;
+  mostra();
+  scorriAlPlayer();
+}
+
+// ---------------------------------------------------------- scelta iniziale
+
+function scegli() {
+  fase = 'scelta';
+  barra.hidden = true;
+  const nome = tutto ? 'Tutti gli argomenti' : banca[0]._argNome;
+  if (briciolaArg) briciolaArg.textContent = nome;
+
+  const salvati = esitiSalvati(MATERIA, banca);
+  const gruppi = {
+    tutte: banca,
+    nuove: banca.filter((e) => !salvati.has(e.id)),
+    errori: banca.filter((e) => salvati.get(e.id) === false)
+  };
+  const interrotta = sessioneInterrotta();
+  const quali = [
+    ['tutte', 'Tutte, mescolate'],
+    ['nuove', 'Solo quelle mai fatte'],
+    ['errori', 'Solo quelle che ho sbagliato']
+  ].filter(([g]) => g === 'tutte' || (gruppi[g].length && gruppi[g].length < banca.length));
+
+  const voce = (gruppo, valore, testo, scelta) => `<label class="scelta-voce">
+      <input type="radio" name="${gruppo}" value="${valore}"${scelta ? ' checked' : ''}><span>${testo}</span></label>`;
+
+  palco.innerHTML = `${
+    interrotta
+      ? `<div class="avviso ripresa"><p>Hai una sessione a metà: ${interrotta.esiti.size + interrotta.saltate.length} di ${interrotta.coda.length}.</p>
+        <button type="button" class="btn btn-pieno" id="riprendi">Riprendi</button></div>`
+      : ''
+  }<form class="esercizio prepara" novalidate>
+    <p class="et-meta">${esc(materiaNome)}</p>
+    <h2>${esc(nome)}</h2>
+    ${salvati.size ? `<p class="prepara-stato">Finora hai fatto ${salvati.size} domande su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>` : ''}
+    <fieldset><legend>Quante domande vuoi fare?</legend>
+      <div class="scelta-fila" id="quante"></div>
+      <div class="quante-altre" id="quante-altre" hidden>
+        <label for="numero">Numero di domande</label>
+        <input id="numero" type="text" inputmode="numeric" autocomplete="off" aria-describedby="numero-nota">
+        <p class="risposta-aiuto" id="numero-nota"></p>
+      </div>
+    </fieldset>
+    ${quali.length > 1 ? `<fieldset><legend>Quali?</legend><div class="scelta-fila">${quali
+      .map(([g, t]) => voce('quali', g, `${t} (${gruppi[g].length})`, g === 'tutte'))
+      .join('')}</div></fieldset>` : ''}
+    <p class="risposta-aiuto">L’ordine cambia ogni volta. Se una domanda non la sai puoi saltarla.</p>
+    <div class="azioni-esercizio"><button type="submit" class="btn btn-pieno">Inizia</button></div>
+  </form>`;
+
+  const form = palco.querySelector('form');
+  const gruppo = () => gruppi[form.querySelector('input[name="quali"]:checked')?.value ?? 'tutte'];
+  const altre = form.querySelector('#quante-altre');
+  const numero = form.querySelector('#numero');
+
+  const disegnaQuante = () => {
+    const n = gruppo().length;
+    const prima = form.querySelector('input[name="quante"]:checked')?.value ?? '10';
+    const valori = [10, 20, 30].filter((v) => v < n).map((v) => [String(v), String(v)]);
+    valori.push(['tutte', `Tutte (${n})`]);
+    if (n > 1) valori.push(['altro', 'Scegli tu']);
+    const attiva = valori.some(([v]) => v === prima) ? prima : valori[0][0];
+    form.querySelector('#quante').innerHTML = valori.map(([v, t]) => voce('quante', v, t, v === attiva)).join('');
+    form.querySelector('#numero-nota').textContent = `Da 1 a ${n}.`;
+    altre.hidden = attiva !== 'altro';
+  };
+  disegnaQuante();
+
+  form.addEventListener('change', (ev) => {
+    if (ev.target.name === 'quali') disegnaQuante();
+    if (ev.target.name === 'quante') {
+      altre.hidden = ev.target.value !== 'altro';
+      if (!altre.hidden) numero.focus();
+    }
+  });
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const fra = gruppo();
+    const quante = form.querySelector('input[name="quante"]:checked').value;
+    let n = quante === 'tutte' ? fra.length : Number(quante);
+    if (quante === 'altro') {
+      n = /^\d+$/.test(numero.value.trim()) ? Number(numero.value) : 0;
+      if (n < 1 || n > fra.length) {
+        numero.setAttribute('aria-invalid', 'true');
+        form.querySelector('#numero-nota').textContent = `Scrivi un numero da 1 a ${fra.length}.`;
+        numero.focus();
+        return;
+      }
+    }
+    avvia(mescola(fra).slice(0, n));
+  });
+  palco.querySelector('#riprendi')?.addEventListener('click', () => riprendi(interrotta));
+
+  if (sessioneBox) {
+    sessioneBox.innerHTML = `<h2>Sessione</h2>
+      <p class="nota">Il progresso resta su questo dispositivo. Niente account, niente tracciamenti.</p>
+      <a href="../index.html">Torna alle materie</a>`;
+  }
+}
 
 function scorriAlPlayer() {
   const player = document.querySelector('.player');
   if (!player) return;
-  const y = player.getBoundingClientRect().top + window.scrollY - 96;
+  const y = player.getBoundingClientRect().top + window.scrollY - 124;
   window.scrollTo({ top: Math.max(y, 0), behavior: ridotto ? 'auto' : 'smooth' });
 }
 
@@ -51,6 +259,7 @@ function disegnaBarra() {
         let classe = 'punto';
         if (k === indice) classe += ' ora';
         if (esiti.has(e.id)) classe += esiti.get(e.id) ? ' ok' : ' no';
+        else if (saltate.has(e.id)) classe += ' salto';
         return `<span class="${classe}"></span>`;
       })
       .join('');
@@ -74,7 +283,8 @@ function disegnaBarra() {
       <dl>
         <div><dt>Corrette</dt><dd>${corretti}</dd></div>
         <div><dt>Da rivedere</dt><dd>${sbagliati}</dd></div>
-        <div><dt>Rimanenti</dt><dd>${Math.max(totale - esiti.size, 0)}</dd></div>
+        <div><dt>Saltate</dt><dd>${saltate.size}</dd></div>
+        <div><dt>Rimanenti</dt><dd>${Math.max(totale - esiti.size - saltate.size, 0)}</dd></div>
       </dl>
       <p class="nota">Il progresso resta su questo dispositivo. Niente account, niente tracciamenti.</p>
       <a href="../index.html">Torna alle materie</a>
@@ -151,6 +361,7 @@ function mostra() {
       <div class="area-feedback"></div>
       <div class="azioni-esercizio">
         <button type="submit" class="btn btn-pieno" id="primario" disabled>Verifica</button>
+        <button type="button" class="btn btn-vuoto" id="salta">Salta</button>
       </div>
     </form>
   </article>`;
@@ -170,7 +381,12 @@ function mostra() {
     if (fase === 'letto') avanti();
     else if (fase === 'rispondi') verifica();
   });
+  form.querySelector('#salta').addEventListener('click', () => {
+    saltate.add(esercizio.id);
+    avanti();
+  });
 
+  salvaSessione();
   disegnaBarra();
 
   if (!ridotto && window.matchMedia('(min-width: 900px)').matches) {
@@ -214,6 +430,8 @@ function verifica() {
   esiti.set(esercizio.id, corretto);
   scelte.set(esercizio.id, dato);
   registraEsito(MATERIA, esercizio._arg, esercizio.id, corretto);
+  salvaSessione();
+  form.querySelector('#salta').remove();
 
   let html = `<div class="feedback${corretto ? '' : ' errore'}" tabindex="-1" role="status">`;
   html += `<b>${corretto ? '✓ Corretto' : '✗ Non ancora'}</b>`;
@@ -234,7 +452,7 @@ function verifica() {
 
   form.querySelector('.area-feedback').innerHTML = html;
   fase = 'letto';
-  primario.textContent = successivo() === -1 ? 'Vedi il riepilogo' : 'Avanti';
+  primario.textContent = successivo() === -1 ? 'Vedi il resoconto' : 'Avanti';
   primario.disabled = false;
   disegnaBarra();
 
@@ -242,15 +460,15 @@ function verifica() {
   if (feedback) feedback.focus({ preventScroll: false });
 }
 
-// Il prossimo esercizio ancora da fare: quelli già svolti non si ripropongono.
+// Il prossimo esercizio ancora da fare, senza quelli già svolti o saltati.
 function successivo() {
-  return coda.findIndex((e, k) => k > indice && !esiti.has(e.id));
+  return coda.findIndex((e, k) => k > indice && !esiti.has(e.id) && !saltate.has(e.id));
 }
 
 function avanti() {
   const prossimo = successivo();
   if (prossimo === -1) {
-    riepilogo();
+    resoconto();
     return;
   }
   indice = prossimo;
@@ -258,100 +476,173 @@ function avanti() {
   if (ridotto === false) scorriAlPlayer();
 }
 
-function riepilogo() {
-  const totale = coda.length;
-  const corretti = Array.from(esiti.values()).filter(Boolean).length;
-  const sbagliati = coda.filter((e) => esiti.has(e.id) && esiti.get(e.id) === false);
+// ---------------------------------------------------------- resoconto finale
 
-  let html = `<div class="riepilogo">
-    <h2>Sessione conclusa</h2>
-    <p class="punteggio">${corretti} su ${totale}</p>
-    ${ripresi ? `<p class="sommario">Il conto comprende ${ripresi === 1 ? 'una risposta data' : `${ripresi} risposte date`} nelle sessioni precedenti.</p>` : ''}
-    <p class="sommario">${tutto ? 'Tutti gli argomenti' : esc(coda[0]?._argNome ?? '')} · progresso salvato su questo dispositivo.</p>`;
-
-  if (sbagliati.length) {
-    html += '<ul class="errori">';
-    for (const e of sbagliati) {
-      const dato = scelte.get(e.id) ?? '';
-      const giusta = e.vera ? `${testoGiusto(e)} (era ${e.vera})` : testoGiusto(e);
-      html += `<li>
-        <b>${esc(e.domanda)}</b>
-        <p>${dato ? `La tua risposta: ${esc(dato)}` : 'Sbagliata in una sessione precedente'}</p>
-        <p class="tua">Risposta giusta: ${esc(giusta)}</p>
-      </li>`;
-    }
-    html += '</ul>';
-  } else {
-    html += '<p class="avviso">Nessun errore: questa sessione è pulita. Puoi rifarla o passare a un altro argomento.</p>';
-  }
-
-  html += `<div class="azioni-esercizio">
-    ${sbagliati.length ? '<button type="button" class="btn btn-pieno" id="rifai">Rifai solo gli errori</button>' : ''}
-    <button type="button" class="btn btn-vuoto" id="ricomincia">Ricomincia</button>
-    <button type="button" class="btn btn-vuoto" id="codice">Copia il codice dei risultati</button>
-  </div>
-  <p class="risposta-aiuto" id="nota-copia" hidden>Codice copiato: incollalo nella chat o mandalo ad Aldo.</p>
-  <div class="azioni-esercizio">
-    <a class="btn btn-vuoto" href="index.html">Torna alla materia</a>
-    <a class="btn btn-vuoto" href="../index.html">Tutte le materie</a>
-  </div>
-</div>`;
-
-  palco.innerHTML = html;
-  document.querySelector('.player').scrollIntoView({ block: 'start' });
-  barra.hidden = true;
-  if (sessioneBox) {
-    sessioneBox.innerHTML = `<h2>Risultato</h2><p class="nota">Il codice dei risultati si può copiare e incollare dove vuoi: non viene inviato da nessuna parte.</p>`;
-  }
-  collegaRiepilogo();
+function durata(ms) {
+  const secondi = Math.max(1, Math.round(ms / 1000));
+  const minuti = Math.floor(secondi / 60);
+  if (minuti >= 60) return `${Math.floor(minuti / 60)} h ${minuti % 60} min`;
+  return minuti ? `${minuti} min ${secondi % 60} s` : `${secondi} s`;
 }
 
-function collegaRiepilogo() {
-  const rifai = document.getElementById('rifai');
-  const ricomincia = document.getElementById('ricomincia');
-  const codice = document.getElementById('codice');
-  const notaCopia = document.getElementById('nota-copia');
+// L'anello: un arco per esito, con un piccolo stacco fra l'uno e l'altro.
+function anello(parti, totale) {
+  const raggio = 52;
+  const giro = 2 * Math.PI * raggio;
+  const pieni = parti.filter((p) => p.n > 0);
+  const stacco = pieni.length > 1 ? 3 : 0;
+  let inizio = 0;
+  const archi = pieni
+    .map((p) => {
+      const lungo = (p.n / totale) * giro;
+      const arco = `<circle class="arco ${p.classe}" cx="64" cy="64" r="${raggio}" stroke-dasharray="${Math.max(lungo - stacco, 1).toFixed(2)} ${giro.toFixed(2)}" stroke-dashoffset="${(-inizio).toFixed(2)}"><title>${p.nome}: ${p.n}</title></circle>`;
+      inizio += lungo;
+      return arco;
+    })
+    .join('');
+  return `<svg viewBox="0 0 128 128" aria-hidden="true"><g transform="rotate(-90 64 64)">${archi}</g></svg>`;
+}
 
-  if (rifai) {
-    rifai.addEventListener('click', () => {
-      const errori = coda.filter((e) => esiti.has(e.id) && esiti.get(e.id) === false);
-      esiti.clear();
-      scelte.clear();
-      ripresi = 0;
-      coda = errori;
-      indice = 0;
-      mostra();
-      scorriAlPlayer();
-    });
-  }
+function commento(corretti, totale, risposte) {
+  if (!risposte) return 'Le hai saltate tutte: riprovale con calma.';
+  const quota = corretti / totale;
+  if (quota === 1) return 'Tutte giuste.';
+  if (quota >= 0.8) return 'Ci sei quasi: restano pochi punti da sistemare.';
+  if (quota >= 0.6) return 'La base c’è. Ora conviene ripassare quelle sotto.';
+  if (quota >= 0.4) return 'Sei a metà strada: riparti dalle spiegazioni qui sotto.';
+  return 'Argomento da riprendere: leggi le spiegazioni e riprova con poche domande.';
+}
 
-  if (ricomincia) {
-    ricomincia.addEventListener('click', () => {
-      esiti.clear();
-      scelte.clear();
-      ripresi = 0;
-      indice = 0;
-      mostra();
-      scorriAlPlayer();
-    });
+function perArgomento() {
+  const righe = new Map();
+  for (const e of coda) {
+    if (!righe.has(e._arg)) righe.set(e._arg, { nome: e._argNome, ok: 0, totale: 0 });
+    const riga = righe.get(e._arg);
+    riga.totale += 1;
+    if (esiti.get(e.id)) riga.ok += 1;
   }
+  if (righe.size < 2) return '';
+  const ordinate = [...righe.values()].sort((a, b) => a.ok / a.totale - b.ok / b.totale || b.totale - a.totale);
+  return `<h3>Argomento per argomento</h3><ul class="res-argomenti">${ordinate
+    .map(
+      (g) => `<li><span>${esc(g.nome)}</span><b>${g.ok} su ${g.totale}</b>
+        <span class="res-barra" aria-hidden="true"><i style="width:${((g.ok / g.totale) * 100).toFixed(1)}%"></i></span></li>`
+    )
+    .join('')}</ul>`;
+}
 
-  if (codice) {
-    codice.addEventListener('click', async () => {
-      const corretti = Array.from(esiti.values()).filter(Boolean).length;
-      const etichetta = tutto ? 'tutti' : (coda[0]?._arg ?? 'esercizi');
-      const testo = `${CODICE}-${etichetta}-${corretti}/${coda.length}`;
-      try {
-        await navigator.clipboard.writeText(testo);
-      } catch (e) {
-        window.prompt('Copia il codice dei risultati', testo);
-      }
-      if (notaCopia) {
-        notaCopia.textContent = `Codice copiato: ${testo}`;
-        notaCopia.hidden = false;
-      }
-    });
+function spiegazione(e) {
+  const passaggi = e.passaggi?.length ? `<ol>${e.passaggi.map((p) => `<li>${p}</li>`).join('')}</ol>` : '';
+  return `${e.spiegazione ? `<p>${e.spiegazione}</p>` : ''}${passaggi}`;
+}
+
+function giustaPerEsteso(e) {
+  return esc(e.vera ? `${testoGiusto(e)} (era ${e.vera})` : testoGiusto(e));
+}
+
+function resoconto() {
+  fase = 'fine';
+  trascorso = tempo();
+  ripartita = 0;
+  // con delle saltate la sessione resta da parte: si può ancora completare
+  if (saltate.size) salvaSessione();
+  else dimenticaSessione();
+
+  const totale = coda.length;
+  const sbagliati = coda.filter((e) => esiti.get(e.id) === false);
+  const daFare = coda.filter((e) => !esiti.has(e.id));
+  const corretti = totale - sbagliati.length - daFare.length;
+  const parti = [
+    { classe: 'ok', segno: '✓', nome: 'Corrette', n: corretti },
+    { classe: 'no', segno: '✗', nome: 'Da rivedere', n: sbagliati.length },
+    { classe: 'salto', segno: '→', nome: 'Saltate', n: daFare.length }
+  ];
+  const nome = tutto ? 'Tutti gli argomenti' : coda[0]._argNome;
+  const salvati = esitiSalvati(MATERIA, banca);
+
+  palco.innerHTML = `<div class="resoconto">
+    <section class="res-testa" aria-labelledby="t-resoconto">
+      <p class="res-luogo">${esc(materiaNome)} · ${esc(nome)}</p>
+      <h2 id="t-resoconto" tabindex="-1">Il tuo resoconto</h2>
+      <div class="res-corpo">
+        <div class="res-anello">${anello(parti, totale)}
+          <p><b>${corretti}</b><span>su ${totale}</span></p>
+        </div>
+        <ul class="res-voci">${parti
+          .map((p) => `<li><i class="${p.classe}" aria-hidden="true">${p.segno}</i><span>${p.nome}</span><b>${p.n}</b></li>`)
+          .join('')}</ul>
+      </div>
+      <p class="res-commento">${commento(corretti, totale, esiti.size)}</p>
+      <p class="res-tempo">Tempo: ${durata(trascorso)}, in media ${durata(trascorso / totale)} a domanda.</p>
+    </section>
+
+    <div class="azioni-esercizio">
+      ${daFare.length ? `<button type="button" class="btn btn-pieno" id="saltate">${daFare.length === 1 ? 'Rispondi a quella saltata' : `Rispondi alle ${daFare.length} saltate`}</button>` : ''}
+      ${sbagliati.length ? `<button type="button" class="btn ${daFare.length ? 'btn-vuoto' : 'btn-pieno'}" id="rifai">Rifai gli errori</button>` : ''}
+      <button type="button" class="btn ${daFare.length || sbagliati.length ? 'btn-vuoto' : 'btn-pieno'}" id="nuova">Nuova sessione</button>
+    </div>
+
+    ${perArgomento()}
+
+    ${sbagliati.length ? `<h3>Da rivedere</h3><ul class="res-domande">${sbagliati
+      .map(
+        (e) => `<li class="no"><p class="res-domanda">${e.domanda}</p>
+          <dl><div><dt>La tua risposta</dt><dd>${esc(scelte.get(e.id) || 'nessuna')}</dd></div>
+          <div class="giusta"><dt>Risposta giusta</dt><dd>${giustaPerEsteso(e)}</dd></div></dl>
+          <details><summary>Perché</summary>${spiegazione(e)}</details></li>`
+      )
+      .join('')}</ul>` : ''}
+
+    ${daFare.length ? `<h3>Saltate</h3><ul class="res-domande">${daFare
+      .map(
+        (e) => `<li><p class="res-domanda">${e.domanda}</p>
+          <details><summary>Mostra la risposta</summary><p><b>${giustaPerEsteso(e)}</b></p>${spiegazione(e)}</details></li>`
+      )
+      .join('')}</ul>` : ''}
+
+    <p class="res-progresso">${tutto ? 'In tutta la materia' : 'In questo argomento'} finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>
+    <div class="azioni-esercizio">
+      <button type="button" class="btn btn-vuoto" id="codice">Copia il risultato</button>
+      <a class="btn btn-vuoto" href="index.html">Torna alla materia</a>
+    </div>
+    <p class="risposta-aiuto" id="nota-copia" role="status"></p>
+  </div>`;
+
+  barra.hidden = true;
+  if (sessioneBox) {
+    sessioneBox.innerHTML = `<h2>Risultato</h2><p class="nota">Il risultato si può copiare e incollare dove vuoi: non viene inviato da nessuna parte.</p>`;
   }
+  collegaResoconto(corretti, sbagliati, daFare);
+  scorriAlPlayer();
+  document.getElementById('t-resoconto').focus({ preventScroll: true });
+}
+
+function collegaResoconto(corretti, sbagliati, daFare) {
+  document.getElementById('nuova').addEventListener('click', () => {
+    dimenticaSessione();
+    scegli();
+    scorriAlPlayer();
+  });
+  document.getElementById('rifai')?.addEventListener('click', () => avvia(mescola(sbagliati)));
+  document.getElementById('saltate')?.addEventListener('click', () => {
+    // la sessione continua: quello che è già stato fatto resta nel conto
+    saltate.clear();
+    indice = coda.indexOf(daFare[0]);
+    ripartita = Date.now();
+    mostra();
+    scorriAlPlayer();
+  });
+  document.getElementById('codice').addEventListener('click', async () => {
+    const etichetta = tutto ? 'tutti' : coda[0]._arg;
+    const testo = `${CODICE}-${etichetta}-${corretti}/${coda.length}`;
+    const nota = document.getElementById('nota-copia');
+    try {
+      await navigator.clipboard.writeText(testo);
+      nota.textContent = `Copiato: ${testo}`;
+    } catch (e) {
+      nota.textContent = `Copialo da qui: ${testo}`;
+    }
+  });
 }
 
 function avviso(messaggio) {
@@ -375,7 +666,7 @@ function avviso(messaggio) {
   const argId = parametri.get('a');
 
   if (tutto) {
-    coda = dati.argomenti.flatMap((a) =>
+    banca = dati.argomenti.flatMap((a) =>
       a.esercizi.map((e) => ({ ...e, _arg: a.id, _argNome: a.nome, _livello: a.livello }))
     );
   } else if (argId) {
@@ -384,7 +675,7 @@ function avviso(messaggio) {
       avviso(`L'argomento «${esc(argId)}» non esiste.`);
       return;
     }
-    coda = arg.esercizi.map((e) => ({
+    banca = arg.esercizi.map((e) => ({
       ...e,
       _arg: arg.id,
       _argNome: arg.nome,
@@ -395,29 +686,22 @@ function avviso(messaggio) {
     return;
   }
 
-  if (!coda.length) {
+  if (!banca.length) {
     avviso('Questo argomento non ha ancora esercizi.');
     return;
   }
 
-  // riprendi dal primo esercizio non ancora fatto, tenendo il conto di prima
-  const salvati = esitiSalvati(MATERIA, coda);
-  const primoNonFatto = coda.findIndex((e) => !salvati.has(e.id));
-  const nota = document.getElementById('nota-ripresa');
-  if (primoNonFatto === -1) {
-    // tutto già completo: si ricomincia da capo, con un avviso
-    if (nota) {
-      const giuste = Array.from(salvati.values()).filter(Boolean).length;
-      nota.textContent = `Hai già completato ${tutto ? 'tutti gli argomenti' : 'questo argomento'} (${giuste} su ${coda.length}). Se ricominci, gli esiti vengono sovrascritti.`;
-      nota.hidden = false;
+  document.getElementById('finisci').addEventListener('click', () => {
+    // il resoconto riguarda solo le domande già affrontate
+    coda = coda.filter((e) => esiti.has(e.id) || saltate.has(e.id));
+    if (coda.length) {
+      resoconto();
+      return;
     }
-  } else if (salvati.size) {
-    for (const [id, esito] of salvati) esiti.set(id, esito);
-    ripresi = salvati.size;
-    indice = primoNonFatto;
-  }
-
-  mostra();
+    dimenticaSessione();
+    scegli();
+  });
+  scegli();
 })();
 
 document.addEventListener('keydown', (ev) => {

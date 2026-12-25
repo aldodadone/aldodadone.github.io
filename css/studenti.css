@@ -90,6 +90,9 @@
 .punto{width:9px;height:9px;border-radius:50%;background:var(--linea);flex:none}
 .punto.ok{background:var(--acqua)}
 .punto.no{background:var(--terracotta)}
+.punto.salto{background:transparent;box-shadow:inset 0 0 0 2px var(--tenue)}
+.finisci{margin-left:auto;flex:none;min-height:44px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.finisci:focus-visible{outline:3px solid var(--acqua);outline-offset:2px}
 .punto.ora{outline:2px solid var(--testo);outline-offset:1px}
 .contatore{margin:0;font-weight:800;font-size:15px;flex:none;white-space:nowrap}
 .barra-sessione .luogo{margin:0 0 0 auto;font-size:15px;color:var(--tenue);font-weight:700}
@@ -152,6 +155,72 @@
 .sessione dd{margin:2px 0 0;font-family:var(--titoli);font-size:26px;line-height:1}
 .sessione .nota{font-size:14px;color:var(--tenue);margin:18px 0 0;line-height:1.5}
 .sessione a{font-weight:800;font-size:15px}
+
+/* --- scelta iniziale --- */
+.prepara{min-height:0}
+.prepara h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.prepara-stato{margin:0;color:var(--tenue)}
+.prepara fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}
+.prepara legend{font-weight:800;font-size:19px;margin-bottom:12px;padding:0}
+.scelta-fila{display:flex;flex-wrap:wrap;gap:10px}
+.scelta-voce{position:relative;cursor:pointer}
+.scelta-voce input{position:absolute;opacity:0;width:1px;height:1px}
+.scelta-voce span{display:flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid var(--linea);border-radius:14px;font-weight:800}
+.scelta-voce:hover span{border-color:var(--testo)}
+.scelta-voce input:checked+span{background:var(--testo);border-color:var(--testo);color:var(--fondo)}
+.scelta-voce input:focus-visible+span{outline:3px solid var(--acqua);outline-offset:3px}
+.quante-altre{margin-top:16px}
+.quante-altre label{display:block;font-weight:700;margin-bottom:6px}
+.quante-altre input{width:130px;font:inherit;font-weight:800;color:inherit;background:var(--fondo);border:2px solid var(--linea);border-radius:14px;padding:11px 16px}
+.quante-altre input:focus{border-color:var(--testo)}
+.prepara>.risposta-aiuto{margin-top:22px}
+.avviso.ripresa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.ripresa p{margin:0}
+
+/* --- resoconto --- */
+/* la testata è scura in entrambi i temi: i tre colori sono scelti su quel fondo */
+.res-testa{--ok:#1FA08C;--no:#D9772F;--salto:#7C89A0;background:#16233B;color:#F7F6F3;border-radius:28px;padding:30px}
+.res-luogo{margin:0;font-weight:700;font-size:16px;color:#C6CEDB}
+.res-testa h2{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:4px 0 24px}
+.res-testa h2:focus{outline:none}
+.res-corpo{display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;align-items:center}
+.res-anello{position:relative}
+.res-anello svg{display:block;width:100%}
+.arco{fill:none;stroke-width:14}
+.arco.ok{stroke:var(--ok)}.arco.no{stroke:var(--no)}.arco.salto{stroke:var(--salto)}
+.res-anello p{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.res-anello b{font-family:var(--titoli);font-weight:600;font-size:52px;line-height:1}
+.res-anello span{font-weight:700;font-size:16px;color:#C6CEDB}
+.res-voci{list-style:none;margin:0;padding:0;max-width:360px}
+.res-voci li{display:flex;align-items:center;gap:14px;padding:11px 0;font-size:18px}
+.res-voci li+li{border-top:1px solid #34435e}
+.res-voci i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;color:#0F1829}
+.res-voci .ok{background:var(--ok)}.res-voci .no{background:var(--no)}.res-voci .salto{background:var(--salto)}
+.res-voci b{margin-left:auto;font-family:var(--titoli);font-weight:600;font-size:26px}
+.res-commento{margin:26px 0 4px;font-size:20px;line-height:1.4;font-weight:700;max-width:32em}
+.res-tempo{margin:0;color:#C6CEDB;font-size:16px}
+.resoconto h3{font-size:26px;margin:40px 0 14px}
+.res-argomenti,.res-domande{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.res-argomenti li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:17px}
+.res-barra{grid-column:1/-1;height:10px;border-radius:4px;background:var(--linea);overflow:hidden}
+.res-barra i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--acqua)}
+.res-domande li{border:2px solid var(--linea);border-radius:20px;padding:20px}
+.res-domanda{margin:0;font-size:18px;font-weight:700;line-height:1.45}
+.res-domande dl{margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.res-domande dl div{border-radius:14px;padding:12px 14px;background:var(--t3)}
+.res-domande dl .giusta{background:var(--t2)}
+.res-domande dt{font-size:15px;color:var(--tenue)}
+.res-domande dd{margin:2px 0 0;font-weight:800;overflow-wrap:anywhere}
+.res-domande summary{cursor:pointer;font-weight:800;margin-top:14px;min-height:32px}
+.res-domande details p{margin:8px 0 0}
+.res-domande ol{margin:10px 0 0;padding-left:22px}
+.res-progresso{margin:36px 0 0;color:var(--tenue)}
+@media (max-width:600px){
+  .res-testa{padding:24px 20px;border-radius:22px}
+  .res-corpo{grid-template-columns:1fr;gap:20px}
+  .res-anello{width:200px;margin-inline:auto}
+  .res-voci{max-width:none}
+}
 
 /* --- riepilogo --- */
 .riepilogo{border:2px solid var(--linea);border-radius:28px;padding:28px}

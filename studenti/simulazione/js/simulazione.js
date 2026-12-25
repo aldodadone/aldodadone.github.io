@@ -1,6 +1,6 @@
 // Prova finale del semestre filtro: 31 domande in 50 minuti, +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612241900';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612250100';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const MINUTI = 50;
@@ -38,7 +38,7 @@ function salvaProva() {
   try {
     localStorage.setItem(
       `${CHIAVE}.${prova.id}`,
-      JSON.stringify({ indice, avvio, scadenza, risposte: [...risposte], segnate: [...segnate] }),
+      JSON.stringify({ ordine: prova.domande.map((d) => d.id), indice, avvio, scadenza, risposte: [...risposte], segnate: [...segnate] }),
     );
   } catch (e) {
     /* navigazione privata: la prova vale solo finché la pagina resta aperta */
@@ -53,12 +53,23 @@ function dimenticaProva() {
   }
 }
 
+// Ogni prova nuova propone le domande in un ordine diverso.
+function mescolaDomande() {
+  const d = prova.domande;
+  for (let k = d.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [d[k], d[j]] = [d[j], d[k]];
+  }
+}
+
 function riprendiProva() {
   try {
     const s = JSON.parse(localStorage.getItem(`${CHIAVE}.${prova.id}`) || 'null');
     if (!s || !(s.scadenza > 0) || Date.now() - s.scadenza > UN_GIORNO) return false;
     if (s.scadenza - Date.now() > MINUTI * 60 * 1000) return false;
     const note = new Set(prova.domande.map((d) => d.id));
+    if (s.ordine?.length !== note.size || !s.ordine.every((id) => note.has(id))) return false;
+    prova.domande.sort((a, b) => s.ordine.indexOf(a.id) - s.ordine.indexOf(b.id));
     risposte = new Map(s.risposte.filter(([id]) => note.has(id)));
     segnate = new Set(s.segnate.filter((id) => note.has(id)));
     indice = Math.min(Math.max(Number(s.indice) || 0, 0), prova.domande.length - 1);
@@ -387,6 +398,7 @@ function avviaTimer(continua = false) {
 }
 
 function ricomincia() {
+  mescolaDomande();
   risposte = new Map();
   segnate = new Set();
   indice = 0;
@@ -450,6 +462,7 @@ document.addEventListener('keydown', (ev) => {
   document.title = `Prova di ${prova.nome}${prova.prova ? ` ${prova.prova}` : ''} · Aldo Dadone`;
   barra.hidden = false;
   ripresa = riprendiProva();
+  if (!ripresa) mescolaDomande();
   avviaTimer(ripresa);
   // se nel frattempo il tempo è scaduto, avviaTimer ha già consegnato
   if (!finita) mostraDomanda();
