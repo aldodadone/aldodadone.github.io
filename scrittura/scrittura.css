@@ -1,4 +1,4 @@
-/* Assistente alla scrittura. Struttura e caratteri da ../css/style.css, temi in colori.css. */
+/* Il foglio. Struttura e caratteri da ../css/style.css, temi in colori.css. */
 [hidden]{display:none!important}
 body{transition:background-color .35s ease,color .35s ease}
 
@@ -158,12 +158,8 @@ body{transition:background-color .35s ease,color .35s ease}
 .scala i{position:absolute;top:50%;left:var(--dove,50%);width:14px;height:22px;border-radius:9px;background:var(--testo);box-shadow:0 0 0 3px var(--foglio);transform:translate(-50%,-50%);transition:left .3s ease}
 .scala-nomi{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px;color:var(--tenue)}
 
-/* storia */
-.tipi-spunto{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
-.tipi-spunto .pillola{background:var(--foglio);padding-inline:15px}
-.tipi-spunto .pillola[aria-pressed="true"],.alternative button[aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
-.spunto{margin-top:8px;padding:18px 18px 8px;border-radius:22px;background:var(--foglio)}
-.spunto p{margin:0 0 14px;font-family:var(--titoli);font-weight:500;font-size:20px;line-height:1.35}
+/* schede e ripetizioni */
+.alternative button[aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
 .due-pulsanti{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
 .due-pulsanti .pillola{flex:1 1 auto;justify-content:center;background:none;box-shadow:inset 0 0 0 2px var(--testo)}
 #ripetute{margin:10px 2px 0}#ripetute button:not([aria-pressed="true"]){background:var(--foglio)}
@@ -242,14 +238,15 @@ body{transition:background-color .35s ease,color .35s ease}
 .tondo-chiudi:focus-visible{border-radius:50%}
 .tondo-chiudi svg{width:20px;height:20px}
 .finestra ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
-.finestra li{display:flex;align-items:center;border-radius:24px;background:var(--t1)}
+.finestra li{display:flex;flex-wrap:wrap;align-items:center;border-radius:24px;background:var(--t1)}
 .finestra li:nth-child(3n+2){background:var(--t2)}.finestra li:nth-child(3n){background:var(--t3)}
-.testo-apri{flex:1;min-width:0;border:0;border-radius:24px;background:none;color:inherit;font:inherit;text-align:left;padding:15px 20px;cursor:pointer;overflow-wrap:anywhere}
+.testo-apri{flex:1;min-width:0;border:0;border-radius:24px;background:none;color:inherit;font:inherit;text-align:left;padding:15px 20px 6px;cursor:pointer;overflow-wrap:anywhere}
 .testo-apri b,.testo-apri span{display:block;line-height:1.4}
 .testo-apri span{font-size:15px}
 .testo-apri:hover b{text-decoration:underline;text-underline-offset:4px}
 .testo-apri[aria-current] b::after{content:" · aperto";font-weight:500;display:inline-block;white-space:pre}
-.testo-elimina{border:0;background:none;color:inherit;font:600 15px/1 var(--testi);padding:16px 20px;min-height:44px;cursor:pointer}
+.testo-azioni{display:flex;flex-wrap:wrap;width:100%;padding:0 8px 6px}
+.testo-elimina{border:0;background:none;color:inherit;font:600 15px/1 var(--testi);padding:12px;min-height:44px;cursor:pointer}
 .testo-elimina:hover{text-decoration:underline;text-underline-offset:4px}
 .finestra p{font-size:16px;line-height:1.55;color:var(--tenue);margin:0 0 18px}
 .finestra-azioni{display:flex;flex-wrap:wrap;gap:8px}
@@ -286,7 +283,6 @@ body{transition:background-color .35s ease,color .35s ease}
   .scorre{overscroll-behavior:contain}
   #chiudi-pannello{display:grid;background:var(--foglio)}
   .pannello-lingua.aperto+.velo{display:block;position:fixed;inset:0;z-index:14;background:rgba(12,20,32,.35)}
-  .sigla{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .barra .torna{padding-inline:4px}
   .barra .torna svg{width:36px;height:36px}
   .barra{position:static}
@@ -308,8 +304,8 @@ body{transition:background-color .35s ease,color .35s ease}
   :root[data-mano="sinistra"] :is(.tutto-apri,.tutto-menu){right:auto;left:calc(16px + env(safe-area-inset-left,0px));transform-origin:0 100%}
   .tessere{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .tessere button{display:grid;justify-items:center;align-content:center;gap:7px;min-height:88px;padding:10px 2px;border:0;border-radius:22px;background:var(--t1);color:inherit;font:700 14px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .tessere button:nth-child(n+4):nth-child(-n+7){background:var(--t2)}
-  .tessere button:nth-child(n+8){background:var(--t3)}
+  .tessere button:nth-child(n+4):nth-child(-n+6){background:var(--t2)}
+  .tessere button:nth-child(n+7){background:var(--t3)}
   .tessere button[aria-expanded="true"]{background:var(--testo);color:var(--foglio)}
   .tessere svg{width:28px;height:28px}
   .tutto .pieno{fill:currentColor;fill-opacity:.2}

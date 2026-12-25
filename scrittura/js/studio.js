@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Strumenti per chi studia: leggibilità e fonti, nel pannello accanto al foglio
+   Solo nello spazio accademico: leggibilità e fonti, nel pannello accanto al foglio
    ========================================================================== */
 (function () {
   'use strict';
   var A = window.ScritturaArchivio, F = window.ScritturaFonti, L = window.ScritturaLeggibilita, D = window.ScritturaDocumento, P = window.ScritturaFoglio;
+  if (P.spazio !== 'accademica') return;
   var crea = P.crea, foglio = P.foglio;
   function $(id) { return document.getElementById(id); }
   function aperta(nome) { return !$('p-' + nome).hidden; }
@@ -180,7 +181,7 @@
     /* così funziona anche Annulla (Ctrl+Z) */
     document.execCommand(corsivo ? 'insertHTML' : 'insertText', false, corsivo ? html(pezzi) : F.semplice(pezzi));
   }
-  function inserisci(pezzi, detto) {
+  function inserisci(pezzi) {
     P.mostraPannello(false);
     var punto = cursore && foglio.contains(cursore.startContainer) ? cursore.cloneRange() : null;
     foglio.focus({ preventScroll: true });
@@ -201,7 +202,7 @@
     scrivi(punto, pezzi);
     P.cambiato();
     P.controlla();
-    P.avvisa(detto || 'Citazione inserita.');
+    P.avvisa('Citazione inserita.');
   }
 
   /* ---------- bibliografia in fondo al testo ---------- */
@@ -391,9 +392,6 @@
   });
 
   /* ---------- quando aggiornarsi ---------- */
-  /* serve anche a storie.js */
-  P.inserisci = inserisci;
-
   $('cita').addEventListener('mousedown', function (e) { e.preventDefault(); });
   $('cita').addEventListener('click', function () {
     P.linguetta('fonti');

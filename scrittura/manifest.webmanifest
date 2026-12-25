@@ -1,0 +1,22 @@
+{
+  "id": "/scrittura/",
+  "name": "Semargine",
+  "short_name": "Semargine",
+  "description": "Uno spazio per le storie e uno per lo studio, con il linguaggio inclusivo sempre acceso.",
+  "lang": "it",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4ECEA",
+  "theme_color": "#F4ECEA",
+  "categories": ["productivity", "education"],
+  "icons": [
+    { "src": "icone/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scrittura creativa", "short_name": "Creativa", "url": "foglio.html?spazio=creativa", "icons": [{ "src": "icone/192.png", "sizes": "192x192" }] },
+    { "name": "Scrittura accademica", "short_name": "Accademica", "url": "foglio.html?spazio=accademica", "icons": [{ "src": "icone/192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,96 +1,11 @@
 /* ==========================================================================
-   Strumenti per chi inventa storie: spunti, schede, parole che tornano spesso.
-   Gli spunti sono qui sotto: per aggiungerne uno basta una riga in più.
+   Solo nello spazio creativo: schede di personaggi e luoghi, parole che tornano spesso
    ========================================================================== */
 (function () {
   'use strict';
   var A = window.ScritturaArchivio, P = window.ScritturaFoglio, crea = P.crea;
+  if (P.spazio !== 'creativa') return;
   function $(id) { return document.getElementById(id); }
-
-  var SPUNTI = {
-    inizio: ['Un inizio', [
-      'La chiave girava, ma quella non era più la sua porta.',
-      'Ogni giovedì, alla stessa ora, qualcuno suonava e se ne andava.',
-      'Avevano promesso di non parlarne mai. Durò fino a colazione.',
-      'La prima cosa che mancò fu il rumore del frigorifero.',
-      'Il messaggio era arrivato con undici anni di ritardo.',
-      'Nel quartiere tutti sapevano ballare, tranne chi quella sera doveva aprire le danze.',
-      'Quando il treno si fermò in mezzo ai campi, nessuno chiese perché.',
-      'Sul biglietto c’erano solo un orario e una macchia di caffè.',
-      'La casa era in vendita, ma chi ci abitava non lo sapeva.',
-      'Aveva imparato a mentire in tre lingue, e a dire la verità in nessuna.'
-    ]],
-    svolta: ['Un imprevisto', [
-      'Qualcuno torna prima del previsto, e non è da solo.',
-      'Un oggetto che credevamo perso ricompare nel posto sbagliato.',
-      'La persona più calma della storia perde la pazienza.',
-      'Salta la luce proprio mentre qualcuno sta per dire la cosa importante.',
-      'Un segreto viene svelato alla persona sbagliata.',
-      'Il piano funziona alla perfezione, ed è questo il problema.',
-      'Arriva un aiuto da chi non doveva saperne niente.',
-      'Chi racconta si accorge di aver capito male una frase, molte pagine fa.',
-      'Bisogna partire subito, e c’è posto per una persona in meno.',
-      'Una bugia detta a fin di bene comincia ad avere conseguenze.'
-    ]],
-    domanda: ['Una domanda', [
-      'Che cosa tiene in tasca il tuo personaggio, e perché non lo butta?',
-      'Chi chiamerebbe alle tre di notte? E chi non chiamerebbe mai?',
-      'Quale complimento lo mette a disagio?',
-      'Che cosa sa fare benissimo, senza averlo mai detto a nessuno?',
-      'Che cosa desidera, e che cosa invece gli servirebbe davvero?',
-      'In quale stanza si sente al sicuro?',
-      'Quale regola non infrangerebbe mai? Che cosa potrebbe fargliela infrangere?',
-      'Che odore ha la sua infanzia?',
-      'Di che cosa si vergogna, anche se non è colpa sua?',
-      'Chi, nella storia, non è d’accordo con il suo modo di raccontarla?'
-    ]],
-    sensi: ['Con i sensi', [
-      'Riscrivi l’ultima scena partendo solo da quello che si sente con le orecchie.',
-      'Descrivi un luogo usando il tatto: superfici, temperatura, peso.',
-      'Fai entrare nella scena un odore che cambia l’umore di qualcuno.',
-      'Racconta la luce della stanza, e che cosa lascia in ombra.',
-      'Descrivi un pasto senza dire se è buono o cattivo.',
-      'Racconta il silenzio dopo una frase: quanto dura, che cosa lo rompe.',
-      'Fai capire che ore sono senza nominare l’ora.',
-      'Descrivi una persona attraverso il modo in cui chiude una porta.'
-    ]],
-    gioco: ['Un gioco', [
-      'Scrivi dieci righe senza mai usare il verbo essere.',
-      'Racconta la scena dal punto di vista di chi non parla mai.',
-      'Scrivi solo dialogo: niente «disse», niente descrizioni.',
-      'Racconta la stessa scena a chi ha otto anni.',
-      'Scrivi per cinque minuti senza cancellare niente.',
-      'Comincia dalla fine e torna indietro di un’ora.',
-      'Usa queste tre parole: ringhiera, mandarino, promessa.',
-      'Usa queste tre parole: ascensore, conchiglia, ritardo.',
-      'Taglia la prima frase che hai scritto e guarda se la storia sta in piedi lo stesso.',
-      'Ogni frase deve cominciare con la lettera successiva dell’alfabeto.'
-    ]]
-  };
-
-  /* ---------- spunti ---------- */
-  var mazzi = {}, tipoSpunto = null;
-  Object.keys(SPUNTI).forEach(function (k) {
-    var b = crea('button', 'pillola', SPUNTI[k][0]);
-    b.type = 'button';
-    b.dataset.spunto = k;
-    b.addEventListener('click', function () { pesca(k); });
-    $('tipi-spunto').appendChild(b);
-  });
-  /* si pesca da un mazzo mescolato: niente doppioni finché non è finito */
-  function pesca(k) {
-    if (!mazzi[k] || !mazzi[k].length) {
-      mazzi[k] = SPUNTI[k][1].map(function (t) { return [Math.random(), t]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
-    }
-    var t = mazzi[k].pop();
-    if (t === $('spunto-testo').textContent && mazzi[k].length) t = mazzi[k].pop();
-    tipoSpunto = k;
-    $('spunto-testo').textContent = t;
-    $('spunto').hidden = false;
-    [].forEach.call($('tipi-spunto').children, function (b) { b.setAttribute('aria-pressed', b.dataset.spunto === k ? 'true' : 'false'); });
-  }
-  $('spunto-altro').addEventListener('click', function () { pesca(tipoSpunto); });
-  $('spunto-usa').addEventListener('click', function () { P.inserisci([{ t: $('spunto-testo').textContent }], 'Spunto messo nel foglio.'); });
 
   /* ---------- schede di personaggi e luoghi ---------- */
   var TIPI = {
@@ -162,7 +77,7 @@
   function elimina(s) {
     var id = P.testoId(), prima = A.schede(id);
     salva(prima.filter(function (x) { return x.id !== s.id; }));
-    $('storia-esito').focus({ preventScroll: true });
+    $('schede-esito').focus({ preventScroll: true });
     P.avvisa('Scheda eliminata.', 'Annulla', function () {
       if (P.testoId() === id) salva(A.schede(id).concat(s));
       else A.cambiaSchede(id, A.schede(id).concat(s));
@@ -287,10 +202,13 @@
   }
 
   /* ---------- quando aggiornarsi ---------- */
-  function rinfresca() { mostraSchede(); mostraRipetute(); }
+  function rinfresca(nome) {
+    if (nome === 'schede') mostraSchede();
+    if (nome === 'ripetizioni') mostraRipetute();
+  }
   document.addEventListener('scrittura:linguetta', function (e) {
-    if (e.detail !== 'storia') { parolaScelta = null; return; }
-    rinfresca();
+    if (e.detail !== 'ripetizioni') parolaScelta = null;
+    rinfresca(e.detail);
   });
-  document.addEventListener('scrittura:letto', function () { if (!$('p-storia').hidden) rinfresca(); });
+  document.addEventListener('scrittura:letto', function () { ['schede', 'ripetizioni'].forEach(function (n) { if (!$('p-' + n).hidden) rinfresca(n); }); });
 })();

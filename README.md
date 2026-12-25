@@ -17,12 +17,14 @@ La cartella `italiano/` contiene il corso di italiano L2 (A1–B2), online su [a
 Anche qui è la versione già pronta (`dist/` del progetto `italiano-l2`): per aggiornarla si sostituisce il contenuto della cartella.
 La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `italiano/firma/LEGGIMI.md`).
 
-## Assistente alla scrittura
+## Semargine
 
-La cartella `scrittura/` contiene la presentazione (`index.html`) e la pagina per scrivere (`foglio.html`), un editor con il controllo del linguaggio inclusivo, online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
+La cartella `scrittura/` contiene Semargine, un'applicazione per scrivere online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/): la presentazione (`index.html`), la schermata iniziale (`app.html`) e il foglio (`foglio.html`). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
+Gli spazi sono due, separati: `foglio.html?spazio=creativa` e `foglio.html?spazio=accademica`. La pagina è la stessa; quello che ha `data-solo` esiste in uno spazio soltanto, e i nomi e i testi di ognuno stanno in `scrittura/js/spazi.js`. Il linguaggio inclusivo c'è in tutti e due.
+È installabile (`scrittura/manifest.webmanifest`, icone in `scrittura/icone/`) e funziona senza rete grazie a `scrittura/sw.js`. Quando si cambia un file di stile o uno script basta aggiornare il suo `?v=` nelle pagine.
 Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file. I temi di colore sono in `scrittura/colori.css`.
 Le regole delle citazioni APA (settima edizione, con le forme italiane «A cura di» e «s.d.») stanno in `scrittura/js/fonti.js`; l'indice Gulpease e la soglia delle frasi lunghe in `scrittura/js/leggibilita.js`.
-Gli strumenti per le storie (spunti, schede di personaggi e luoghi, parole ripetute) stanno in `scrittura/js/storie.js`: per aggiungere uno spunto basta una riga nell'elenco in cima.
+Gli strumenti dello spazio creativo (schede di personaggi e luoghi, parole ripetute) stanno in `scrittura/js/storie.js`, quelli dello spazio accademico in `scrittura/js/studio.js`.
 Su telefono e tablet tutti i comandi passano da un pulsante unico (`scrittura/js/comandi.js`), che contiene anche le impostazioni. La larghezza a cui compare è scritta in due punti che devono restare uguali: `stretto` in `scrittura/js/app.js` e la regola `@media` in `scrittura/scrittura.css`.
 Il carattere «Più leggibile» è Atkinson Hyperlegible, del Braille Institute (licenza in `fonts/atkinson-hyperlegible-OFL.txt`).
 I suoni d'ambiente sono generati dal browser (`scrittura/js/suoni.js`). Le radio già pronte sono due, Nightride Chillsynth e Moss Garden: i loro indirizzi stanno in `scrittura/foglio.html`, negli attributi `data-radio`. Nessuna delle due pubblica condizioni per chi le inserisce in altri siti: se lo chiedono, vanno tolte. Party Vibe è stata tolta perché non partiva. SomaFM vieta l'uso senza un permesso scritto.

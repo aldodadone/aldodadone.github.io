@@ -34,6 +34,7 @@
     testi: function () { $('apri-testi').click(); },
     nuovo: function () { $('nuovo').click(); },
     concentra: function () { $('concentra').click(); },
+    spazi: function () { location.href = 'app.html'; },
     impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
   };
   menu.addEventListener('click', function (e) {
@@ -82,6 +83,8 @@
   correggi(correttore.checked);
   correttore.addEventListener('change', function () { correggi(correttore.checked); ricorda('correttore', correttore.checked); });
 
+  /* ogni spazio ha il suo obiettivo */
+  var OBIETTIVO = 'obiettivo-' + P.spazio, metaSalvata = OBIETTIVO in scelte ? scelte[OBIETTIVO] : scelte.obiettivo;
   var obiettivo = $('obiettivo'), traguardo = $('traguardo'), prima = null;
   function segna(n) {
     var meta = Math.max(0, Math.round(+obiettivo.value) || 0);
@@ -96,8 +99,8 @@
     }
     prima = n;
   }
-  if (scelte.obiettivo) obiettivo.value = scelte.obiettivo;
-  obiettivo.addEventListener('input', function () { ricorda('obiettivo', Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
+  if (metaSalvata) obiettivo.value = metaSalvata;
+  obiettivo.addEventListener('input', function () { ricorda(OBIETTIVO, Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
   document.addEventListener('scrittura:conta', function (e) { segna(e.detail); });
   segna(P.parole());
 

@@ -1,0 +1,30 @@
+/* Le due porte: servono alla presentazione e alla schermata iniziale dell'applicazione */
+.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.porta{position:relative;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:28px 30px 26px;border-radius:32px;background:var(--t1);color:var(--testo);text-decoration:none;transition:background-color .2s ease}
+.porta:nth-child(2){background:var(--t2)}
+.porta:focus-visible{border-radius:32px;outline:3px solid var(--acqua);outline-offset:3px}
+.porta svg{width:60px;height:60px;margin-bottom:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.porta .pieno{fill:currentColor;fill-opacity:.2}
+.porta b{font-family:var(--titoli);font-weight:600;font-size:clamp(27px,2.8vw,36px);line-height:1.1}
+.porta span{font-size:17px;line-height:1.5}
+.porta .porta-stato{margin-top:auto;padding-top:14px;font-weight:700;font-size:16px;overflow-wrap:anywhere}
+@media (hover:hover){.porta:hover{background:color-mix(in srgb,var(--testo) 12%,var(--t1))}.porta:nth-child(2):hover{background:color-mix(in srgb,var(--testo) 12%,var(--t2))}.porta:hover svg{transform:rotate(-6deg) scale(1.06)}}
+@media (max-width:700px){
+  .porte{grid-template-columns:minmax(0,1fr);gap:12px}
+  .porta{padding:22px 24px;border-radius:28px}
+  .porta svg{width:50px;height:50px;margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){.porta svg{transition:none}}
+
+/* schermata iniziale */
+.inizio{display:flex;flex-direction:column;box-sizing:border-box;min-height:100dvh;padding-block:calc(12px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-bottom,0px))}
+.inizio-testa{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--titoli);font-weight:600;font-size:20px}
+.logo{display:block;height:auto;overflow:visible}
+.inizio-testa .logo{width:clamp(190px,24vw,280px);margin-top:10px}
+.inizio h1{margin:clamp(28px,7vh,72px) 0 clamp(20px,3.5vh,34px);font-size:clamp(38px,6vw,66px);line-height:1.05;max-width:10em}
+.inizio .porte{flex:0 1 380px}
+.inizio-nota{margin:18px 4px 0;font-size:16px;line-height:1.5;color:var(--tenue)}
+.inizio-piede{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:auto;padding-top:26px}
+.inizio-piede a{padding:12px 0;font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:700px){.inizio .porte{flex:1 1 auto;grid-auto-rows:1fr}.inizio-piede .btn{flex:1 1 100%;justify-content:center}}

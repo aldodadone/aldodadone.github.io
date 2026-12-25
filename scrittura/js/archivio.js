@@ -1,5 +1,6 @@
 /* ==========================================================================
-   I testi restano nel browser di chi scrive (localStorage), mai altrove.
+   Ogni testo sta in uno spazio solo (creativa o accademica) e ogni spazio vede
+   soltanto i suoi. I testi restano nel browser di chi scrive (localStorage), mai altrove.
    Un elenco leggero e una voce per ogni testo, così salvare costa poco.
    ========================================================================== */
 (function () {
@@ -8,7 +9,20 @@
   var TESTO = 'aldodadone.scrittura.testo.';
   var FONTI = 'aldodadone.scrittura.fonti';
 
-  function vuoto() { return { testi: [], corrente: null, opzioni: { controllo: true, ignora: {} } }; }
+  var SPAZIO = document.documentElement.dataset.spazio || 'creativa';
+
+  function daDato(o) { return { controllo: !o || o.controllo !== false, ignora: Object.assign({}, o && o.ignora) }; }
+
+  /* i testi nati prima dei due spazi: chi ha schede va con le storie, chi cita fonti con lo studio */
+  function indovina(id) {
+    if ((leggiSchede()[id] || []).length) return 'creativa';
+    var html = '';
+    try { html = localStorage.getItem(TESTO + id) || ''; } catch (e) { /* resta vuoto */ }
+    return /<h\d>\s*(?:bibliografia|riferimenti bibliografici)\s*<\/h\d>/i.test(html) ||
+      /\(\p{Lu}[^()]{0,120}, (?:\d{4}[a-z]?|s\.d\.)(?:, [^()]*)?\)/u.test(html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')) ? 'accademica' : 'creativa';
+  }
+
+  function vuoto() { return { testi: [], correnti: {}, opzioniDi: { creativa: daDato(), accademica: daDato() }, smistati: false }; }
 
   function leggi() {
     var d;
@@ -16,11 +30,19 @@
     var v = vuoto();
     if (!d || typeof d !== 'object') return v;
     if (Array.isArray(d.testi)) v.testi = d.testi.filter(function (t) { return t && typeof t.id === 'string'; });
-    v.corrente = d.corrente || null;
-    if (d.opzioni) {
-      v.opzioni.controllo = d.opzioni.controllo !== false;
-      v.opzioni.ignora = d.opzioni.ignora || {};
+    v.smistati = !!d.smistati;
+    v.testi.forEach(function (t) {
+      if (t.spazio === 'creativa' || t.spazio === 'accademica') return;
+      t.spazio = indovina(t.id);
+      v.smistati = true;
+    });
+    v.correnti = Object.assign({}, d.correnti);
+    if (!d.correnti && d.corrente) {
+      var c = trova(v, d.corrente);
+      if (c) v.correnti[c.spazio] = c.id;
     }
+    var di = d.opzioniDi || {};
+    v.opzioniDi = { creativa: daDato(di.creativa || d.opzioni), accademica: daDato(di.accademica || d.opzioni) };
     return v;
   }
   /* rilegge sempre l'elenco prima di scriverlo: un'altra scheda può averlo cambiato */
@@ -53,7 +75,24 @@
     } catch (e) { return {}; }
   }
 
+  function descrivi(d, spazio) {
+    var testi = d.testi.filter(function (t) { return t.spazio === spazio; });
+    return { testi: testi, corrente: d.correnti[spazio] || null, opzioni: d.opzioniDi[spazio], smistati: d.smistati };
+  }
+
   window.ScritturaArchivio = {
+    spazio: SPAZIO,
+    /* un testo passa all'altro spazio, con tutto quello che ha */
+    sposta: function (id, spazio) {
+      cambia(function (d) {
+        var v = trova(d, id);
+        if (!v) return;
+        if (d.correnti[v.spazio] === id) d.correnti[v.spazio] = null;
+        v.spazio = spazio;
+      });
+    },
+    smistamentoVisto: function () { try { cambia(function (d) { d.smistati = false; }); } catch (e) { /* si ripete la prossima volta */ } },
+    tutti: function () { return leggi().testi; },
     schede: function (id) { var l = leggiSchede()[id]; return Array.isArray(l) ? l : []; },
     cambiaSchede: function (id, l) {
       var d = leggiSchede();
@@ -69,7 +108,7 @@
       try { localStorage.setItem(FONTI, JSON.stringify(l)); inMemoria = null; } catch (e) { inMemoria = l; }
       return l;
     },
-    leggi: leggi,
+    leggi: function (spazio) { return descrivi(leggi(), spazio || SPAZIO); },
     nuovoId: nuovoId,
     voce: function (id) { return trova(leggi(), id); },
     contenuto: function (id) { try { return localStorage.getItem(TESTO + id) || ''; } catch (e) { return ''; } },
@@ -78,21 +117,21 @@
       localStorage.setItem(TESTO + t.id, html);
       cambia(function (d) {
         var v = trova(d, t.id);
-        if (!v) { v = { id: t.id, creato: t.creato || Date.now() }; d.testi.push(v); }
+        if (!v) { v = { id: t.id, creato: t.creato || Date.now(), spazio: t.spazio || SPAZIO }; d.testi.push(v); }
         v.titolo = t.titolo;
         v.parole = t.parole;
         v.modificato = t.modificato;
-        d.corrente = t.id;
+        if (v.spazio === SPAZIO) d.correnti[SPAZIO] = t.id;
       });
     },
-    apri: function (id) { try { cambia(function (d) { d.corrente = id; }); } catch (e) { /* vale per questa visita */ } },
+    apri: function (id) { try { cambia(function (d) { d.correnti[SPAZIO] = id; }); } catch (e) { /* vale per questa visita */ } },
     elimina: function (id) {
       cambia(function (d) {
         d.testi = d.testi.filter(function (t) { return t.id !== id; });
-        if (d.corrente === id) d.corrente = null;
+        Object.keys(d.correnti).forEach(function (s) { if (d.correnti[s] === id) d.correnti[s] = null; });
       });
       localStorage.removeItem(TESTO + id);
     },
-    opzioni: function (fn) { try { return cambia(function (d) { fn(d.opzioni); }).opzioni; } catch (e) { var o = leggi().opzioni; fn(o); return o; } }
+    opzioni: function (fn) { try { return cambia(function (d) { fn(d.opzioniDi[SPAZIO]); }).opzioniDi[SPAZIO]; } catch (e) { var o = leggi().opzioniDi[SPAZIO]; fn(o); return o; } }
   };
 })();

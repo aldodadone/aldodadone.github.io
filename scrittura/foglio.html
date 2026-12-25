@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scrivi · Assistente alla scrittura · Aldo Dadone</title>
-<meta name="description" content="Un editor gratuito in italiano, con linguaggio inclusivo, leggibilità e citazioni APA. Senza account: i testi restano nel tuo browser.">
-<meta property="og:title" content="Assistente alla scrittura · Aldo Dadone">
-<meta property="og:description" content="Un editor gratuito in italiano, con linguaggio inclusivo, leggibilità e citazioni APA. Senza account: i testi restano nel tuo browser.">
+<title>Semargine · Aldo Dadone</title>
+<meta name="description" content="Uno spazio per le storie e uno per lo studio, con il linguaggio inclusivo sempre acceso. Gratis e senza account: i testi restano nel tuo browser.">
+<meta property="og:title" content="Semargine · Aldo Dadone">
+<meta property="og:description" content="Uno spazio per le storie e uno per lo studio, con il linguaggio inclusivo sempre acceso. Gratis e senza account: i testi restano nel tuo browser.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:image" content="https://aldodadone.github.io/img/og/progetti.jpg">
@@ -15,23 +15,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612259">
-<link rel="stylesheet" href="scrittura.css?v=202612259">
+<link rel="stylesheet" href="colori.css?v=202612261">
+<link rel="stylesheet" href="scrittura.css?v=202612261">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone/180.png">
+<meta name="apple-mobile-web-app-title" content="Semargine">
+<script>/* senza uno spazio valido si torna alla scelta */(function(){var s=/[?&]spazio=(creativa|accademica)\b/.exec(location.search);if(s)document.documentElement.dataset.spazio=s[1];else location.replace("app.html")})()</script>
 <script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <script>/* i vecchi temi passano alla palette nuova più vicina */try{var p=localStorage.getItem("aldodadone.scrittura.colori");p={casa:"memphis",salvia:"miami",pesca:"polaroid",glicine:"videocassetta",mare:"walkman"}[p]||p;if(p)document.documentElement.dataset.colori=p;if(localStorage.getItem("aldodadone.scrittura.mano")==="sinistra")document.documentElement.dataset.mano="sinistra"}catch(e){}</script>
 </head>
 <body>
 <a class="salta" href="#titolo">Vai al foglio</a>
 <main id="contenuto">
-  <h1 class="solo-lettori">Assistente alla scrittura: il foglio</h1>
+  <h1 class="solo-lettori" data-dello-spazio="nome">Scrittura</h1>
   <div class="barra"><div class="wrap">
-    <a class="pillola torna" href="index.html" aria-label="Torna alla presentazione"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg><span class="sigla">Assistente</span></a>
-    <button type="button" class="pillola" id="apri-testi" title="I miei testi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M3 8.2A3.2 3.2 0 0 1 6.2 5h2.5c.9 0 1.7.4 2.2 1.1l.6.8c.5.7 1.3 1.1 2.2 1.1h4.1A3.2 3.2 0 0 1 21 11.2v5.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 16.8z"/><path d="M7.5 12.3h9M7.5 16h5"/></svg><span class="nome">I miei testi</span></button>
-    <button type="button" class="pillola" id="nuovo" title="Nuovo testo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="nome">Nuovo</span></button>
+    <a class="pillola torna" href="app.html" aria-label="Cambia spazio" title="Cambia spazio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg><span class="sigla" data-dello-spazio="breve"></span></a>
+    <button type="button" class="pillola" id="apri-testi" title="I miei testi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M3 8.2A3.2 3.2 0 0 1 6.2 5h2.5c.9 0 1.7.4 2.2 1.1l.6.8c.5.7 1.3 1.1 2.2 1.1h4.1A3.2 3.2 0 0 1 21 11.2v5.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 16.8z"/><path d="M7.5 12.3h9M7.5 16h5"/></svg><span class="nome" data-dello-spazio="testi"></span></button>
+    <button type="button" class="pillola" id="nuovo" title="Nuovo testo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="nome" data-dello-spazio="nuovo"></span></button>
     <details class="tendina" id="scarica">
       <summary class="pillola" title="Scarica"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.3 12 14.8l4.5-4.5M4 15.5V17a3.5 3.5 0 0 0 3.5 3.5h9A3.5 3.5 0 0 0 20 17v-1.5"/></svg><span class="nome">Scarica</span></summary>
       <div class="tendina-voci">
@@ -120,7 +123,7 @@
           <button type="button" data-formato="ul" aria-pressed="false" aria-label="Elenco puntato" title="Elenco puntato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h10.5M10 17h10.5"/><circle cx="4.5" cy="7" r="1.3"/><circle cx="4.5" cy="17" r="1.3"/></svg></button>
           <button type="button" data-formato="ol" aria-pressed="false" aria-label="Elenco numerato" title="Elenco numerato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7h9.5M11 17h9.5"/><text x="1.5" y="10.8">1</text><text x="1.5" y="20.8">2</text></svg></button>
           <button type="button" data-formato="blockquote" aria-pressed="false" aria-label="Citazione" title="Citazione: qui il controllo non interviene">«»</button>
-          <button type="button" id="cita" aria-label="Cita una fonte" title="Cita una fonte" aria-controls="pannello"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg></button>
+          <button type="button" id="cita" data-solo="accademica" aria-label="Cita una fonte" title="Cita una fonte" aria-controls="pannello"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg></button>
         </div>
       </div>
       <div class="pagina">
@@ -134,10 +137,11 @@
     <aside class="pannello-lingua" id="pannello" aria-label="Strumenti">
       <div class="pannello-testa">
         <div class="linguette" role="tablist" aria-label="Strumenti">
-          <button type="button" role="tab" id="l-parole" aria-controls="p-parole" aria-selected="true">Parole</button>
-          <button type="button" role="tab" id="l-lettura" aria-controls="p-lettura" aria-selected="false" tabindex="-1">Lettura</button>
-          <button type="button" role="tab" id="l-fonti" aria-controls="p-fonti" aria-selected="false" tabindex="-1">Fonti</button>
-          <button type="button" role="tab" id="l-storia" aria-controls="p-storia" aria-selected="false" tabindex="-1">Storia</button>
+          <button type="button" role="tab" id="l-parole" aria-controls="p-parole" aria-selected="true">Inclusivo</button>
+          <button type="button" role="tab" id="l-fonti" data-solo="accademica" aria-controls="p-fonti" aria-selected="false" tabindex="-1">Fonti</button>
+          <button type="button" role="tab" id="l-lettura" data-solo="accademica" aria-controls="p-lettura" aria-selected="false" tabindex="-1">Lettura</button>
+          <button type="button" role="tab" id="l-schede" data-solo="creativa" aria-controls="p-schede" aria-selected="false" tabindex="-1">Schede</button>
+          <button type="button" role="tab" id="l-ripetizioni" data-solo="creativa" aria-controls="p-ripetizioni" aria-selected="false" tabindex="-1">Ripetizioni</button>
         </div>
         <button type="button" class="tondo-chiudi" id="chiudi-pannello" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
@@ -148,12 +152,12 @@
         <div class="scorre">
           <p class="esito" id="esito" tabindex="-1"></p>
           <ul class="segnalazioni" id="segnalazioni"></ul>
-          <p class="promemoria" id="promemoria">Sono spunti, non correzioni. Il controllo riconosce le parole, ma non il contesto: un personaggio può parlare come vuole.</p>
+          <p class="promemoria" id="promemoria" data-dello-spazio="promemoria"></p>
           <button type="button" class="link" id="ripristina" hidden></button>
         </div>
       </section>
 
-      <section class="strumento" id="p-lettura" role="tabpanel" aria-labelledby="l-lettura" hidden>
+      <section class="strumento" id="p-lettura" data-solo="accademica" role="tabpanel" aria-labelledby="l-lettura" hidden>
         <div class="strumento-testa"><h2>Quanto si legge bene</h2></div>
         <div class="scorre">
           <p class="esito" id="lettura-esito" tabindex="-1"></p>
@@ -169,7 +173,7 @@
         </div>
       </section>
 
-      <section class="strumento" id="p-fonti" role="tabpanel" aria-labelledby="l-fonti" hidden>
+      <section class="strumento" id="p-fonti" data-solo="accademica" role="tabpanel" aria-labelledby="l-fonti" hidden>
         <div class="strumento-testa"><h2>Le tue fonti</h2></div>
         <div class="scorre">
           <p class="esito" id="fonti-esito" tabindex="-1"></p>
@@ -180,23 +184,22 @@
         </div>
       </section>
 
-      <section class="strumento" id="p-storia" role="tabpanel" aria-labelledby="l-storia" hidden>
-        <div class="strumento-testa"><h2>Per la tua storia</h2></div>
+      <section class="strumento" id="p-schede" data-solo="creativa" role="tabpanel" aria-labelledby="l-schede" hidden>
+        <div class="strumento-testa"><h2>Personaggi e luoghi</h2></div>
         <div class="scorre">
-          <p class="esito" id="storia-esito" tabindex="-1">Uno spunto quando ti blocchi, e un posto per non perdere i pezzi.</p>
-          <h3>Uno spunto</h3>
-          <div class="tipi-spunto" id="tipi-spunto" role="group" aria-label="Che spunto ti serve?"></div>
-          <div class="spunto" id="spunto" hidden>
-            <p id="spunto-testo" aria-live="polite"></p>
-            <div class="alternative"><button type="button" id="spunto-altro">Dammene un altro</button><button type="button" id="spunto-usa">Mettilo nel foglio</button></div>
-          </div>
-          <h3>Personaggi e luoghi</h3>
-          <ul class="segnalazioni" id="schede"></ul>
+          <p class="esito" id="schede-esito" tabindex="-1">Un posto per non perdere i pezzi: chi c’è nella storia, e dove succede.</p>
           <div class="due-pulsanti"><button type="button" class="pillola" data-nuova-scheda="personaggio">Nuovo personaggio</button><button type="button" class="pillola" data-nuova-scheda="luogo">Nuovo luogo</button></div>
-          <h3>Parole che tornano spesso</h3>
-          <p class="esito" id="ripetute-esito"></p>
+          <ul class="segnalazioni" id="schede"></ul>
+          <p class="promemoria">Le schede restano legate a questa storia, in questo browser.</p>
+        </div>
+      </section>
+
+      <section class="strumento" id="p-ripetizioni" data-solo="creativa" role="tabpanel" aria-labelledby="l-ripetizioni" hidden>
+        <div class="strumento-testa"><h2>Parole che tornano spesso</h2></div>
+        <div class="scorre">
+          <p class="esito" id="ripetute-esito" tabindex="-1"></p>
           <div class="alternative" id="ripetute"></div>
-          <p class="promemoria">Ripetere può essere una scelta: decidi tu. Le schede restano legate a questo testo, in questo browser.</p>
+          <p class="promemoria">Ripetere può essere una scelta: decidi tu.</p>
         </div>
       </section>
     </aside>
@@ -209,13 +212,15 @@
   <button type="button" class="tutto-apri" id="tutto-apri" aria-expanded="false" aria-controls="tutto-menu" aria-label="Apri i comandi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="3"/><rect x="13" y="3" width="8" height="8" rx="3"/><rect x="3" y="13" width="8" height="8" rx="3"/><rect x="13" y="13" width="8" height="8" rx="4"/></svg><svg class="chiudi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="tutto-conta" id="tutto-conta" aria-hidden="true" hidden></span></button>
   <div class="tutto-menu" id="tutto-menu" role="group" aria-label="Comandi" hidden>
     <div class="tessere" id="tutto-voci">
-      <button type="button" data-comando="testi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M3 8.2A3.2 3.2 0 0 1 6.2 5h2.5c.9 0 1.7.4 2.2 1.1l.6.8c.5.7 1.3 1.1 2.2 1.1h4.1A3.2 3.2 0 0 1 21 11.2v5.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 16.8z"/><path d="M7.5 12.3h9M7.5 16h5"/></svg><span>I miei testi</span></button>
-      <button type="button" data-comando="nuovo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Nuovo</span></button>
+      <button type="button" data-comando="testi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M3 8.2A3.2 3.2 0 0 1 6.2 5h2.5c.9 0 1.7.4 2.2 1.1l.6.8c.5.7 1.3 1.1 2.2 1.1h4.1A3.2 3.2 0 0 1 21 11.2v5.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 16.8z"/><path d="M7.5 12.3h9M7.5 16h5"/></svg><span data-dello-spazio="testi"></span></button>
+      <button type="button" data-comando="nuovo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span data-dello-spazio="nuovo"></span></button>
       <button type="button" data-comando="scarica" aria-expanded="false" aria-controls="tutto-scarica"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.3 12 14.8l4.5-4.5M4 15.5V17a3.5 3.5 0 0 0 3.5 3.5h9A3.5 3.5 0 0 0 20 17v-1.5"/></svg><span>Scarica</span></button>
-      <button type="button" data-strumento="parole"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M8 4h8a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-3.5L8 20.5V17a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/><path d="M8.5 9h7M8.5 12.5h4"/></svg><span>Parole</span></button>
-      <button type="button" data-strumento="lettura"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Lettura</span></button>
-      <button type="button" data-strumento="fonti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg><span>Fonti</span></button>
-      <button type="button" data-strumento="storia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9Z"/><path d="M18.5 15.5v5M16 18h5M5 16.5v3M3.5 18h3"/></svg><span>Storia</span></button>
+      <button type="button" data-strumento="parole"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M8 4h8a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-3.5L8 20.5V17a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/><path d="M8.5 9h7M8.5 12.5h4"/></svg><span>Inclusivo</span></button>
+      <button type="button" data-solo="accademica" data-strumento="fonti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg><span>Fonti</span></button>
+      <button type="button" data-solo="accademica" data-strumento="lettura"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Lettura</span></button>
+      <button type="button" data-solo="creativa" data-strumento="schede"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16.5c.6-1.8 1.7-2.7 3.200-2.7s2.600.9 3.200 2.7M15.5 9.5H18M15.5 13.5H18"/></svg><span>Schede</span></button>
+      <button type="button" data-solo="creativa" data-strumento="ripetizioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/></svg><span>Ripetizioni</span></button>
+      <button type="button" data-comando="spazi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M4 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M14 4h6a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg><span>Cambia spazio</span></button>
       <button type="button" data-comando="concentra" id="tutto-concentra"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="apri" d="M4 9V7.5A3.5 3.5 0 0 1 7.5 4H9M15 4h1.5A3.5 3.5 0 0 1 20 7.5V9M20 15v1.5a3.5 3.5 0 0 1-3.5 3.5H15M9 20H7.5A3.5 3.5 0 0 1 4 16.5V15"/><path class="chiudi" d="M9 4v1.5A3.5 3.5 0 0 1 5.5 9H4M20 9h-1.5A3.5 3.5 0 0 1 15 5.5V4M15 20v-1.5a3.5 3.5 0 0 1 3.5-3.5H20M4 15h1.5A3.5 3.5 0 0 1 9 18.5V20"/></svg><span>Schermo intero</span></button>
       <button type="button" data-comando="impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle class="pieno" cx="14" cy="7" r="2.9"/><circle class="pieno" cx="10" cy="17" r="2.9"/></svg><span>Impostazioni</span></button>
     </div>
@@ -252,11 +257,11 @@
 </dialog>
 
 <dialog class="finestra" id="finestra-testi" aria-labelledby="t-testi">
-  <div class="finestra-testa"><h2 id="t-testi">I miei testi</h2><button type="button" class="tondo-chiudi" id="chiudi-testi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <button type="button" class="btn btn-pieno" id="nuovo-finestra">Nuovo testo</button>
-  <p id="nessun-testo">Non c’è ancora nessun testo salvato.</p>
+  <div class="finestra-testa"><h2 id="t-testi" data-dello-spazio="testi"></h2><button type="button" class="tondo-chiudi" id="chiudi-testi" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <button type="button" class="btn btn-pieno" id="nuovo-finestra" data-dello-spazio="nuovo"></button>
+  <p id="nessun-testo">Qui non c’è ancora nessun testo salvato.</p>
   <ul id="elenco-testi"></ul>
-  <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto scaricane una copia, che puoi riaprire anche su un altro dispositivo.</p>
+  <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto scaricane una copia: contiene tutti e due gli spazi, e la puoi riaprire anche su un altro dispositivo.</p>
   <div class="finestra-azioni">
     <button type="button" class="pillola" id="copia-tutto">Scarica una copia di tutto</button>
     <label class="pillola apri-file">Apri un file<input type="file" id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
@@ -278,16 +283,18 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612259" defer></script>
-<script src="js/inclusivo.js?v=202612259" defer></script>
-<script src="js/documento.js?v=202612259" defer></script>
-<script src="js/archivio.js?v=202612259" defer></script>
-<script src="js/suoni.js?v=202612259" defer></script>
-<script src="js/fonti.js?v=202612259" defer></script>
-<script src="js/leggibilita.js?v=202612259" defer></script>
-<script src="js/app.js?v=202612259" defer></script>
-<script src="js/studio.js?v=202612259" defer></script>
-<script src="js/storie.js?v=202612259" defer></script>
-<script src="js/comandi.js?v=202612259" defer></script>
+<script src="js/regole.js?v=202612261" defer></script>
+<script src="js/inclusivo.js?v=202612261" defer></script>
+<script src="js/documento.js?v=202612261" defer></script>
+<script src="js/spazi.js?v=202612261" defer></script>
+<script src="js/archivio.js?v=202612261" defer></script>
+<script src="js/suoni.js?v=202612261" defer></script>
+<script src="js/fonti.js?v=202612261" defer></script>
+<script src="js/leggibilita.js?v=202612261" defer></script>
+<script src="js/app.js?v=202612261" defer></script>
+<script src="js/studio.js?v=202612261" defer></script>
+<script src="js/storie.js?v=202612261" defer></script>
+<script src="js/comandi.js?v=202612261" defer></script>
+<script src="js/installa.js?v=202612261" defer></script>
 </body>
 </html>
