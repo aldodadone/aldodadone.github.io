@@ -22,7 +22,10 @@ La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `i
 La cartella `scrittura/` contiene la presentazione (`index.html`) e la pagina per scrivere (`foglio.html`), un editor con il controllo del linguaggio inclusivo, online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
 Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file. I temi di colore sono in `scrittura/colori.css`.
 Le regole delle citazioni APA (settima edizione, con le forme italiane «A cura di» e «s.d.») stanno in `scrittura/js/fonti.js`; l'indice Gulpease e la soglia delle frasi lunghe in `scrittura/js/leggibilita.js`.
-I suoni d'ambiente sono generati dal browser (`scrittura/js/suoni.js`). Le radio sono due, Nightride Chillsynth e Moss Garden: i loro indirizzi stanno in `scrittura/foglio.html`, negli attributi `data-radio`. Nessuna delle due pubblica condizioni per chi le inserisce in altri siti: se lo chiedono, vanno tolte. Party Vibe è stata tolta perché non partiva. SomaFM vieta l'uso senza un permesso scritto.
+Gli strumenti per le storie (spunti, schede di personaggi e luoghi, parole ripetute) stanno in `scrittura/js/storie.js`: per aggiungere uno spunto basta una riga nell'elenco in cima.
+Su telefono e tablet tutti i comandi passano da un pulsante unico (`scrittura/js/comandi.js`), che contiene anche le impostazioni. La larghezza a cui compare è scritta in due punti che devono restare uguali: `stretto` in `scrittura/js/app.js` e la regola `@media` in `scrittura/scrittura.css`.
+Il carattere «Più leggibile» è Atkinson Hyperlegible, del Braille Institute (licenza in `fonts/atkinson-hyperlegible-OFL.txt`).
+I suoni d'ambiente sono generati dal browser (`scrittura/js/suoni.js`). Le radio già pronte sono due, Nightride Chillsynth e Moss Garden: i loro indirizzi stanno in `scrittura/foglio.html`, negli attributi `data-radio`. Nessuna delle due pubblica condizioni per chi le inserisce in altri siti: se lo chiedono, vanno tolte. Party Vibe è stata tolta perché non partiva. SomaFM vieta l'uso senza un permesso scritto.
 
 ## Crediti
 
