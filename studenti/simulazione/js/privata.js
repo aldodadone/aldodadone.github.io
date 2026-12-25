@@ -215,6 +215,11 @@ function tornaAllaDomanda({ ferma = false } = {}) {
 
 const lingua = (d) => (d.brano ? d.brano.lingua : fondi[`${d.materia}-en`]?.some((x) => x.id === d.id) ? 'en' : 'it');
 
+// una risposta è un testo oppure un disegno, con la descrizione per chi ascolta
+const risposta = (d, k) => (d.figure ? `<span class="figura">${d.figure[k]}<span class="solo-lettori">${esc(d.opzioni[k])}</span></span>` : esc(d.opzioni[k]));
+const figura = (d) =>
+  d.figura ? `<div class="figura figura-domanda${d.figura.larga ? ' larga' : ''}" role="img" aria-label="${esc(d.figura.testo)}">${d.figura.svg}</div>` : '';
+
 function mostraDomanda() {
   const d = domande[stato.indice];
   const gruppo = inParte(stato.parte);
@@ -236,15 +241,16 @@ function mostraDomanda() {
         : ''
     }
     <p class="domanda" id="domanda" tabindex="-1">${esc(d.domanda)}</p>
+    ${figura(d)}
     <form class="rispondi" novalidate>
-      <div class="area-risposta"><fieldset class="opzioni-gruppo">
+      <div class="area-risposta"><fieldset class="opzioni-gruppo${d.figure ? ' disegnate' : ''}">
         <legend class="solo-lettori" lang="it">Scegli una risposta</legend>
         ${d.opzioni
           .map(
-            (o, k) => `<label class="opzione">
+            (_, k) => `<label class="opzione">
             <input type="radio" name="risposta" value="${k}"${scelta === k ? ' checked' : ''}>
             <span class="tasto" aria-hidden="true">${LETTERE[k]}</span>
-            <span>${esc(o)}</span>
+            <span>${risposta(d, k)}</span>
           </label>`
           )
           .join('')}
@@ -483,8 +489,9 @@ function disegnaCorrezione() {
         <div class="testata"><span>${k + 1}</span><span>${giusta ? 'Corretta' : scelta === undefined ? 'Omessa' : 'Errata'}</span><span>${esc(NOMI[d.materia])}</span></div>
         <div lang="${lingua(d)}">
           <p class="domanda-riga">${esc(d.domanda)}</p>
-          <p class="tua"><span lang="it">La tua risposta:</span> <b>${scelta === undefined ? '<span lang="it">nessuna</span>' : `${LETTERE[scelta]}. ${esc(d.opzioni[scelta])}`}</b></p>
-          ${giusta ? '' : `<p><span lang="it">Risposta giusta:</span> <b>${LETTERE[d.risposta]}. ${esc(d.opzioni[d.risposta])}</b></p>`}
+          ${figura(d)}
+          <p class="tua"><span lang="it">La tua risposta:</span> <b>${scelta === undefined ? '<span lang="it">nessuna</span>' : `${LETTERE[scelta]}. ${risposta(d, scelta)}`}</b></p>
+          ${giusta ? '' : `<p><span lang="it">Risposta giusta:</span> <b>${LETTERE[d.risposta]}. ${risposta(d, d.risposta)}</b></p>`}
           <p class="spiega">${esc(d.spiegazione)}</p>
         </div>
       </article>`;

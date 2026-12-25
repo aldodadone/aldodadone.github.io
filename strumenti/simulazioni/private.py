@@ -7,6 +7,7 @@ una riga vuota: `?` domanda, `=` risposta giusta, `-` sbagliate, `!` spiegazione
 Dopo `~` c'è la stessa domanda in inglese; se mancano le opzioni valgono quelle
 italiane, con il punto al posto della virgola. Un blocco che comincia con `~` è
 solo in inglese. In `letture.txt` ogni brano comincia con `## lingua tipo | titolo`.
+Le domande di logica con le figure sono in `figure.py`.
 
 A biologia, chimica e fisica si aggiungono quelle della prova finale e del
 «Simulatore Medicina» che stanno al livello delle superiori (`TENUTE`).
@@ -16,6 +17,7 @@ import random
 import re
 from pathlib import Path
 
+import figure
 from motore import codice
 from seconda_prova import DATI
 
@@ -122,6 +124,21 @@ def nuove(materia):
     return fuori
 
 
+def con_figure():
+    """Le domande disegnate in `figure.py`: `figura` sta sopra le risposte, `figure` sono le risposte."""
+    fuori = {'it': [], 'en': []}
+    tutte = figure.domande()
+    for (nome, *versioni), posto in zip(tutte, posti('figure', len(tutte))):
+        for lingua, d in zip(('it', 'en'), versioni):
+            pronta = prepara(d, f'f-{nome}', posto)
+            if 'figura' in d:
+                pronta['figura'] = d['figura']
+            if 'disegni' in d:
+                pronta['figure'] = [d['disegni'][o] for o in pronta['opzioni']]
+            fuori[lingua].append(pronta)
+    return fuori
+
+
 def riprese(materia):
     """Domande a scelta già scritte a mano per la prova finale."""
     for coda in ('', '-2', '-3', '-4', '-ragionamento'):
@@ -164,6 +181,9 @@ if __name__ == '__main__':
         gruppi = nuove(materia)
         if materia in ('biologia', 'chimica', 'fisica'):
             gruppi['it'] += [*riprese(materia), *simulatore(materia)]
+        if materia == 'logica':
+            for lingua, disegnate in con_figure().items():
+                gruppi[lingua] += disegnate
         for lingua, domande in gruppi.items():
             assert len({d['id'] for d in domande}) == len(domande), materia
             if domande:
