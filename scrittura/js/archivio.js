@@ -6,6 +6,7 @@
   'use strict';
   var ELENCO = 'aldodadone.scrittura.v1';
   var TESTO = 'aldodadone.scrittura.testo.';
+  var FONTI = 'aldodadone.scrittura.fonti';
 
   function vuoto() { return { testi: [], corrente: null, opzioni: { controllo: true, ignora: {} } }; }
 
@@ -32,7 +33,25 @@
   function trova(d, id) { return d.testi.filter(function (t) { return t.id === id; })[0]; }
   function nuovoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
+  /* se il browser non permette di salvare, le fonti valgono per questa visita */
+  var inMemoria = null;
+  function leggiFonti() {
+    if (inMemoria) return inMemoria;
+    try {
+      var l = JSON.parse(localStorage.getItem(FONTI));
+      return Array.isArray(l) ? l.filter(function (f) { return f && typeof f.id === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+
   window.ScritturaArchivio = {
+    fonti: leggiFonti,
+    fontiSalvate: function () { return !inMemoria; },
+    /* rilegge prima di scrivere, come per i testi */
+    cambiaFonti: function (fn) {
+      var l = fn(leggiFonti());
+      try { localStorage.setItem(FONTI, JSON.stringify(l)); inMemoria = null; } catch (e) { inMemoria = l; }
+      return l;
+    },
     leggi: leggi,
     nuovoId: nuovoId,
     voce: function (id) { return trova(leggi(), id); },

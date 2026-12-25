@@ -98,20 +98,23 @@
   var ritardo;
   function controllaTraPoco() { clearTimeout(ritardo); ritardo = setTimeout(controlla, 350); }
 
-  /* il testo di ogni paragrafo, con la strada per tornare ai nodi */
-  function paragrafi() {
-    var esce = [], ora = null;
+  var BIBLIOGRAFIA = D.BIBLIOGRAFIA;
+  /* il testo di ogni paragrafo, con la strada per tornare ai nodi.
+     La bibliografia non si controlla; le citazioni solo se lo chiede chi chiama. */
+  function paragrafi(conCitazioni) {
+    var esce = [], ora = null, fuori = false;
     function chiudi() { if (ora && ora.t) esce.push(ora); ora = null; }
     (function visita(n) {
       for (var c = n.firstChild; c; c = c.nextSibling) {
         if (c.nodeType === 3) {
-          if (!ora) ora = { t: '', nodi: [] };
+          if (!ora) ora = { t: '', nodi: [], titolo: /^H\d$/.test(n.tagName) || !!(n.closest && n.closest('h1,h2,h3')) };
           ora.nodi.push({ n: c, da: ora.t.length });
           ora.t += c.nodeValue;
         } else if (c.nodeType === 1) {
           if (c.tagName === 'BR') { if (ora) ora.t += '\n'; continue; }
-          if (c.tagName === 'BLOCKQUOTE') { chiudi(); continue; } /* le citazioni non si toccano */
-          var blocco = /^(P|DIV|H\d|LI|UL|OL)$/.test(c.tagName);
+          if (/^H\d$/.test(c.tagName)) fuori = BIBLIOGRAFIA.test(c.textContent.trim());
+          if (fuori || (c.tagName === 'BLOCKQUOTE' && !conCitazioni)) { chiudi(); continue; }
+          var blocco = /^(P|DIV|H\d|LI|UL|OL|BLOCKQUOTE)$/.test(c.tagName);
           if (blocco) chiudi();
           visita(c);
           if (blocco) chiudi();
@@ -150,13 +153,22 @@
     scelta = -1;
     mostra();
     colora();
+    document.dispatchEvent(new CustomEvent('scrittura:letto'));
   }
 
+  /* gli altri strumenti possono colorare le loro frasi al posto delle segnalazioni */
+  var altri = null;
   function colora() {
     if (!evidenzia) return;
     CSS.highlights.delete('segnala');
     CSS.highlights.delete('scelta');
-    if (!trovate.length || radice.classList.contains('concentra')) return;
+    if (radice.classList.contains('concentra')) return;
+    if (altri) {
+      if (altri.tutte.length) CSS.highlights.set('segnala', new Highlight(...altri.tutte));
+      if (altri.scelta) CSS.highlights.set('scelta', new Highlight(altri.scelta));
+      return;
+    }
+    if (!trovate.length) return;
     var h = new Highlight();
     trovate.forEach(function (s, i) { if (i !== scelta) h.add(s.range); });
     CSS.highlights.set('segnala', h);
@@ -304,7 +316,8 @@
         if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) i = k;
       });
     });
-    if (i < 0) return;
+    if (i < 0 || altri) return;
+    linguetta('parole');
     if (stretto.matches) mostraPannello(true);
     scegli(i, false);
   });
@@ -443,7 +456,7 @@
   /* ---------- colori ---------- */
   var COLORI = 'aldodadone.scrittura.colori';
   [].forEach.call(document.querySelectorAll('input[name="colori"]'), function (r) {
-    r.checked = r.value === (document.documentElement.dataset.colori || 'casa');
+    r.checked = r.value === (document.documentElement.dataset.colori || 'malva');
     r.addEventListener('change', function () {
       document.documentElement.dataset.colori = r.value;
       try { localStorage.setItem(COLORI, r.value); } catch (e) { /* vale per questa visita */ }
@@ -452,7 +465,7 @@
 
   $('copia-tutto').addEventListener('click', function () {
     var testi = A.leggi().testi.map(function (t) { return { titolo: t.titolo, creato: t.creato, modificato: t.modificato, parole: t.parole, html: A.contenuto(t.id) }; });
-    scarica([JSON.stringify({ formato: 'aldodadone.scrittura', versione: 1, testi: testi })], 'application/json', 'I miei testi.json');
+    scarica([JSON.stringify({ formato: 'aldodadone.scrittura', versione: 1, testi: testi, fonti: A.fonti() })], 'application/json', 'I miei testi.json');
   });
   $('riprendi').addEventListener('change', function (e) {
     var f = e.target.files[0];
@@ -460,10 +473,11 @@
     if (!f) return;
     if (!salva()) return;
     f.text().then(function (t) {
-      var nuovi;
+      var nuovi, fonti = [];
       if (/\.json$/i.test(f.name)) {
         var d = JSON.parse(t);
         if (d.formato !== 'aldodadone.scrittura' || !Array.isArray(d.testi)) throw new Error('formato');
+        if (Array.isArray(d.fonti)) fonti = d.fonti.filter(function (f) { return f && typeof f.id === 'string' && window.ScritturaFonti.TIPI[f.tipo]; });
         nuovi = d.testi.map(function (x) {
           return { titolo: String(x.titolo || ''), creato: +x.creato || Date.now(), modificato: +x.modificato || Date.now(), parole: +x.parole || 0, html: D.pulisci(String(x.html || '')) };
         });
@@ -474,6 +488,10 @@
       var ultimo;
       try {
         nuovi.forEach(function (n) { n.id = ultimo = A.nuovoId(); A.salva(n, n.html); });
+        /* le fonti che ci sono già restano come sono */
+        if (fonti.length) A.cambiaFonti(function (l) {
+          return l.concat(fonti.filter(function (f) { return !l.some(function (x) { return x.id === f.id; }); }));
+        });
       } catch (err) { finestra.close(); avvisa('Non c’è abbastanza spazio in questo browser per aprirli tutti.'); return; }
       apri(ultimo);
       finestra.close();
@@ -492,15 +510,39 @@
     controlla();
     esito.focus();
   });
-  /* su schermi stretti le segnalazioni salgono dal basso, sopra il foglio */
+  /* linguette del pannello: parole, lettura, fonti */
+  var linguette = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function linguetta(nome) {
+    linguette.forEach(function (l) {
+      var si = l.id === 'l-' + nome;
+      l.setAttribute('aria-selected', si ? 'true' : 'false');
+      l.tabIndex = si ? 0 : -1;
+      $(l.getAttribute('aria-controls')).hidden = !si;
+    });
+    if (nome !== 'lettura' && altri) { altri = null; colora(); }
+    document.dispatchEvent(new CustomEvent('scrittura:linguetta', { detail: nome }));
+  }
+  linguette.forEach(function (l, i) {
+    l.addEventListener('click', function () { linguetta(l.id.slice(2)); });
+    l.addEventListener('keydown', function (e) {
+      var passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!passo) return;
+      e.preventDefault();
+      var altra = linguette[(i + passo + linguette.length) % linguette.length];
+      linguetta(altra.id.slice(2));
+      altra.focus();
+    });
+  });
+
+  /* su schermi stretti gli strumenti salgono dal basso, sopra il foglio */
   var pannello = $('pannello'), stretto = window.matchMedia('(max-width:960px)');
   function mostraPannello(si, fuoco) {
     if (pannello.classList.contains('aperto') === si) return;
     pannello.classList.toggle('aperto', si);
-    if (si) { esito.focus({ preventScroll: true }); return; }
+    if (si) { pannello.querySelector('.strumento:not([hidden]) .esito').focus({ preventScroll: true }); return; }
     if (fuoco) ($('vai-segnalazioni').hidden ? titolo : $('vai-segnalazioni')).focus({ preventScroll: true });
   }
-  $('vai-segnalazioni').addEventListener('click', function () { mostraPannello(true); });
+  $('vai-segnalazioni').addEventListener('click', function () { linguetta('parole'); mostraPannello(true); });
   $('chiudi-pannello').addEventListener('click', function () { mostraPannello(false, true); });
   $('velo').addEventListener('click', function () { mostraPannello(false); });
   pannello.addEventListener('keydown', function (e) { if (e.key === 'Escape' && stretto.matches) { e.preventDefault(); mostraPannello(false, true); } });
@@ -515,7 +557,7 @@
     radice.classList.remove('scrivo');
     bottoneIntero.setAttribute('aria-pressed', si ? 'true' : 'false');
     bottoneIntero.lastElementChild.textContent = si ? 'Esci' : 'Schermo intero';
-    bottoneIntero.dataset.breve = si ? 'Esci' : 'Schermo';
+    bottoneIntero.title = si ? 'Esci dallo schermo intero' : 'Schermo intero';
     altezzaTitolo();
     colora();
     if (si) {
@@ -581,7 +623,7 @@
   }
   S.suCambioRadio(function (stato) {
     if (stato === 'spenta' || stato === 'errore') radioScelta = null;
-    statoRadio.textContent = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'La radio non risponde. Riprova più tardi, o scegli un suono d’ambiente.' }[stato];
+    statoRadio.textContent = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'Questa radio non risponde. Prova l’altra, o scegli un suono d’ambiente.' }[stato];
     segnaRadio();
   });
   bottoniRadio.forEach(function (b) { b.addEventListener('click', function () { ascolta(b.dataset.radio); }); });
@@ -615,6 +657,13 @@
   /* prova subito se il browser permette di salvare */
   try { localStorage.setItem('aldodadone.scrittura.prova', '1'); localStorage.removeItem('aldodadone.scrittura.prova'); }
   catch (e) { avvisa('Questo browser non mi lascia salvare: prima di chiudere, scarica una copia.'); }
+
+  /* quello che serve a studio.js */
+  window.ScritturaFoglio = {
+    foglio: foglio, crea: crea, plurale: plurale, avvisa: avvisa, paragrafi: paragrafi, intervallo: intervallo,
+    cambiato: cambiato, controlla: controlla, mostraPannello: mostraPannello, linguetta: linguetta, stretto: stretto,
+    evidenzia: function (tutte, una) { altri = { tutte: tutte, scelta: una }; colora(); }
+  };
 
   var d = A.leggi();
   var ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scrivi · Assistente alla scrittura · Aldo Dadone</title>
-<meta name="description" content="Un editor gratuito in italiano, con il controllo del linguaggio inclusivo. Senza account: i testi restano nel tuo browser.">
+<meta name="description" content="Un editor gratuito in italiano, con linguaggio inclusivo, leggibilità e citazioni APA. Senza account: i testi restano nel tuo browser.">
 <meta property="og:title" content="Assistente alla scrittura · Aldo Dadone">
-<meta property="og:description" content="Un editor gratuito in italiano, con il controllo del linguaggio inclusivo. Senza account: i testi restano nel tuo browser.">
+<meta property="og:description" content="Un editor gratuito in italiano, con linguaggio inclusivo, leggibilità e citazioni APA. Senza account: i testi restano nel tuo browser.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:image" content="https://aldodadone.github.io/img/og/progetti.jpg">
@@ -15,14 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612255">
-<link rel="stylesheet" href="scrittura.css?v=202612255">
+<link rel="stylesheet" href="colori.css?v=202612257">
+<link rel="stylesheet" href="scrittura.css?v=202612257">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
-<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../img/icona-180.png">
 <script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<script>try{var p=localStorage.getItem("aldodadone.scrittura.colori");if(p)document.documentElement.dataset.colori=p}catch(e){}</script>
+<script>/* i vecchi temi passano alla palette nuova più vicina */try{var p=localStorage.getItem("aldodadone.scrittura.colori");p={casa:"memphis",salvia:"miami",pesca:"polaroid",glicine:"videocassetta",mare:"walkman"}[p]||p;if(p)document.documentElement.dataset.colori=p}catch(e){}</script>
 </head>
 <body>
 <a class="salta" href="#titolo">Vai al foglio</a>
@@ -45,11 +45,12 @@
       <div class="tendina-voci">
         <fieldset>
           <legend>Scegli l’atmosfera</legend>
-            <label class="colore"><input type="radio" name="colori" value="casa" checked><svg class="tondi" data-colori="casa" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Casa</b><small>I colori del sito</small></span></label>
-            <label class="colore"><input type="radio" name="colori" value="salvia"><svg class="tondi" data-colori="salvia" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Salvia</b><small>Calma, da pomeriggio lungo</small></span></label>
-            <label class="colore"><input type="radio" name="colori" value="pesca"><svg class="tondi" data-colori="pesca" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Pesca</b><small>Calda e luminosa</small></span></label>
-            <label class="colore"><input type="radio" name="colori" value="glicine"><svg class="tondi" data-colori="glicine" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Glicine</b><small>Morbida e sognante</small></span></label>
-            <label class="colore"><input type="radio" name="colori" value="mare"><svg class="tondi" data-colori="mare" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Mare</b><small>Fresca, per idee chiare</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="malva" checked><svg class="tondi" data-colori="malva" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Malva</b><small>Polverosa e gentile</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="miami"><svg class="tondi" data-colori="miami" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Miami all’alba</b><small>Pesca, menta e lilla</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="videocassetta"><svg class="tondi" data-colori="videocassetta" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Videocassetta</b><small>Pastelli da etichetta</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="polaroid"><svg class="tondi" data-colori="polaroid" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Polaroid</b><small>Calda, un po’ sbiadita</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="memphis"><svg class="tondi" data-colori="memphis" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Memphis a bassa voce</b><small>Giocosa, ma con calma</small></span></label>
+            <label class="colore"><input type="radio" name="colori" value="walkman"><svg class="tondi" data-colori="walkman" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><circle cx="20" cy="20" r="12.5"/><circle cx="20" cy="20" r="6.5"/></svg><span><b>Walkman di notte</b><small>Cuffie, luci basse</small></span></label>
         </fieldset>
         <div class="chiaro-scuro"><span>Chiaro o scuro</span><button class="tema" type="button" aria-label="Tema scuro" aria-pressed="false" title="Passa al tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button></div>
       </div>
@@ -67,7 +68,8 @@
           <button type="button" data-suono="accordi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="17" r="2.7"/><circle cx="17" cy="15" r="2.7"/><path d="M10.2 17V6.5L19.7 4.5V15"/></svg>Accordi</button>
         </div>
         <h2>Radio</h2>
-        <button type="button" class="radio" data-radio="https://www.partyviberadio.com:8069/;listen.pls?sid=1" aria-pressed="false"><span><b>Party Vibe Ambient</b><small>Ambient e chill out, senza sosta</small></span></button>
+        <button type="button" class="radio" data-radio="https://stream.nightride.fm/chillsynth.mp3" aria-pressed="false"><span><b>Nightride Chillsynth</b><small>Sintetizzatori lenti, sapore anni ’80</small></span></button>
+        <button type="button" class="radio" data-radio="https://radio.moss.garden/listen/moss_garden/radio.mp3" aria-pressed="false"><span><b>Moss Garden</b><small>Ambient quieta, da sottofondo</small></span></button>
         <form class="radio-tua" id="radio-tua">
           <label for="radio-url">Un’altra radio? Incolla l’indirizzo dello streaming</label>
           <div><input type="url" id="radio-url" placeholder="https://" autocomplete="off" required><button type="submit" class="pillola">Ascolta</button></div>
@@ -91,6 +93,7 @@
           <button type="button" data-formato="ul" aria-pressed="false" aria-label="Elenco puntato" title="Elenco puntato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h10.5M10 17h10.5"/><circle cx="4.5" cy="7" r="1.3"/><circle cx="4.5" cy="17" r="1.3"/></svg></button>
           <button type="button" data-formato="ol" aria-pressed="false" aria-label="Elenco numerato" title="Elenco numerato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7h9.5M11 17h9.5"/><text x="1.5" y="10.8">1</text><text x="1.5" y="20.8">2</text></svg></button>
           <button type="button" data-formato="blockquote" aria-pressed="false" aria-label="Citazione" title="Citazione: qui il controllo non interviene">«»</button>
+          <button type="button" id="cita" aria-label="Cita una fonte" title="Cita una fonte" aria-controls="pannello"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg></button>
         </div>
       </div>
       <div class="pagina">
@@ -101,15 +104,53 @@
       <div class="piede-testo"><p id="conta"></p><p id="stato"></p></div>
     </section>
 
-    <aside class="pannello-lingua" id="pannello" aria-labelledby="t-lingua">
-      <div class="pannello-testa"><h2 id="t-lingua">Linguaggio inclusivo</h2><span class="anello" id="anello" aria-hidden="true">0</span><button type="button" class="tondo-chiudi" id="chiudi-pannello" aria-label="Chiudi le segnalazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-      <label class="interruttore"><input type="checkbox" id="controllo" checked> Controlla mentre scrivo</label>
-      <div class="scorre">
-      <p class="esito" id="esito" tabindex="-1"></p>
-      <ul class="segnalazioni" id="segnalazioni"></ul>
-      <p class="promemoria" id="promemoria">Sono spunti, non correzioni. Il controllo riconosce le parole, ma non il contesto: un personaggio può parlare come vuole.</p>
-      <button type="button" class="link" id="ripristina" hidden></button>
+    <aside class="pannello-lingua" id="pannello" aria-label="Strumenti">
+      <div class="pannello-testa">
+        <div class="linguette" role="tablist" aria-label="Strumenti">
+          <button type="button" role="tab" id="l-parole" aria-controls="p-parole" aria-selected="true">Parole</button>
+          <button type="button" role="tab" id="l-lettura" aria-controls="p-lettura" aria-selected="false" tabindex="-1">Lettura</button>
+          <button type="button" role="tab" id="l-fonti" aria-controls="p-fonti" aria-selected="false" tabindex="-1">Fonti</button>
+        </div>
+        <button type="button" class="tondo-chiudi" id="chiudi-pannello" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
+
+      <section class="strumento" id="p-parole" role="tabpanel" aria-labelledby="l-parole">
+        <div class="strumento-testa"><h2>Linguaggio inclusivo</h2><span class="anello" id="anello" aria-hidden="true">0</span></div>
+        <label class="interruttore"><input type="checkbox" id="controllo" checked> Controlla mentre scrivo</label>
+        <div class="scorre">
+          <p class="esito" id="esito" tabindex="-1"></p>
+          <ul class="segnalazioni" id="segnalazioni"></ul>
+          <p class="promemoria" id="promemoria">Sono spunti, non correzioni. Il controllo riconosce le parole, ma non il contesto: un personaggio può parlare come vuole.</p>
+          <button type="button" class="link" id="ripristina" hidden></button>
+        </div>
+      </section>
+
+      <section class="strumento" id="p-lettura" role="tabpanel" aria-labelledby="l-lettura" hidden>
+        <div class="strumento-testa"><h2>Quanto si legge bene</h2></div>
+        <div class="scorre">
+          <p class="esito" id="lettura-esito" tabindex="-1"></p>
+          <div class="misura" id="misura" hidden>
+            <p class="misura-voto"><b id="misura-numero"></b><span id="misura-nome"></span></p>
+            <div class="scala" aria-hidden="true"><i id="misura-segno"></i></div>
+            <div class="scala-nomi" aria-hidden="true"><span>Difficile</span><span>Facile</span></div>
+            <p id="misura-frase"></p>
+          </div>
+          <h3 id="lunghe-titolo" hidden>Frasi da spezzare</h3>
+          <ul class="segnalazioni" id="lunghe"></ul>
+          <p class="promemoria" id="lettura-nota" hidden>È l’indice Gulpease, da 0 a 100, pensato per l’italiano. Guarda solo quanto sono lunghe parole e frasi, non se le idee sono chiare. Titoli, citazioni e bibliografia non contano.</p>
+        </div>
+      </section>
+
+      <section class="strumento" id="p-fonti" role="tabpanel" aria-labelledby="l-fonti" hidden>
+        <div class="strumento-testa"><h2>Le tue fonti</h2></div>
+        <div class="scorre">
+          <p class="esito" id="fonti-esito" tabindex="-1"></p>
+          <button type="button" class="btn btn-pieno" id="nuova-fonte">Aggiungi una fonte</button>
+          <button type="button" class="btn btn-vuoto" id="bibliografia" hidden></button>
+          <ul class="segnalazioni" id="fonti"></ul>
+          <p class="promemoria">Stile APA, settima edizione. Le fonti restano in questo browser e valgono per tutti i tuoi testi.</p>
+        </div>
+      </section>
     </aside>
     <div class="velo" id="velo"></div>
   </div>
@@ -128,14 +169,30 @@
     <label class="pillola apri-file">Apri un file<input type="file" id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
   </div>
 </dialog>
+
+<dialog class="finestra finestra-fonte" id="finestra-fonte" aria-labelledby="t-fonte">
+  <form id="modulo-fonte" novalidate>
+    <div class="finestra-testa"><h2 id="t-fonte">Nuova fonte</h2><button type="button" class="tondo-chiudi" id="chiudi-fonte" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <label class="campo">Che cos’è?<select id="fonte-tipo"></select></label>
+    <fieldset class="persone" id="fonte-autori"></fieldset>
+    <label class="campo campo-corto">Anno<input id="fonte-anno" autocomplete="off" inputmode="numeric" maxlength="20" placeholder="2024"></label>
+    <div id="fonte-campi"></div>
+    <div class="anteprima-voce"><span>In bibliografia</span><p id="fonte-anteprima" aria-live="polite"></p></div>
+    <p class="errore-modulo" id="fonte-errore" role="alert"></p>
+    <button type="submit" class="btn btn-pieno">Salva la fonte</button>
+  </form>
+</dialog>
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612255" defer></script>
-<script src="js/inclusivo.js?v=202612255" defer></script>
-<script src="js/documento.js?v=202612255" defer></script>
-<script src="js/archivio.js?v=202612255" defer></script>
-<script src="js/suoni.js?v=202612255" defer></script>
-<script src="js/app.js?v=202612255" defer></script>
+<script src="js/regole.js?v=202612257" defer></script>
+<script src="js/inclusivo.js?v=202612257" defer></script>
+<script src="js/documento.js?v=202612257" defer></script>
+<script src="js/archivio.js?v=202612257" defer></script>
+<script src="js/suoni.js?v=202612257" defer></script>
+<script src="js/fonti.js?v=202612257" defer></script>
+<script src="js/leggibilita.js?v=202612257" defer></script>
+<script src="js/app.js?v=202612257" defer></script>
+<script src="js/studio.js?v=202612257" defer></script>
 </body>
 </html>

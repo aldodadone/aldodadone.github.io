@@ -34,7 +34,7 @@
 .segno::before,.segno::after{content:"";position:absolute;left:11px;top:16.5px;width:14px;height:3px;border-radius:3px;background:currentColor}
 .segno::after{transform:rotate(90deg)}
 .apribile[open] .segno{transform:rotate(45deg)}
-.apribile[open]{background:color-mix(in srgb,var(--segno) 45%,#10151F);color:#FBFAF6}
+.apribile[open]{background:light-dark(color-mix(in srgb,var(--segno) 18%,var(--pulsante)),color-mix(in srgb,var(--segno) 38%,#10151F));color:#FBFAF6}
 .apribile::details-content{height:0;overflow:hidden;transition:height .25s ease,content-visibility .25s allow-discrete}
 .apribile[open]::details-content{height:auto}
 @media (hover:hover){.apribile:not([open]):hover{background:color-mix(in srgb,var(--segno) 16%,var(--tinta))}}
@@ -44,6 +44,7 @@
 .via>div{border-radius:32px;background:var(--t1);padding:40px 44px}
 .via h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin-bottom:10px}
 .via p{margin:0 0 22px}
+.apribili-due{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:860px){.apribili{grid-template-columns:minmax(0,1fr);gap:10px}}
 @media (max-width:600px){
   .s-testa{padding-block:22px 22px}

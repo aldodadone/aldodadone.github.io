@@ -8,6 +8,9 @@
   var BLOCCHI = { P: 'p', DIV: 'p', H1: 'h2', H2: 'h2', H3: 'h3', H4: 'h3', H5: 'h3', H6: 'h3', BLOCKQUOTE: 'blockquote', LI: 'li' };
   var SALTA = { SCRIPT: 1, STYLE: 1, TEMPLATE: 1, HEAD: 1, TITLE: 1, META: 1, LINK: 1, SVG: 1, IFRAME: 1, OBJECT: 1 };
 
+  /* sotto questi titoli c'è la bibliografia */
+  var BIBLIOGRAFIA = /^(?:bibliografia|riferimenti bibliografici)$/i;
+
   /* Riduce qualunque HTML a una lista piatta di blocchi:
      { tipo: 'p'|'h2'|'h3'|'blockquote'|'ul'|'ol', pezzi: [{ t, b, i }], lista } */
   function blocchi(radice) {
@@ -192,14 +195,16 @@
         (num ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="' + num + '"/></w:numPr>' : '') + '</w:pPr>' + dentro + '</w:p>';
     }
     var corpo = titolo ? paragrafo('Title', testo({ t: titolo })) : '';
+    var inBiblio = false;
     blocchi(radice).forEach(function (b) {
       var num = 0;
+      if (b.tipo === 'h2' || b.tipo === 'h3') inBiblio = BIBLIOGRAFIA.test(b.pezzi.map(function (p) { return p.t; }).join('').trim());
       if (b.tipo === 'ul') num = 1;
       if (b.tipo === 'ol') {
         if (numerate.indexOf(b.lista) < 0) numerate.push(b.lista);
         num = 2 + numerate.indexOf(b.lista);
       }
-      corpo += paragrafo(STILI[b.tipo], b.pezzi.map(testo).join(''), num);
+      corpo += paragrafo(inBiblio && b.tipo === 'p' ? 'Bibliography' : STILI[b.tipo], b.pezzi.map(testo).join(''), num);
     });
 
     function stile(id, nome, par, car) {
@@ -218,6 +223,7 @@
         stile('Heading1', 'heading 1', '<w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="32"/>') +
         stile('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="280" w:after="100"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="27"/>') +
         stile('Quote', 'Quote', '<w:ind w:left="567" w:right="567"/>', '<w:sz w:val="22"/>') +
+        stile('Bibliography', 'Bibliography', '<w:ind w:left="720" w:hanging="720"/>', '') +
         stile('ListParagraph', 'List Paragraph', '<w:spacing w:after="80"/><w:ind w:left="720"/>', '') + '</w:styles>'],
       ['word/numbering.xml', CAPO + '<w:numbering ' + W + '>' + livello(0, 'bullet', '•') + livello(1, 'decimal', '%1.') +
         '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>' +
@@ -225,5 +231,5 @@
     ]);
   }
 
-  window.ScritturaDocumento = { pulisci: pulisci, daTesto: daTesto, semplice: semplice, word: word };
+  window.ScritturaDocumento = { BIBLIOGRAFIA: BIBLIOGRAFIA, pulisci: pulisci, daTesto: daTesto, semplice: semplice, word: word };
 })();
