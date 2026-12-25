@@ -1,18 +1,12 @@
 /* ==========================================================================
    L'albero della storia (js/albero.js). Il foglio dietro perde colore ma resta.
    ========================================================================== */
-.barra,main,.tutto{transition:opacity .9s ease}
-.nell-albero :is(.barra,main){opacity:.08}
-.nell-albero .tutto{opacity:0}
-.albero{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease;
-  -webkit-mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px));mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px))}
-.nell-albero .albero{opacity:1;pointer-events:auto}
+.nell-albero .albero,.nell-albero #albero-torna{opacity:1;pointer-events:auto;visibility:visible}
 #albero-mondo{position:relative;min-height:100%}
 #albero-fili{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .filo path{fill:none;stroke-linecap:round}
-.filo .spento{stroke:color-mix(in srgb,var(--testo) 24%,var(--fondo));stroke-width:3}
-.filo .pieno{stroke:var(--pulsante);stroke-width:4}
-.filo.tronco path{stroke-width:5}
+.filo .spento{stroke:color-mix(in srgb,var(--testo) 24%,var(--fondo))}
+.filo .pieno{stroke:var(--pulsante)}
 .filo .foglia{fill:var(--acqua)}
 .filo:is(.tronco,.legame) .foglia,.filo.legame .pieno{display:none}
 .filo.legame .spento{stroke:var(--acqua);stroke-width:2.500;stroke-dasharray:1 9}
@@ -25,17 +19,22 @@
 .nodo.pronto button{box-shadow:inset 0 0 0 3px var(--pulsante)}
 .nodo.attivo button{background:var(--t1);color:inherit;box-shadow:inset 0 0 0 3px var(--pulsante),0 0 0 9px color-mix(in srgb,var(--pulsante) 18%,transparent)}
 .nodo.gemma button{box-shadow:none;border:3px dashed color-mix(in srgb,var(--testo) 55%,var(--fondo))}
-.nodo>span{position:absolute;top:36px;left:0;transform:translateX(-50%);width:max-content;max-width:118px;padding:2px 5px;border-radius:9px;background:var(--fondo);text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
-.nodo.ramo>span{top:40px;max-width:min(150px,38vw)}
+/* i petali: spuntano quando la risposta c'è */
+.nodo .corolla{position:absolute;left:-46px;top:-46px;width:92px;height:92px;fill:var(--acqua);transform:scale(.4) rotate(-50deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.7,.5,1),opacity .4s ease}
+.nodo.ramo .corolla{left:-52px;top:-52px;width:104px;height:104px}
+.nodo.acceso:not(.attivo) .corolla{transform:none;opacity:1}
+.nodo>span:not(.plop){position:absolute;top:48px;left:0;transform:translateX(-50%);width:max-content;max-width:min(118px,var(--largo,118px));padding:2px 5px;border-radius:9px;background:var(--fondo);text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
+.nodo.ramo>span:not(.plop){top:54px;max-width:min(150px,38vw)}
 .nodo b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;font-weight:600}
 .nodo:is(.ramo,.gemma) b{font-size:16px}
 .nodo.pronto b{color:var(--tenue)}
 .nodo small{display:block;font-size:13px;color:var(--tenue)}
-.nodo:is(.attivo,.muto)>span{opacity:0}
+.nodo:is(.attivo,.muto)>span:not(.plop){opacity:0}
 .nodo.radice button{left:0;top:-26px;transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);height:52px;padding:4px 18px;border-radius:26px;box-shadow:none;font:600 25px/1.15 var(--titoli);letter-spacing:-.01em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nodo.fuori.muto{pointer-events:none}
 .nodo.azione button{left:0;top:-23px;transform:translateX(-50%);width:max-content;height:46px;padding:4px 20px;border-radius:23px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--testo) 40%,var(--fondo));font:600 15px/1.2 var(--testi)}
 :is(.nodo.radice,.nodo.azione) button:focus-visible{border-radius:26px}
-#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 40px));border-radius:26px;background:var(--fondo);box-shadow:0 0 14px 10px var(--fondo);opacity:0}
+#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 76px));border-radius:26px;background:var(--fondo);box-shadow:0 0 14px 10px var(--fondo);opacity:0}
 #albero-chiede{display:block;text-align:center;font:600 25px/1.2 var(--titoli);text-wrap:balance}
 #albero-campo{display:block;box-sizing:border-box;width:100%;min-height:0;margin:8px 0 0;padding:6px 4px;border:0;border-radius:0;outline:0;background:none;color:inherit;text-align:center;resize:none;overflow:hidden;font:400 20px/1.45 var(--testi);caret-color:var(--pulsante)}
 #albero-campo::placeholder{color:var(--tenue);opacity:1}
@@ -48,14 +47,40 @@
 #albero-avanti{display:grid;place-items:center;width:52px;height:52px;margin:14px auto 0;padding:0;border:0;border-radius:50%;background:var(--pulsante);color:var(--pulsante-testo);cursor:pointer}
 #albero-avanti:focus-visible{border-radius:50%}
 #albero-avanti svg{width:24px;height:24px}
-#albero-torna{position:fixed;z-index:17;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:50px;padding:8px 24px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);font:700 16px/1.2 var(--testi);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
-#albero-torna:focus-visible{border-radius:999px}
-.nell-albero #albero-torna{opacity:1;visibility:visible}
-.nell-albero .avviso{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-:root:not([data-animazioni="no"]) .nodo:is(.pronto,.gemma) button{animation:a-respira 3s ease-in-out infinite}
+:root:not([data-animazioni="no"]) .nodo:is(.pronto,.gemma):not(.fuori) button{animation:a-respira 3s ease-in-out infinite}
 @keyframes a-respira{50%{box-shadow:inset 0 0 0 3px var(--respiro,var(--pulsante)),0 0 0 8px color-mix(in srgb,var(--pulsante) 13%,transparent)}}
 .nodo.gemma button{--respiro:transparent}
+/* plop: un anello e una manciata di petali */
+.plop{position:absolute;left:0;top:0;pointer-events:none}
+.plop::before{content:"";position:absolute;left:-36px;top:-36px;width:66px;height:66px;border:3px solid var(--pulsante);border-radius:50%;animation:a-anello .8s cubic-bezier(.2,.7,.3,1) both}
+.plop i{position:absolute;left:-6px;top:-9px;width:12px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--acqua);animation:a-petalo 1s cubic-bezier(.15,.75,.3,1) both}
+.plop i:nth-child(3n){background:var(--pulsante)}
+@keyframes a-anello{from{transform:scale(.7);opacity:.9}to{transform:scale(2);opacity:0}}
+@keyframes a-petalo{from{transform:rotate(var(--g)) translateY(-18px) scale(.3);opacity:1}60%{opacity:1}to{transform:rotate(calc(var(--g) + 24deg)) translateY(calc(var(--l)*-1)) scale(.75);opacity:0}}
+/* il racconto del livello in luce */
+.racconto{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 84px));padding:2px 8px;border-radius:14px;background:var(--fondo);box-shadow:0 0 10px 6px var(--fondo);text-align:center;font-size:16px;line-height:1.35;text-wrap:balance;pointer-events:none;transition:opacity .4s ease}
+.racconto :is(b,span){display:block}.racconto b{font:600 21px/1.25 var(--titoli)}
+.racconto.via{opacity:0}
+:root:not([data-animazioni="no"]) .racconto:not(.via)>*{animation:a-dice .8s cubic-bezier(.25,.75,.25,1) .15s backwards}
+:root:not([data-animazioni="no"]) .racconto:not(.via) b+span{animation-delay:.32s}
+@keyframes a-dice{from{opacity:0;transform:translateY(12px)}}
+/* il percorso in miniatura */
+.tappe{position:fixed;left:max(0px,calc(50% - 370px));top:0;z-index:2;width:54px;height:100%;pointer-events:none}
+.tappe[hidden]{display:none}
+.tappe>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round;stroke:color-mix(in srgb,var(--testo) 22%,var(--fondo))}
+.tappe .fatto{stroke:var(--pulsante);stroke-dasharray:1 1;transition:stroke-dashoffset 1s cubic-bezier(.25,.75,.25,1)}
+.tappe button{position:absolute;left:0;top:0;width:54px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.tappe i{display:grid;place-items:center;width:12px;height:12px;border-radius:50%;background:var(--fondo);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--testo) 50%,var(--fondo));transition:width .6s cubic-bezier(.3,1.5,.5,1),height .6s cubic-bezier(.3,1.5,.5,1),background-color .6s ease,box-shadow .6s ease}
+.tappe .vicina i{width:15px;height:15px;box-shadow:inset 0 0 0 3px var(--pulsante)}
+.tappe .fatta i{background:var(--pulsante);box-shadow:none}
+.tappe .qui{z-index:1}
+.tappe .qui i{width:36px;height:36px;background:var(--pulsante);color:var(--pulsante-testo);box-shadow:none}
+.tappe i svg{width:20px;height:20px}
+.tappe button:not(.qui) i svg{display:none}
+:root:not([data-animazioni="no"]) .tappe .qui i{animation:a-qui 2.2s ease-in-out infinite}
+@keyframes a-qui{50%{transform:scale(1.08);box-shadow:0 0 0 7px color-mix(in srgb,var(--pulsante) 25%,transparent)}}
+.tappe button:focus-visible{outline-offset:-3px;border-radius:14px}
 /* l'invito sul foglio ancora vuoto */
 .inviti{position:relative;margin-top:-104px;display:flex;flex-wrap:wrap;gap:10px;pointer-events:none}.inviti .btn{pointer-events:auto}
-@media (prefers-reduced-motion:reduce){.barra,main,.tutto,.albero,.nodo *,#albero-torna,#albero-domanda *{transition:none!important}:root:root .nodo button{animation:none!important}}
-@media print{.albero,#albero-torna,.inviti{display:none!important}}
+@media (prefers-reduced-motion:reduce){.nodo *,.racconto,.tappe *,#albero-domanda *{transition:none!important}:root:root :is(.nodo button,.racconto *,.tappe i){animation:none!important}}
+@media print{.inviti{display:none!important}}

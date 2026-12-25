@@ -59,7 +59,7 @@
     & :is(body,.barra,.carta,.comandi-testo,.pannello-lingua,.segnalazione,.parte,.formati){transition:background-color .7s ease,color .7s ease,box-shadow .45s ease}
 
     /* pulsanti: cambiano tinta con calma e cedono appena sotto il dito */
-    & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.linguette button,.ambienti label,.scelta label,.colore,.parte-freccia,.tendina-voci>button,.tutto-scarica button){transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,scale .45s var(--curva)}
+    & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.linguette button,.ambienti label,.scelta label,.colore,.parte-freccia,.tendina-voci>button,.cassetto-dentro button,.cassetto-testa){transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,scale .45s var(--curva)}
     & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.ambienti label,.parte-freccia:not(:disabled)):active{scale:.96;transition-duration:.45s,.45s,.45s,.16s}
     & .interruttore :is(input,input::before),& .interruttore input::before{transition:background-color .45s ease,transform .5s var(--curva)}
     & .colore .tondi{transition:transform .6s var(--curva)}
@@ -97,7 +97,10 @@
       & .tutto-menu:not([hidden]){opacity:0;transform:translateY(14px) scale(.92)}
     }
     & .tutto-menu:not([hidden]) .tessere button{animation:m-arriva .55s var(--curva) calc(var(--i,0)*28ms) backwards}
-    & .tutto-scarica{animation:m-arriva .5s var(--curva) both}
+    & .tutto-menu:not([hidden]) .cassetti>*{animation:m-arriva .55s var(--curva) calc(var(--i,0)*40ms) backwards}
+    & .cassetto-dentro{transition:grid-template-rows .55s var(--curva),opacity .5s ease,display .55s allow-discrete}
+    & .cassetto-dentro[hidden]{grid-template-rows:0fr;opacity:0}
+    @starting-style{& .cassetto-dentro:not([hidden]){grid-template-rows:0fr;opacity:0}}
 
     /* strumenti */
     @media (max-width:960px),(max-width:1400px) and (pointer:coarse){

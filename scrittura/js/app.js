@@ -172,6 +172,8 @@
     $('anello').hidden = !trovate.length;
     $('tutto-conta').textContent = trovate.length;
     $('tutto-conta').hidden = !trovate.length;
+    $('cassetto-conta').textContent = trovate.length;
+    $('cassetto-conta').hidden = !trovate.length;
     if (!opzioni.controllo) { esito.textContent = 'Il controllo è spento.'; return; }
     if (!foglio.textContent.trim()) { esito.textContent = 'Scrivi qualcosa: le parole su cui riflettere compaiono qui.'; return; }
     if (!trovate.length) { esito.textContent = 'Nessuna segnalazione. L’elenco non conosce tutto: una rilettura tua, o di chi è coinvolto, vale di più.'; return; }
