@@ -261,8 +261,8 @@ DOMANDE = [
         ('Il radicale', 'ha un elettrone spaiato', ['radicale']),
         ('Il carbocatione', 'ha un carbonio con carica positiva e solo sei elettroni esterni', ['carbocatione']),
         ('Il carboanione', 'ha un carbonio con carica negativa e una coppia solitaria', ['carboanione', 'carbanione']),
-        ('Il nucleofilo', 'dona una coppia di elettroni a un centro povero di elettroni', ['nucleofilo']),
-        ('L’elettrofilo', 'cerca elettroni e accetta una coppia da un’altra specie', ['elettrofilo']),
+        ('Il nucleofilo', 'è in generale ogni specie che dona una coppia di elettroni a un centro povero di elettroni', ['nucleofilo']),
+        ('L’elettrofilo', 'è in generale ogni specie che accetta una coppia di elettroni da un’altra', ['elettrofilo']),
     ]),
     *F(5, 'Quale reazione', '', 'reazione e caratteristica', [
         ('La sostituzione SN1', 'passa per un carbocatione e avviene in due stadi'),
@@ -274,7 +274,7 @@ DOMANDE = [
     ]),
     *F(5, 'Quale termine della stereochimica', 'Il termine che', 'termine e significato', [
         ('L’enantiomero', 'è l’immagine speculare non sovrapponibile di una molecola', ['enantiomero']),
-        ('Il diastereoisomero', 'è uno stereoisomero che non è immagine speculare', ['diastereoisomero', 'diastereomero']),
+        ('Il diastereoisomero', 'è in generale ogni stereoisomero che non sia l’immagine speculare della molecola', ['diastereoisomero', 'diastereomero']),
         ('L’epimero', 'differisce per la configurazione di uno solo dei suoi vari centri chirali', ['epimero']),
         ('Il racemo', 'contiene in parti uguali due immagini speculari e non ruota la luce polarizzata', ['racemo', 'racemico']),
         ('Lo stereocentro', 'è il carbonio legato a quattro gruppi diversi', ['stereocentro']),
@@ -283,9 +283,9 @@ DOMANDE = [
     *F(5, 'Quale composto ciclico', '', 'composto e struttura', [
         ('Il benzene', 'è un anello a sei carboni con sei elettroni π delocalizzati'),
         ('La pirimidina', 'è un anello aromatico a sei atomi, due dei quali di azoto'),
-        ('La purina', 'è formata da due anelli condensati con quattro atomi di azoto'),
+        ('La purina', 'contiene due anelli condensati con quattro atomi di azoto'),
         ('Il naftalene', 'è formato da due anelli benzenici condensati'),
-        ('Il ciclopropano', 'ha la tensione d’anello più alta fra questi composti'),
+        ('Il ciclopropano', 'è l’anello di carbonio più piccolo, con angoli di soli 60° e molta tensione'),
     ]),
     *calcolo(5, 'idrogeni degli alcani', [('pentano', 5, 12), ('esano', 6, 14), ('ottano', 8, 18), ('butano', 4, 10), ('decano', 10, 22), ('eptano', 7, 16)],
              lambda n, c, h: (f'Quanti atomi di idrogeno ha una molecola di {n}, alcano lineare con {c} atomi di carbonio?', h, [2 * c, 2 * c - 2, 2 * c + 1, 4 * c], '', f'Negli alcani H = 2n + 2: 2 · {c} + 2 = {h}.')),
@@ -363,7 +363,7 @@ DOMANDE = [
         ('La tirosina', 'ha un anello aromatico con un ossidrile e deriva dalla fenilalanina', ['tirosina']),
         ('L’istidina', 'ha un anello imidazolico con pKa vicino a 6', ['istidina']),
         ('Il triptofano', 'ha un gruppo indolico, con due anelli condensati', ['triptofano']),
-        ('La metionina', 'contiene zolfo in un legame tioetere ed è codificato da AUG', ['metionina']),
+        ('La metionina', 'contiene zolfo in un legame tioetere e corrisponde al codone AUG', ['metionina']),
     ]),
     *F(7, 'Quale carboidrato', 'Il carboidrato che', 'carboidrato e caratteristica', [
         ('Il glucosio', 'è l’aldoesoso più abbondante nel sangue', ['glucosio']),

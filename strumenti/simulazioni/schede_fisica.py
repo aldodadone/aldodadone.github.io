@@ -35,7 +35,7 @@ DOMANDE = [
     # ---------------------------------------------------------------- unità 2
     *F(2, 'Quale legge o principio', '', 'legge o principio e contenuto', [
         ('Il primo principio della dinamica', 'dice che senza forza risultante la velocità non cambia'),
-        ('Il secondo principio della dinamica', 'dice che l’accelerazione è proporzionale alla forza risultante e inversamente alla massa'),
+        ('Il secondo principio della dinamica', 'dice che l’accelerazione è proporzionale alla forza risultante e inversamente proporzionale alla massa'),
         ('Il terzo principio della dinamica', 'dice che due corpi si scambiano forze uguali in modulo e opposte in verso'),
         ('La legge di Hooke', 'dice che la forza elastica è proporzionale all’allungamento'),
         ('Il teorema dell’energia cinetica', 'dice che il lavoro totale è uguale alla variazione di ½mv²'),
@@ -66,12 +66,12 @@ DOMANDE = [
         ('La tensione', 'è trasmessa da una fune tesa lungo la sua direzione'),
         ('La forza elastica', 'tende a riportare una molla alla lunghezza di riposo'),
     ]),
-    *F(2, 'Quale leva', '', 'leva e caratteristica', [
+    *F(2, 'Che cosa', '', 'termine sull’equilibrio e descrizione', [
         ('La leva di primo genere', 'ha il fulcro tra le due forze, come l’articolazione che regge la testa'),
         ('La leva di secondo genere', 'ha la resistenza tra fulcro e potenza, come il piede sulle punte'),
         ('La leva di terzo genere', 'ha la potenza tra fulcro e resistenza, come l’avambraccio mosso dal bicipite'),
-        ('La leva vantaggiosa', 'ha il braccio della potenza più lungo di quello della resistenza'),
-        ('La leva indifferente', 'ha i due bracci della stessa lunghezza'),
+        ('Il baricentro', 'è il punto in cui si può immaginare applicato tutto il peso di un corpo'),
+        ('Il braccio di una forza', 'è la distanza tra il punto di rotazione e la retta su cui agisce la forza'),
     ]),
     *C(2, 'velocità finale', [(3, 4), (2, 8), (5, 3), (1.5, 6), (4, 5), (2.5, 4), (6, 2), (0.5, 10)],
        lambda a, t: (f'Un corpo parte da fermo con accelerazione costante di {it(a)} m/s². Che velocità ha dopo {t} s?', a * t, [a * t / 2, a * t * t, a + t, a * t * t / 2], 'm/s', f'v = a · t = {it(a)} · {t} = {it(a * t)} m/s.')),
@@ -122,7 +122,7 @@ DOMANDE = [
         ('La pressione', 'è il rapporto tra forza perpendicolare e superficie', ['pressione']),
         ('La portata', 'è il volume di fluido che attraversa una sezione nell’unità di tempo', ['portata']),
         ('La viscosità', 'misura l’attrito interno tra gli strati di un fluido', ['viscosità', 'viscosita']),
-        ('La capillarità', 'fa risalire un liquido in un tubo sottile', ['capillarità', 'capillarita']),
+        ('La capillarità', 'fa risalire l’acqua in un tubo di vetro molto sottile', ['capillarità', 'capillarita']),
         ('La tensione superficiale', 'spinge una goccia ad assumere forma sferica'),
         ('La turbolenza', 'compare a velocità elevate, con vortici e moto disordinato', ['turbolenza']),
     ]),
@@ -301,7 +301,7 @@ DOMANDE = [
     # ---------------------------------------------------------------- unità 7
     *F(7, 'Quale radiazione', '', 'radiazione e caratteristica', [
         ('L’onda radio', 'ha la lunghezza d’onda maggiore ed è usata nella risonanza magnetica'),
-        ('La microonda', 'ha lunghezza d’onda di circa un centimetro e scalda l’acqua nei forni'),
+        ('La microonda', 'ha lunghezza d’onda dell’ordine dei centimetri e scalda l’acqua nei forni'),
         ('La radiazione infrarossa', 'ha lunghezza d’onda appena maggiore del visibile ed è emessa dai corpi caldi'),
         ('La luce visibile', 'ha lunghezza d’onda tra circa 400 e 700 nm'),
         ('La radiazione ultravioletta', 'ha lunghezza d’onda appena minore del visibile e può danneggiare la pelle'),

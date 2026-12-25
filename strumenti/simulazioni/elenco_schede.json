@@ -218,7 +218,7 @@
    "unita": 2,
    "titolo": "Calcolo: chargaff",
    "dati": 8,
-   "domanda": "In un DNA a doppio filamento la adenina è il 18% delle basi. Quanta guanina c’è?",
+   "domanda": "In un DNA a doppio filamento l’adenina è il 18% delle basi. Quanta guanina c’è?",
    "risposta": "32%",
    "spiegazione": "Le basi complementari sono in quantità uguali e le due coppie insieme fanno 100%: 50 − 18 = 32%."
   },
@@ -260,7 +260,7 @@
     ],
     [
      "La DNA polimerasi",
-     "aggiunge nucleotidi all’estremità 3’ del filamento in crescita"
+     "copia i due filamenti del DNA aggiungendo nucleotidi all’estremità 3’ di quelli nuovi"
     ]
    ]
   },
@@ -308,7 +308,7 @@
     ],
     [
      "Il silencer",
-     "riduce la trascrizione legando proteine che la reprimono"
+     "riduce la trascrizione di un gene eucariotico, anche da lontano, legando repressori"
     ],
     [
      "L’operatore",
@@ -401,7 +401,7 @@
    "titolo": "Componente e funzione",
    "voci": [
     [
-     "Il chaperon",
+     "Lo chaperon",
      "aiuta le catene proteiche a ripiegarsi nel modo corretto"
     ],
     [
@@ -1135,7 +1135,7 @@
      "forma il canale che fa entrare la catena nel reticolo"
     ],
     [
-     "Il chaperon BiP",
+     "Lo chaperon BiP",
      "si lega nel lume alle regioni idrofobiche delle catene non ancora ripiegate"
     ],
     [
@@ -1144,7 +1144,7 @@
     ],
     [
      "La risposta UPR",
-     "aumenta i chaperon e frena la traduzione se si accumulano proteine mal ripiegate"
+     "aumenta gli chaperon e frena la traduzione se si accumulano proteine mal ripiegate"
     ],
     [
      "L’oligosaccaril transferasi",
@@ -1276,7 +1276,7 @@
     ],
     [
      "La fibronectina",
-     "è una glicoproteina della matrice che lega sia il collagene sia le cellule"
+     "è una glicoproteina presente sia nel plasma sia nella matrice, dove lega collagene e integrine"
     ],
     [
      "La laminina",
@@ -2626,11 +2626,11 @@
     ],
     [
      "Il nucleofilo",
-     "dona una coppia di elettroni a un centro povero di elettroni"
+     "è in generale ogni specie che dona una coppia di elettroni a un centro povero di elettroni"
     ],
     [
      "L’elettrofilo",
-     "cerca elettroni e accetta una coppia da un’altra specie"
+     "è in generale ogni specie che accetta una coppia di elettroni da un’altra"
     ]
    ]
   },
@@ -2674,7 +2674,7 @@
     ],
     [
      "Il diastereoisomero",
-     "è uno stereoisomero che non è immagine speculare"
+     "è in generale ogni stereoisomero che non sia l’immagine speculare della molecola"
     ],
     [
      "L’epimero",
@@ -2708,7 +2708,7 @@
     ],
     [
      "La purina",
-     "è formata da due anelli condensati con quattro atomi di azoto"
+     "contiene due anelli condensati con quattro atomi di azoto"
     ],
     [
      "Il naftalene",
@@ -2716,7 +2716,7 @@
     ],
     [
      "Il ciclopropano",
-     "ha la tensione d’anello più alta fra questi composti"
+     "è l’anello di carbonio più piccolo, con angoli di soli 60° e molta tensione"
     ]
    ]
   },
@@ -3006,7 +3006,7 @@
     ],
     [
      "La metionina",
-     "contiene zolfo in un legame tioetere ed è codificato da AUG"
+     "contiene zolfo in un legame tioetere e corrisponde al codone AUG"
     ]
    ]
   },
@@ -3316,7 +3316,7 @@
     ],
     [
      "Il secondo principio della dinamica",
-     "dice che l’accelerazione è proporzionale alla forza risultante e inversamente alla massa"
+     "dice che l’accelerazione è proporzionale alla forza risultante e inversamente proporzionale alla massa"
     ],
     [
      "Il terzo principio della dinamica",
@@ -3432,7 +3432,7 @@
   },
   {
    "unita": 2,
-   "titolo": "Leva e caratteristica",
+   "titolo": "Termine sull’equilibrio e descrizione",
    "voci": [
     [
      "La leva di primo genere",
@@ -3447,12 +3447,12 @@
      "ha la potenza tra fulcro e resistenza, come l’avambraccio mosso dal bicipite"
     ],
     [
-     "La leva vantaggiosa",
-     "ha il braccio della potenza più lungo di quello della resistenza"
+     "Il baricentro",
+     "è il punto in cui si può immaginare applicato tutto il peso di un corpo"
     ],
     [
-     "La leva indifferente",
-     "ha i due bracci della stessa lunghezza"
+     "Il braccio di una forza",
+     "è la distanza tra il punto di rotazione e la retta su cui agisce la forza"
     ]
    ]
   },
@@ -3648,7 +3648,7 @@
     ],
     [
      "La capillarità",
-     "fa risalire un liquido in un tubo sottile"
+     "fa risalire l’acqua in un tubo di vetro molto sottile"
     ],
     [
      "La tensione superficiale",
@@ -4324,7 +4324,7 @@
     ],
     [
      "La microonda",
-     "ha lunghezza d’onda di circa un centimetro e scalda l’acqua nei forni"
+     "ha lunghezza d’onda dell’ordine dei centimetri e scalda l’acqua nei forni"
     ],
     [
      "La radiazione infrarossa",

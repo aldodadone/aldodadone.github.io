@@ -67,7 +67,7 @@ DOMANDE = [
     ]),
     *calcolo(2, 'chargaff', [(18, 'adenina', 'guanina'), (22, 'timina', 'citosina'), (35, 'guanina', 'adenina'), (28, 'citosina', 'timina'),
                              (12, 'adenina', 'citosina'), (15, 'guanina', 'timina'), (24, 'timina', 'guanina'), (41, 'adenina', 'guanina')],
-             lambda p, x, y: (f'In un DNA a doppio filamento la {x} è il {p}% delle basi. Quanta {y} c’è?', 50 - p, [p, 100 - 2 * p, 100 - p, 2 * p],
+             lambda p, x, y: (f'In un DNA a doppio filamento {'l’' if x[0] == 'a' else 'la '}{x} è il {p}% delle basi. Quanta {y} c’è?', 50 - p, [p, 100 - 2 * p, 100 - p, 2 * p],
                               '%', f'Le basi complementari sono in quantità uguali e le due coppie insieme fanno 100%: 50 − {p} = {50 - p}%.')),
     *calcolo(2, 'ponti a idrogeno', [(100, 40), (200, 80), (60, 20), (50, 30), (80, 30), (120, 50)],
              lambda n, gc: (f'Un frammento di DNA ha {n} coppie di basi, di cui {gc} sono G-C. Quanti legami a idrogeno uniscono i due filamenti?',
@@ -81,7 +81,7 @@ DOMANDE = [
         ('La DNA ligasi', 'salda tra loro i frammenti di Okazaki', ['ligasi']),
         ('La telomerasi', 'allunga le estremità dei cromosomi con un proprio stampo di RNA', ['telomerasi']),
         ('La proteina SSB', 'si lega ai filamenti singoli e ne impedisce il riappaiamento', ['ssb']),
-        ('La DNA polimerasi', 'aggiunge nucleotidi all’estremità 3’ del filamento in crescita', ['polimerasi']),
+        ('La DNA polimerasi', 'copia i due filamenti del DNA aggiungendo nucleotidi all’estremità 3’ di quelli nuovi', ['polimerasi']),
     ]),
     *F(3, 'Quale tipo di RNA', 'L’RNA che', 'tipo di RNA e funzione', [
         ('L’RNA messaggero', 'porta ai ribosomi le istruzioni per costruire una proteina', ['messaggero', 'mrna']),
@@ -94,7 +94,7 @@ DOMANDE = [
     *F(3, 'Quale sequenza di un gene', 'La sequenza che', 'sequenza e funzione', [
         ('Il promotore', 'è il punto in cui si posiziona la RNA polimerasi per iniziare la trascrizione', ['promotore']),
         ('L’enhancer', 'aumenta la trascrizione anche a grande distanza dal gene', ['enhancer', 'intensificatore']),
-        ('Il silencer', 'riduce la trascrizione legando proteine che la reprimono', ['silencer', 'silenziatore']),
+        ('Il silencer', 'riduce la trascrizione di un gene eucariotico, anche da lontano, legando repressori', ['silencer', 'silenziatore']),
         ('L’operatore', 'lega il repressore negli operoni dei batteri', ['operatore']),
         ('L’esone', 'resta nell’mRNA maturo dopo lo splicing', ['esone']),
         ('L’introne', 'è presente nel trascritto iniziale ma scompare con lo splicing', ['introne']),
@@ -119,7 +119,7 @@ DOMANDE = [
         ('Il fattore di rilascio', 'riconosce i codoni di stop e fa liberare la catena'),
     ]),
     *F(3, 'Quale componente del controllo di qualità delle proteine', '', 'componente e funzione', [
-        ('Il chaperon', 'aiuta le catene proteiche a ripiegarsi nel modo corretto'),
+        ('Lo chaperon', 'aiuta le catene proteiche a ripiegarsi nel modo corretto'),
         ('Il proteasoma', 'demolisce in peptidi le proteine marcate per la distruzione'),
         ('L’ubiquitina', 'è la piccola proteina che si attacca a quelle da distruggere'),
         ('L’enzima E1', 'attiva l’ubiquitina consumando ATP'),
@@ -317,9 +317,9 @@ DOMANDE += [
     *F(5, 'Quale componente del reticolo endoplasmatico o del suo controllo', '', 'componente e funzione', [
         ('La particella SRP', 'riconosce il peptide segnale e rallenta la traduzione'),
         ('Il traslocone Sec61', 'forma il canale che fa entrare la catena nel reticolo'),
-        ('Il chaperon BiP', 'si lega nel lume alle regioni idrofobiche delle catene non ancora ripiegate'),
+        ('Lo chaperon BiP', 'si lega nel lume alle regioni idrofobiche delle catene non ancora ripiegate'),
         ('Il sistema ERAD', 'riporta nel citosol le proteine mal ripiegate per farle degradare'),
-        ('La risposta UPR', 'aumenta i chaperon e frena la traduzione se si accumulano proteine mal ripiegate'),
+        ('La risposta UPR', 'aumenta gli chaperon e frena la traduzione se si accumulano proteine mal ripiegate'),
         ('L’oligosaccaril transferasi', 'attacca un blocco di zuccheri alle asparagine della catena'),
         ('La peptidasi del segnale', 'taglia via il peptide segnale dalla catena'),
     ]),
@@ -356,7 +356,7 @@ DOMANDE += [
     *F(6, 'Quale molecola', 'La molecola che', 'molecola e ruolo', [
         ('Il collagene', 'resiste alla trazione con fibre a tripla elica', ['collagene']),
         ('L’elastina', 'permette a un tessuto stirato di tornare alla forma iniziale', ['elastina']),
-        ('La fibronectina', 'è una glicoproteina della matrice che lega sia il collagene sia le cellule', ['fibronectina']),
+        ('La fibronectina', 'è una glicoproteina presente sia nel plasma sia nella matrice, dove lega collagene e integrine', ['fibronectina']),
         ('La laminina', 'è una delle componenti principali della lamina basale', ['laminina']),
         ('L’integrina', 'è il recettore di membrana che aggancia la cellula alla matrice', ['integrina']),
         ('La metalloproteasi', 'degrada i componenti della matrice extracellulare', ['metalloproteasi', 'metalloproteinasi']),
