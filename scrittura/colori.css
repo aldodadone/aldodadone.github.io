@@ -1,33 +1,38 @@
-/* I temi di colore dell'assistente: ogni valore è chiaro,scuro.
+/* I temi di colore dell'assistente: palette morbide anni ’80, palette morbide anni ’80, palette morbide anni ’80, ogni valore è chiaro,scuro.
    La versione segue il pulsante del sole, come nel resto del sito.
    I browser che non conoscono light-dark() tengono i colori di style.css. */
 :root{--foglio:var(--fondo)}
 @supports (color:light-dark(#000,#fff)){
-  :root:root:root,.tondi[data-colori="casa"]{
-    --fondo:light-dark(#F1EDE4,#121A26); --foglio:light-dark(#FDFCF9,#1A2433); --testo:light-dark(#16233B,#F1F0EC); --tenue:light-dark(#4C586B,#A9B3C2); --linea:light-dark(#DDD8CB,#2F3D50); --t1:light-dark(#E9E0CD,#243247); --t2:light-dark(#DCE8E3,#1F3533); --t3:light-dark(#DDE5EF,#382E1E); --senape:light-dark(#A9853F,#C9A75C); --acqua:light-dark(#1F6A63,#7FB3AC); --terracotta:light-dark(#1D3557,#8FB0DA); --pulsante:light-dark(#1D3557,#C9A75C); --pulsante-testo:light-dark(#F7F6F3,#121A26); --occhiello:light-dark(#72561D,#E0B96B);
+  :root:root:root,.tondi[data-colori="malva"]{
+    --fondo:light-dark(#F4ECEA,#241D22); --foglio:light-dark(#FDFBFA,#30292E); --testo:light-dark(#35252D,#F8F2F3); --tenue:light-dark(#5B4D53,#C7C1C2); --linea:light-dark(#D5CCCC,#463F43); --t1:light-dark(#DDBFC4,#604952); --t2:light-dark(#B6C8D7,#4C4E5B); --t3:light-dark(#D8C0C8,#694353); --senape:light-dark(#91797E,#DDBFC4); --acqua:light-dark(#7D818D,#B4C6D6); --terracotta:light-dark(#9D7785,#B58A99); --pulsante:light-dark(#74485A,#DDBFC4); --pulsante-testo:light-dark(#FBF7F7,#1F191D); --occhiello:light-dark(#6C4454,#DDBFC4); --s1:#DDBFC4; --s2:#B58A99; --s3:#B4C6D6;
   }
-  :root:root:root[data-colori="salvia"],.tondi[data-colori="salvia"]{
-    --fondo:light-dark(#E7EEE4,#13201B); --foglio:light-dark(#FBFDF9,#1B2A24); --testo:light-dark(#1C3029,#ECF2EC); --tenue:light-dark(#4A5E55,#A6B8AE); --linea:light-dark(#CBD8C9,#31463C); --t1:light-dark(#D5E4D1,#264036); --t2:light-dark(#F2E6CB,#3A3220); --t3:light-dark(#D2E4E7,#203A3E); --senape:light-dark(#5E8C6A,#8FC49C); --acqua:light-dark(#A9731F,#DDB36A); --terracotta:light-dark(#2F6E7A,#84BCC6); --pulsante:light-dark(#2C5A45,#9CCBA8); --pulsante-testo:light-dark(#FBFDF9,#13201B); --occhiello:light-dark(#356044,#9CCBA8);
+  :root:root:root[data-colori="miami"],.tondi[data-colori="miami"]{
+    --fondo:light-dark(#FBF1E6,#172526); --foglio:light-dark(#FEFCFA,#243132); --testo:light-dark(#1F3536,#FDF4EE); --tenue:light-dark(#495958,#CCC7C3); --linea:light-dark(#D8D3CA,#3C4646); --t1:light-dark(#F3C6AC,#435653); --t2:light-dark(#B9DCCB,#485164); --t3:light-dark(#D6CAE5,#555147); --senape:light-dark(#8D8072,#B9DCCB); --acqua:light-dark(#6D8981,#CDBFE0); --terracotta:light-dark(#828396,#F3C6AC); --pulsante:light-dark(#2C6666,#F3C6AC); --pulsante-testo:light-dark(#FDF9F5,#141F20); --occhiello:light-dark(#295D5D,#F3C6AC); --s1:#F3C6AC; --s2:#CDBFE0; --s3:#B9DCCB;
   }
-  :root:root:root[data-colori="pesca"],.tondi[data-colori="pesca"]{
-    --fondo:light-dark(#FAEBE1,#251917); --foglio:light-dark(#FFFBF7,#31221F); --testo:light-dark(#40231F,#F8ECE6); --tenue:light-dark(#704D45,#C9AFA6); --linea:light-dark(#EBD0C2,#4F3932); --t1:light-dark(#F9D9C6,#4A322B); --t2:light-dark(#F9E5B8,#43361D); --t3:light-dark(#F4D3D8,#492D36); --senape:light-dark(#D9734E,#F09B78); --acqua:light-dark(#B97A12,#E5B85C); --terracotta:light-dark(#A8475E,#E58FA2); --pulsante:light-dark(#9C4229,#F2A585); --pulsante-testo:light-dark(#FFFBF7,#251917); --occhiello:light-dark(#8F3B23,#F2A585);
+  :root:root:root[data-colori="videocassetta"],.tondi[data-colori="videocassetta"]{
+    --fondo:light-dark(#F6EDC4,#23252F); --foglio:light-dark(#FDFBF2,#2F313A); --testo:light-dark(#2A2C38,#FBF3F7); --tenue:light-dark(#515153,#CAC4C9); --linea:light-dark(#D5CEAE,#46464F); --t1:light-dark(#EBC3D8,#5B4B62); --t2:light-dark(#BFE0E6,#415262); --t3:light-dark(#CDC2E5,#4A4667); --senape:light-dark(#8E7A8C,#EBC3D8); --acqua:light-dark(#72828C,#BFE0E6); --terracotta:light-dark(#827D98,#C6BAE3); --pulsante:light-dark(#4A4D5C,#F6EDC4); --pulsante-testo:light-dark(#FBF8E7,#1E1F28); --occhiello:light-dark(#4A4D5C,#F6EDC4); --s1:#EBC3D8; --s2:#C6BAE3; --s3:#BFE0E6;
   }
-  :root:root:root[data-colori="glicine"],.tondi[data-colori="glicine"]{
-    --fondo:light-dark(#EEE9F6,#1B1828); --foglio:light-dark(#FDFCFF,#252136); --testo:light-dark(#2A2344,#F0EDF8); --tenue:light-dark(#584F75,#B4ADCB); --linea:light-dark(#D6CDE7,#3F3858); --t1:light-dark(#E0D5F3,#382F55); --t2:light-dark(#F7DAE6,#472E43); --t3:light-dark(#D4E2F5,#293955); --senape:light-dark(#7E63B8,#B39DE6); --acqua:light-dark(#C4608D,#EA9CBE); --terracotta:light-dark(#3F6FB0,#8FB4EA); --pulsante:light-dark(#54408C,#BBA6EC); --pulsante-testo:light-dark(#FDFCFF,#1B1828); --occhiello:light-dark(#5C4498,#BBA6EC);
+  :root:root:root[data-colori="polaroid"],.tondi[data-colori="polaroid"]{
+    --fondo:light-dark(#FBEBD3,#291F1D); --foglio:light-dark(#FEFBF5,#352B29); --testo:light-dark(#38272A,#FCF2ED); --tenue:light-dark(#5D4C4B,#CBC1BD); --linea:light-dark(#DCCCB8,#4B413E); --t1:light-dark(#F2BFA6,#694538); --t2:light-dark(#C4DFE3,#4E4D4D); --t3:light-dark(#E5BEB0,#6D4538); --senape:light-dark(#9D796D,#F2BFA6); --acqua:light-dark(#7B7F82,#C4DFE3); --terracotta:light-dark(#A07569,#D9A08E); --pulsante:light-dark(#565572,#F2BFA6); --pulsante-testo:light-dark(#FDF7ED,#231A19); --occhiello:light-dark(#524F6A,#F2BFA6); --s1:#F2BFA6; --s2:#D9A08E; --s3:#C4DFE3;
   }
-  :root:root:root[data-colori="mare"],.tondi[data-colori="mare"]{
-    --fondo:light-dark(#E3EFF3,#0E1E27); --foglio:light-dark(#FAFEFF,#162B36); --testo:light-dark(#12303D,#E8F3F6); --tenue:light-dark(#425F6C,#9FB9C4); --linea:light-dark(#C3DAE1,#2B4756); --t1:light-dark(#CAE4EB,#1F3E4C); --t2:light-dark(#FCE3CD,#413326); --t3:light-dark(#D4E8D7,#204037); --senape:light-dark(#2C8199,#79C3D6); --acqua:light-dark(#C76425,#F3A878); --terracotta:light-dark(#3F8566,#8BCBAD); --pulsante:light-dark(#0F566B,#8CD0E1); --pulsante-testo:light-dark(#FAFEFF,#0E1E27); --occhiello:light-dark(#125C73,#8CD0E1);
+  :root:root:root[data-colori="memphis"],.tondi[data-colori="memphis"]{
+    --fondo:light-dark(#F7F2E8,#1B2136); --foglio:light-dark(#FDFCFA,#282D41); --testo:light-dark(#242B45,#FBF7E8); --tenue:light-dark(#4C5164,#CAC9C2); --linea:light-dark(#D5D2CE,#3F4352); --t1:light-dark(#EBD58A,#405662); --t2:light-dark(#A7D1CB,#634664); --t3:light-dark(#EBBEC5,#55534B); --senape:light-dark(#8C8368,#8CC3BC); --acqua:light-dark(#63888E,#E3A3AE); --terracotta:light-dark(#9E7888,#EBD58A); --pulsante:light-dark(#45538A,#EBD58A); --pulsante-testo:light-dark(#FCFAF6,#171C2E); --occhiello:light-dark(#45538A,#EBD58A); --s1:#EBD58A; --s2:#E3A3AE; --s3:#8CC3BC;
+  }
+  :root:root:root[data-colori="walkman"],.tondi[data-colori="walkman"]{
+    --fondo:light-dark(#E9E8F2,#20233A); --foglio:light-dark(#FAFAFC,#2C2F45); --testo:light-dark(#20233A,#E5E3EE); --tenue:light-dark(#484B60,#B7B7C5); --linea:light-dark(#C9C8D5,#404257); --t1:light-dark(#C1BCD5,#3A3A5E); --t2:light-dark(#99C6CE,#334864); --t3:light-dark(#DEB5C8,#523B63); --senape:light-dark(#7D74A8,#948CB7); --acqua:light-dark(#62808E,#8FC1C9); --terracotta:light-dark(#98738B,#D49BB5); --pulsante:light-dark(#3A3A5E,#8FC1C9); --pulsante-testo:light-dark(#F6F6FA,#1B1E31); --occhiello:light-dark(#3A3A5E,#8FC1C9); --s1:#7D74A8; --s2:#D49BB5; --s3:#8FC1C9;
   }
 }
 
 /* evidenziazioni nel testo: qui i browser non leggono sempre le variabili */
-.foglio::highlight(segnala){background-color:rgba(201,167,92,.32)}
-.foglio::highlight(scelta){background-color:rgb(201,167,92);color:#16181F}
-:root[data-colori="salvia"] .foglio::highlight(segnala){background-color:rgba(143,196,156,.32)}
-:root[data-colori="salvia"] .foglio::highlight(scelta){background-color:rgb(143,196,156);color:#16181F}
-:root[data-colori="pesca"] .foglio::highlight(segnala){background-color:rgba(240,155,120,.32)}
-:root[data-colori="pesca"] .foglio::highlight(scelta){background-color:rgb(240,155,120);color:#16181F}
-:root[data-colori="glicine"] .foglio::highlight(segnala){background-color:rgba(179,157,230,.32)}
-:root[data-colori="glicine"] .foglio::highlight(scelta){background-color:rgb(179,157,230);color:#16181F}
-:root[data-colori="mare"] .foglio::highlight(segnala){background-color:rgba(121,195,214,.32)}
-:root[data-colori="mare"] .foglio::highlight(scelta){background-color:rgb(121,195,214);color:#16181F}
+.foglio::highlight(segnala){background-color:rgba(221,191,196,.5)}
+.foglio::highlight(scelta){background-color:rgb(221,191,196);color:#16181F}
+:root[data-colori="miami"] .foglio::highlight(segnala){background-color:rgba(243,198,172,.5)}
+:root[data-colori="miami"] .foglio::highlight(scelta){background-color:rgb(243,198,172);color:#16181F}
+:root[data-colori="videocassetta"] .foglio::highlight(segnala){background-color:rgba(235,195,216,.5)}
+:root[data-colori="videocassetta"] .foglio::highlight(scelta){background-color:rgb(235,195,216);color:#16181F}
+:root[data-colori="polaroid"] .foglio::highlight(segnala){background-color:rgba(242,191,166,.5)}
+:root[data-colori="polaroid"] .foglio::highlight(scelta){background-color:rgb(242,191,166);color:#16181F}
+:root[data-colori="memphis"] .foglio::highlight(segnala){background-color:rgba(235,213,138,.5)}
+:root[data-colori="memphis"] .foglio::highlight(scelta){background-color:rgb(235,213,138);color:#16181F}
+:root[data-colori="walkman"] .foglio::highlight(segnala){background-color:rgba(212,155,181,.5)}
+:root[data-colori="walkman"] .foglio::highlight(scelta){background-color:rgb(212,155,181);color:#16181F}
