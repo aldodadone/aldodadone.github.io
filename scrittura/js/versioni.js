@@ -43,12 +43,7 @@
 
   /* ---------- finestra ---------- */
   var finestra = $('finestra-versioni'), scelta = null;
-  function giorno(ms) {
-    var d = new Date(ms), oggi = new Date(), ieri = new Date(Date.now() - 86400000);
-    var g = d.toDateString() === oggi.toDateString() ? 'Oggi' : d.toDateString() === ieri.toDateString() ? 'Ieri'
-      : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: d.getFullYear() === oggi.getFullYear() ? undefined : 'numeric' });
-    return g + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-  }
+  var giorno = window.ScritturaComune.giorno;
   function scarto(v) {
     var n = v.parole - quante(P.contenuto().html);
     return P.plurale(v.parole, 'parola', 'parole') + (n ? ' · ' + P.plurale(Math.abs(n), 'parola', 'parole') + (n > 0 ? ' in più' : ' in meno') + ' di adesso' : '');

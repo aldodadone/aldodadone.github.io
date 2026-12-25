@@ -8,8 +8,8 @@
    I testi di chi scrive non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'scrittura-1';
-const PAGINE = ['foglio.html', 'index.html'];
+const VERSIONE = 'scrittura-2';
+const PAGINE = ['index.html', 'foglio.html', 'guida.html'];
 const ATTESA = 4000;
 
 const assoluto = (u, base) => new URL(u, base).href;

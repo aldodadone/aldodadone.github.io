@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612267">
-<link rel="stylesheet" href="scrittura.css?v=202612267">
-<link rel="stylesheet" href="animazioni.css?v=202612267">
+<link rel="stylesheet" href="colori.css?v=202612268">
+<link rel="stylesheet" href="scrittura.css?v=202612268">
+<link rel="stylesheet" href="animazioni.css?v=202612268">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
@@ -34,7 +34,7 @@
 <main id="contenuto">
   <h1 class="solo-lettori" data-dello-spazio="nome">Semargine</h1>
   <div class="barra"><div class="wrap">
-    <a class="pillola torna" href="index.html" aria-label="Semargine, pagina di benvenuto" title="Pagina di benvenuto"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg><span class="sigla" data-dello-spazio="breve"></span></a>
+    <a class="pillola torna" href="index.html" aria-label="I tuoi progetti" title="I tuoi progetti"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg><span class="sigla" data-dello-spazio="breve"></span></a>
     <button type="button" class="pillola" id="apri-testi" title="I miei testi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M3 8.2A3.2 3.2 0 0 1 6.2 5h2.5c.9 0 1.7.4 2.2 1.1l.6.8c.5.7 1.3 1.1 2.2 1.1h4.1A3.2 3.2 0 0 1 21 11.2v5.6a3.2 3.2 0 0 1-3.2 3.2H6.2A3.2 3.2 0 0 1 3 16.8z"/><path d="M7.5 12.3h9M7.5 16h5"/></svg><span class="nome" data-dello-spazio="testi"></span></button>
     <button type="button" class="pillola" id="nuovo" title="Nuovo testo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="nome" data-dello-spazio="nuovo"></span></button>
     <details class="tendina" id="scarica">
@@ -287,6 +287,7 @@
   <ul id="elenco-testi"></ul>
   <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto portane una copia altrove.</p>
   <div class="finestra-azioni">
+    <a class="pillola tutti-progetti" href="index.html">Tutti i progetti</a>
     <button type="button" class="pillola" id="apri-dispositivo">Porta su un altro dispositivo</button>
     <label class="pillola apri-file">Apri un file<input type="file" data-apri-file id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
   </div>
@@ -357,24 +358,25 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612267" defer></script>
-<script src="js/inclusivo.js?v=202612267" defer></script>
-<script src="js/documento.js?v=202612267" defer></script>
-<script src="js/spazi.js?v=202612267" defer></script>
-<script src="js/archivio.js?v=202612267" defer></script>
-<script src="js/suoni.js?v=202612267" defer></script>
-<script src="js/fonti.js?v=202612267" defer></script>
-<script src="js/ricerca.js?v=202612267" defer></script>
-<script src="js/leggibilita.js?v=202612267" defer></script>
-<script src="js/app.js?v=202612267" defer></script>
-<script src="js/struttura.js?v=202612267" defer></script>
-<script src="js/confronto.js?v=202612267" defer></script>
-<script src="js/deposito.js?v=202612267" defer></script>
-<script src="js/versioni.js?v=202612267" defer></script>
-<script src="js/studio.js?v=202612267" defer></script>
-<script src="js/storie.js?v=202612267" defer></script>
-<script src="js/trasferisci.js?v=202612267" defer></script>
-<script src="js/comandi.js?v=202612267" defer></script>
-<script src="js/installa.js?v=202612267" defer></script>
+<script src="js/comune.js?v=202612268" defer></script>
+<script src="js/regole.js?v=202612268" defer></script>
+<script src="js/inclusivo.js?v=202612268" defer></script>
+<script src="js/documento.js?v=202612268" defer></script>
+<script src="js/spazi.js?v=202612268" defer></script>
+<script src="js/archivio.js?v=202612268" defer></script>
+<script src="js/suoni.js?v=202612268" defer></script>
+<script src="js/fonti.js?v=202612268" defer></script>
+<script src="js/ricerca.js?v=202612268" defer></script>
+<script src="js/leggibilita.js?v=202612268" defer></script>
+<script src="js/app.js?v=202612268" defer></script>
+<script src="js/struttura.js?v=202612268" defer></script>
+<script src="js/confronto.js?v=202612268" defer></script>
+<script src="js/deposito.js?v=202612268" defer></script>
+<script src="js/versioni.js?v=202612268" defer></script>
+<script src="js/studio.js?v=202612268" defer></script>
+<script src="js/storie.js?v=202612268" defer></script>
+<script src="js/trasferisci.js?v=202612268" defer></script>
+<script src="js/comandi.js?v=202612268" defer></script>
+<script src="js/installa.js?v=202612268" defer></script>
 </body>
 </html>

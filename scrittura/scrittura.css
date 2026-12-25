@@ -318,6 +318,7 @@ body{transition:background-color .35s ease,color .35s ease}
 .finestra-azioni{display:flex;flex-wrap:wrap;gap:8px}
 .porta-arrivo{margin-top:26px;padding:20px 22px 22px;border-radius:24px;background:var(--t2)}.porta-arrivo h3{margin:0 0 6px;font-size:22px}.finestra .porta-arrivo p{color:inherit;margin-bottom:14px}.porta-arrivo .pillola{background:var(--foglio)}
 #finestra-dispositivo .btn{flex:1 1 200px;justify-content:center}#finestra-dispositivo .btn:disabled{opacity:.45;cursor:default}
+.tutti-progetti{text-decoration:none}
 .apri-file{position:relative}
 .apri-file input{position:absolute;opacity:0;width:1px;height:1px}
 .apri-file:focus-within{outline:3px solid var(--acqua);outline-offset:3px}

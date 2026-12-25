@@ -32,6 +32,14 @@
     & .traguardo i,& .scala i{transition:width .9s var(--curva),left .9s var(--curva)}
     & #stato::before{transition:background-color .6s ease}
 
+    /* la home: le copertine arrivano una dopo l'altra e si sollevano appena */
+    & .scaffale li{animation:m-arriva .7s var(--curva) calc(min(var(--i,0),10)*55ms) backwards}
+    & .tomo{transition:translate .5s var(--curva),scale .5s var(--curva),background-color .45s ease}
+    & .tomo .copertina :is(circle,.onda){transition:transform .9s var(--curva)}
+    & .altro,& .nuovo-scelte a{transition:background-color .45s ease,scale .45s var(--curva)}
+    & :is(.tomo,.altro,.nuovo-scelte a):active{scale:.97}
+    @media (hover:hover){& .tomo:hover{translate:0 -6px}& .tomo:hover .k1{transform:translate(-8px,6px)}& .tomo:hover .k2{transform:translate(8px,-6px)}& .tomo:hover .onda{transform:translateY(5px)}}
+
     /* finestre */
     & .finestra{opacity:0;transform:translateY(28px) scale(.98);animation:none;pointer-events:none;transition:opacity .42s ease,transform .55s var(--curva),overlay .55s allow-discrete,display .55s allow-discrete}
     & .finestra::backdrop{opacity:0;transition:opacity .55s ease,overlay .55s allow-discrete,display .55s allow-discrete}

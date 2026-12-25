@@ -9,7 +9,7 @@
   var SPAZI = window.ScritturaSpazi, spazio = SPAZI[A.spazio];
   function altro() { return A.spazio === 'creativa' ? 'accademica' : 'creativa'; }
 
-  var foglio = $('foglio'), titolo = $('titolo'), stato = $('stato'), conta = $('conta'), avviso = $('avviso');
+  var foglio = $('foglio'), titolo = $('titolo'), stato = $('stato'), conta = $('conta');
   var lista = $('segnalazioni'), esito = $('esito'), interruttore = $('controllo');
   var elencoTesti = $('elenco-testi'), finestra = $('finestra-testi');
 
@@ -21,29 +21,7 @@
   var opzioni = A.leggi().opzioni;
   var evidenzia = typeof Highlight !== 'undefined' && window.CSS && CSS.highlights;
 
-  function crea(tag, classe, scritta) {
-    var e = document.createElement(tag);
-    if (classe) e.className = classe;
-    if (scritta != null) e.textContent = scritta;
-    return e;
-  }
-  function plurale(n, uno, tanti) { return n.toLocaleString('it-IT') + ' ' + (n === 1 ? uno : tanti); }
-
-  /* ---------- avvisi ---------- */
-  var spegni;
-  function avvisa(frase, azione, fn) {
-    clearTimeout(spegni);
-    avviso.textContent = '';
-    avviso.appendChild(crea('span', '', frase));
-    if (azione) {
-      var b = crea('button', '', azione);
-      b.type = 'button';
-      b.addEventListener('click', function () { avviso.hidden = true; fn(); });
-      avviso.appendChild(b);
-    }
-    avviso.hidden = false;
-    spegni = setTimeout(function () { avviso.hidden = true; }, azione ? 10000 : 5000);
-  }
+  var K = window.ScritturaComune, crea = K.crea, plurale = K.plurale, avvisa = K.avvisa, scarica = K.scarica;
 
   /* ---------- salvataggio ---------- */
   var attesa;
@@ -459,18 +437,7 @@
   $('nuovo-finestra').addEventListener('click', nuovo);
 
   /* ---------- scaricare e riprendere ---------- */
-  function scarica(parti, tipo, nome) {
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(parti, { type: tipo }));
-    a.download = nome;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 20000);
-  }
-  function nomeFile(est) {
-    return ((titolo.value.trim() || 'Senza titolo').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').replace(/^\.+/, '').trim().slice(0, 80) || 'Testo') + est;
-  }
+  function nomeFile(est) { return K.nomeFile(titolo.value, est); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-scarica]');
     if (!b) return;
@@ -771,5 +738,11 @@
   }
   function segnaSpazio() { scelte.forEach(function (r) { r.checked = r.value === A.spazio; }); }
   scelte.forEach(function (r) { r.addEventListener('change', function () { cambiaSpazio(r.value); }); });
-  window.ScritturaFoglio.entra = function () { entra(A.spazio); };
+  /* dalla home si arriva con ?testo=… o con ?nuovo=1 */
+  window.ScritturaFoglio.entra = function () {
+    var chiesto = new URLSearchParams(location.search), v = A.voce(chiesto.get('testo'));
+    if (v && v.spazio === A.spazio) A.apri(v.id);
+    entra(A.spazio);
+    if (chiesto.get('nuovo')) { apri(null); if (!stretto.matches) titolo.focus(); }
+  };
 })();

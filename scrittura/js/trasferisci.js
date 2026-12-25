@@ -111,8 +111,8 @@
   }
   window.ScritturaTrasferisci = { pacchetto: pacchetto, interpreta: interpreta, accogli: accogli, racconta: racconta };
 
-  /* ---------- finestra sul foglio ---------- */
-  var P = window.ScritturaFoglio;
+  /* ---------- finestra, sul foglio e nella home ---------- */
+  var P = window.ScritturaFoglio || window.ScritturaCasa;
   if (!P) return;
   function $(id) { return document.getElementById(id); }
   var finestra = $('finestra-dispositivo'), condividi = $('porta-condividi'), scarica = $('porta-scarica');
@@ -139,11 +139,12 @@
 
   function mostra() {
     P.salva();
-    var ce = !!A.voce(P.testoId());
-    document.querySelector('input[name="porta"][value="uno"]').disabled = !ce;
+    var ce = !!A.voce(P.testoId()), uno = document.querySelector('input[name="porta"][value="uno"]');
+    uno.disabled = !ce;
+    uno.closest('fieldset').hidden = !ce;
     document.querySelector('input[name="porta"][value="' + (ce ? 'uno' : 'tutto') + '"]').checked = true;
     descrivi();
-    if ($('finestra-testi').open) $('finestra-testi').close();
+    chiudi();
     finestra.showModal();
     finestra.scrollTop = 0;
   }
@@ -163,7 +164,7 @@
     });
   });
 
-  function chiudi() { [finestra, $('finestra-testi')].forEach(function (f) { if (f.open) f.close(); }); }
+  function chiudi() { [finestra, $('finestra-testi')].forEach(function (f) { if (f && f.open) f.close(); }); }
   [].forEach.call(document.querySelectorAll('[data-apri-file]'), function (campo) {
     campo.addEventListener('change', function () {
       var f = campo.files[0];
@@ -171,6 +172,7 @@
       if (!f || !P.salva()) return;
       f.text().then(function (t) { return interpreta(t, f.name); }).then(function (dati) {
         return accogli(dati).then(function (esiti) {
+          if (P.arrivati) { chiudi(); P.arrivati(esiti); P.avvisa(racconta(esiti, P.plurale)); return; }
           /* si continua dal più recente dei testi arrivati in questo spazio */
           var qui = esiti.filter(function (e) { return e.spazio === A.spazio; }).sort(function (a, b) { return b.modificato - a.modificato; });
           chiudi();

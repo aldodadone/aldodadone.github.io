@@ -19,7 +19,7 @@ La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `i
 
 ## Semargine
 
-La cartella `scrittura/` contiene Semargine, un'applicazione per scrivere online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/): la pagina di benvenuto (`index.html`) e il foglio (`foglio.html`). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
+La cartella `scrittura/` contiene Semargine, un'applicazione per scrivere online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/): la home con lo scaffale dei progetti (`index.html`, `scrittura/js/casa.js`), il foglio (`foglio.html`) e la guida (`guida.html`). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
 Gli spazi sono due, separati, e si cambiano dalle Impostazioni del foglio (o con `foglio.html?spazio=creativa` e `foglio.html?spazio=accademica`). La pagina è la stessa; quello che ha `data-solo` si vede in uno spazio soltanto, e i nomi e i testi di ognuno stanno in `scrittura/js/spazi.js`. Il linguaggio inclusivo c'è in tutti e due.
 È installabile (`scrittura/manifest.webmanifest`, icone in `scrittura/icone/`) e funziona senza rete grazie a `scrittura/sw.js`. Quando si cambia un file di stile o uno script basta aggiornare il suo `?v=` nelle pagine.
 Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file. I temi di colore sono in `scrittura/colori.css`.
