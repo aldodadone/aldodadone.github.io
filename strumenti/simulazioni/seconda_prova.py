@@ -308,17 +308,17 @@ FISICA = [
 ]
 
 
-def costruisci(materia, domande):
+def costruisci(materia, domande, numero=2):
     base = json.loads((DATI / f'{materia}.json').read_text(encoding='utf-8'))
     attese = [(d['unita'], d['tipo']) for d in base['domande']]
     assert sorted(attese) == sorted((d['unita'], d['tipo']) for d in domande), f'{materia}: unità non bilanciate'
-    rng = random.Random(f'{materia}-2')
+    rng = random.Random(f'{materia}-{numero}')
     # le posizioni della risposta giusta girano tutte lo stesso numero di volte
     posti = [k % 5 for k in range(21)]
     rng.shuffle(posti)
     fuori = []
     for k, d in enumerate(domande, 1):
-        nuovo = {'id': f"{base['sigla'].lower()}2-{k:02d}", 'unita': d['unita'], 'tipo': d['tipo'], 'domanda': d['domanda']}
+        nuovo = {'id': f"{base['sigla'].lower()}{numero}-{k:02d}", 'unita': d['unita'], 'tipo': d['tipo'], 'domanda': d['domanda']}
         if d['tipo'] == 'scelta':
             assert len(d['sbagliate']) == 4 and len({d['giusta'], *d['sbagliate']}) == 5
             opzioni = list(d['sbagliate'])
@@ -330,8 +330,8 @@ def costruisci(materia, domande):
             nuovo.update({c: d[c] for c in ('risposte', 'valore', 'tolleranza') if c in d})
         nuovo['spiegazione'] = d['spiegazione']
         fuori.append(nuovo)
-    prova = {**base, 'id': f'{materia}-2', 'prova': 2, 'domande': fuori}
-    (DATI / f'{materia}-2.json').write_text(json.dumps(prova, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    prova = {**base, 'id': f'{materia}-{numero}', 'prova': numero, 'domande': fuori}
+    (DATI / f'{materia}-{numero}.json').write_text(json.dumps(prova, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return prova
 
 
