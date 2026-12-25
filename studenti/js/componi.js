@@ -1,6 +1,6 @@
 // Scelta rapida: che cosa fare, di quale materia e su quale argomento, con tre
 // tendine e un pulsante. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612251200';
+import { esc } from './comune.js?v=202612251215';
 
 const CHIAVE = 'aldodadone.scelta.v1';
 const QUANTE = [
