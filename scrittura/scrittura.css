@@ -60,12 +60,13 @@ body{transition:background-color .35s ease,color .35s ease}
 .suoni button:nth-child(3n+2){background:var(--t2)}.suoni button:nth-child(3n){background:var(--t3)}
 .suoni svg{width:26px;height:26px}
 .suoni button:hover{box-shadow:0 0 0 2px var(--testo)}
-.suoni button[aria-pressed="true"],.radio[aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
 .suoni button:focus-visible,.radio:focus-visible{border-radius:22px}
 .tendina-suoni .radio{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:22px;background:var(--t1);color:inherit;font:inherit;text-align:left;padding:12px 16px;cursor:pointer}
+.suoni button[aria-pressed="true"],.tendina-suoni .radio[aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
 .radio:hover{box-shadow:0 0 0 2px var(--testo)}
 .radio::before{content:"";flex:none;width:0;height:0;margin-left:4px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:currentColor}
-.radio[aria-pressed="true"]::before{width:14px;height:14px;margin:0;border:0;border-radius:3px;background:currentColor}
+.radio+.radio{margin-top:8px}
+.radio[aria-pressed="true"]::before{width:14px;height:14px;margin:0 2px;border:0;border-radius:3px;background:currentColor}
 .radio b,.radio small{display:block;line-height:1.35}.radio b{font-size:16px}.radio small{font-size:14px}
 .radio-tua{margin:12px 4px 0}
 .radio-tua label{display:block;font-size:15px;line-height:1.4;color:var(--tenue);margin-bottom:6px}

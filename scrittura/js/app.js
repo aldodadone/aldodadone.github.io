@@ -623,7 +623,7 @@
   }
   S.suCambioRadio(function (stato) {
     if (stato === 'spenta' || stato === 'errore') radioScelta = null;
-    statoRadio.textContent = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'La radio non risponde. Riprova più tardi, o scegli un suono d’ambiente.' }[stato];
+    statoRadio.textContent = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'Questa radio non risponde. Prova l’altra, o scegli un suono d’ambiente.' }[stato];
     segnaRadio();
   });
   bottoniRadio.forEach(function (b) { b.addEventListener('click', function () { ascolta(b.dataset.radio); }); });
