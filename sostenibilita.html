@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sostenibilità · Aldo Dadone</title>
+<meta name="description" content="Come è fatto questo sito: le scelte per renderlo leggero e accessibile, quanto pesano le pagine e quali limiti restano.">
+<link rel="alternate" hreflang="it" href="https://aldodadone.github.io/sostenibilita.html">
+<link rel="alternate" hreflang="en" href="https://aldodadone.github.io/en/sostenibilita.html">
+<link rel="alternate" hreflang="x-default" href="https://aldodadone.github.io/sostenibilita.html">
+<meta property="og:title" content="Sostenibilità · Aldo Dadone">
+<meta property="og:description" content="Come è fatto questo sito: le scelte per renderlo leggero e accessibile, quanto pesano le pagine e quali limiti restano.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://aldodadone.github.io/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=202612260130">
+<link rel="canonical" href="https://aldodadone.github.io/sostenibilita.html">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <button class="tema" type="button" aria-label="Tema scuro" aria-pressed="false" title="Passa al tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button>
+    <div class="lingua" aria-label="Lingua"><span aria-current="true">IT</span><a href="en/sostenibilita.html" lang="en" hreflang="en">EN</a></div>
+    <details class="menu">
+      <summary>Menù</summary>
+      <nav class="menu-pannello" aria-label="Menù del sito">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/chi-sono.html">Chi sono</a></li>
+          <li>
+            <p class="menu-titolo">Cosa faccio</p>
+            <ul class="menu-due">
+              <li><a href="/formazione.html">Formazione</a></li>
+              <li><a href="/scuole.html">Per le scuole</a></li>
+              <li><a href="/consulenza.html">Consulenza</a></li>
+              <li><a href="/progetti.html">Progetti</a></li>
+              <li><a href="/grafica.html">Grafica</a></li>
+              <li>
+                <p class="menu-titolo menu-titolo-2">I miei lavori</p>
+                <ul class="menu-tre">
+                  <li><a href="/officine/index.html">Officine Asva</a></li>
+                  <li><a href="/studenti/index.html">Esercitatore</a></li>
+                  <li><a href="/asvanorsk/">Asvanorsk</a></li>
+                  <li><a href="/italiano/">Piano piano</a></li>
+                  <li><a href="/beamboard/">Beamboard</a></li>
+                  <li><a href="/scrittura/">Semargine</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="/contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="contenuto">
+  <section class="wrap testa-pagina testa-larga">
+    <p class="occhiello">Sostenibilità</p>
+    <h1>Come è fatto questo sito</h1>
+    <p class="lead">Nei corsi insegno a raccontare la sostenibilità senza abbellirla. Qui provo a fare lo stesso con il mio sito: le scelte, i numeri e i limiti.</p>
+  </section>
+
+  <section class="wrap blocco" aria-labelledby="t-scelte">
+    <h2 id="t-scelte">Le scelte</h2>
+    <p class="intro">Il riferimento sono le <a href="https://www.w3.org/TR/web-sustainability-guidelines/" hreflang="en">Web Sustainability Guidelines</a> del W3C. Le uso come guida: il sito non ha una certificazione.</p>
+    <div class="corsi corsi-due">
+      <article class="corso"><h3>Poco da scaricare</h3><p>Un solo file per il carattere dei testi, immagini che si caricano man mano che scorri, nessuna libreria nelle pagine principali. Audio e motori pesanti partono solo quando li chiedi.</p></article>
+      <article class="corso"><h3>Poco movimento</h3><p>Le animazioni durano poco e si spengono se il tuo dispositivo chiede meno movimento.</p></article>
+      <article class="corso"><h3>Per chiunque</h3><p>Tema chiaro e scuro, uso da tastiera, testi pensati per i lettori di schermo.</p></article>
+      <article class="corso"><h3>Pochi dati</h3><p>Niente cookie, niente statistiche sulle visite. Le preferenze e i progressi restano nel tuo browser. GitHub, che ospita il sito, registra gli indirizzi IP per motivi di sicurezza.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap blocco" aria-labelledby="t-numeri">
+    <h2 id="t-numeri">I numeri</h2>
+    <p class="intro">Quanto si scarica alla prima visita, dal telefono, scorrendo tutta la pagina. Misure di dicembre 2026.</p>
+    <ul class="numeri">
+      <li><b>139 KB</b><span>la pagina iniziale</span></li>
+      <li><b>104 KB</b><span>la pagina dei corsi</span></li>
+      <li><b>821 KB</b><span>la pagina di grafica, la più ricca di immagini</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap blocco" aria-labelledby="t-limiti">
+    <h2 id="t-limiti">I limiti</h2>
+    <div class="corsi corsi-due">
+      <article class="corso"><h3>BeamBoard</h3><p>Per comporre le slide serve un motore di 24 MB. Si scarica una volta sola, e solo se avvii l’anteprima.</p></article>
+      <article class="corso"><h3>Energia dei server</h3><p>Il sito è su GitHub Pages. Non ho dati verificati sull’energia che consuma, quindi non lo definisco «verde» né «a impatto zero».</p></article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+    <span><a href="/sostenibilita.html">Sostenibilità</a></span>
+    <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
+  </div>
+</footer>
+<script src="js/menu.js?v=202612101716" defer></script>
+<script src="js/tema.js?v=202612101716" defer></script>
+</body>
+</html>

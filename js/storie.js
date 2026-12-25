@@ -9,6 +9,9 @@
   giro.className = 'storie-giro';
   box.parentNode.insertBefore(giro, box);
   giro.appendChild(box);
+  box.tabIndex = 0;
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-labelledby', 't-storie');
   function freccia(dir, etichetta, d) {
     var b = document.createElement('button');
     b.type = 'button';
