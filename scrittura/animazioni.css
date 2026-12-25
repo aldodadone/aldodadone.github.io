@@ -8,13 +8,49 @@
 
 @keyframes m-arriva{from{opacity:0;transform:translateY(16px)}}
 @keyframes m-passo{from{opacity:0;transform:translateX(26px)}}
-@keyframes m-barra{from{width:var(--da,0)}}
 @keyframes m-svanisce{to{opacity:0}}
+@keyframes m-appare{from{opacity:0}}
+@keyframes m-via{to{opacity:0;transform:translateX(-40px)}}
+@keyframes m-via-indietro{to{opacity:0;transform:translateX(40px)}}
+@keyframes m-passo-indietro{from{opacity:0;transform:translateX(-40px)}}
+@keyframes m-lato{from{opacity:0;transform:translateX(calc(var(--verso,1)*30px))}}
 
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:m-svanisce .45s ease both}
   ::view-transition-new(root){animation:m-arriva .7s cubic-bezier(.25,.75,.25,1) both}
+
+  /* i passaggi (js/passaggi.js): quello che si tocca diventa quello che si apre.
+     Lo sfondo sfuma da fermo, si muove solo il filo da seguire. */
+  ::view-transition{pointer-events:none} /* chi va veloce non aspetta la fine del movimento */
+  [data-passaggio]::view-transition-old(root){animation:m-svanisce .5s ease both}
+  [data-passaggio]::view-transition-new(root){animation:m-appare .5s ease both}
+  [data-passaggio] .finestra,[data-passaggio] .finestra::backdrop{transition:none!important}
+  [data-passaggio]::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  [data-passaggio="pagina"]::view-transition-group(*){animation-duration:.75s}
+  [data-passaggio="pagina"] .carta{max-height:100vh;overflow:clip}
+
+  /* quello che arriva sta sotto, pieno; quello che parte gli svanisce sopra: così niente diventa trasparente a metà */
+  ::view-transition-group(progetto),::view-transition-group(apre){overflow:clip;border-radius:28px;background:var(--foglio)}
+  ::view-transition-old(progetto),::view-transition-new(progetto),::view-transition-old(apre),::view-transition-new(apre){width:100%;height:auto;mix-blend-mode:normal}
+  ::view-transition-old(progetto),::view-transition-old(apre){z-index:1;animation:m-svanisce .34s ease both}
+  ::view-transition-new(progetto),::view-transition-new(apre){animation:none}
+  ::view-transition-old(titolo-progetto),::view-transition-new(titolo-progetto){width:auto;height:100%;object-fit:none;object-position:left top}
+  ::view-transition-old(titolo-progetto){animation:m-svanisce .2s ease both}
+  ::view-transition-new(titolo-progetto){animation:m-appare .3s ease .14s both}
+
+  /* dentro una finestra: la finestra resta, il contenuto scorre */
+  ::view-transition-group(finestra){overflow:clip;border-radius:32px;background:var(--foglio)}
+  ::view-transition-old(finestra),::view-transition-new(finestra){width:100%;height:100%;object-fit:none;object-position:top;mix-blend-mode:normal}
+  ::view-transition-old(finestra){z-index:1;animation:m-svanisce .34s ease both}
+  ::view-transition-new(finestra){animation:none}
+  ::view-transition-old(titolo-finestra),::view-transition-new(titolo-finestra){width:auto;height:100%;object-fit:none;object-position:left center}
+  ::view-transition-old(titolo-finestra){animation:m-svanisce .18s ease both}
+  ::view-transition-new(titolo-finestra){animation:m-appare .3s ease .14s both}
+  ::view-transition-old(domanda){animation:m-via .38s ease both}
+  ::view-transition-new(domanda){animation:m-passo .6s cubic-bezier(.25,.75,.25,1) .1s both}
+  [data-passaggio="indietro"]::view-transition-old(domanda){animation-name:m-via-indietro}
+  [data-passaggio="indietro"]::view-transition-new(domanda){animation-name:m-passo-indietro}
 
   :root:not([data-animazioni="no"]){
     --curva:cubic-bezier(.25,.75,.25,1);
@@ -31,6 +67,14 @@
     & .pagina::before{transition:opacity .6s ease,transform .6s var(--curva)}
     & .traguardo i,& .scala i{transition:width .9s var(--curva),left .9s var(--curva)}
     & #stato::before{transition:background-color .6s ease}
+
+    /* la home: le copertine arrivano una dopo l'altra e si sollevano appena */
+    & .scaffale:not(.fermo) li{animation:m-arriva .7s var(--curva) calc(min(var(--i,0),10)*55ms) backwards}
+    & .tomo{transition:translate .5s var(--curva),scale .5s var(--curva),background-color .45s ease}
+    & .tomo .copertina :is(circle,.onda){transition:transform .9s var(--curva)}
+    & .altro,& .nuovo-scelte a{transition:background-color .45s ease,scale .45s var(--curva)}
+    & :is(.tomo,.altro,.nuovo-scelte a):active{scale:.97}
+    @media (hover:hover){& .tomo:hover{translate:0 -6px}& .tomo:hover .k1{transform:translate(-8px,6px)}& .tomo:hover .k2{transform:translate(8px,-6px)}& .tomo:hover .onda{transform:translateY(5px)}}
 
     /* finestre */
     & .finestra{opacity:0;transform:translateY(28px) scale(.98);animation:none;pointer-events:none;transition:opacity .42s ease,transform .55s var(--curva),overlay .55s allow-discrete,display .55s allow-discrete}
@@ -63,7 +107,8 @@
       & .pannello-lingua.aperto+.velo{opacity:1}
       @starting-style{& .pannello-lingua.aperto+.velo{opacity:0}}
     }
-    & .strumento:not([hidden]){animation:m-arriva .55s var(--curva) both}
+    & .strumento:not([hidden]){animation:m-lato .55s var(--curva) both}
+    & .linguette::before{transition:transform .5s var(--curva),width .5s var(--curva)}
     & .segnalazione-corpo{animation:none;interpolate-size:allow-keywords}
     & :is(#segnalazioni .segnalazione-corpo,.segnalazione-corpo.sboccia){height:auto;overflow:hidden;transition:height .5s var(--curva),opacity .5s ease,padding .5s var(--curva),display .5s allow-discrete}
     & #segnalazioni .segnalazione-corpo[hidden]{height:0;opacity:0;padding-block:0}
@@ -71,11 +116,7 @@
 
     /* elenchi e domande arrivano uno dopo l'altro */
     & :is(#elenco-testi li,#versioni li,#cerca-risultati li){animation:m-arriva .55s var(--curva) calc(min(var(--i,0),8)*45ms) backwards}
-    & #scheda-campi>*{animation:m-passo .55s var(--curva) backwards}
-    & #scheda-campi>.guida-barra{animation:none}
-    & #scheda-campi>.guida-barra span{animation:m-barra .8s var(--curva)}
-    & #scheda-campi>:nth-child(3){animation-delay:.07s}& #scheda-campi>:nth-child(n+4){animation-delay:.13s}
-    & #versioni-una:not([hidden]),& #versione-testo>*{animation:m-arriva .55s var(--curva) backwards}
+    & #versione-testo>*{animation:m-arriva .55s var(--curva) backwards}
 
     /* avvisi */
     & .avviso{translate:0 0;transition:opacity .45s ease,translate .55s var(--curva),display .55s allow-discrete}

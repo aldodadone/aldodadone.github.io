@@ -1,0 +1,77 @@
+/* La home: lo scaffale dei progetti. Pulsanti e finestre arrivano da scrittura.css. */
+.casa{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.casa .pieno{fill:currentColor;fill-opacity:.2}
+.casa-testa,.casa-corpo,.casa-piede{box-sizing:border-box;width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(clamp(18px,4vw,44px),env(safe-area-inset-left,0px))}
+.casa-testa{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:calc(22px + env(safe-area-inset-top,0px)) 10px}
+.casa-logo{color:inherit;border-radius:12px}
+.casa-logo .logo{display:block;width:clamp(124px,17vw,210px);height:auto;overflow:visible}
+.casa-testa nav{display:flex;gap:8px}
+.casa a.pillola{text-decoration:none}
+.casa-testa .pillola{min-height:48px}
+.casa-testa .pillola svg{width:23px;height:23px}
+.casa-guida{padding-inline:14px 18px}
+.casa-icona{width:48px;padding:0;justify-content:center}
+.casa-corpo{flex:1;padding-bottom:56px}
+.casa-su{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 24px}
+.casa-su h1{margin:0;font-size:clamp(34px,4.4vw,56px)}
+.casa-su .scelta{margin:0;min-width:300px}
+#casa-vuota{max-width:36em;margin:0 0 26px;font-size:18px;line-height:1.6;color:var(--tenue)}
+
+.scaffale{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 22px}
+.scaffale li{min-width:0;margin:0;padding:0;container-type:inline-size}
+.tomo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;aspect-ratio:4/5;padding:8.5cqi 9cqi;overflow:hidden;border-radius:26px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tomo b{position:relative;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-family:var(--titoli);font-weight:600;font-size:clamp(16px,11.2cqi,23px);line-height:1.14;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+.tomo .genere{position:absolute;left:11cqi;top:7.5cqi;font-weight:700;font-size:14px;line-height:1.3}
+.tomo:focus-visible{outline:3px solid var(--acqua);outline-offset:4px}
+.libro{border-radius:12px 26px 26px 12px;background:var(--t1);box-shadow:inset 10px 0 0 color-mix(in srgb,var(--testo) 12%,transparent)}
+.libro.tinta-1{background:var(--t3)}.libro.tinta-2{background:var(--t2)}
+.quaderno{background:var(--foglio);padding:8.5cqi 5cqi 8.5cqi 26cqi}
+.quaderno .genere{left:auto;right:9cqi}
+.quaderno b{font-size:clamp(14px,9.4cqi,20px)}
+.copertina{position:absolute;inset:0;width:100%;height:100%}
+.copertina .k1{fill:var(--terracotta);opacity:.45}.copertina .k2{fill:var(--acqua);opacity:.75}.copertina .k3{fill:var(--senape)}
+.copertina path{fill:none;stroke-width:3;stroke-linecap:round}
+.copertina .onda{stroke:var(--testo);opacity:.75}.copertina .margine{stroke:var(--pulsante);stroke-width:4}.copertina .righe{stroke:var(--linea)}
+.nuovo.tomo{align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:inset 0 0 0 2.5px var(--testo)}
+.nuovo .piu{width:40px;height:40px}
+.sotto{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin:8px 0 0 2px}
+.sotto p{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--tenue)}
+.sotto p{white-space:nowrap}
+.altro{flex:none;margin-right:-6px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.altro svg{width:22px;height:22px}
+.altro:focus-visible{border-radius:50%}
+@media (hover:hover){.altro:hover{background:var(--t1)}.nuovo.tomo:hover{background:var(--t1)}}
+
+.casa-piede{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:18px calc(22px + env(safe-area-inset-bottom,0px));font-size:16px}
+.casa-piede a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.casa .avviso{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+
+.nuovo-scelte{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nuovo-scelte a{display:flex;flex-direction:column;padding:22px 20px;border-radius:26px;background:var(--t1);color:inherit;text-decoration:none}
+.nuovo-scelte a+a{background:var(--t2)}
+.nuovo-scelte svg{width:46px;height:46px;margin-bottom:12px}
+.nuovo-scelte b{font-family:var(--titoli);font-weight:600;font-size:22px;line-height:1.2;margin-bottom:6px}
+.nuovo-scelte span{font-size:16px;line-height:1.45}
+#t-progetto{overflow-wrap:anywhere}
+.progetto-azioni{display:grid;gap:8px}
+.progetto-azioni>*{justify-content:center;min-height:50px;box-sizing:border-box}
+.progetto-azioni .btn{display:flex;align-items:center}
+.finestra-impostazioni>p{margin:18px 0 0}
+
+@media (max-width:700px){
+  .casa-testa{padding-block:calc(16px + env(safe-area-inset-top,0px)) 6px}
+  .casa-testa nav{gap:6px}
+  .casa-testa .pillola{min-height:46px}.casa-icona{width:46px}
+  .casa-guida{padding-inline:11px 14px}
+  .casa-su{margin:18px 0}
+  .casa-su .scelta{width:100%;min-width:0}
+  .scaffale{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+}
+@media (max-width:379px){
+  .sotto{margin-left:0}.sotto p{font-size:14px;letter-spacing:-.01em}
+  .casa-guida{width:46px;padding:0;justify-content:center}
+  .casa-guida span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:440px){.nuovo-scelte{grid-template-columns:1fr}}
+/* tornando dal foglio la copertina riempie tutto lo spazio mentre si rimpicciolisce */
+html::view-transition-new(progetto){height:100%;object-fit:cover}
