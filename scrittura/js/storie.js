@@ -55,7 +55,8 @@
     });
     return n;
   }
-  function mostraSchede() {
+  /* appena: la scheda aperta è stata toccata adesso, quindi si apre con un movimento */
+  function mostraSchede(appena) {
     var ul = $('schede');
     ul.textContent = '';
     A.schede(P.testoId()).forEach(function (s) {
@@ -70,12 +71,12 @@
       b.append(testa, crea('b', '', s.nome));
       b.addEventListener('click', function () {
         aperta = si ? null : s.id;
-        mostraSchede();
+        mostraSchede(true);
         document.querySelector('[data-scheda="' + s.id + '"] button').focus({ preventScroll: true });
       });
       li.appendChild(b);
       if (si) {
-        var corpo = crea('div', 'segnalazione-corpo');
+        var corpo = crea('div', 'segnalazione-corpo' + (appena ? ' sboccia' : ''));
         tipo.campi.slice(1).forEach(function (c) {
           if (!s[c[0]]) return;
           var p = crea('p', 'scheda-riga');
@@ -148,7 +149,7 @@
   /* ---------- creazione guidata ---------- */
   function apriGuida(tipo) {
     bozza = { id: A.nuovoId(), tipo: tipo };
-    guida = { passo: 0, risposte: [] };
+    guida = { passo: 0, prima: 0, risposte: [] };
     mostraPasso();
     apri();
     $('scheda-campi').querySelector('input, textarea').focus();
@@ -163,6 +164,8 @@
     var barra = crea('div', 'guida-barra'), pieno = crea('span');
     barra.setAttribute('aria-hidden', 'true');
     pieno.style.width = (n + 1) / passi.length * 100 + '%';
+    pieno.style.setProperty('--da', guida.prima / passi.length * 100 + '%');
+    guida.prima = n + 1;
     barra.appendChild(pieno);
     var l = crea('label', 'campo guida-domanda'), i = crea(d.lungo ? 'textarea' : 'input');
     l.append(crea('span', 'guida-conto', 'Domanda ' + (n + 1) + ' di ' + passi.length), crea('span', 'guida-chiede', d.chiede));

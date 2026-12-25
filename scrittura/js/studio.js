@@ -97,7 +97,8 @@
     else if (b.bottom > a.bottom) s.scrollTop += b.bottom - a.bottom + 4;
   }
 
-  function mostraFonti() {
+  /* appena: la fonte aperta è stata toccata adesso, quindi si apre con un movimento */
+  function mostraFonti(appena) {
     var visti = citate(), ett = etichette(fonti), lettere = F.lettere(fonti), n = Object.keys(visti).length;
     $('fonti-esito').textContent = !fonti.length
       ? 'Cerca libri e articoli, o scrivi tu i dati: alle regole di APA penso io.'
@@ -108,10 +109,10 @@
     b.textContent = trovaBibliografia() ? 'Aggiorna la bibliografia' : 'Crea la bibliografia';
     var ul = $('fonti');
     ul.textContent = '';
-    F.ordina(fonti).forEach(function (f) { ul.appendChild(schedaFonte(f, ett[f.id], lettere[f.id], visti[f.id])); });
+    F.ordina(fonti).forEach(function (f) { ul.appendChild(schedaFonte(f, ett[f.id], lettere[f.id], visti[f.id], appena)); });
   }
 
-  function schedaFonte(f, e, lettera, citata) {
+  function schedaFonte(f, e, lettera, citata, appena) {
     var li = crea('li', 'segnalazione'), apri = crea('button', 'segnalazione-apri'), si = fonteAperta === f.id;
     li.dataset.fonte = f.id;
     li.classList.toggle('aperta', si);
@@ -124,7 +125,7 @@
     if (F.persone(f.autori).length) apri.lastChild.appendChild(document.createTextNode(' · ' + f.titolo));
     apri.addEventListener('click', function () {
       fonteAperta = si ? null : f.id;
-      mostraFonti();
+      mostraFonti(true);
       var qui = document.querySelector('[data-fonte="' + f.id + '"]');
       qui.firstChild.focus({ preventScroll: true });
       porta(qui);
@@ -132,7 +133,7 @@
     li.appendChild(apri);
     if (!si) return li;
 
-    var corpo = crea('div', 'segnalazione-corpo');
+    var corpo = crea('div', 'segnalazione-corpo' + (appena ? ' sboccia' : ''));
     var pagine = crea('input');
     pagine.autocomplete = 'off';
     pagine.placeholder = '15-32';
@@ -386,9 +387,10 @@
   function mostraTrovate(l) {
     var ul = $('cerca-risultati');
     ul.textContent = '';
-    l.forEach(function (f) {
+    l.forEach(function (f, i) {
       var li = crea('li', 'segnalazione'), b = crea('button', 'segnalazione-apri'), testa = crea('span', 'segnalazione-tema', F.TIPI[f.tipo].nome);
       b.type = 'button';
+      li.style.setProperty('--i', i);
       if (giaMia(f)) testa.appendChild(crea('span', 'citata', 'Già tra le tue'));
       var chi = F.persone(f.autori).map(function (p) { return (p.nome + ' ' + p.cognome).trim(); });
       if (chi.length > 3) chi = chi.slice(0, 2).concat('altre persone');
