@@ -1,7 +1,7 @@
 // Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
 // sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
-import { esc } from '../../js/comune.js?v=202612252230';
-import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612252230';
+import { esc } from '../../js/comune.js?v=202612252245';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612252245';
 
 const CHIAVE = 'aldodadone.privata.scelta.v1';
 const form = document.getElementById('scegli-privata');
@@ -19,7 +19,7 @@ function riempi(campo, voci, valore) {
 
 function sezione(x, t) {
   const quante = x.inglese && t.lingua !== 'en' ? (x.inglese === x.n ? ', in inglese' : `, ${x.inglese} in inglese`) : '';
-  return `<li><b>${x.n}</b> ${esc(NOMI[x.materia])}${quante}</li>`;
+  return `<li><b>${x.n}</b> ${esc(NOMI[x.materia])}${x.botanica ? ' con botanica' : ''}${quante}</li>`;
 }
 
 function parte(p, k, t) {

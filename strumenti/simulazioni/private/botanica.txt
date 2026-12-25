@@ -1,0 +1,287 @@
+? Quale tessuto trasporta gli zuccheri dalle foglie al resto della pianta?
+= Floema
+- Xilema
+- Epidermide
+- Collenchima
+- Sughero
+! Il floema porta la linfa elaborata, ricca di zuccheri, verso radici, frutti e germogli. Lo xilema trasporta invece acqua e sali dalle radici verso l’alto.
+~
+? Which tissue carries sugars from the leaves to the rest of the plant?
+= Phloem
+- Xylem
+- Epidermis
+- Collenchyma
+- Cork
+! Phloem carries sugar-rich sap to roots, fruits and shoots. Xylem carries water and mineral salts upwards from the roots instead.
+
+? Quale funzione hanno gli stomi delle foglie?
+= Regolare gli scambi di gas e di vapore acqueo
+- Assorbire i sali minerali dal terreno
+- Produrre i granuli di polline
+- Trasportare la linfa elaborata
+- Conservare l’amido di riserva
+! Aprendosi, gli stomi lasciano entrare anidride carbonica e uscire ossigeno e vapore acqueo. I sali minerali entrano dalle radici, non dalle foglie.
+~
+? What is the function of stomata in leaves?
+= To control the exchange of gases and water vapour
+- To absorb mineral salts from the soil
+- To produce pollen grains
+- To transport sugar-rich sap
+- To store starch
+! When open, stomata let carbon dioxide in and oxygen and water vapour out. Mineral salts enter through the roots, not the leaves.
+
+? In una giornata calda e secca una pianta chiude gli stomi. Quale svantaggio immediato ne deriva?
+= Entra meno anidride carbonica per la fotosintesi
+- Perde più acqua per traspirazione
+- Le radici non possono più respirare
+- La clorofilla viene distrutta
+- Il floema si riempie di aria
+! Chiudere gli stomi fa risparmiare acqua, ma limita l’ingresso di CO₂ e rallenta la fotosintesi. La perdita di acqua diminuisce, non aumenta.
+~
+? On a hot, dry day a plant closes its stomata. What is the immediate disadvantage?
+= Less carbon dioxide enters for photosynthesis
+- More water is lost through transpiration
+- The roots can no longer respire
+- Chlorophyll is destroyed
+- The phloem fills with air
+! Closing the stomata saves water but limits the entry of CO₂ and slows photosynthesis. Water loss decreases; it does not increase.
+
+? Quale forza contribuisce di più alla salita dell’acqua in un albero alto?
+= La tensione creata dalla traspirazione delle foglie
+- La contrazione delle cellule dello xilema
+- Il peso della linfa elaborata
+- La pressione dell’aria sulle radici
+- Il battito dei vasi del floema
+! L’acqua che evapora dalle foglie tira verso l’alto la colonna sottostante, tenuta insieme dai legami a idrogeno. I vasi dello xilema sono cellule morte, quindi non possono contrarsi.
+~
+? Which force contributes most to the rise of water in a tall tree?
+= The tension created by transpiration from the leaves
+- The contraction of xylem cells
+- The weight of the sugar-rich sap
+- Air pressure on the roots
+- The beating of phloem vessels
+! Water evaporating from the leaves pulls up the column below, held together by hydrogen bonds. Xylem vessels are dead cells, so they cannot contract.
+
+? A che cosa servono i peli radicali?
+= Ad aumentare la superficie che assorbe acqua e sali
+- A proteggere la radice dal gelo
+- A produrre zuccheri per la pianta
+- A far crescere la radice in lunghezza
+- A liberare i semi nel terreno
+! I peli radicali sono estensioni delle cellule dell’epidermide e moltiplicano la superficie di contatto con il terreno. La crescita in lunghezza dipende invece dal meristema dell’apice.
+~
+? What are root hairs for?
+= To increase the surface that absorbs water and salts
+- To protect the root from frost
+- To make sugars for the plant
+- To make the root grow longer
+- To release seeds into the soil
+! Root hairs are extensions of epidermal cells and greatly increase the surface in contact with the soil. Growth in length depends on the meristem at the tip instead.
+
+? Le cellule dei meristemi si riconoscono perché:
+= Si dividono e danno origine ad altri tessuti
+- Sono morte e hanno pareti lignificate
+- Contengono soltanto riserve di amido
+- Rivestono la superficie delle foglie
+- Trasportano acqua e sali minerali
+! I meristemi sono tessuti indifferenziati, attivi per tutta la vita della pianta agli apici e nel cambio. Morte e lignificate sono invece le cellule dei vasi dello xilema.
+~
+? Meristem cells are recognised because they:
+= Divide and give rise to other tissues
+- Are dead and have lignified walls
+- Contain only starch reserves
+- Cover the surface of the leaves
+- Transport water and mineral salts
+! Meristems are undifferentiated tissues that stay active throughout the plant’s life, at the tips and in the cambium. Dead, lignified cells are typical of xylem vessels.
+
+? L’aumento di diametro del tronco di un albero è dovuto soprattutto:
+= Al cambio
+- Al meristema dell’apice
+- Al parenchima della foglia
+- Alla cuffia radicale
+- All’epidermide
+! Il cambio è un meristema laterale: produce nuovo xilema verso l’interno e nuovo floema verso l’esterno. Il meristema dell’apice fa crescere in lunghezza.
+~
+? The increase in diameter of a tree trunk is mainly due to:
+= The cambium
+- The apical meristem
+- The leaf parenchyma
+- The root cap
+- The epidermis
+! The cambium is a lateral meristem: it makes new xylem towards the inside and new phloem towards the outside. The apical meristem produces growth in length.
+
+? In un clima temperato, gli anelli visibili nel tronco tagliato sono formati da:
+= Xilema prodotto in stagioni diverse
+- Floema accumulato ogni mese
+- Strati di epidermide
+- Radici cresciute dentro il tronco
+- Depositi di clorofilla
+! In primavera si formano vasi larghi e chiari, in estate vasi stretti e scuri: insieme fanno un anello all’anno. Il floema vecchio si schiaccia e si perde con la corteccia.
+~
+? In a temperate climate, the rings visible in a cut trunk are made of:
+= Xylem produced in different seasons
+- Phloem built up every month
+- Layers of epidermis
+- Roots grown inside the trunk
+- Deposits of chlorophyll
+! Wide, pale vessels form in spring and narrow, dark ones in summer: together they make one ring a year. Old phloem is crushed and lost with the bark.
+
+? In quale parte del fiore si formano i granuli di polline?
+= Nelle antere
+- Negli ovuli
+- Nello stigma
+- Nell’ovario
+- Nei sepali
+! Le antere sono la parte superiore degli stami. Lo stigma riceve il polline ma non lo produce, e per questo i due si confondono facilmente.
+~
+? In which part of the flower are pollen grains formed?
+= In the anthers
+- In the ovules
+- On the stigma
+- In the ovary
+- In the sepals
+! The anthers are the upper part of the stamens. The stigma receives pollen but does not make it, which is why the two are easily confused.
+
+? Dopo la fecondazione, nelle angiosperme il seme deriva:
+= Dall’ovulo
+- Dall’ovario
+- Dal granulo di polline
+- Dai petali
+- Dallo stigma
+! L’ovulo fecondato diventa seme, mentre l’ovario che lo contiene diventa di norma frutto. Scambiare ovulo e ovario è l’errore tipico.
+~
+? After fertilisation, in angiosperms the seed develops from:
+= The ovule
+- The ovary
+- The pollen grain
+- The petals
+- The stigma
+! The fertilised ovule becomes the seed, while the ovary around it normally becomes the fruit. Swapping ovule and ovary is the typical mistake.
+
+? Quale caratteristica distingue le angiosperme dalle gimnosperme?
+= I semi racchiusi in un frutto
+- La presenza di semi
+- La presenza di vasi conduttori
+- La capacità di fare la fotosintesi
+- La presenza di radici
+! Nelle angiosperme l’ovario protegge i semi e forma il frutto. Le gimnosperme, come il pino, hanno semi, vasi e radici, ma i loro semi sono «nudi».
+~
+? Which feature distinguishes angiosperms from gymnosperms?
+= Seeds enclosed in a fruit
+- The presence of seeds
+- The presence of conducting vessels
+- The ability to photosynthesise
+- The presence of roots
+! In angiosperms the ovary protects the seeds and forms the fruit. Gymnosperms such as pines have seeds, vessels and roots, but their seeds are “naked”.
+
+? Quale di questi organismi è una pianta senza veri vasi conduttori?
+= Muschio
+- Felce
+- Pino
+- Quercia
+- Grano
+! I muschi sono briofite: assorbono l’acqua a contatto e restano piccoli. Le felci non hanno semi, ma i vasi conduttori sì, e per questo possono trarre in inganno.
+~
+? Which of these organisms is a plant without true conducting vessels?
+= Moss
+- Fern
+- Pine
+- Oak
+- Wheat
+! Mosses are bryophytes: they absorb water by contact and stay small. Ferns have no seeds but they do have vessels, so they can be misleading.
+
+? Una pianta ha foglie con nervature parallele e petali in numero di tre. È probabilmente:
+= Una monocotiledone
+- Una dicotiledone
+- Una gimnosperma
+- Una felce
+- Una briofita
+! Nervature parallele, fiori con parti a gruppi di tre e un solo cotiledone sono tipici delle monocotiledoni, come il giglio. Nelle dicotiledoni le nervature sono di solito ramificate.
+~
+? A plant has leaves with parallel veins and petals in threes. It is probably:
+= A monocot
+- A dicot
+- A gymnosperm
+- A fern
+- A bryophyte
+! Parallel veins, flower parts in threes and a single cotyledon are typical of monocots, such as lilies. Dicots usually have branching veins.
+
+? Una piantina vicina a una finestra si piega verso la luce. Perché?
+= L’auxina fa allungare di più il lato in ombra
+- L’auxina fa allungare di più il lato illuminato
+- Il lato in ombra perde acqua e si accorcia
+- La luce attira la clorofilla
+- Le radici spingono il fusto verso la finestra
+! L’auxina si accumula dal lato in ombra, le cui cellule si allungano di più: il fusto si curva verso la luce. È il fototropismo.
+~
+? A seedling near a window bends towards the light. Why?
+= Auxin makes the shaded side grow longer
+- Auxin makes the lit side grow longer
+- The shaded side loses water and shrinks
+- Light attracts chlorophyll
+- The roots push the stem towards the window
+! Auxin builds up on the shaded side, whose cells elongate more, so the stem curves towards the light. This is phototropism.
+
+? Quale ormone vegetale, allo stato gassoso, favorisce la maturazione dei frutti?
+= Etilene
+- Auxina
+- Gibberellina
+- Citochinina
+- Acido abscissico
+! L’etilene passa nell’aria da un frutto all’altro: per questo una banana matura accelera la maturazione dei frutti vicini. L’acido abscissico interviene invece nella chiusura degli stomi.
+~
+? Which gaseous plant hormone promotes the ripening of fruit?
+= Ethylene
+- Auxin
+- Gibberellin
+- Cytokinin
+- Abscisic acid
+! Ethylene travels through the air from one fruit to another, so a ripe banana speeds up ripening nearby. Abscisic acid is involved in closing the stomata.
+
+? Nelle foglie, la maggior parte della fotosintesi avviene:
+= Nel mesofillo
+- Nell’epidermide superiore
+- Nella cuticola
+- Nello xilema
+- Nella nervatura centrale
+! Le cellule del mesofillo, soprattutto quelle a palizzata, sono ricche di cloroplasti. L’epidermide è di norma trasparente: lascia passare la luce, ma quasi non fa fotosintesi.
+~
+? In leaves, most photosynthesis takes place:
+= In the mesophyll
+- In the upper epidermis
+- In the cuticle
+- In the xylem
+- In the midrib
+! Mesophyll cells, above all the palisade ones, are rich in chloroplasts. The epidermis is usually transparent: it lets light through but hardly photosynthesises.
+
+? Una pianta viene tenuta al buio per una notte. In quelle ore le sue cellule:
+= Respirano, consumando ossigeno
+- Non respirano, perché manca la luce
+- Fanno la fotosintesi usando ossigeno
+- Producono ossigeno senza anidride carbonica
+- Sospendono ogni attività metabolica
+! La respirazione avviene giorno e notte, mentre la fase luminosa della fotosintesi ha bisogno di luce. Pensare che le piante respirino solo di notte, o mai, è un errore comune.
+~
+? A plant is kept in the dark overnight. During those hours its cells:
+= Respire, using up oxygen
+- Do not respire, because there is no light
+- Photosynthesise using oxygen
+- Produce oxygen without carbon dioxide
+- Suspend all metabolic activity
+! Respiration goes on day and night, while the light reactions of photosynthesis need light. Thinking that plants respire only at night, or never, is a common mistake.
+
+? Nei noduli delle radici dei legumi vivono batteri che:
+= Trasformano l’azoto dell’aria in composti utili alla pianta
+- Producono zuccheri con la fotosintesi
+- Assorbono l’acqua al posto delle radici
+- Decompongono la radice per nutrirsi
+- Trasformano l’ossigeno in anidride carbonica per le foglie
+! È una simbiosi: i batteri del genere Rhizobium fissano l’azoto e ricevono zuccheri dalla pianta. Per questo i legumi arricchiscono il terreno.
+~
+? The root nodules of legumes host bacteria that:
+= Turn nitrogen from the air into compounds the plant can use
+- Make sugars by photosynthesis
+- Absorb water in place of the roots
+- Break down the root to feed on it
+- Turn oxygen into carbon dioxide for the leaves
+! This is a symbiosis: Rhizobium bacteria fix nitrogen and receive sugars from the plant. That is why legumes enrich the soil.

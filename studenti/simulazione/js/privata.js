@@ -1,9 +1,9 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612252230';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252230';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252230';
+import { esc } from '../../js/comune.js?v=202612252245';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252245';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252245';
 
 const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ELENCO = 'private.html';
@@ -73,11 +73,13 @@ function componiProva() {
   domande = test.parti.flatMap((parte, p) =>
     parte.sezioni.flatMap((sezione) => {
       const inglesi = sezione.inglese ?? 0;
+      const piante = sezione.botanica ?? 0;
       const altra = test.lingua === 'en' ? 'en' : 'it';
       const prese = sezione.brano
         ? pescaBrani(sezione, inglesi ? 'en' : altra, viste, uscite)
         : mescola([
-            ...pesca(fondi[nomeFile(sezione.materia, altra)], sezione.n - inglesi, viste, uscite),
+            ...pesca(fondi[nomeFile(sezione.materia, altra)], sezione.n - inglesi - piante, viste, uscite),
+            ...(piante ? pesca(fondi[nomeFile('botanica', altra)], piante, viste, uscite) : []),
             ...(inglesi ? pesca(fondi[nomeFile(sezione.materia, 'en')], inglesi, viste, uscite) : [])
           ]);
       return prese.map((d) => ({ ...d, parte: p, materia: sezione.materia }));
@@ -508,7 +510,11 @@ document.addEventListener('keydown', (ev) => {
     ...new Set(
       sezioni
         .filter((x) => !x.brano)
-        .flatMap((x) => [nomeFile(x.materia, test.lingua), ...(x.inglese ? [nomeFile(x.materia, 'en')] : [])])
+        .flatMap((x) => [
+          nomeFile(x.materia, test.lingua),
+          ...(x.botanica ? [nomeFile('botanica', test.lingua)] : []),
+          ...(x.inglese ? [nomeFile(x.materia, 'en')] : [])
+        ])
     )
   ];
   try {

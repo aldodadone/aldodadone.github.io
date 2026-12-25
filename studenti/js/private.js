@@ -1,5 +1,6 @@
 // I test di Medicina delle università private: com'è fatto ogni esame.
 // `sezioni` segue l'ordine del test. `inglese`: quante domande sono in inglese.
+// `botanica`: quante domande di biologia riguardano le piante.
 // `brano`: le domande arrivano tutte da brani di lettura (tipo breve o lungo).
 export const NOMI = {
   logica: 'Logica',
@@ -92,8 +93,8 @@ export const PRIVATE = [
   },
   {
     id: 'kore', ateneo: 'Kore di Enna', corso: 'Medicina, in italiano', lingua: 'it', bando: '2026/27', giusta: 1, errata: 0.25, soglia: 12,
-    nota: 'Sei domande sono in inglese, come all’esame.',
-    parti: [{ minuti: 60, sezioni: [s('biologia', 20, { inglese: 2 }), s('chimica', 20, { inglese: 2 }), s('fisica', 20, { inglese: 2 })] }]
+    nota: 'Sei domande sono in inglese, come all’esame. In biologia c’è anche la botanica: quante domande le spettano è una nostra stima.',
+    parti: [{ minuti: 60, sezioni: [s('biologia', 20, { inglese: 2, botanica: 3 }), s('chimica', 20, { inglese: 2 }), s('fisica', 20, { inglese: 2 })] }]
   }
 ];
 
