@@ -1,7 +1,7 @@
 // I chip in testata dicono dove sei, uno sopra l'altro dal generale al
 // particolare. Quelli con la freccia aprono una tendina per cambiare materia o
 // argomento senza tornare indietro.
-import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612251930';
+import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612252230';
 
 const riga = document.querySelector('.posizione');
 const radice = riga?.dataset.radice ?? '';
@@ -42,7 +42,8 @@ function chiudi(tranne) {
   if (perMateria) {
     tendina(perMateria, 'Materia', [
       ...materie.map((m) => voce(`${radice}${m.cartella}/index.html`, m.nome, `${m.argomenti.length} argomenti`, m.id === materiaQui)),
-      voce(`${radice}simulazione/index.html`, 'Prova finale', '50 minuti', perMateria.dataset.qui === 'prova')
+      voce(`${radice}simulazione/index.html`, 'Prova finale', '50 minuti', perMateria.dataset.qui === 'prova'),
+      voce(`${radice}simulazione/private.html`, 'Università private', '9 atenei', perMateria.dataset.qui === 'private')
     ]);
   }
 

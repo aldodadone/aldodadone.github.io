@@ -46,3 +46,23 @@
 @media (max-width:600px){
   .prova-griglia{grid-template-columns:repeat(7,1fr)}
 }
+/* --- università private --- */
+.sezioni-test{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-width:780px}
+.sezioni-test li{display:flex;align-items:baseline;gap:10px;border-radius:16px;background:var(--t2);padding:10px 16px;font-size:15px;font-weight:700;line-height:1.35}
+.sezioni-test b{font-family:var(--titoli);font-weight:500;font-size:24px}
+#scheda-test{margin-top:30px}
+#scheda-test h3{font-size:21px;margin:28px 0 0}
+.parte-dati{margin:8px 0 0;max-width:62ch;font-size:15px;color:var(--tenue)}
+.sezioni-test+.parte-dati{margin-top:20px}
+.brano{border-radius:18px;background:var(--t2);margin:6px 0 20px;min-width:0}
+.brano summary{cursor:pointer;padding:14px 18px;font-family:var(--titoli);font-weight:500;font-size:20px;line-height:1.25}
+.brano-testo{max-height:min(46vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:0 18px 6px;font-size:17px;line-height:1.65}
+.brano-testo.intero{max-height:none}
+.brano-testo:focus-visible{outline:3px solid var(--acqua);outline-offset:-3px;border-radius:18px}
+.brano-testo p{margin:0 0 14px}
+.brano .ascolta{margin:0 18px 14px}
+#correzione .brano{margin:18px 0 0}
+.griglia-nome{margin:18px 0 0;font-size:13px;font-weight:800;color:var(--tenue)}
+.griglia-nome+.prova-griglia{margin-top:8px}
+.prova .sessione:empty{display:none}
+.prova-unita .soglia{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--tenue)}

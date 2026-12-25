@@ -1,10 +1,10 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612251930';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251930';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612252230';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612252230';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252230';
 
-const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const SOGLIA = 18;
 const PENALITA = 0.1;
 const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +37,6 @@ let ripresa = false;
 // da dove si era, con il timer che intanto non si è fermato.
 const CHIAVE = 'aldodadone.prova.v1';
 const CHIAVE_VISTE = 'aldodadone.prova.viste.v1';
-const UN_GIORNO = 24 * 60 * 60 * 1000;
 
 function salvaProva() {
   if (!prova || finita) return;
@@ -61,15 +60,6 @@ function dimenticaProva() {
 
 function casella(d) {
   return `${d.unita}.${d.tipo}`;
-}
-
-function mescola(voci) {
-  const d = [...voci];
-  for (let k = d.length - 1; k > 0; k--) {
-    const j = Math.floor(Math.random() * (k + 1));
-    [d[k], d[j]] = [d[j], d[k]];
-  }
-  return d;
 }
 
 function leggiViste() {
@@ -186,17 +176,8 @@ function riprendiProva() {
   }
 }
 
-function orologio(ms) {
-  const totale = Math.max(0, Math.ceil(ms / 1000));
-  return `${Math.floor(totale / 60)}:${String(totale % 60).padStart(2, '0')}`;
-}
-
 function decimale(valore, cifre = 1) {
   return Number(valore).toLocaleString('it-IT', { minimumFractionDigits: cifre, maximumFractionDigits: cifre });
-}
-
-function plurale(n, singolare, plurale) {
-  return `${n} ${n === 1 ? singolare : plurale}`;
 }
 
 function rispostaData(domanda) {

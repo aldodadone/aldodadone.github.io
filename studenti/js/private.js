@@ -1,0 +1,115 @@
+// I test di Medicina delle università private: com'è fatto ogni esame.
+// `sezioni` segue l'ordine del test. `inglese`: quante domande sono in inglese.
+// `brano`: le domande arrivano tutte da brani di lettura (tipo breve o lungo).
+export const NOMI = {
+  logica: 'Logica',
+  biologia: 'Biologia',
+  chimica: 'Chimica',
+  fisica: 'Fisica',
+  matematica: 'Matematica',
+  religione: 'Cultura etico-religiosa',
+  umanitaria: 'Temi umanitari',
+  cultura: 'Cultura generale',
+  scientifico: 'Ragionamento scientifico',
+  lettura: 'Comprensione del testo'
+};
+
+const s = (materia, n, altro) => ({ materia, n, ...altro });
+const breve = { brano: 'breve' };
+const lungo = { brano: 'lungo' };
+
+export const PRIVATE = [
+  {
+    id: 'cattolica', ateneo: 'Cattolica', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20,
+    parti: [{ minuti: 65, sezioni: [s('logica', 15), s('biologia', 15), s('chimica', 15), s('fisica', 10), s('matematica', 5), s('religione', 5)] }]
+  },
+  {
+    id: 'cattolica-en', ateneo: 'Cattolica', corso: 'Medicine and Surgery, in inglese', lingua: 'en', bando: '2027/28', giusta: 1, errata: 0.25, soglia: 20,
+    parti: [{ minuti: 65, sezioni: [s('logica', 20), s('biologia', 18), s('chimica', 12), s('fisica', 4), s('matematica', 4), s('cultura', 2), s('religione', 5)] }]
+  },
+  {
+    id: 'campus', ateneo: 'Campus Bio-Medico', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.2, soglia: 12,
+    parti: [{ minuti: 100, sezioni: [s('biologia', 20), s('chimica', 20), s('fisica', 20)] }]
+  },
+  {
+    id: 'campus-en', ateneo: 'Campus Bio-Medico', corso: 'Medicine and Surgery, in inglese', lingua: 'en', bando: '2027/28', giusta: 1, errata: 0.2, soglia: 12,
+    parti: [{ minuti: 100, sezioni: [s('biologia', 20), s('chimica', 20), s('fisica', 20)] }]
+  },
+  {
+    id: 'sanraffaele', ateneo: 'San Raffaele', corso: 'Medicina, in italiano', lingua: 'it', bando: '2026/27', giusta: 1, errata: 0.25, soglia: null,
+    nota: 'Circa sei domande sono in inglese, come all’esame.',
+    parti: [{ minuti: 60, sezioni: [s('biologia', 20, { inglese: 2 }), s('chimica', 20, { inglese: 2 }), s('fisica', 20, { inglese: 2 })] }]
+  },
+  {
+    id: 'sanraffaele-en', ateneo: 'San Raffaele', corso: 'International MD, in inglese', lingua: 'en', bando: '2027/28', giusta: 1, errata: 0.25, soglia: null,
+    nota: 'Il bando dice 36 domande di logica e comprensione e 24 di scienze. Come si dividono al loro interno l’abbiamo stimato noi.',
+    parti: [{ minuti: 80, sezioni: [s('logica', 26), s('lettura', 10, breve), s('biologia', 8), s('chimica', 8), s('matematica', 4), s('fisica', 4)] }]
+  },
+  {
+    id: 'humanitas', ateneo: 'Humanitas', corso: 'Medicine, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null,
+    nota: 'Per entrare in graduatoria serve la soglia in ognuna delle tre parti.',
+    parti: [
+      { nome: 'Scientific Thinking e Academic Literacy', minuti: 45, giusta: 22, errata: 5.5, soglia: 88, sezioni: [s('scientifico', 10), s('lettura', 10, lungo)] },
+      { nome: 'Biologia e chimica', minuti: 35, giusta: 16, errata: 4, soglia: 64, sezioni: [s('biologia', 10), s('chimica', 10)] },
+      { nome: 'Matematica e fisica', minuti: 40, giusta: 10, errata: 2.5, soglia: 40, sezioni: [s('matematica', 10), s('fisica', 10)] }
+    ]
+  },
+  {
+    id: 'humanitas-medtec', ateneo: 'Humanitas', corso: 'MEDTEC School, in inglese (HUMAT)', lingua: 'en', bando: '2026/27, confermato per il 2027/28', soglia: null,
+    nota: 'Per entrare in graduatoria serve la soglia in ognuna delle tre parti.',
+    parti: [
+      { nome: 'Scientific Thinking e Academic Literacy', minuti: 45, giusta: 10, errata: 2.5, soglia: 40, sezioni: [s('scientifico', 10), s('lettura', 10, lungo)] },
+      { nome: 'Biologia e chimica', minuti: 35, giusta: 16, errata: 4, soglia: 64, sezioni: [s('biologia', 10), s('chimica', 10)] },
+      { nome: 'Matematica e fisica', minuti: 40, giusta: 22, errata: 5.5, soglia: 88, sezioni: [s('matematica', 10), s('fisica', 10)] }
+    ]
+  },
+  {
+    id: 'unicamillus', ateneo: 'UniCamillus', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1.5, errata: 0.25, soglia: 9,
+    nota: 'Logica e comprensione del testo valgono dieci domande in tutto: la divisione tra le due è una nostra stima.',
+    parti: [{ minuti: 60, sezioni: [s('logica', 6), s('lettura', 4, breve), s('biologia', 15), s('chimica', 15), s('fisica', 15), s('umanitaria', 5)] }]
+  },
+  {
+    id: 'unicamillus-en', ateneo: 'UniCamillus', corso: 'Medicine and Surgery, in inglese', lingua: 'en', bando: '2027/28', giusta: 1.5, errata: 0.25, soglia: 9,
+    nota: 'Logica e comprensione del testo valgono dieci domande in tutto: la divisione tra le due è una nostra stima.',
+    parti: [{ minuti: 60, sezioni: [s('logica', 5), s('lettura', 5, breve), s('biologia', 15), s('chimica', 15), s('fisica', 15), s('umanitaria', 5)] }]
+  },
+  {
+    id: 'link', ateneo: 'Link Campus', corso: 'Medicina, in italiano', lingua: 'it', bando: '2026/27', giusta: 1.5, errata: 0.4, soglia: null,
+    nota: 'Entra in graduatoria chi supera lo zero. Fisica e matematica valgono tredici domande in tutto: la divisione tra le due è una nostra stima.',
+    parti: [{ minuti: 100, sezioni: [s('lettura', 4, breve), s('logica', 5), s('biologia', 23), s('chimica', 15), s('fisica', 8), s('matematica', 5)] }]
+  },
+  {
+    id: 'lum', ateneo: 'LUM di Bari', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1.5, errata: 0.2, soglia: 20,
+    parti: [
+      { nome: 'Logica', minuti: 70, sezioni: [s('logica', 36)] },
+      { nome: 'Scienze', minuti: 30, sezioni: [s('biologia', 8), s('chimica', 8), s('fisica', 8)] }
+    ]
+  },
+  {
+    id: 'europea', ateneo: 'Europea di Roma', corso: 'Medicina, in italiano', lingua: 'it', bando: '2027/28', giusta: 1, errata: 0.25, soglia: null,
+    nota: 'La comprensione del testo è in inglese.',
+    parti: [{ minuti: 60, sezioni: [s('logica', 19), s('lettura', 5, { ...breve, inglese: 5 }), s('biologia', 12), s('chimica', 12), s('fisica', 12)] }]
+  },
+  {
+    id: 'kore', ateneo: 'Kore di Enna', corso: 'Medicina, in italiano', lingua: 'it', bando: '2026/27', giusta: 1, errata: 0.25, soglia: 12,
+    nota: 'Sei domande sono in inglese, come all’esame.',
+    parti: [{ minuti: 60, sezioni: [s('biologia', 20, { inglese: 2 }), s('chimica', 20, { inglese: 2 }), s('fisica', 20, { inglese: 2 })] }]
+  }
+];
+
+const somma = (voci, f) => voci.reduce((n, v) => n + f(v), 0);
+
+export const quanteIn = (parte) => somma(parte.sezioni, (x) => x.n);
+export const quanteDi = (test) => somma(test.parti, quanteIn);
+export const minutiDi = (test) => somma(test.parti, (p) => p.minuti);
+
+// quanto valgono una risposta giusta e una sbagliata in una parte del test
+export function valori(test, parte) {
+  return { giusta: parte.giusta ?? test.giusta, errata: parte.errata ?? test.errata };
+}
+
+export const massimoDi = (test) => somma(test.parti, (p) => quanteIn(p) * valori(test, p).giusta);
+
+export function numero(n) {
+  return Number(n).toLocaleString('it-IT', { maximumFractionDigits: 2 }).replace('-', '−');
+}

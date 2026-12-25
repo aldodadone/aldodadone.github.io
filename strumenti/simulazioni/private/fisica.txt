@@ -1,0 +1,361 @@
+? Quale di queste grandezze è scalare?
+= Temperatura
+- Velocità
+- Forza
+- Accelerazione
+- Quantità di moto
+! La temperatura è descritta da un solo numero. Le altre hanno anche una direzione e un verso, quindi sono vettori.
+~
+? Which of these quantities is a scalar?
+= Temperature
+- Velocity
+- Force
+- Acceleration
+- Momentum
+! Temperature is described by a single number. The others also have a direction, so they are vectors.
+
+? Un’auto percorre 150 km in 2 ore e 30 minuti. Qual è la sua velocità media?
+= 60 km/h
+- 50 km/h
+- 65 km/h
+- 75 km/h
+- 375 km/h
+! 2 ore e 30 minuti sono 2,5 ore: 150 : 2,5 = 60 km/h. Scrivere 2,3 ore porta a circa 65 km/h ed è l’errore più comune.
+~
+? A car travels 150 km in 2 hours 30 minutes. What is its average speed?
+! 2 hours 30 minutes is 2.5 hours: 150 ÷ 2.5 = 60 km/h. Writing 2.3 hours gives about 65 km/h and is the most common mistake.
+
+? A quanti metri al secondo corrispondono 54 km/h?
+= 15 m/s
+- 5,4 m/s
+- 19,4 m/s
+- 54 m/s
+- 194,4 m/s
+! Per passare da km/h a m/s si divide per 3,6: 54 : 3,6 = 15. Moltiplicando si ottiene 194,4, più della velocità di un’auto da corsa.
+~
+? How many metres per second are 54 km/h?
+! To go from km/h to m/s we divide by 3.6: 54 ÷ 3.6 = 15. Multiplying gives 194.4, faster than a racing car.
+
+? Un corpo si muove in linea retta a velocità costante. La somma delle forze che agiscono su di lui è:
+= Nulla
+- Costante e diretta come la velocità
+- Costante e opposta alla velocità
+- Crescente nel tempo
+- Uguale al suo peso
+! Per il primo principio, se la velocità non cambia la forza totale è zero. L’idea che per muoversi serva sempre una forza nasce dall’attrito, che di solito va compensato.
+~
+? A body moves in a straight line at constant speed. The sum of the forces acting on it is:
+= Zero
+- Constant, in the direction of motion
+- Constant, opposite to the motion
+- Increasing with time
+- Equal to its weight
+! By Newton’s first law, if the velocity does not change the total force is zero. The idea that motion always needs a force comes from friction, which usually has to be balanced.
+
+? Una persona di massa 60 kg va sulla Luna, dove la gravità è circa un sesto di quella terrestre. Che cosa cambia?
+= Il peso diminuisce, la massa resta 60 kg
+- La massa diventa 10 kg, il peso resta uguale
+- Massa e peso diminuiscono entrambi
+- Massa e peso restano uguali
+- Il peso aumenta, la massa resta 60 kg
+! La massa è la quantità di materia e non dipende dal luogo. Il peso è la forza di gravità su quella massa, quindi sulla Luna è un sesto.
+~
+? A person with a mass of 60 kg goes to the Moon, where gravity is about one sixth of the Earth’s. What changes?
+= Weight decreases, mass is still 60 kg
+- Mass becomes 10 kg, weight stays the same
+- Both mass and weight decrease
+- Both mass and weight stay the same
+- Weight increases, mass is still 60 kg
+! Mass is the amount of matter and does not depend on the place. Weight is the force of gravity on that mass, so on the Moon it is one sixth.
+
+? Quanto lavoro si compie sollevando una cassa di 20 kg di 1,5 m, a velocità costante? (g = 10 m/s²)
+= 300 J
+- 13 J
+- 30 J
+- 200 J
+- 450 J
+! Il lavoro è peso per altezza: 20 × 10 × 1,5 = 300 J. Con 30 J si dimentica g e si usa la massa al posto del peso.
+~
+? How much work is done in lifting a 20 kg crate by 1.5 m at constant speed? (g = 10 m/s²)
+! Work is weight times height: 20 × 10 × 1.5 = 300 J. Getting 30 J means forgetting g and using mass instead of weight.
+
+? Un corpo di 2 kg si muove a 6 m/s. Qual è la sua energia cinetica?
+= 36 J
+- 6 J
+- 12 J
+- 24 J
+- 72 J
+! ½ × 2 × 6² = 36 J. Con 12 si calcola la quantità di moto, m × v; con 72 si dimentica il fattore ½.
+~
+? A 2 kg body moves at 6 m/s. What is its kinetic energy?
+! ½ × 2 × 6² = 36 J. The value 12 is the momentum, m × v; the value 72 forgets the factor ½.
+
+? Una palla lanciata in verticale verso l’alto raggiunge il punto più alto. In quell’istante, trascurando l’aria:
+= La velocità è zero e l’accelerazione è g verso il basso
+- Velocità e accelerazione sono entrambe zero
+- La velocità è massima e l’accelerazione è zero
+- La velocità è zero e l’accelerazione è g verso l’alto
+- L’energia potenziale è zero
+! La velocità si annulla per un istante, ma la gravità continua ad agire: per questo la palla torna giù. Se anche l’accelerazione fosse zero, resterebbe sospesa.
+~
+? A ball thrown straight up reaches its highest point. At that instant, ignoring the air:
+= Velocity is zero and acceleration is g downwards
+- Velocity and acceleration are both zero
+- Velocity is greatest and acceleration is zero
+- Velocity is zero and acceleration is g upwards
+- Potential energy is zero
+! The velocity is zero for an instant, but gravity keeps acting, which is why the ball comes down. If the acceleration were also zero it would stay suspended.
+
+? Una molla si allunga di 4 cm sotto una forza di 8 N. Quanto si allunga sotto 20 N, se segue la legge di Hooke?
+= 10 cm
+- 1,6 cm
+- 5 cm
+- 16 cm
+- 40 cm
+! L’allungamento è proporzionale alla forza: 8 N danno 4 cm, cioè 2 N per ogni centimetro. 20 : 2 = 10 cm. Aggiungere 12 cm perché la forza cresce di 12 N è un errore: conta il rapporto.
+~
+? A spring stretches by 4 cm under a force of 8 N. How far does it stretch under 20 N if it obeys Hooke’s law?
+! The extension is proportional to the force: 8 N give 4 cm, that is 2 N per centimetre. 20 ÷ 2 = 10 cm. Adding 12 cm because the force grows by 12 N is wrong: the ratio is what counts.
+
+? Perché con gli sci si affonda meno nella neve?
+= Il peso si distribuisce su una superficie maggiore
+- Il peso della persona diminuisce
+- Gli sci aumentano la forza sulla neve
+- La neve sotto gli sci diventa più densa dell’acqua
+- L’attrito sostiene la persona
+! La pressione è forza diviso superficie: a parità di peso, più superficie significa meno pressione. Il peso non cambia, anzi aumenta un po’ per gli sci.
+~
+? Why do skis stop you sinking into the snow?
+= The weight is spread over a larger area
+- The person’s weight decreases
+- Skis increase the force on the snow
+- Snow under the skis becomes denser than water
+- Friction holds the person up
+! Pressure is force divided by area: with the same weight, a larger area means less pressure. The weight does not decrease; it even grows a little because of the skis.
+
+? In un torchio idraulico i pistoni hanno superficie 10 cm² e 200 cm². Sul piccolo si applica una forza di 50 N. Quale forza si ottiene sul grande?
+= 1000 N
+- 2,5 N
+- 50 N
+- 250 N
+- 10 000 N
+! Per il principio di Pascal la pressione è la stessa: la forza cresce come la superficie, di 20 volte. 50 × 20 = 1000 N. Con 2,5 N il rapporto è invertito.
+~
+? In a hydraulic press the pistons have areas of 10 cm² and 200 cm². A force of 50 N is applied to the small one. What force is obtained on the large one?
+! By Pascal’s principle the pressure is the same, so the force grows with the area, 20 times. 50 × 20 = 1000 N. Getting 2.5 N means inverting the ratio.
+
+? Quale temperatura in kelvin corrisponde a 27 °C, circa?
+= 300 K
+- −246 K
+- 27 K
+- 246 K
+- 327 K
+! Si somma 273: 27 + 273 = 300 K. Con 246 si sottrae invece di sommare. In kelvin non esistono valori negativi.
+~
+? Which temperature in kelvin corresponds to 27 °C, approximately?
+! We add 273: 27 + 273 = 300 K. The value 246 comes from subtracting. There are no negative values in kelvin.
+
+? Quanto calore serve per portare 2 kg di acqua da 20 °C a 30 °C? (calore specifico: 4200 J/(kg·K))
+= 84 kJ
+- 8,4 kJ
+- 42 kJ
+- 168 kJ
+- 252 kJ
+! Q = 2 × 4200 × 10 = 84 000 J. Conta la differenza di temperatura, 10 gradi, non la temperatura finale: con 30 si ottiene 252 kJ.
+~
+? How much heat is needed to bring 2 kg of water from 20 °C to 30 °C? (specific heat: 4200 J/(kg·K))
+! Q = 2 × 4200 × 10 = 84 000 J. What matters is the temperature difference, 10 degrees, not the final temperature: using 30 gives 252 kJ.
+
+? Il calore passa spontaneamente:
+= Dal corpo più caldo a quello più freddo
+- Dal corpo più grande a quello più piccolo
+- Dal corpo con più energia a quello con meno energia
+- Dal corpo più denso a quello meno denso
+- Dal corpo più freddo a quello più caldo
+! Conta la temperatura, non l’energia totale: un lago tiepido ha più energia di una tazza bollente, ma il calore va dalla tazza al lago.
+~
+? Heat flows spontaneously:
+= From the hotter body to the colder one
+- From the larger body to the smaller one
+- From the body with more energy to the one with less
+- From the denser body to the less dense one
+- From the colder body to the hotter one
+! Temperature matters, not total energy: a lukewarm lake has more energy than a boiling cup, but heat goes from the cup to the lake.
+
+? Un gas perfetto a temperatura costante viene compresso a metà del volume. La sua pressione:
+= Raddoppia
+- Si dimezza
+- Resta uguale
+- Quadruplica
+- Diventa un quarto
+! A temperatura costante il prodotto P × V non cambia: se il volume si dimezza, la pressione raddoppia. È la legge di Boyle.
+~
+? An ideal gas at constant temperature is compressed to half its volume. Its pressure:
+= Doubles
+- Halves
+- Stays the same
+- Becomes four times as large
+- Becomes one quarter
+! At constant temperature the product P × V does not change: if the volume halves, the pressure doubles. This is Boyle’s law.
+
+? Una corrente di 0,5 A attraversa una resistenza di 24 Ω. Qual è la tensione ai suoi capi?
+= 12 V
+- 0,02 V
+- 6 V
+- 24,5 V
+- 48 V
+! V = R × I = 24 × 0,5 = 12 V. Dividendo invece di moltiplicare si ottiene 48 V.
+~
+? A current of 0.5 A flows through a 24 Ω resistor. What is the voltage across it?
+! V = R × I = 24 × 0.5 = 12 V. Dividing instead of multiplying gives 48 V.
+
+? Due resistenze da 4 Ω e 8 Ω sono in serie, collegate a una batteria da 24 V. Quale corrente le attraversa?
+= 2 A
+- 3 A
+- 6 A
+- 9 A
+- 12 A
+! In serie le resistenze si sommano: 12 Ω, quindi 24 : 12 = 2 A. Con 6 A si considera solo la resistenza da 4 Ω, e 9 A è il risultato in parallelo.
+~
+? Resistors of 4 Ω and 8 Ω are connected in series to a 24 V battery. What current flows through them?
+! In series resistances add up: 12 Ω, so 24 ÷ 12 = 2 A. The value 6 A considers only the 4 Ω resistor, and 9 A is the result in parallel.
+
+? In un impianto domestico gli apparecchi sono collegati in parallelo. Perché?
+= Ognuno riceve la stessa tensione e funziona da solo
+- La corrente totale è più bassa
+- La resistenza totale è la più alta possibile
+- Così consumano meno energia
+- Se uno si guasta, si spengono anche gli altri
+! In parallelo la tensione è uguale per tutti e spegnerne uno non interrompe gli altri. La corrente totale è invece più alta che in serie, perché la resistenza complessiva diminuisce.
+~
+? Household appliances are connected in parallel. Why?
+= Each gets the same voltage and works independently
+- The total current is lower
+- The total resistance is as high as possible
+- They use less energy this way
+- If one fails, the others switch off too
+! In parallel the voltage is the same for all, and switching one off does not interrupt the others. The total current is actually higher than in series, because the overall resistance decreases.
+
+? Due cariche elettriche puntiformi si attraggono. Che cosa si può dire?
+= Hanno segno opposto
+- Hanno lo stesso segno
+- Hanno lo stesso valore
+- Sono entrambe negative
+- Una delle due è nulla
+! Cariche di segno opposto si attraggono, di segno uguale si respingono. Sul valore non sappiamo nulla: possono essere anche molto diverse.
+~
+? Two point charges attract each other. What can we say?
+= They have opposite signs
+- They have the same sign
+- They have the same magnitude
+- They are both negative
+- One of them is zero
+! Opposite charges attract, like charges repel. We know nothing about the magnitude: they may be very different.
+
+? Se si spezza a metà una calamita a barra si ottengono:
+= Due calamite, ognuna con un polo nord e un polo sud
+- Un polo nord isolato e un polo sud isolato
+- Due pezzi non magnetici
+- Due pezzi con lo stesso polo da entrambe le parti
+- Una calamita e un pezzo non magnetico
+! I poli magnetici non si trovano mai da soli: ogni pezzo è di nuovo una calamita completa. Con le cariche elettriche, invece, positivo e negativo si possono separare.
+~
+? If a bar magnet is broken in half, we get:
+= Two magnets, each with a north and a south pole
+- One isolated north pole and one isolated south pole
+- Two non-magnetic pieces
+- Two pieces with the same pole at both ends
+- One magnet and one non-magnetic piece
+! Magnetic poles are never found alone: each piece is a complete magnet again. With electric charges, positive and negative can be separated.
+
+? Un’onda ha frequenza 50 Hz e lunghezza d’onda 4 m. Qual è la sua velocità?
+= 200 m/s
+- 0,08 m/s
+- 12,5 m/s
+- 46 m/s
+- 54 m/s
+! La velocità è frequenza per lunghezza d’onda: 50 × 4 = 200 m/s. Con 12,5 si divide invece di moltiplicare.
+~
+? A wave has a frequency of 50 Hz and a wavelength of 4 m. What is its speed?
+! Speed is frequency times wavelength: 50 × 4 = 200 m/s. The value 12.5 comes from dividing instead of multiplying.
+
+? Un suono più acuto, rispetto a uno più grave, ha:
+= Frequenza maggiore
+- Ampiezza maggiore
+- Velocità maggiore
+- Lunghezza d’onda maggiore
+- Intensità maggiore
+! L’altezza di un suono dipende dalla frequenza. L’ampiezza riguarda il volume: un suono acuto può essere anche molto debole.
+~
+? Compared with a low note, a high note has:
+= Higher frequency
+- Larger amplitude
+- Higher speed
+- Longer wavelength
+- Greater intensity
+! Pitch depends on frequency. Amplitude is about loudness: a high note can be very soft.
+
+? Un raggio di luce colpisce uno specchio piano formando un angolo di 30° con la superficie dello specchio. Quanto vale l’angolo di riflessione, misurato dalla normale?
+= 60°
+- 15°
+- 30°
+- 90°
+- 120°
+! Gli angoli si misurano dalla normale: 90° − 30° = 60°, e la riflessione ha lo stesso angolo dell’incidenza. Rispondere 30° significa non accorgersi che l’angolo dato parte dallo specchio.
+~
+? A ray of light hits a plane mirror at 30° to the mirror’s surface. What is the angle of reflection, measured from the normal?
+! Angles are measured from the normal: 90° − 30° = 60°, and reflection has the same angle as incidence. Answering 30° misses that the given angle starts from the mirror.
+
+? Che cosa accade ai raggi paralleli all’asse che attraversano una lente convergente sottile?
+= Passano per il fuoco
+- Restano paralleli
+- Si allontanano tra loro
+- Tornano indietro
+- Passano tutti per il centro della lente
+! La lente li piega verso un unico punto, il fuoco. Passa senza deviare solo il raggio che attraversa il centro della lente.
+~
+? What happens to rays parallel to the axis when they pass through a thin converging lens?
+= They pass through the focus
+- They stay parallel
+- They spread apart
+- They are sent back
+- They all pass through the centre of the lens
+! The lens bends them towards a single point, the focus. Only the ray through the centre of the lens goes straight on.
+
+? Una pallina di 0,1 kg colpisce un muro a 10 m/s e rimbalza indietro a 10 m/s. Quanto vale, in modulo, la variazione della sua quantità di moto?
+= 2 kg·m/s
+- 0 kg·m/s
+- 0,1 kg·m/s
+- 1 kg·m/s
+- 10 kg·m/s
+! La velocità passa da +10 a −10: cambia di 20 m/s, e 0,1 × 20 = 2. Chi risponde 0 considera solo il modulo e dimentica che il verso è cambiato.
+~
+? A 0.1 kg ball hits a wall at 10 m/s and bounces straight back at 10 m/s. What is the magnitude of the change in its momentum?
+! The velocity goes from +10 to −10: it changes by 20 m/s, and 0.1 × 20 = 2. Answering 0 considers only the magnitude and forgets that the direction has changed.
+
+? Una lampadina da 100 W converte in luce il 20% dell’energia elettrica. Quanta luce emette in 10 s?
+= 200 J
+- 20 J
+- 50 J
+- 800 J
+- 1000 J
+! In 10 s la lampadina consuma 100 × 10 = 1000 J, e il 20% è 200 J. Gli altri 800 J diventano soprattutto calore.
+~
+? A 100 W bulb turns 20% of its electrical energy into light. How much light energy does it emit in 10 s?
+! In 10 s the bulb uses 100 × 10 = 1000 J, and 20% of it is 200 J. The other 800 J become mainly heat.
+
+? Un blocco di 500 g ha un volume di 200 cm³. Messo in acqua (1 g/cm³):
+= Affonda, perché la sua densità è 2,5 g/cm³
+- Galleggia, perché la sua densità è 0,4 g/cm³
+- Affonda, perché pesa più di 100 g
+- Galleggia, perché il suo volume è piccolo
+- Resta sospeso a metà, perché le densità sono uguali
+! 500 : 200 = 2,5 g/cm³, più dell’acqua: affonda. Dividendo al contrario si trova 0,4 e la conclusione opposta. Il peso da solo non basta: anche una nave è pesantissima e galleggia.
+~
+? A block of 500 g has a volume of 200 cm³. Placed in water (1 g/cm³), it:
+= Sinks, because its density is 2.5 g/cm³
+- Floats, because its density is 0.4 g/cm³
+- Sinks, because it weighs more than 100 g
+- Floats, because its volume is small
+- Hovers halfway, because the densities are equal
+! 500 ÷ 200 = 2.5 g/cm³, more than water, so it sinks. Dividing the other way gives 0.4 and the opposite conclusion. Weight alone is not enough: a ship is very heavy and floats.

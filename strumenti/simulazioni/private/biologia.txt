@@ -1,0 +1,576 @@
+? In quale camera del cuore arriva il sangue ricco di ossigeno proveniente dai polmoni?
+= Atrio sinistro
+- Atrio destro
+- Ventricolo destro
+- Ventricolo sinistro
+- Seno coronarico
+! Le vene polmonari sboccano nell’atrio sinistro, da cui il sangue passa nel ventricolo sinistro e poi nell’aorta. L’atrio destro riceve invece il sangue povero di ossigeno dalle vene cave.
+~
+? Which chamber of the heart receives oxygen-rich blood from the lungs?
+= Left atrium
+- Right atrium
+- Right ventricle
+- Left ventricle
+- Coronary sinus
+! The pulmonary veins open into the left atrium, from which blood passes to the left ventricle and then to the aorta. The right atrium receives oxygen-poor blood from the venae cavae.
+
+? Quale vaso trasporta sangue povero di ossigeno?
+= Arteria polmonare
+- Aorta
+- Arteria renale
+- Vena polmonare
+- Arteria coronaria
+! L’arteria polmonare porta ai polmoni il sangue da ossigenare. Le arterie si riconoscono perché escono dal cuore, non perché portano sangue ossigenato: per questo la vena polmonare è l’altra eccezione.
+~
+? Which vessel carries oxygen-poor blood?
+= Pulmonary artery
+- Aorta
+- Renal artery
+- Pulmonary vein
+- Coronary artery
+! The pulmonary artery takes blood to the lungs to be oxygenated. Arteries are defined by leaving the heart, not by carrying oxygenated blood, which is why the pulmonary vein is the other exception.
+
+? Dove avviene la maggior parte dell’assorbimento dei nutrienti?
+= Nell’intestino tenue
+- Nello stomaco
+- Nell’intestino crasso
+- Nell’esofago
+- Nel fegato
+! I villi e i microvilli dell’intestino tenue offrono una superficie enorme. L’intestino crasso assorbe soprattutto acqua e sali; il fegato elabora i nutrienti già assorbiti.
+~
+? Where are most nutrients absorbed?
+= In the small intestine
+- In the stomach
+- In the large intestine
+- In the oesophagus
+- In the liver
+! The villi and microvilli of the small intestine offer a huge surface. The large intestine mainly absorbs water and salts; the liver processes nutrients that have already been absorbed.
+
+? Qual è la funzione principale della bile?
+= Emulsionare i grassi
+- Digerire le proteine
+- Neutralizzare i batteri
+- Trasportare il glucosio
+- Scindere l’amido
+! I sali biliari dividono i grassi in goccioline, su cui le lipasi lavorano meglio. La bile non contiene enzimi digestivi: facilita la digestione, ma non la compie.
+~
+? What is the main function of bile?
+= To emulsify fats
+- To digest proteins
+- To neutralise bacteria
+- To transport glucose
+- To break down starch
+! Bile salts split fats into small droplets, on which lipases work better. Bile contains no digestive enzymes: it helps digestion but does not carry it out.
+
+? Quale ormone fa abbassare la concentrazione di glucosio nel sangue?
+= Insulina
+- Glucagone
+- Adrenalina
+- Cortisolo
+- Tiroxina
+! L’insulina favorisce l’ingresso del glucosio nelle cellule e la formazione di glicogeno. Il glucagone, prodotto anch’esso dal pancreas, ha l’effetto opposto ed è la confusione più comune.
+~
+? Which hormone lowers the concentration of glucose in the blood?
+= Insulin
+- Glucagon
+- Adrenaline
+- Cortisol
+- Thyroxine
+! Insulin helps glucose enter cells and favours glycogen formation. Glucagon, also produced by the pancreas, has the opposite effect and is the most common confusion.
+
+? In quale parte del nefrone avviene la filtrazione del sangue?
+= Nel glomerulo
+- Nell’ansa di Henle
+- Nel tubulo contorto prossimale
+- Nel tubulo contorto distale
+- Nel dotto collettore
+! La pressione spinge acqua e piccole molecole fuori dai capillari del glomerulo. Nei tubuli e nel dotto collettore il filtrato viene poi modificato da riassorbimento e secrezione.
+~
+? In which part of the nephron is blood filtered?
+= In the glomerulus
+- In the loop of Henle
+- In the proximal convoluted tubule
+- In the distal convoluted tubule
+- In the collecting duct
+! Pressure pushes water and small molecules out of the capillaries of the glomerulus. In the tubules and the collecting duct the filtrate is then changed by reabsorption and secretion.
+
+? L’urina di una persona sana normalmente NON contiene:
+= Glucosio
+- Urea
+- Sodio
+- Acqua
+- Creatinina
+! Il glucosio viene filtrato, ma i tubuli lo riassorbono tutto. Quando nel sangue è troppo il riassorbimento non basta, e il glucosio compare nelle urine, come nel diabete non trattato.
+~
+? The urine of a healthy person normally does NOT contain:
+= Glucose
+- Urea
+- Sodium
+- Water
+- Creatinine
+! Glucose is filtered, but the tubules reabsorb all of it. When there is too much in the blood, reabsorption is not enough and glucose appears in the urine, as in untreated diabetes.
+
+? Durante l’inspirazione il diaframma:
+= Si contrae e si abbassa
+- Si contrae e si alza
+- Si rilascia e si abbassa
+- Si rilascia e si alza
+- Resta fermo
+! Contraendosi il diaframma si appiattisce verso il basso, il torace si allarga e l’aria entra. Quando si rilascia risale: è l’espirazione.
+~
+? During inhalation the diaphragm:
+= Contracts and moves down
+- Contracts and moves up
+- Relaxes and moves down
+- Relaxes and moves up
+- Does not move
+! When it contracts, the diaphragm flattens downwards, the chest widens and air flows in. When it relaxes it rises again, and we breathe out.
+
+? Quale proteina trasporta la maggior parte dell’ossigeno nel sangue?
+= Emoglobina
+- Mioglobina
+- Albumina
+- Fibrinogeno
+- Collagene
+! L’emoglobina si trova nei globuli rossi e lega fino a quattro molecole di ossigeno. La mioglobina è simile, ma sta nei muscoli e funziona da riserva.
+~
+? Which protein carries most of the oxygen in the blood?
+= Haemoglobin
+- Myoglobin
+- Albumin
+- Fibrinogen
+- Collagen
+! Haemoglobin is found in red blood cells and binds up to four oxygen molecules. Myoglobin is similar, but it is found in muscles and acts as a store.
+
+? Quali cellule producono gli anticorpi?
+= Le plasmacellule, nate dai linfociti B
+- I linfociti T citotossici
+- I macrofagi
+- I globuli rossi
+- Le piastrine
+! I linfociti B attivati diventano plasmacellule e liberano anticorpi. I linfociti T citotossici invece uccidono direttamente le cellule infette.
+~
+? Which cells produce antibodies?
+= Plasma cells, derived from B lymphocytes
+- Cytotoxic T lymphocytes
+- Macrophages
+- Red blood cells
+- Platelets
+! Activated B lymphocytes become plasma cells and release antibodies. Cytotoxic T lymphocytes instead kill infected cells directly.
+
+? Perché un vaccino protegge a distanza di tempo?
+= Fa nascere cellule della memoria specifiche
+- Resta nel sangue per tutta la vita
+- Uccide direttamente i virus che entrano
+- Rende la pelle impermeabile ai microbi
+- Fornisce anticorpi già pronti e permanenti
+! Il vaccino presenta un antigene e il sistema immunitario forma linfociti della memoria, pronti a una risposta più rapida. Dare anticorpi già pronti è la sieroterapia: agisce subito, ma dura poco.
+~
+? Why does a vaccine protect for a long time?
+= It creates specific memory cells
+- It stays in the blood for life
+- It directly kills incoming viruses
+- It makes the skin proof against microbes
+- It supplies ready-made, permanent antibodies
+! The vaccine presents an antigen and the immune system forms memory lymphocytes, ready for a faster response. Giving ready-made antibodies is serum therapy: it acts at once but does not last.
+
+? In un neurone, quale parte porta di norma il segnale verso altre cellule?
+= Assone
+- Dendrite
+- Corpo cellulare
+- Nucleo
+- Guaina mielinica
+! L’assone conduce il potenziale d’azione dal corpo cellulare alle terminazioni. I dendriti ricevono i segnali; la mielina isola l’assone e ne aumenta la velocità.
+~
+? In a neuron, which part normally carries the signal towards other cells?
+= Axon
+- Dendrite
+- Cell body
+- Nucleus
+- Myelin sheath
+! The axon carries the action potential from the cell body to its endings. Dendrites receive signals; myelin insulates the axon and speeds up conduction.
+
+? In una sinapsi chimica il segnale passa da un neurone all’altro grazie a:
+= Un neurotrasmettitore liberato nello spazio sinaptico
+- Il contatto diretto fra i due citoplasmi
+- Un ormone trasportato dal sangue
+- Il passaggio di mRNA da una cellula all’altra
+- Un salto di elettroni attraverso la membrana
+! Le vescicole liberano il neurotrasmettitore, che si lega ai recettori della cellula seguente. Il contatto diretto fra citoplasmi è tipico delle sinapsi elettriche.
+~
+? In a chemical synapse the signal passes from one neuron to the next through:
+= A neurotransmitter released into the synaptic cleft
+- Direct contact between the two cytoplasms
+- A hormone carried by the blood
+- The transfer of mRNA from one cell to the other
+- Electrons jumping across the membrane
+! Vesicles release the neurotransmitter, which binds to receptors on the next cell. Direct contact between cytoplasms is typical of electrical synapses.
+
+? Quale ione, liberato dal reticolo sarcoplasmatico, avvia la contrazione muscolare?
+= Calcio
+- Sodio
+- Potassio
+- Cloro
+- Magnesio
+! Il calcio si lega alla troponina e libera i siti in cui la miosina aggancia l’actina. Il sodio serve prima, per il potenziale d’azione sulla membrana della fibra.
+~
+? Which ion, released from the sarcoplasmic reticulum, starts muscle contraction?
+= Calcium
+- Sodium
+- Potassium
+- Chloride
+- Magnesium
+! Calcium binds troponin and exposes the sites where myosin attaches to actin. Sodium acts earlier, in the action potential on the fibre’s membrane.
+
+? In quale organo avviene di norma la fecondazione umana?
+= Nella tuba uterina
+- Nell’ovaio
+- Nell’utero
+- Nella vagina
+- Nella cervice
+! L’ovocita viene fecondato nella tuba; l’embrione arriva nell’utero alcuni giorni dopo e lì si annida. Utero e fecondazione si associano facilmente per errore.
+~
+? Where does human fertilisation normally take place?
+= In the uterine tube
+- In the ovary
+- In the uterus
+- In the vagina
+- In the cervix
+! The oocyte is fertilised in the tube; the embryo reaches the uterus a few days later and implants there. Linking fertilisation with the uterus is an easy mistake.
+
+? Quale ormone, con il suo picco, provoca l’ovulazione?
+= LH
+- Progesterone
+- Ossitocina
+- Prolattina
+- hCG
+! Il picco di LH, prodotto dall’ipofisi, fa liberare l’ovocita. Il progesterone aumenta dopo, prodotto dal corpo luteo; l’hCG compare con la gravidanza.
+~
+? Which hormone triggers ovulation when it peaks?
+= LH
+- Progesterone
+- Oxytocin
+- Prolactin
+- hCG
+! The peak of LH, produced by the pituitary gland, makes the ovary release the oocyte. Progesterone rises later, from the corpus luteum; hCG appears with pregnancy.
+
+? Quale ghiandola produce gli ormoni che controllano molte altre ghiandole?
+= Ipofisi
+- Pancreas
+- Tiroide
+- Timo
+- Ghiandola surrenale
+! L’ipofisi libera TSH, ACTH, FSH e LH, che agiscono su tiroide, surreni e gonadi. A sua volta è controllata dall’ipotalamo.
+~
+? Which gland produces hormones that control many other glands?
+= Pituitary gland
+- Pancreas
+- Thyroid
+- Thymus
+- Adrenal gland
+! The pituitary releases TSH, ACTH, FSH and LH, which act on the thyroid, adrenals and gonads. It is itself controlled by the hypothalamus.
+
+? Quando la temperatura del corpo sale troppo, quale risposta aiuta ad abbassarla?
+= Dilatazione dei vasi della pelle
+- Contrazione dei vasi della pelle
+- Brividi
+- Aumento del metabolismo
+- Riduzione del sudore
+! Con i vasi dilatati arriva più sangue in superficie e si perde più calore. Brividi e vasocostrizione fanno il contrario: servono quando fa freddo. È un esempio di feedback negativo.
+~
+? When body temperature rises too much, which response helps to lower it?
+= Widening of the skin’s blood vessels
+- Narrowing of the skin’s blood vessels
+- Shivering
+- Faster metabolism
+- Reduced sweating
+! With wider vessels more blood reaches the surface and more heat is lost. Shivering and narrowing do the opposite: they help in the cold. This is an example of negative feedback.
+
+? Secondo la teoria della selezione naturale, in una popolazione diventano più frequenti:
+= I caratteri ereditari di chi lascia più discendenti
+- I caratteri acquisiti con l’uso durante la vita
+- I caratteri degli individui più forti fisicamente
+- I caratteri di cui la specie sente il bisogno
+- I caratteri comparsi più di recente
+! Conta il successo riproduttivo, purché il carattere sia ereditario. L’idea che l’uso modifichi i caratteri trasmessi ai figli è di Lamarck, non di Darwin.
+~
+? According to natural selection, which traits become more common in a population?
+= Inherited traits of those who leave more offspring
+- Traits acquired through use during life
+- Traits of the physically strongest individuals
+- Traits that the species feels it needs
+- Traits that appeared most recently
+! What counts is reproductive success, provided the trait can be inherited. The idea that use changes the traits passed on to children is Lamarck’s, not Darwin’s.
+
+? L’uso eccessivo di antibiotici rende più comuni i batteri resistenti perché:
+= I batteri già resistenti sopravvivono e si moltiplicano
+- Gli antibiotici creano apposta mutazioni utili
+- Le persone diventano resistenti all’antibiotico
+- I batteri imparano a evitare il farmaco
+- Gli antibiotici nutrono i batteri resistenti
+! Le mutazioni avvengono per caso; l’antibiotico elimina i batteri sensibili e lascia spazio agli altri. A diventare resistenti sono i batteri, non le persone.
+~
+? Overuse of antibiotics makes resistant bacteria more common because:
+= Bacteria that are already resistant survive and multiply
+- Antibiotics deliberately create useful mutations
+- People become resistant to the antibiotic
+- Bacteria learn to avoid the drug
+- Antibiotics feed resistant bacteria
+! Mutations happen by chance; the antibiotic removes sensitive bacteria and leaves room for the others. It is bacteria that become resistant, not people.
+
+? L’ala di un pipistrello e il braccio umano hanno le stesse ossa disposte allo stesso modo. Sono strutture:
+= Omologhe
+- Analoghe
+- Vestigiali
+- Convergenti
+- Identiche per funzione
+! La stessa struttura deriva da un antenato comune, anche se la funzione è diversa. Analoghe sono invece l’ala del pipistrello e quella della farfalla: stessa funzione, origine diversa.
+~
+? A bat’s wing and a human arm have the same bones in the same arrangement. They are:
+= Homologous structures
+- Analogous structures
+- Vestigial structures
+- Convergent structures
+- Structures with the same function
+! The same structure comes from a common ancestor, even if the function differs. A bat’s wing and a butterfly’s wing are analogous: same function, different origin.
+
+? In una catena alimentare, perché di solito ci sono pochi livelli?
+= A ogni livello gran parte dell’energia si disperde
+- I predatori mangiano solo una volta al giorno
+- La materia sparisce passando da un livello all’altro
+- Le piante producono energia solo di giorno
+- I grandi predatori vivono meno delle prede
+! In media solo circa il 10% dell’energia passa al livello successivo; il resto si perde soprattutto come calore. La materia invece non sparisce: viene riciclata dai decompositori.
+~
+? Why do food chains usually have only a few levels?
+= Much of the energy is lost at each level
+- Predators eat only once a day
+- Matter disappears from one level to the next
+- Plants produce energy only during the day
+- Large predators live less long than their prey
+! On average only about 10% of the energy passes to the next level; the rest is lost mainly as heat. Matter does not disappear: decomposers recycle it.
+
+? Quale tra questi organismi è un produttore?
+= Alga verde
+- Fungo
+- Lombrico
+- Lupo
+- Batterio decompositore
+! L’alga verde fa la fotosintesi e produce sostanza organica. I funghi sembrano piante ma non fanno fotosintesi: assorbono sostanza organica già pronta.
+~
+? Which of these organisms is a producer?
+= Green alga
+- Fungus
+- Earthworm
+- Wolf
+- Decomposing bacterium
+! Green algae photosynthesise and make organic matter. Fungi may look like plants but do not photosynthesise: they absorb organic matter that already exists.
+
+? L’ossigeno liberato dalla fotosintesi deriva:
+= Dall’acqua
+- Dall’anidride carbonica
+- Dal glucosio
+- Dalla clorofilla
+- Dall’ATP
+! Nella fase luminosa l’acqua viene scissa e libera ossigeno. Pensare all’anidride carbonica è naturale, ma i suoi atomi finiscono negli zuccheri e nell’acqua.
+~
+? The oxygen released by photosynthesis comes from:
+= Water
+- Carbon dioxide
+- Glucose
+- Chlorophyll
+- ATP
+! In the light reactions water is split and releases oxygen. Carbon dioxide is a natural guess, but its atoms end up in sugars and water.
+
+? Dove avviene il ciclo di Calvin?
+= Nello stroma dei cloroplasti
+- Nella membrana dei tilacoidi
+- Nella matrice dei mitocondri
+- Nel citosol
+- Nel nucleo
+! Nello stroma l’anidride carbonica viene fissata usando ATP e NADPH. Questi si formano nei tilacoidi, durante la fase luminosa: è facile scambiare le due sedi.
+~
+? Where does the Calvin cycle take place?
+= In the stroma of chloroplasts
+- In the thylakoid membrane
+- In the mitochondrial matrix
+- In the cytosol
+- In the nucleus
+! In the stroma carbon dioxide is fixed using ATP and NADPH. These are made in the thylakoids during the light reactions: the two places are easily swapped.
+
+? Dove avviene la glicolisi?
+= Nel citosol
+- Nella matrice mitocondriale
+- Nella membrana interna dei mitocondri
+- Nel reticolo endoplasmatico
+- Nei lisosomi
+! La glicolisi trasforma il glucosio in piruvato nel citosol e non richiede ossigeno. Solo dopo il piruvato entra nei mitocondri per il ciclo di Krebs.
+~
+? Where does glycolysis take place?
+= In the cytosol
+- In the mitochondrial matrix
+- In the inner mitochondrial membrane
+- In the endoplasmic reticulum
+- In the lysosomes
+! Glycolysis turns glucose into pyruvate in the cytosol and needs no oxygen. Only afterwards does pyruvate enter the mitochondria for the Krebs cycle.
+
+? In un muscolo sotto sforzo, senza ossigeno sufficiente, il piruvato si trasforma in:
+= Lattato
+- Etanolo
+- Glicogeno
+- Acetil-CoA
+- Glucosio
+! La fermentazione lattica rigenera il NAD⁺ che serve alla glicolisi. L’etanolo è il prodotto della fermentazione dei lieviti, non delle cellule umane.
+~
+? In a hard-working muscle without enough oxygen, pyruvate is converted into:
+= Lactate
+- Ethanol
+- Glycogen
+- Acetyl-CoA
+- Glucose
+! Lactic fermentation regenerates the NAD⁺ needed by glycolysis. Ethanol is the product of fermentation in yeast, not in human cells.
+
+? Il daltonismo rosso-verde è recessivo e legato al cromosoma X. Una donna XX portatrice e un uomo XY che vede bene i colori hanno una figlia XX. Qual è la probabilità che sia daltonica?
+= 0%
+- 25%
+- 50%
+- 75%
+- 100%
+! La figlia riceve dal padre una X con l’allele normale, quindi può essere portatrice ma non daltonica. Il 50% riguarda i figli XY, che ricevono la sola X dalla madre.
+~
+? Red-green colour blindness is recessive and X-linked. An XX carrier and an XY man with normal colour vision have an XX daughter. What is the probability that she is colour-blind?
+! The daughter receives from her father an X with the normal allele, so she may be a carrier but not colour-blind. The 50% applies to XY children, whose only X comes from the mother.
+
+? In una cellula umana ci sono 46 cromosomi. Quanti ce ne sono in uno spermatozoo?
+= 23
+- 22
+- 44
+- 46
+- 92
+! La meiosi dimezza il numero dei cromosomi: 23, di cui 22 autosomi e uno sessuale. Il 22 conta solo gli autosomi.
+~
+? A human body cell has 46 chromosomes. How many are there in a sperm cell?
+! Meiosis halves the number of chromosomes: 23, that is 22 autosomes and one sex chromosome. The number 22 counts only the autosomes.
+
+? Incrociando due piante Aa, con A dominante, quale quota della discendenza mostra il carattere dominante?
+= 75%
+- 25%
+- 50%
+- 67%
+- 100%
+! Le combinazioni sono AA, Aa, aA e aa: tre su quattro mostrano A. Il 50% è invece la quota di eterozigoti, che è un’altra domanda.
+~
+? Two Aa plants are crossed, with A dominant. What share of the offspring shows the dominant trait?
+! The combinations are AA, Aa, aA and aa: three out of four show A. The 50% is the share of heterozygotes, which is a different question.
+
+? Quale tessuto unisce i muscoli alle ossa?
+= I tendini, di tessuto connettivo
+- I legamenti, di tessuto connettivo
+- La cartilagine, di tessuto epiteliale
+- Le fasce, di tessuto muscolare
+- Le sinapsi, di tessuto nervoso
+! I tendini collegano muscolo e osso. I legamenti sono simili, ma collegano osso con osso: è lo scambio più frequente.
+~
+? What connects muscles to bones?
+= Tendons, made of connective tissue
+- Ligaments, made of connective tissue
+- Cartilage, made of epithelial tissue
+- Fasciae, made of muscle tissue
+- Synapses, made of nervous tissue
+! Tendons connect muscle to bone. Ligaments are similar but connect bone to bone: this is the most frequent mix-up.
+
+? Quale di queste malattie è causata da un virus?
+= Morbillo
+- Tubercolosi
+- Tetano
+- Malaria
+- Colera
+! Il morbillo è virale. Tubercolosi, tetano e colera sono dovuti a batteri; la malaria a un protozoo, il plasmodio, trasmesso da una zanzara.
+~
+? Which of these diseases is caused by a virus?
+= Measles
+- Tuberculosis
+- Tetanus
+- Malaria
+- Cholera
+! Measles is viral. Tuberculosis, tetanus and cholera are caused by bacteria; malaria by a protozoan, Plasmodium, carried by a mosquito.
+
+? Un enzima lavora bene a 37 °C. A 80 °C non funziona più, soprattutto perché:
+= Perde la sua forma tridimensionale
+- Viene consumato dalla reazione
+- Si trasforma in un carboidrato
+- Il substrato diventa troppo freddo
+- Aumenta la sua energia di attivazione
+! Il calore rompe i legami deboli che mantengono la forma del sito attivo: è la denaturazione. Un enzima non viene consumato dalla reazione che accelera.
+~
+? An enzyme works well at 37 °C. At 80 °C it stops working, mainly because:
+= It loses its three-dimensional shape
+- It is used up by the reaction
+- It turns into a carbohydrate
+- The substrate becomes too cold
+- Its own activation energy increases
+! Heat breaks the weak bonds that hold the active site in shape: this is denaturation. An enzyme is not used up by the reaction it speeds up.
+
+? Quale struttura si trova nelle cellule vegetali ma NON in quelle animali?
+= Parete di cellulosa
+- Mitocondri
+- Apparato di Golgi
+- Membrana plasmatica
+- Ribosomi
+! La parete di cellulosa dà sostegno alla cellula vegetale. I mitocondri ci sono in entrambe: anche le piante respirano, ed è l’errore più comune.
+~
+? Which structure is found in plant cells but NOT in animal cells?
+= Cellulose wall
+- Mitochondria
+- Golgi apparatus
+- Plasma membrane
+- Ribosomes
+! The cellulose wall supports the plant cell. Mitochondria are present in both: plants respire too, and forgetting it is the most common mistake.
+
+? Attraverso quale tessuto l’acqua sale dalle radici alle foglie?
+= Xilema
+- Floema
+- Epidermide
+- Cambio
+- Parenchima clorofilliano
+! Lo xilema porta acqua e sali verso l’alto, spinto soprattutto dalla traspirazione. Il floema porta gli zuccheri prodotti dalle foglie al resto della pianta.
+~
+? Through which tissue does water rise from the roots to the leaves?
+= Xylem
+- Phloem
+- Epidermis
+- Cambium
+- Photosynthetic parenchyma
+! Xylem carries water and salts upwards, driven mainly by transpiration. Phloem carries the sugars made in the leaves to the rest of the plant.
+
+? Quali cellule del sangue sono frammenti cellulari che aiutano la coagulazione?
+= Le piastrine
+- I globuli rossi
+- I neutrofili
+- I linfociti
+- I monociti
+! Le piastrine derivano da grandi cellule del midollo, i megacariociti, e formano il primo tappo su una ferita. I globuli rossi finiscono nel coagulo, ma non lo avviano.
+~
+? Which blood components are cell fragments that help clotting?
+= Platelets
+- Red blood cells
+- Neutrophils
+- Lymphocytes
+- Monocytes
+! Platelets come from large bone marrow cells, megakaryocytes, and form the first plug on a wound. Red blood cells are trapped in the clot but do not start it.
+
+? Una persona di gruppo 0 negativo può donare globuli rossi:
+= A persone di qualsiasi gruppo
+- Solo a persone di gruppo 0 negativo
+- Solo a persone di gruppo AB positivo
+- Solo a persone con Rh negativo
+- A persone di gruppo A e B, ma non AB
+! I globuli rossi 0 negativo non hanno gli antigeni A, B e Rh, quindi non provocano reazione. Ricevere è un’altra cosa: chi è 0 negativo può ricevere solo sangue 0 negativo.
+~
+? A person with blood group O negative can donate red blood cells to:
+= People of any blood group
+- Only people who are O negative
+- Only people who are AB positive
+- Only people who are Rh negative
+- People of groups A and B, but not AB
+! O negative red cells lack the A, B and Rh antigens, so they cause no reaction. Receiving is different: an O negative person can receive only O negative blood.

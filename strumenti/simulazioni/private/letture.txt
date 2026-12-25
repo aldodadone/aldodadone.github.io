@@ -1,0 +1,451 @@
+## en lungo | What ice remembers
+
+Snow that falls on the high plateau of Antarctica does not melt. Each year a new layer covers the last, and under the growing weight the older snow is pressed first into a dense, granular material called firn and finally into solid ice. The process is slow. At the coldest and driest sites it may take thousands of years for a snowflake to become part of the ice proper, and the sheet that results is, in places, more than three kilometres thick. Drill down through it and you travel backwards in time.
+
+What makes this archive so valuable is not the water alone but what is trapped inside it. While the snow is still porous, air moves freely between the grains. As the grains are squeezed together the passages narrow, close, and seal off small bubbles. Each bubble is therefore a genuine sample of an ancient atmosphere, not a reconstruction of one. When a slice of ice is crushed in a vacuum, the gas escapes and its carbon dioxide can be measured directly. The best-studied continuous cores reach back some eight hundred thousand years, a period in which the climate swung repeatedly between cold glacial phases and warmer intervals like the present.
+
+There is, however, a complication that careful readers of the record must keep in mind. Because the bubbles close only at depth, perhaps fifty to a hundred metres below the surface, the air inside them is younger than the ice that surrounds it. The gap can amount to a few centuries at sites where snow accumulates quickly, and to several thousand years where it is scarce. Anyone who wishes to know whether a change in temperature came before or after a change in carbon dioxide cannot simply compare the two values found at the same depth; the difference in age has first to be estimated and removed.
+
+The temperature itself is not measured with a thermometer, of course, but inferred. Water molecules come in slightly different masses, depending on which isotopes of hydrogen and oxygen they contain. Molecules carrying the heavier forms evaporate a little less readily and condense a little more readily than the ordinary kind. As an air mass travels from the warm ocean towards the pole it cools, sheds moisture, and loses its heavy molecules first. The colder the journey, the poorer in heavy isotopes is the snow that finally falls. The proportion of heavy to light molecules in a layer thus serves as a proxy: a quantity that is easy to measure and that stands in for one that is not.
+
+Proxies are useful precisely because they are indirect, and they are hazardous for the same reason. The isotopic signal depends not only on local temperature but also on where the moisture came from and on the season in which most of the snow fell. If, in some distant millennium, winters became drier while summers stayed the same, the average composition of the yearly layer would shift towards that of summer snow, and the ice would appear to record a warming that never took place. For this reason no serious reconstruction rests on a single line of evidence. Researchers compare cores from different sites, check them against sediments from the sea floor, and measure the temperature that still lingers deep in the borehole itself.
+
+Taken together, these independent records tell a consistent story. Over the past eight hundred thousand years carbon dioxide and temperature have risen and fallen in close step, and until the industrial age the concentration of the gas never climbed much above three hundred parts per million. It now exceeds four hundred and twenty. The cores do not, by themselves, prove what the consequences will be; the past contains no exact precedent for so rapid a rise, and an archive can report only on what has happened. What the ice does offer is a scale against which the present can be measured, and by that scale the present is unusual.
+
+? What is the main purpose of the passage?
+= To explain how ice cores record past climates and how far they can be trusted
+- To prove that ice cores are the only reliable source on past climates
+- To argue that carbon dioxide has little influence on temperature
+- To describe the technical problems of drilling in Antarctica
+- To predict how high temperatures will be in the next century
+! The text presents the archive, its complications and its value. It explicitly says that no serious reconstruction rests on one source, and that the cores alone do not prove future consequences.
+
+? According to the passage, why is the air in a bubble younger than the ice around it?
+= Because bubbles close only when the snow is already deeply buried
+- Because fresh air enters through cracks made by the drill
+- Because ice forms faster than the air can escape
+- Because carbon dioxide breaks down over time
+- Because snow is older at the surface than at depth
+! Air keeps moving through the porous snow until the grains seal it off, fifty to a hundred metres down. The snow there fell long before the air was trapped.
+
+? In the passage, the word “proxy” means:
+= A measurable quantity that stands in for one that cannot be measured directly
+- A person who makes decisions for someone else
+- An error caused by an old instrument
+- A model that predicts future events
+- A sample taken from the sea floor
+! The definition follows the colon in the fourth paragraph. In everyday English a proxy may be a person acting for another, but this is not the sense used here.
+
+? How does snow formed after a colder journey differ from other snow?
+= It contains fewer heavy isotopes
+- It contains more heavy isotopes
+- It contains more trapped air
+- It contains no carbon dioxide
+- It turns into ice more quickly
+! As the air cools it loses the heavy molecules first, so what finally falls is poorer in them. The opposite answer reverses the relationship.
+
+? The example of drier winters and unchanged summers is used to show that:
+= The isotopic signal can suggest a warming that did not happen
+- Antarctic winters have become drier in recent years
+- Summer snow contains no isotopes
+- Ice cores cannot distinguish one year from another
+- Temperature has no effect on the isotopes in snow
+! If less winter snow falls, the yearly average looks more like summer snow and seems warmer. It is a hypothetical case, introduced by “if, in some distant millennium”.
+
+? To find out whether temperature or carbon dioxide changed first, researchers must:
+= Correct for the difference in age between air and ice
+- Compare the two values found at the same depth
+- Use only cores from places with little snow
+- Measure carbon dioxide in the sea instead
+- Ignore the most recent layers
+! The third paragraph says the age gap has to be estimated and removed first. Comparing values at the same depth is precisely the mistake the author warns against.
+
+? Where would the age gap between air and ice be smallest?
+= At a site where a lot of snow falls each year
+- At a site where very little snow falls each year
+- At the deepest point of the ice sheet
+- At the site with the longest record
+- At any site, because the gap is constant
+! The gap is a few centuries where snow accumulates quickly and thousands of years where it is scarce. More snow buries and seals the bubbles sooner.
+
+? Which statement about carbon dioxide is supported by the passage?
+= Its present level is higher than at any time in the core record
+- It has been constant for eight hundred thousand years
+- It rose above four hundred parts per million in several warm periods
+- It can be measured only by means of a proxy
+- It always changed long before the temperature
+! Before the industrial age it never climbed much above 300 parts per million, and now it exceeds 420. The gas in the bubbles is measured directly; only the temperature needs a proxy.
+
+? What does the author imply about predicting the future from ice cores?
+= The past helps us judge the present but offers no exact precedent
+- The future can be read directly from the older layers
+- Ice cores are useless for understanding the present
+- Predictions will be possible once deeper cores are drilled
+- A similar rise in the past shows that there is no danger
+! The last paragraph says the past contains no exact precedent for so rapid a rise, but it offers a scale against which the present can be measured.
+
+? Which finding would most strengthen a temperature reconstruction based on isotopes?
+= Agreement with independent evidence from sea-floor sediments
+- A second measurement of the same slice of ice
+- A more precise value for today’s carbon dioxide
+- The discovery that the snow came from a different ocean
+- A core with thinner yearly layers
+! The author stresses independent lines of evidence. Measuring the same slice again would check the instrument, but it would repeat any bias in the isotopic signal.
+
+## en lungo | The trouble with good news
+
+In 1948 a British study on the treatment of tuberculosis with streptomycin changed the way medicine judges its own remedies. The drug was scarce, so not every patient could receive it, and the researchers turned this shortage into an opportunity: instead of letting doctors choose who should be treated, they let chance decide. Patients assigned to the drug did better than those assigned to bed rest alone, and because the two groups had been formed at random it was hard to attribute the difference to anything else. The randomised controlled trial has since become the standard against which other forms of evidence are measured.
+
+Its strength lies in what it does to the factors nobody has thought of. If physicians select the patients who receive a new treatment, they may, with the best intentions, choose the younger or the stronger, and the treatment will look better than it is. An investigator can correct for age or weight, provided that these have been recorded, but not for a characteristic whose importance is unknown. Randomisation spreads the known and the unknown alike across both groups. It does not guarantee that the groups will be identical, for chance can be capricious when numbers are small; it guarantees only that any imbalance is not the result of somebody’s preference.
+
+A second safeguard concerns expectation. People who believe they are being treated often report feeling better, and a doctor who hopes that a drug will work may read a doubtful sign as a favourable one. In a double-blind trial neither patients nor those who assess them know who has received the active substance and who an inert copy. Blinding matters most when the outcome is a matter of judgement, such as pain or mood. When the outcome is death, there is little room for interpretation, and less harm is done if the secret cannot be kept.
+
+Yet a perfectly conducted trial can still mislead, if we never hear of the others. Imagine that twenty teams test the same useless remedy, each accepting a one-in-twenty risk of being fooled by chance. On average one of them will obtain an encouraging result. If that team publishes while the other nineteen, disappointed, leave their data in a drawer, the reader of journals will find a single positive study and no hint of failure. No one has lied, and yet the literature as a whole is false. This distortion, known as publication bias, is all the more insidious because it cannot be detected by examining the published paper, however closely.
+
+The remedy adopted in recent years is simple in principle. Trials must be entered in a public register before the first patient is enrolled, together with the outcome the researchers intend to measure. Registration serves two purposes. It leaves a trace of studies that are never published, so that silence itself becomes informative; and it prevents a subtler temptation, that of measuring many outcomes and reporting only the one that happened to turn out well. Compliance, however, remains uneven, and a register that nobody consults is of little use.
+
+It would be a mistake to conclude that trials are not to be trusted. The lesson is rather that a single study, even an excellent one, is a contribution to a conversation and not its final word. When several trials of the same treatment exist, their results can be combined in a systematic review, which begins by asking which studies ought to be there and not merely which are at hand. Such reviews are laborious and rarely make headlines. But a patient deciding whether to accept a treatment is better served by the sober average of many trials than by the most spectacular of them.
+
+? Which title best expresses the main idea of the passage?
+= Why trials are valuable, and why one result is never enough
+- Why streptomycin is still the best cure for tuberculosis
+- Why medical research cannot be trusted
+- How to become a volunteer in a clinical trial
+- Why doctors should choose who receives a treatment
+! The author praises randomised trials and then explains how the overall picture can be distorted. The final paragraph rejects the idea that trials are not to be trusted.
+
+? In the 1948 study, what made random allocation easier to adopt?
+= There was not enough of the drug for everyone
+- Patients asked to be chosen at random
+- Doctors already knew that the drug worked
+- The law required it
+- Bed rest had been shown to be harmful
+! The passage says the drug was scarce and that the researchers turned the shortage into an opportunity.
+
+? According to the passage, what is the special advantage of randomisation?
+= It also distributes factors that nobody has identified
+- It makes the two groups exactly identical
+- It allows researchers to study fewer patients
+- It removes the need to record age and weight
+- It ensures that the treatment will work
+! Known factors can be corrected for; unknown ones cannot, but randomisation spreads both. The author says explicitly that it does not guarantee identical groups.
+
+? The word “capricious”, as used in the second paragraph, is closest in meaning to:
+= Unpredictable
+- Generous
+- Dishonest
+- Precise
+- Slow
+! With small numbers chance may produce uneven groups for no reason: it is unpredictable. Nothing suggests bad faith, so “dishonest” does not fit.
+
+? For which outcome would blinding be most important?
+= The intensity of a headache reported by patients
+- The number of deaths in a year
+- The date of admission to hospital
+- The patient’s height
+- The number of tablets in a box
+! Blinding matters most when the outcome is a matter of judgement, like pain. Deaths and dates leave little room for interpretation.
+
+? In the example of the twenty teams, why does one obtain an encouraging result?
+= Because of chance alone
+- Because its patients were healthier
+- Because it falsified the data
+- Because the remedy works in some people
+- Because it used a better method
+! The remedy is described as useless and each team has a one-in-twenty risk of being fooled by chance. The text adds that no one has lied.
+
+? Why is publication bias described as “insidious”?
+= Reading the published study carefully does not reveal it
+- Only dishonest researchers cause it
+- It affects only very small studies
+- Journals refuse to admit that it exists
+- It makes useful treatments look useless
+! The problem is in the studies that are missing, not in the one we read. It usually makes a treatment look better, not worse.
+
+? How does registration prevent researchers from reporting only favourable outcomes?
+= The outcome to be measured is declared before the trial starts
+- The register publishes only negative results
+- Patients choose which outcomes to report
+- A second team repeats every trial
+- Journals no longer accept positive results
+! If the intended outcome is on record, a later switch can be noticed. Registration does not stop positive results from being published.
+
+? What does the author mean by “silence itself becomes informative”?
+= A registered trial with no published result tells us something may be missing
+- Trials without comments from patients are more reliable
+- Researchers should not talk about their work
+- Unpublished trials always hide serious harm
+- A quiet hospital produces better data
+! Without a register an unpublished trial is invisible; with one, its absence can be noticed. The text does not claim that such trials always hide harm.
+
+? With which statement would the author most probably agree?
+= A review of many trials is a better guide than one striking study
+- The most recent trial should always replace the earlier ones
+- Trials without blinding have no value at all
+- Results reported in headlines are usually the most reliable
+- Registration has already solved the problem of publication bias
+! The last sentence prefers the sober average of many trials. The author also says that compliance with registration is uneven, so the problem is not solved.
+
+## en breve | A city of borrowed heat
+
+On a summer night the centre of a large city may be several degrees warmer than the fields around it. The cause is not mainly the people, or their cars, but the materials. Asphalt and concrete absorb sunlight all day and release the stored heat slowly after sunset, while in the countryside plants cool the air by evaporating water. Tall buildings make matters worse, because they trap the heat that streets give off and slow the wind that might carry it away.
+
+This “urban heat island” is more than a curiosity. During heatwaves, the body recovers from the day’s strain mostly at night, and when nights stay hot, deaths rise, above all among older people and those who live alone. The burden is not shared equally: poorer districts often have fewer trees and less insulation.
+
+Some remedies are surprisingly simple. Light-coloured roofs reflect more sunlight, and trees offer both shade and evaporation. Air conditioning protects those who can afford it, but it moves heat from the rooms to the street, and so makes the night a little warmer for everyone else.
+
+? What is the main cause of the urban heat island, according to the passage?
+= Materials that store heat by day and release it at night
+- The heat produced by people and their cars
+- The absence of wind in the countryside
+- The use of air conditioning in poor districts
+- The light colour of modern roofs
+! The first paragraph says the cause is not mainly people or cars but the materials. Air conditioning only makes things slightly worse.
+
+? Why are hot nights particularly dangerous?
+= The body has less chance to recover from the heat of the day
+- People work more during the night
+- The sun is stronger after a hot night
+- Hospitals are closed at night
+- Trees stop producing oxygen
+! The second paragraph says that recovery happens mostly at night, so when nights stay hot deaths rise.
+
+? The author mentions poorer districts in order to show that:
+= The effects of heat are unequally distributed
+- Poorer people prefer to live in the centre
+- Trees make houses more expensive
+- Insulation increases the temperature
+- Heatwaves happen only in some districts
+! The sentence starts with “the burden is not shared equally”: fewer trees and less insulation mean greater exposure.
+
+? What is the drawback of air conditioning described in the passage?
+= It releases heat outdoors
+- It does not cool the rooms enough
+- It dries out the trees
+- It stops working during heatwaves
+- It makes roofs darker
+! It moves heat from the rooms to the street. The passage says it does protect those who can afford it.
+
+? Which measure would the author probably recommend?
+= Planting trees along the streets
+- Replacing gardens with paved squares
+- Painting roofs a darker colour
+- Building taller blocks closer together
+- Closing windows during the night
+! Trees offer shade and evaporation. The other measures would store more heat or slow the wind.
+
+## en breve | Learning from mistakes in the air
+
+For decades aviation has treated errors in an unusual way. When a pilot reports a mistake that caused no harm, the report is normally collected and studied, not punished. The reasoning is practical: an error that is punished will be hidden, and an error that is hidden will be repeated by someone else.
+
+Hospitals have begun to borrow this idea. In many of them staff can report a “near miss”, such as a wrong medicine noticed just before it was given. The aim is to ask not who was at fault but what made the mistake easy. Two drugs with similar names, stored side by side, will sooner or later be confused by someone tired and competent. Moving one of them to a different shelf does more good than reminding everybody to be careful.
+
+The comparison has its limits. Patients are more varied than aeroplanes, and emergencies cannot be postponed until the checklist is complete. Nor does a culture of reporting mean that nothing is ever anyone’s responsibility: recklessness is still recklessness. But most mistakes are made by careful people in badly designed situations, and it is the situations that can be redesigned.
+
+? Why does aviation avoid punishing harmless errors that are reported?
+= So that people keep reporting them
+- Because pilots are never responsible
+- Because such errors are not important
+- So that passengers do not hear about them
+- Because punishment would cost too much
+! Punished errors get hidden, and hidden errors get repeated. The errors are studied precisely because they are important.
+
+? What is a “near miss” in this passage?
+= A mistake noticed before it causes harm
+- A mistake that injures a patient slightly
+- A treatment that almost works
+- An appointment missed by a patient
+- A medicine that is nearly finished
+! The example is a wrong medicine noticed just before it was given. No one has been harmed.
+
+? The example of the two drugs is meant to show that:
+= Changing the environment works better than asking for attention
+- Staff should learn the names of drugs by heart
+- Tired people should not work in hospitals
+- Drugs with similar names have similar effects
+- Shelves in hospitals are usually untidy
+! Moving a drug does more good than reminding everybody to be careful: the design of the situation matters more than individual effort.
+
+? Which limit of the comparison does the author mention?
+= Medical emergencies cannot always wait for a checklist
+- Pilots are better trained than doctors
+- Hospitals have fewer employees than airlines
+- Aeroplanes are more complicated than people
+- Patients refuse to have errors reported
+! The third paragraph says that patients are more varied and that emergencies cannot be postponed. It says nothing about who is better trained.
+
+? According to the author, a culture of reporting:
+= Does not excuse reckless behaviour
+- Makes everybody equally guilty
+- Removes every form of responsibility
+- Is useful only in aviation
+- Guarantees that mistakes disappear
+! “Recklessness is still recklessness”: responsibility remains. The aim is to reduce mistakes, not to promise that they will vanish.
+
+## en breve | The map in the cab
+
+Before satellite navigation, anyone who wished to drive a black cab in London had to memorise some twenty-five thousand streets, a feat known simply as “the Knowledge”. Candidates usually needed three or four years, and many gave up.
+
+In 2000 a group of neuroscientists compared the brains of licensed drivers with those of other people. The rear part of the hippocampus, a region involved in spatial memory, was larger in the drivers, and it was larger the longer they had been in the job. The finding was striking, but it left a question open. Perhaps the training enlarged the region; or perhaps people born with a larger one were more likely to pass.
+
+To decide between the two, the researchers followed a group of candidates over several years, scanning them before and after the training. At the start there was no difference between those who would later succeed and those who would fail. At the end, only the brains of the successful candidates had changed. The adult brain, it seems, can still be reshaped by effort. The gain may have a price: on some tests of visual memory the drivers did slightly worse than others.
+
+? What question did the first study leave open?
+= Whether training causes the difference or people start out different
+- Whether the hippocampus is involved in memory
+- Whether London has too many streets to memorise
+- Whether the drivers had really passed the test
+- Whether satellite navigation is better than memory
+! The first study compared people at one moment, so it could not tell cause from selection. The passage states the two possible explanations.
+
+? Why did the second study scan the candidates before the training?
+= To check whether the groups already differed at the start
+- To choose who would be allowed to take the test
+- To teach them how to use their memory
+- To exclude people with a small hippocampus
+- To measure how many streets they knew
+! With no difference at the start, a later difference can be linked to the training. The scans were not used to select candidates.
+
+? What did the second study find?
+= Only those who passed showed a change in the brain
+- All the candidates showed the same change
+- Those who passed had a larger region from the start
+- Nobody’s brain changed during the training
+- The region became smaller in those who passed
+! At the start there was no difference; at the end only the successful candidates had changed.
+
+? In the first study, the size of the region increased with:
+= Years spent in the job
+- The driver’s height
+- The number of failed attempts
+- The use of satellite navigation
+- The number of passengers per day
+! The region was larger the longer the drivers had been in the job. This suggested, but did not prove, an effect of experience.
+
+? What does “the gain may have a price” refer to?
+= A slightly poorer performance in some visual memory tests
+- The high cost of a cab licence
+- The years without a salary during training
+- The risk of accidents while studying
+- The loss of all other spatial skills
+! The sentence after the colon explains it. The drivers did slightly worse on some tests, not on all of them.
+
+## it breve | Il pane di chi arriva tardi
+
+In molte città italiane, la sera, alcuni forni consegnano il pane invenduto ad associazioni che lo distribuiscono. Dal 2016 una legge rende più semplice questa strada: chi dona cibo ha meno pratiche da sbrigare e può ottenere una riduzione della tassa sui rifiuti. La legge non obbliga nessuno a donare. Ha scelto di togliere ostacoli invece di aggiungere multe.
+
+I risultati ci sono, ma dipendono da un dettaglio poco visibile: qualcuno deve andare a prendere il cibo, in fretta, spesso con il proprio furgone. Dove manca chi trasporta, la buona volontà dei negozi non basta. Per questo alcune associazioni chiedono di investire meno in campagne per convincere chi dona e più in mezzi, frigoriferi e turni.
+
+Resta poi una domanda più scomoda. Recuperare il cibo che avanza è giusto, ma non risolve la povertà: chi riceve il pane della sera ha comunque bisogno di un reddito, di una casa, di scegliere che cosa mangiare. Confondere le due cose fa sembrare la solidarietà una soluzione, mentre è un pezzo di strada.
+
+? Come agisce la legge del 2016, secondo il testo?
+= Facilita le donazioni senza renderle obbligatorie
+- Obbliga i forni a donare il pane invenduto
+- Punisce con una multa chi butta il cibo
+- Paga i negozi per ogni chilo donato
+- Vieta di vendere il pane del giorno prima
+! Il testo dice che la legge non obbliga nessuno e che ha tolto ostacoli invece di aggiungere multe. La riduzione riguarda la tassa sui rifiuti, non un pagamento per chilo.
+
+? Qual è, secondo il testo, il punto critico più concreto?
+= Mancano mezzi e persone per trasportare il cibo
+- I negozi non vogliono donare
+- Il pane della sera non è buono
+- Le associazioni sono troppo numerose
+- La legge è troppo severa
+! Il secondo paragrafo parla del «dettaglio poco visibile»: qualcuno deve andare a prendere il cibo. I negozi mostrano buona volontà, ma non basta.
+
+? Che cosa intende chi scrive con «è un pezzo di strada»?
+= La solidarietà aiuta, ma da sola non elimina la povertà
+- Le associazioni lavorano soprattutto per strada
+- Il trasporto del cibo è troppo lungo
+- La legge verrà cambiata presto
+- Donare il pane è una perdita di tempo
+! L’espressione è figurata e chiude il ragionamento sul reddito e sulla casa. Il testo dice anche che recuperare il cibo è giusto, quindi non è tempo perso.
+
+? Quale affermazione NON si può ricavare dal testo?
+= La maggior parte dei forni italiani dona il pane
+- Chi dona può pagare meno per i rifiuti
+- Alcune associazioni chiedono più frigoriferi
+- Donare cibo comporta meno pratiche di prima
+- Chi riceve il pane ha anche altri bisogni
+! Il testo parla di «alcuni forni», senza dire quanti siano. Le altre affermazioni si trovano tutte, con parole diverse.
+
+## it breve | Il rumore delle medie
+
+Se in una stanza ci sono nove persone che guadagnano mille euro al mese e una che ne guadagna undicimila, il guadagno medio è duemila euro. È un numero esatto, eppure non descrive nessuna delle persone presenti. La mediana, cioè il valore che sta nel mezzo quando si mettono tutti in fila, è mille euro e racconta molto meglio la situazione.
+
+La media non è sbagliata: risponde a un’altra domanda. Dice quanto toccherebbe a ciascuno se il totale fosse diviso in parti uguali, e per questo è utile a chi deve prevedere una spesa complessiva. Diventa ingannevole quando la si usa per dire com’è la vita «tipica», soprattutto se pochi valori molto grandi la trascinano verso l’alto.
+
+Lo stesso accade in medicina. Dire che una terapia allunga la vita in media di tre mesi può significare tre mesi per tutti, oppure molti anni per pochi e nulla per gli altri. Per chi deve decidere sono due notizie diverse, e un solo numero non basta a distinguerle.
+
+? Qual è l’idea principale del testo?
+= La media è utile, ma da sola può nascondere situazioni molto diverse
+- La media è un calcolo sbagliato e andrebbe evitata
+- La mediana è sempre più grande della media
+- I redditi delle persone sono quasi sempre uguali
+- In medicina i numeri non servono a decidere
+! Chi scrive dice che la media «non è sbagliata: risponde a un’altra domanda». Il problema è l’uso che se ne fa.
+
+? Nell’esempio della stanza, perché la mediana è mille euro?
+= Mettendo i guadagni in fila, al centro ci sono valori da mille euro
+- È la metà del guadagno medio
+- È il guadagno più basso della stanza
+- Si ottiene dividendo il totale per dieci
+- Si toglie il guadagno più alto e si divide per due
+! Nove valori su dieci sono mille, quindi anche i due centrali. È vero che mille è pure il valore più basso e la metà della media, ma non è questo il motivo.
+
+? In quale caso, secondo il testo, la media è lo strumento adatto?
+= Per prevedere una spesa complessiva
+- Per descrivere la persona tipica
+- Per sapere chi guadagna di più
+- Per capire quanti guariscono con una terapia
+- Per ordinare i valori dal più piccolo al più grande
+! La media distribuisce il totale in parti uguali, quindi permette di risalire al totale. Per la situazione tipica il testo preferisce la mediana.
+
+? Perché l’esempio della terapia parla di «due notizie diverse»?
+= Lo stesso beneficio medio può essere distribuito in modi opposti
+- Una delle due medie è calcolata male
+- La terapia funziona solo per tre mesi
+- Medici e pazienti usano numeri diversi
+- La seconda terapia è più nuova della prima
+! La media è la stessa, tre mesi, ma in un caso il beneficio è di tutti e nell’altro di pochi. Non c’è nessun errore di calcolo.
+
+## it breve | La lingua dei segni non è un gesto
+
+C’è chi pensa che le lingue dei segni siano una specie di mimo, uguale in tutto il mondo. Non è così. La lingua dei segni italiana, la LIS, ha una grammatica propria, diversa da quella dell’italiano, e non coincide con la lingua dei segni americana né con quella britannica, che a loro volta sono molto diverse fra loro, anche se nei due Paesi si parla inglese.
+
+In queste lingue il significato non sta solo nelle mani. Contano la posizione nello spazio, la direzione del movimento, l’espressione del viso: alzare le sopracciglia, per esempio, può trasformare un’affermazione in una domanda. Come nelle lingue parlate ci sono poesia, giochi di parole e varietà locali.
+
+In Italia la LIS è stata riconosciuta dalla Repubblica nel 2021. Il riconoscimento non è solo simbolico. In un ospedale, avere un’interprete permette a una persona sorda di capire la diagnosi e di fare domande, invece di affidarsi a un parente che riassume. Non tutte le persone sorde usano la LIS, e ognuna va ascoltata su come preferisce comunicare. Ma perché la scelta sia vera, le possibilità devono esserci.
+
+? Quale idea il testo vuole correggere?
+= Che le lingue dei segni siano un mimo universale
+- Che la LIS sia stata riconosciuta in Italia
+- Che l’espressione del viso abbia un significato
+- Che esistano poesie in lingua dei segni
+- Che in ospedale servano interpreti
+! Il primo paragrafo parte da questo luogo comune e dice «non è così». Le altre idee sono sostenute dal testo, non corrette.
+
+? Perché il testo cita le lingue dei segni americana e britannica?
+= Per mostrare che non seguono la lingua parlata del Paese
+- Per dire che sono più antiche della LIS
+- Per spiegare perché la LIS deriva dall’inglese
+- Per mostrare che sono identiche tra loro
+- Per consigliare di impararle entrambe
+! Nei due Paesi si parla inglese, ma le due lingue dei segni sono molto diverse. Quindi non sono una traduzione in gesti della lingua parlata.
+
+? Secondo il testo, che cosa cambia con un’interprete in ospedale?
+= La persona sorda può capire e fare domande direttamente
+- La diagnosi diventa più rapida
+- I parenti possono decidere al suo posto
+- La persona sorda deve imparare la LIS
+- Il personale sanitario non deve più spiegare
+! Senza interprete ci si affida spesso a un parente che riassume. Con l’interprete la comunicazione resta tra la persona e chi la cura.
+
+? Con quale affermazione sarebbe d’accordo chi ha scritto il testo?
+= Bisogna chiedere a ogni persona sorda come preferisce comunicare
+- Tutte le persone sorde dovrebbero usare la LIS
+- Il riconoscimento della LIS è solo un simbolo
+- La LIS è una versione semplificata dell’italiano
+- Le mani bastano per capire una lingua dei segni
+! Il testo ricorda che non tutte le persone sorde usano la LIS e che ognuna va ascoltata. Dice anche che il riconoscimento non è solo simbolico.

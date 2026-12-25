@@ -36,7 +36,25 @@
   // --- ascolto ---
   var SU = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   var GIU = '₀₁₂₃₄₅₆₇₈₉';
-  function daLeggere(testo) {
+  function inInglese(el) {
+    var vicino = el && el.closest('[lang]');
+    return !!vicino && vicino.lang === 'en';
+  }
+  function daLeggere(testo, inglese) {
+    if (inglese) {
+      return testo
+        .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, e) {
+          return '10 to the ' + e.replace('⁻', 'minus ').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SU.indexOf(c); });
+        })
+        .replace(/²/g, ' squared').replace(/³/g, ' cubed')
+        .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return ' ' + SU.indexOf(c); })
+        .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (c) { return ' ' + GIU.indexOf(c) + ' '; })
+        .replace(/⁺/g, ' plus').replace(/⁻/g, ' minus').replace(/→/g, ' gives ')
+        .replace(/·/g, ' times ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ')
+        .replace(/−/g, ' minus ').replace(/√/g, ' square root of ').replace(/ = /g, ' equals ')
+        .replace(/°C/g, ' degrees').replace(/Ω/g, ' ohms')
+        .replace(/\s+/g, ' ').trim();
+    }
     return testo
       .replace(/_{2,}/g, ' spazio vuoto ')
       .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, e) {
@@ -63,7 +81,7 @@
     }
     tenute = [];
   }
-  function leggi(bottone, testi) {
+  function leggi(bottone, testi, inglese) {
     var eraLui = inCorso === bottone;
     ferma();
     if (eraLui) return;
@@ -72,13 +90,13 @@
     // una frase per volta: quelle lunghe, su alcuni telefoni, si interrompono
     var frasi = [];
     testi.forEach(function (t) {
-      frasi = frasi.concat(daLeggere(t).match(/[^.?!;]+(?:[.?!;](?!\s)[^.?!;]+)*[.?!;]*/g) || []);
+      frasi = frasi.concat(daLeggere(t, inglese).match(/[^.?!;]+(?:[.?!;](?!\s)[^.?!;]+)*[.?!;]*/g) || []);
     });
-    var italiana = window.speechSynthesis.getVoices().filter(function (v) { return /^it/i.test(v.lang); })[0];
+    var adatta = window.speechSynthesis.getVoices().filter(function (v) { return (inglese ? /^en/i : /^it/i).test(v.lang); })[0];
     frasi.forEach(function (f, k) {
       var u = new SpeechSynthesisUtterance(f);
-      u.lang = 'it-IT';
-      if (italiana) u.voice = italiana;
+      u.lang = inglese ? 'en-GB' : 'it-IT';
+      if (adatta) u.voice = adatta;
       u.rate = scelte.ascolta === 'lenta' ? 0.7 : 0.95;
       u.onend = function () { if (k === frasi.length - 1 && inCorso === bottone) ferma(); };
       u.onerror = function () { if (inCorso === bottone) ferma(); };
@@ -90,8 +108,9 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ascolta';
+    b.lang = 'it';
     b.textContent = b.dataset.nome = nome;
-    b.addEventListener('click', function () { leggi(b, testi()); });
+    b.addEventListener('click', function () { leggi(b, testi(), inInglese(b.parentElement)); });
     return b;
   }
 
@@ -130,6 +149,14 @@
       ascolta.classList.add('ascolta-domanda');
       domanda.after(ascolta);
     } else if (!scelte.ascolta && ascolta) ascolta.remove();
+
+    var brano = scheda.querySelector('.brano');
+    var ascoltaBrano = brano && brano.querySelector('.ascolta');
+    if (brano && scelte.ascolta && !ascoltaBrano) {
+      brano.append(bottoneAscolta('Ascolta il testo', function () {
+        return Array.prototype.map.call(brano.querySelectorAll('p'), testo);
+      }));
+    } else if (ascoltaBrano && !scelte.ascolta) ascoltaBrano.remove();
 
     var feedback = scheda.querySelector('.feedback');
     var spiega = feedback && feedback.querySelector('.ascolta');

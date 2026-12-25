@@ -1,0 +1,827 @@
+{
+ "biologia": [
+  {
+   "id": "Q-0003",
+   "domanda": "Quale delle seguenti strutture è presente nei batteri Gram-negativi ma assente nei Gram-positivi?",
+   "opzioni": [
+    "Parete cellulare con peptidoglicano",
+    "Membrana plasmatica",
+    "Membrana esterna",
+    "Ribosomi 70S",
+    "Nucleoide"
+   ],
+   "risposta": 2,
+   "spiegazione": "I Gram-negativi hanno un sottile strato di peptidoglicano racchiuso da una membrana esterna con lipopolisaccaride; i Gram-positivi hanno uno strato spesso di peptidoglicano e nessuna membrana esterna. L’errore più frequente è scegliere la parete con peptidoglicano, che invece è presente in entrambi i gruppi."
+  },
+  {
+   "id": "Q-0004",
+   "domanda": "Nel ciclo lisogenico di un batteriofago temperato, il genoma virale:",
+   "opzioni": [
+    "Viene replicato subito e porta alla lisi della cellula ospite",
+    "Si integra nel cromosoma batterico e viene replicato insieme a esso",
+    "Viene retrotrascritto in DNA dalla trascrittasi inversa",
+    "Resta libero nel citoplasma senza essere mai replicato",
+    "Viene degradato dagli enzimi di restrizione del batterio"
+   ],
+   "risposta": 1,
+   "spiegazione": "Nel ciclo lisogenico il DNA del fago si integra nel cromosoma batterico come profago e viene copiato a ogni divisione della cellula, finché uno stimolo non lo induce a entrare nel ciclo litico. La prima opzione descrive invece il ciclo litico; la retrotrascrizione è tipica dei retrovirus, non dei batteriofagi."
+  },
+  {
+   "id": "Q-0006",
+   "domanda": "L’eterocromatina, rispetto all’eucromatina, è:",
+   "opzioni": [
+    "Meno condensata e trascrizionalmente più attiva",
+    "Priva di istoni",
+    "Presente solo durante la mitosi",
+    "Più condensata e in genere trascrizionalmente poco attiva",
+    "Localizzata esclusivamente nel nucleolo"
+   ],
+   "risposta": 3,
+   "spiegazione": "L’eterocromatina è la cromatina più compatta del nucleo interfasico: il DNA è poco accessibile ai fattori di trascrizione e quindi in genere poco trascritto. Anche l’eterocromatina contiene istoni ed è presente in interfase; la prima opzione descrive l’eucromatina, con cui spesso viene scambiata."
+  },
+  {
+   "id": "Q-0008",
+   "domanda": "Durante la replicazione del DNA, quale enzima unisce tra loro i frammenti di Okazaki del filamento lento?",
+   "opzioni": [
+    "DNA elicasi",
+    "DNA primasi",
+    "Topoisomerasi",
+    "Telomerasi",
+    "DNA ligasi"
+   ],
+   "risposta": 4,
+   "spiegazione": "Dopo che i primer di RNA sono stati rimossi e sostituiti con DNA, la DNA ligasi forma il legame fosfodiestere che salda i frammenti di Okazaki. L’elicasi separa i filamenti, la primasi sintetizza i primer e la topoisomerasi scioglie la tensione torsionale davanti alla forcella."
+  },
+  {
+   "id": "Q-0009",
+   "domanda": "Una mutazione impedisce al repressore lac di legarsi all’operatore. In un terreno privo sia di lattosio sia di glucosio, i geni dell’operone lac:",
+   "opzioni": [
+    "Vengono trascritti anche in assenza di lattosio",
+    "Non vengono trascritti perché manca l’induttore",
+    "Vengono trascritti solo dopo l’aggiunta di lattosio",
+    "Vengono trascritti solo se si aggiunge glucosio",
+    "Non vengono trascritti perché la RNA polimerasi non riconosce il promotore"
+   ],
+   "risposta": 0,
+   "spiegazione": "Il lattosio, attraverso l’allolattosio, agisce solo staccando il repressore dall’operatore. Se il repressore non può legarsi, l’operone è espresso in modo costitutivo; in più l’assenza di glucosio mantiene attivo il complesso cAMP-CAP, che favorisce la trascrizione. Chi sceglie la B o la C ragiona come se il repressore funzionasse ancora."
+  },
+  {
+   "id": "Q-0012",
+   "domanda": "Le proteine destinate alla degradazione da parte del proteasoma vengono marcate con:",
+   "opzioni": [
+    "Gruppi fosfato",
+    "Mannosio-6-fosfato",
+    "Catene di poliubiquitina",
+    "Gruppi acetile",
+    "Una sequenza segnale riconosciuta dalla SRP"
+   ],
+   "risposta": 2,
+   "spiegazione": "Le ubiquitina-ligasi legano più molecole di ubiquitina in catena ai residui di lisina della proteina; la catena di poliubiquitina viene riconosciuta dal proteasoma 26S. Il mannosio-6-fosfato è invece il segnale che indirizza gli enzimi ai lisosomi: è la confusione più frequente."
+  },
+  {
+   "id": "Q-0013",
+   "domanda": "Una donna di gruppo sanguigno A, il cui padre è di gruppo 0, ha figli con un uomo di gruppo AB. Quale gruppo sanguigno NON può avere nessuno dei loro figli?",
+   "opzioni": [
+    "Gruppo A",
+    "Gruppo 0",
+    "Gruppo AB",
+    "Gruppo B",
+    "Tutti i gruppi sono possibili"
+   ],
+   "risposta": 1,
+   "spiegazione": "La donna ha ricevuto dal padre l’allele i, quindi è IᴬI. L’uomo è IᴬIᴮ. I figli possono essere IᴬIᴬ o Iᴬi (gruppo A), IᴬIᴮ (gruppo AB) o Iᴮi (gruppo B). Per il gruppo 0 servono due alleli i, ma il padre non ne ha: il gruppo 0 è impossibile."
+  },
+  {
+   "id": "Q-0014",
+   "domanda": "Un uomo affetto da una malattia recessiva legata al cromosoma X ha una figlia con una donna sana e non portatrice. Se questa figlia avrà un figlio maschio con un uomo sano, qual è la probabilità che il bambino sia affetto?",
+   "opzioni": [
+    "0",
+    "1/8",
+    "1/4",
+    "1/2",
+    "1"
+   ],
+   "risposta": 3,
+   "spiegazione": "Il padre affetto trasmette il suo cromosoma X a tutte le figlie, quindi la figlia è sicuramente portatrice. Ogni suo figlio maschio riceve da lei uno dei due X con la stessa probabilità, perciò è affetto nel 50% dei casi. Chi risponde 1/4 moltiplica anche per la probabilità di avere un maschio, che però la domanda dà già per certo."
+  },
+  {
+   "id": "Q-0015",
+   "domanda": "Il cariotipo 45,X corrisponde a:",
+   "opzioni": [
+    "Sindrome di Klinefelter",
+    "Sindrome di Down",
+    "Trisomia 18",
+    "Sindrome dell’X fragile",
+    "Sindrome di Turner"
+   ],
+   "risposta": 4,
+   "spiegazione": "45,X indica la monosomia del cromosoma X: è la sindrome di Turner. La sindrome di Klinefelter è 47,XXY. L’X fragile non è un’alterazione del numero dei cromosomi ma una mutazione genica, dovuta all’espansione di triplette ripetute."
+  },
+  {
+   "id": "Q-0017",
+   "domanda": "La pompa sodio-potassio, per ogni molecola di ATP idrolizzata:",
+   "opzioni": [
+    "Porta 3 Na⁺ fuori dalla cellula e 2 K⁺ dentro",
+    "Porta 2 Na⁺ fuori dalla cellula e 3 K⁺ dentro",
+    "Porta 3 Na⁺ dentro la cellula e 2 K⁺ fuori",
+    "Porta 1 Na⁺ fuori dalla cellula e 1 K⁺ dentro",
+    "Sposta gli ioni secondo gradiente senza consumare energia"
+   ],
+   "risposta": 0,
+   "spiegazione": "La Na⁺/K⁺-ATPasi è un trasporto attivo primario: con l’energia di un ATP espelle 3 ioni sodio e importa 2 ioni potassio, contro i rispettivi gradienti. Lo squilibrio di cariche la rende elettrogenica e contribuisce al potenziale di membrana. L’errore tipico è invertire i due numeri."
+  },
+  {
+   "id": "Q-0018",
+   "domanda": "Una proteina con un segnale di localizzazione nucleare entra nel nucleo legata all’importina. Una volta nel nucleo, che cosa provoca il distacco della proteina dall’importina?",
+   "opzioni": [
+    "L’idrolisi di ATP da parte delle nucleoporine",
+    "Il legame di Ran-GDP all’importina",
+    "Il legame di Ran-GTP all’importina",
+    "La fosforilazione della proteina da parte di RanGAP",
+    "La degradazione dell’importina nel proteasoma"
+   ],
+   "risposta": 2,
+   "spiegazione": "Nel nucleo il fattore RanGEF mantiene alta la concentrazione di Ran-GTP. Ran-GTP si lega all’importina e ne cambia la conformazione, così la proteina trasportata viene rilasciata; il complesso importina-Ran-GTP torna poi nel citoplasma. RanGAP, che si trova nel citoplasma, stimola l’idrolisi del GTP di Ran: non fosforila nulla."
+  },
+  {
+   "id": "Q-0020",
+   "domanda": "La particella di riconoscimento del segnale (SRP):",
+   "opzioni": [
+    "Taglia la sequenza segnale nel lume del reticolo endoplasmatico",
+    "Trasporta le proteine dall’apparato di Golgi alla membrana plasmatica",
+    "Marca le proteine mal ripiegate per la degradazione",
+    "Riconosce la sequenza segnale della proteina nascente e porta il ribosoma sul reticolo endoplasmatico",
+    "Riconosce il segnale di localizzazione nucleare"
+   ],
+   "risposta": 3,
+   "spiegazione": "La SRP si lega alla sequenza segnale appena esce dal ribosoma, rallenta la traduzione e porta il complesso sul suo recettore nella membrana del RE, dove il ribosoma si aggancia al traslocone. Il taglio della sequenza segnale lo fa invece la peptidasi del segnale, nel lume del RE."
+  },
+  {
+   "id": "Q-0022",
+   "domanda": "Gli enzimi idrolitici destinati ai lisosomi vengono riconosciuti e smistati nel trans-Golgi grazie a:",
+   "opzioni": [
+    "La sequenza KDEL",
+    "Il mannosio-6-fosfato",
+    "L’ubiquitina",
+    "Il segnale di localizzazione nucleare",
+    "La sequenza segnale riconosciuta dalla SRP"
+   ],
+   "risposta": 1,
+   "spiegazione": "Nel cis-Golgi gli enzimi lisosomiali ricevono un residuo di mannosio-6-fosfato, riconosciuto nel trans-Golgi da recettori che li impacchettano in vescicole dirette agli endosomi e poi ai lisosomi. La sequenza KDEL serve invece a trattenere le proteine nel reticolo endoplasmatico."
+  },
+  {
+   "id": "Q-0024",
+   "domanda": "Quale proteina motrice trasporta in genere le vescicole lungo i microtubuli verso l’estremità meno, cioè verso il centrosoma?",
+   "opzioni": [
+    "Dineina",
+    "Chinesina",
+    "Miosina II",
+    "Proteina tau",
+    "Dinamina"
+   ],
+   "risposta": 0,
+   "spiegazione": "Le dineine si muovono verso l’estremità meno dei microtubuli, cioè verso il centro della cellula; la maggior parte delle chinesine va invece verso l’estremità più, verso la periferia. La miosina si muove sui filamenti di actina; tau è una proteina associata ai microtubuli che non trasporta carichi; la dinamina serve a staccare le vescicole dalla membrana."
+  },
+  {
+   "id": "Q-0025",
+   "domanda": "Quale delle seguenti funzioni è svolta dai perossisomi?",
+   "opzioni": [
+    "Sintesi delle proteine di secrezione",
+    "Fosforilazione ossidativa",
+    "Β-ossidazione degli acidi grassi a catena molto lunga",
+    "Glicosilazione delle proteine",
+    "Degradazione delle proteine marcate con ubiquitina"
+   ],
+   "risposta": 2,
+   "spiegazione": "I perossisomi accorciano gli acidi grassi a catena molto lunga con la β-ossidazione e detossificano il perossido di idrogeno con la catalasi. Nella sindrome di Zellweger, in cui i perossisomi non si formano, questi acidi grassi si accumulano. La fosforilazione ossidativa avviene invece nei mitocondri."
+  },
+  {
+   "id": "Q-0026",
+   "domanda": "Quali giunzioni permettono il passaggio diretto di ioni e piccole molecole tra il citoplasma di due cellule adiacenti?",
+   "opzioni": [
+    "Giunzioni occludenti",
+    "Giunzioni aderenti",
+    "Desmosomi",
+    "Emidesmosomi",
+    "Giunzioni comunicanti"
+   ],
+   "risposta": 4,
+   "spiegazione": "Le giunzioni comunicanti (gap junction) sono formate da connessoni, canali fatti di connessine che mettono in comunicazione i citoplasmi di due cellule. Così passano ioni e piccole molecole, come nel muscolo cardiaco. Le occludenti sigillano lo spazio tra le cellule, aderenti e desmosomi le ancorano tra loro, gli emidesmosomi le ancorano alla lamina basale."
+  },
+  {
+   "id": "Q-0027",
+   "domanda": "Una tossina blocca la subunità α di una proteina G stimolatoria (Gs) nello stato legato al GTP, impedendone l’attività GTPasica. Che effetto ci si aspetta sulla concentrazione di AMP ciclico nella cellula?",
+   "opzioni": [
+    "Diminuisce, perché l’adenilato ciclasi viene inibita",
+    "Aumenta e resta elevata anche in assenza del segnale",
+    "Non cambia, perché il GTP non viene consumato",
+    "Aumenta solo finché il ligando resta legato al recettore",
+    "Diminuisce, perché il cAMP viene subito degradato"
+   ],
+   "risposta": 1,
+   "spiegazione": "La subunità αs legata al GTP attiva l’adenilato ciclasi, che produce cAMP. Normalmente αs si spegne da sola idrolizzando il GTP; se l’idrolisi è bloccata resta sempre attiva, e il cAMP rimane alto anche senza ligando. È il meccanismo della tossina del colera. La D descrive la proteina G che funziona normalmente."
+  },
+  {
+   "id": "Q-0028",
+   "domanda": "Nella via di segnalazione attivata da un recettore tirosin-chinasico, la proteina Ras è nella forma attiva quando:",
+   "opzioni": [
+    "È legata al GDP",
+    "È fosforilata su un residuo di tirosina",
+    "È legata all’AMP ciclico",
+    "È legata al GTP",
+    "È legata all’ubiquitina"
+   ],
+   "risposta": 3,
+   "spiegazione": "Ras è una piccola proteina G: un fattore di scambio (GEF) le fa sostituire il GDP con il GTP, e Ras-GTP attiva la cascata delle MAP chinasi. Una proteina GAP ne stimola poi l’idrolisi del GTP, spegnendola. Le mutazioni oncogeniche di Ras la bloccano proprio nello stato legato al GTP. La fosforilazione su tirosina riguarda il recettore, non Ras."
+  },
+  {
+   "id": "Q-0030",
+   "domanda": "Una cellula diploide in fase G1 contiene una quantità di DNA indicata con 2C. Quanto DNA contiene la stessa cellula in fase G2?",
+   "opzioni": [
+    "C",
+    "2C",
+    "3C",
+    "4C",
+    "8C"
+   ],
+   "risposta": 3,
+   "spiegazione": "Durante la fase S tutto il DNA viene duplicato, quindi in G2 la cellula contiene 4C: ogni cromosoma è formato da due cromatidi fratelli. Il numero di cromosomi però resta lo stesso, 2n. Confondere quantità di DNA e numero di cromosomi è l’errore più comune."
+  },
+  {
+   "id": "Q-0031",
+   "domanda": "Nella via intrinseca dell’apoptosi, quale molecola rilasciata dai mitocondri porta alla formazione dell’apoptosoma?",
+   "opzioni": [
+    "Citocromo c",
+    "ATP sintasi",
+    "Caspasi 8",
+    "Bcl-2",
+    "P53"
+   ],
+   "risposta": 0,
+   "spiegazione": "Quando le proteine pro-apoptotiche della famiglia BCL2 permeabilizzano la membrana mitocondriale esterna, il citocromo c esce nel citosol, si lega ad Apaf-1 e forma l’apoptosoma, che attiva la caspasi 9 e poi le caspasi esecutrici. La caspasi 8 appartiene invece alla via estrinseca, attivata dai recettori di morte; Bcl-2 inibisce l’apoptosi."
+  },
+  {
+   "id": "Q-0032",
+   "domanda": "Una cellula umana (2n = 46) va incontro a meiosi. In meiosi I una coppia di cromosomi omologhi non si separa, mentre la meiosi II avviene normalmente. I quattro gameti prodotti avranno:",
+   "opzioni": [
+    "Tutti 23 cromosomi",
+    "Uno 24 cromosomi, uno 22 e due 23",
+    "Tutti 24 cromosomi",
+    "Due 23 cromosomi e due 46",
+    "Due 24 cromosomi e due 22"
+   ],
+   "risposta": 4,
+   "spiegazione": "Se gli omologhi non si separano in meiosi I, una cellula figlia riceve entrambi i cromosomi della coppia e l’altra nessuno. Dopo la meiosi II, la prima produce due gameti con 24 cromosomi e la seconda due gameti con 22. L’opzione B descrive invece la non disgiunzione in meiosi II, che colpisce una sola delle due cellule."
+  }
+ ],
+ "chimica": [
+  {
+   "id": "Q-0034",
+   "domanda": "Qual è la configurazione elettronica del potassio (Z = 19) allo stato fondamentale?",
+   "opzioni": [
+    "1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹",
+    "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹",
+    "1s² 2s² 2p⁶ 3s² 3p⁵ 4s²",
+    "1s² 2s² 2p⁶ 3s² 3p⁷",
+    "1s² 2s² 2p⁶ 3s² 3p⁶ 4p¹"
+   ],
+   "risposta": 1,
+   "spiegazione": "Dopo il 3p, completo con 6 elettroni, il diciannovesimo elettrone va nel 4s, che ha energia più bassa del 3d: per questo il potassio è un metallo alcalino del quarto periodo. Un orbitale p contiene al massimo 6 elettroni, quindi 3p⁷ è impossibile."
+  },
+  {
+   "id": "Q-0035",
+   "domanda": "Lungo un periodo della tavola periodica, procedendo da sinistra verso destra, in generale:",
+   "opzioni": [
+    "Il raggio atomico aumenta e l’energia di ionizzazione diminuisce",
+    "Il raggio atomico e l’energia di ionizzazione aumentano",
+    "Il raggio atomico e l’energia di ionizzazione diminuiscono",
+    "Il raggio atomico diminuisce e l’energia di ionizzazione aumenta",
+    "Il raggio atomico non cambia e l’elettronegatività diminuisce"
+   ],
+   "risposta": 3,
+   "spiegazione": "Lungo un periodo gli elettroni si aggiungono allo stesso livello, mentre la carica nucleare cresce: gli elettroni sono attratti più fortemente, quindi l’atomo si contrae e strappare un elettrone costa più energia. Lungo un gruppo, scendendo, avviene il contrario."
+  },
+  {
+   "id": "Q-0036",
+   "domanda": "Una reazione ha ΔH > 0 e ΔS > 0. Si può prevedere che la reazione sia spontanea:",
+   "opzioni": [
+    "A qualsiasi temperatura",
+    "A nessuna temperatura",
+    "Solo a basse temperature",
+    "Solo in presenza di un catalizzatore",
+    "Solo ad alte temperature"
+   ],
+   "risposta": 4,
+   "spiegazione": "La spontaneità dipende dal segno di ΔG = ΔH − TΔS. Con ΔH positivo e ΔS positivo, ΔG diventa negativo solo quando il termine TΔS supera ΔH, cioè ad alta temperatura. Un catalizzatore accelera la reazione ma non cambia ΔG, quindi non può renderla spontanea."
+  },
+  {
+   "id": "Q-0040",
+   "domanda": "Quale delle seguenti soluzioni acquose, tutte 0,1 M, ha la temperatura di congelamento più bassa?",
+   "opzioni": [
+    "CaCl₂",
+    "NaCl",
+    "Glucosio",
+    "Urea",
+    "Saccarosio"
+   ],
+   "risposta": 0,
+   "spiegazione": "L’abbassamento crioscopico dipende dal numero di particelle in soluzione: Δt = Kc × m × i. Glucosio, urea e saccarosio non si dissociano (i = 1), NaCl dà due ioni (i = 2), CaCl₂ ne dà tre (i = 3). A parità di concentrazione, CaCl₂ abbassa di più il punto di congelamento."
+  },
+  {
+   "id": "Q-0041",
+   "domanda": "Un globulo rosso posto in una soluzione ipotonica:",
+   "opzioni": [
+    "Raggrinzisce perché perde acqua",
+    "Si rigonfia e può andare incontro a emolisi",
+    "Non cambia volume",
+    "Perde soluti per trasporto attivo",
+    "Si rigonfia solo se la soluzione contiene glucosio"
+   ],
+   "risposta": 1,
+   "spiegazione": "In una soluzione ipotonica la concentrazione di particelle è minore che nel citoplasma: l’acqua entra nella cellula per osmosi, il globulo rosso si gonfia e può rompersi (emolisi). In una soluzione ipertonica avviene il contrario e la cellula raggrinzisce."
+  },
+  {
+   "id": "Q-0043",
+   "domanda": "Secondo la legge di Henry, a temperatura costante la quantità di un gas che si scioglie in un liquido è:",
+   "opzioni": [
+    "Inversamente proporzionale alla pressione parziale del gas",
+    "Indipendente dalla pressione",
+    "Proporzionale alla massa molare del gas",
+    "Direttamente proporzionale alla pressione parziale del gas",
+    "Tanto maggiore quanto più alta è la temperatura"
+   ],
+   "risposta": 3,
+   "spiegazione": "La legge di Henry afferma che la concentrazione di un gas disciolto è proporzionale alla sua pressione parziale sopra il liquido. Per questo un subacqueo che risale troppo in fretta libera nel sangue l’azoto disciolto ad alta pressione. La solubilità dei gas invece diminuisce all’aumentare della temperatura."
+  },
+  {
+   "id": "Q-0044",
+   "domanda": "Un catalizzatore aumenta la velocità di una reazione perché:",
+   "opzioni": [
+    "Aumenta l’energia cinetica delle molecole",
+    "Abbassa l’energia di attivazione",
+    "Sposta l’equilibrio verso i prodotti",
+    "Rende negativo il ΔG della reazione",
+    "Aumenta la concentrazione dei reagenti"
+   ],
+   "risposta": 1,
+   "spiegazione": "Il catalizzatore offre un percorso di reazione con un’energia di attivazione più bassa, quindi una frazione maggiore di urti è efficace. Non cambia ΔG né la costante di equilibrio: accelera allo stesso modo la reazione diretta e quella inversa."
+  },
+  {
+   "id": "Q-0045",
+   "domanda": "Per l’equilibrio N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g), con ΔH < 0, quale delle seguenti variazioni aumenta la resa in ammoniaca?",
+   "opzioni": [
+    "Un aumento della temperatura",
+    "Una diminuzione della pressione",
+    "Un aumento della pressione",
+    "L’aggiunta di un catalizzatore",
+    "La rimozione di parte dell’azoto"
+   ],
+   "risposta": 2,
+   "spiegazione": "Passando da 4 moli di gas a 2, un aumento di pressione sposta l’equilibrio verso il lato con meno moli gassose, cioè verso l’ammoniaca (principio di Le Châtelier). La reazione è esotermica, quindi alzare la temperatura sposta l’equilibrio verso i reagenti. Il catalizzatore non sposta l’equilibrio; togliere azoto lo sposta a sinistra."
+  },
+  {
+   "id": "Q-0048",
+   "domanda": "Un tampone contiene acido acetico (pKa = 4,75) e acetato di sodio in concentrazione dieci volte maggiore di quella dell’acido. Il pH della soluzione è circa:",
+   "opzioni": [
+    "3,75",
+    "4,75",
+    "5,75",
+    "7,00",
+    "9,25"
+   ],
+   "risposta": 2,
+   "spiegazione": "Con l’equazione di Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]) = 4,75 + log 10 = 5,75. Il valore 4,75 vale solo quando le due concentrazioni sono uguali; 3,75 si ottiene invertendo il rapporto; 9,25 è il pKb dello ione acetato."
+  },
+  {
+   "id": "Q-0049",
+   "domanda": "Il principale sistema tampone del plasma sanguigno è la coppia:",
+   "opzioni": [
+    "Ione ammonio / ammoniaca",
+    "Acido acetico / acetato",
+    "Diidrogenofosfato / idrogenofosfato",
+    "Acido carbonico / bicarbonato",
+    "Acido lattico / lattato"
+   ],
+   "risposta": 3,
+   "spiegazione": "Nel plasma il tampone più importante è acido carbonico/bicarbonato, regolato sia dai polmoni (eliminando CO₂) sia dai reni (trattenendo o eliminando bicarbonato). Il tampone fosfato conta soprattutto all’interno delle cellule e nelle urine."
+  },
+  {
+   "id": "Q-0051",
+   "domanda": "Secondo la teoria di Brønsted e Lowry, una base è una specie chimica che:",
+   "opzioni": [
+    "Cede ioni H⁺",
+    "Libera ioni OH⁻ in acqua",
+    "Accetta ioni H⁺",
+    "Accetta un doppietto elettronico",
+    "Aumenta il pH di qualsiasi soluzione"
+   ],
+   "risposta": 2,
+   "spiegazione": "Per Brønsted e Lowry un acido cede protoni e una base li accetta. Liberare OH⁻ in acqua è la definizione di base di Arrhenius; accettare un doppietto elettronico è la definizione di acido secondo Lewis."
+  },
+  {
+   "id": "Q-0052",
+   "domanda": "Una reazione di sostituzione nucleofila SN2 avviene:",
+   "opzioni": [
+    "In due stadi, con formazione di un carbocatione",
+    "Con racemizzazione del prodotto",
+    "Con una velocità che dipende solo dalla concentrazione del substrato",
+    "Più facilmente sui carboni terziari",
+    "In un solo stadio, con inversione della configurazione"
+   ],
+   "risposta": 4,
+   "spiegazione": "Nella SN2 il nucleofilo attacca il carbonio dal lato opposto al gruppo uscente, in un unico stadio: la configurazione si inverte e la velocità dipende sia dal substrato sia dal nucleofilo. Carbocatione, racemizzazione e preferenza per i carboni terziari sono invece caratteristiche della SN1."
+  },
+  {
+   "id": "Q-0053",
+   "domanda": "Quanti stereoisomeri può avere al massimo una molecola con 3 centri chirali?",
+   "opzioni": [
+    "3",
+    "4",
+    "6",
+    "8",
+    "9"
+   ],
+   "risposta": 3,
+   "spiegazione": "Ogni centro chirale può avere due configurazioni, R o S, quindi il numero massimo di stereoisomeri è 2ⁿ = 2³ = 8. Il numero può essere minore se la molecola ha un piano di simmetria (forme meso)."
+  },
+  {
+   "id": "Q-0055",
+   "domanda": "L’ossidazione di un’aldeide produce:",
+   "opzioni": [
+    "Un acido carbossilico",
+    "Un alcol primario",
+    "Un chetone",
+    "Un etere",
+    "Un estere"
+   ],
+   "risposta": 0,
+   "spiegazione": "Le aldeidi si ossidano facilmente ad acidi carbossilici; la riduzione di un’aldeide dà invece un alcol primario. I chetoni non si ottengono dalle aldeidi, ma dall’ossidazione degli alcoli secondari."
+  },
+  {
+   "id": "Q-0056",
+   "domanda": "La reazione tra un acido carbossilico e un alcol, in presenza di un acido come catalizzatore, produce:",
+   "opzioni": [
+    "Un estere e acqua",
+    "Un’ammide e acqua",
+    "Un etere e acqua",
+    "Un’anidride e acqua",
+    "Un chetone e acqua"
+   ],
+   "risposta": 0,
+   "spiegazione": "È l’esterificazione di Fischer: il gruppo −OH dell’acido e l’idrogeno dell’alcol si uniscono a formare acqua, e si forma un estere. Con un’ammina al posto dell’alcol si otterrebbe un’ammide."
+  },
+  {
+   "id": "Q-0057",
+   "domanda": "Quale dei seguenti composti è la base più forte in acqua?",
+   "opzioni": [
+    "Ammoniaca",
+    "Etilammina",
+    "Anilina",
+    "Acetammide",
+    "Fenolo"
+   ],
+   "risposta": 1,
+   "spiegazione": "Il gruppo etile spinge elettroni verso l’azoto e rende il suo doppietto più disponibile, quindi l’etilammina è più basica dell’ammoniaca. Nell’anilina il doppietto è delocalizzato sull’anello, nell’acetammide sul carbonile: entrambe sono basi molto più deboli. Il fenolo è un acido debole."
+  },
+  {
+   "id": "Q-0058",
+   "domanda": "La reazione di un’aldeide con una molecola di alcol produce:",
+   "opzioni": [
+    "Un estere",
+    "Un etere",
+    "Un acido carbossilico",
+    "Un chetone",
+    "Un emiacetale"
+   ],
+   "risposta": 4,
+   "spiegazione": "L’alcol attacca il carbonio carbonilico (addizione nucleofila) e si forma un emiacetale. Con una seconda molecola di alcol, in ambiente acido, si arriva all’acetale. È la reazione con cui gli zuccheri si chiudono ad anello."
+  },
+  {
+   "id": "Q-0060",
+   "domanda": "Al punto isoelettrico, un amminoacido in soluzione acquosa:",
+   "opzioni": [
+    "È completamente protonato",
+    "Ha carica netta positiva",
+    "Ha carica netta zero",
+    "Non ha gruppi ionizzati",
+    "Migra verso il catodo in un campo elettrico"
+   ],
+   "risposta": 2,
+   "spiegazione": "Al punto isoelettrico l’amminoacido è uno ione dipolare (zwitterione): il gruppo amminico è protonato e quello carbossilico è deprotonato, quindi le cariche si annullano. I gruppi quindi sono ionizzati, ma la carica netta è zero e l’amminoacido non migra in un campo elettrico."
+  },
+  {
+   "id": "Q-0061",
+   "domanda": "Nella cellulosa le molecole di glucosio sono unite da legami glicosidici di tipo:",
+   "opzioni": [
+    "Β(1→4)",
+    "Α(1→4)",
+    "Α(1→6)",
+    "Β(1→6)",
+    "Fosfodiestere"
+   ],
+   "risposta": 0,
+   "spiegazione": "La cellulosa è formata da glucosio unito con legami β(1→4), che danno catene lineari rigide; l’organismo umano non ha enzimi per idrolizzarli. Amido e glicogeno usano invece legami α(1→4), con ramificazioni α(1→6)."
+  },
+  {
+   "id": "Q-0062",
+   "domanda": "I trigliceridi sono esteri formati da:",
+   "opzioni": [
+    "Colesterolo e acidi grassi",
+    "Glicerolo, due acidi grassi e un gruppo fosfato",
+    "Sfingosina e un acido grasso",
+    "Glicerolo e tre acidi grassi",
+    "Glucosio e acidi grassi"
+   ],
+   "risposta": 3,
+   "spiegazione": "I trigliceridi si formano per esterificazione dei tre gruppi −OH del glicerolo con tre acidi grassi. La B descrive un glicerofosfolipide, la C la base degli sfingolipidi."
+  },
+  {
+   "id": "Q-0064",
+   "domanda": "Il glucosio e il galattosio sono:",
+   "opzioni": [
+    "Enantiomeri",
+    "Anomeri",
+    "Isomeri di funzione, perché uno è un aldoso e l’altro un chetoso",
+    "La stessa molecola in due conformazioni diverse",
+    "Epimeri, perché differiscono per la configurazione di un solo carbonio"
+   ],
+   "risposta": 4,
+   "spiegazione": "Glucosio e galattosio sono entrambi aldoesosi e differiscono solo per la configurazione del carbonio 4: sono epimeri. Gli anomeri differiscono invece al carbonio anomerico (α e β) dopo la chiusura dell’anello; aldoso e chetoso sono glucosio e fruttosio."
+  }
+ ],
+ "fisica": [
+  {
+   "id": "Q-0065",
+   "domanda": "Il pascal, unità di misura della pressione nel Sistema Internazionale, espresso in unità fondamentali equivale a:",
+   "opzioni": [
+    "kg·m·s⁻²",
+    "kg·m⁻¹·s⁻²",
+    "kg·m²·s⁻²",
+    "kg·m⁻²·s⁻¹",
+    "kg·s⁻²"
+   ],
+   "risposta": 1,
+   "spiegazione": "La pressione è una forza divisa per una superficie: 1 Pa = 1 N/m², e 1 N = 1 kg·m·s⁻². Quindi 1 Pa = kg·m·s⁻²/m² = kg·m⁻¹·s⁻². La A è il newton, la C il joule."
+  },
+  {
+   "id": "Q-0067",
+   "domanda": "Un sasso viene lasciato cadere da fermo da un’altezza di 20 m. Trascurando l’attrito dell’aria e usando g = 10 m/s², arriva al suolo con una velocità di:",
+   "opzioni": [
+    "2 m/s",
+    "10 m/s",
+    "14 m/s",
+    "20 m/s",
+    "200 m/s"
+   ],
+   "risposta": 3,
+   "spiegazione": "Per la conservazione dell’energia mgh = ½mv², quindi v = √(2gh) = √(2 × 10 × 20) = √400 = 20 m/s. La massa non conta. 200 m/s si ottiene dimenticando la radice."
+  },
+  {
+   "id": "Q-0068",
+   "domanda": "Un corpo percorre una circonferenza di raggio 2 m con velocità di modulo costante pari a 4 m/s. La sua accelerazione è:",
+   "opzioni": [
+    "Nulla, perché la velocità è costante",
+    "8 m/s², tangente alla traiettoria",
+    "2 m/s², diretta verso il centro",
+    "16 m/s², diretta verso l’esterno",
+    "8 m/s², diretta verso il centro"
+   ],
+   "risposta": 4,
+   "spiegazione": "Il modulo della velocità è costante, ma la direzione cambia di continuo: c’è quindi un’accelerazione centripeta, diretta verso il centro, di modulo v²/r = 16/2 = 8 m/s². L’idea che l’accelerazione sia nulla nasce dal confondere la velocità con il suo modulo."
+  },
+  {
+   "id": "Q-0069",
+   "domanda": "Un corpo di massa 5 kg, fermo su un piano orizzontale senza attrito, viene spinto da una forza orizzontale costante di 10 N. La sua accelerazione è:",
+   "opzioni": [
+    "0,5 m/s²",
+    "2 m/s²",
+    "5 m/s²",
+    "15 m/s²",
+    "50 m/s²"
+   ],
+   "risposta": 1,
+   "spiegazione": "Per il secondo principio della dinamica a = F/m = 10 N / 5 kg = 2 m/s². Il valore 0,5 si ottiene invertendo il rapporto, 50 moltiplicando forza e massa."
+  },
+  {
+   "id": "Q-0071",
+   "domanda": "Un motore solleva a velocità costante un carico di 50 kg per 10 m in 5 s. Usando g = 10 m/s², la potenza sviluppata è:",
+   "opzioni": [
+    "100 W",
+    "250 W",
+    "500 W",
+    "1000 W",
+    "5000 W"
+   ],
+   "risposta": 3,
+   "spiegazione": "Il lavoro contro la forza peso è L = mgh = 50 × 10 × 10 = 5000 J; la potenza è il lavoro diviso il tempo: 5000 J / 5 s = 1000 W. Chi si ferma al lavoro risponde 5000."
+  },
+  {
+   "id": "Q-0072",
+   "domanda": "Un carrello di 1 kg che viaggia a 3 m/s urta un carrello fermo di 2 kg e i due proseguono uniti. La loro velocità comune dopo l’urto è:",
+   "opzioni": [
+    "1 m/s",
+    "1,5 m/s",
+    "2 m/s",
+    "3 m/s",
+    "4,5 m/s"
+   ],
+   "risposta": 0,
+   "spiegazione": "Nell’urto si conserva la quantità di moto: 1 kg × 3 m/s = (1 + 2) kg × v, quindi v = 1 m/s. L’energia cinetica invece non si conserva, perché l’urto è completamente anelastico. Chi scambia le due masse ottiene 2 m/s."
+  },
+  {
+   "id": "Q-0074",
+   "domanda": "Una forza di 100 N agisce perpendicolarmente e in modo uniforme su una superficie di 0,5 m². La pressione è:",
+   "opzioni": [
+    "50 Pa",
+    "100 Pa",
+    "200 Pa",
+    "500 Pa",
+    "5000 Pa"
+   ],
+   "risposta": 2,
+   "spiegazione": "La pressione è il rapporto tra forza e superficie: p = 100 N / 0,5 m² = 200 Pa. Chi moltiplica invece di dividere ottiene 50 Pa."
+  },
+  {
+   "id": "Q-0076",
+   "domanda": "Un corpo di densità 800 kg/m³ viene posto in acqua (densità 1000 kg/m³). All’equilibrio il corpo:",
+   "opzioni": [
+    "Affonda",
+    "Resta sospeso a mezz’acqua",
+    "Galleggia con il 20% del volume immerso",
+    "Galleggia completamente fuori dall’acqua",
+    "Galleggia con l’80% del volume immerso"
+   ],
+   "risposta": 4,
+   "spiegazione": "Il corpo galleggia perché è meno denso dell’acqua. All’equilibrio la spinta di Archimede eguaglia il peso, e questo succede quando la frazione di volume immersa è uguale al rapporto tra le densità: 800/1000 = 80%. Il 20% è la parte che resta fuori."
+  },
+  {
+   "id": "Q-0077",
+   "domanda": "Un liquido scorre in un tubo che passa da una sezione di 4 cm² a una di 2 cm². Se nel primo tratto la velocità è 3 m/s, nel secondo tratto è:",
+   "opzioni": [
+    "1,5 m/s",
+    "3 m/s",
+    "6 m/s",
+    "12 m/s",
+    "24 m/s"
+   ],
+   "risposta": 2,
+   "spiegazione": "Per l’equazione di continuità la portata resta costante: S₁v₁ = S₂v₂, quindi v₂ = 4 × 3 / 2 = 6 m/s. Dimezzando la sezione la velocità raddoppia. Chi usa il quadrato del rapporto confonde la sezione con il raggio."
+  },
+  {
+   "id": "Q-0078",
+   "domanda": "In un’arteria con una stenosi (un restringimento), considerando il sangue come un fluido ideale, nel tratto ristretto rispetto al tratto a monte il sangue ha:",
+   "opzioni": [
+    "Velocità maggiore e pressione minore",
+    "Velocità maggiore e pressione maggiore",
+    "Velocità minore e pressione maggiore",
+    "Velocità minore e pressione minore",
+    "La stessa velocità e pressione maggiore"
+   ],
+   "risposta": 0,
+   "spiegazione": "Per l’equazione di continuità, dove la sezione è minore la velocità aumenta. Per il teorema di Bernoulli, a parità di altezza, dove la velocità è maggiore la pressione è minore. È controintuitivo: viene spontaneo pensare che in un restringimento il sangue sia «più compresso»."
+  },
+  {
+   "id": "Q-0080",
+   "domanda": "Se l’intensità di un suono aumenta di un fattore 100, il suo livello sonoro aumenta di:",
+   "opzioni": [
+    "2 dB",
+    "10 dB",
+    "20 dB",
+    "100 dB",
+    "1000 dB"
+   ],
+   "risposta": 2,
+   "spiegazione": "Il livello sonoro è β = 10 log(I/I₀): ogni fattore 10 di intensità aggiunge 10 dB. Un fattore 100 = 10² aggiunge quindi 2 × 10 = 20 dB. La scala logaritmica è il motivo per cui il nostro orecchio può percepire intensità così diverse."
+  },
+  {
+   "id": "Q-0083",
+   "domanda": "In una trasformazione un gas assorbe 500 J di calore e compie sull’ambiente un lavoro di 200 J. La variazione della sua energia interna è:",
+   "opzioni": [
+    "−700 J",
+    "−300 J",
+    "+200 J",
+    "+300 J",
+    "+700 J"
+   ],
+   "risposta": 3,
+   "spiegazione": "Per il primo principio ΔU = Q − L, con Q positivo se assorbito e L positivo se compiuto dal gas: ΔU = 500 − 200 = +300 J. Chi somma i due termini ottiene +700 J, chi inverte i segni −300 J."
+  },
+  {
+   "id": "Q-0084",
+   "domanda": "In una trasformazione isoterma di un gas ideale:",
+   "opzioni": [
+    "Non c’è scambio di calore con l’ambiente",
+    "L’energia interna non varia e il calore assorbito è uguale al lavoro compiuto",
+    "Il volume resta costante e il lavoro è nullo",
+    "La pressione resta costante",
+    "La temperatura aumenta in proporzione al volume"
+   ],
+   "risposta": 1,
+   "spiegazione": "L’energia interna di un gas ideale dipende solo dalla temperatura: se T è costante, ΔU = 0 e quindi Q = L. La A descrive una trasformazione adiabatica, la C un’isocora, la D un’isobara."
+  },
+  {
+   "id": "Q-0086",
+   "domanda": "Il calore del Sole arriva sulla Terra attraversando lo spazio vuoto per:",
+   "opzioni": [
+    "Irraggiamento",
+    "Conduzione",
+    "Convezione",
+    "Evaporazione",
+    "Induzione"
+   ],
+   "risposta": 0,
+   "spiegazione": "Conduzione e convezione hanno bisogno di materia per trasmettere il calore. L’irraggiamento avviene tramite onde elettromagnetiche e si propaga anche nel vuoto."
+  },
+  {
+   "id": "Q-0087",
+   "domanda": "Se la distanza tra due cariche puntiformi raddoppia, la forza elettrica tra loro:",
+   "opzioni": [
+    "Raddoppia",
+    "Quadruplica",
+    "Si dimezza",
+    "Resta uguale",
+    "Diventa un quarto"
+   ],
+   "risposta": 4,
+   "spiegazione": "Per la legge di Coulomb la forza è inversamente proporzionale al quadrato della distanza: raddoppiando la distanza diventa 1/2² = 1/4. Chi dimentica il quadrato risponde «si dimezza»."
+  },
+  {
+   "id": "Q-0089",
+   "domanda": "Ai capi di una resistenza di 6 Ω c’è una tensione di 12 V. La corrente che la attraversa è:",
+   "opzioni": [
+    "0,5 A",
+    "2 A",
+    "6 A",
+    "18 A",
+    "72 A"
+   ],
+   "risposta": 1,
+   "spiegazione": "Per la prima legge di Ohm I = V/R = 12 V / 6 Ω = 2 A. Il valore 0,5 A si ottiene invertendo il rapporto, 72 A moltiplicando."
+  },
+  {
+   "id": "Q-0090",
+   "domanda": "Due resistenze da 6 Ω e 3 Ω sono collegate in parallelo, e questo gruppo è collegato in serie con una resistenza da 4 Ω. La resistenza equivalente del circuito è:",
+   "opzioni": [
+    "2 Ω",
+    "4 Ω",
+    "6 Ω",
+    "9 Ω",
+    "13 Ω"
+   ],
+   "risposta": 2,
+   "spiegazione": "Il parallelo vale 1/R = 1/6 + 1/3 = 1/2, quindi 2 Ω; in serie con 4 Ω si ottiene 2 + 4 = 6 Ω. Chi si ferma al parallelo risponde 2 Ω; chi mette tutto in serie 13 Ω."
+  },
+  {
+   "id": "Q-0092",
+   "domanda": "Secondo la legge di Faraday-Neumann-Lenz, in una spira conduttrice si genera una corrente indotta quando:",
+   "opzioni": [
+    "La spira è immersa in un campo magnetico costante",
+    "La spira si muove in un campo elettrico uniforme",
+    "La spira è percorsa da una corrente continua",
+    "Vicino alla spira c’è una carica elettrica ferma",
+    "Varia il flusso del campo magnetico concatenato con la spira"
+   ],
+   "risposta": 4,
+   "spiegazione": "La forza elettromotrice indotta è proporzionale alla rapidità con cui varia il flusso magnetico attraverso la spira. Un campo magnetico costante, se il flusso non cambia, non induce nulla. La legge di Lenz aggiunge che la corrente indotta si oppone alla variazione che l’ha prodotta."
+  },
+  {
+   "id": "Q-0093",
+   "domanda": "Un isotopo radioattivo ha un tempo di dimezzamento di 8 giorni. Dopo 24 giorni, la frazione di nuclei non ancora decaduti è:",
+   "opzioni": [
+    "1/16",
+    "1/8",
+    "1/4",
+    "1/3",
+    "1/2"
+   ],
+   "risposta": 1,
+   "spiegazione": "24 giorni sono tre tempi di dimezzamento: la quantità si dimezza tre volte, (1/2)³ = 1/8. Chi divide 8 per 24 ottiene 1/3, ma il decadimento non è lineare."
+  },
+  {
+   "id": "Q-0094",
+   "domanda": "Un raggio di luce passa obliquamente dall’aria al vetro, che ha indice di rifrazione maggiore. Nel vetro il raggio:",
+   "opzioni": [
+    "Si avvicina alla normale e la sua velocità diminuisce",
+    "Si allontana dalla normale e la sua velocità aumenta",
+    "Si avvicina alla normale e la sua velocità aumenta",
+    "Non devia e mantiene la stessa velocità",
+    "Si allontana dalla normale e la sua velocità diminuisce"
+   ],
+   "risposta": 0,
+   "spiegazione": "Nel mezzo con indice di rifrazione maggiore la luce è più lenta (v = c/n) e, per la legge di Snell, il raggio si avvicina alla normale. La frequenza invece resta la stessa; cambia la lunghezza d’onda."
+  },
+  {
+   "id": "Q-0095",
+   "domanda": "Secondo la legge di Lambert-Beer, se si raddoppiano sia la concentrazione della soluzione sia lo spessore attraversato dalla luce, l’assorbanza:",
+   "opzioni": [
+    "Resta uguale",
+    "Si dimezza",
+    "Raddoppia",
+    "Quadruplica",
+    "Diventa un quarto"
+   ],
+   "risposta": 3,
+   "spiegazione": "L’assorbanza è A = ε × l × c: è proporzionale sia allo spessore sia alla concentrazione. Raddoppiando entrambi, aumenta di 2 × 2 = 4 volte. Attenzione: è l’assorbanza a crescere in modo lineare, mentre la luce trasmessa diminuisce in modo esponenziale."
+  }
+ ]
+}

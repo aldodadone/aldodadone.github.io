@@ -1,0 +1,948 @@
+? Tutte le persone volontarie del canile hanno seguito il corso. Nessuna persona minorenne ha seguito il corso. Quale conclusione è necessariamente vera?
+= Nessuna persona volontaria del canile è minorenne
+- Tutte le persone maggiorenni hanno seguito il corso
+- Tutte le persone che hanno seguito il corso sono volontarie
+- Qualche persona minorenne è volontaria del canile
+- Nessuna persona maggiorenne è volontaria del canile
+! Chi è volontario ha seguito il corso, e chi ha seguito il corso non è minorenne: quindi nessun volontario è minorenne. L’errore tipico è rovesciare la prima frase: seguire il corso non basta per essere volontari.
+~
+? All the volunteers at the dog shelter have taken the course. No minor has taken the course. Which conclusion must be true?
+= No volunteer at the dog shelter is a minor
+- All adults have taken the course
+- Everyone who has taken the course is a volunteer
+- Some minors are volunteers at the dog shelter
+- No adult is a volunteer at the dog shelter
+! Volunteers have taken the course, and nobody who has taken it is a minor, so no volunteer is a minor. The usual mistake is reversing the first sentence: taking the course does not make someone a volunteer.
+
+? Alcuni medici suonano il violino. Tutti quelli che suonano il violino leggono la musica. Quale conclusione è necessariamente vera?
+= Alcuni medici leggono la musica
+- Tutti i medici leggono la musica
+- Tutti quelli che leggono la musica suonano il violino
+- Alcuni medici non leggono la musica
+- Chi non è medico non suona il violino
+! I medici che suonano il violino leggono per forza la musica, quindi almeno alcuni medici la leggono. Degli altri medici non sappiamo nulla: perciò «alcuni non la leggono» è possibile, ma non necessario.
+~
+? Some doctors play the violin. Everyone who plays the violin can read music. Which conclusion must be true?
+= Some doctors can read music
+- All doctors can read music
+- Everyone who can read music plays the violin
+- Some doctors cannot read music
+- People who are not doctors do not play the violin
+! The doctors who play the violin must be able to read music, so at least some doctors can. We know nothing about the other doctors, so “some cannot” is possible but not certain.
+
+? Qual è la negazione della frase «Tutti gli esami del sangue sono arrivati»?
+= Almeno un esame del sangue non è arrivato
+- Nessun esame del sangue è arrivato
+- Tutti gli esami del sangue non sono arrivati
+- Solo un esame del sangue è arrivato
+- Almeno un esame del sangue è arrivato
+! Per smentire «tutti» basta un solo caso contrario. «Nessuno è arrivato» è l’errore più comune: è il contrario estremo, non la negazione, perché le due frasi possono essere false insieme.
+~
+? What is the negation of the sentence “All the blood tests have arrived”?
+= At least one blood test has not arrived
+- No blood test has arrived
+- All the blood tests are late
+- Only one blood test has arrived
+- At least one blood test has arrived
+! One counterexample is enough to deny “all”. “None has arrived” is the most common mistake: it is the extreme opposite, not the negation, because both sentences could be false together.
+
+? Qual è la negazione della frase «Almeno una finestra è aperta»?
+= Tutte le finestre sono chiuse
+- Almeno una finestra è chiusa
+- Tutte le finestre sono aperte
+- Una sola finestra è chiusa
+- Non tutte le finestre sono aperte
+! Se non è vero che almeno una è aperta, allora nessuna lo è: sono tutte chiuse. «Almeno una è chiusa» può essere vera insieme alla frase di partenza, quindi non la nega.
+~
+? What is the negation of the sentence “At least one window is open”?
+= All the windows are closed
+- At least one window is closed
+- All the windows are open
+- Exactly one window is closed
+- Not all the windows are open
+! If it is false that at least one is open, then none is: they are all closed. “At least one is closed” can be true together with the original sentence, so it does not deny it.
+
+? Qual è la negazione di «Piove e fa freddo»?
+= Non piove oppure non fa freddo
+- Non piove e non fa freddo
+- Piove ma non fa freddo
+- Se non piove, fa freddo
+- Non piove, ma fa freddo
+! Una frase con «e» è falsa appena una delle due parti è falsa. «Non piove e non fa freddo» chiede troppo: nega tutte e due le parti, mentre ne basta una.
+~
+? What is the negation of “It is raining and it is cold”?
+= It is not raining or it is not cold
+- It is not raining and it is not cold
+- It is raining but it is not cold
+- If it is not raining, it is cold
+- It is not raining, but it is cold
+! A sentence joined by “and” is false as soon as one part is false. “Not raining and not cold” asks for too much: it denies both parts, while one is enough.
+
+? «Se l’ambulatorio è aperto, la luce è accesa.» La luce è spenta. Che cosa si può concludere?
+= L’ambulatorio è chiuso
+- L’ambulatorio è aperto
+- La lampadina è rotta
+- Se la luce è accesa, l’ambulatorio è aperto
+- Non si può concludere nulla
+! Se l’ambulatorio fosse aperto la luce sarebbe accesa: è spenta, quindi è chiuso. Attenzione al contrario: se la luce fosse accesa non potremmo dire nulla, perché potrebbe esserci qualcuno a pulire.
+~
+? “If the clinic is open, the light is on.” The light is off. What can be concluded?
+= The clinic is closed
+- The clinic is open
+- The bulb is broken
+- If the light is on, the clinic is open
+- Nothing can be concluded
+! If the clinic were open the light would be on. It is off, so the clinic is closed. Beware of the reverse: if the light were on, we could not conclude anything, because someone might be cleaning.
+
+? «Se Amina prende il treno delle 8, arriva in tempo.» Amina è arrivata in tempo. Quale affermazione è corretta?
+= Non si può sapere quale mezzo abbia preso
+- Ha preso il treno delle 8
+- Non ha preso il treno delle 8
+- Se non prende il treno delle 8, arriva tardi
+- Il treno delle 8 era in orario
+! La frase dice che cosa succede se prende quel treno, non che sia l’unico modo per arrivare in tempo. Concludere «ha preso il treno» è l’errore di chi scambia la conseguenza con la causa.
+~
+? “If Amina takes the 8 o’clock train, she arrives on time.” Amina arrived on time. Which statement is correct?
+= We cannot know how she travelled
+- She took the 8 o’clock train
+- She did not take the 8 o’clock train
+- If she does not take that train, she is late
+- The 8 o’clock train was on time
+! The sentence says what happens if she takes that train, not that it is the only way to be on time. Concluding “she took the train” confuses the consequence with its cause.
+
+? «Solo chi ha il tesserino entra in laboratorio.» Quale frase ha lo stesso significato?
+= Se una persona entra in laboratorio, ha il tesserino
+- Se una persona ha il tesserino, entra in laboratorio
+- Se una persona non entra in laboratorio, non ha il tesserino
+- Chi ha il tesserino è già in laboratorio
+- Qualcuno entra in laboratorio senza tesserino
+! «Solo chi» indica una condizione necessaria: senza tesserino non si entra. Però il tesserino non obbliga a entrare, e per questo la frase rovesciata è sbagliata.
+~
+? “Only people with a badge enter the laboratory.” Which sentence has the same meaning?
+= If a person enters the laboratory, they have a badge
+- If a person has a badge, they enter the laboratory
+- If a person does not enter the laboratory, they have no badge
+- Everyone with a badge is already in the laboratory
+- Someone enters the laboratory without a badge
+! “Only” marks a necessary condition: no badge, no entry. Having a badge does not oblige anyone to go in, which is why the reversed sentence is wrong.
+
+? Per iscriversi al corso è necessario, ma non sufficiente, avere 18 anni compiuti. Quale situazione è impossibile, se la regola è rispettata?
+= Una persona di 17 anni è iscritta al corso
+- Una persona di 20 anni non è iscritta al corso
+- Una persona di 18 anni è iscritta al corso
+- Una persona di 30 anni ha chiesto l’iscrizione ed è stata respinta
+- Nessuna persona di 40 anni è iscritta al corso
+! «Necessario» significa che senza quella condizione non ci si iscrive: a 17 anni non si può. «Non sufficiente» significa che anche una persona maggiorenne può restare fuori, quindi gli altri casi sono possibili.
+~
+? To enrol in the course it is necessary, but not sufficient, to be at least 18. Which situation is impossible if the rule is followed?
+= A 17-year-old is enrolled in the course
+- A 20-year-old is not enrolled in the course
+- An 18-year-old is enrolled in the course
+- A 30-year-old applied and was rejected
+- No 40-year-old is enrolled in the course
+! “Necessary” means that without it nobody can enrol, so a 17-year-old cannot. “Not sufficient” means that an adult may still be left out, so the other cases are possible.
+
+? Nessun gatto del rifugio è aggressivo. Alcuni animali del rifugio sono aggressivi. Quale conclusione è necessariamente vera?
+= Alcuni animali del rifugio non sono gatti
+- Tutti gli animali aggressivi sono cani
+- Nessun animale del rifugio è un gatto
+- Tutti gli animali che non sono gatti sono aggressivi
+- Alcuni gatti del rifugio sono aggressivi
+! Gli animali aggressivi del rifugio non possono essere gatti, quindi esistono animali che non sono gatti. Che siano cani è solo probabile: il testo non lo dice.
+~
+? No cat in the shelter is aggressive. Some animals in the shelter are aggressive. Which conclusion must be true?
+= Some animals in the shelter are not cats
+- All the aggressive animals are dogs
+- No animal in the shelter is a cat
+- All the animals that are not cats are aggressive
+- Some cats in the shelter are aggressive
+! The aggressive animals in the shelter cannot be cats, so there are animals that are not cats. That they are dogs is only a guess: the text does not say so.
+
+? Tutti gli A sono B. Alcuni B sono C. Quale affermazione è corretta?
+= Non è detto che esistano A che sono anche C
+- Alcuni A sono C
+- Nessun A è C
+- Tutti i C sono B
+- Tutti i B sono A
+! I B che sono anche C potrebbero stare tutti fuori dal gruppo A. Quindi non possiamo dire né che alcuni A siano C, né che nessuno lo sia.
+~
+? All A are B. Some B are C. Which statement is correct?
+= There may be no A that is also C
+- Some A are C
+- No A is C
+- All C are B
+- All B are A
+! The B that are also C could all lie outside group A. So we can say neither that some A are C nor that none is.
+
+? Cinque amiche arrivano a una festa in momenti diversi. Bea arriva dopo Dora e prima di Ada. Elif arriva dopo Ada. Carla arriva per prima. Chi arriva terza?
+= Bea
+- Ada
+- Carla
+- Dora
+- Elif
+! Dora viene prima di Bea, Bea prima di Ada e Ada prima di Elif. Con Carla in testa l’ordine è Carla, Dora, Bea, Ada, Elif. Chi dimentica Carla mette Ada al terzo posto.
+~
+? Five friends arrive at a party at different times. Bea arrives after Dora and before Ada. Elif arrives after Ada. Carla arrives first. Who arrives third?
+= Bea
+- Ada
+- Carla
+- Dora
+- Elif
+! Dora comes before Bea, Bea before Ada, and Ada before Elif. With Carla in the lead the order is Carla, Dora, Bea, Ada, Elif. Forgetting Carla would put Ada third.
+
+? Quattro persone siedono in fila, dal posto 1 al posto 4, da sinistra a destra. Marta è subito a sinistra di Omar. Li è al posto 1. Priya non è vicina a Li. Dove siede Priya?
+= Al posto 4
+- Al posto 1
+- Al posto 2
+- Al posto 3
+- Non si può stabilire
+! Li è al posto 1, quindi Priya non può stare al 2. Se fosse al 3, Marta e Omar sarebbero al 2 e al 4, non vicini. Resta il 4, con Marta al 2 e Omar al 3.
+~
+? Four people sit in a row, from seat 1 to seat 4, left to right. Marta is immediately to the left of Omar. Li is in seat 1. Priya is not next to Li. Where does Priya sit?
+= In seat 4
+- In seat 1
+- In seat 2
+- In seat 3
+- It cannot be determined
+! Li is in seat 1, so Priya cannot be in seat 2. If she were in seat 3, Marta and Omar would be in 2 and 4, not next to each other. Seat 4 is left, with Marta in 2 and Omar in 3.
+
+? In un’isola ogni abitante o dice sempre la verità o mente sempre. Zoe dice: «Io e Karim mentiamo entrambi». Che cosa si può concludere?
+= Zoe mente e Karim dice la verità
+- Zoe dice la verità e Karim mente
+- Mentono entrambi
+- Dicono entrambi la verità
+- Non si può concludere nulla
+! Zoe non può dire la verità, perché la frase la accuserebbe di mentire. Quindi mente e la sua frase è falsa: non mentono entrambi, perciò Karim dice la verità.
+~
+? On an island every inhabitant either always tells the truth or always lies. Zoe says: “Karim and I are both liars.” What can be concluded?
+= Zoe lies and Karim tells the truth
+- Zoe tells the truth and Karim lies
+- They both lie
+- They both tell the truth
+- Nothing can be concluded
+! Zoe cannot be telling the truth, because her sentence would make her a liar. So she lies and the sentence is false: they are not both liars, hence Karim tells the truth.
+
+? Tre scatole hanno un’etichetta: A «Il premio è qui», B «Il premio non è qui», C «Il premio non è in A». Una sola etichetta è vera e il premio è uno solo. Dov’è il premio?
+= Nella scatola B
+- Nella scatola A
+- Nella scatola C
+- Può essere in A oppure in B
+- Può essere in B oppure in C
+! Se il premio è in B, A mente, B mente e C dice il vero: una sola etichetta vera. Se fosse in A sarebbero vere A e B; se fosse in C sarebbero vere B e C.
+~
+? Three boxes carry a label: A “The prize is here”, B “The prize is not here”, C “The prize is not in A”. Only one label is true and there is only one prize. Where is the prize?
+= In box B
+- In box A
+- In box C
+- It may be in A or in B
+- It may be in B or in C
+! If the prize is in B, labels A and B are false and C is true: exactly one true label. If it were in A, labels A and B would be true; if it were in C, labels B and C would be true.
+
+? Quale numero completa la serie? 3, 6, 12, 24, 48, …
+= 96
+- 60
+- 72
+- 84
+- 108
+! Ogni numero è il doppio del precedente: 48 × 2 = 96. Chi risponde 72 somma 24, cioè ripete l’ultima differenza invece della regola.
+~
+? Which number completes the series? 3, 6, 12, 24, 48, …
+! Each number is twice the previous one: 48 × 2 = 96. Choosing 72 means adding 24, that is, repeating the last difference instead of following the rule.
+
+? Quale numero completa la serie? 2, 3, 5, 8, 12, 17, …
+= 23
+- 21
+- 22
+- 24
+- 27
+! Le differenze crescono di uno: +1, +2, +3, +4, +5. Il passo successivo è +6, quindi 17 + 6 = 23. Con 22 si ripete +5, l’ultima differenza già usata.
+~
+? Which number completes the series? 2, 3, 5, 8, 12, 17, …
+! The differences grow by one: +1, +2, +3, +4, +5. The next step is +6, so 17 + 6 = 23. Choosing 22 repeats +5, the last difference already used.
+
+? Quale numero completa la serie? 5, 20, 7, 18, 9, 16, 11, …
+= 14
+- 9
+- 12
+- 13
+- 20
+! Sono due serie intrecciate: 5, 7, 9, 11 sale di 2; 20, 18, 16 scende di 2. Tocca alla seconda: 14. Il 13 continuerebbe la prima serie, ma non è il suo turno.
+~
+? Which number completes the series? 5, 20, 7, 18, 9, 16, 11, …
+! Two series are interwoven: 5, 7, 9, 11 goes up by 2; 20, 18, 16 goes down by 2. It is the turn of the second one: 14. The number 13 would continue the first series, but out of turn.
+
+? Quale numero completa la serie? 1, 1, 2, 3, 5, 8, 13, …
+= 21
+- 15
+- 18
+- 19
+- 26
+! Ogni numero è la somma dei due precedenti: 8 + 13 = 21. Con 18 si somma di nuovo 5, cioè l’ultima differenza, che invece cambia a ogni passo.
+~
+? Which number completes the series? 1, 1, 2, 3, 5, 8, 13, …
+! Each number is the sum of the two before it: 8 + 13 = 21. Choosing 18 adds 5 again, the last difference, which actually changes at every step.
+
+? Quale numero completa la serie? 4, 9, 19, 39, 79, …
+= 159
+- 119
+- 149
+- 158
+- 160
+! Ogni numero è il doppio del precedente più 1: 79 × 2 + 1 = 159. Chi sceglie 158 raddoppia e dimentica l’unità da aggiungere.
+~
+? Which number completes the series? 4, 9, 19, 39, 79, …
+! Each number is twice the previous one plus 1: 79 × 2 + 1 = 159. Choosing 158 means doubling and forgetting to add one.
+
+? Quale lettera completa la serie, usando l’alfabeto di 26 lettere? A, D, G, J, M, …
+= P
+- N
+- O
+- Q
+- R
+! Tra una lettera e l’altra se ne saltano due: dopo M si saltano N e O, quindi arriva P. Contare M come primo passo porta a O, che è l’errore più facile.
+~
+? Which letter completes the series, using the 26-letter alphabet? A, D, G, J, M, …
+! Two letters are skipped each time: after M we skip N and O, so P comes next. Counting M as the first step leads to O, which is the easiest mistake.
+
+? In un codice MARE si scrive NBSF. Con la stessa regola, come si scrive LUNA? (alfabeto di 26 lettere)
+= MVOB
+- KTMZ
+- MVOA
+- MVNB
+- NWPC
+! Ogni lettera diventa la successiva: L→M, U→V, N→O, A→B. KTMZ è il codice al contrario, cioè con la lettera precedente.
+~
+? In a code, LAMP is written MBNQ. Using the same rule, how is ROSE written?
+= SPTF
+- QNRD
+- SPTE
+- SPSF
+- TQUG
+! Each letter becomes the next one: R→S, O→P, S→T, E→F. QNRD is the code run backwards, using the previous letter.
+
+? In un gruppo di 40 persone, 25 parlano inglese, 18 parlano spagnolo e 8 parlano entrambe le lingue. Quante non parlano nessuna delle due?
+= 5
+- 3
+- 7
+- 8
+- 13
+! Chi parla almeno una lingua: 25 + 18 − 8 = 35. Restano 40 − 35 = 5. Senza togliere gli 8 contati due volte si arriverebbe a 43, più delle persone presenti.
+~
+? In a group of 40 people, 25 speak English, 18 speak Spanish and 8 speak both languages. How many speak neither?
+! Those who speak at least one language: 25 + 18 − 8 = 35. That leaves 40 − 35 = 5. Without subtracting the 8 counted twice we would get 43, more than the people present.
+
+? In una classe di 30 persone, 20 fanno sport e 15 suonano uno strumento. Qual è il numero minimo di persone che fanno entrambe le cose?
+= 5
+- 0
+- 10
+- 15
+- 20
+! 20 + 15 = 35, cioè 5 più delle persone in classe: almeno 5 vengono contate due volte. Il 15 è invece il massimo possibile, se tutti quelli che suonano fanno anche sport.
+~
+? In a class of 30 people, 20 play a sport and 15 play an instrument. What is the smallest possible number of people who do both?
+! 20 + 15 = 35, which is 5 more than the people in the class, so at least 5 are counted twice. The number 15 is the largest possible value, if everyone who plays an instrument also plays a sport.
+
+? Un cassetto al buio contiene 6 calzini neri, 6 blu e 6 grigi. Quanti calzini bisogna prendere, come minimo, per essere sicuri di averne due dello stesso colore?
+= 4
+- 2
+- 3
+- 7
+- 13
+! Nel caso peggiore i primi tre hanno tre colori diversi: il quarto fa per forza coppia. Con 3 calzini una coppia è possibile, ma non sicura.
+~
+? In the dark, a drawer holds 6 black, 6 blue and 6 grey socks. What is the smallest number of socks to take to be sure of having two of the same colour?
+! In the worst case the first three all have different colours, and the fourth must match one of them. With 3 socks a pair is possible, but not certain.
+
+? Tre persone impiegano 6 ore a imbiancare una stanza. Allo stesso ritmo, quanto impiegano quattro persone?
+= 4 ore e 30 minuti
+- 3 ore
+- 4 ore
+- 5 ore
+- 8 ore
+! Il lavoro totale è 3 × 6 = 18 ore di una persona. Diviso per quattro fa 4,5 ore. Otto ore è l’errore di chi usa una proporzione diretta: più persone, meno tempo.
+~
+? Three people take 6 hours to paint a room. At the same pace, how long do four people take?
+= 4 hours 30 minutes
+- 3 hours
+- 4 hours
+- 5 hours
+- 8 hours
+! The total work is 3 × 6 = 18 person-hours. Divided by four it makes 4.5 hours. Eight hours comes from using a direct proportion, but more people need less time.
+
+? Un rubinetto riempie una vasca in 3 ore, un altro in 6 ore. Aperti insieme, in quanto tempo la riempiono?
+= 2 ore
+- 1 ora e 30 minuti
+- 3 ore
+- 4 ore e 30 minuti
+- 9 ore
+! In un’ora il primo riempie 1/3 della vasca e il secondo 1/6: insieme 1/2, quindi servono 2 ore. La media (4 ore e 30) è assurda: insieme si fa prima che con il solo rubinetto più veloce.
+~
+? One tap fills a tank in 3 hours, another in 6 hours. If both are open, how long do they take?
+= 2 hours
+- 1 hour 30 minutes
+- 3 hours
+- 4 hours 30 minutes
+- 9 hours
+! In one hour the first fills 1/3 of the tank and the second 1/6: together 1/2, so 2 hours are needed. The average (4 hours 30) makes no sense: together they must be faster than the faster tap alone.
+
+? Un prezzo aumenta del 20% e poi diminuisce del 20%. Rispetto al prezzo iniziale, quello finale è:
+= Inferiore del 4%
+- Uguale
+- Inferiore del 2%
+- Superiore del 4%
+- Inferiore del 20%
+! 100 diventa 120, poi si toglie il 20% di 120, cioè 24: si arriva a 96. Sembra che i due passaggi si annullino, ma la seconda percentuale si calcola su un numero più grande.
+~
+? A price goes up by 20% and then down by 20%. Compared with the original price, the final price is:
+= 4% lower
+- The same
+- 2% lower
+- 4% higher
+- 20% lower
+! 100 becomes 120, then we take away 20% of 120, which is 24, and get 96. The two steps seem to cancel out, but the second percentage is taken from a larger number.
+
+? Si lancia due volte una moneta equilibrata. Qual è la probabilità di ottenere almeno una testa?
+= 3/4
+- 1/4
+- 1/3
+- 1/2
+- 1
+! I casi sono quattro: TT, TC, CT, CC. Solo CC non contiene teste, quindi 3 su 4. Un terzo o due terzi nascono dal contare TC e CT come un caso solo.
+~
+? A fair coin is tossed twice. What is the probability of getting at least one head?
+! There are four cases: HH, HT, TH, TT. Only TT has no heads, so the answer is 3 out of 4. A common mistake is counting HT and TH as a single case.
+
+? Si lanciano due dadi equilibrati. Qual è la probabilità che la somma sia 7?
+= 1/6
+- 1/36
+- 1/12
+- 5/36
+- 7/36
+! Le coppie che danno 7 sono sei: (1,6), (2,5), (3,4) e le stesse invertite. 6 su 36 fa 1/6. Contando solo tre coppie si ottiene 1/12, ma i due dadi sono distinti.
+~
+? Two fair dice are rolled. What is the probability that the sum is 7?
+! Six pairs give 7: (1,6), (2,5), (3,4) and the same ones reversed. 6 out of 36 is 1/6. Counting only three pairs gives 1/12, but the two dice are distinct.
+
+? Un sacchetto contiene 3 palline rosse e 2 blu. Se ne estraggono due, senza rimetterle dentro. Qual è la probabilità che siano entrambe rosse?
+= 3/10
+- 1/5
+- 9/25
+- 2/5
+- 3/5
+! La prima è rossa con probabilità 3/5, la seconda con 2/4, perché una rossa è già uscita: 3/5 × 1/2 = 3/10. Il valore 9/25 vale solo se la prima pallina viene rimessa nel sacchetto.
+~
+? A bag contains 3 red balls and 2 blue balls. Two are drawn without replacement. What is the probability that both are red?
+! The first is red with probability 3/5, the second with probability 2/4, because one red ball is gone: 3/5 × 1/2 = 3/10. The value 9/25 holds only if the first ball is put back.
+
+? Cinque persone si stringono la mano, ognuna una volta con ogni altra. Quante strette di mano ci sono?
+= 10
+- 5
+- 15
+- 20
+- 25
+! Ogni persona stringe 4 mani: 5 × 4 = 20, ma così ogni stretta è contata due volte. Quindi 20 : 2 = 10.
+~
+? Five people shake hands, each once with every other person. How many handshakes are there?
+! Each person shakes 4 hands: 5 × 4 = 20, but this counts every handshake twice. So 20 ÷ 2 = 10.
+
+? In quanti modi diversi si possono sistemare 4 libri diversi su uno scaffale, uno accanto all’altro?
+= 24
+- 8
+- 12
+- 16
+- 256
+! Per il primo posto ci sono 4 scelte, poi 3, poi 2, poi 1: 4 × 3 × 2 × 1 = 24. 16 è 4 × 4, ma un libro già sistemato non si può scegliere di nuovo.
+~
+? In how many different ways can 4 different books be arranged side by side on a shelf?
+! There are 4 choices for the first place, then 3, then 2, then 1: 4 × 3 × 2 × 1 = 24. The number 16 is 4 × 4, but a book already placed cannot be chosen again.
+
+? Oggi è mercoledì. Che giorno della settimana sarà tra 100 giorni?
+= Venerdì
+- Giovedì
+- Lunedì
+- Mercoledì
+- Sabato
+! 100 diviso 7 fa 14 con resto 2: dopo 14 settimane esatte è di nuovo mercoledì, poi si aggiungono 2 giorni. Si arriva a venerdì.
+~
+? Today is Wednesday. What day of the week will it be in 100 days?
+= Friday
+- Thursday
+- Monday
+- Wednesday
+- Saturday
+! 100 divided by 7 is 14 with remainder 2: after exactly 14 weeks it is Wednesday again, then we add 2 days. The answer is Friday.
+
+? Un orologio guadagna 5 minuti ogni ora. Viene regolato alle 12:00. Che ora segna quando sono le 18:00 vere?
+= 18:30
+- 17:30
+- 18:05
+- 18:25
+- 18:35
+! Passano 6 ore vere, quindi l’orologio va avanti di 6 × 5 = 30 minuti e segna le 18:30. Segnerebbe 17:30 se restasse indietro.
+~
+? A clock gains 5 minutes every hour. It is set correctly at 12:00. What time does it show when the true time is 18:00?
+! Six true hours go by, so the clock gets ahead by 6 × 5 = 30 minutes and shows 18:30. It would show 17:30 if it were losing time.
+
+? Giulia ha il triplo dell’età di suo nipote. Tra 10 anni avrà il doppio della sua età. Quanti anni ha oggi il nipote?
+= 10
+- 5
+- 15
+- 20
+- 30
+! Se il nipote ha x anni, Giulia ne ha 3x. Tra 10 anni: 3x + 10 = 2(x + 10), da cui x = 10. Trenta è l’età di Giulia, non quella del nipote.
+~
+? Julia is three times as old as her nephew. In 10 years she will be twice his age. How old is her nephew today?
+! If the nephew is x, Julia is 3x. In 10 years: 3x + 10 = 2(x + 10), which gives x = 10. Thirty is Julia’s age, not the nephew’s.
+
+? Una racchetta e una pallina costano insieme 11 euro. La racchetta costa 10 euro più della pallina. Quanto costa la pallina?
+= 0,50 euro
+- 0,10 euro
+- 1 euro
+- 1,50 euro
+- 2 euro
+! Se la pallina costa 0,50 la racchetta costa 10,50: insieme fanno 11. La risposta istintiva è 1 euro, ma allora la racchetta costerebbe 11 e il totale sarebbe 12.
+~
+? A racket and a ball cost 11 euros together. The racket costs 10 euros more than the ball. How much does the ball cost?
+= 0.50 euros
+- 0.10 euros
+- 1 euro
+- 1.50 euros
+- 2 euros
+! If the ball costs 0.50, the racket costs 10.50 and together they make 11. The instinctive answer is 1 euro, but then the racket would cost 11 and the total would be 12.
+
+? La media di 4 voti è 7. Aggiungendo un quinto voto la media diventa 7,4. Qual è il quinto voto?
+= 9
+- 7,4
+- 7,8
+- 8
+- 10
+! La somma dei primi quattro è 28, quella di cinque è 5 × 7,4 = 37. Il quinto voto è 37 − 28 = 9. Fare la media tra 7 e il nuovo voto non funziona: i voti precedenti sono quattro.
+~
+? The average of 4 marks is 7. When a fifth mark is added the average becomes 7.4. What is the fifth mark?
+! The first four add up to 28, all five to 5 × 7.4 = 37. The fifth mark is 37 − 28 = 9. Averaging 7 with the new mark does not work, because there are four earlier marks.
+
+? In un cortile ci sono galline e conigli: 12 teste e 34 zampe in tutto. Quanti sono i conigli?
+= 5
+- 4
+- 6
+- 7
+- 8
+! Se fossero tutte galline le zampe sarebbero 24. Ne avanzano 10, e ogni coniglio ne aggiunge 2: i conigli sono 5. Sette è il numero delle galline.
+~
+? A yard holds hens and rabbits: 12 heads and 34 legs in all. How many rabbits are there?
+! If they were all hens there would be 24 legs. There are 10 more, and each rabbit adds 2, so there are 5 rabbits. Seven is the number of hens.
+
+? Un treno lungo 200 m attraversa una galleria lunga 800 m a 72 km/h costanti. Quanto tempo passa da quando entra la testa a quando esce la coda?
+= 50 s
+- 10 s
+- 14 s
+- 30 s
+- 40 s
+! 72 km/h sono 20 m/s. La testa deve percorrere la galleria più la lunghezza del treno: 1000 m, cioè 50 s. Con 40 s si dimentica la lunghezza del treno.
+~
+? A train 200 m long passes through an 800 m tunnel at a constant 72 km/h. How long is it from the moment the front enters to the moment the rear leaves?
+! 72 km/h is 20 m/s. The front must cover the tunnel plus the length of the train: 1000 m, which takes 50 s. Choosing 40 s forgets the length of the train.
+
+? Un’auto va da A a B a 60 km/h e torna per la stessa strada a 30 km/h. Qual è la velocità media di tutto il viaggio?
+= 40 km/h
+- 35 km/h
+- 45 km/h
+- 50 km/h
+- 90 km/h
+! Se la strada è 60 km, l’andata dura 1 ora e il ritorno 2: 120 km in 3 ore, cioè 40 km/h. La media semplice, 45, è sbagliata perché si viaggia più a lungo alla velocità bassa.
+~
+? A car goes from A to B at 60 km/h and returns along the same road at 30 km/h. What is the average speed for the whole trip?
+! If the road is 60 km long, the way there takes 1 hour and the way back 2: 120 km in 3 hours, that is 40 km/h. The simple average, 45, is wrong because more time is spent at the lower speed.
+
+? Un comitato di 3 persone va scelto fra 5 candidati, senza ruoli distinti. Quanti comitati diversi sono possibili?
+= 10
+- 6
+- 15
+- 20
+- 60
+! Scegliendo in ordine si hanno 5 × 4 × 3 = 60 modi, ma ogni gruppo di 3 compare 6 volte: 60 : 6 = 10. Sessanta sarebbe giusto solo se i tre ruoli fossero diversi.
+~
+? A committee of 3 people must be chosen from 5 candidates, with no distinct roles. How many different committees are possible?
+! Choosing in order gives 5 × 4 × 3 = 60 ways, but each group of 3 appears 6 times: 60 ÷ 6 = 10. Sixty would be right only if the three roles were different.
+
+? «Nella nostra città, dopo l’apertura di tre nuove palestre, i ricoveri per infarto sono diminuiti. Le palestre proteggono il cuore dei cittadini.» Quale informazione, se vera, indebolisce di più l’argomento?
+= I ricoveri sono diminuiti altrettanto nelle città vicine senza nuove palestre
+- Le tre palestre hanno prezzi accessibili
+- Molte persone iscritte si allenano due volte a settimana
+- L’attività fisica regolare riduce la pressione arteriosa
+- Le palestre hanno aperto in tre quartieri diversi
+! Se il calo c’è anche dove non sono arrivate palestre, la causa è probabilmente un’altra. Le informazioni sull’attività fisica semmai rafforzano la conclusione.
+~
+? “In our city, after three new gyms opened, hospital admissions for heart attacks fell. Gyms protect people’s hearts.” Which fact, if true, most weakens the argument?
+= Admissions fell just as much in nearby cities with no new gyms
+- The three gyms have affordable prices
+- Many members train twice a week
+- Regular exercise lowers blood pressure
+- The gyms opened in three different districts
+! If the fall also happened where no gyms opened, the cause is probably something else. The facts about exercise would strengthen the conclusion, if anything.
+
+? «Bisogna vietare le bici in centro: tre incidenti quest’anno hanno coinvolto una bici.» Quale informazione serve di più per valutare l’argomento?
+= Quanti incidenti in centro hanno coinvolto altri mezzi
+- Quante bici si vendono ogni anno in città
+- Che età avevano le persone coinvolte
+- Quanto costa mantenere una pista ciclabile
+- Se le persone coinvolte erano assicurate
+! Tre incidenti sono tanti o pochi solo in confronto agli altri. Senza sapere quanti ne causano auto e moto non si capisce se le bici siano un pericolo particolare.
+~
+? “Bikes should be banned from the centre: three accidents this year involved a bike.” Which information is most useful to assess the argument?
+= How many accidents in the centre involved other vehicles
+- How many bikes are sold in the city each year
+- How old the people involved were
+- How much it costs to maintain a cycle lane
+- Whether the people involved were insured
+! Three accidents are many or few only by comparison. Without knowing how many involve cars and motorbikes, we cannot tell whether bikes are a special danger.
+
+? «Il nuovo metodo funziona: tutte le persone che ce l’hanno scritto sono soddisfatte.» Qual è il punto debole principale?
+= Chi non è soddisfatto potrebbe non aver scritto
+- Il metodo potrebbe costare troppo
+- La soddisfazione non si può esprimere a parole
+- Il metodo è nuovo, quindi poco conosciuto
+- Servirebbe un nome diverso per il metodo
+! Conosciamo solo le risposte arrivate spontaneamente. Se chi è scontento non scrive, il campione è selezionato e non rappresenta tutti.
+~
+? “The new method works: everyone who wrote to us about it is satisfied.” What is the main weakness?
+= People who are not satisfied may not have written
+- The method might be too expensive
+- Satisfaction cannot be put into words
+- The method is new, so few people know it
+- The method would need a different name
+! We only know about the answers that arrived spontaneously. If unhappy users do not write, the sample is selected and does not represent everyone.
+
+? «Per ridurre le attese al pronto soccorso basta aumentare i posti nella sala d’attesa.» Quale errore contiene il ragionamento?
+= Confonde lo spazio per aspettare con la velocità delle cure
+- Dà per certo che tutte le persone siano gravi
+- Parte da un solo caso per arrivare a una regola generale
+- Attacca chi propone un’idea diversa
+- Usa la stessa parola con due significati
+! Più sedie permettono di aspettare comodi, ma non fanno visitare prima. La soluzione proposta non agisce sulla causa del problema.
+~
+? “To shorten waiting times in the emergency department, just add seats to the waiting room.” What is wrong with this reasoning?
+= It confuses room to wait with speed of care
+- It assumes that every patient is seriously ill
+- It draws a general rule from a single case
+- It attacks those who propose a different idea
+- It uses the same word with two meanings
+! More chairs make waiting more comfortable, but nobody is seen any sooner. The proposed solution does not act on the cause of the problem.
+
+? Il test A costa 20 euro, il test B 30 euro. Un ambulatorio ha speso 500 euro per 20 test in tutto. Quanti test B ha comprato?
+= 10
+- 5
+- 8
+- 12
+- 15
+! Se fossero tutti test A la spesa sarebbe 400 euro. Mancano 100 euro e ogni test B ne aggiunge 10: i test B sono 10.
+~
+? Test A costs 20 euros, test B 30 euros. A clinic spent 500 euros on 20 tests in all. How many B tests did it buy?
+! If they were all A tests the cost would be 400 euros. The missing 100 euros come from the B tests, each adding 10: there are 10 of them.
+
+? Se 5 macchine producono 5 mascherine in 5 minuti, quanto tempo impiegano 100 macchine a produrre 100 mascherine?
+= 5 minuti
+- 1 minuto
+- 20 minuti
+- 100 minuti
+- 500 minuti
+! Ogni macchina produce una mascherina in 5 minuti. Cento macchine, lavorando insieme, ne fanno cento negli stessi 5 minuti. «100 minuti» segue solo la somiglianza dei numeri.
+~
+? If 5 machines make 5 masks in 5 minutes, how long do 100 machines take to make 100 masks?
+= 5 minutes
+- 1 minute
+- 20 minutes
+- 100 minutes
+- 500 minutes
+! Each machine makes one mask in 5 minutes. A hundred machines working together make a hundred in the same 5 minutes. “100 minutes” only follows the pattern of the numbers.
+
+? Le ninfee di un lago raddoppiano ogni giorno la superficie coperta. Il lago è tutto coperto al trentesimo giorno. In quale giorno era coperto per metà?
+= Il ventinovesimo
+- Il decimo
+- Il quindicesimo
+- Il ventesimo
+- Il venticinquesimo
+! Se la superficie raddoppia ogni giorno, il giorno prima era la metà. Il quindicesimo è la risposta istintiva, ma vale solo per una crescita costante.
+~
+? The water lilies on a lake double the area they cover every day. The lake is fully covered on day 30. On which day was it half covered?
+= Day 29
+- Day 10
+- Day 15
+- Day 20
+- Day 25
+! If the area doubles every day, the day before it was half. Day 15 is the instinctive answer, but it would be right only for steady growth.
+
+? Una malattia colpisce 1 persona su 1000. Un test la trova sempre, ma dà un falso positivo in 1 persona sana su 100. Su 100 000 persone, quante risultano positive, circa?
+= 1100
+- 100
+- 200
+- 1000
+- 2000
+! I malati sono 100, tutti positivi. I sani sono 99 900 e l’1% fa circa 1000 falsi positivi. In tutto circa 1100: la maggior parte dei positivi è sana.
+~
+? A disease affects 1 person in 1000. A test always detects it, but gives a false positive in 1 healthy person out of 100. Out of 100 000 people, about how many test positive?
+! 100 people are ill and all test positive. 99 900 are healthy and 1% of them, about 1000, are false positives. The total is about 1100: most people who test positive are healthy.
+
+? Otto squadre giocano un torneo a eliminazione diretta: chi perde esce. Quante partite servono per avere una squadra vincitrice?
+= 7
+- 4
+- 6
+- 8
+- 28
+! Ogni partita elimina una squadra e bisogna eliminarne 7. Ventotto sono le partite di un girone in cui tutte giocano contro tutte.
+~
+? Eight teams play a knockout tournament: the loser goes out. How many matches are needed to have a winner?
+! Each match knocks out one team, and 7 must go. Twenty-eight is the number of matches in a league where everyone plays everyone else.
+
+? Un paziente prende una compressa ogni 8 ore. La prima alle 7:00 di lunedì. Quando prende la decima?
+= Giovedì alle 7:00
+- Mercoledì alle 23:00
+- Giovedì alle 15:00
+- Mercoledì alle 7:00
+- Venerdì alle 7:00
+! Tra la prima e la decima ci sono 9 intervalli, non 10: 9 × 8 = 72 ore, cioè 3 giorni esatti. Contare 10 intervalli porta a giovedì alle 15:00.
+~
+? A patient takes one tablet every 8 hours. The first is on Monday at 7:00. When is the tenth?
+= Thursday at 7:00
+- Wednesday at 23:00
+- Thursday at 15:00
+- Wednesday at 7:00
+- Friday at 7:00
+! Between the first and the tenth there are 9 intervals, not 10: 9 × 8 = 72 hours, exactly 3 days. Counting 10 intervals leads to Thursday at 15:00.
+
+? Tre amiche, Ines, Fatou e Rosa, fanno mestieri diversi: ingegnera, infermiera e insegnante. Ines non lavora in ospedale. Rosa non è né infermiera né insegnante. Chi insegna?
+= Ines
+- Fatou
+- Rosa
+- Ines oppure Fatou
+- Non si può stabilire
+! Rosa può essere solo ingegnera. Ines non è infermiera, quindi le resta insegnante, e Fatou è l’infermiera. Conviene partire dall’indizio che esclude di più.
+~
+? Three friends, Ines, Fatou and Rosa, have different jobs: engineer, nurse and teacher. Ines is not the nurse. Rosa is neither the nurse nor the teacher. Who is the teacher?
+= Ines
+- Fatou
+- Rosa
+- Ines or Fatou
+- It cannot be determined
+! Rosa can only be the engineer. Ines is not the nurse, so she must be the teacher, and Fatou is the nurse. It helps to start from the clue that rules out the most.
+
+? In un palazzo di cinque piani vivono Aldo, Bianca, Chen, Dario ed Eva, uno per piano. Chen è al terzo. Eva è più in alto di Chen, ma non all’ultimo piano. Aldo è subito sotto Chen. Bianca è più in alto di Dario. A che piano vive Dario?
+= Primo
+- Secondo
+- Terzo
+- Quarto
+- Quinto
+! Chen è al 3, Eva al 4, Aldo al 2. Restano il 1 e il 5: Bianca è più in alto, quindi Dario è al primo.
+~
+? Alex, Bianca, Chen, Dario and Eva live in a five-storey building, one on each floor, numbered 1 to 5 from the bottom. Chen is on floor 3. Eva is higher than Chen, but not on the top floor. Alex is just below Chen. Bianca is higher than Dario. Which floor does Dario live on?
+= Floor 1
+- Floor 2
+- Floor 3
+- Floor 4
+- Floor 5
+! Chen is on 3, Eva on 4, Alex on 2. Floors 1 and 5 are left: Bianca is higher, so Dario is on floor 1.
+
+? Quattro coppie di numeri seguono la stessa regola: 2 → 5, 3 → 10, 4 → 17, 6 → 37. Quale numero corrisponde a 5?
+= 26
+- 20
+- 24
+- 25
+- 27
+! La regola è «quadrato più uno»: 2² + 1 = 5, 3² + 1 = 10. Per 5 si ha 25 + 1 = 26. Fermarsi a 25 vuol dire dimenticare l’ultima parte della regola.
+~
+? Four pairs of numbers follow the same rule: 2 → 5, 3 → 10, 4 → 17, 6 → 37. Which number corresponds to 5?
+! The rule is “square plus one”: 2² + 1 = 5, 3² + 1 = 10. For 5 we get 25 + 1 = 26. Stopping at 25 means forgetting the last part of the rule.
+
+? Se «chi dorme poco è stanco» e «chi è stanco si distrae» sono vere, quale frase è necessariamente vera?
+= Chi non si distrae non dorme poco
+- Chi si distrae dorme poco
+- Chi non dorme poco non si distrae
+- Chi è stanco dorme poco
+- Chi non è stanco non si distrae
+! Dormire poco porta a distrarsi. Quindi chi non si distrae di sicuro non ha dormito poco. Le altre frasi rovesciano o negano male il legame: ci si può distrarre anche per altri motivi.
+~
+? If “people who sleep little are tired” and “people who are tired get distracted” are true, which sentence must be true?
+= People who do not get distracted do not sleep little
+- People who get distracted sleep little
+- People who do not sleep little do not get distracted
+- People who are tired sleep little
+- People who are not tired do not get distracted
+! Sleeping little leads to distraction. So those who are not distracted certainly do not sleep little. The other sentences reverse or wrongly negate the link: there are other reasons to be distracted.
+
+? Un codice ha 3 cifre diverse. La somma è 9, la prima è il doppio della terza e la seconda è 0. Qual è il codice?
+= 603
+- 306
+- 405
+- 630
+- 804
+! La seconda cifra è 0, quindi prima e terza sommano a 9, con la prima doppia della terza: 6 e 3. Il codice 306 inverte il rapporto tra le due.
+~
+? A code has 3 different digits. Their sum is 9, the first is twice the third and the second is 0. What is the code?
+! The second digit is 0, so the first and third add up to 9, with the first twice the third: 6 and 3. The code 306 reverses the relationship.
+
+? Una bilancia a due piatti è in equilibrio: 3 mele da una parte, 1 mela e 200 g dall’altra. Le mele pesano tutte uguale. Quanto pesa una mela?
+= 100 g
+- 50 g
+- 67 g
+- 150 g
+- 200 g
+! Togliendo una mela da ogni piatto restano 2 mele = 200 g, quindi una pesa 100 g. Dividere 200 per 3 (circa 67) ignora la mela sull’altro piatto.
+~
+? A two-pan balance is level: 3 apples on one side, 1 apple and 200 g on the other. All the apples weigh the same. How much does one apple weigh?
+! Removing one apple from each pan leaves 2 apples = 200 g, so each weighs 100 g. Dividing 200 by 3 (about 67) ignores the apple on the other pan.
+
+? Tutti i farmaci dell’armadietto rosso sono scaduti. Il farmaco X non è scaduto. Il farmaco Y è scaduto. Che cosa si può dire?
+= X non è nell’armadietto rosso, di Y non si sa
+- X e Y sono entrambi nell’armadietto rosso
+- Y è nell’armadietto rosso, di X non si sa
+- Y è nell’armadietto rosso, X no
+- Non si può dire nulla di nessuno dei due
+! X non è scaduto, quindi non può stare nell’armadietto rosso. Y è scaduto, ma potrebbe trovarsi altrove: anche fuori dall’armadietto ci possono essere farmaci scaduti.
+~
+? All the medicines in the red cabinet have expired. Medicine X has not expired. Medicine Y has expired. What can we say?
+= X is not in the red cabinet; we cannot tell about Y
+- X and Y are both in the red cabinet
+- Y is in the red cabinet; we cannot tell about X
+- Y is in the red cabinet and X is not
+- Nothing can be said about either
+! X has not expired, so it cannot be in the red cabinet. Y has expired but could be somewhere else: there may be expired medicines outside the cabinet too.
+
+? Un’indagine trova che nei quartieri con più librerie i bambini ottengono voti migliori. Quale spiegazione alternativa andrebbe controllata per prima?
+= Nei quartieri con più librerie le famiglie hanno redditi più alti
+- I voti migliori fanno chiudere le librerie
+- Le librerie vendono anche giochi e quaderni
+- Alcuni bambini preferiscono leggere a casa
+- Le librerie grandi hanno più libri di quelle piccole
+! Il reddito può influire sia sulle librerie sia sui voti: è un terzo fattore che spiega il legame senza che una cosa causi l’altra. Le altre frasi non spiegano perché le due cose vadano insieme.
+~
+? A survey finds that in districts with more bookshops children get better marks. Which alternative explanation should be checked first?
+= Families in districts with more bookshops have higher incomes
+- Better marks make bookshops close
+- Bookshops also sell games and notebooks
+- Some children prefer reading at home
+- Large bookshops have more books than small ones
+! Income may affect both bookshops and marks: it is a third factor that explains the link without one causing the other. The other sentences do not explain why the two go together.
+
+? Quale coppia di parole completa meglio la proporzione? Termometro : temperatura = X : Y
+= X = bilancia, Y = massa
+- X = orologio, Y = lancetta
+- X = metro, Y = sarta
+- X = litro, Y = volume
+- X = barometro, Y = vento
+! Il primo termine è uno strumento, il secondo la grandezza che misura: la bilancia misura la massa. Il litro è un’unità di misura, non uno strumento; il barometro misura la pressione, non il vento.
+~
+? Which pair of words best completes the analogy? Thermometer : temperature = X : Y
+= X = scales, Y = mass
+- X = clock, Y = hand
+- X = tape measure, Y = tailor
+- X = litre, Y = volume
+- X = barometer, Y = wind
+! The first term is an instrument, the second the quantity it measures: scales measure mass. The litre is a unit, not an instrument; a barometer measures pressure, not wind.
+
+? Quale coppia di parole completa meglio la proporzione? Effimero : duraturo = X : Y
+= X = opaco, Y = trasparente
+- X = rapido, Y = veloce
+- X = bugia, Y = menzogna
+- X = pioggia, Y = ombrello
+- X = foglia, Y = albero
+! Effimero e duraturo sono contrari: anche opaco e trasparente lo sono. Le altre coppie sono sinonimi, oppure hanno un legame d’uso o di parte e tutto.
+~
+? Which pair of words best completes the analogy? Fleeting : lasting = X : Y
+= X = opaque, Y = transparent
+- X = quick, Y = fast
+- X = lie, Y = falsehood
+- X = rain, Y = umbrella
+- X = leaf, Y = tree
+! Fleeting and lasting are opposites, and so are opaque and transparent. The other pairs are synonyms, or are linked by use or by part and whole.
+
+? Quale parola NON appartiene allo stesso gruppo delle altre?
+= Femore
+- Cuore
+- Fegato
+- Polmone
+- Rene
+! Il femore è un osso; gli altri sono organi interni molli. Il cuore può trarre in inganno perché è un muscolo, ma resta un organo interno come gli altri.
+~
+? Which word does NOT belong to the same group as the others?
+= Femur
+- Heart
+- Liver
+- Lung
+- Kidney
+! The femur is a bone; the others are soft internal organs. The heart may be misleading because it is a muscle, but it is still an internal organ like the others.
+
+? Un negozio offre «3 magliette al prezzo di 2». Rispetto al prezzo pieno di tre magliette, lo sconto è circa del:
+= 33%
+- 20%
+- 25%
+- 50%
+- 67%
+! Si pagano 2 magliette su 3, quindi se ne risparmia 1 su 3: circa il 33%. Il 50% nasce dal dividere per le due pagate invece che per le tre ricevute.
+~
+? A shop offers “3 T-shirts for the price of 2”. Compared with the full price of three T-shirts, the discount is about:
+! You pay for 2 out of 3, so you save 1 out of 3: about 33%. The 50% comes from dividing by the two you pay for instead of the three you get.
+
+? Se m è pari e n è dispari, quale espressione dà sempre un numero dispari?
+= m + n
+- m × n
+- 2n
+- m + 2n
+- n + 1
+! Pari più dispari dà sempre dispari. Un prodotto con un fattore pari è pari, e così 2n; se n è dispari, n + 1 è pari.
+~
+? If m is even and n is odd, which expression always gives an odd number?
+= m + n
+- m × n
+- 2n
+- m + 2n
+- n + 1
+! Even plus odd is always odd. A product with an even factor is even, and so is 2n; if n is odd, n + 1 is even.
+
+? Per aprire una cassetta servono la chiave e il codice. Noor ha la chiave ma non il codice. Tomás ha il codice ma non la chiave. Chi può aprirla?
+= Solo i due insieme
+- Solo Noor
+- Solo Tomás
+- Ciascuno dei due da solo
+- Nessuno, nemmeno insieme
+! Servono entrambe le cose e ognuno ne ha una sola. Da soli non bastano, insieme sì. Se la regola fosse «chiave oppure codice», potrebbe aprirla ciascuno da solo.
+~
+? Opening a safe requires both the key and the code. Noor has the key but not the code. Tomás has the code but not the key. Who can open it?
+= Only the two of them together
+- Only Noor
+- Only Tomás
+- Either of them alone
+- Nobody, not even together
+! Both things are needed and each person has only one. Alone they cannot, together they can. If the rule were “key or code”, either could open it alone.
+
+? Una popolazione di batteri raddoppia ogni 20 minuti. Partendo da 1000 batteri, quanti sono dopo 2 ore?
+= 64 000
+- 6000
+- 7000
+- 12 000
+- 32 000
+! In 2 ore ci sono 6 raddoppi: 2⁶ = 64, quindi 64 000. 12 000 è l’errore di chi moltiplica per 2 e per 6 invece di raddoppiare sei volte.
+~
+? A population of bacteria doubles every 20 minutes. Starting from 1000 bacteria, how many are there after 2 hours?
+! In 2 hours there are 6 doublings: 2⁶ = 64, so 64 000. The number 12 000 comes from multiplying by 2 and by 6 instead of doubling six times.
+
+? Su una mappa in scala 1 : 50 000 due paesi distano 6 cm. Quanto distano in realtà?
+= 3 km
+- 300 m
+- 1,2 km
+- 12 km
+- 30 km
+! 6 × 50 000 = 300 000 cm, cioè 3000 m, cioè 3 km. L’errore più comune è sbagliare uno zero nel passaggio da centimetri a chilometri.
+~
+? On a map with a scale of 1 : 50 000 two villages are 6 cm apart. What is the real distance?
+! 6 × 50 000 = 300 000 cm, that is 3000 m, or 3 km. The most common mistake is losing or adding a zero when going from centimetres to kilometres.
+
+? Un gruppo di 23 persone deve attraversare un fiume con una barca che ne porta 5, compresa la persona che rema. Rema sempre la stessa. Quante traversate di andata servono?
+= 6
+- 4
+- 5
+- 7
+- 11
+! A ogni viaggio passano 4 persone nuove più chi rema. Oltre a chi rema ce ne sono 22: 22 : 4 = 5,5, quindi 6 viaggi. Dividere 23 per 5 dimentica che chi rema occupa sempre un posto.
+~
+? A group of 23 people must cross a river in a boat that holds 5, including the rower. The same person always rows. How many outward crossings are needed?
+! Each trip takes 4 new people plus the rower. Besides the rower there are 22: 22 ÷ 4 = 5.5, so 6 trips. Dividing 23 by 5 forgets that the rower always takes a seat.

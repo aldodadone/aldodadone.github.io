@@ -1,0 +1,179 @@
+~
+? A researcher wants to test whether a fertiliser makes tomato plants grow taller. Which is the best control group?
+= Identical plants grown in the same conditions without fertiliser
+- Pepper plants grown with the same fertiliser
+- Tomato plants grown without fertiliser in a darker room
+- The same plants measured the year before
+- Tomato plants given twice as much fertiliser
+! A control group must differ only in the factor being tested. In a darker room two things change at once, so any difference could be due to the light.
+
+~
+? In an experiment on how temperature affects the activity of an enzyme, the dependent variable is:
+= The rate of the reaction
+- The temperature
+- The amount of enzyme used
+- The pH of the solution
+- The volume of the test tube
+! The dependent variable is what we measure to see the effect. Temperature is the independent variable, the one we choose to change; the others must be kept constant.
+
+~
+? A study finds that people who drink more coffee have more heart attacks. In the sample, heavy coffee drinkers also smoke more. In this study smoking is:
+= A confounding factor
+- A dependent variable
+- A placebo
+- A control group
+- A random error
+! Smoking is linked both to coffee and to heart attacks, so it may explain the association by itself. A random error would not favour one group systematically.
+
+~
+? Which hypothesis is formulated so that an experiment could prove it wrong?
+= Seeds of this species do not germinate below 5 °C
+- Nature always finds the best solution
+- Some seeds may germinate or may not
+- Invisible forces that cannot be detected guide germination
+- Seeds germinate when the conditions are right for germination
+! A single seed germinating at 3 °C would refute it: this is falsifiability. The last option looks scientific but is circular, so nothing could contradict it.
+
+~
+? A scale always shows 2 g more than the true mass. Repeating the measurement 100 times and taking the mean:
+= Does not remove the error, because it is systematic
+- Removes the error, because the mean cancels it out
+- Halves the error
+- Turns the error into a random one
+- Makes the error ten times smaller
+! Averaging reduces random errors, which go both ways. A systematic error always goes in the same direction, so the mean is 2 g too high as well.
+
+~
+? Two thermometers measure water that is exactly 50.0 °C. A gives 48.1, 48.2, 48.1. B gives 49.0, 51.2, 49.8. Which statement is correct?
+= A is more precise, B is more accurate
+- A is more accurate, B is more precise
+- A is both more precise and more accurate
+- B is both more precise and more accurate
+- They are equally accurate
+! A’s values are very close together (precise) but far from 50. B’s values are scattered, but their mean is 50.0 (accurate). The two words are often swapped.
+
+~
+? In a clinical trial 200 people receive a drug and 200 a placebo. 60 improve with the drug and 40 with the placebo. What share of the treated patients improves thanks to the drug, beyond the placebo effect?
+= 10%
+- 5%
+- 20%
+- 30%
+- 50%
+! The rates are 60/200 = 30% and 40/200 = 20%: the difference is 10 percentage points. The value 30% ignores the people who would have improved anyway.
+
+~
+? The risk of a rare disease falls from 2 in 10 000 to 1 in 10 000 with a treatment. Which statement is correct?
+= The relative reduction is 50%, the absolute one is 1 in 10 000
+- The relative reduction is 1%, the absolute one is 50%
+- Half of the treated people avoid the disease thanks to it
+- The absolute reduction is 50 people in 10 000
+- The treatment has no effect
+! The risk is halved, but it was already tiny: 10 000 people must be treated to avoid one case. “50% less” sounds impressive and hides this.
+
+~
+? A graph shows that the number of storks and the number of births in several regions rise together. The most reasonable conclusion is:
+= A third factor, such as the size of the region, may explain both
+- Storks cause births
+- Births attract storks
+- The data must have been invented
+- There is no correlation between the two
+! Larger regions have more storks and more births. The correlation exists, so it is wrong to deny it, but it does not show that one causes the other.
+
+~
+? Why do scientists repeat an experiment that another group has already published?
+= To check that the result does not depend on chance or on one laboratory
+- Because the first study is always wrong
+- To make the original result more precise by copying its data
+- Because journals require two identical papers
+- To prove that their own laboratory is better
+! Replication tests whether a result holds when others try to obtain it. It does not assume that the first study was wrong: often it is confirmed.
+
+~
+? A survey on internet use is carried out only online. What is the main problem?
+= People without internet access are left out
+- Online answers are always false
+- The survey will have too many answers
+- People cannot answer the same question twice
+- Computers may change the answers
+! The sample excludes the very people who would answer “never”. More answers would not solve this: a large biased sample is still biased.
+
+~
+? The mass of a sample is 12 g before heating and 9 g afterwards. By what percentage has the mass decreased?
+= 25%
+- 3%
+- 30%
+- 33%
+- 75%
+! The loss is 3 g out of the initial 12 g: 25%. The value 33% divides by the final mass; the value 75% is what remains.
+
+~
+? A culture is measured every hour: 100, 200, 400, 800 cells. If the pattern continues, how many cells will there be after two more hours?
+= 3200
+- 1000
+- 1200
+- 1600
+- 2400
+! The number doubles each hour: 800, 1600, 3200. The value 1600 stops after one hour; 1200 comes from adding 200 each time.
+
+~
+? In a table, plant height is 10 cm with 0 g of fertiliser, 15 cm with 5 g, 20 cm with 10 g and 14 cm with 20 g. What do the data suggest?
+= Too much fertiliser may be harmful
+- More fertiliser always means taller plants
+- Fertiliser has no effect on height
+- The best dose is 20 g
+- Every extra gram adds one centimetre
+! Height rises up to 10 g and falls at 20 g. “One centimetre per gram” holds only up to 10 g, so it cannot be extended to every dose.
+
+~
+? Bacteria are spread on a plate with a paper disc soaked in an antibiotic. After a day a clear ring surrounds the disc. The ring shows that:
+= The bacteria did not grow where the antibiotic was present
+- The antibiotic attracted the bacteria
+- The bacteria are resistant to the antibiotic
+- The paper absorbed the bacteria
+- The antibiotic changed colour
+! A clear area means no growth, so the bacteria are sensitive. Resistant bacteria would grow right up to the disc.
+
+~
+? Which design best shows whether a new teaching method improves results?
+= Classes assigned at random to the old or the new method
+- One enthusiastic teacher who tries the new method
+- The new method in one school and the old one in a richer school
+- Asking students whether they like the new method
+- Comparing this year’s results with those of ten years ago
+! Random assignment makes the groups comparable. In the other cases something else changes too: the teacher, the school, the period, or what is being measured.
+
+~
+? A theory in science is:
+= A well-tested explanation that accounts for many observations
+- A guess that has not been tested yet
+- A law that can never be changed
+- The opinion of a famous scientist
+- A single experiment with a clear result
+! In everyday language “theory” often means a guess, which is the source of the confusion. In science it is supported by much evidence and can still be revised.
+
+~
+? If a sample size increases from 100 to 10 000 people, chosen in the same random way, the estimate of an average:
+= Becomes less affected by chance
+- Becomes free from every kind of error
+- Becomes larger
+- Becomes smaller
+- Does not change in reliability
+! Random variation shrinks as the sample grows. Other errors, such as a badly worded question, remain, so the estimate is not free from every error.
+
+~
+? A patient feels better three days after taking a remedy for a cold. Why is this weak evidence that the remedy works?
+= Colds usually get better by themselves in a few days
+- Three days are too few for any remedy to act
+- Patients never judge their own symptoms correctly
+- Remedies for colds are always useless
+- The patient should have taken a double dose
+! Something that comes after is not necessarily caused by what came before. We need to compare with people who did not take the remedy.
+
+~
+? Four groups of mice receive 0, 1, 2 and 4 mg of a substance. The effect observed is 0, 5, 10 and 20 units. What effect would you expect with 3 mg, if the relationship is the same?
+= 15 units
+- 10 units
+- 12 units
+- 18 units
+- 30 units
+! The effect is 5 units per milligram, so 3 mg gives 15. The value 3 lies between two measured doses: it is an interpolation, safer than extending beyond the data.

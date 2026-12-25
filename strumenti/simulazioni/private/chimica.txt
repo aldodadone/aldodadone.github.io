@@ -1,0 +1,455 @@
+? Un atomo ha 17 protoni e 18 neutroni. Qual è il suo numero di massa?
+= 35
+- 1
+- 17
+- 18
+- 52
+! Il numero di massa è la somma di protoni e neutroni: 17 + 18 = 35. Il 17 è il numero atomico. Il 52 conterebbe anche gli elettroni, la cui massa è trascurabile.
+~
+? An atom has 17 protons and 18 neutrons. What is its mass number?
+! The mass number is the sum of protons and neutrons: 17 + 18 = 35. The number 17 is the atomic number. The number 52 would also count electrons, whose mass is negligible.
+
+? Due isotopi dello stesso elemento hanno:
+= Lo stesso numero di protoni e diverso numero di neutroni
+- Lo stesso numero di neutroni e diverso numero di protoni
+- Lo stesso numero di massa e diverso numero atomico
+- Diverso numero di elettroni e uguale carica
+- Diverso numero atomico e uguali proprietà chimiche
+! Gli isotopi hanno lo stesso numero atomico, quindi sono lo stesso elemento, ma massa diversa. Se cambia il numero di protoni si tratta di un altro elemento.
+~
+? Two isotopes of the same element have:
+= The same number of protons and different numbers of neutrons
+- The same number of neutrons and different numbers of protons
+- The same mass number and different atomic numbers
+- Different numbers of electrons and the same charge
+- Different atomic numbers and the same chemical properties
+! Isotopes have the same atomic number, so they are the same element, but different masses. If the number of protons changes, it is another element.
+
+? Quante moli ci sono in 36 g di acqua? (masse molari: H = 1 g/mol, O = 16 g/mol)
+= 2 mol
+- 0,5 mol
+- 1 mol
+- 18 mol
+- 648 mol
+! La massa molare dell’acqua è 2 × 1 + 16 = 18 g/mol, quindi 36 : 18 = 2 mol. 0,5 nasce dalla divisione rovesciata, 18 : 36.
+~
+? How many moles are there in 36 g of water? (molar masses: H = 1 g/mol, O = 16 g/mol)
+! The molar mass of water is 2 × 1 + 16 = 18 g/mol, so 36 ÷ 18 = 2 mol. The value 0.5 comes from the inverted division, 18 ÷ 36.
+
+? Quale coefficiente va davanti a O₂ per bilanciare C₃H₈ + … O₂ → 3 CO₂ + 4 H₂O?
+= 5
+- 3
+- 4
+- 7
+- 10
+! A destra ci sono 3 × 2 + 4 = 10 atomi di ossigeno, cioè 5 molecole di O₂. Rispondere 10 significa contare gli atomi invece delle molecole.
+~
+? Which coefficient goes before O₂ to balance C₃H₈ + … O₂ → 3 CO₂ + 4 H₂O?
+! On the right there are 3 × 2 + 4 = 10 oxygen atoms, that is 5 molecules of O₂. Answering 10 means counting atoms instead of molecules.
+
+? Quanti grammi di NaOH (40 g/mol) servono per preparare 500 mL di soluzione 0,2 M?
+= 4 g
+- 2 g
+- 8 g
+- 16 g
+- 40 g
+! Le moli sono 0,2 × 0,5 L = 0,1; la massa è 0,1 × 40 = 4 g. Con 8 g si dimentica che il volume è mezzo litro.
+~
+? How many grams of NaOH (40 g/mol) are needed to prepare 500 mL of a 0.2 M solution?
+! The moles are 0.2 × 0.5 L = 0.1; the mass is 0.1 × 40 = 4 g. Getting 8 g means forgetting that the volume is half a litre.
+
+? Quale elemento ha l’elettronegatività più alta?
+= Fluoro
+- Cloro
+- Ossigeno
+- Azoto
+- Sodio
+! L’elettronegatività cresce verso destra e verso l’alto nella tavola periodica: il massimo è il fluoro. L’ossigeno è secondo, il cloro sta più in basso nello stesso gruppo del fluoro.
+~
+? Which element has the highest electronegativity?
+= Fluorine
+- Chlorine
+- Oxygen
+- Nitrogen
+- Sodium
+! Electronegativity increases towards the right and the top of the periodic table: fluorine has the highest value. Oxygen comes second; chlorine is lower down in the same group as fluorine.
+
+? Gli elementi dello stesso gruppo della tavola periodica hanno proprietà simili perché hanno:
+= Lo stesso numero di elettroni esterni
+- Lo stesso numero di neutroni
+- Lo stesso numero di livelli occupati
+- La stessa massa atomica
+- Lo stesso raggio atomico
+! Sono gli elettroni di valenza a determinare il comportamento chimico. Il numero di livelli occupati è invece uguale lungo un periodo, non in un gruppo.
+~
+? Elements in the same group of the periodic table have similar properties because they have:
+= The same number of outer electrons
+- The same number of neutrons
+- The same number of occupied shells
+- The same atomic mass
+- The same atomic radius
+! Valence electrons determine chemical behaviour. The number of occupied shells is the same along a period, not within a group.
+
+? Che tipo di legame unisce i due atomi nella molecola N₂?
+= Covalente triplo apolare
+- Covalente doppio apolare
+- Covalente triplo polare
+- Ionico
+- A idrogeno
+! Ogni azoto ha cinque elettroni esterni e ne condivide tre: il legame è triplo. È apolare perché i due atomi sono uguali e attirano gli elettroni allo stesso modo.
+~
+? What type of bond joins the two atoms in the N₂ molecule?
+= Non-polar triple covalent
+- Non-polar double covalent
+- Polar triple covalent
+- Ionic
+- Hydrogen bond
+! Each nitrogen has five outer electrons and shares three: the bond is triple. It is non-polar because the two atoms are the same and attract electrons equally.
+
+? Il passaggio diretto dallo stato solido a quello gassoso si chiama:
+= Sublimazione
+- Fusione
+- Evaporazione
+- Condensazione
+- Brinamento
+! È ciò che fa il ghiaccio secco, che non diventa liquido alla pressione dell’aria. Il brinamento è il passaggio opposto, da gas a solido.
+~
+? The direct change from solid to gas is called:
+= Sublimation
+- Melting
+- Evaporation
+- Condensation
+- Deposition
+! This is what dry ice does: it does not become liquid at atmospheric pressure. Deposition is the opposite change, from gas to solid.
+
+? Una soluzione ha [H⁺] = 10⁻⁹ mol/L a 25 °C. La soluzione è:
+= Basica, con pH 9
+- Acida, con pH 9
+- Neutra, con pH 7
+- Basica, con pH 5
+- Acida, con pH 5
+! Il pH è l’esponente cambiato di segno: 9, cioè sopra 7, quindi basica. Il 5 è il pOH, che completa a 14.
+~
+? A solution has [H⁺] = 10⁻⁹ mol/L at 25 °C. The solution is:
+= Basic, with pH 9
+- Acidic, with pH 9
+- Neutral, with pH 7
+- Basic, with pH 5
+- Acidic, with pH 5
+! The pH is the exponent with its sign changed: 9, above 7, so the solution is basic. The value 5 is the pOH, which makes up the 14.
+
+? Quanti millilitri di NaOH 0,1 M neutralizzano 50 mL di HCl 0,2 M?
+= 100 mL
+- 25 mL
+- 50 mL
+- 150 mL
+- 200 mL
+! Le moli di HCl sono 0,2 × 0,05 = 0,01; servono 0,01 mol di NaOH, cioè 0,01 : 0,1 = 0,1 L. Con 25 mL si inverte il rapporto: la base è più diluita, quindi ne serve di più.
+~
+? How many millilitres of 0.1 M NaOH neutralise 50 mL of 0.2 M HCl?
+! The moles of HCl are 0.2 × 0.05 = 0.01; we need 0.01 mol of NaOH, that is 0.01 ÷ 0.1 = 0.1 L. Getting 25 mL inverts the ratio: the base is more dilute, so more of it is needed.
+
+? In una reazione di ossidoriduzione, la specie che si ossida:
+= Cede elettroni
+- Acquista elettroni
+- Cede neutroni
+- Acquista protoni
+- Mantiene il suo numero di ossidazione
+! Chi si ossida perde elettroni e il suo numero di ossidazione aumenta. Proprio perché li cede ad altri, fa da agente riducente.
+~
+? In a redox reaction, the species that is oxidised:
+= Loses electrons
+- Gains electrons
+- Loses neutrons
+- Gains protons
+- Keeps its oxidation number
+! The species that is oxidised loses electrons and its oxidation number increases. Because it gives them to others, it acts as the reducing agent.
+
+? Qual è il numero di ossidazione dello zolfo in H₂SO₄?
+= +6
+- −2
+- +2
+- +4
+- +8
+! L’idrogeno vale +1 e l’ossigeno −2: 2 × (+1) + x + 4 × (−2) = 0, quindi x = +6. Il +4 è quello dello zolfo in H₂SO₃.
+~
+? What is the oxidation number of sulfur in H₂SO₄?
+! Hydrogen is +1 and oxygen −2: 2 × (+1) + x + 4 × (−2) = 0, so x = +6. The value +4 is that of sulfur in H₂SO₃.
+
+? Qual è la formula del solfato di sodio?
+= Na₂SO₄
+- NaSO₄
+- Na₂SO₃
+- Na₂S
+- Na(SO₄)₂
+! Lo ione solfato SO₄²⁻ ha due cariche negative, quindi servono due Na⁺. Na₂SO₃ è il solfito e Na₂S il solfuro.
+~
+? What is the formula of sodium sulfate?
+= Na₂SO₄
+- NaSO₄
+- Na₂SO₃
+- Na₂S
+- Na(SO₄)₂
+! The sulfate ion SO₄²⁻ has two negative charges, so two Na⁺ are needed. Na₂SO₃ is the sulfite and Na₂S the sulfide.
+
+? Quale di questi è un ossido che, sciolto in acqua, dà una soluzione acida?
+= SO₂
+- Na₂O
+- CaO
+- K₂O
+- MgO
+! Gli ossidi dei non metalli, come SO₂, formano acidi: qui H₂SO₃. Quelli dei metalli dei gruppi 1 e 2 formano basi.
+~
+? Which of these oxides gives an acidic solution when dissolved in water?
+= SO₂
+- Na₂O
+- CaO
+- K₂O
+- MgO
+! Oxides of non-metals such as SO₂ form acids, here H₂SO₃. Oxides of the metals in groups 1 and 2 form bases.
+
+? Un gas perfetto occupa 3 L a 300 K. A pressione costante viene portato a 400 K. Qual è il nuovo volume?
+= 4 L
+- 2,25 L
+- 3 L
+- 5 L
+- 12 L
+! A pressione costante il volume cresce in proporzione alla temperatura assoluta: 3 × 400 : 300 = 4 L. 2,25 L viene dalla proporzione inversa.
+~
+? An ideal gas occupies 3 L at 300 K. At constant pressure it is heated to 400 K. What is its new volume?
+! At constant pressure the volume is proportional to the absolute temperature: 3 × 400 ÷ 300 = 4 L. The value 2.25 L comes from an inverse proportion.
+
+? Nelle stesse condizioni di temperatura e pressione, 1 L di H₂ e 1 L di CO₂, considerati gas perfetti, contengono:
+= Lo stesso numero di molecole
+- La stessa massa di gas
+- Lo stesso numero di atomi
+- Più molecole nel caso di H₂
+- Più molecole nel caso di CO₂
+! È il principio di Avogadro: volumi uguali, molecole uguali. Gli atomi no: 2 per ogni H₂ e 3 per ogni CO₂. Anche le masse sono diverse.
+~
+? At the same temperature and pressure, 1 L of H₂ and 1 L of CO₂, taken as ideal gases, contain:
+= The same number of molecules
+- The same mass of gas
+- The same number of atoms
+- More molecules in the case of H₂
+- More molecules in the case of CO₂
+! This is Avogadro’s principle: equal volumes, equal molecules. The atoms differ: 2 in each H₂ and 3 in each CO₂. The masses differ too.
+
+? Quale metodo separa meglio il sale dall’acqua di mare, recuperando anche l’acqua?
+= Distillazione
+- Filtrazione
+- Decantazione
+- Centrifugazione
+- Setacciatura
+! Il sale è disciolto, quindi un filtro non lo trattiene. Con la distillazione l’acqua evapora e poi si condensa, lasciando il sale.
+~
+? Which method best separates salt from sea water while also recovering the water?
+= Distillation
+- Filtration
+- Decantation
+- Centrifugation
+- Sieving
+! The salt is dissolved, so a filter cannot hold it back. In distillation the water evaporates and then condenses, leaving the salt behind.
+
+? Qual è la formula generale degli alcani a catena aperta?
+= CₙH₂ₙ₊₂
+- CₙH₂ₙ
+- CₙH₂ₙ₋₂
+- CₙHₙ
+- CₙH₂ₙ₊₁
+! Negli alcani tutti i legami sono semplici e gli idrogeni sono il massimo possibile. CₙH₂ₙ corrisponde agli alcheni, CₙH₂ₙ₋₂ agli alchini.
+~
+? What is the general formula of open-chain alkanes?
+= CₙH₂ₙ₊₂
+- CₙH₂ₙ
+- CₙH₂ₙ₋₂
+- CₙHₙ
+- CₙH₂ₙ₊₁
+! In alkanes all bonds are single and the number of hydrogens is the highest possible. CₙH₂ₙ corresponds to alkenes, CₙH₂ₙ₋₂ to alkynes.
+
+? A quale classe appartiene il composto CH₃–CO–CH₃?
+= Chetoni
+- Aldeidi
+- Esteri
+- Eteri
+- Acidi carbossilici
+! Il gruppo C=O è legato a due carboni: è un chetone, l’acetone. In un’aldeide il C=O ha almeno un idrogeno e sta in fondo alla catena.
+~
+? To which class does the compound CH₃–CO–CH₃ belong?
+= Ketones
+- Aldehydes
+- Esters
+- Ethers
+- Carboxylic acids
+! The C=O group is bonded to two carbons: it is a ketone, acetone. In an aldehyde the C=O carries at least one hydrogen and is at the end of the chain.
+
+? Butano e 2-metilpropano hanno entrambi formula C₄H₁₀. Sono:
+= Isomeri di struttura
+- Isotopi
+- Enantiomeri
+- Polimeri
+- Lo stesso composto
+! Hanno gli stessi atomi collegati in modo diverso: catena lineare e catena ramificata. Gli enantiomeri sono invece immagini speculari, con gli stessi collegamenti.
+~
+? Butane and 2-methylpropane both have the formula C₄H₁₀. They are:
+= Structural isomers
+- Isotopes
+- Enantiomers
+- Polymers
+- The same compound
+! They have the same atoms connected differently: a straight chain and a branched one. Enantiomers are mirror images with the same connections.
+
+? Quale reazione trasforma un alchene in un alcano?
+= Idrogenazione
+- Idratazione
+- Ossidazione
+- Esterificazione
+- Idrolisi
+! L’aggiunta di H₂ al doppio legame, con un catalizzatore, dà un legame semplice. L’idratazione aggiunge acqua e porta invece a un alcol.
+~
+? Which reaction turns an alkene into an alkane?
+= Hydrogenation
+- Hydration
+- Oxidation
+- Esterification
+- Hydrolysis
+! Adding H₂ to the double bond, with a catalyst, gives a single bond. Hydration adds water and leads to an alcohol instead.
+
+? Quali unità si legano tra loro per formare le proteine?
+= Amminoacidi
+- Nucleotidi
+- Monosaccaridi
+- Acidi grassi
+- Basi azotate
+! Gli amminoacidi si uniscono con legami peptidici. I nucleotidi formano DNA e RNA, i monosaccaridi i polisaccaridi.
+~
+? Which units join together to form proteins?
+= Amino acids
+- Nucleotides
+- Monosaccharides
+- Fatty acids
+- Nitrogenous bases
+! Amino acids are joined by peptide bonds. Nucleotides form DNA and RNA; monosaccharides form polysaccharides.
+
+? In una reazione endotermica:
+= Il sistema assorbe calore dall’ambiente
+- Il sistema cede calore all’ambiente
+- I prodotti hanno meno energia dei reagenti
+- La temperatura dell’ambiente aumenta sempre
+- Non serve energia di attivazione
+! I prodotti hanno più energia dei reagenti e la differenza arriva dall’ambiente come calore: ΔH è positivo. Quasi tutte le reazioni richiedono comunque un’energia di attivazione.
+~
+? In an endothermic reaction:
+= The system absorbs heat from the surroundings
+- The system gives heat to the surroundings
+- The products have less energy than the reactants
+- The temperature of the surroundings always rises
+- No activation energy is needed
+! The products have more energy than the reactants and the difference comes from the surroundings as heat: ΔH is positive. Almost all reactions still need activation energy.
+
+? Perché l’olio non si scioglie in acqua?
+= Le sue molecole sono apolari, quelle dell’acqua polari
+- Le sue molecole sono polari, quelle dell’acqua apolari
+- L’olio è meno denso dell’acqua
+- L’olio è più viscoso dell’acqua
+- L’olio è un composto ionico
+! Il simile scioglie il simile: l’acqua lega bene sostanze polari o ioniche. La densità spiega perché l’olio galleggia, non perché non si mescola.
+~
+? Why does oil not dissolve in water?
+= Its molecules are non-polar, while water is polar
+- Its molecules are polar, while water is non-polar
+- Oil is less dense than water
+- Oil is more viscous than water
+- Oil is an ionic compound
+! Like dissolves like: water interacts well with polar or ionic substances. Density explains why oil floats, not why it does not mix.
+
+? Quante molecole ci sono in 0,5 mol di CO₂? (numero di Avogadro: 6 · 10²³ mol⁻¹)
+= 3 · 10²³
+- 1,2 · 10²⁴
+- 6 · 10²³
+- 9 · 10²³
+- 1,5 · 10²³
+! Mezza mole contiene metà del numero di Avogadro: 3 · 10²³ molecole. 9 · 10²³ è invece il numero di atomi, perché ogni molecola ne ha tre.
+~
+? How many molecules are there in 0.5 mol of CO₂? (Avogadro’s number: 6 · 10²³ mol⁻¹)
+= 3 · 10²³
+- 1.2 · 10²⁴
+- 6 · 10²³
+- 9 · 10²³
+- 1.5 · 10²³
+! Half a mole contains half of Avogadro’s number: 3 · 10²³ molecules. 9 · 10²³ is the number of atoms, because each molecule has three.
+
+? Quale trasformazione è chimica e non fisica?
+= Un chiodo che arrugginisce
+- Il ghiaccio che si scioglie
+- Lo zucchero che si scioglie nel tè
+- L’alcol che evapora
+- Un vetro che si rompe
+! Il ferro si combina con ossigeno e acqua e diventa un’altra sostanza. Negli altri casi cambiano stato, forma o distribuzione, ma le molecole restano le stesse.
+~
+? Which change is chemical and not physical?
+= A nail rusting
+- Ice melting
+- Sugar dissolving in tea
+- Alcohol evaporating
+- Glass breaking
+! Iron combines with oxygen and water and becomes a different substance. In the other cases state, shape or distribution change, but the substance stays the same.
+
+? Lo ione Mg²⁺ (Z = 12) ha la stessa configurazione elettronica di:
+= Ne (Z = 10)
+- Mg (Z = 12)
+- Ar (Z = 18)
+- Na (Z = 11)
+- C (Z = 6)
+! Perdendo due elettroni il magnesio ne conserva 10, come il neon. L’atomo Mg ne ha ancora 12.
+~
+? The Mg²⁺ ion (Z = 12) has the same electron configuration as:
+= Ne (Z = 10)
+- Mg (Z = 12)
+- Ar (Z = 18)
+- Na (Z = 11)
+- C (Z = 6)
+! After losing two electrons magnesium keeps 10, like neon. The Mg atom still has 12.
+
+? Si fanno reagire 4 g di H₂ con 32 g di O₂ (2 H₂ + O₂ → 2 H₂O). Quanta acqua si forma? (H = 1 g/mol, O = 16 g/mol)
+= 36 g
+- 18 g
+- 28 g
+- 32 g
+- 72 g
+! 4 g di H₂ sono 2 mol e 32 g di O₂ sono 1 mol: il rapporto è quello giusto e non avanza nulla. La massa si conserva: 4 + 32 = 36 g.
+~
+? 4 g of H₂ react with 32 g of O₂ (2 H₂ + O₂ → 2 H₂O). How much water is formed? (H = 1 g/mol, O = 16 g/mol)
+! 4 g of H₂ are 2 mol and 32 g of O₂ are 1 mol: the ratio is exactly right and nothing is left over. Mass is conserved: 4 + 32 = 36 g.
+
+? Quale di queste soluzioni acquose è la più concentrata?
+= 1 mol di NaCl in 0,5 L
+- 1 mol di NaCl in 1 L
+- 0,5 mol di NaCl in 0,5 L
+- 0,5 mol di NaCl in 1 L
+- 2 mol di NaCl in 2 L
+! La molarità è moli diviso litri: 1 : 0,5 = 2 M. Nelle altre soluzioni è 1 M o 0,5 M: 2 mol in 2 L sono tante moli, ma anche tanto volume.
+~
+? Which of these aqueous solutions is the most concentrated?
+= 1 mol of NaCl in 0.5 L
+- 1 mol of NaCl in 1 L
+- 0.5 mol of NaCl in 0.5 L
+- 0.5 mol of NaCl in 1 L
+- 2 mol of NaCl in 2 L
+! Molarity is moles divided by litres: 1 ÷ 0.5 = 2 M. In the others it is 1 M or 0.5 M: 2 mol in 2 L means many moles but also a large volume.
+
+? Quale fattore NON fa aumentare la velocità di una reazione tra un solido e un liquido?
+= Usare pezzi di solido più grandi
+- Aumentare la temperatura
+- Aggiungere un catalizzatore
+- Aumentare la concentrazione del reagente in soluzione
+- Mescolare la miscela
+! Pezzi più grandi offrono meno superficie di contatto, quindi la reazione rallenta. Per accelerarla il solido va polverizzato.
+~
+? Which factor does NOT speed up a reaction between a solid and a liquid?
+= Using larger pieces of solid
+- Raising the temperature
+- Adding a catalyst
+- Increasing the concentration of the dissolved reactant
+- Stirring the mixture
+! Larger pieces offer less contact surface, so the reaction slows down. To speed it up, the solid should be ground to powder.

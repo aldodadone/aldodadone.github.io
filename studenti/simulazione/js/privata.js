@@ -1,0 +1,535 @@
+// Simulazione dei test di Medicina delle università private: sezioni, parti con
+// un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
+// Tutto resta sul dispositivo: nessun invio, nessun account.
+import { esc } from '../../js/comune.js?v=202612252230';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612252230';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612252230';
+
+const RIDOTTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ELENCO = 'private.html';
+const CHIAVE_VISTE = 'aldodadone.private.viste.v1';
+
+const palco = document.getElementById('palco');
+const barra = document.getElementById('barra');
+const contatore = document.getElementById('contatore');
+const timerBox = document.getElementById('timer');
+const consegna = document.getElementById('consegna');
+const sessioneBox = document.getElementById('sessione');
+
+const test = PRIVATE.find((t) => t.id === new URLSearchParams(window.location.search).get('t'));
+const CHIAVE = `aldodadone.privata.v1.${test?.id}`;
+
+let fondi = {}; // domande per file, per esempio «logica» e «logica-en»
+let brani = [];
+let domande = []; // tutte le domande della prova, ognuna con la sua parte e sezione
+let stato = null; // parte, indice, fase, scadenza, usati, risposte, segnate
+let intervallo = 0;
+let confermaAperta = false;
+let soloErrori = false;
+let avviso = '';
+
+// --- scelta delle domande ---
+
+function leggiViste() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(CHIAVE_VISTE)) || []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function scriviViste(viste) {
+  try {
+    localStorage.setItem(CHIAVE_VISTE, JSON.stringify([...viste]));
+  } catch (e) {
+    /* navigazione privata: la scelta resta casuale */
+  }
+}
+
+// Prima le mai viste. Se non bastano, il giro di quel gruppo ricomincia.
+function pesca(gruppo, n, viste, uscite) {
+  const libere = mescola(gruppo).filter((d) => !uscite.has(d.chiave));
+  const nuove = libere.filter((d) => !viste.has(d.id));
+  if (nuove.length < n) gruppo.forEach((d) => viste.delete(d.id));
+  const prese = [...nuove, ...libere.filter((d) => !nuove.includes(d))].slice(0, n);
+  prese.forEach((d) => {
+    viste.add(d.id);
+    uscite.add(d.chiave);
+  });
+  return prese;
+}
+
+function pescaBrani(sezione, lingua, viste, uscite) {
+  const adatti = brani
+    .filter((b) => b.lingua === lingua && b.tipo === sezione.brano)
+    .map((b) => ({ ...b, chiave: b.id }));
+  const perBrano = adatti[0].domande.length;
+  return pesca(adatti, sezione.n / perBrano, viste, uscite).flatMap((b) => b.domande.map((d) => ({ ...d, brano: b })));
+}
+
+function componiProva() {
+  const viste = leggiViste();
+  const uscite = new Set();
+  domande = test.parti.flatMap((parte, p) =>
+    parte.sezioni.flatMap((sezione) => {
+      const inglesi = sezione.inglese ?? 0;
+      const altra = test.lingua === 'en' ? 'en' : 'it';
+      const prese = sezione.brano
+        ? pescaBrani(sezione, inglesi ? 'en' : altra, viste, uscite)
+        : mescola([
+            ...pesca(fondi[nomeFile(sezione.materia, altra)], sezione.n - inglesi, viste, uscite),
+            ...(inglesi ? pesca(fondi[nomeFile(sezione.materia, 'en')], inglesi, viste, uscite) : [])
+          ]);
+      return prese.map((d) => ({ ...d, parte: p, materia: sezione.materia }));
+    })
+  );
+  scriviViste(viste);
+}
+
+function nomeFile(materia, lingua) {
+  return lingua === 'en' ? `${materia}-en` : materia;
+}
+
+// --- salvataggio ---
+
+function salva() {
+  if (!stato || stato.fase === 'finita') return;
+  try {
+    localStorage.setItem(
+      CHIAVE,
+      JSON.stringify({ ...stato, ordine: domande.map((d) => d.id), risposte: [...stato.risposte], segnate: [...stato.segnate] })
+    );
+  } catch (e) {
+    /* navigazione privata: la prova vale solo finché la pagina resta aperta */
+  }
+}
+
+function dimentica() {
+  try {
+    localStorage.removeItem(CHIAVE);
+  } catch (e) {
+    /* niente da togliere */
+  }
+}
+
+function riprendi() {
+  try {
+    const letto = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+    if (!letto || Date.now() - letto.toccata > UN_GIORNO || letto.ordine.length !== quanteDi(test)) return false;
+    const tutte = new Map();
+    Object.values(fondi).flat().forEach((d) => tutte.set(d.id, d));
+    brani.forEach((b) => b.domande.forEach((d) => tutte.set(d.id, { ...d, brano: b })));
+    if (!letto.ordine.every((id) => tutte.has(id))) return false;
+    const posti = test.parti.flatMap((parte, p) => parte.sezioni.flatMap((x) => Array(x.n).fill({ parte: p, materia: x.materia })));
+    domande = letto.ordine.map((id, k) => ({ ...tutte.get(id), ...posti[k] }));
+    const { ordine, ...resto } = letto;
+    stato = { ...resto, risposte: new Map(letto.risposte), segnate: new Set(letto.segnate) };
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// --- tempo e parti ---
+
+const durata = (p) => test.parti[p].minuti * 60 * 1000;
+const inParte = (p) => domande.filter((d) => d.parte === p);
+const primaDi = (p) => domande.findIndex((d) => d.parte === p);
+const data = (d) => stato.risposte.get(d.id);
+const nomeParte = (p) => `Parte ${p + 1} di ${test.parti.length}`;
+
+function avviaParte(p) {
+  Object.assign(stato, { parte: p, indice: primaDi(p), fase: 'prova', scadenza: Date.now() + durata(p) });
+  avviaTimer();
+  mostraDomanda();
+  inCima();
+}
+
+function avviaTimer() {
+  barra.hidden = false;
+  window.clearInterval(intervallo);
+  intervallo = window.setInterval(aggiornaTimer, 500);
+  aggiornaTimer();
+}
+
+function aggiornaTimer() {
+  const resta = stato.scadenza - Date.now();
+  timerBox.textContent = orologio(resta);
+  timerBox.classList.toggle('urgente', resta <= Math.min(5 * 60 * 1000, durata(stato.parte) / 5));
+  if (resta <= 0) chiudiParte(true);
+}
+
+function chiudiParte(scaduta) {
+  window.clearInterval(intervallo);
+  confermaAperta = false;
+  stato.usati[stato.parte] = Math.min(durata(stato.parte), Date.now() - (stato.scadenza - durata(stato.parte)));
+  avviso = scaduta ? 'Tempo scaduto: le risposte sono state consegnate da sole.' : '';
+  if (stato.parte === test.parti.length - 1) {
+    concludi();
+    return;
+  }
+  stato.fase = 'pausa';
+  salva();
+  mostraPausa();
+  inCima();
+}
+
+function mostraPausa() {
+  barra.hidden = true;
+  const prossima = stato.parte + 1;
+  const parte = test.parti[prossima];
+  palco.innerHTML = `<div class="riepilogo">
+    ${avviso ? `<p class="avviso errore" role="status">${avviso}</p>` : ''}
+    <p class="occhiello">${nomeParte(prossima)}</p>
+    <h2 tabindex="-1">${esc(parte.nome)}</h2>
+    <p class="sommario">${plurale(inParte(prossima).length, 'domanda', 'domande')} in ${parte.minuti} minuti. Alla parte precedente non si torna più. Il tempo è fermo finché non cominci.</p>
+    <div class="azioni-esercizio"><button type="button" class="btn btn-pieno" id="comincia">Comincia</button></div>
+  </div>`;
+  palco.querySelector('#comincia').addEventListener('click', () => avviaParte(prossima));
+  palco.querySelector('h2').focus({ preventScroll: true });
+  sessioneBox.innerHTML = '';
+}
+
+function inCima() {
+  const y = document.querySelector('.player').getBoundingClientRect().top + window.scrollY - 96;
+  window.scrollTo({ top: Math.max(y, 0), behavior: RIDOTTO ? 'auto' : 'smooth' });
+}
+
+// --- domanda ---
+
+const lingua = (d) => (d.brano ? d.brano.lingua : fondi[`${d.materia}-en`]?.some((x) => x.id === d.id) ? 'en' : 'it');
+
+function mostraDomanda() {
+  const d = domande[stato.indice];
+  const gruppo = inParte(stato.parte);
+  const posto = gruppo.indexOf(d);
+  const ultima = posto === gruppo.length - 1;
+  const segnata = stato.segnate.has(d.id);
+  const scelta = data(d);
+  // lo stesso brano resta dov'era passando da una domanda all'altra
+  const prima = palco.querySelector('.brano');
+  const stesso = prima && prima.dataset.brano === d.brano?.id ? { alto: prima.querySelector('.brano-testo').scrollTop, aperto: prima.open } : null;
+  confermaAperta = false;
+
+  palco.innerHTML = `${avviso ? `<p class="avviso" role="status">${avviso}</p>` : ''}<article class="esercizio" lang="${lingua(d)}">
+    <p class="et-meta" lang="it">${esc(NOMI[d.materia])}${test.parti.length > 1 ? ` · ${nomeParte(stato.parte)}` : ''}</p>
+    ${
+      d.brano
+        ? `<details class="brano" data-brano="${d.brano.id}" open><summary>${esc(d.brano.titolo)}</summary>
+        <div class="brano-testo" tabindex="0" role="region" aria-label="${esc(d.brano.titolo)}">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>`
+        : ''
+    }
+    <p class="domanda" id="domanda" tabindex="-1">${esc(d.domanda)}</p>
+    <form class="rispondi" novalidate>
+      <div class="area-risposta"><fieldset class="opzioni-gruppo">
+        <legend class="solo-lettori" lang="it">Scegli una risposta</legend>
+        ${d.opzioni
+          .map(
+            (o, k) => `<label class="opzione">
+            <input type="radio" name="risposta" value="${k}"${scelta === k ? ' checked' : ''}>
+            <span class="tasto" aria-hidden="true">${LETTERE[k]}</span>
+            <span>${esc(o)}</span>
+          </label>`
+          )
+          .join('')}
+      </fieldset></div>
+      <div class="azioni-esercizio" lang="it">
+        <button type="button" class="btn btn-vuoto" id="indietro"${posto === 0 ? ' disabled' : ''}>Indietro</button>
+        <button type="button" class="btn btn-vuoto" id="segna" aria-pressed="${segnata}">${segnata ? 'Segnata' : 'Segna'}</button>
+        <button type="button" class="btn btn-vuoto" id="svuota"${scelta === undefined ? ' hidden' : ''}>Lascia in bianco</button>
+        <button type="button" class="btn btn-pieno" id="avanti">${ultima ? 'Consegna' : 'Avanti'}</button>
+      </div>
+    </form>
+  </article>`;
+  avviso = '';
+
+  const brano = palco.querySelector('.brano');
+  if (brano && stesso) {
+    brano.open = stesso.aperto;
+    brano.querySelector('.brano-testo').scrollTop = stesso.alto;
+  }
+  const svuota = palco.querySelector('#svuota');
+  palco.querySelector('form').addEventListener('change', (ev) => {
+    stato.risposte.set(d.id, Number(ev.target.value));
+    svuota.hidden = false;
+    salva();
+    disegnaSessione();
+  });
+  svuota.addEventListener('click', () => {
+    stato.risposte.delete(d.id);
+    mostraDomanda();
+    palco.querySelector('#domanda').focus({ preventScroll: true });
+  });
+  palco.querySelector('#indietro').addEventListener('click', () => vai(stato.indice - 1));
+  palco.querySelector('#avanti').addEventListener('click', () => (ultima ? conferma() : vai(stato.indice + 1)));
+  palco.querySelector('#segna').addEventListener('click', () => {
+    if (segnata) stato.segnate.delete(d.id);
+    else stato.segnate.add(d.id);
+    mostraDomanda();
+    palco.querySelector('#segna').focus({ preventScroll: true });
+  });
+
+  contatore.textContent = `${posto + 1} di ${gruppo.length}`;
+  stato.toccata = Date.now();
+  salva();
+  disegnaSessione();
+}
+
+function vai(k) {
+  if (domande[k]?.parte !== stato.parte) return;
+  const stessoBrano = domande[k].brano && domande[k].brano.id === domande[stato.indice].brano?.id;
+  stato.indice = k;
+  mostraDomanda();
+  // con un brano già aperto la pagina resta ferma: si continua a leggere da lì
+  if (!stessoBrano) inCima();
+}
+
+function disegnaSessione() {
+  const gruppo = inParte(stato.parte);
+  const date = gruppo.filter((d) => data(d) !== undefined).length;
+  const { errata } = valori(test, test.parti[stato.parte]);
+  sessioneBox.innerHTML = `
+    <h2>Sessione</h2>
+    <dl>
+      <div><dt>Risposte date</dt><dd>${date}</dd></div>
+      <div><dt>Segnate</dt><dd>${gruppo.filter((d) => stato.segnate.has(d.id)).length}</dd></div>
+      <div><dt>Rimanenti</dt><dd>${gruppo.length - date}</dd></div>
+    </dl>
+    ${test.parti[stato.parte].sezioni
+      .map((sezione) => {
+        const voci = gruppo.filter((d) => d.materia === sezione.materia);
+        return `<p class="griglia-nome">${esc(NOMI[sezione.materia])}</p>
+        <div class="prova-griglia" role="group" aria-label="Vai a una domanda di ${esc(NOMI[sezione.materia].toLowerCase())}">${voci.map(casella).join('')}</div>`;
+      })
+      .join('')}
+    <p class="prova-legenda">
+      <span><i class="datta"></i> Risposta data</span>
+      <span><i class="segnata"></i> Segnata</span>
+    </p>
+    <p class="nota">Il timer non si ferma. Se la pagina si ricarica, la prova riprende da dove eri. In bianco vale 0, errata −${numero(errata)}.</p>
+    <a href="${ELENCO}">Cambia università</a>`;
+  sessioneBox.querySelectorAll('[data-vai]').forEach((b) => b.addEventListener('click', () => vai(Number(b.dataset.vai))));
+}
+
+function casella(d) {
+  const k = domande.indexOf(d);
+  const fatta = data(d) !== undefined;
+  const segnata = stato.segnate.has(d.id);
+  const numeroDomanda = k - primaDi(d.parte) + 1;
+  const classi = [fatta ? 'datta' : '', segnata ? 'segnata' : ''].filter(Boolean).join(' ');
+  return `<button type="button" data-vai="${k}" aria-current="${k === stato.indice}" aria-label="Domanda ${numeroDomanda}${fatta ? ', risposta data' : ''}${segnata ? ', segnata' : ''}" class="${classi}">${numeroDomanda}</button>`;
+}
+
+function conferma() {
+  if (stato.fase !== 'prova') return;
+  const gruppo = inParte(stato.parte);
+  const date = gruppo.filter((d) => data(d) !== undefined).length;
+  const ultima = stato.parte === test.parti.length - 1;
+  confermaAperta = true;
+  palco.innerHTML = `<div class="riepilogo">
+    <h2>${ultima ? 'Consegnare la prova?' : 'Chiudere questa parte?'}</h2>
+    <p class="sommario">Hai risposto a ${plurale(date, 'domanda', 'domande')} su ${gruppo.length}. Le omesse valgono 0, le errate −${numero(valori(test, test.parti[stato.parte]).errata)}. Dopo non puoi più modificare le risposte.</p>
+    <div class="azioni-esercizio">
+      <button type="button" class="btn btn-pieno" id="si">${ultima ? 'Consegna' : 'Chiudi la parte'}</button>
+      <button type="button" class="btn btn-vuoto" id="no">Annulla</button>
+    </div>
+  </div>`;
+  palco.querySelector('#si').addEventListener('click', () => chiudiParte(false));
+  palco.querySelector('#no').addEventListener('click', mostraDomanda);
+  palco.querySelector('#no').focus();
+}
+
+// --- risultato ---
+
+function conta(gruppo) {
+  const corrette = gruppo.filter((d) => data(d) === d.risposta).length;
+  const omesse = gruppo.filter((d) => data(d) === undefined).length;
+  return { totale: gruppo.length, corrette, omesse, errate: gruppo.length - corrette - omesse };
+}
+
+function calcola() {
+  const parti = test.parti.map((parte, p) => {
+    const c = conta(inParte(p));
+    const v = valori(test, parte);
+    return { ...c, nome: parte.nome, soglia: parte.soglia, punti: c.corrette * v.giusta - c.errate * v.errata, massimo: c.totale * v.giusta };
+  });
+  const punti = Math.round(parti.reduce((n, p) => n + p.punti, 0) * 100) / 100;
+  const conSoglia = test.soglia !== null || parti.some((p) => p.soglia);
+  const superata = parti.every((p) => !p.soglia || p.punti >= p.soglia) && (test.soglia === null || punti >= test.soglia);
+  return { ...conta(domande), parti, punti, conSoglia, superata };
+}
+
+function titoloEsito(esito) {
+  if (!esito.conSoglia) return 'Ecco il tuo punteggio';
+  return esito.superata ? 'Soglia superata' : 'Soglia non raggiunta';
+}
+
+function rigaSoglia(esito) {
+  if (test.soglia !== null) return `La soglia per la graduatoria è ${numero(test.soglia)}.`;
+  if (esito.conSoglia) return 'Serve la soglia in ogni parte.';
+  return 'Qui non c’è una soglia fissa: conta la posizione in graduatoria.';
+}
+
+function barraEsito(nome, destra, quota, sotto = '') {
+  return `<li><div class="riga"><span>${esc(nome)}</span><span>${destra}</span></div><div class="barra"><span style="width:${Math.max(0, Math.min(100, quota))}%"></span></div>${sotto ? `<p class="soglia">${sotto}</p>` : ''}</li>`;
+}
+
+function concludi() {
+  stato.fase = 'finita';
+  dimentica();
+  barra.hidden = true;
+  const esito = calcola();
+  const tempo = orologio(stato.usati.reduce((n, t) => n + t, 0));
+  const massimo = numero(massimoDi(test));
+  const materie = [...new Set(domande.map((d) => d.materia))];
+  const metriche = [['Punteggio', `${numero(esito.punti)}/${massimo}`], ['Corrette', esito.corrette], ['Errate', esito.errate], ['Omesse', esito.omesse], ['Tempo', tempo]];
+
+  palco.innerHTML = `<div class="riepilogo">
+    ${avviso ? `<p class="avviso errore">${avviso}</p>` : ''}
+    <p class="occhiello">${esc(test.ateneo)} · ${esc(test.corso)}</p>
+    <h2>${titoloEsito(esito)}</h2>
+    <p class="punteggio">${numero(esito.punti)}/${massimo}</p>
+    <p class="sommario">${rigaSoglia(esito)} Superarla non basta per entrare: contano i posti e i punteggi degli altri.</p>
+    <div class="prova-metriche">${metriche.map(([v, n]) => `<div class="prova-metrica"><span>${v}</span><b>${n}</b></div>`).join('')}</div>
+    ${
+      esito.parti.length > 1
+        ? `<h3>Punti per parte</h3><ul class="prova-unita">${esito.parti
+            .map((p) => barraEsito(p.nome, `${numero(p.punti)}/${numero(p.massimo)}`, (p.punti / p.massimo) * 100, p.soglia ? `Soglia ${numero(p.soglia)}: ${p.punti >= p.soglia ? 'superata' : 'non raggiunta'}` : ''))
+            .join('')}</ul>`
+        : ''
+    }
+    <h3>Risposte giuste per materia</h3>
+    <ul class="prova-unita">${materie
+      .map((m) => {
+        const c = conta(domande.filter((d) => d.materia === m));
+        return barraEsito(NOMI[m], `${c.corrette}/${c.totale}`, (c.corrette / c.totale) * 100);
+      })
+      .join('')}</ul>
+    <div class="azioni-esercizio">
+      <button type="button" class="btn btn-pieno" id="riprova">Un’altra prova</button>
+      <a class="btn btn-vuoto" href="${ELENCO}">Cambia università</a>
+      <a class="btn btn-vuoto" href="../index.html">Tutti gli esercizi</a>
+    </div>
+  </div>
+  <div class="prova-filtro">
+    <h2 class="prova-titolo">Correzione</h2>
+    <button type="button" class="filtro" id="filtro" aria-pressed="false">Solo errori e omesse</button>
+  </div>
+  <div id="correzione"></div>`;
+  avviso = '';
+  soloErrori = false;
+  disegnaCorrezione();
+  document.getElementById('filtro').addEventListener('click', (ev) => {
+    soloErrori = !soloErrori;
+    ev.target.setAttribute('aria-pressed', String(soloErrori));
+    ev.target.textContent = soloErrori ? 'Mostra tutte' : 'Solo errori e omesse';
+    disegnaCorrezione();
+  });
+  document.getElementById('riprova').addEventListener('click', nuovaProva);
+  sessioneBox.innerHTML = `<h2>Risultato</h2>
+    <dl>
+      <div><dt>Punti</dt><dd>${numero(esito.punti)}</dd></div>
+      <div><dt>Tempo</dt><dd>${tempo}</dd></div>
+    </dl>
+    <p class="nota">La correzione resta in questa pagina: nessun risultato viene inviato o salvato.</p>
+    <a href="${ELENCO}">Cambia università</a>`;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function disegnaCorrezione() {
+  let brano = '';
+  document.getElementById('correzione').innerHTML = domande
+    .map((d, k) => {
+      const scelta = data(d);
+      const giusta = scelta === d.risposta;
+      if (soloErrori && giusta) return '';
+      const nuovoBrano = d.brano && d.brano.id !== brano;
+      if (d.brano) brano = d.brano.id;
+      return `${nuovoBrano ? `<details class="brano" lang="${d.brano.lingua}"><summary>${esc(d.brano.titolo)}</summary><div class="brano-testo intero">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}
+      <article class="prova-riga${giusta ? '' : ' errata'}">
+        <div class="testata"><span>${k + 1}</span><span>${giusta ? 'Corretta' : scelta === undefined ? 'Omessa' : 'Errata'}</span><span>${esc(NOMI[d.materia])}</span></div>
+        <div lang="${lingua(d)}">
+          <p class="domanda-riga">${esc(d.domanda)}</p>
+          <p class="tua"><span lang="it">La tua risposta:</span> <b>${scelta === undefined ? '<span lang="it">nessuna</span>' : `${LETTERE[scelta]}. ${esc(d.opzioni[scelta])}`}</b></p>
+          ${giusta ? '' : `<p><span lang="it">Risposta giusta:</span> <b>${LETTERE[d.risposta]}. ${esc(d.opzioni[d.risposta])}</b></p>`}
+          <p class="spiega">${esc(d.spiegazione)}</p>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+// --- avvio ---
+
+function nuovaProva() {
+  componiProva();
+  stato = { parte: 0, indice: 0, fase: 'prova', scadenza: 0, toccata: Date.now(), usati: [], risposte: new Map(), segnate: new Set() };
+  avviaParte(0);
+}
+
+function errore(titolo, testo) {
+  palco.innerHTML = `<div class="riepilogo"><h2>${titolo}</h2><p class="sommario">${testo}</p>
+    <div class="azioni-esercizio"><a class="btn btn-pieno" href="${ELENCO}">Scegli l’università</a></div></div>`;
+}
+
+async function carica(nome) {
+  const risposta = await fetch(`../dati/private/${nome}.json`);
+  if (!risposta.ok) throw new Error('dati non disponibili');
+  return risposta.json();
+}
+
+consegna.addEventListener('click', conferma);
+
+document.addEventListener('keydown', (ev) => {
+  if (stato?.fase !== 'prova' || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (confermaAperta) {
+    if (ev.key === 'Escape') mostraDomanda();
+    return;
+  }
+  const radio = ev.target.matches?.('input[type="radio"]');
+  if (!radio && ev.target.matches?.('input,textarea,select')) return;
+  if (/^[1-5]$/.test(ev.key)) palco.querySelectorAll('input[name="risposta"]')[Number(ev.key) - 1]?.click();
+  // sulle opzioni le frecce servono a scegliere
+  if (radio) return;
+  if (ev.key === 'ArrowLeft') vai(stato.indice - 1);
+  if (ev.key === 'ArrowRight') vai(stato.indice + 1);
+});
+
+(async () => {
+  if (!test) {
+    errore('Test non trovato', 'Scegli l’università dalla pagina dei test.');
+    return;
+  }
+  document.title = `${test.ateneo} · Simulazione · Aldo Dadone`;
+  document.getElementById('t-player').textContent = `Simulazione: ${test.ateneo}, ${test.corso}`;
+  document.getElementById('briciola').textContent = test.ateneo;
+  const sezioni = test.parti.flatMap((p) => p.sezioni);
+  const nomi = [
+    ...new Set(
+      sezioni
+        .filter((x) => !x.brano)
+        .flatMap((x) => [nomeFile(x.materia, test.lingua), ...(x.inglese ? [nomeFile(x.materia, 'en')] : [])])
+    )
+  ];
+  try {
+    const [letture, ...file] = await Promise.all([sezioni.some((x) => x.brano) ? carica('letture') : { brani: [] }, ...nomi.map(carica)]);
+    brani = letture.brani;
+    fondi = Object.fromEntries(nomi.map((n, k) => [n, file[k].domande]));
+  } catch (e) {
+    errore('La prova non si carica', 'Controlla la connessione e riprova.');
+    return;
+  }
+  if (!riprendi()) {
+    nuovaProva();
+    return;
+  }
+  if (stato.fase === 'pausa') {
+    mostraPausa();
+    return;
+  }
+  avviso = 'Hai ripreso la prova da dove eri. Il timer intanto è andato avanti.';
+  const { parte } = stato;
+  avviaTimer();
+  // se il tempo era già scaduto, avviaTimer ha chiuso la parte
+  if (stato.fase === 'prova' && stato.parte === parte) mostraDomanda();
+})();

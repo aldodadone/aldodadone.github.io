@@ -69,6 +69,7 @@
 
 /* --- riprendi --- */
 .riprendi{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-radius:26px;background:var(--t2);padding:24px 28px;text-decoration:none}
+.riprendi+.riprendi{margin-top:16px}
 .riprendi:hover{background:var(--t1)}
 .riprendi b{display:block;font-family:var(--titoli);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.15}
 .riprendi span{display:block;font-size:16px;color:var(--tenue);margin-top:4px}
@@ -313,7 +314,7 @@
 [data-testo="grande"] :is(#palco,.argomenti,.lead){zoom:1.18}
 [data-testo="massimo"] :is(#palco,.argomenti,.lead){zoom:1.38}
 [data-spazi="ampi"] main :is(p,li,dt,dd,label,legend,summary,.feedback b){letter-spacing:.05em;word-spacing:.16em}
-[data-spazi="ampi"] main :is(.domanda,.opzione,.feedback p,.feedback li,.parole,.res-domanda,.res-domande dd,.res-domande p,.domanda-riga,.spiega,.argomento p,.lead){line-height:1.9}
+[data-spazi="ampi"] main :is(.domanda,.brano-testo p,.opzione,.feedback p,.feedback li,.parole,.res-domanda,.res-domande dd,.res-domande p,.domanda-riga,.spiega,.argomento p,.lead){line-height:1.9}
 [data-carattere="chiaro"] body{font-family:"Atkinson Hyperlegible","Inter",sans-serif}
 [data-carattere="chiaro"] main :is(h1,h2,h3,b,p,select,input,.punteggio){font-family:"Atkinson Hyperlegible","Inter",sans-serif}
 @media print{.lettura,.ascolta{display:none!important}}

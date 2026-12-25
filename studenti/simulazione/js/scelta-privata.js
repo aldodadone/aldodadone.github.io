@@ -1,0 +1,71 @@
+// Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
+// sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
+import { esc } from '../../js/comune.js?v=202612252230';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612252230';
+
+const CHIAVE = 'aldodadone.privata.scelta.v1';
+const form = document.getElementById('scegli-privata');
+const { ateneo, corso } = form.elements;
+const scheda = document.getElementById('scheda-test');
+
+const atenei = [...new Set(PRIVATE.map((t) => t.ateneo))];
+const corsiDi = (nome) => PRIVATE.filter((t) => t.ateneo === nome);
+const attuale = () => PRIVATE.find((t) => t.id === corso.value);
+
+function riempi(campo, voci, valore) {
+  campo.innerHTML = voci.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  if (voci.some(([v]) => v === valore)) campo.value = valore;
+}
+
+function sezione(x, t) {
+  const quante = x.inglese && t.lingua !== 'en' ? (x.inglese === x.n ? ', in inglese' : `, ${x.inglese} in inglese`) : '';
+  return `<li><b>${x.n}</b> ${esc(NOMI[x.materia])}${quante}</li>`;
+}
+
+function parte(p, k, t) {
+  const v = valori(t, p);
+  const punti = t.parti.length > 1 && p.giusta ? ` · +${numero(v.giusta)} giusta, −${numero(v.errata)} errata · soglia ${numero(p.soglia)}` : '';
+  return `${t.parti.length > 1 ? `<h3>${k + 1}. ${esc(p.nome)}</h3><p class="parte-dati">${quanteIn(p)} domande in ${p.minuti} minuti${punti}</p>` : ''}
+    <ul class="sezioni-test">${p.sezioni.map((x) => sezione(x, t)).join('')}</ul>`;
+}
+
+function disegna() {
+  const t = attuale();
+  const chip = [`${quanteDi(t)} domande`, `${minutiDi(t)} minuti`];
+  if (t.giusta) chip.push(`+${numero(t.giusta)} giusta`, `−${numero(t.errata)} errata`);
+  else chip.push(`${numero(massimoDi(t))} punti al massimo`);
+  if (t.soglia !== null) chip.push(`Soglia ${numero(t.soglia)}`);
+  scheda.innerHTML = `<ul class="etichette">${chip.map((c) => `<li>${c}</li>`).join('')}</ul>
+    ${t.parti.map((p, k) => parte(p, k, t)).join('')}
+    ${t.nota ? `<p class="parte-dati">${esc(t.nota)}</p>` : ''}
+    <p class="parte-dati">Struttura del bando ${esc(t.bando)}. Prima di iscriverti controlla sempre quello ufficiale.</p>`;
+}
+
+function cambiaAteneo(valore) {
+  const corsi = corsiDi(ateneo.value);
+  riempi(corso, corsi.map((t) => [t.id, t.corso]), valore);
+  disegna();
+}
+
+let ricordo = '';
+try {
+  ricordo = localStorage.getItem(CHIAVE) || '';
+} catch (e) {
+  /* nessun ricordo: si parte dal primo */
+}
+const richiesto = PRIVATE.find((t) => t.id === (new URLSearchParams(window.location.search).get('t') || ricordo)) ?? PRIVATE[0];
+riempi(ateneo, atenei.map((a) => [a, a]), richiesto.ateneo);
+cambiaAteneo(richiesto.id);
+
+ateneo.addEventListener('change', () => cambiaAteneo());
+corso.addEventListener('change', disegna);
+form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  try {
+    localStorage.setItem(CHIAVE, corso.value);
+  } catch (e) {
+    /* navigazione privata: la scelta vale solo adesso */
+  }
+  window.location.href = `privata.html?t=${corso.value}`;
+});
+form.hidden = false;
