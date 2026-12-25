@@ -9,7 +9,7 @@
    ========================================================================== */
 'use strict';
 const VERSIONE = 'scrittura-1';
-const PAGINE = ['app.html', 'foglio.html', 'index.html'];
+const PAGINE = ['foglio.html', 'index.html'];
 const ATTESA = 4000;
 
 const assoluto = (u, base) => new URL(u, base).href;

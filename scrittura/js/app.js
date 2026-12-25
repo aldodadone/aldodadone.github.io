@@ -6,14 +6,8 @@
   var A = window.ScritturaArchivio, D = window.ScritturaDocumento, I = window.ScritturaInclusivo, TEMI = window.ScritturaRegole.TEMI;
   function $(id) { return document.getElementById(id); }
 
-  /* gli strumenti dell'altro spazio non ci sono proprio: si tolgono prima di partire */
-  var SPAZI = window.ScritturaSpazi, SPAZIO = A.spazio, spazio = SPAZI[SPAZIO], ALTRO = SPAZIO === 'creativa' ? 'accademica' : 'creativa';
-  [].forEach.call(document.querySelectorAll('[data-solo]'), function (e) { if (e.dataset.solo !== SPAZIO) e.remove(); });
-  [].forEach.call(document.querySelectorAll('[data-dello-spazio]'), function (e) { e.textContent = spazio[e.dataset.delloSpazio]; });
-  document.title = spazio.nome;
-  $('foglio').dataset.invito = spazio.invito;
-  $('apri-testi').title = spazio.testi;
-  $('nuovo').title = spazio.nuovo;
+  var SPAZI = window.ScritturaSpazi, spazio = SPAZI[A.spazio];
+  function altro() { return A.spazio === 'creativa' ? 'accademica' : 'creativa'; }
 
   var foglio = $('foglio'), titolo = $('titolo'), stato = $('stato'), conta = $('conta'), avviso = $('avviso');
   var lista = $('segnalazioni'), esito = $('esito'), interruttore = $('controllo');
@@ -411,9 +405,9 @@
       x.type = 'button';
       x.setAttribute('aria-label', 'Elimina ' + (t.titolo || 'Senza titolo'));
       x.addEventListener('click', function () { elimina(t); });
-      var azioni = crea('div', 'testo-azioni'), s = crea('button', 'testo-elimina', 'Sposta in ' + SPAZI[ALTRO].breve);
+      var azioni = crea('div', 'testo-azioni'), s = crea('button', 'testo-elimina', 'Sposta in ' + SPAZI[altro()].breve);
       s.type = 'button';
-      s.setAttribute('aria-label', 'Sposta ' + (t.titolo || 'Senza titolo') + ' in ' + SPAZI[ALTRO].nome);
+      s.setAttribute('aria-label', 'Sposta ' + (t.titolo || 'Senza titolo') + ' in ' + SPAZI[altro()].nome);
       s.addEventListener('click', function () { sposta(t); });
       azioni.append(s, x);
       li.append(b, azioni);
@@ -423,13 +417,14 @@
     $('copia-tutto').hidden = !A.tutti().length;
   }
   function sposta(t) {
+    var qui = A.spazio, la = altro();
     if (testo.id === t.id && !salva()) return;
-    try { A.sposta(t.id, ALTRO); } catch (e) { finestra.close(); avvisa('Non riesco a spostarlo.'); return; }
+    try { A.sposta(t.id, la); } catch (e) { finestra.close(); avvisa('Non riesco a spostarlo.'); return; }
     if (testo.id === t.id) apri(null);
     disegnaTesti();
     finestra.close();
-    avvisa('Ora è in ' + SPAZI[ALTRO].nome + '.', 'Annulla', function () {
-      try { A.sposta(t.id, SPAZIO); } catch (e) { avvisa('Non riesco a riportarlo qui.'); return; }
+    avvisa('Ora è in ' + SPAZI[la].nome + '.', 'Annulla', function () {
+      try { A.sposta(t.id, qui); } catch (e) { avvisa('Non riesco a riportarlo qui.'); return; }
       if (vuoto()) apri(t.id);
     });
   }
@@ -509,7 +504,7 @@
         if (d.formato !== 'aldodadone.scrittura' || !Array.isArray(d.testi)) throw new Error('formato');
         if (Array.isArray(d.fonti)) fonti = d.fonti.filter(function (f) { return f && typeof f.id === 'string' && window.ScritturaFonti.TIPI[f.tipo]; });
         nuovi = d.testi.map(function (x) {
-          return { spazio: SPAZI[x.spazio] ? x.spazio : x.schede && x.schede.length ? 'creativa' : SPAZIO, titolo: String(x.titolo || ''), creato: +x.creato || Date.now(), modificato: +x.modificato || Date.now(), parole: +x.parole || 0, html: D.pulisci(String(x.html || '')), schede: Array.isArray(x.schede) ? x.schede.filter(function (y) { return y && typeof y.id === 'string' && typeof y.nome === 'string'; }) : [] };
+          return { spazio: SPAZI[x.spazio] ? x.spazio : x.schede && x.schede.length ? 'creativa' : A.spazio, titolo: String(x.titolo || ''), creato: +x.creato || Date.now(), modificato: +x.modificato || Date.now(), parole: +x.parole || 0, html: D.pulisci(String(x.html || '')), schede: Array.isArray(x.schede) ? x.schede.filter(function (y) { return y && typeof y.id === 'string' && typeof y.nome === 'string'; }) : [] };
         });
       } else {
         nuovi = [{ titolo: f.name.replace(/\.[^.]+$/, ''), modificato: Date.now(), parole: (t.match(/[\p{L}\p{N}]+/gu) || []).length, html: D.daTesto(t) }];
@@ -517,16 +512,16 @@
       if (!nuovi.length) throw new Error('vuoto');
       var ultimo;
       try {
-        nuovi.forEach(function (n) { n.id = A.nuovoId(); if ((n.spazio || SPAZIO) === SPAZIO) ultimo = n.id; A.salva(n, n.html); if (n.schede) A.cambiaSchede(n.id, n.schede); });
+        nuovi.forEach(function (n) { n.id = A.nuovoId(); if ((n.spazio || A.spazio) === A.spazio) ultimo = n.id; A.salva(n, n.html); if (n.schede) A.cambiaSchede(n.id, n.schede); });
         /* le fonti che ci sono già restano come sono */
         if (fonti.length) A.cambiaFonti(function (l) {
           return l.concat(fonti.filter(function (f) { return !l.some(function (x) { return x.id === f.id; }); }));
         });
       } catch (err) { finestra.close(); avvisa('Non c’è abbastanza spazio in questo browser per aprirli tutti.'); return; }
       if (ultimo) apri(ultimo);
-      var altrove = nuovi.filter(function (n) { return n.spazio && n.spazio !== SPAZIO; }).length;
+      var altrove = nuovi.filter(function (n) { return n.spazio && n.spazio !== A.spazio; }).length;
       finestra.close();
-      avvisa(nuovi.length === 1 && ultimo ? 'Testo aperto.' : plurale(nuovi.length, 'testo aggiunto', 'testi aggiunti') + ' ai tuoi.' + (altrove ? ' ' + (altrove === 1 ? 'Uno è' : altrove.toLocaleString('it-IT') + ' sono') + ' in ' + SPAZI[ALTRO].nome + '.' : ''));
+      avvisa(nuovi.length === 1 && ultimo ? 'Testo aperto.' : plurale(nuovi.length, 'testo aggiunto', 'testi aggiunti') + ' ai tuoi.' + (altrove ? ' ' + (altrove === 1 ? 'Uno è' : altrove.toLocaleString('it-IT') + ' sono') + ' in ' + SPAZI[altro()].nome + '.' : ''));
     }).catch(function () { finestra.close(); avvisa('Non riesco a leggere questo file. Funzionano i .txt e le copie scaricate da qui.'); });
   });
 
@@ -553,13 +548,14 @@
     if (altri) { altri = null; colora(); }
     document.dispatchEvent(new CustomEvent('scrittura:linguetta', { detail: nome }));
   }
-  linguette.forEach(function (l, i) {
+  linguette.forEach(function (l) {
     l.addEventListener('click', function () { linguetta(l.id.slice(2)); });
     l.addEventListener('keydown', function (e) {
       var passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (!passo) return;
       e.preventDefault();
-      var altra = linguette[(i + passo + linguette.length) % linguette.length];
+      var qui = linguette.filter(function (x) { return !x.dataset.solo || x.dataset.solo === A.spazio; });
+      var altra = qui[(qui.indexOf(l) + passo + qui.length) % qui.length];
       linguetta(altra.id.slice(2));
       altra.focus();
     });
@@ -753,18 +749,51 @@
 
   /* quello che serve a studio.js e storie.js */
   window.ScritturaFoglio = {
-    spazio: SPAZIO,
     foglio: foglio, crea: crea, plurale: plurale, avvisa: avvisa, paragrafi: paragrafi, intervallo: intervallo,
     cambiato: cambiato, controlla: controlla, mostraPannello: mostraPannello, linguetta: linguetta, stretto: stretto, modificato: modificato,
     testoId: function () { return testo.id; }, parole: parole,
     evidenzia: function (tutte, una) { altri = { tutte: tutte, scelta: una }; colora(); }
   };
 
-  var d = A.leggi();
-  var ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];
-  apri(ultimo ? ultimo.id : null);
-  if (d.smistati && d.testi.length) {
-    avvisa('Ora ci sono due spazi. Se un testo è finito in quello sbagliato, lo sposti da «' + spazio.testi + '».', 'Vedi', function () { $('apri-testi').click(); });
-    A.smistamentoVisto();
+  /* ---------- i due spazi ----------
+     Si cambia restando sul foglio: ogni spazio riprende dal suo ultimo testo.
+     Quello che ha data-solo si nasconde in scrittura.css. */
+  var scelte = [].slice.call(document.querySelectorAll('input[name="ambiente"]'));
+  function entra(nome) {
+    A.entra(nome);
+    spazio = SPAZI[nome];
+    radice.dataset.spazio = nome;
+    segnaSpazio();
+    [].forEach.call(document.querySelectorAll('[data-dello-spazio]'), function (e) { e.textContent = spazio[e.dataset.delloSpazio]; });
+    document.title = spazio.nome + ' · Semargine';
+    foglio.dataset.invito = spazio.invito;
+    $('apri-testi').title = spazio.testi;
+    $('nuovo').title = spazio.nuovo;
+    try { history.replaceState(null, '', '?spazio=' + nome); } catch (e) { /* l'indirizzo resta com'è */ }
+    document.dispatchEvent(new CustomEvent('scrittura:spazio', { detail: nome }));
+
+    var d = A.leggi(), ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];
+    opzioni = d.opzioni;
+    interruttore.checked = opzioni.controllo;
+    linguetta('parole');
+    apri(ultimo ? ultimo.id : null);
+    if (d.smistati && d.testi.length) {
+      avvisa('Ora ci sono due spazi. Se un testo è finito in quello sbagliato, lo sposti da «' + spazio.testi + '».', 'Vedi', function () { $('apri-testi').click(); });
+      A.smistamentoVisto();
+    }
   }
+  function cambiaSpazio(nome) {
+    if (nome === A.spazio) return;
+    if (!salva()) { segnaSpazio(); $('finestra-impostazioni').close(); avvisa('Non riesco a salvare questo testo: scaricane una copia prima di cambiare spazio.'); return; }
+    $('finestra-impostazioni').close();
+    $('colori').open = false;
+    mostraPannello(false);
+    /* prende anche il posto di un «Annulla» che parlerebbe dell'altro spazio */
+    avvisa('Ora sei in ' + SPAZI[nome].nome + '.');
+    entra(nome);
+    window.scrollTo(0, 0);
+  }
+  function segnaSpazio() { scelte.forEach(function (r) { r.checked = r.value === A.spazio; }); }
+  scelte.forEach(function (r) { r.addEventListener('change', function () { cambiaSpazio(r.value); }); });
+  window.ScritturaFoglio.entra = function () { entra(A.spazio); };
 })();

@@ -34,7 +34,6 @@
     testi: function () { $('apri-testi').click(); },
     nuovo: function () { $('nuovo').click(); },
     concentra: function () { $('concentra').click(); },
-    spazi: function () { location.href = 'app.html'; },
     impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
   };
   menu.addEventListener('click', function (e) {
@@ -84,7 +83,7 @@
   correttore.addEventListener('change', function () { correggi(correttore.checked); ricorda('correttore', correttore.checked); });
 
   /* ogni spazio ha il suo obiettivo */
-  var OBIETTIVO = 'obiettivo-' + P.spazio, metaSalvata = OBIETTIVO in scelte ? scelte[OBIETTIVO] : scelte.obiettivo;
+  var OBIETTIVO;
   var obiettivo = $('obiettivo'), traguardo = $('traguardo'), prima = null;
   function segna(n) {
     var meta = Math.max(0, Math.round(+obiettivo.value) || 0);
@@ -99,20 +98,28 @@
     }
     prima = n;
   }
-  if (metaSalvata) obiettivo.value = metaSalvata;
+  document.addEventListener('scrittura:spazio', function (e) {
+    OBIETTIVO = 'obiettivo-' + e.detail;
+    obiettivo.value = (OBIETTIVO in scelte ? scelte[OBIETTIVO] : scelte.obiettivo) || '';
+    prima = null;
+  });
   obiettivo.addEventListener('input', function () { ricorda(OBIETTIVO, Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
   document.addEventListener('scrittura:conta', function (e) { segna(e.detail); });
-  segna(P.parole());
 
   /* gli stessi comandi, in un posto o nell'altro secondo lo schermo */
   function sistema() {
     var stretto = P.stretto.matches;
     if (!stretto && impostazioni.open) impostazioni.close();
     mostra(false);
+    if (stretto) $('casa-ambiente').appendChild($('blocco-ambiente'));
+    else document.querySelector('#colori .tendina-voci').prepend($('blocco-ambiente'));
     (stretto ? $('casa-colori') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-colori'));
     (stretto ? $('casa-testo') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-testo'));
     (stretto ? $('casa-suoni') : document.querySelector('#suoni .tendina-voci')).appendChild($('blocco-suoni'));
   }
   P.stretto.addEventListener('change', sistema);
   sistema();
+
+  /* tutti gli strumenti sono pronti: si apre l'ultimo testo */
+  P.entra();
 })();

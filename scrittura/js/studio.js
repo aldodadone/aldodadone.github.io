@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   var A = window.ScritturaArchivio, F = window.ScritturaFonti, L = window.ScritturaLeggibilita, D = window.ScritturaDocumento, P = window.ScritturaFoglio;
-  if (P.spazio !== 'accademica') return;
   var crea = P.crea, foglio = P.foglio;
   function $(id) { return document.getElementById(id); }
   function aperta(nome) { return !$('p-' + nome).hidden; }

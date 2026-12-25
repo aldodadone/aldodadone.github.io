@@ -15,12 +15,24 @@
 .tratto .punto{fill:var(--acqua);opacity:1}
 @keyframes s-disegna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes s-appare{from{opacity:0}}
-.installa{margin-top:16px}
-.com-e{padding-top:40px}
+.s-azioni{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.accedi{padding:16px 32px;font-size:18px}
 .cornice{border-radius:34px;padding:clamp(10px,2.2vw,28px);background:var(--t1)}
 .cornice img{width:100%;height:auto;border-radius:22px}
 .blocco:last-of-type{padding-bottom:0}
 .blocco h2{margin-bottom:22px}
+
+/* i due modi di scrivere */
+.logo{display:block;height:auto;overflow:visible}
+.modi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.modo{padding:26px 28px;border-radius:28px;background:var(--t1)}
+.modo:nth-child(2){background:var(--t2)}
+.modo svg{width:52px;height:52px;margin-bottom:8px}
+.modo .pieno{fill:currentColor;fill-opacity:.2}
+.modo h3{margin:0 0 6px;font-family:var(--titoli);font-weight:600;font-size:28px;line-height:1.15}
+.modo p{margin:0;font-size:17px;line-height:1.55}
+@media (max-width:700px){.modi{grid-template-columns:minmax(0,1fr);gap:10px}.modo{padding:22px 24px}}
+[hidden]{display:none!important}
 
 /* schede che si aprono
    chiusa: il titolo ha la tinta della sua scheda; aperta: la scheda si accende e il testo è chiaro */
@@ -52,8 +64,8 @@
   .s-testa{padding-block:22px 22px}
   .s-testa h1{font-size:clamp(38px,11.5vw,48px)}
   .tratto{top:-14px;right:-26px;width:170px;opacity:.8}
-  .installa{width:100%;box-sizing:border-box;justify-content:center;margin-top:12px}
-  .com-e{padding-top:26px}
+  .s-azioni .btn{flex:1 1 100%;box-sizing:border-box;justify-content:center}
+  .s-azioni{margin-bottom:20px}
   .s-lead{font-size:17px}
   .cornice{padding:8px 8px 0;border-radius:26px;overflow:hidden}
   .cornice img{height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:top;border-radius:19px 19px 0 0}
@@ -66,5 +78,3 @@
   .via .btn{display:flex;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.tratto *{animation:none}.apribile,.segno,.apribile::details-content{transition:none}}
-.s-testa{padding-bottom:14px}
-.s-testa+.wrap{padding-top:14px}

@@ -82,6 +82,10 @@
 
   window.ScritturaArchivio = {
     spazio: SPAZIO,
+    entra: function (nome) {
+      window.ScritturaArchivio.spazio = SPAZIO = nome;
+      try { localStorage.setItem('aldodadone.scrittura.spazio', nome); } catch (e) { /* vale per questa visita */ }
+    },
     /* un testo passa all'altro spazio, con tutto quello che ha */
     sposta: function (id, spazio) {
       cambia(function (d) {

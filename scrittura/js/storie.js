@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   var A = window.ScritturaArchivio, P = window.ScritturaFoglio, crea = P.crea;
-  if (P.spazio !== 'creativa') return;
   function $(id) { return document.getElementById(id); }
 
   /* ---------- schede di personaggi e luoghi ---------- */
