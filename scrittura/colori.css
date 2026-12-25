@@ -1,4 +1,4 @@
-/* I temi di colore dell'assistente: palette morbide anni ’80, palette morbide anni ’80, palette morbide anni ’80, ogni valore è chiaro,scuro.
+/* I temi di colore: palette morbide anni ’80, ogni valore è chiaro,scuro.
    La versione segue il pulsante del sole, come nel resto del sito.
    I browser che non conoscono light-dark() tengono i colori di style.css. */
 :root{--foglio:var(--fondo)}

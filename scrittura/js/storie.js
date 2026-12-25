@@ -1,96 +1,10 @@
 /* ==========================================================================
-   Strumenti per chi inventa storie: spunti, schede, parole che tornano spesso.
-   Gli spunti sono qui sotto: per aggiungerne uno basta una riga in più.
+   Solo nello spazio creativo: schede di personaggi e luoghi, parole che tornano spesso
    ========================================================================== */
 (function () {
   'use strict';
   var A = window.ScritturaArchivio, P = window.ScritturaFoglio, crea = P.crea;
   function $(id) { return document.getElementById(id); }
-
-  var SPUNTI = {
-    inizio: ['Un inizio', [
-      'La chiave girava, ma quella non era più la sua porta.',
-      'Ogni giovedì, alla stessa ora, qualcuno suonava e se ne andava.',
-      'Avevano promesso di non parlarne mai. Durò fino a colazione.',
-      'La prima cosa che mancò fu il rumore del frigorifero.',
-      'Il messaggio era arrivato con undici anni di ritardo.',
-      'Nel quartiere tutti sapevano ballare, tranne chi quella sera doveva aprire le danze.',
-      'Quando il treno si fermò in mezzo ai campi, nessuno chiese perché.',
-      'Sul biglietto c’erano solo un orario e una macchia di caffè.',
-      'La casa era in vendita, ma chi ci abitava non lo sapeva.',
-      'Aveva imparato a mentire in tre lingue, e a dire la verità in nessuna.'
-    ]],
-    svolta: ['Un imprevisto', [
-      'Qualcuno torna prima del previsto, e non è da solo.',
-      'Un oggetto che credevamo perso ricompare nel posto sbagliato.',
-      'La persona più calma della storia perde la pazienza.',
-      'Salta la luce proprio mentre qualcuno sta per dire la cosa importante.',
-      'Un segreto viene svelato alla persona sbagliata.',
-      'Il piano funziona alla perfezione, ed è questo il problema.',
-      'Arriva un aiuto da chi non doveva saperne niente.',
-      'Chi racconta si accorge di aver capito male una frase, molte pagine fa.',
-      'Bisogna partire subito, e c’è posto per una persona in meno.',
-      'Una bugia detta a fin di bene comincia ad avere conseguenze.'
-    ]],
-    domanda: ['Una domanda', [
-      'Che cosa tiene in tasca il tuo personaggio, e perché non lo butta?',
-      'Chi chiamerebbe alle tre di notte? E chi non chiamerebbe mai?',
-      'Quale complimento lo mette a disagio?',
-      'Che cosa sa fare benissimo, senza averlo mai detto a nessuno?',
-      'Che cosa desidera, e che cosa invece gli servirebbe davvero?',
-      'In quale stanza si sente al sicuro?',
-      'Quale regola non infrangerebbe mai? Che cosa potrebbe fargliela infrangere?',
-      'Che odore ha la sua infanzia?',
-      'Di che cosa si vergogna, anche se non è colpa sua?',
-      'Chi, nella storia, non è d’accordo con il suo modo di raccontarla?'
-    ]],
-    sensi: ['Con i sensi', [
-      'Riscrivi l’ultima scena partendo solo da quello che si sente con le orecchie.',
-      'Descrivi un luogo usando il tatto: superfici, temperatura, peso.',
-      'Fai entrare nella scena un odore che cambia l’umore di qualcuno.',
-      'Racconta la luce della stanza, e che cosa lascia in ombra.',
-      'Descrivi un pasto senza dire se è buono o cattivo.',
-      'Racconta il silenzio dopo una frase: quanto dura, che cosa lo rompe.',
-      'Fai capire che ore sono senza nominare l’ora.',
-      'Descrivi una persona attraverso il modo in cui chiude una porta.'
-    ]],
-    gioco: ['Un gioco', [
-      'Scrivi dieci righe senza mai usare il verbo essere.',
-      'Racconta la scena dal punto di vista di chi non parla mai.',
-      'Scrivi solo dialogo: niente «disse», niente descrizioni.',
-      'Racconta la stessa scena a chi ha otto anni.',
-      'Scrivi per cinque minuti senza cancellare niente.',
-      'Comincia dalla fine e torna indietro di un’ora.',
-      'Usa queste tre parole: ringhiera, mandarino, promessa.',
-      'Usa queste tre parole: ascensore, conchiglia, ritardo.',
-      'Taglia la prima frase che hai scritto e guarda se la storia sta in piedi lo stesso.',
-      'Ogni frase deve cominciare con la lettera successiva dell’alfabeto.'
-    ]]
-  };
-
-  /* ---------- spunti ---------- */
-  var mazzi = {}, tipoSpunto = null;
-  Object.keys(SPUNTI).forEach(function (k) {
-    var b = crea('button', 'pillola', SPUNTI[k][0]);
-    b.type = 'button';
-    b.dataset.spunto = k;
-    b.addEventListener('click', function () { pesca(k); });
-    $('tipi-spunto').appendChild(b);
-  });
-  /* si pesca da un mazzo mescolato: niente doppioni finché non è finito */
-  function pesca(k) {
-    if (!mazzi[k] || !mazzi[k].length) {
-      mazzi[k] = SPUNTI[k][1].map(function (t) { return [Math.random(), t]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
-    }
-    var t = mazzi[k].pop();
-    if (t === $('spunto-testo').textContent && mazzi[k].length) t = mazzi[k].pop();
-    tipoSpunto = k;
-    $('spunto-testo').textContent = t;
-    $('spunto').hidden = false;
-    [].forEach.call($('tipi-spunto').children, function (b) { b.setAttribute('aria-pressed', b.dataset.spunto === k ? 'true' : 'false'); });
-  }
-  $('spunto-altro').addEventListener('click', function () { pesca(tipoSpunto); });
-  $('spunto-usa').addEventListener('click', function () { P.inserisci([{ t: $('spunto-testo').textContent }], 'Spunto messo nel foglio.'); });
 
   /* ---------- schede di personaggi e luoghi ---------- */
   var TIPI = {
@@ -100,7 +14,34 @@
     luogo: { nome: 'Luogo', nuovo: 'Nuovo luogo', campi: [
       ['nome', 'Nome'], ['chi', 'Com’è', '', true], ['sensi', 'Che cosa si sente', 'Suoni, odori, luce', true], ['vuole', 'Che cosa ci succede', '', true], ['note', 'Altro', '', true]] }
   };
-  var aperta = null, bozza = null;
+  /* Creazione guidata: una domanda alla volta. Le risposte finiscono negli stessi campi
+     della scheda libera; dove più domande riempiono un campo, «prima» le distingue. */
+  var GUIDA = {
+    personaggio: [
+      { campo: 'nome', chiede: 'Come si chiama?', aiuto: 'Se non lo sai ancora, va bene anche un soprannome.' },
+      { campo: 'pronomi', chiede: 'Con quali pronomi ne parli?', scelte: function () { return ['lei', 'lui', 'loro']; }, aiuto: 'Scegli o scrivi i tuoi.' },
+      { campo: 'chi', chiede: 'Chi è, quando la storia comincia?', aiuto: 'Che vita fa, con chi sta, che cosa si nota subito.', lungo: true },
+      { campo: 'vuole', chiede: 'Che cosa vuole più di tutto?', aiuto: 'Meglio una cosa concreta: una casa, una risposta, una persona.', lungo: true },
+      { campo: 'vuole', prima: 'Ostacolo: ', chiede: 'Che cosa si mette in mezzo?', aiuto: 'Qualcuno, qualcosa, o un lato del suo carattere.', lungo: true },
+      { campo: 'paura', chiede: 'Di che cosa ha paura?', lungo: true },
+      { campo: 'voce', chiede: 'Come parla?', aiuto: 'Parole che ripete, modi di dire, silenzi.', lungo: true },
+      { campo: 'note', prima: 'Legami: ', chiede: 'Chi conta nella sua vita?', scelte: nomiPresenti, piu: true },
+      { campo: 'note', prima: 'Segreto: ', chiede: 'Che cosa non racconta a nessuno?', lungo: true }
+    ],
+    luogo: [
+      { campo: 'nome', chiede: 'Come si chiama questo posto?', aiuto: 'Anche solo «la cucina» o «il faro».' },
+      { campo: 'chi', chiede: 'Che cosa si vede arrivando?', lungo: true },
+      { campo: 'chi', prima: 'Quando: ', chiede: 'In che momento ci arriviamo?', aiuto: 'L’ora, la stagione, l’epoca.' },
+      { campo: 'sensi', chiede: 'Che cosa si sente?', aiuto: 'Suoni, odori, luce, caldo o freddo.', lungo: true },
+      { campo: 'note', prima: 'Chi ci sta: ', chiede: 'Chi si incontra qui?', scelte: nomiPresenti, piu: true },
+      { campo: 'vuole', chiede: 'Che cosa ci succede?', lungo: true },
+      { campo: 'note', prima: 'Nasconde: ', chiede: 'Che cosa nasconde?', aiuto: 'Una storia vecchia, un oggetto, una porta chiusa.', lungo: true }
+    ]
+  };
+  var aperta = null, bozza = null, guida = null, salvata = false; /* guida: { passo, risposte } finché si risponde */
+  function nomiPresenti() {
+    return A.schede(P.testoId()).filter(function (s) { return s.tipo === 'personaggio'; }).map(function (s) { return s.nome; });
+  }
 
   function volte(nome) {
     var cerca = nome.trim().toLocaleLowerCase('it');
@@ -114,7 +55,8 @@
     });
     return n;
   }
-  function mostraSchede() {
+  /* appena: la scheda aperta è stata toccata adesso, quindi si apre con un movimento */
+  function mostraSchede(appena) {
     var ul = $('schede');
     ul.textContent = '';
     A.schede(P.testoId()).forEach(function (s) {
@@ -129,12 +71,12 @@
       b.append(testa, crea('b', '', s.nome));
       b.addEventListener('click', function () {
         aperta = si ? null : s.id;
-        mostraSchede();
+        mostraSchede(true);
         document.querySelector('[data-scheda="' + s.id + '"] button').focus({ preventScroll: true });
       });
       li.appendChild(b);
       if (si) {
-        var corpo = crea('div', 'segnalazione-corpo');
+        var corpo = crea('div', 'segnalazione-corpo' + (appena ? ' sboccia' : ''));
         tipo.campi.slice(1).forEach(function (c) {
           if (!s[c[0]]) return;
           var p = crea('p', 'scheda-riga');
@@ -162,7 +104,7 @@
   function elimina(s) {
     var id = P.testoId(), prima = A.schede(id);
     salva(prima.filter(function (x) { return x.id !== s.id; }));
-    $('storia-esito').focus({ preventScroll: true });
+    $('schede-esito').focus({ preventScroll: true });
     P.avvisa('Scheda eliminata.', 'Annulla', function () {
       if (P.testoId() === id) salva(A.schede(id).concat(s));
       else A.cambiaSchede(id, A.schede(id).concat(s));
@@ -172,39 +114,159 @@
   var finestra = $('finestra-scheda');
   function apriModulo(tipo, s) {
     bozza = s ? JSON.parse(JSON.stringify(s)) : { id: A.nuovoId(), tipo: tipo };
-    $('t-scheda').textContent = s ? 'Modifica la scheda' : TIPI[tipo].nuovo;
+    guida = null;
+    mostraModulo(s ? 'Modifica la scheda' : TIPI[tipo].nuovo);
+    apri();
+  }
+  function apri() {
+    salvata = false;
+    if (!finestra.open) finestra.showModal();
+    finestra.scrollTop = 0;
+  }
+  function mostraModulo(titolo) {
+    var tipo = bozza.tipo, dove = $('scheda-campi');
+    $('t-scheda').textContent = titolo;
     $('scheda-errore').textContent = '';
-    var dove = $('scheda-campi');
+    $('scheda-avanti').textContent = 'Salva la scheda';
+    $('guida-indietro').hidden = !bozza.guida || !!bozza.toccata;
+    $('guida-intera').hidden = true;
     dove.textContent = '';
     TIPI[tipo].campi.forEach(function (c) {
       var l = crea('label', 'campo', c[1]), i = crea(c[3] ? 'textarea' : 'input');
-      if (c[3]) i.rows = 2;
       i.value = bozza[c[0]] || '';
+      if (c[3]) i.rows = Math.max(2, i.value.split('\n').length);
       i.placeholder = c[2] || '';
       i.autocomplete = 'off';
-      i.addEventListener('input', function () { bozza[c[0]] = i.value; });
+      i.addEventListener('input', function () {
+        bozza[c[0]] = i.value;
+        if (bozza.guida) { bozza.toccata = true; $('guida-indietro').hidden = true; } /* tornando alle domande si perderebbe la modifica */
+      });
       l.appendChild(i);
       dove.appendChild(l);
     });
-    finestra.showModal();
-    finestra.scrollTop = 0;
   }
+
+  /* ---------- creazione guidata ---------- */
+  function apriGuida(tipo) {
+    bozza = { id: A.nuovoId(), tipo: tipo };
+    guida = { passo: 0, prima: 0, risposte: [] };
+    mostraPasso();
+    apri();
+    $('scheda-campi').querySelector('input, textarea').focus();
+  }
+  function mostraPasso() {
+    var passi = GUIDA[bozza.tipo], n = guida.passo, d = passi[n], dove = $('scheda-campi');
+    $('t-scheda').textContent = TIPI[bozza.tipo].nuovo;
+    $('scheda-errore').textContent = '';
+    $('guida-indietro').hidden = n === 0;
+    $('guida-intera').hidden = false;
+    dove.textContent = '';
+    var barra = crea('div', 'guida-barra'), pieno = crea('span');
+    barra.setAttribute('aria-hidden', 'true');
+    pieno.style.width = (n + 1) / passi.length * 100 + '%';
+    pieno.style.setProperty('--da', guida.prima / passi.length * 100 + '%');
+    guida.prima = n + 1;
+    barra.appendChild(pieno);
+    var l = crea('label', 'campo guida-domanda'), i = crea(d.lungo ? 'textarea' : 'input');
+    l.append(crea('span', 'guida-conto', 'Domanda ' + (n + 1) + ' di ' + passi.length), crea('span', 'guida-chiede', d.chiede));
+    if (d.lungo) i.rows = 3;
+    i.value = guida.risposte[n] || '';
+    i.autocomplete = 'off';
+    if (d.aiuto) {
+      var aiuto = crea('span', 'guida-aiuto', d.aiuto);
+      aiuto.id = 'guida-aiuto';
+      i.setAttribute('aria-describedby', 'guida-aiuto');
+    }
+    l.appendChild(i);
+    dove.append(barra, l);
+    if (aiuto) dove.appendChild(aiuto);
+    var bottoni = (d.scelte ? d.scelte() : []).map(function (parola) {
+      var b = crea('button', 'pillola', parola);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var ora = pezzi(i.value), c = ora.indexOf(parola);
+        if (c >= 0) ora.splice(c, 1); else if (d.piu) ora.push(parola); else ora = [parola];
+        i.value = ora.join(', ');
+        aggiorna();
+      });
+      return b;
+    });
+    if (bottoni.length) {
+      var scelte = crea('div', 'guida-scelte');
+      scelte.setAttribute('role', 'group');
+      scelte.setAttribute('aria-label', 'Risposte pronte');
+      scelte.append.apply(scelte, bottoni);
+      dove.appendChild(scelte);
+    }
+    function aggiorna() {
+      guida.risposte[n] = i.value;
+      bottoni.forEach(function (b) { b.setAttribute('aria-pressed', pezzi(i.value).indexOf(b.textContent) >= 0 ? 'true' : 'false'); });
+      $('scheda-avanti').textContent = n === passi.length - 1 ? 'Rivedi la scheda' : i.value.trim() || n === 0 ? 'Avanti' : 'Salta';
+    }
+    i.addEventListener('input', aggiorna);
+    aggiorna();
+  }
+  function pezzi(v) { return v.split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function vaiAlPasso(n) {
+    guida.passo = n;
+    mostraPasso();
+    finestra.scrollTop = 0;
+    $('scheda-campi').querySelector('input, textarea').focus();
+  }
+  /* Le risposte passano nella scheda, da rileggere prima di salvare */
+  function finisciGuida() {
+    var fatta = { id: bozza.id, tipo: bozza.tipo, guida: guida };
+    GUIDA[bozza.tipo].forEach(function (d, i) {
+      var v = (guida.risposte[i] || '').trim();
+      if (v) fatta[d.campo] = (fatta[d.campo] ? fatta[d.campo] + '\n' : '') + (d.prima || '') + v;
+    });
+    bozza = fatta;
+    guida = null;
+    mostraModulo('Rileggi e salva');
+    finestra.scrollTop = 0;
+    $('t-scheda').focus({ preventScroll: true });
+  }
+  [].forEach.call(document.querySelectorAll('[data-guida]'), function (b) {
+    b.addEventListener('click', function () { apriGuida(b.dataset.guida); });
+  });
+  $('guida-intera').addEventListener('click', finisciGuida);
+  $('guida-indietro').addEventListener('click', function () {
+    if (guida) return vaiAlPasso(guida.passo - 1);
+    guida = bozza.guida; /* dalla scheda da rileggere si torna alle domande, com'erano */
+    bozza = { id: bozza.id, tipo: bozza.tipo };
+    vaiAlPasso(guida.passo);
+  });
+  /* Chiusa per sbaglio a metà delle domande: le risposte si riprendono */
+  finestra.addEventListener('close', function () {
+    var b = bozza, g = guida;
+    if (salvata || !(g ? g.risposte.some(function (r) { return r && r.trim(); }) : b.guida)) return;
+    P.avvisa('Scheda non salvata.', 'Riprendi', function () {
+      bozza = b; guida = g;
+      if (g) mostraPasso(); else mostraModulo('Rileggi e salva');
+      apri();
+    });
+  });
   [].forEach.call(document.querySelectorAll('[data-nuova-scheda]'), function (b) {
     b.addEventListener('click', function () { apriModulo(b.dataset.nuovaScheda); });
   });
   $('chiudi-scheda').addEventListener('click', function () { finestra.close(); });
+  function mancaNome() {
+    $('scheda-errore').textContent = 'Manca il nome. Se non ce l’ha ancora, scrivi come lo chiami tu.';
+    $('scheda-campi').querySelector('input').focus();
+  }
   $('modulo-scheda').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (guida) {
+      if (guida.passo === 0 && !(guida.risposte[0] || '').trim()) return mancaNome();
+      return guida.passo === GUIDA[bozza.tipo].length - 1 ? finisciGuida() : vaiAlPasso(guida.passo + 1);
+    }
     var pulita = { id: bozza.id, tipo: bozza.tipo };
     TIPI[bozza.tipo].campi.forEach(function (c) { var v = (bozza[c[0]] || '').trim(); if (v) pulita[c[0]] = v; });
-    if (!pulita.nome) {
-      $('scheda-errore').textContent = 'Manca il nome. Se non ce l’ha ancora, scrivi come lo chiami tu.';
-      $('scheda-campi').querySelector('input').focus();
-      return;
-    }
+    if (!pulita.nome) return mancaNome();
     var l = A.schede(P.testoId()).slice(), i = l.map(function (x) { return x.id; }).indexOf(pulita.id);
     if (i < 0) l.push(pulita); else l[i] = pulita;
     aperta = pulita.id;
+    salvata = true;
     finestra.close();
     salva(l);
     P.avvisa(A.schedeSalvate() ? 'Scheda salvata.' : 'Questo browser non mi lascia salvare: la scheda resta solo finché non chiudi.');
@@ -287,10 +349,13 @@
   }
 
   /* ---------- quando aggiornarsi ---------- */
-  function rinfresca() { mostraSchede(); mostraRipetute(); }
+  function rinfresca(nome) {
+    if (nome === 'schede') mostraSchede();
+    if (nome === 'ripetizioni') mostraRipetute();
+  }
   document.addEventListener('scrittura:linguetta', function (e) {
-    if (e.detail !== 'storia') { parolaScelta = null; return; }
-    rinfresca();
+    if (e.detail !== 'ripetizioni') parolaScelta = null;
+    rinfresca(e.detail);
   });
-  document.addEventListener('scrittura:letto', function () { if (!$('p-storia').hidden) rinfresca(); });
+  document.addEventListener('scrittura:letto', function () { ['schede', 'ripetizioni'].forEach(function (n) { if (!$('p-' + n).hidden) rinfresca(n); }); });
 })();

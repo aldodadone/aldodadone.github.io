@@ -17,6 +17,7 @@
     apri.setAttribute('aria-label', si ? 'Chiudi i comandi' : 'Apri i comandi');
     mostraScarica(false);
   }
+  [].forEach.call(voci.children, function (b, i) { b.style.setProperty('--i', i); });
   function mostraScarica(si) {
     scarica.hidden = !si;
     voci.querySelector('[data-comando="scarica"]').setAttribute('aria-expanded', si ? 'true' : 'false');
@@ -33,6 +34,7 @@
   var COMANDI = {
     testi: function () { $('apri-testi').click(); },
     nuovo: function () { $('nuovo').click(); },
+    versioni: function () { $('apri-versioni').click(); },
     concentra: function () { $('concentra').click(); },
     impostazioni: function () { impostazioni.showModal(); impostazioni.scrollTop = 0; }
   };
@@ -68,11 +70,13 @@
     scelte[k] = v;
     try { localStorage.setItem(PREFERENZE, JSON.stringify(scelte)); } catch (e) { /* vale per questa visita */ }
   }
+  /* «spazio» fra le righe diventa data-righe: data-spazio dice se si è in Creativa o in Accademica */
   ['misura', 'carattere', 'spazio'].forEach(function (k) {
-    if (scelte[k]) radice.setAttribute('data-' + k, scelte[k]);
+    var attributo = k === 'spazio' ? 'data-righe' : 'data-' + k;
+    if (scelte[k]) radice.setAttribute(attributo, scelte[k]);
     [].forEach.call(document.querySelectorAll('input[name="' + k + '"]'), function (r) {
       if (scelte[k]) r.checked = r.value === scelte[k];
-      r.addEventListener('change', function () { radice.setAttribute('data-' + k, r.value); ricorda(k, r.value); });
+      r.addEventListener('change', function () { radice.setAttribute(attributo, r.value); ricorda(k, r.value); });
     });
   });
 
@@ -82,6 +86,14 @@
   correggi(correttore.checked);
   correttore.addEventListener('change', function () { correggi(correttore.checked); ricorda('correttore', correttore.checked); });
 
+  var animazioni = $('animazioni');
+  function muovi(si) { if (si) delete radice.dataset.animazioni; else radice.dataset.animazioni = 'no'; }
+  animazioni.checked = scelte.animazioni !== false;
+  muovi(animazioni.checked);
+  animazioni.addEventListener('change', function () { muovi(animazioni.checked); ricorda('animazioni', animazioni.checked); });
+
+  /* ogni spazio ha il suo obiettivo */
+  var OBIETTIVO;
   var obiettivo = $('obiettivo'), traguardo = $('traguardo'), prima = null;
   function segna(n) {
     var meta = Math.max(0, Math.round(+obiettivo.value) || 0);
@@ -96,20 +108,28 @@
     }
     prima = n;
   }
-  if (scelte.obiettivo) obiettivo.value = scelte.obiettivo;
-  obiettivo.addEventListener('input', function () { ricorda('obiettivo', Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
+  document.addEventListener('scrittura:spazio', function (e) {
+    OBIETTIVO = 'obiettivo-' + e.detail;
+    obiettivo.value = (OBIETTIVO in scelte ? scelte[OBIETTIVO] : scelte.obiettivo) || '';
+    prima = null;
+  });
+  obiettivo.addEventListener('input', function () { ricorda(OBIETTIVO, Math.max(0, Math.round(+obiettivo.value) || 0)); segna(P.parole()); });
   document.addEventListener('scrittura:conta', function (e) { segna(e.detail); });
-  segna(P.parole());
 
   /* gli stessi comandi, in un posto o nell'altro secondo lo schermo */
   function sistema() {
     var stretto = P.stretto.matches;
     if (!stretto && impostazioni.open) impostazioni.close();
     mostra(false);
+    if (stretto) $('casa-ambiente').appendChild($('blocco-ambiente'));
+    else document.querySelector('#colori .tendina-voci').prepend($('blocco-ambiente'));
     (stretto ? $('casa-colori') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-colori'));
     (stretto ? $('casa-testo') : document.querySelector('#colori .tendina-voci')).appendChild($('blocco-testo'));
     (stretto ? $('casa-suoni') : document.querySelector('#suoni .tendina-voci')).appendChild($('blocco-suoni'));
   }
   P.stretto.addEventListener('change', sistema);
   sistema();
+
+  /* tutti gli strumenti sono pronti: si apre l'ultimo testo */
+  P.entra();
 })();

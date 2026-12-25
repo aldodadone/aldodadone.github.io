@@ -1,0 +1,101 @@
+/* ==========================================================================
+   I movimenti di Semargine, tutti qui: morbidi e un po' lenti.
+   Spariscono con «riduci movimento» del dispositivo o togliendo la spunta
+   «Animazioni» nelle impostazioni (data-animazioni="no").
+   Dove il browser non conosce ancora qualcosa, l'elemento compare e basta.
+   ========================================================================== */
+[data-animazioni="no"] *,[data-animazioni="no"] ::before,[data-animazioni="no"] ::after,[data-animazioni="no"]::view-transition-group(*),[data-animazioni="no"]::view-transition-old(*),[data-animazioni="no"]::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}
+
+@keyframes m-arriva{from{opacity:0;transform:translateY(16px)}}
+@keyframes m-passo{from{opacity:0;transform:translateX(26px)}}
+@keyframes m-barra{from{width:var(--da,0)}}
+@keyframes m-svanisce{to{opacity:0}}
+
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:m-svanisce .45s ease both}
+  ::view-transition-new(root){animation:m-arriva .7s cubic-bezier(.25,.75,.25,1) both}
+
+  :root:not([data-animazioni="no"]){
+    --curva:cubic-bezier(.25,.75,.25,1);
+
+    /* colori: passando da una palette all'altra tutto sfuma insieme */
+    & :is(body,.barra,.carta,.comandi-testo,.pannello-lingua,.segnalazione,.parte,.formati){transition:background-color .7s ease,color .7s ease,box-shadow .45s ease}
+
+    /* pulsanti: cambiano tinta con calma e cedono appena sotto il dito */
+    & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.linguette button,.ambienti label,.scelta label,.colore,.parte-freccia,.tendina-voci>button,.tutto-scarica button){transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,scale .45s var(--curva)}
+    & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.ambienti label,.parte-freccia:not(:disabled)):active{scale:.96;transition-duration:.45s,.45s,.45s,.16s}
+    & .interruttore :is(input,input::before),& .interruttore input::before{transition:background-color .45s ease,transform .5s var(--curva)}
+    & .colore .tondi{transition:transform .6s var(--curva)}
+    & .tutto-apri svg{transition:opacity .45s ease,transform .55s var(--curva)}
+    & .pagina::before{transition:opacity .6s ease,transform .6s var(--curva)}
+    & .traguardo i,& .scala i{transition:width .9s var(--curva),left .9s var(--curva)}
+    & #stato::before{transition:background-color .6s ease}
+
+    /* finestre */
+    & .finestra{opacity:0;transform:translateY(28px) scale(.98);animation:none;pointer-events:none;transition:opacity .42s ease,transform .55s var(--curva),overlay .55s allow-discrete,display .55s allow-discrete}
+    & .finestra::backdrop{opacity:0;transition:opacity .55s ease,overlay .55s allow-discrete,display .55s allow-discrete}
+    & .finestra[open]{opacity:1;transform:none;pointer-events:auto}
+    & .finestra[open]::backdrop{opacity:1}
+    @starting-style{
+      & .finestra[open]{opacity:0;transform:translateY(28px) scale(.98)}
+      & .finestra[open]::backdrop{opacity:0}
+    }
+
+    /* tendine in alto e pulsante unico */
+    & .tendina::details-content{transition:content-visibility .4s allow-discrete}
+    & .tendina .tendina-voci{opacity:0;transform:translateY(-12px);animation:none;transition:opacity .4s ease,transform .5s var(--curva)}
+    & .tendina[open] .tendina-voci{opacity:1;transform:none}
+    & .tutto-menu{animation:none;transition:opacity .4s ease,transform .5s var(--curva),display .5s allow-discrete}
+    & .tutto-menu[hidden]{opacity:0;transform:translateY(14px) scale(.92);pointer-events:none}
+    @starting-style{
+      & .tendina[open] .tendina-voci{opacity:0;transform:translateY(-12px)}
+      & .tutto-menu:not([hidden]){opacity:0;transform:translateY(14px) scale(.92)}
+    }
+    & .tutto-menu:not([hidden]) .tessere button{animation:m-arriva .55s var(--curva) calc(var(--i,0)*28ms) backwards}
+    & .tutto-scarica{animation:m-arriva .5s var(--curva) both}
+
+    /* strumenti */
+    @media (max-width:960px),(max-width:1400px) and (pointer:coarse){
+      & .pannello-lingua{transition:transform .5s var(--curva),visibility 0s .5s,background-color .7s ease}
+      & .pannello-lingua.aperto{transition:transform .6s var(--curva),background-color .7s ease}
+      & .velo{opacity:0;transition:opacity .55s ease,display .55s allow-discrete}
+      & .pannello-lingua.aperto+.velo{opacity:1}
+      @starting-style{& .pannello-lingua.aperto+.velo{opacity:0}}
+    }
+    & .strumento:not([hidden]){animation:m-arriva .55s var(--curva) both}
+    & .segnalazione-corpo{animation:none;interpolate-size:allow-keywords}
+    & :is(#segnalazioni .segnalazione-corpo,.segnalazione-corpo.sboccia){height:auto;overflow:hidden;transition:height .5s var(--curva),opacity .5s ease,padding .5s var(--curva),display .5s allow-discrete}
+    & #segnalazioni .segnalazione-corpo[hidden]{height:0;opacity:0;padding-block:0}
+    @starting-style{& :is(#segnalazioni .segnalazione-corpo:not([hidden]),.segnalazione-corpo.sboccia){height:0;opacity:0;padding-block:0}}
+
+    /* elenchi e domande arrivano uno dopo l'altro */
+    & :is(#elenco-testi li,#versioni li,#cerca-risultati li){animation:m-arriva .55s var(--curva) calc(min(var(--i,0),8)*45ms) backwards}
+    & #scheda-campi>*{animation:m-passo .55s var(--curva) backwards}
+    & #scheda-campi>.guida-barra{animation:none}
+    & #scheda-campi>.guida-barra span{animation:m-barra .8s var(--curva)}
+    & #scheda-campi>:nth-child(3){animation-delay:.07s}& #scheda-campi>:nth-child(n+4){animation-delay:.13s}
+    & #versioni-una:not([hidden]),& #versione-testo>*{animation:m-arriva .55s var(--curva) backwards}
+
+    /* avvisi */
+    & .avviso{translate:0 0;transition:opacity .45s ease,translate .55s var(--curva),display .55s allow-discrete}
+    & .avviso[hidden]{opacity:0;translate:0 18px;pointer-events:none}
+    @starting-style{& .avviso:not([hidden]){opacity:0;translate:0 18px}}
+
+    /* schermo intero */
+    & .concentra .barra,& .concentra .piede-testo,& .tutto{transition:opacity .8s ease}
+
+    /* pagina di benvenuto */
+    & .s-testa>:not(.tratto){animation:m-arriva .9s var(--curva) backwards}
+    & .cornice{animation:m-arriva 1s var(--curva) .4s backwards}
+    & .s-testa>:nth-child(2){animation-delay:.1s}& .s-testa>:nth-child(3){animation-delay:.22s}& .s-testa>:nth-child(n+4){animation-delay:.34s}
+    & .apribile{transition:background-color .55s ease,color .55s ease}
+    & .segno{transition:transform .55s var(--curva)}
+    & .apribile::details-content{transition:height .55s var(--curva),content-visibility .55s allow-discrete}
+    @supports (animation-timeline:view()){
+      & :is(.modo,.blocco>.wrap>h2,.apribile,.via>div){animation:m-arriva linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+    }
+  }
+  /* mentre si scrive a schermo intero i comandi svaniscono piano */
+  :root.concentra:not([data-animazioni="no"]) :is(.barra,.piede-testo){transition:opacity .8s ease}
+}
