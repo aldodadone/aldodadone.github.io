@@ -8,7 +8,7 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612251800';
+} from './comune.js?v=202612251930';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
