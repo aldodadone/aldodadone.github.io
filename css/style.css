@@ -459,7 +459,7 @@ main>section{position:relative;z-index:1}
 .contesto ul{gap:6px}
 .contesto a{
   display:block;white-space:nowrap;text-decoration:none;
-  padding:6px 12px;border-radius:8px;font-weight:800;font-size:14px;
+  padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;
   background:var(--t1);
 }
 .contesto a:hover{background:var(--t2)}

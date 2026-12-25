@@ -8,14 +8,13 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612250200';
+} from './comune.js?v=202612250300';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 
 const palco = document.getElementById('palco');
-const briciolaArg = document.getElementById('briciola-arg');
 const barra = document.getElementById('barra');
 const puntiBox = document.getElementById('punti');
 const contatore = document.getElementById('contatore');
@@ -149,7 +148,6 @@ function scegli() {
   fase = 'scelta';
   barra.hidden = true;
   const nome = tutto ? 'Tutti gli argomenti' : banca[0]._argNome;
-  if (briciolaArg) briciolaArg.textContent = nome;
 
   const salvati = esitiSalvati(MATERIA, banca);
   const gruppi = {
@@ -350,7 +348,6 @@ function mostra() {
   const meta = tutto
     ? `Tutti gli argomenti · ${esc(esercizio._argNome)}`
     : `${esc(materiaNome)} · ${esc(esercizio._argNome)} · ${esc(esercizio._livello)}`;
-  if (briciolaArg) briciolaArg.textContent = tutto ? 'Tutti gli argomenti' : esercizio._argNome;
 
   palco.innerHTML = `<article class="esercizio">
     <p class="et-meta">${meta}</p>
@@ -700,6 +697,13 @@ function avviso(messaggio) {
     dimenticaSessione();
     scegli();
   });
+  // dalla scelta rapida si parte subito, a meno che ci sia una sessione a metà
+  const quante = parametri.get('n');
+  if (/^(\d+|tutte)$/.test(quante || '') && !sessioneInterrotta()) {
+    const n = quante === 'tutte' ? banca.length : Math.max(1, Number(quante));
+    avvia(mescola(banca).slice(0, n));
+    return;
+  }
   scegli();
 })();
 

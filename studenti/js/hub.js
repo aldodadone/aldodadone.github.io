@@ -1,6 +1,7 @@
 // Pagina iniziale della sezione: conteggi, «riprendi» e ricerca fra gli argomenti.
 // Legge solo l'indice, pochi KB: i dati completi servono solo nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612250200';
+import { componi } from './componi.js?v=202612250300';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612250300';
 
 const INDICE = 'dati/indice.json';
 
@@ -69,6 +70,9 @@ function mostraSuggerimenti(box, voci, query) {
     }
     return;
   }
+
+  const scelta = document.getElementById('componi');
+  if (scelta) componi(scelta, materie);
 
   // conteggi sulle schede delle materie
   for (const m of materie) {

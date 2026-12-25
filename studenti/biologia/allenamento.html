@@ -7,8 +7,8 @@
 <meta name="description" content="Esercizi di biologia uno alla volta, con correzione automatica, unità di misura e spiegazione dell'errore.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../img/icona.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../css/style.css?v=202612250200">
-<link rel="stylesheet" href="../../css/studenti.css?v=202612250200">
+<link rel="stylesheet" href="../../css/style.css?v=202612250300">
+<link rel="stylesheet" href="../../css/studenti.css?v=202612250300">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="../../img/icona-180.png">
@@ -61,12 +61,11 @@
       </nav>
     </details>
   </div>
-<nav class="contesto" aria-label="Sezioni degli esercizi"><div class="wrap"><ul><li><a href="../index.html">Esercizi</a></li><li><a href="../matematica/index.html">Matematica</a></li><li><a href="../fisica/index.html">Fisica</a></li><li><a href="../chimica/index.html">Chimica</a></li><li><a href="index.html" aria-current="page">Biologia</a></li><li><a href="../simulazione/index.html">Simulazione</a></li></ul></div></nav>
+<nav class="contesto posizione" data-radice="../" aria-label="Dove sei nell’esercitatore"><div class="wrap"><ol><li><a href="../index.html">Esercizi</a></li><li data-tendina="materia"><a href="index.html">Biologia</a></li><li data-tendina="argomento" class="qui"><span aria-current="page">Argomento</span></li></ol></div></nav>
 </header>
 <main id="contenuto">
   <section class="wrap player" aria-labelledby="t-player">
     <h1 class="solo-lettori" id="t-player">Allenamento di biologia</h1>
-    <nav class="briciola" aria-label="Dove sei"><ol><li><a href="../index.html">Esercizi</a></li><li><a href="index.html">Biologia</a></li><li><span aria-current="page" id="briciola-arg">Argomento</span></li></ol></nav>
     <div class="barra-sessione" id="barra" hidden>
       <div class="punti" id="punti" aria-hidden="true"></div>
       <p class="contatore" id="contatore" aria-live="polite">1 di 8</p>
@@ -93,8 +92,9 @@
     <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
   </div>
 </footer>
-<script type="module" src="../js/allenamento.js?v=202612250200"></script>
-<script src="../../js/menu.js?v=202612250200" defer></script>
-<script src="../../js/tema.js?v=202612250200" defer></script>
+<script type="module" src="../js/posizione.js?v=202612250300"></script>
+<script type="module" src="../js/allenamento.js?v=202612250300"></script>
+<script src="../../js/menu.js?v=202612250300" defer></script>
+<script src="../../js/tema.js?v=202612250300" defer></script>
 </body>
 </html>
