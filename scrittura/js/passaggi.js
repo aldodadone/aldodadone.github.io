@@ -15,11 +15,10 @@
     var r = e.getBoundingClientRect(), s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && s.visibility !== 'hidden';
   }
-  function togli() { messi.forEach(function (e) { e.style.viewTransitionName = ''; e.style.removeProperty('view-transition-class'); }); messi = []; }
+  function togli() { messi.forEach(function (e) { e.style.viewTransitionName = ''; }); messi = []; }
   function dai(e, nome) {
     if (!siVede(e)) return;
     e.style.viewTransitionName = nome;
-    e.style.setProperty('view-transition-class', /^risposta-/.test(nome) ? 'risposta' : 'none');
     messi.push(e);
   }
   function inizia(t, tipo) {

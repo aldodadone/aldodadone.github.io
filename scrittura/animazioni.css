@@ -8,7 +8,6 @@
 
 @keyframes m-arriva{from{opacity:0;transform:translateY(16px)}}
 @keyframes m-passo{from{opacity:0;transform:translateX(26px)}}
-@keyframes m-barra{from{width:var(--da,0)}}
 @keyframes m-svanisce{to{opacity:0}}
 @keyframes m-appare{from{opacity:0}}
 @keyframes m-via{to{opacity:0;transform:translateX(-40px)}}
@@ -40,15 +39,11 @@
   ::view-transition-old(titolo-progetto){animation:m-svanisce .2s ease both}
   ::view-transition-new(titolo-progetto){animation:m-appare .3s ease .14s both}
 
-  /* le domande: la finestra resta, la domanda scorre, la risposta sale fra le altre */
+  /* dentro una finestra: la finestra resta, il contenuto scorre */
   ::view-transition-group(finestra){overflow:clip;border-radius:32px;background:var(--foglio)}
   ::view-transition-old(finestra),::view-transition-new(finestra){width:100%;height:100%;object-fit:none;object-position:top;mix-blend-mode:normal}
   ::view-transition-old(finestra){z-index:1;animation:m-svanisce .34s ease both}
   ::view-transition-new(finestra){animation:none}
-  ::view-transition-group(*.risposta){overflow:clip;border-radius:22px}
-  ::view-transition-old(*.risposta),::view-transition-new(*.risposta){width:100%;height:100%;object-fit:none;object-position:left center;mix-blend-mode:normal}
-  ::view-transition-old(*.risposta){z-index:1;animation:m-svanisce .3s ease both}
-  ::view-transition-new(*.risposta){animation:none}
   ::view-transition-old(titolo-finestra),::view-transition-new(titolo-finestra){width:auto;height:100%;object-fit:none;object-position:left center}
   ::view-transition-old(titolo-finestra){animation:m-svanisce .18s ease both}
   ::view-transition-new(titolo-finestra){animation:m-appare .3s ease .14s both}
@@ -121,8 +116,6 @@
 
     /* elenchi e domande arrivano uno dopo l'altro */
     & :is(#elenco-testi li,#versioni li,#cerca-risultati li){animation:m-arriva .55s var(--curva) calc(min(var(--i,0),8)*45ms) backwards}
-    & .guida-barra span{animation:m-barra .8s var(--curva)}
-    @supports not (view-transition-name:none){& .guida-passo{animation:m-passo .55s var(--curva) backwards}}
     & #versione-testo>*{animation:m-arriva .55s var(--curva) backwards}
 
     /* avvisi */

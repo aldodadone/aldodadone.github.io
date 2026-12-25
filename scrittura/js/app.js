@@ -77,7 +77,7 @@
     conta.textContent = plurale(n, 'parola', 'parole') + ' · ' + plurale(battute, 'battuta', 'battute') +
       (n >= 200 ? ' · ' + plurale(Math.round(n / 200), 'minuto', 'minuti') + ' di lettura' : '');
     document.dispatchEvent(new CustomEvent('scrittura:conta', { detail: n }));
-    $('esempio').hidden = !vuoto();
+    $('inviti').hidden = !vuoto();
     foglio.classList.toggle('vuoto', !foglio.textContent.trim() && !foglio.querySelector('li,h2,h3,blockquote'));
   }
 

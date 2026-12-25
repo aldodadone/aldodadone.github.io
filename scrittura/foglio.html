@@ -15,9 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612269">
-<link rel="stylesheet" href="scrittura.css?v=202612269">
-<link rel="stylesheet" href="animazioni.css?v=202612269">
+<link rel="stylesheet" href="colori.css?v=202612270">
+<link rel="stylesheet" href="scrittura.css?v=202612270">
+<link rel="stylesheet" href="animazioni.css?v=202612270">
+<link rel="stylesheet" href="albero.css?v=202612270">
 <!-- la pagina si mostra quando i testi ci sono già, così il passaggio da una pagina all’altra trova dove arrivare -->
 <link rel="expect" href="#pronta" blocking="render">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
@@ -119,6 +120,7 @@
         </div>
       </div>
     </details>
+    <button type="button" class="pillola" id="apri-albero" data-solo="creativa" title="L’albero della storia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.500v4.500M12 12c0 3-6 1.500-6 4.500M12 12c0 3 6 1.500 6 4.500"/><circle class="pieno" cx="12" cy="5" r="2.500"/><circle class="pieno" cx="6" cy="19" r="2.500"/><circle class="pieno" cx="18" cy="19" r="2.500"/></svg><span class="nome">Albero</span></button>
     <button type="button" class="pillola" id="concentra" aria-pressed="false" title="Schermo intero"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="apri" d="M4 9V7.5A3.5 3.5 0 0 1 7.5 4H9M15 4h1.5A3.5 3.5 0 0 1 20 7.5V9M20 15v1.5a3.5 3.5 0 0 1-3.5 3.5H15M9 20H7.5A3.5 3.5 0 0 1 4 16.5V15"/><path class="chiudi" d="M9 4v1.5A3.5 3.5 0 0 1 5.5 9H4M20 9h-1.5A3.5 3.5 0 0 1 15 5.5V4M15 20v-1.5a3.5 3.5 0 0 1 3.5-3.5H20M4 15h1.5A3.5 3.5 0 0 1 9 18.5V20"/></svg><span class="nome">Schermo intero</span></button>
   </div></div>
 
@@ -139,7 +141,7 @@
       <div class="pagina">
         <textarea class="titolo-testo" id="titolo" rows="1" placeholder="Titolo" aria-label="Titolo del testo" autocomplete="off" maxlength="200"></textarea>
         <div class="foglio vuoto" id="foglio" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Testo" lang="it" spellcheck="true" data-invito="Comincia a scrivere, o incolla un testo."></div>
-        <button type="button" class="btn btn-vuoto" id="esempio">Prova con un testo di esempio</button>
+        <div class="inviti" id="inviti"><button type="button" class="btn btn-pieno" id="fai-crescere" data-solo="creativa">Fai crescere la storia</button><button type="button" class="btn btn-vuoto" id="esempio">Prova con un testo di esempio</button></div>
       </div>
       <div class="piede-testo"><div class="traguardo" id="traguardo" role="progressbar" aria-label="Obiettivo di parole" aria-valuemin="0" hidden><i></i></div><p id="conta"></p><p id="stato"></p></div>
     </section>
@@ -151,7 +153,6 @@
           <button type="button" role="tab" id="l-struttura" aria-controls="p-struttura" aria-selected="false" tabindex="-1" data-dello-spazio="capitoli"></button>
           <button type="button" role="tab" id="l-fonti" data-solo="accademica" aria-controls="p-fonti" aria-selected="false" tabindex="-1">Fonti</button>
           <button type="button" role="tab" id="l-lettura" data-solo="accademica" aria-controls="p-lettura" aria-selected="false" tabindex="-1">Lettura</button>
-          <button type="button" role="tab" id="l-schede" data-solo="creativa" aria-controls="p-schede" aria-selected="false" tabindex="-1">Schede</button>
           <button type="button" role="tab" id="l-ripetizioni" data-solo="creativa" aria-controls="p-ripetizioni" aria-selected="false" tabindex="-1">Ripetizioni</button>
         </div>
         <button type="button" class="tondo-chiudi" id="chiudi-pannello" aria-label="Chiudi gli strumenti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -205,17 +206,6 @@
         </div>
       </section>
 
-      <section class="strumento" id="p-schede" data-solo="creativa" role="tabpanel" aria-labelledby="l-schede" hidden>
-        <div class="strumento-testa"><h2>Personaggi e luoghi</h2></div>
-        <div class="scorre">
-          <p class="esito" id="schede-esito" tabindex="-1">Un posto per non perdere i pezzi: chi c’è nella storia, e dove succede.</p>
-          <div class="crea-schede" role="group" aria-labelledby="crea-guidata"><p id="crea-guidata"><b>Creazione guidata</b> Una domanda alla volta.</p><div class="due-pulsanti"><button type="button" class="pillola" data-guida="personaggio">Personaggio</button><button type="button" class="pillola" data-guida="luogo">Luogo</button></div></div>
-          <div class="crea-schede" role="group" aria-labelledby="crea-libera"><p id="crea-libera"><b>Scheda libera</b> La compili come vuoi.</p><div class="due-pulsanti"><button type="button" class="pillola" data-nuova-scheda="personaggio">Personaggio</button><button type="button" class="pillola" data-nuova-scheda="luogo">Luogo</button></div></div>
-          <ul class="segnalazioni" id="schede"></ul>
-          <p class="promemoria">Le schede restano legate a questa storia, in questo browser.</p>
-        </div>
-      </section>
-
       <section class="strumento" id="p-ripetizioni" data-solo="creativa" role="tabpanel" aria-labelledby="l-ripetizioni" hidden>
         <div class="strumento-testa"><h2>Parole che tornano spesso</h2></div>
         <div class="scorre">
@@ -241,7 +231,7 @@
       <button type="button" data-strumento="struttura"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="pieno" x="3" y="4" width="18" height="5.500" rx="2.400"/><path d="M6 9.500v8.500a2 2 0 0 0 2 2h2M6 14h4"/><path d="M13.500 14H21M13.500 20H21"/></svg><span data-dello-spazio="capitoli"></span></button>
       <button type="button" data-solo="accademica" data-strumento="fonti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5V6a3 3 0 0 1 3-3h11v13H7.5A2.5 2.5 0 0 0 5 18.5 2.5 2.5 0 0 0 7.5 21H19v-5"/><path d="M12 6.8v5M9.5 9.3h5"/></svg><span>Fonti</span></button>
       <button type="button" data-solo="accademica" data-strumento="lettura"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Lettura</span></button>
-      <button type="button" data-solo="creativa" data-strumento="schede"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><circle cx="9" cy="10" r="2.2"/><path d="M5.8 16.5c.6-1.8 1.7-2.7 3.200-2.7s2.600.9 3.200 2.7M15.5 9.5H18M15.5 13.5H18"/></svg><span>Schede</span></button>
+      <button type="button" data-solo="creativa" data-comando="albero"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.500v4.500M12 12c0 3-6 1.500-6 4.500M12 12c0 3 6 1.500 6 4.500"/><circle class="pieno" cx="12" cy="5" r="2.500"/><circle class="pieno" cx="6" cy="19" r="2.500"/><circle class="pieno" cx="18" cy="19" r="2.500"/></svg><span>Albero</span></button>
       <button type="button" data-solo="creativa" data-strumento="ripetizioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H19M16 3l3 3-3 3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H5M8 21l-3-3 3-3"/></svg><span>Ripetizioni</span></button>
       <button type="button" data-comando="versioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M12 4a8 8 0 1 1-7.6 5.500"/><path d="M4 4.500v5h5M12 8v4.300l3 2"/></svg><span>Versioni</span></button>
       <button type="button" data-comando="dispositivo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pieno" d="M13 15H5.500A2.500 2.500 0 0 1 3 12.500v-5A2.500 2.500 0 0 1 5.500 5h9A2.500 2.500 0 0 1 17 7.500V8"/><path d="M6.500 19H12"/><rect x="15" y="10.500" width="6" height="9.500" rx="1.800"/></svg><span>Altri dispositivi</span></button>
@@ -270,16 +260,6 @@
   <div id="casa-colori"></div>
   <div id="casa-testo"></div>
   <div id="casa-suoni"></div>
-</dialog>
-
-<dialog class="finestra" id="finestra-scheda" aria-labelledby="t-scheda">
-  <form id="modulo-scheda" novalidate>
-    <div class="finestra-testa"><h2 id="t-scheda" tabindex="-1"></h2><button type="button" class="tondo-chiudi" id="chiudi-scheda" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div id="scheda-campi"></div>
-    <p class="errore-modulo" id="scheda-errore" role="alert"></p>
-    <div class="scheda-piede"><button type="button" class="pillola" id="guida-indietro" hidden>Indietro</button><button type="submit" class="btn btn-pieno" id="scheda-avanti">Salva la scheda</button></div>
-    <button type="button" class="link" id="guida-intera" hidden>Vai alla scheda intera</button>
-  </form>
 </dialog>
 
 <dialog class="finestra" id="finestra-testi" aria-labelledby="t-testi">
@@ -357,30 +337,44 @@
     <button type="submit" class="btn btn-pieno">Salva la fonte</button>
   </form>
 </dialog>
+<section class="albero" id="albero" role="dialog" aria-modal="true" aria-label="L’albero della storia" tabindex="-1" hidden>
+  <div id="albero-mondo">
+    <svg id="albero-fili" aria-hidden="true"></svg>
+    <div id="albero-nodi"></div>
+    <div id="albero-domanda" hidden>
+      <label id="albero-chiede" for="albero-campo"></label>
+      <textarea id="albero-campo" rows="1" enterkeyhint="next" autocomplete="off"></textarea><i></i>
+      <div id="albero-gocce" role="group" aria-label="Risposte pronte"></div>
+      <button type="button" id="albero-avanti" aria-label="Continua"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+<button type="button" id="albero-torna">Torna al testo</button>
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716"></script>
-<script src="js/passaggi.js?v=202612269"></script>
-<script src="js/comune.js?v=202612269"></script>
-<script src="js/regole.js?v=202612269"></script>
-<script src="js/inclusivo.js?v=202612269"></script>
-<script src="js/documento.js?v=202612269"></script>
-<script src="js/spazi.js?v=202612269"></script>
-<script src="js/archivio.js?v=202612269"></script>
-<script src="js/suoni.js?v=202612269"></script>
-<script src="js/fonti.js?v=202612269"></script>
-<script src="js/ricerca.js?v=202612269"></script>
-<script src="js/leggibilita.js?v=202612269"></script>
-<script src="js/app.js?v=202612269"></script>
-<script src="js/struttura.js?v=202612269"></script>
-<script src="js/confronto.js?v=202612269"></script>
-<script src="js/deposito.js?v=202612269"></script>
-<script src="js/versioni.js?v=202612269"></script>
-<script src="js/studio.js?v=202612269"></script>
-<script src="js/storie.js?v=202612269"></script>
-<script src="js/trasferisci.js?v=202612269"></script>
-<script src="js/comandi.js?v=202612269"></script>
-<script src="js/installa.js?v=202612269"></script>
+<script src="js/passaggi.js?v=202612270"></script>
+<script src="js/comune.js?v=202612270"></script>
+<script src="js/regole.js?v=202612270"></script>
+<script src="js/inclusivo.js?v=202612270"></script>
+<script src="js/documento.js?v=202612270"></script>
+<script src="js/spazi.js?v=202612270"></script>
+<script src="js/archivio.js?v=202612270"></script>
+<script src="js/suoni.js?v=202612270"></script>
+<script src="js/fonti.js?v=202612270"></script>
+<script src="js/ricerca.js?v=202612270"></script>
+<script src="js/leggibilita.js?v=202612270"></script>
+<script src="js/app.js?v=202612270"></script>
+<script src="js/struttura.js?v=202612270"></script>
+<script src="js/confronto.js?v=202612270"></script>
+<script src="js/deposito.js?v=202612270"></script>
+<script src="js/versioni.js?v=202612270"></script>
+<script src="js/studio.js?v=202612270"></script>
+<script src="js/storie.js?v=202612270"></script>
+<script src="js/albero.js?v=202612270"></script>
+<script src="js/trasferisci.js?v=202612270"></script>
+<script src="js/comandi.js?v=202612270"></script>
+<script src="js/installa.js?v=202612270"></script>
 <i id="pronta" hidden></i>
 </body>
 </html>

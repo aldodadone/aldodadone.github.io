@@ -36,6 +36,7 @@
     nuovo: function () { $('nuovo').click(); },
     versioni: function () { $('apri-versioni').click(); },
     dispositivo: function () { $('apri-dispositivo').click(); },
+    albero: function () { $('apri-albero').click(); },
     concentra: function () { $('concentra').click(); },
     impostazioni: function () { window.ScritturaPassaggi.apri(impostazioni, apri); }
   };
