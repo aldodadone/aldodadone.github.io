@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css?v=202612221517">
-<link rel="stylesheet" href="colori.css?v=202612262">
-<link rel="stylesheet" href="scrittura.css?v=202612262">
+<link rel="stylesheet" href="colori.css?v=202612263">
+<link rel="stylesheet" href="scrittura.css?v=202612263">
 <link rel="canonical" href="https://aldodadone.github.io/scrittura/foglio.html">
 <meta name="theme-color" content="#F4ECEA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#241D22" media="(prefers-color-scheme: dark)">
@@ -192,7 +192,8 @@
         <div class="strumento-testa"><h2>Personaggi e luoghi</h2></div>
         <div class="scorre">
           <p class="esito" id="schede-esito" tabindex="-1">Un posto per non perdere i pezzi: chi c’è nella storia, e dove succede.</p>
-          <div class="due-pulsanti"><button type="button" class="pillola" data-nuova-scheda="personaggio">Nuovo personaggio</button><button type="button" class="pillola" data-nuova-scheda="luogo">Nuovo luogo</button></div>
+          <div class="crea-schede" role="group" aria-labelledby="crea-guidata"><p id="crea-guidata"><b>Creazione guidata</b> Una domanda alla volta.</p><div class="due-pulsanti"><button type="button" class="pillola" data-guida="personaggio">Personaggio</button><button type="button" class="pillola" data-guida="luogo">Luogo</button></div></div>
+          <div class="crea-schede" role="group" aria-labelledby="crea-libera"><p id="crea-libera"><b>Scheda libera</b> La compili come vuoi.</p><div class="due-pulsanti"><button type="button" class="pillola" data-nuova-scheda="personaggio">Personaggio</button><button type="button" class="pillola" data-nuova-scheda="luogo">Luogo</button></div></div>
           <ul class="segnalazioni" id="schede"></ul>
           <p class="promemoria">Le schede restano legate a questa storia, in questo browser.</p>
         </div>
@@ -253,10 +254,11 @@
 
 <dialog class="finestra" id="finestra-scheda" aria-labelledby="t-scheda">
   <form id="modulo-scheda" novalidate>
-    <div class="finestra-testa"><h2 id="t-scheda"></h2><button type="button" class="tondo-chiudi" id="chiudi-scheda" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="finestra-testa"><h2 id="t-scheda" tabindex="-1"></h2><button type="button" class="tondo-chiudi" id="chiudi-scheda" aria-label="Chiudi senza salvare"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="scheda-campi"></div>
     <p class="errore-modulo" id="scheda-errore" role="alert"></p>
-    <button type="submit" class="btn btn-pieno">Salva la scheda</button>
+    <div class="scheda-piede"><button type="button" class="pillola" id="guida-indietro" hidden>Indietro</button><button type="submit" class="btn btn-pieno" id="scheda-avanti">Salva la scheda</button></div>
+    <button type="button" class="link" id="guida-intera" hidden>Vai alla scheda intera</button>
   </form>
 </dialog>
 
@@ -287,18 +289,18 @@
 <div class="avviso" id="avviso" role="status" hidden></div>
 
 <script src="../js/tema.js?v=202612101716" defer></script>
-<script src="js/regole.js?v=202612262" defer></script>
-<script src="js/inclusivo.js?v=202612262" defer></script>
-<script src="js/documento.js?v=202612262" defer></script>
-<script src="js/spazi.js?v=202612262" defer></script>
-<script src="js/archivio.js?v=202612262" defer></script>
-<script src="js/suoni.js?v=202612262" defer></script>
-<script src="js/fonti.js?v=202612262" defer></script>
-<script src="js/leggibilita.js?v=202612262" defer></script>
-<script src="js/app.js?v=202612262" defer></script>
-<script src="js/studio.js?v=202612262" defer></script>
-<script src="js/storie.js?v=202612262" defer></script>
-<script src="js/comandi.js?v=202612262" defer></script>
-<script src="js/installa.js?v=202612262" defer></script>
+<script src="js/regole.js?v=202612263" defer></script>
+<script src="js/inclusivo.js?v=202612263" defer></script>
+<script src="js/documento.js?v=202612263" defer></script>
+<script src="js/spazi.js?v=202612263" defer></script>
+<script src="js/archivio.js?v=202612263" defer></script>
+<script src="js/suoni.js?v=202612263" defer></script>
+<script src="js/fonti.js?v=202612263" defer></script>
+<script src="js/leggibilita.js?v=202612263" defer></script>
+<script src="js/app.js?v=202612263" defer></script>
+<script src="js/studio.js?v=202612263" defer></script>
+<script src="js/storie.js?v=202612263" defer></script>
+<script src="js/comandi.js?v=202612263" defer></script>
+<script src="js/installa.js?v=202612263" defer></script>
 </body>
 </html>
