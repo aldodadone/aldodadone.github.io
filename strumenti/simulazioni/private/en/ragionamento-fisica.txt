@@ -11,7 +11,7 @@
 - A force pushes them from behind
 - Gravity increases during braking
 - The seat pulls them forward
-- Their mass becomes smaller
+- A forward force appears when the wheels stop turning
 ! This is inertia, described by Newton’s first law. The bus slows down, while the passengers keep moving until something slows them too.
 
 ? A horse pulls a cart and the cart pulls the horse with an equal and opposite force. Why can the cart still move?
@@ -67,7 +67,7 @@
 - The sharp knife is heavier
 - The blunt knife has no friction
 - The force becomes greater on its own
-- The pressure becomes lower
+- A sharp blade has less friction because it is made of harder metal
 ! Pressure is force divided by area. The thinner the edge, the smaller the area and the greater the pressure.
 
 ? A boat of steel floats, but a steel ball sinks. Why?
@@ -75,7 +75,7 @@
 - The steel of the boat is less dense
 - The ball weighs more than any boat
 - Water pushes only on flat objects
-- The boat has no weight in water
+- The air inside the boat pulls it up like a balloon
 ! The hollow shape makes the average density of the boat, air included, lower than that of water. The ball displaces too little water to be supported.
 
 ? A piece of ice floats in a full glass of water. When it melts, the water level:
@@ -99,7 +99,7 @@
 - Metal is at a lower temperature
 - Wood produces heat
 - Metal contains cold
-- Wood has no temperature
+- Metal absorbs cold from the air more than wood
 ! Both are at room temperature. Metal is a good conductor and takes heat from the hand quickly, and the skin senses this loss.
 
 ? 100 g of water at 80 °C are mixed with 100 g of water at 20 °C. With no heat loss, the final temperature is:
@@ -187,7 +187,7 @@
 - Sound is too slow to arrive
 - The Sun is silent
 - Light is a mechanical wave
-- The atmosphere blocks all sound
+- Sound is slower and has not reached us yet
 ! Sound is a vibration of matter and does not travel through a vacuum. Light is an electromagnetic wave and does.
 
 ? A straw in a glass of water looks bent. Which phenomenon explains this?
@@ -237,3 +237,763 @@
 - the thrown one never comes down
 - the heavier one arrives first
 ! Horizontal motion does not affect vertical motion: both start with zero vertical velocity and have the same acceleration.
+
+? A runner completes one lap of a 400 m track in 80 s and returns to the start. Which statement is correct?
+= Average speed is 5 m/s and average velocity is zero
+- Both are 5 m/s
+- Both are zero
+- Average speed is zero and average velocity is 5 m/s
+- Average speed is 2.5 m/s and average velocity is 5 m/s
+! Speed uses the distance covered, velocity uses the displacement. Back at the start, the displacement is zero.
+
+? You drive half the distance at 30 km/h and the other half at 60 km/h. Your average speed is:
+= 40 km/h
+- 45 km/h
+- 50 km/h
+- 30 km/h
+- 90 km/h
+! For 60 km: 30 km take 1 h and 30 km take 0.5 h, in all 1.5 h. 60 ÷ 1.5 = 40. More time is spent at the lower speed.
+
+? A ball is thrown straight up. At the highest point:
+= velocity is zero, acceleration is not
+- both velocity and acceleration are zero
+- acceleration is zero, velocity is not
+- both reach their maximum value
+- the force on it is zero
+! Gravity never stops acting. If the acceleration were zero too, the ball would stay up there.
+
+? A car has a negative acceleration but is getting faster. How is this possible?
+= It is moving in the negative direction
+- It is impossible
+- It has no engine
+- It is standing still
+- Its engine is pushing against the direction of motion
+! The sign shows only the direction with respect to the chosen axis. When velocity and acceleration have the same sign, speed increases.
+
+? On a velocity-time graph, two cars have the same velocity at one instant. What does this mean?
+= They are moving equally fast at that moment
+- They are in the same place
+- They have covered the same distance
+- They have the same acceleration
+- They have been moving for the same number of hours
+! The distance covered is the area under the line, and the acceleration is its slope. A common point gives only equal velocity.
+
+? A swimmer aims straight across a river, but the current carries them downstream. Compared with still water, the time to cross is:
+= the same
+- longer
+- shorter
+- double
+- zero
+! The two motions are independent. The current shifts the arrival point but does not change the speed towards the other bank.
+
+? You drop a coin inside a train moving at constant velocity. Where does it land, as you see it?
+= Straight below your hand
+- Behind you
+- In front of you
+- It does not fall
+- On the side, because of the train’s mass
+! The coin already has the same horizontal velocity as the train and keeps it while falling.
+
+? On a train that is braking, a ball on the floor rolls forward. Which explanation is correct?
+= The ball tends to keep its velocity while the train slows down
+- A force from the engine pushes the ball
+- Gravity changes direction
+- The ball becomes lighter
+- The brakes push the ball forward through the floor of the carriage
+! With little friction, nothing slows the ball. Seen from the train it moves forward, seen from the ground it just carries on.
+
+? A tablecloth is pulled away very quickly and the plates stay in place. Why?
+= Friction acts for too short a time to move them much
+- Plates have no mass
+- The plates are pushed downwards by the air
+- There is no friction at all
+- The plates are heavier than the cloth, so no friction acts on them
+! The change of momentum is force × time. If the time is very short, the inertia of the plates prevails.
+
+? You push a heavy box with 200 N and it does not move. The friction force is:
+= 200 N
+- 0 N
+- greater than 200 N
+- less than 200 N
+- equal to the weight of the box
+! The box is in equilibrium, so static friction exactly balances the push. It increases with the push up to a maximum value.
+
+? A parachutist falls at constant velocity with the parachute open. Air resistance is:
+= equal to the weight
+- greater than the weight
+- less than the weight
+- zero
+- directed downwards
+! Constant velocity means zero resultant force. If air resistance were smaller, the fall would accelerate.
+
+? A person on bathroom scales in a lift notices a higher reading than usual. The lift is:
+= accelerating upwards
+- moving up at constant speed
+- moving down at constant speed
+- in free fall
+- accelerating downwards
+! To accelerate upwards the floor must push with more than the weight, and the scales measure this push.
+
+? A small car and a lorry collide head-on. During the impact, the force on the car is:
+= equal in size to the force on the lorry
+- greater than the force on the lorry
+- less than the force on the lorry
+- zero if the car is stationary
+- dependent only on the car’s mass
+! This is Newton’s third law. The car is damaged more because, with a smaller mass, the same force gives it a greater acceleration.
+
+? Why does an airbag reduce injuries?
+= It increases the time in which the head stops
+- It increases the change in momentum
+- It makes the head lighter
+- It removes all force from the head
+- It reduces the speed of the car before the impact
+! The change in momentum is the same, but over a longer time the average force is smaller. The bag also spreads it over a larger area.
+
+? Two skaters at rest push each other apart. One has twice the mass of the other. The lighter skater moves away:
+= twice as fast as the heavier one
+- at the same speed
+- half as fast as the heavier one
+- four times as fast
+- not at all
+! Total momentum stays zero, so m₁v₁ = m₂v₂. Half the mass means twice the speed.
+
+? A rocket can accelerate in empty space, where there is no air. How?
+= It pushes gas backwards and the gas pushes it forwards
+- It pushes against the vacuum
+- It is attracted by the stars ahead
+- It does not need any force
+- It pushes against the air it left behind when it took off
+! Momentum is conserved: the gas gains momentum backwards and the rocket forwards. The external air is not needed.
+
+? A door is easier to open by pushing far from the hinges. Why?
+= The moment of the force is greater
+- The door is lighter there
+- Friction disappears
+- The force becomes greater by itself
+- The hinges push in the same direction
+! Moment = force × distance from the axis. With a longer arm, a smaller force is enough.
+
+? A child of 20 kg sits 2 m from the centre of a seesaw. Where must a child of 40 kg sit to balance it?
+= 1 m from the centre, on the other side
+- 2 m from the centre, on the other side
+- 4 m from the centre, on the other side
+- 1 m from the centre, on the same side
+- 0.5 m from the centre, on the other side
+! 20 × 2 = 40 × d, so d = 1 m. Double the weight needs half the arm.
+
+? Holding a weight in your hand is harder with the arm stretched out than with it close to the body. Why?
+= The weight has a longer lever arm from the shoulder
+- The weight has a greater mass
+- Gravity is stronger farther from the body
+- The arm loses its muscles
+- The muscles of the shoulder become shorter and lighter
+! The weight is the same but its moment about the shoulder increases, and the muscles must exert more force.
+
+? When carrying a heavy bag in the right hand, you lean to the left. What is the purpose?
+= To keep the centre of gravity above the feet
+- To reduce the mass of the bag
+- To increase friction with the air
+- To reduce gravity
+- To transfer half of the weight to the other hand
+! You are stable while the vertical line through the overall centre of gravity falls within the area of your feet.
+
+? You pull a suitcase first with a rope horizontal and then with the rope tilted, with the same force and distance. In the second case the work done by your force is:
+= smaller
+- greater
+- the same
+- zero
+- negative
+! Only the component along the displacement does work: W = F s cos α. The more the rope is tilted, the smaller the cosine.
+
+? A waiter carries a tray horizontally at constant velocity. The work done by the upward force on the tray is:
+= zero
+- equal to the weight times the distance
+- negative
+- equal to the kinetic energy of the tray
+- maximum
+! The force is vertical and the displacement horizontal, so they are perpendicular. The effort is felt because muscles use energy even when they do no work on the tray.
+
+? Two identical boxes are taken to the same shelf, one lifted vertically and one pushed up a frictionless ramp. The work done against gravity is:
+= the same
+- greater along the ramp
+- greater when lifted vertically
+- zero along the ramp
+- double along the ramp
+! The gain in potential energy depends only on the height. The ramp requires less force over a longer distance.
+
+? A roller coaster car starts from rest at 20 m. Without friction and without an engine, could it get over a 25 m hill?
+= No, because it would need more energy than it has
+- Yes, if the car is heavy enough
+- Yes, if the descent is steep
+- Yes, because speed creates energy
+- No, because gravity acts only downhill
+! The initial energy is mgh with h = 20 m. The mass cancels out, so a heavier car would not get any higher.
+
+? The speed of a car triples. Its kinetic energy becomes:
+= nine times as great
+- three times as great
+- six times as great
+- twelve times as great
+- the same
+! Kinetic energy depends on the square of the speed, and 3² = 9.
+
+? A pendulum swings back and forth without friction. At its lowest point:
+= kinetic energy is greatest
+- potential energy is greatest
+- total energy is zero
+- speed is zero
+- total energy is greater than at the ends
+! On the way down potential energy turns into kinetic energy. The sum of the two is always the same.
+
+? A lamp of 10 W and one of 60 W give the same light. What does this mean?
+= The first is more efficient
+- The first consumes more energy per second
+- The second lasts longer
+- The second produces no heat
+- They have the same resistance
+! For the same useful light, the first takes less electrical energy. In the second, more is lost as heat.
+
+? When you ride a bicycle at a steady speed on flat ground you still have to pedal. Where does the energy go?
+= Into overcoming air resistance and friction
+- Into increasing kinetic energy
+- Into increasing potential energy
+- Into creating mass
+- Into keeping the wheels from losing their mass
+! At constant speed on the flat, neither kinetic nor potential energy changes. The work ends up as heat in the air and moving parts.
+
+? If the Earth–Moon distance doubled, the gravitational force between them would be:
+= one quarter
+- one half
+- double
+- four times as great
+- the same
+! The force is inversely proportional to the square of the distance: 1/2² = 1/4.
+
+? On a planet with twice the Earth’s mass and twice its radius, g at the surface would be:
+= half of Earth’s
+- the same as Earth’s
+- twice Earth’s
+- four times Earth’s
+- a quarter of Earth’s
+! g is proportional to M/R², so it becomes 2/4 = 1/2.
+
+? Going round a bend, a car suddenly hits ice and friction vanishes. The car:
+= goes straight on along the tangent
+- keeps to the curve
+- moves straight outwards along the radius
+- stops at once
+- turns towards the centre
+! Friction supplied the centripetal force. Without a resultant force, the velocity no longer changes direction.
+
+? A ball is thrown horizontally from a cliff at 10 m/s, then another at 20 m/s. Without air, the second one lands:
+= at the same time, but twice as far away
+- later and twice as far away
+- earlier and at the same distance
+- at the same time and at the same distance
+- later and at the same distance
+! The fall time depends only on the height. In the same time, at double the horizontal speed, the distance doubles.
+
+? You drink with a straw. What pushes the liquid up?
+= Atmospheric pressure on the surface of the drink
+- The suction force of the vacuum
+- The weight of the liquid
+- The heat of the mouth
+- The attraction between the straw and the molecules of the drink
+! Lowering the pressure in the mouth, you let the greater pressure outside push the liquid up. In a vacuum a straw would not work.
+
+? The walls of a dam are thicker at the bottom. Why?
+= Water pressure increases with depth
+- Water is colder at the bottom
+- Water is far denser at the bottom
+- Gravity is absent at the top
+- Fish push against the bottom
+! Pressure is ρgh, so the push on the wall is greatest at the base.
+
+? Blood pressure is measured on the arm at the height of the heart. If the arm is held high above the head, the reading is:
+= lower
+- higher
+- the same
+- zero
+- negative
+! The column of blood between heart and arm reduces the pressure higher up, just as pressure falls as you rise in a liquid.
+
+? In a hydraulic lift, a small force lifts a car. What is the price to pay?
+= The small piston must move a much longer distance
+- Energy is created in the liquid
+- The liquid must be compressed a lot
+- The car becomes heavier
+- The pressure under the car is greater than elsewhere
+! Pressure is the same in the whole liquid, so the force is multiplied by the ratio of areas. The work, though, is the same: more force, less distance.
+
+? A block of wood floats with 60% of its volume under water. Its density is about:
+= 600 kg/m³
+- 400 kg/m³
+- 1000 kg/m³
+- 1600 kg/m³
+- 60 kg/m³
+! In floating, the fraction under water equals the ratio between the density of the body and that of water, 1000 kg/m³.
+
+? You float more easily in the sea than in a lake. Why?
+= Salt water is denser
+- Salt water is warmer
+- Your body becomes lighter
+- Waves push you upwards
+- Lake water has no buoyant force
+! The buoyant force equals the weight of the displaced fluid. In denser water you need to displace less to balance your weight.
+
+? A stone is weighed in air (5 N) and fully under water (3 N). The buoyant force is:
+= 2 N
+- 3 N
+- 5 N
+- 8 N
+- 15 N
+! The apparent loss of weight is equal to the upward push of the water: 5 − 3 = 2 N.
+
+? Water flows from a wide pipe into a narrow one. In the narrow part the water moves:
+= faster
+- more slowly
+- at the same speed
+- backwards
+- only if it is heated
+! The same volume must pass each second through every section. A smaller section requires a greater speed.
+
+? An artery narrows to half its radius. With the same pressure difference and viscosity, the flow becomes about:
+= one sixteenth
+- one half
+- one quarter
+- one eighth
+- double
+! By Poiseuille’s law, flow depends on the fourth power of the radius: (1/2)⁴ = 1/16. That is why even modest narrowing can be serious.
+
+? When the wind blows hard over a roof, the roof may lift off. What is the reason?
+= Fast air above has a lower pressure than still air below
+- Fast air above has a greater pressure
+- The roof becomes less dense
+- Gravity is weaker in the wind
+- Fast air above is heavier and pulls the roof along with it
+! According to Bernoulli, where a fluid moves faster its pressure is lower. The difference pushes the roof upwards.
+
+? In winter, a metal handrail feels colder than a wooden one in the same place. Their temperatures are:
+= the same
+- lower for the metal
+- lower for the wood
+- impossible to measure
+- both equal to that of the hand
+! Both are at the temperature of the air. Metal conducts better and carries heat away from the hand faster.
+
+? A bucket of warm water and a lit match: which contains more thermal energy?
+= The bucket, because it has far more particles
+- The match, because it is hotter
+- They are equal
+- The match, because it gives light
+- The match, because heat always rises towards the flame
+! Temperature indicates the average energy of a particle, thermal energy also depends on how many particles there are.
+
+? By the sea, a breeze blows from the water to the land on sunny days. Why?
+= The land heats up faster and the air above it rises
+- The sea heats up faster than the land
+- The waves push the air
+- The land attracts the air by gravity
+- The sea cools down in the sun and pushes its air upwards
+! Water has a high specific heat and warms slowly. Warm air rises over the land and cooler air from the sea replaces it.
+
+? A radiator is placed low down in a room. Why does this work well?
+= Warm air rises and sets up a circulation
+- Warm air sinks and stays at floor level
+- Heat travels only upwards by radiation
+- Cold air cannot move
+- The floor conducts all the heat
+! The warm air is less dense and rises, cools and comes down again: this is convection. Placed near the ceiling, it would mainly heat the top.
+
+? How does the Sun’s energy reach us through empty space?
+= By radiation
+- By conduction
+- By convection
+- By conduction and convection
+- By evaporation
+! Conduction and convection need matter. Electromagnetic waves do not.
+
+? A vacuum flask keeps tea hot. What does the silver coating on its walls do?
+= It reflects thermal radiation
+- It produces heat
+- It increases conduction
+- It increases convection
+- It stops the tea from evaporating
+! The vacuum prevents conduction and convection, while the shiny surface reduces heat loss by radiation.
+
+? Railway tracks once had small gaps between one section and the next. Why?
+= To leave room for expansion in the heat
+- To save on iron
+- To let rainwater flow away
+- To make trains go faster
+- To let the rails slide when a train brakes
+! Metals lengthen as temperature rises. Without space the rails could buckle.
+
+? Water in a pot boils faster with the lid on. Why?
+= Less heat is lost with the escaping steam
+- The lid produces heat
+- The lid lowers the mass of the water
+- The lid lowers the atmospheric pressure
+- The water contains less energy
+! Evaporation takes away a lot of energy. The lid keeps the steam in and reduces the exchange with the air.
+
+? A burn from steam at 100 °C is worse than one from the same mass of water at 100 °C. Why?
+= Steam also releases heat as it condenses
+- Steam is hotter than water
+- Steam has a greater density
+- Water does not conduct heat
+- Steam enters the skin and boils the water inside
+! On condensing, steam gives up its latent heat, about 2260 J per gram, before even starting to cool.
+
+? You leave the fridge door open in a closed kitchen. After some hours the room is:
+= warmer
+- colder
+- at the same temperature
+- at the temperature of the freezer
+- without air
+! The fridge moves heat from inside to the back and adds the heat produced by its motor. Overall it releases energy into the room.
+
+? Pumping up a bicycle tyre quickly makes the pump hot. What is the main reason?
+= Work done on the gas increases its internal energy
+- The gas expands and cools
+- Heat comes from the ground
+- Air contains hot particles from the start
+- The friction of the air on the tyre warms the whole pump
+! In a fast compression there is little time to exchange heat, so the work done raises the temperature.
+
+? Gas in a cylinder absorbs 500 J of heat and does 200 J of work by pushing a piston. Its internal energy:
+= increases by 300 J
+- increases by 700 J
+- decreases by 300 J
+- increases by 500 J
+- does not change
+! First law: ΔU = Q − W = 500 − 200 = 300 J.
+
+? Why can no heat engine turn all the heat it receives into work?
+= Some heat must go to a colder body
+- Heat is not a form of energy
+- Fuels contain no energy
+- Work turns back into mass
+- Heat can never be turned into work at all
+! This is the second law of thermodynamics. Even without friction, the efficiency would stay below 100%.
+
+? You rub a balloon on your hair and it sticks to the wall, which is neutral. Why?
+= It slightly separates the charges in the wall
+- The wall was already charged
+- The balloon has become magnetic
+- Gravity holds it to the wall
+- It transfers all its electrons to the whole wall
+! The balloon repels like charges and attracts opposite ones in the wall. The opposite ones end up closer, so attraction prevails.
+
+? During a thunderstorm, the inside of a car is quite safe. The reason is that:
+= charge stays on the outside of the metal body
+- the tyres attract the lightning
+- the car is heavier than lightning
+- the windows absorb the charge
+- the air trapped inside the car pushes the lightning away
+! A closed conductor acts as a Faraday cage: the field inside is almost zero.
+
+? Birds sit on a high-voltage cable without being harmed. Why?
+= There is almost no potential difference between their feet
+- Their bodies are perfect insulators
+- The cable carries no current
+- The voltage is too high to be felt
+- Their feathers carry the current around the body to the other foot
+! Current flows through a body when there is a potential difference across it. Touching another cable or the ground as well would be fatal.
+
+? Two charged objects attract each other. What can be said for certain about a third, neutral object placed near one of them?
+= It will be attracted
+- It will be repelled
+- It will feel no force
+- It will gain a net charge without contact
+- It will start to orbit
+! Charges in the neutral object separate, with the opposite ones nearer. The resulting force is always an attraction.
+
+? A phone charger supplies 5 V and 2 A. In 1 hour it delivers:
+= 36 000 J
+- 10 J
+- 600 J
+- 18 000 J
+- 7200 J
+! Power is 5 × 2 = 10 W. In 3600 s the energy is 10 × 3600 = 36 000 J.
+
+? Several appliances are plugged into the same socket. Why might the cable overheat?
+= The total current in the cable increases
+- The voltage of each appliance adds up
+- The total resistance increases
+- The appliances are connected in series
+- The current in the cable decreases
+! Appliances in parallel each draw their own current, and these add up in the shared cable. The heat produced grows with the square of the current.
+
+? Two resistors, 3 Ω and 6 Ω, are connected in parallel. The equivalent resistance is:
+= smaller than 3 Ω
+- between 3 Ω and 6 Ω
+- exactly 9 Ω
+- greater than 9 Ω
+- exactly 4.5 Ω
+! Adding a parallel path makes it easier for current to flow. Here it is (3 × 6)/(3 + 6) = 2 Ω.
+
+? An electric kettle and a lamp work at the same voltage. The kettle has much more power, so its resistance is:
+= lower
+- higher
+- the same
+- zero
+- infinite
+! P = V²/R: at equal voltage, more power means less resistance and more current.
+
+? An ammeter is connected in series, and its own resistance should be very small. Why?
+= So that it hardly changes the current being measured
+- So that it stops the current
+- So that it increases the voltage of the battery
+- So that it heats up
+- So that all the voltage of the battery falls across it
+! In series the resistances add up. A large one would reduce the very current you want to know.
+
+? Electricity is carried over long distances at high voltage. What is the advantage?
+= For the same power the current is lower, and so is the heat lost
+- The current is higher, so it travels faster
+- The cables have no resistance
+- The voltage pushes out the heat
+- The electrons have a greater charge, so fewer of them are needed
+! P = VI: raising V lowers I. The loss in the cables is I²R, so it falls sharply.
+
+? A fuse is placed in a circuit. What happens when the current is too high?
+= It melts and breaks the circuit
+- It stores the excess charge
+- It increases the voltage
+- It reverses the current
+- It turns direct current into alternating current
+! The heat produced by the high current melts the thin wire before the other cables can overheat.
+
+? A bar magnet is cut in half. You obtain:
+= two magnets, each with a north and a south pole
+- a north pole and a south pole, separate
+- two pieces without magnetism
+- two north poles
+- two magnets, one with two north poles and one with two south poles
+! The magnetism comes from tiny domains aligned throughout the material. No isolated magnetic pole has ever been obtained in this way.
+
+? A proton enters a magnetic field moving parallel to the field lines. The magnetic force on it is:
+= zero
+- maximum
+- opposite to its velocity
+- equal to its weight
+- always attractive
+! F = qvB sin α, and the angle is 0°. The force is greatest when the velocity is perpendicular to the field.
+
+? A magnetic field makes a charged particle move in a circle. Its kinetic energy:
+= does not change
+- increases steadily
+- decreases steadily
+- becomes zero
+- doubles at every turn
+! The magnetic force is always perpendicular to the velocity, so it does no work. It changes only the direction.
+
+? A bicycle dynamo gives more light when you ride faster. Why?
+= The magnetic flux changes more quickly
+- The magnet becomes heavier
+- The coil loses its resistance
+- The friction with the air charges the lamp
+- The magnet turns into a battery
+! By Faraday’s law, the induced voltage is proportional to the rate at which the flux changes.
+
+? A transformer does not work with a battery supplying steady current. Why?
+= A constant flux does not induce a voltage
+- A battery has no voltage
+- Direct current cannot pass through copper
+- The core would melt at once
+- The battery reverses the poles
+! The secondary coil needs a changing magnetic flux, which only a varying current produces.
+
+? A guitarist shortens the vibrating part of a string by pressing it. The note becomes:
+= higher, because the wavelength is shorter
+- lower, because the wavelength is shorter
+- louder, with the same pitch
+- higher, because the wave is slower
+- unchanged
+! The speed of the wave in the string does not change. With a shorter wavelength the frequency rises.
+
+? A sound passes from air into water, where it travels faster. What happens to its wavelength?
+= It increases
+- It decreases
+- It stays the same
+- It becomes zero
+- It becomes equal to the frequency
+! The frequency is fixed by the source. With v = λf, a greater speed means a longer wavelength.
+
+? You see lightning and hear the thunder 6 s later. About how far away is the storm? (Speed of sound: 340 m/s)
+= 2 km
+- 340 m
+- 57 m
+- 6 km
+- 20 km
+! The light arrives almost instantly. 340 × 6 = 2040 m, about 2 km.
+
+? In an ultrasound scan, an echo returns after 0.0001 s. The speed in tissue is 1540 m/s. How deep is the reflecting surface?
+= 7.7 cm
+- 15.4 cm
+- 1.54 cm
+- 77 cm
+- 3.1 cm
+! The sound travels there and back: 1540 × 0.0001 = 0.154 m in all, so the depth is half, 0.077 m.
+
+? Why does a doctor put gel between the skin and an ultrasound probe?
+= To remove the air, which would reflect most of the sound
+- To cool the internal organs
+- To increase the frequency of the sound
+- To make the sound audible
+- To slow the sound down until it stops inside the organ being examined
+! Sound is strongly reflected where two very different media meet, such as air and skin. The gel makes the passage gradual.
+
+? Two loudspeakers emit the same note, and at some points in the room it is almost silent. This is due to:
+= destructive interference
+- refraction
+- the Doppler effect
+- polarisation
+- total internal reflection
+! Where one wave arrives with a crest and the other with a trough, they cancel out.
+
+? A singer breaks a glass with their voice. The note must have:
+= the natural frequency of the glass
+- the lowest possible frequency
+- the speed of light
+- a frequency above every audible one
+- a wavelength of zero
+! This is resonance: small pushes at the right rhythm build up a large vibration.
+
+? You can hear someone round a corner but not see them. Why?
+= Sound has a much longer wavelength and is diffracted more
+- Light is slower than sound
+- Sound does not reflect
+- Light needs air to travel
+- Light loses all its energy as soon as it leaves a surface
+! Diffraction is marked when the wavelength is comparable with the obstacle. For sound it is around a metre, for light less than a thousandth of a millimetre.
+
+? You walk towards a flat mirror at 1 m/s. Your image approaches you at:
+= 2 m/s
+- 1 m/s
+- 0.5 m/s
+- 0 m/s
+- 4 m/s
+! You move 1 m closer to the mirror each second, and so does the image from the other side. The distance between you shrinks by 2 m each second.
+
+? A swimming pool looks shallower than it is. Why?
+= Light bends as it leaves the water
+- Water reflects all the light
+- The bottom is painted blue
+- Water magnifies the walls
+- Light travels faster in water than in air
+! On passing into air, rays bend away from the normal. The brain extends them straight back and sees the bottom nearer.
+
+? Light stays inside an optical fibre even when it bends. Which phenomenon is responsible?
+= Total internal reflection
+- Diffraction
+- Dispersion
+- Interference
+- Absorption
+! Light hits the edge at an angle beyond the critical one and is completely reflected. Endoscopes use this.
+
+? A prism separates white light into colours. What does this show?
+= Different frequencies are refracted by different angles
+- The prism adds colours to the light
+- White light has a single frequency
+- All colours have the same speed in glass
+- White light is split because its frequency increases in glass
+! In glass the refractive index depends slightly on frequency. Violet is bent more than red.
+
+? A short-sighted person sees distant objects blurred because the image forms in front of the retina. Which lens helps?
+= Diverging
+- Converging
+- Flat glass
+- A concave mirror
+- A prism
+! A diverging lens spreads the rays slightly before they enter the eye, so the image moves back onto the retina.
+
+? You use a magnifying glass to read. Where should the text be?
+= Closer to the lens than its focus
+- Exactly twice the focal length away
+- Beyond twice the focal length
+- Exactly at infinity
+- Touching the eye
+! Only within the focal length does a converging lens give an upright, enlarged, virtual image.
+
+? Polarised sunglasses reduce glare from a wet road. Why?
+= Reflected light is partly polarised and the lenses block it
+- The lenses emit dark light
+- The lenses change the frequency of the light
+- The road absorbs the light from the lenses
+- The lenses make the light from the road travel more slowly
+! Light reflected by horizontal surfaces vibrates mainly in one direction. A suitably oriented filter lets little of it through.
+
+? Ultraviolet light can damage skin, while radio waves of the same total energy usually do not. Why?
+= Each UV photon carries much more energy
+- Radio waves are slower
+- UV has a longer wavelength
+- Radio waves are sound waves
+- UV light is a stream of charged particles
+! The energy of a photon is proportional to its frequency. A single UV photon can damage a molecule of DNA.
+
+? In an X-ray image, bones appear white. Why?
+= They absorb more X-rays than soft tissue
+- They emit X-rays
+- They reflect visible light
+- They let all X-rays through
+- They let more X-rays through than soft tissue
+! Calcium in bone has a higher atomic number than the elements in soft tissue. Fewer rays reach the detector there, and that area stays light.
+
+? A source emits radiation that is stopped by a sheet of paper. It is most likely:
+= alpha
+- beta
+- gamma
+- X-rays
+- neutrons
+! Alpha particles are heavy and have a double charge, so they lose energy at once. They are dangerous above all if inhaled or swallowed.
+
+? You move from 1 m to 3 m from a small radioactive source. The radiation you receive falls to about:
+= one ninth
+- one third
+- one sixth
+- one half
+- one twenty-seventh
+! Radiation spreads over a surface that grows with the square of the distance: 1/3² = 1/9.
+
+? The nucleus of helium has slightly less mass than its separate protons and neutrons. The missing mass:
+= corresponds to the binding energy
+- is a measurement error
+- has become electrons
+- is the mass of the empty space
+- was lost through friction
+! By E = mc², the energy released when the nucleus formed corresponds to a small amount of mass.
+
+? A student measures a table five times and always gets values 2 cm too long, because the ruler is worn. This error is:
+= systematic
+- random
+- due to reading only
+- removed by averaging more measurements
+- impossible to correct
+! It always goes the same way, so the average does not remove it. You need to correct or replace the instrument.
+
+? A formula gives a speed as v = √(g × h). Without knowing physics, how can you check whether it is plausible?
+= By checking that the units give m/s
+- By checking that g is greater than h
+- By trying with h = 0 only
+- By counting the letters
+- By checking that the result is always 10
+! (m/s²) × m = m²/s², and the square root gives m/s. The units do not prove that a formula is right, but they can rule it out.
+
+? A tube of blood is spun in a centrifuge. The red cells collect at the bottom because they are:
+= denser than plasma
+- less dense than plasma
+- electrically charged by the rotation
+- attracted by the magnet in the motor
+- lighter than platelets
+! Fast rotation acts like a much stronger gravity: denser components move farther from the axis.
+
+? A spring stretches by 2 cm with a load of 10 N. Within its elastic limit, a load of 25 N stretches it by:
+= 5 cm
+- 4 cm
+- 2.5 cm
+- 12.5 cm
+- 17 cm
+! By Hooke’s law, extension is proportional to force: 25 ÷ 10 = 2.5 times 2 cm.

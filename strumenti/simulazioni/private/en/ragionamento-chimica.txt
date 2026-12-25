@@ -35,7 +35,7 @@
 - Water molecules are heavier
 - H₂S is an ionic compound
 - The bonds inside H₂O break on boiling
-- Water contains dissolved salts
+- The covalent bonds in H₂O are easier to break than in H₂S
 ! H₂S is heavier, yet it boils at about −60 °C. In water the strong attractions between molecules must be overcome. The O–H bonds inside the molecule do not break.
 
 ? Why do we cook pasta more slowly in the mountains?
@@ -51,7 +51,7 @@
 - Sugar turns into a gas when hot
 - Hot tea contains no water
 - Sugar becomes a salt
-- Heat destroys the sugar molecules
+- Sugar crystals become heavier and sink faster in hot liquids
 ! At a higher temperature particles have more kinetic energy, so molecules leave the crystal and mix more quickly.
 
 ? A powdered tablet reacts with water faster than a whole one. Why?
@@ -59,7 +59,7 @@
 - The powder has a greater mass
 - The powder contains a catalyst
 - Grinding changes the chemical formula
-- The powder has a higher temperature
+- Grinding lowers the energy of the final products
 ! The reaction takes place at the surface of the solid. Breaking it up exposes many more particles without changing the substance.
 
 ? A solution of pH 3 is compared with one of pH 5. The first has a concentration of H⁺ that is:
@@ -139,7 +139,7 @@
 - They have the same number of neutrons
 - They have the same mass
 - They are both noble gases
-- They come from different elements
+- Their nuclei contain the same number of protons plus neutrons
 ! Chemical behaviour depends on the electrons. The two isotopes differ only by two neutrons in the nucleus.
 
 ? Chlorine has an average atomic mass of about 35.5 u, and its isotopes have mass 35 and 37. This means that:
@@ -179,7 +179,7 @@
 - The number of particles increases
 - The particles become larger
 - The volume decreases
-- The particles stick together
+- The particles expand and take up more of the space
 ! The volume and the number of particles are fixed. A higher temperature means faster particles, and so more frequent and more violent collisions.
 
 ? Two compounds have the formula C₂H₆O: one is a liquid at 25 °C, the other a gas. How is this possible?
@@ -187,7 +187,7 @@
 - One of the two formulas must be wrong
 - They contain different isotopes
 - One is a mixture
-- They have different molar masses
+- They contain different numbers of hydrogen atoms
 ! They are structural isomers. Ethanol has an –OH group and forms hydrogen bonds, dimethyl ether does not, so it boils at a much lower temperature.
 
 ? Bromine water loses its colour when shaken with a hydrocarbon in the dark. The hydrocarbon is most probably:
@@ -211,7 +211,7 @@
 - turn grease into water
 - are strong acids
 - contain no carbon
-- raise the boiling point of water
+- react with fat and turn it into water and carbon dioxide
 ! The polar head stays in water and the long non-polar tail enters the grease. Tiny droplets form that the water carries away.
 
 ? A student wants 0.1 M salt water and has only a 1 M solution. What should they do to get 100 mL?
@@ -237,3 +237,779 @@
 - X⁵⁺
 - X⁵⁻
 ! It has seven outer electrons and needs only one more to reach a full shell. It is chlorine, a halogen.
+
+? In Rutherford’s experiment most alpha particles went straight through the gold foil. What does this suggest?
+= Atoms are mostly empty space
+- Atoms have no nucleus
+- Alpha particles have no charge
+- Gold contains no electrons
+- The nucleus is negative
+! Only a few particles were strongly deflected. The positive charge and nearly all the mass must be concentrated in a tiny nucleus.
+
+? Heated sodium salts give a yellow flame, copper salts a green one. What is the origin of the colours?
+= Electrons falling back to lower energy levels
+- Protons leaving the nucleus
+- Impurities in the air
+- The different masses of the salts
+- Protons moving from one orbital to another one
+! Heat raises electrons to higher levels. When they return they emit light whose colour depends on the energy gap, different in each element.
+
+? An element has electrons arranged 2, 8, 2. What is it likely to do in a reaction with oxygen?
+= Lose two electrons
+- Gain two electrons
+- Gain six electrons
+- Share eight electrons
+- Not react, being a noble gas
+! With only two outer electrons, losing them is the easiest way to a full shell. It is magnesium, and it forms Mg²⁺.
+
+? Potassium reacts with water more violently than lithium. Why?
+= Its outer electron is farther from the nucleus and easier to remove
+- It has fewer protons
+- It has two outer electrons
+- It is a non-metal
+- It has fewer electron shells, so its outer electron is less protected
+! Going down the group, the outer electron is farther away and better shielded, so it is lost more easily.
+
+? Fluorine is more reactive than iodine. The main reason is that fluorine:
+= attracts an extra electron more strongly
+- has more electron shells
+- is a solid
+- loses electrons more easily
+- has more electrons to exchange with metals
+! Fluorine is small, so an electron added to its outer shell feels the nucleus more strongly than in iodine.
+
+? The second ionisation energy of sodium is far greater than the first. Why?
+= The second electron comes from a full inner shell
+- Sodium has only one electron
+- The second electron is outside the atom
+- The nucleus loses a proton
+- The atom becomes neutral after losing one electron
+! After losing one electron, sodium has the stable arrangement of neon. Removing another breaks into an inner shell close to the nucleus.
+
+? A sodium ion is smaller than a sodium atom. Why?
+= It has lost its outer shell
+- It has lost protons
+- It has gained electrons
+- Its nucleus has shrunk
+- It has more neutrons
+! Na⁺ has only two occupied shells, while Na has three. The same nuclear charge also holds fewer electrons.
+
+? Na⁺, Mg²⁺ and Al³⁺ have the same number of electrons. Which is the smallest?
+= Al³⁺, because it has most protons
+- Na⁺, because it has fewest protons
+- Mg²⁺, because it is in the middle
+- They are all the same size
+- Na⁺, because it has the lowest charge
+! Ten electrons are attracted by 11, 12 or 13 protons. The greater the nuclear charge, the more tightly the electrons are held.
+
+? An unknown element forms the oxide X₂O and the chloride XCl. It is most likely in group:
+= 1
+- 2
+- 13
+- 17
+- 18
+! Oxygen takes two electrons and chlorine one. If X₂O and XCl form, each X gives one electron, like an alkali metal.
+
+? Element Y forms the ion Y³⁺ and element Z the ion Z²⁻. What is the formula of their compound?
+= Y₂Z₃
+- Y₃Z₂
+- YZ
+- YZ₂
+- Y₃Z
+! The total charge must be zero: two Y give +6 and three Z give −6. Aluminium oxide, Al₂O₃, is an example.
+
+? Magnesium oxide melts at a much higher temperature than sodium chloride. What is the main reason?
+= Its ions have greater charges
+- Its ions are larger
+- It is a covalent molecule
+- It contains metal atoms only
+- It contains water
+! The attraction between ions grows with their charge. In MgO the ions are 2+ and 2−, in NaCl 1+ and 1−.
+
+? A solid dissolves in water, does not conduct electricity either solid or dissolved, and melts at 146 °C. It is probably:
+= a molecular compound, such as sugar
+- an ionic compound, such as salt
+- a metal, such as iron
+- a giant covalent solid, such as quartz
+- a mixture of salts
+! With no ions or free electrons there is no conduction. The fairly low melting point points to weak forces between molecules.
+
+? A shiny solid conducts electricity, and hammering flattens it without breaking it. Why does it not shatter?
+= Layers of ions slide while the shared electrons still hold them
+- Its molecules are far apart
+- Its ions of opposite charge attract each other
+- It contains hydrogen bonds
+- Its molecules are joined in long chains that bend like rubber
+! In metals the electron “sea” keeps the structure together even when layers move. In an ionic crystal, sliding brings like charges together and the solid cracks.
+
+? Iodine crystals dissolve better in hexane than in water. Why?
+= Iodine and hexane are both non-polar
+- Iodine is ionic
+- Hexane is polar
+- Water contains no molecules
+- Iodine reacts with hexane to form a salt
+! Like dissolves like: a non-polar substance mixes easily with a non-polar solvent and only a little with a polar one.
+
+? Ethanol mixes with water in any proportion, but petrol does not. What makes the difference?
+= The –OH group, which forms hydrogen bonds with water
+- The carbon atoms, absent from petrol
+- The lower density of ethanol
+- The higher mass of ethanol molecules
+- The carbon chain, which attracts the ions in water
+! Ethanol has a short chain and a polar group. Petrol is a mixture of hydrocarbons, which cannot form hydrogen bonds with water.
+
+? Pentane boils at 36 °C and butane at −1 °C. What explains the difference?
+= Larger molecules have stronger dispersion forces
+- Pentane has ionic bonds
+- Butane has hydrogen bonds
+- Pentane has weaker C–C bonds
+- Pentane molecules form more hydrogen bonds
+! More electrons and a larger surface give stronger temporary attractions. The bonds inside the molecules do not break on boiling.
+
+? Ice floats on water. What property of its structure explains this?
+= Hydrogen bonds hold the molecules in an open arrangement
+- Ice contains air instead of water
+- Molecules become lighter on freezing
+- Ice has a greater density
+- The covalent bonds become longer when water freezes
+! In ice each molecule is held at a fixed distance from four neighbours, leaving empty spaces. The same mass takes up more volume.
+
+? A drop of ink spreads through still water without stirring. Which model explains it?
+= Particles in continuous random motion
+- Particles attracted to the bottom by gravity
+- Particles that grow in water
+- A chemical reaction between ink and glass
+- Currents caused by the Moon
+! This is diffusion: the molecules collide and mix by themselves. It is faster in hot water.
+
+? A bottle of perfume and a bottle of heavy oil are opened together. The perfume is smelt first. Why?
+= Its molecules evaporate more easily
+- Its molecules are larger
+- It has a higher boiling point
+- Oil molecules do not move
+- Its molecules are pushed out by the glass
+! Weak forces between the molecules mean that many of them leave the liquid at room temperature.
+
+? Sweating cools the body even when the sweat is warm. Why?
+= Evaporating water takes heat from the skin
+- Sweat contains cold salts
+- Evaporation releases heat
+- Water blocks the blood
+- Sweat reacts with the skin and absorbs oxygen
+! To leave the liquid, molecules need energy, which they take from the skin. In humid air evaporation is slow and we feel hotter.
+
+? While a pure liquid is boiling at constant pressure, heat is supplied but the temperature does not rise. Where does the energy go?
+= Into separating the molecules
+- Into breaking the atoms
+- Into creating new molecules
+- Into the mass of the liquid
+- It is destroyed
+! The energy overcomes the attractions between molecules, turning liquid into gas. This is the latent heat of vaporisation.
+
+? A substance melts between 60 °C and 72 °C instead of at one precise temperature. It is most likely:
+= impure
+- a pure element
+- a pure compound
+- a gas
+- radioactive
+! Pure substances melt at a precise temperature. Impurities lower the melting point and spread it over a range.
+
+? Salt is spread on icy roads. What is its effect?
+= It lowers the freezing point of water
+- It raises the freezing point of water
+- It heats the road by burning
+- It turns ice directly into gas
+- It makes water less dense than air
+! Dissolved ions hinder the formation of crystals, so the salty water stays liquid below 0 °C.
+
+? Equal masses of salt (NaCl) and sugar (C₁₂H₂₂O₁₁) are dissolved in the same amount of water. Which solution freezes at the lower temperature?
+= The salt solution, because it contains more particles
+- The sugar solution, because its molecules are heavier
+- They freeze at the same temperature
+- Neither ever freezes
+- The sugar solution, because it is sweeter
+! The effect depends on the number of dissolved particles. Salt has a smaller molar mass and also splits into two ions.
+
+? Sand, salt and iron filings are mixed. In which order can they be separated?
+= Magnet, add water, filter, evaporate
+- Evaporate, filter, magnet, add water
+- Filter, magnet, evaporate, add water
+- Add water, evaporate, filter, magnet
+- Distil, magnet, filter, evaporate
+! The magnet removes the iron, water dissolves only the salt, filtration holds back the sand, and evaporation recovers the salt.
+
+? In paper chromatography one spot travels much farther than another. This means that it:
+= is more strongly attracted to the solvent than to the paper
+- is heavier than the other
+- is insoluble in the solvent
+- has reacted with the paper
+- contains heavier molecules, which gravity pulls along the paper
+! Each substance divides itself between paper and moving solvent. The greater its affinity for the solvent, the farther it goes.
+
+? A black ink separates into three colours on wet paper. The ink is:
+= a mixture
+- an element
+- a pure compound
+- an allotrope
+- an ion
+! Separation without a chemical reaction shows that the components were only mixed. A pure substance would give a single spot.
+
+? Carbon monoxide and carbon dioxide are made of the same elements. Which law do their formulas illustrate?
+= Multiple proportions
+- Conservation of energy
+- Boyle’s law
+- Dalton’s law of partial pressures
+- Hess’s law
+! With the same mass of carbon, CO₂ contains exactly twice as much oxygen as CO: masses combine in simple whole-number ratios.
+
+? 12 g of magnesium burn completely and give 20 g of oxide. How much oxygen reacted?
+= 8 g
+- 12 g
+- 20 g
+- 32 g
+- 1.7 g
+! Mass is conserved: 20 − 12 = 8 g of oxygen, taken from the air.
+
+? A compound has the empirical formula CH₂O and a molar mass of 180 g/mol. What is its molecular formula? (CH₂O = 30 g/mol)
+= C₆H₁₂O₆
+- CH₂O
+- C₂H₄O₂
+- C₃H₆O₃
+- C₁₂H₂₄O₁₂
+! 180 ÷ 30 = 6, so the simplest formula is repeated six times. Glucose is one of the substances with this formula.
+
+? A compound contains 40 g of calcium for every 71 g of chlorine. What is its formula? (Ca = 40, Cl = 35.5)
+= CaCl₂
+- CaCl
+- Ca₂Cl
+- CaCl₄
+- Ca₂Cl₃
+! 40 g are 1 mol of Ca, 71 g are 2 mol of Cl atoms. The ratio is 1 : 2.
+
+? Which sample contains the most atoms? (H = 1, He = 4, C = 12, O = 16)
+= 4 g of H₂
+- 4 g of He
+- 12 g of C
+- 16 g of O₂
+- 1 mol of He
+! 4 g of H₂ are 2 mol of molecules and 4 mol of atoms. 4 g of He, 12 g of C and 16 g of O₂ each contain 1 mol of atoms.
+
+? Zinc reacts with excess hydrochloric acid. If the mass of zinc is doubled, the volume of hydrogen produced:
+= doubles
+- stays the same
+- halves
+- becomes four times as great
+- depends only on the acid
+! The acid is in excess, so zinc is the limiting reagent. Twice as many moles of zinc give twice as many moles of gas.
+
+? 2 mol of H₂ are mixed with 2 mol of O₂ to form water. What is left at the end?
+= 1 mol of O₂
+- 1 mol of H₂
+- 2 mol of O₂
+- Nothing
+- 2 mol of H₂
+! 2 H₂ + O₂ → 2 H₂O: 2 mol of H₂ need only 1 mol of O₂. Hydrogen runs out first and half of the oxygen remains.
+
+? A sandwich needs 2 slices of bread and 3 slices of cheese. With 10 slices of bread and 12 of cheese, which “reagent” is limiting?
+= The cheese, which is enough for 4 sandwiches
+- The bread, which is enough for 5 sandwiches
+- The bread, because there are fewer slices
+- Neither, because all is used up
+- Both, because 22 slices are needed
+! Divide each amount by its coefficient: 10 ÷ 2 = 5 and 12 ÷ 3 = 4. The smaller result decides, just as in chemistry.
+
+? The balanced combustion of methane is CH₄ + 2 O₂ → CO₂ + 2 H₂O. What changes if there is too little oxygen?
+= Carbon monoxide and soot can form
+- More carbon dioxide forms
+- Methane turns into water only
+- Oxygen is produced
+- The flame becomes colder than ice
+! In incomplete combustion carbon is not fully oxidised. Carbon monoxide is odourless and poisonous, so rooms with burners must be ventilated.
+
+? A gas tube contains equal masses of H₂ and O₂. Which gas exerts the greater partial pressure?
+= H₂, because it has more moles
+- O₂, because its molecules are heavier
+- They are equal, because the masses are equal
+- O₂, because it is more reactive
+- H₂, because its molecules are larger
+! Partial pressure depends on the number of moles. The same mass of H₂ (2 g/mol) contains 16 times as many moles as O₂ (32 g/mol).
+
+? A balloon is put in the freezer and shrinks. The amount of gas inside:
+= stays the same
+- decreases, because gas is destroyed
+- increases
+- becomes zero
+- turns into another gas
+! At lower temperature the molecules are slower and at the same external pressure take up less space. None has disappeared.
+
+? A gas at 20 °C is heated to 40 °C at constant pressure. Its volume:
+= increases by about 7%
+- doubles
+- halves
+- increases by 20%
+- does not change
+! Volume is proportional to temperature in kelvin: from 293 K to 313 K the ratio is about 1.07. The Celsius scale does not start from absolute zero.
+
+? Real gases behave most like an ideal gas when:
+= pressure is low and temperature is high
+- pressure is high and temperature is low
+- they are about to condense
+- their molecules are packed together
+- they are dissolved in water
+! In these conditions molecules are far apart and fast, so their volume and mutual attractions hardly matter.
+
+? A fizzy drink goes flat faster when warm. Why?
+= Gases are less soluble in warm water
+- Gases are more soluble in warm water
+- Heat turns carbon dioxide into sugar
+- Warm water contains no molecules
+- The bottle absorbs the gas
+! As the temperature rises, dissolved gas molecules escape more easily. Lower pressure after opening adds to the effect.
+
+? Hot water from a power station is discharged into a river, and fish die though the water is clean. A likely cause is that:
+= warm water holds less oxygen
+- warm water has no hydrogen
+- the water has become a gas
+- fish dissolve in warm water
+- warm water is always acidic
+! Oxygen, like other gases, is less soluble at higher temperatures, just when the fish’s metabolism requires more.
+
+? A saturated solution of potassium nitrate is cooled from 60 °C to 20 °C and crystals appear. Why?
+= Its solubility is lower at 20 °C
+- Its solubility is higher at 20 °C
+- Water has evaporated
+- Potassium has turned into a metal
+- The solution has become more dilute
+! At the lower temperature water can hold less salt, and the excess separates out as crystals.
+
+? Two solutions contain the same mass of solute, but the first has half the volume. Its concentration is:
+= twice as high
+- half as high
+- the same
+- four times as high
+- impossible to compare
+! Concentration is the ratio of solute to solution. With the same solute and half the volume, the ratio doubles.
+
+? Half of a 1 M glucose solution is poured away. The concentration of what is left is:
+= 1 M
+- 0.5 M
+- 2 M
+- 0.25 M
+- 0 M
+! Both the volume and the moles have halved, so the ratio does not change. Only adding water or removing it would change it.
+
+? A drip bag should have the same osmotic pressure as blood. If pure water were used, red blood cells would:
+= swell and could burst
+- shrink
+- multiply
+- turn white
+- harden like crystals of salt
+! Water would enter the cells by osmosis because they contain more dissolved particles. That is why physiological saline is used.
+
+? A piece of zinc and an identical piece in small granules react with acid. Which statement is correct?
+= Both give the same total hydrogen, but the granules react faster
+- The granules give more hydrogen in total
+- The single piece reacts faster
+- Only the granules react
+- The single piece gives more hydrogen, but the granules react faster
+! Surface area affects the speed, not the amount of product, which depends on the moles of zinc.
+
+? A reaction is faster at the start and then slows down. What is the usual reason?
+= The reactants become less concentrated
+- The catalyst is used up
+- The products have more mass
+- The activation energy becomes zero
+- The atoms get tired
+! With fewer reactant particles in the same volume, effective collisions become less frequent.
+
+? Not every collision between molecules leads to a reaction. What is required?
+= Enough energy and a suitable orientation
+- Only a high mass
+- The presence of light in every case
+- That the molecules are identical
+- A catalyst and a temperature above 100 °C
+! Bonds break only if the energy is at least the activation energy and the right parts of the molecules meet.
+
+? Food keeps longer in the fridge. In chemical terms, this is because low temperature:
+= slows the reactions that spoil it
+- stops all molecular motion
+- removes all the oxygen
+- raises the activation energy to infinity
+- destroys all bacteria
+! With less kinetic energy fewer collisions are effective, and microbes too grow more slowly. They are not all killed.
+
+? Hydrogen and oxygen can stay mixed for years at room temperature, but a spark makes them explode. The spark:
+= supplies the activation energy
+- is a catalyst that remains at the end
+- makes the reaction endothermic
+- adds the missing atoms
+- lowers the energy released
+! The reaction releases a lot of energy but has a high barrier. Once started, the heat produced keeps it going.
+
+? Ammonium nitrate dissolves in water and the beaker becomes cold. The process:
+= absorbs heat from the surroundings
+- releases heat to the surroundings
+- destroys energy
+- is a nuclear reaction
+- cannot be spontaneous
+! Dissolving is endothermic here. It still happens by itself because the ions become more dispersed and entropy increases. Instant cold packs use this.
+
+? In a reaction, the products have less enthalpy than the reactants. The reaction is:
+= exothermic
+- endothermic
+- impossible
+- always very fast
+- at equilibrium
+! The difference in energy is released as heat. This says nothing about speed, which depends on the activation energy.
+
+? Breaking the bonds in the reactants takes 800 kJ, and forming those in the products releases 1100 kJ. The reaction:
+= releases 300 kJ
+- absorbs 300 kJ
+- releases 1900 kJ
+- absorbs 1900 kJ
+- exchanges no heat
+! ΔH = 800 − 1100 = −300 kJ. Breaking bonds costs energy, forming them releases it.
+
+? Reversing a reaction with ΔH = −92 kJ gives a reaction with ΔH equal to:
+= +92 kJ
+- −92 kJ
+- 0 kJ
+- +46 kJ
+- −184 kJ
+! If one direction releases a certain amount of heat, the opposite direction absorbs the same amount.
+
+? Which of these processes increases entropy the most?
+= A liquid turning into a gas
+- A gas turning into a liquid
+- A liquid turning into a solid
+- A gas dissolving in a cold liquid
+- Crystals forming in a solution
+! The molecules of a gas are far more dispersed than those of a liquid. All the other changes lead to a more ordered arrangement.
+
+? At equilibrium, the concentrations of reactants and products:
+= are constant, but not necessarily equal
+- are always equal
+- are both zero
+- change continuously in one direction
+- depend only on the catalyst
+! The two opposite reactions go on at the same rate, so nothing seems to change. How much of each is present depends on the constant.
+
+? An equilibrium constant is very large, for example 10²⁰. This means that at equilibrium:
+= there are almost only products
+- there are almost only reactants
+- the reaction is certainly fast
+- the reaction is endothermic
+- reactants and products are equal
+! Products are in the numerator. The constant says how far a reaction goes, not how long it takes.
+
+? The equilibrium 2 NO₂ (brown) ⇌ N₂O₄ (colourless) becomes darker when heated. The forward reaction is therefore:
+= exothermic
+- endothermic
+- without heat exchange
+- irreversible
+- faster only when cold
+! Heating favours the endothermic direction. Since more brown NO₂ forms, the endothermic direction is the reverse one.
+
+? In a sealed bottle, CO₂(gas) ⇌ CO₂(dissolved). What happens when the bottle is opened?
+= Pressure falls and gas leaves the solution
+- Pressure rises and more gas dissolves
+- Nothing, because equilibrium cannot change
+- The water becomes more acidic
+- The CO₂ splits into carbon and oxygen
+! Removing the gas above the liquid shifts the equilibrium towards the gas, and bubbles form. As CO₂ leaves, acidity decreases.
+
+? Breathing too fast removes a lot of CO₂ from the blood. The pH of the blood:
+= rises
+- falls
+- does not change
+- becomes exactly 7
+- becomes zero
+! CO₂ in water forms carbonic acid. With less CO₂ there is less acid, so the pH goes up slightly.
+
+? 0.1 M hydrochloric acid and 0.1 M acetic acid are compared. Which has the higher pH?
+= Acetic acid, because it is only partly ionised
+- Hydrochloric acid, because it is stronger
+- They are equal, because the concentration is equal
+- Hydrochloric acid, because it contains chlorine
+- Neither has a pH
+! A weak acid releases fewer H⁺ ions at the same concentration, so the solution is less acidic and its pH is higher.
+
+? Equal volumes of 0.1 M hydrochloric acid and 0.1 M acetic acid are neutralised with NaOH. How much NaOH is needed?
+= The same amount for both
+- More for hydrochloric acid
+- More for acetic acid
+- None for acetic acid
+- Twice as much for hydrochloric acid
+! As NaOH removes H⁺, the weak acid goes on ionising until it is all used up. What matters is the number of moles of acid.
+
+? A solution turns blue litmus red and fizzes with a carbonate. It is:
+= acidic
+- basic
+- neutral
+- a pure alkane
+- a noble gas
+! Red litmus indicates an acid, and acids release CO₂ from carbonates.
+
+? An antacid contains magnesium hydroxide. How does it relieve heartburn?
+= It neutralises part of the acid in the stomach
+- It produces more hydrochloric acid
+- It lowers the pH of the stomach
+- It dissolves the stomach wall
+- It forms a layer that stops the stomach from emptying
+! The base reacts with hydrochloric acid to form a salt and water. The pH rises.
+
+? The pH of a solution goes from 6 to 8. The concentration of H⁺ has become:
+= 100 times smaller
+- 2 times smaller
+- 2 times greater
+- 14 times smaller
+- 100 times greater
+! Each unit is a factor of ten, and a higher pH means fewer H⁺ ions.
+
+? A buffer contains acetic acid and acetate. A little strong acid is added. What happens?
+= Acetate captures most of the added H⁺
+- Acetic acid captures the added H⁺
+- The pH drops to zero
+- The acetate turns into a gas
+- The solution becomes strongly basic
+! The basic component of the buffer reacts with the acid, turning into acetic acid. That is why the pH changes little.
+
+? Rain with a pH of about 5.6 is considered normal, not polluted. Why is it slightly acidic?
+= CO₂ from the air dissolves in it
+- It contains sulfuric acid from volcanoes only
+- Water is a strong acid
+- Clouds contain vinegar
+- Oxygen makes water acidic
+! CO₂ and water form carbonic acid, a weak acid. Rain is called acid rain when sulfur and nitrogen oxides lower the pH further.
+
+? A marble statue is damaged by acid rain. Which gas is released in the reaction?
+= CO₂
+- H₂
+- O₂
+- N₂
+- Cl₂
+! Marble is calcium carbonate. Acids turn it into a soluble salt, water and carbon dioxide.
+
+? When an iron nail is put in copper sulfate solution, it becomes covered in reddish metal and the blue colour fades. Why?
+= Iron gives electrons to the copper ions
+- Copper ions give electrons to iron
+- Iron melts in the water
+- Sulfate turns into copper
+- The nail absorbs the colour without reacting
+! Fe is oxidised to Fe²⁺ and Cu²⁺ is reduced to copper metal. With fewer Cu²⁺ ions, the blue fades.
+
+? A block of zinc is attached to the steel hull of a ship. How does it protect the steel?
+= Zinc is oxidised in place of iron
+- Zinc repels sea water
+- Zinc makes iron more reactive
+- Zinc absorbs all the salt in the sea
+- Zinc turns iron into gold
+! Zinc loses electrons more easily than iron, so it corrodes first. It must be replaced when it is used up.
+
+? Molten sodium chloride is electrolysed. What forms at the cathode?
+= Sodium metal
+- Chlorine gas
+- Hydrogen gas
+- Oxygen gas
+- Sodium hydroxide
+! At the cathode positive ions gain electrons: Na⁺ becomes Na. Chlorine forms at the anode. There is no water that could give hydrogen.
+
+? Water is electrolysed and two gases are collected. The volume of hydrogen is:
+= twice that of oxygen
+- equal to that of oxygen
+- half that of oxygen
+- three times that of oxygen
+- eight times that of oxygen
+! 2 H₂O → 2 H₂ + O₂. At the same temperature and pressure, volumes are in the same ratio as moles, 2 : 1.
+
+? A cut apple turns brown, but not if lemon juice is added. What does the vitamin C in lemon do?
+= It reacts with oxygen in place of the apple’s substances
+- It adds a brown pigment
+- It provides more oxygen
+- It cools the apple below zero
+- It breaks down the cellulose so that the colour cannot be seen
+! Vitamin C is a reducing agent: it is oxidised easily. The acidity of the juice also slows the enzyme responsible for browning.
+
+? In which reaction does carbon act as a reducing agent?
+= 2 CuO + C → 2 Cu + CO₂
+- CaCO₃ → CaO + CO₂
+- CO₂ + H₂O → H₂CO₃
+- NaOH + CO₂ → NaHCO₃
+- H₂CO₃ → H₂O + CO₂
+! Carbon goes from 0 to +4, so it is oxidised, and it reduces copper from +2 to 0. In the other reactions no oxidation number changes.
+
+? A hydrocarbon has the formula C₄H₈. It could be:
+= an alkene with one double bond or a ring
+- an open-chain alkane
+- an alkyne
+- an alcohol
+- an alkyne with one triple bond and no ring
+! An open-chain alkane with four carbons would have 10 hydrogens. Two fewer indicate a double bond or a ring, as in cyclobutane.
+
+? Butter is solid at room temperature, olive oil is liquid. What difference in their fatty acids explains this?
+= Those in oil have more double bonds, which make the chains bend
+- Those in oil have longer straight chains
+- Those in butter contain no carbon
+- Those in butter have more double bonds
+- Those in oil have shorter chains with many more –OH groups
+! Bent chains do not pack closely, so the attractions between them are weaker and the melting point is lower.
+
+? Vegetable oil is treated with hydrogen and a catalyst and becomes solid. What has changed?
+= Double bonds have become single bonds
+- Single bonds have become double bonds
+- The oil has lost its carbon
+- The oil has frozen without reacting
+- The ester bonds have become ionic
+! The addition of H₂ makes the chains saturated and straighter, so they pack better and melt at a higher temperature.
+
+? Wine left open turns sour. What has happened to the ethanol?
+= It has been oxidised to acetic acid
+- It has been reduced to ethane
+- It has turned back into glucose
+- It has become methane
+- It has polymerised to plastic
+! In the presence of oxygen, some bacteria oxidise ethanol to acetic acid, the acid in vinegar.
+
+? Propan-1-ol and propan-2-ol have the same formula, C₃H₈O. They differ in:
+= the position of the –OH group
+- the number of carbon atoms
+- the number of oxygen atoms
+- the type of functional group
+- the molar mass
+! They are positional isomers: same atoms and same function, but the group is bonded to a different carbon.
+
+? Aspirin that has been stored for years in a humid place smells of vinegar. What has happened to its ester group?
+= It has been hydrolysed
+- It has been hydrogenated
+- It has polymerised
+- It has become an alkane
+- It has been reduced to an amine
+! Water slowly breaks the ester and releases acetic acid, which smells of vinegar. That is why it should be kept dry.
+
+? Which pair of compounds reacts to form an ester that smells of fruit?
+= An alcohol and a carboxylic acid
+- An alkane and an alkene
+- A salt and water
+- Two alkanes
+- An alkene and a carbonate salt
+! The –OH and –COOH groups join, releasing water. An acid catalyst speeds up the reaction.
+
+? The two mirror-image forms of a drug can have different effects on the body. Why?
+= The receptors in the body are themselves chiral
+- They have different molecular formulas
+- One of them contains no carbon
+- They have different molar masses
+- One form is always an acid and the other a base
+! A receptor recognises shape, as a glove fits only one hand. Two enantiomers have the same ordinary physical properties but fit differently.
+
+? Which molecule can have cis and trans forms?
+= CH₃–CH=CH–CH₃
+- CH₃–CH₂–CH₂–CH₃
+- CH₂=CH₂
+- CH₂=CH–CH₃
+- CH₃–C≡C–CH₃
+! You need a double bond and two different groups on each of its carbons. In ethene and propene at least one carbon carries two identical atoms.
+
+? Polyethene bags remain in the environment for a very long time. Why?
+= Few organisms have enzymes that can break their C–C chains
+- They are made of metals
+- They dissolve quickly in rain
+- They react violently with air
+- Their chains are held together by ionic bonds that water cannot reach
+! The chains are long and unreactive, and lack the bonds, such as those in proteins or starch, that decomposers can easily hydrolyse.
+
+? Glucose and fructose both have the formula C₆H₁₂O₆. They are:
+= structural isomers
+- isotopes
+- allotropes
+- the same compound
+- polymers
+! The atoms are connected differently: glucose has an aldehyde group and fructose a ketone group.
+
+? A radioactive isotope used for a scan has a half-life of 6 hours. Why is this convenient?
+= It lasts long enough for the scan, then decays quickly
+- It never decays
+- It remains in the body for years
+- It decays before it can be injected
+- It becomes stable as soon as it enters the blood
+! With too short a half-life there is no time for the scan, with too long a one the patient would be exposed for no reason.
+
+? Carbon-14 is used to date a wooden object. Why does the clock start when the tree dies?
+= The tree stops taking in new carbon
+- Carbon-14 is formed only after death
+- Carbon-12 starts to decay
+- The wood absorbs carbon-14 from the soil
+- The half-life changes at death
+! While alive, the tree exchanges carbon with the air and its fraction of ¹⁴C is stable. After death, the ¹⁴C decays without being replaced.
+
+? A nucleus emits an alpha particle and then two beta-minus particles. Compared with the start, the final nucleus is:
+= an isotope of the same element
+- the same isotope
+- a different element with the same mass number
+- lighter by 2 units
+- without neutrons
+! Alpha decay lowers Z by 2, and each beta-minus decay raises it by 1. Z returns to the initial value, while the mass number is 4 lower.
+
+? A limewater solution turns cloudy when you blow into it through a straw. Which gas causes this?
+= Carbon dioxide
+- Oxygen
+- Nitrogen
+- Hydrogen
+- Argon
+! CO₂ reacts with calcium hydroxide and forms insoluble calcium carbonate. It is the classic test for this gas.
+
+? An unknown gas relights a glowing splint. It is most likely:
+= oxygen
+- carbon dioxide
+- nitrogen
+- helium
+- water vapour
+! Oxygen supports combustion. Carbon dioxide would put the ember out.
+
+? A label says a solution is 0.9% NaCl by mass. How much NaCl is there in 500 g of solution?
+= 4.5 g
+- 0.9 g
+- 9 g
+- 45 g
+- 450 g
+! 0.9 g in every 100 g, so five times as much in 500 g: 4.5 g.
+
+? A student writes H₂ + O₂ → H₂O₂ to “balance” the formation of water. What is the mistake?
+= They changed a formula instead of the coefficients
+- They used too many hydrogen atoms
+- They forgot the catalyst
+- They conserved the mass
+- They wrote a gas where there should be a liquid
+! H₂O₂ is another substance, hydrogen peroxide. To balance you may change only the numbers in front: 2 H₂ + O₂ → 2 H₂O.
+
+? Bleach must never be mixed with acidic cleaning products. What is the danger?
+= Poisonous chlorine gas is released
+- The mixture freezes instantly
+- Harmless oxygen is released
+- The mixture becomes pure water
+- The bottle becomes magnetic
+! In an acidic environment hypochlorite and chloride give Cl₂, which irritates the lungs. Mixing bleach and ammonia is dangerous too.
+
+? A helium balloon deflates more slowly than an identical one filled with hydrogen, though both leak. Why?
+= Hydrogen molecules are lighter and move faster
+- Helium reacts with the rubber
+- Hydrogen molecules are heavier
+- Helium is denser than air
+- Helium atoms join in pairs and block the pores
+! At the same temperature, lighter particles have a higher average speed and pass through tiny pores more often.
+
+? The alkali metals are kept under oil. Why?
+= They react with oxygen and moisture in the air
+- They evaporate at room temperature
+- They are liquids that dissolve in oil
+- Oil makes them radioactive
+- They absorb light and slowly turn into other metals
+! They lose their outer electron very easily. The oil keeps out air and water.
+
+? Aluminium is a reactive metal, yet window frames made of it last for decades. Why?
+= A thin layer of oxide protects the surface
+- Aluminium does not react with oxygen
+- Air contains no oxygen near windows
+- Rust forms and seals the metal
+- Its atoms are too small to come into contact with oxygen
+! The oxide adheres firmly and stops oxygen from reaching the metal below. Rust on iron, by contrast, flakes off.

@@ -11,7 +11,7 @@
 - The cell bursts
 - The cell wall dissolves
 - The vacuole becomes larger
-- The chloroplasts leave the cell
+- The cell wall dissolves and the cell becomes round
 ! Water leaves the cell by osmosis, so the contents shrink while the rigid wall keeps its shape. This is called plasmolysis.
 
 ? A poison blocks the use of oxygen in mitochondria. Which cells are affected least?
@@ -27,7 +27,7 @@
 - Human cells have no ribosomes
 - Bacteria do not make proteins
 - Human ribosomes are inside the nucleus
-- Bacterial ribosomes are made only of protein
+- Human cytosolic ribosomes are too large for any drug to enter
 ! Bacteria have 70S ribosomes and the human cytosol has 80S ones. Several antibiotics exploit this difference and block bacterial protein synthesis only.
 
 ? Why are antibiotics useless against influenza?
@@ -83,7 +83,7 @@
 - Proteins are not made from genes
 - The ribosome corrects every mutation
 - A gene contains only one codon
-- Mutations affect only the RNA
+- The ribosome recognises the wrong base and skips it
 ! The genetic code is redundant: most amino acids have more than one codon. A change to a synonymous codon leaves the protein unchanged.
 
 ? Why is deleting one base usually more harmful than replacing one base?
@@ -91,7 +91,7 @@
 - It removes a whole chromosome
 - It always stops DNA replication
 - It can happen only in egg cells
-- It changes the type of sugar in DNA
+- It always removes the promoter of the gene as well
 ! Bases are read in groups of three. If one is missing, every later codon changes. A substitution affects at most one codon.
 
 ? A cell with 20 chromosomes divides by meiosis. How many chromosomes does each final cell have?
@@ -123,7 +123,7 @@
 - The person has eaten too much protein
 - The kidneys make glucose from urea
 - The bladder has absorbed too much water
-- The person has produced too much insulin
+- The bladder produces glucose when it is almost empty
 ! Glucose is filtered and normally all reabsorbed. When blood glucose is very high, as in untreated diabetes, the carriers are saturated and the excess stays in the urine.
 
 ? Why does carbon monoxide poisoning deprive tissues of oxygen?
@@ -131,7 +131,7 @@
 - It destroys the alveoli within seconds
 - It stops the heart from beating
 - It turns oxygen into carbon dioxide
-- It dissolves red blood cells
+- It makes red blood cells release all their iron
 ! Carbon monoxide has a far greater affinity for haemoglobin than oxygen, so less oxygen is carried even though the person is still breathing.
 
 ? At high altitude the body gradually adapts. Which change helps to carry more oxygen?
@@ -147,7 +147,7 @@
 - It holds much more blood
 - It receives blood from the veins
 - It contains the pacemaker
-- It pumps only blood without oxygen
+- It has to contract more often than the right one in each minute
 ! The two ventricles pump the same volume, but the left one feeds the systemic circulation, where resistance and pressure are much higher than in the lungs.
 
 ? A person’s gall bladder is removed. Which foods may be harder to digest at first?
@@ -163,7 +163,7 @@
 - The brain decides faster than the spinal cord
 - Pain does not travel along nerves
 - The hand has its own small brain
-- Muscles sense heat without any nerves
+- Pain fibres are present only in the brain and not at all in the skin
 ! In the reflex arc the sensory neuron connects with motor neurons in the spinal cord. The information that produces the feeling of pain reaches the brain slightly later.
 
 ? Why is a second infection with the same virus often milder than the first?
@@ -187,7 +187,7 @@
 - The small fish disappear at once
 - The algae stop photosynthesis
 - The water becomes salty
-- The plankton turns into plants
+- The predators’ food turns into plant matter
 ! Without predators the prey survive more. Later the small fish may eat too much plankton, and the effect passes down the chain.
 
 ? On an island, birds with thicker beaks survive a drought better because they crack hard seeds. What will probably be seen in the next generation?
@@ -203,7 +203,7 @@
 - It works faster, because pH does not matter
 - It turns into a carbohydrate
 - It works best, because blood has a pH above 7
-- It digests itself at once into fatty acids
+- It works faster, because a base is always a catalyst
 ! Pepsin is adapted to a very acidic environment. Far from its optimum pH its shape and charges change, and the substrate no longer binds well.
 
 ? With a fixed amount of enzyme, adding more and more substrate speeds up the reaction only up to a point. Why?
@@ -253,3 +253,771 @@
 - Water leaves the body as oxygen
 - Cells start photosynthesis
 ! Enzymes and other proteins work within a narrow range of temperatures. Too much heat breaks the weak bonds that keep them folded.
+
+? Cells that secrete large amounts of protein are examined under a microscope. Which structure is likely to be especially abundant?
+= Rough endoplasmic reticulum
+- Smooth endoplasmic reticulum
+- Lysosomes
+- Centrioles
+- Microvilli
+! Proteins for export are made by ribosomes attached to the rough endoplasmic reticulum. The smooth type is abundant in cells that make lipids or steroids.
+
+? A cell doubles its diameter without changing shape. What happens to its surface-to-volume ratio?
+= It halves
+- It doubles
+- It stays the same
+- It becomes four times larger
+- It becomes eight times smaller
+! Surface grows four times and volume eight times, so the ratio becomes 4/8. This is one reason why cells stay small.
+
+? A poison stops ATP production in root cells. Which process is directly blocked?
+= The uptake of minerals against their gradient
+- The diffusion of oxygen into the cells
+- The osmosis of water
+- The diffusion of carbon dioxide out of the cells
+- The evaporation of water from the leaves
+! Only active transport needs ATP. Diffusion, osmosis and evaporation follow gradients and need no energy from the cell.
+
+? Glucose enters a cell faster as its external concentration rises, but only up to a limit. What explains the limit?
+= The carrier proteins are all busy
+- The membrane runs out of lipids
+- Glucose turns into starch outside the cell
+- Water stops moving
+- The nucleus blocks the entry
+! In facilitated diffusion the number of carriers is fixed. When all are occupied, more glucose outside cannot speed up the entry.
+
+? Celery sticks become crisp again after some time in cold tap water. Why?
+= Water enters the cells and presses on the walls
+- The cells divide rapidly
+- Salts leave the cells and harden
+- The cold turns water in the cells into ice
+- Salts leave the water and harden the outer surface
+! Tap water is more dilute than the cell contents, so water enters by osmosis and restores turgor pressure.
+
+? Salting meat helps to preserve it. What is the main effect on bacteria?
+= They lose water by osmosis
+- They burst because water enters
+- They become viruses
+- They receive more nutrients
+- They start to photosynthesise
+! The very salty environment draws water out of the bacterial cells, which can no longer grow and reproduce.
+
+? Soap removes some viruses, such as coronaviruses, very effectively. Which part of the virus does it break up?
+= The lipid envelope
+- The cell wall
+- The mitochondria
+- The ribosomes
+- The flagellum
+! Many viruses are wrapped in a membrane taken from the host cell. Soap disrupts lipids. Viruses have none of the other structures.
+
+? Radioactive amino acids are given to a pancreatic cell. In which order do they pass through the structures?
+= Rough ER, Golgi apparatus, vesicle, outside
+- Golgi apparatus, rough ER, vesicle, outside
+- Vesicle, nucleus, Golgi apparatus, outside
+- Nucleus, rough ER, lysosome, outside
+- Rough ER, vesicle, nucleus, outside
+! Proteins for export are made at the rough ER, processed in the Golgi apparatus and carried to the membrane in vesicles.
+
+? A drug prevents microtubules from forming. At which point is a dividing cell stopped?
+= Before the chromatids can be pulled apart
+- Before the DNA is copied
+- During glycolysis
+- After cytokinesis
+- While the DNA is being copied in the S phase
+! The spindle is made of microtubules. Without it chromosomes condense but cannot be lined up and separated. Some anticancer drugs work like this.
+
+? Skin cells divide often, while most neurons do not. Which consequence follows?
+= Skin repairs a cut more easily than the brain repairs an injury
+- Neurons have no DNA
+- Skin cells contain more chromosomes
+- Neurons live only a few days
+- Neurons repair themselves faster because they save their energy
+! Tissues with cells that keep dividing can replace what is lost. Most neurons have left the cell cycle, so lost ones are hardly replaced.
+
+? A cell has twice its usual G1 amount of DNA but has not started mitosis. In which phase is it?
+= G2
+- G1
+- G0
+- Metaphase
+- Just after cytokinesis
+! The DNA doubles during the S phase. In G2 the cell already has the double amount and is preparing for mitosis.
+
+? In a cancer, a protein that normally stops the cell cycle no longer works. This protein was most likely the product of:
+= a tumour suppressor gene
+- a gene for haemoglobin
+- a mitochondrial ribosome gene
+- a gene for lactase
+- a viral capsid gene
+! Tumour suppressor genes act as brakes on cell division. When they are lost, cells can divide without control.
+
+? Identical twins have different fingerprints. What does this show?
+= Not every trait depends on genes alone
+- They come from two different eggs
+- Their DNA is completely different
+- Fingerprints are inherited only from the father
+- One of them has a chromosomal condition
+! They started from the same zygote and have practically the same DNA. Small differences in development before birth shape details such as fingerprints.
+
+? A couple already has four sons. What is the probability that the next child will have XY chromosomes?
+= About 1/2
+- About 1/5
+- About 1/16
+- About 1/32
+- Close to zero
+! Each fertilisation is independent of the previous ones. Four sons in a row do not make a fifth more or less likely.
+
+? Two brown-eyed parents have a blue-eyed child. Treating eye colour as one gene with brown dominant, what follows?
+= Both parents carry the blue allele
+- Only one parent carries the blue allele
+- The blue allele is a new mutation in every case
+- The blue allele is dominant
+- Neither parent carries the blue allele
+! In this simplified model the child is bb and must receive one b from each parent. Real eye colour depends on several genes.
+
+? Red-flowered plants crossed with white-flowered ones give only pink offspring. Crossing two pink plants gives:
+= red, pink and white in the ratio 1 : 2 : 1
+- only pink plants
+- red and white in the ratio 3 : 1
+- red and white in the ratio 1 : 1
+- only red plants
+! In incomplete dominance the heterozygote is pink. RW × RW gives 1 RR, 2 RW and 1 WW, and each genotype has its own colour.
+
+? A child has blood group 0 and one parent has group A. Which genotype must that parent have?
+= A0
+- AA
+- AB
+- 00
+- BB
+! The child is 00 and received a 0 allele from each parent. A parent of group A who carries 0 is A0.
+
+? Two parents with an autosomal dominant condition have a child without it. What does this tell us about the parents?
+= Both are heterozygous
+- Both are homozygous dominant
+- One of them is homozygous dominant
+- Neither carries the normal allele
+- Both are homozygous recessive
+! The unaffected child is aa, with one a from each parent. Having the condition, each parent must also carry A, so both are Aa.
+
+? Red-green colour blindness is X-linked and recessive. An XY person with this trait inherited the allele from:
+= the parent who gave the X chromosome
+- the parent who gave the Y chromosome
+- both parents
+- either parent, with equal probability
+- neither parent
+! With XY chromosomes, the single X comes from the parent with XX. The Y chromosome does not carry this gene.
+
+? Two genes lie very close together on the same chromosome. Compared with genes on different chromosomes, they are:
+= usually inherited together
+- always separated by crossing over
+- never inherited
+- always both dominant
+- copied twice as often
+! Crossing over rarely happens between two points that are very close. The alleles therefore tend to stay together.
+
+? Bacteria are given the human gene for insulin and produce human insulin. Why does this work?
+= The genetic code is almost universal
+- Bacteria already have a pancreas
+- Human genes contain no introns at all
+- Insulin is a sugar
+- Bacteria turn into human cells
+! The same codon means the same amino acid in nearly all living things. A version of the gene without introns is used, since bacteria cannot remove them.
+
+? An mRNA codon AAG changes to AAA, and both code for lysine. The protein will:
+= be unchanged
+- be shorter
+- have one amino acid less
+- have a different amino acid
+- not be produced at all
+! It is a silent mutation: two codons for the same amino acid. The sequence of the protein stays the same.
+
+? A gene has 3000 bases, but its mature mRNA has only 1200. What is the most likely explanation?
+= Introns have been removed
+- Ribosomes have eaten the mRNA
+- RNA bases are larger
+- Transcription goes backwards
+- The gene has mutated in every cell
+! In eukaryotes the first transcript contains introns and exons. Splicing cuts out the introns before the mRNA leaves the nucleus.
+
+? A fragment of RNA contains 20% uracil. How much adenine does it contain?
+= It cannot be known
+- 20%
+- 30%
+- 40%
+- It must be 30%, as in DNA
+! The rule A = T applies to double-stranded DNA. RNA is usually single-stranded, so adenine and uracil need not be equal.
+
+? Human DNA from a crime scene is far too little to analyse. Which technique comes first?
+= PCR, to make many copies
+- Gel electrophoresis, to colour it
+- Centrifugation, to enlarge it
+- Cloning of a whole person
+- Electron microscopy, to read it
+! PCR multiplies selected stretches of DNA. After that there is enough material to separate and compare the fragments.
+
+? In gel electrophoresis one DNA fragment has travelled farther than another. It is:
+= shorter
+- longer
+- richer in proteins
+- positively charged
+- made of RNA
+! DNA is negatively charged and moves towards the positive electrode. Small fragments pass through the gel more easily.
+
+? On an island without predators, some insects lose the ability to fly over many generations. Which explanation fits natural selection?
+= Wingless mutants wasted less energy and left more offspring
+- Insects stopped using wings, so their children had none
+- The insects decided to walk
+- The island made the wings fall off
+- Every insect lost its wings in one generation
+! Mutations arise by chance. Where flight gives no advantage, individuals that save energy may reproduce more, and their alleles spread.
+
+? Sharks and dolphins have a similar body shape, but one is a fish and the other a mammal. This similarity is due to:
+= similar pressures in the same environment
+- a recent common ancestor with that shape
+- crossbreeding between the two
+- the same diet from birth
+- pure coincidence in one generation
+! It is convergent evolution: a streamlined body reduces resistance in water, whatever the origin of the animal.
+
+? A species of moth has light and dark forms. Soot darkens the tree trunks. What happens over the following years?
+= Dark moths become more common, because birds see them less
+- Light moths turn dark because of the soot
+- Birds stop eating moths
+- Light moths become more common, because they stand out
+- The proportions cannot change without new mutations
+! The soot does not change individual moths. It changes which ones are eaten, and so which alleles are passed on.
+
+? A disease almost wipes out a population of seals, and the few survivors multiply again. Compared with before, the population now has:
+= less genetic variety
+- more genetic variety
+- more chromosomes per cell
+- no mutations
+- exactly the same alleles in the same proportions
+! This is a bottleneck. Numbers can recover quickly, but the alleles lost with the dead seals do not come back.
+
+? Two populations of frogs live on either side of a new mountain range. After a very long time they meet again but cannot produce fertile offspring. They have become:
+= two species
+- two populations of one species
+- two communities
+- one hybrid species
+- two ecosystems
+! Isolation let differences build up. When two groups can no longer produce fertile offspring together, they are considered separate species.
+
+? Why does the sickle cell allele remain common in regions with malaria?
+= Carriers are better protected against malaria
+- Malaria parasites create the allele
+- Everyone with two copies is immune to all diseases
+- The allele is dominant and therefore spreads
+- Mosquitoes transmit the allele
+! People with one copy have an advantage where malaria is widespread, so natural selection keeps the allele. Being dominant does not make an allele spread.
+
+? A bacterium survives an antibiotic thanks to a gene on a plasmid. Why can resistance spread even to other species?
+= Plasmids can pass from one bacterium to another
+- Antibiotics carry genes
+- All bacteria share one cytoplasm
+- Plasmids travel through human blood cells
+- Antibiotics make every bacterium copy the same gene
+! In conjugation bacteria in contact exchange plasmids, sometimes between different species. Resistance does not need to arise again each time.
+
+? Why should a course of antibiotics be taken as prescribed and not shared or saved for another illness?
+= Misuse favours resistant bacteria
+- Antibiotics become vitamins after a week
+- Antibiotics work only the first time in life
+- Leftover tablets contain live bacteria
+- Viruses feed on antibiotics
+! Wrong doses or needless use kill the most sensitive bacteria and leave room for resistant ones to multiply.
+
+? Two people have the same symptoms, but only one has a bacterial infection. Why is a test useful before prescribing antibiotics?
+= Antibiotics would help only the bacterial infection
+- Antibiotics act faster on viruses
+- The test itself cures the infection
+- Bacteria and viruses are the same thing
+- Antibiotics would turn the viral infection into a bacterial one
+! Fever and sore throat can have different causes. Without knowing which, there is a risk of a useless treatment with side effects.
+
+? In yeast without oxygen, bread dough rises. Which product makes it swell?
+= Carbon dioxide
+- Oxygen
+- Lactic acid
+- Nitrogen
+- Glucose
+! In alcoholic fermentation yeast turns sugar into ethanol and CO₂. The gas forms bubbles trapped in the dough.
+
+? With the same glucose, a yeast cell gets much more ATP with oxygen than without. Why?
+= With oxygen, glucose is oxidised completely to CO₂ and water
+- Without oxygen glucose cannot enter the cell
+- Oxygen is itself a form of ATP
+- Fermentation takes place in the nucleus
+- With oxygen, glucose is turned directly into ATP by the ribosomes
+! Fermentation leaves much of the energy in ethanol. Respiration continues in the mitochondria and extracts far more.
+
+? In a sprint the legs start to tire although breathing is fast. What is happening in the muscles?
+= Oxygen arrives too slowly, so part of the ATP comes from fermentation
+- Muscles have stopped using glucose
+- Muscles are making starch
+- Mitochondria are turning into ribosomes
+- Muscles have used up all their glycogen in the first two seconds
+! In intense effort demand exceeds the oxygen supply. Glycolysis continues with the production of lactate and yields less energy.
+
+? A plant is kept in the light and releases oxygen. Water with heavy oxygen (¹⁸O) is used. Where is the ¹⁸O found?
+= In the oxygen gas released
+- In the glucose only
+- In the carbon dioxide absorbed
+- In the chlorophyll
+- Nowhere, because it disappears
+! The oxygen released in photosynthesis comes from splitting water. The oxygen in glucose comes from CO₂.
+
+? Under green light alone, a plant grows poorly. Why?
+= Chlorophyll reflects most of the green light
+- Green light has no energy
+- Green light contains no photons
+- Plants absorb only infrared light
+- Green light breaks down the water in the stomata
+! Leaves look green because they reflect green light. They absorb red and blue light best.
+
+? On a bright day, raising the CO₂ in a greenhouse increases plant growth. This means that before the change:
+= CO₂ was the limiting factor
+- light was the limiting factor
+- plants were not photosynthesising
+- plants had too much CO₂
+- temperature was too low for enzymes
+! If adding one factor speeds up the process, that factor was holding it back. If light had been limiting, more CO₂ would have changed little.
+
+? At a certain light level, a plant neither absorbs nor releases CO₂ overall. This is because:
+= photosynthesis and respiration are proceeding at the same rate
+- both processes have stopped
+- the plant is dead
+- only respiration is taking place
+- the leaf has used up all the CO₂ present in the air around it
+! It is called the compensation point: the CO₂ produced by respiration is exactly the amount used by photosynthesis.
+
+? A ring of bark, including the phloem, is removed from a tree trunk. After some time the roots die. Why?
+= They no longer receive sugars from the leaves
+- They no longer receive water from the leaves
+- They receive too much light
+- They no longer receive minerals from the air
+- Water runs out of the wound until none is left
+! The phloem lies just under the bark and carries sugars downwards. The xylem, further inside, still carries water up.
+
+? A white flower stands in water with blue dye and its petals turn blue. What does this show?
+= Water moves from the stem to the petals through vessels
+- Petals produce blue dye in water
+- Sugars move from petals to stem
+- Flowers absorb dye from the air
+- Blue light turns the water in the petals blue over time
+! The dye travels with the water in the xylem, pulled by evaporation from petals and leaves.
+
+? On a windy day, plants lose water faster. Why?
+= Wind removes the humid air around the leaves
+- Wind makes the roots absorb less oxygen
+- Wind closes all the stomata at once
+- Wind lowers the temperature to zero
+- Wind pushes water back down through the xylem
+! Water vapour diffuses out faster when the air outside is dry. In still air a humid layer forms around the leaf and slows the loss.
+
+? Seeds germinate in the dark without any photosynthesis. Where does their energy come from?
+= From the reserves stored in the seed
+- From the minerals in the soil
+- From the heat of the soil
+- From the oxygen in the air
+- From the first leaves, still folded up
+! Starch, oils and proteins stored in the seed feed the embryo until the first leaves can use light.
+
+? A person eats only plant foods and takes no supplements. Which nutrient are they most likely to lack over time?
+= Vitamin B₁₂
+- Vitamin C
+- Fibre
+- Potassium
+- Folic acid
+! Vitamin B₁₂ is made by microorganisms and found mainly in foods of animal origin. A supplement or enriched foods solve the problem.
+
+? A person cannot digest milk sugar and has bloating after drinking milk. What is producing the gas?
+= Gut bacteria fermenting undigested lactose
+- The stomach turning lactose into acid
+- The liver breathing out CO₂
+- Lactase released in excess
+- The pancreas releasing gas with its enzymes
+! Without enough lactase, lactose reaches the large intestine, where bacteria ferment it and release gas.
+
+? The small intestine is lined with folds, villi and microvilli. What is the advantage?
+= More surface for absorption
+- Less blood needed
+- A more acidic environment
+- Faster movement of air
+- Stronger bones around it
+! Absorption is proportional to surface area. Folds and projections multiply it many times without making the organ longer.
+
+? The stomach digests proteins but usually not its own wall. Why?
+= A layer of mucus protects it
+- Its cells contain no proteins
+- Its acid is neutral
+- Pepsin acts only on plants
+- It has no blood supply
+! Mucus and bicarbonate keep acid and pepsin away from the cells. If this barrier fails, an ulcer can form.
+
+? A blood sample is taken from the hepatic portal vein just after a meal rich in bread. Compared with other veins, it contains:
+= more glucose
+- more oxygen
+- more urea
+- fewer red blood cells
+- more undigested starch
+! Starch is digested to glucose, absorbed by the intestine and carried by this vein to the liver, which stores part of it.
+
+? Which vessel carries blood that is poor in oxygen even though it is called an artery?
+= The pulmonary artery
+- The aorta
+- The carotid artery
+- The coronary artery
+- The renal artery
+! Arteries carry blood away from the heart, whatever its oxygen content. The pulmonary artery takes blood to the lungs to be oxygenated.
+
+? A clot blocks a branch of a coronary artery. Which tissue is damaged first?
+= Heart muscle
+- Lung tissue
+- Liver tissue
+- Brain tissue
+- Skin
+! Coronary arteries feed the heart itself. Without oxygen, the cells in that area die: this is a heart attack.
+
+? Standing still for a long time can cause swollen feet. What normally helps blood return upwards in the legs?
+= Contraction of the leg muscles and valves in the veins
+- Contraction of the capillaries
+- The pumping of the lymph nodes
+- The weight of the blood
+- The suction of the kidneys on the blood in the legs
+! Walking squeezes the veins, and the valves stop blood from flowing back. When you stand still this pump is not working.
+
+? During exercise, more blood goes to the muscles and less to the intestine. How does this happen?
+= Small arteries widen in the muscles and narrow in the intestine
+- The heart chooses which beats go to each organ
+- Red blood cells swim towards the muscles
+- Veins in the muscles turn into arteries
+- The veins of the intestine send their blood directly to the muscles
+! The smooth muscle in the walls of arterioles changes their diameter, and this redirects the flow according to need.
+
+? You hold your breath. Which change creates the strongest urge to breathe?
+= The rise of carbon dioxide in the blood
+- The fall of nitrogen in the lungs
+- The rise of glucose in the blood
+- The fall in body temperature
+- The fall of water vapour in the airways
+! CO₂ makes the blood more acidic, and sensors in the brain detect this very quickly.
+
+? In a person with damaged alveoli, as in emphysema, less oxygen reaches the blood. The main reason is that:
+= the surface for gas exchange is smaller
+- the heart has fewer chambers
+- the air contains less oxygen
+- haemoglobin has no iron
+- the air passages contain too many cilia
+! When the walls between alveoli break down, many small sacs become a few large ones, with far less surface.
+
+? Breathing in through the nose is better than through the mouth in cold, dry air. Why?
+= The nose warms, moistens and filters the air
+- The nose adds oxygen to the air
+- The mouth leads to the stomach only
+- The nose removes carbon dioxide
+- The nose separates oxygen from the nitrogen in the air
+! The nasal mucous membrane has many vessels and produces mucus, which traps dust. The air reaches the lungs warmer and more humid.
+
+? A person receives red blood cells of the wrong ABO group. Why is this dangerous?
+= Their antibodies attack the donated cells
+- The donated cells change their DNA
+- Their blood group changes for ever
+- The donated cells use up all the glucose
+- Their platelets turn into white cells
+! Plasma contains antibodies against the A or B antigens that the person lacks. They make the donated cells clump and burst.
+
+? In dialysis, a patient’s blood flows past a thin membrane with a special fluid on the other side. Why does urea leave the blood?
+= It diffuses towards the fluid, where there is none
+- It is pumped by the red blood cells
+- It is attracted by the metal of the machine
+- It turns into glucose
+- It is broken down by the membrane into nitrogen and water
+! The fluid contains no urea, so it diffuses down its gradient. Useful substances are present in the fluid at the right concentration, so they are not lost.
+
+? Drinking a litre of water quickly leads to abundant, pale urine. Which signal is responsible?
+= Less ADH is released
+- More ADH is released
+- More insulin is released
+- Less bile is released
+- More adrenaline is released
+! Diluted blood reduces the release of ADH. The collecting ducts reabsorb less water, and the excess is eliminated.
+
+? Protein is found in the urine of a patient. Which part of the kidney is most likely damaged?
+= The filter of the glomerulus
+- The ureter
+- The bladder
+- The urethra
+- The muscle layer of the bladder
+! Plasma proteins are normally too large to pass the filter. If they appear in the urine, the barrier may be leaking.
+
+? Drinking sea water makes dehydration worse. Why?
+= The kidneys need more water to remove the salt than was drunk
+- Salt stops the heart immediately
+- Sea water contains no water molecules
+- Salt turns water into oxygen
+- The salt stays in the stomach and blocks all other absorption
+! Human urine cannot be as salty as sea water. Getting rid of the excess salt uses up water from the body.
+
+? After a meal rich in sugar, blood glucose rises and then returns to normal. This is an example of:
+= negative feedback
+- positive feedback
+- natural selection
+- active immunity
+- fermentation
+! The rise triggers insulin, which lowers glucose, and the signal then switches off. The response opposes the change.
+
+? During childbirth, contractions cause the release of oxytocin, which strengthens the contractions. This is an example of:
+= positive feedback
+- negative feedback
+- osmosis
+- reflex inhibition
+- passive immunity
+! The response reinforces the stimulus instead of opposing it. The loop ends with the birth.
+
+? In type 1 diabetes insulin is injected, not taken as a tablet. Why?
+= It is a protein and would be digested
+- It is a gas
+- It would dissolve the teeth
+- It cannot enter the blood from under the skin
+- It works only in the muscles of the arm
+! In the stomach and intestine, enzymes would split insulin into amino acids before it could act.
+
+? A thyroid that produces too little hormone often leads to:
+= tiredness and feeling cold
+- weight loss and restlessness
+- a very fast heartbeat
+- too much body heat
+- constant sweating
+! Thyroid hormones raise the metabolic rate. When they are scarce, the body produces less energy and heat.
+
+? In multiple sclerosis the myelin of some nerve fibres is damaged. What is the direct effect?
+= Signals travel more slowly or are blocked
+- Muscles lose their DNA
+- Neurons produce more ATP
+- Signals travel faster than normal
+- The muscles begin to produce their own impulses
+! Myelin insulates axons and lets the impulse jump from one node to the next. Without it, conduction is slow and unreliable.
+
+? A local anaesthetic blocks sodium channels in neurons. Why is no pain felt?
+= The action potential cannot travel along the fibre
+- The neurons are destroyed
+- The brain falls asleep
+- The skin has no more blood
+- The skin receptors have been removed from the area
+! The impulse begins when sodium enters the axon. If the channels are closed, the signal from the skin never sets off for the brain.
+
+? Coming in from bright sunlight, you see almost nothing in a dim room, then gradually better. What is changing?
+= The pupils widen and the rods become more sensitive
+- The lens changes colour
+- The cones multiply
+- The retina moves forward
+- The rods turn into cones to capture more colours
+! Pupils adjust in seconds, while the light-sensitive pigment of the rods takes minutes to build up again.
+
+? An injury to the left side of the brain weakens the right arm. Why?
+= The motor pathways cross to the other side
+- The right arm has no nerves of its own
+- The left brain controls only the legs
+- Blood flows from left to right
+- The heart is on the left
+! Most fibres that control voluntary movement cross in the lower brain stem, so each hemisphere mainly controls the opposite side.
+
+? The biceps contracts and bends the elbow. How does the arm straighten again?
+= The triceps contracts
+- The biceps pushes the bone
+- The tendon becomes longer on its own
+- The bone contracts
+- The biceps contracts harder
+! Muscles can only pull. That is why they work in pairs with opposite effects.
+
+? Astronauts on long missions lose bone mass. What is the main cause?
+= Their bones carry almost no load
+- There is no calcium in their food
+- Bones dissolve in a vacuum
+- They sleep too much
+- Their blood contains no oxygen
+! Bone is continually renewed and adapts to mechanical stress. With little load, breakdown exceeds formation.
+
+? A vaccine contains a weakened or partial form of a microbe. Why does it not need to cause the disease to protect us?
+= It carries antigens that the immune system can recognise
+- It contains ready-made red blood cells
+- It kills all the microbes in the environment
+- It changes the blood group
+- It produces a fever that destroys any microbe that enters
+! B and T cells respond to the antigens and leave memory cells. The protection comes from recognition, not from the illness.
+
+? A newborn is protected for some months against diseases that the person who carried them has had. Why?
+= Antibodies crossed the placenta
+- Memory cells of the parent became the baby’s neurons
+- Newborns cannot be infected
+- The baby was ill before birth
+- Red blood cells carry vaccines
+! This is passive immunity: ready-made antibodies protect for a time and then disappear, because the baby did not make them.
+
+? When most people are vaccinated against measles, those who cannot be vaccinated are safer too. Why?
+= The virus finds few people through whom to spread
+- The vaccine passes through the air
+- The virus becomes a bacterium
+- Vaccinated people lose their antibodies
+- Vaccinated people pass their antibodies through the air
+! This is herd immunity. When most contacts are immune, chains of infection break off early.
+
+? HIV attacks helper T lymphocytes. Why do untreated people become ill with many different infections?
+= These cells coordinate the other immune defences
+- These cells carry oxygen
+- These cells form the skin
+- HIV produces all the other microbes
+- These cells produce the red blood cells and platelets
+! Without the signals of helper T cells, both antibodies and cytotoxic cells respond poorly. Effective treatment prevents this and also prevents transmission.
+
+? Which observation shows that a disease is infectious rather than inherited?
+= People in contact with a sick person fall ill, even if not related
+- It appears only in people with a certain allele
+- It is present in identical twins raised apart
+- It follows a 3 : 1 ratio in the offspring
+- People with the disease have the same mutation in all their cells
+! An infection passes through contact, air, food or animals. The other observations point to genes or chromosomes.
+
+? Taking the contraceptive pill prevents ovulation. How?
+= Its hormones suppress the signals from the pituitary gland
+- It destroys the ovaries
+- It closes the fallopian tubes
+- It kills sperm in the uterus
+- It makes the eggs too large to pass through the fallopian tubes
+! With steady levels of oestrogen and progesterone, the pituitary does not release the LH peak that triggers ovulation.
+
+? A pregnancy test detects the hormone hCG. Why is it negative a day or two after fertilisation?
+= hCG is produced only after implantation begins
+- hCG is present only in men
+- Fertilisation destroys hCG
+- The test measures only insulin
+- hCG is destroyed by urine in the first months
+! The embryo reaches the uterus and implants about a week after fertilisation. Only then does the tissue that forms the placenta release hCG.
+
+? Non-identical twins develop from:
+= two eggs fertilised by two sperm
+- one egg fertilised by one sperm that then splits
+- one egg fertilised by two sperm
+- two eggs fertilised by the same sperm
+- one egg without fertilisation
+! They are as genetically similar as any two siblings. Identical twins come from a single zygote that splits.
+
+? Which cell contains the most mitochondria for its size?
+= A heart muscle cell
+- A mature red blood cell
+- A dead skin cell
+- A bacterium
+- A platelet
+! The heart contracts without rest and needs a constant supply of ATP. Mature red blood cells and bacteria have no mitochondria at all.
+
+? Fertiliser washes into a lake. Algae multiply, die and decompose. Why do fish then die?
+= Decomposers use up the oxygen
+- Algae eat the fish
+- The water becomes too clear
+- Fertiliser turns water into acid at once
+- Fish cannot see the algae
+! The bacteria that break down the dead algae consume dissolved oxygen by respiration. This is called eutrophication.
+
+? A pesticide is present in tiny amounts in water, but in high amounts in fish-eating birds. Why?
+= It accumulates at each step of the food chain
+- Birds produce it in the liver
+- It evaporates from water into feathers
+- Birds drink much more water than fish
+- Birds absorb it directly from the water through their feathers
+! A substance that is not broken down stays in tissues. Each consumer eats many contaminated prey, and the concentration rises.
+
+? Why are there usually far fewer lions than antelopes in a savannah?
+= Little of the energy at each level passes to the next
+- Lions reproduce only once
+- Antelopes eat lions’ food
+- Lions live underground
+- Lions digest meat less well than antelopes digest grass
+! Most of the energy in food is lost as heat or used for life processes, so each level can support a smaller mass of animals.
+
+? Wolves return to a park after many years, and young trees along the rivers begin to grow again. What is the most likely link?
+= Wolves keep down the deer that eat the shoots
+- Wolves plant seeds on purpose
+- Wolves eat the leaves of old trees
+- Trees need the scent of wolves
+- Wolves dig up the soil and make it more fertile
+! Fewer deer, or deer that move more, means less grazing. A predator can affect plants through its prey.
+
+? Planting clover, a legume, improves a poor soil. Why?
+= Bacteria in its roots fix nitrogen from the air
+- Clover needs no nitrogen
+- Clover turns rock into water
+- Its flowers release fertiliser into the air
+- It kills all the bacteria in the soil
+! The bacteria turn N₂ into compounds that plants can use. When the clover decomposes, the nitrogen remains in the soil.
+
+? A lichen consists of a fungus and an alga living together. The alga supplies sugars and the fungus supplies water and shelter. Their relationship is:
+= mutualism
+- parasitism
+- predation
+- competition
+- commensalism
+! Both partners gain. In commensalism only one would benefit, in parasitism one would be harmed.
+
+? A field is counted twice. The first time 40 beetles are marked and released, the second time 50 are caught, of which 10 are marked. About how many beetles are there?
+= 200
+- 90
+- 100
+- 400
+- 2000
+! In the second sample 10 out of 50, one fifth, are marked. So the 40 marked beetles are about one fifth of the total: 40 × 5 = 200.
+
+? Which change would most quickly reduce the CO₂ taken from the atmosphere?
+= Cutting down a large forest
+- Planting new trees
+- Protecting marine algae
+- Reducing the use of petrol
+- Keeping peat bogs wet
+! Forests absorb CO₂ by photosynthesis. Cutting them down stops this and often releases the carbon stored in the wood.
+
+? A new drug is tested. Neither the patients nor the doctors know who receives it. Why?
+= To prevent expectations from influencing the results
+- To make the drug act faster
+- To save on the number of patients
+- To avoid needing a control group
+- To make sure that every patient receives the real drug
+! Expectations can change what patients feel and how doctors judge. In a double-blind trial the comparison is fairer.
+
+? In a study, people who drink more coffee also have more heart disease, but many of them smoke. What can be concluded?
+= Smoking may explain the link
+- Coffee certainly causes heart disease
+- Heart disease makes people drink coffee
+- Coffee protects the heart
+- Smoking has no effect on the heart
+! Two things that occur together are not necessarily cause and effect. Smoking is a third factor that must be taken into account.
+
+? A student measures how temperature affects an enzyme. Which factor must be kept the same in all the tubes?
+= The pH
+- The temperature
+- The amount of product formed
+- The rate of the reaction
+- The colour of the result
+! Only the factor being studied, temperature, should change. The product formed and the rate are what is being measured.
+
+? A tablet turns the urine of a patient red. The patient’s blood tests are normal. What is the best first step?
+= Check whether the tablet contains a dye
+- Remove a kidney
+- Assume that it is bleeding
+- Give a blood transfusion
+- Repeat the blood tests until one is abnormal
+! Some drugs and foods, such as beetroot, colour urine. The simplest explanation should be checked before drawing serious conclusions.
+
+? A cell has no nucleus, a circular DNA molecule, ribosomes and a cell wall. It is most likely:
+= a bacterium
+- a virus
+- a yeast
+- a human red blood cell
+- a plant cell
+! Viruses have no ribosomes, yeast and plant cells have a nucleus, and a red blood cell has neither DNA nor a wall.
+
+? Boiling an egg makes the white solid, and cooling does not make it liquid again. What has happened?
+= Its proteins have denatured and clumped together
+- Its water has turned into protein
+- Its proteins have been split into amino acids
+- Its DNA has become solid
+- Its fats have evaporated
+! Heat unfolds the proteins, which tangle with one another. The peptide bonds remain intact, but the original shape does not return.
