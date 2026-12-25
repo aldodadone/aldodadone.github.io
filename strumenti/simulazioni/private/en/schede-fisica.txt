@@ -1,0 +1,167 @@
+# Which unit | unit and quantity
+the newton | measures force and equals 1 kg·m/s²
+the joule | measures energy and equals 1 N·m
+the watt | measures power and equals 1 J/s
+the pascal | measures pressure and equals 1 N/m²
+the hertz | measures frequency and equals 1/s
+the volt | measures potential difference and equals 1 J/C
+the coulomb | measures electric charge and equals 1 A·s
+the ohm | measures electrical resistance and equals 1 V/A
+the farad | measures capacitance and equals 1 C/V
+the tesla | measures magnetic field and equals 1 N/(A·m)
+the dioptre | measures the power of a lens and equals 1/m
+the becquerel | measures radioactive activity in decays per second
+
+# Which quantity of mechanics | quantity and definition
+displacement | is the change in position, with a magnitude and a direction
+speed | is the distance travelled per unit time, without a direction
+velocity | is the rate of change of position, with a direction
+acceleration | is the rate of change of velocity
+momentum | is the product of mass and velocity
+impulse | is the product of a force and the time for which it acts
+work | is the product of a force and the displacement along its direction
+power | is the energy transferred per unit time
+torque | is the product of a force and its perpendicular distance from the pivot
+kinetic energy | is half the mass times the square of the speed
+
+# Which law or principle of mechanics | law and content
+Newton’s first law | says that a body keeps a constant velocity if the resultant force on it is zero
+Newton’s second law | says that acceleration equals resultant force divided by mass
+Newton’s third law | says that two bodies exert equal and opposite forces on each other
+Hooke’s law | says that the force of a spring is proportional to its extension
+the law of universal gravitation | says that two masses attract with a force inversely proportional to the square of their distance
+the conservation of momentum | says that the total mass times velocity of an isolated system does not change
+the conservation of mechanical energy | says that kinetic plus potential energy is constant when only conservative forces do work
+
+# Which type of motion | type of motion and characteristic
+uniform straight-line motion | has zero acceleration
+uniformly accelerated straight-line motion | has a velocity that changes by equal amounts in equal times along a line
+uniform circular motion | has constant speed and an acceleration directed towards the centre
+projectile motion | combines constant horizontal velocity with constant downward acceleration
+simple harmonic motion | has an acceleration proportional to the displacement and directed towards the equilibrium position
+
+# Which force | force and description
+weight | is the gravitational pull on a body and equals mg near the Earth’s surface
+the normal force | is exerted by a surface at right angles to the surface itself
+static friction | prevents a body at rest on a surface from starting to slide
+kinetic friction | acts between surfaces that are already sliding over each other
+tension | is the pull transmitted along a stretched rope
+buoyancy | is the upward push of a fluid, equal to the weight of the fluid displaced
+air resistance | is a drag that increases with the speed of a body moving through the atmosphere
+
+# Which principle about fluids | principle and content
+Archimedes’ principle | says that a body in a fluid receives an upward force equal to the weight of the displaced fluid
+Pascal’s principle | says that pressure applied to an enclosed fluid is transmitted equally in all directions
+Stevin’s law | says that pressure in a liquid at rest increases with depth, by density times g times depth
+the continuity equation | says that an incompressible fluid flows faster where the pipe is narrower
+Bernoulli’s equation | says that in an ideal horizontal flow pressure is lower where speed is higher
+
+# Which term about heat | term and meaning
+conduction | is heat transfer through a material without bulk movement of matter
+convection | is heat transfer by the movement of a fluid
+radiation | is heat transfer by electromagnetic waves, possible even in a vacuum
+specific heat capacity | is the energy needed to raise the temperature of 1 kg of a substance by 1 K
+latent heat | is the energy per kilogram needed for a change of state at constant temperature
+heat capacity | is the energy needed to raise the temperature of a whole object by 1 K
+thermal expansion | is the increase in size of a body when it is heated
+
+# Which thermodynamic process or law | term and meaning
+an isothermal process | takes place at constant temperature
+an isobaric process | takes place at constant pressure
+an isochoric process | takes place at constant volume
+an adiabatic process | takes place without heat exchange
+the first law of thermodynamics | says that the change in internal energy equals heat absorbed minus work done by the system
+the second law of thermodynamics | says that heat does not flow spontaneously from a colder to a hotter body
+absolute zero | is the temperature of 0 K, about −273 °C
+
+# Which quantity or term of electricity | term and meaning
+electric current | is the charge flowing through a section per unit time
+potential difference | is the work done per unit charge between two points
+resistance | is the ratio of voltage to current for a conductor
+resistivity | is the property of a material that, with length and cross-section, sets the resistance of a wire
+capacitance | is the charge stored per unit voltage
+an electric field | is the force per unit positive charge at a point
+a conductor | is a material in which charges can move freely
+an insulator | is a material in which charges can hardly move
+
+# Which device | device and function
+the ammeter | measures current and is connected in series
+the voltmeter | measures potential difference and is connected in parallel
+the resistor | limits the current in a circuit and turns electrical energy into heat
+the capacitor | stores charge on two separated plates
+the fuse | melts and opens the circuit when the current is too high
+the transformer | changes the voltage of alternating current
+the generator | converts mechanical energy into electrical energy
+the electric motor | converts electrical energy into mechanical energy
+the diode | lets current pass in one direction only
+the battery | converts chemical energy into electrical energy
+
+# Which law of electromagnetism | law and content
+Coulomb’s law | says that the force between two charges is inversely proportional to the square of their distance
+Ohm’s law | says that the current in a metal at constant temperature is proportional to the voltage
+Kirchhoff’s current law | says that the total current entering a junction equals the total current leaving it
+Kirchhoff’s voltage law | says that the voltages around a closed loop add up to zero
+Faraday’s law | says that a changing magnetic flux induces an electromotive force
+Lenz’s law | says that an induced current opposes the change that produces it
+
+# Which quantity of waves | quantity and meaning
+the wavelength | is the distance between two consecutive crests
+the frequency | is the number of complete oscillations per second
+the period | is the time taken by one complete oscillation
+the amplitude | is the maximum displacement from the equilibrium position
+the wave speed | is the product of wavelength and frequency
+
+# Which wave phenomenon | phenomenon and description
+reflection | is the bouncing back of a wave at a surface
+refraction | is the change in direction of a wave passing between media in which its speed differs
+diffraction | is the spreading of a wave around an obstacle or through a narrow gap
+interference | is the combination of two waves that reinforce or cancel each other
+the Doppler effect | is the change in observed frequency when source and observer move relative to each other
+resonance | is the large oscillation that occurs when a system is driven at its natural frequency
+dispersion | is the separation of white light into colours because the refractive index depends on wavelength
+total internal reflection | is the trapping of light inside a denser medium when it hits the boundary at a large angle
+
+# Which type of electromagnetic wave | wave and typical use
+gamma radiation | has the shortest wavelengths and is used to treat tumours
+X-ray radiation | passes through soft tissue but is absorbed by bone, so it is used in radiography
+ultraviolet radiation | lies just beyond violet and can cause sunburn
+infrared radiation | lies just beyond red and is detected by thermal cameras
+microwave radiation | has wavelengths of about a centimetre to a decimetre and heats food in an oven
+radio radiation | has the longest wavelengths and is used for broadcasting
+
+# Which optical element or defect | element or defect and description
+a converging lens | brings parallel rays together at a focus
+a diverging lens | spreads parallel rays so that they seem to come from a focus
+a plane mirror | gives a virtual, upright image of the same size as the object
+a prism | splits white light into a spectrum
+short-sightedness (myopia) | makes distant objects blurred and is corrected with diverging lenses
+long-sightedness (hypermetropia) | makes near objects blurred and is corrected with converging lenses
+
+# Which characteristic of sound | characteristic and what it depends on
+pitch | depends on the frequency of the sound
+loudness | depends mainly on the amplitude of the sound
+timbre | depends on the mixture of overtones and distinguishes two instruments playing the same note
+ultrasound | has a frequency above 20 kHz and is used for medical imaging
+infrasound | has a frequency below 20 Hz
+
+# Which nuclear process or term | term and meaning
+alpha decay | lowers the atomic number by 2 and the mass number by 4
+beta-minus decay | raises the atomic number by 1 and leaves the mass number unchanged
+gamma emission | leaves both the atomic number and the mass number unchanged
+nuclear fission | splits a heavy nucleus into lighter ones
+nuclear fusion | joins light nuclei into a heavier one, as in the Sun
+the half-life | is the time in which half of the radioactive nuclei decay
+
+# Which form of energy | form of energy and example
+gravitational potential energy | is stored by water held behind a high dam
+elastic potential energy | is stored in a compressed spring
+chemical energy | is stored in food and fuels
+thermal energy | is linked to the random motion of particles
+nuclear energy | is released when uranium nuclei split
+
+# Which simple machine | machine and principle
+the lever | uses a rigid bar turning about a fulcrum
+the fixed pulley | changes only the direction of the force needed to lift a load
+the single movable pulley | halves the force needed to lift a load, ideally
+the inclined plane | reduces the force needed to raise a load by lengthening the path
+the hydraulic press | multiplies a force by using two pistons of different area

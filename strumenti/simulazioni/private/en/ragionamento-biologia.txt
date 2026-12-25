@@ -1,0 +1,255 @@
+? Red blood cells are placed in pure water. What happens, and why?
+= They swell and burst, because water enters by osmosis
+- They shrink, because water leaves by osmosis
+- They stay the same, because the membrane blocks water
+- They swell but cannot burst, because they have a cell wall
+- They shrink, because salts enter the cells
+! The inside of the cell has more solute than pure water, so water flows in. Animal cells have no wall to resist the pressure, so they burst.
+
+? A plant cell is placed in a very concentrated sugar solution. What is seen under the microscope?
+= The membrane pulls away from the cell wall
+- The cell bursts
+- The cell wall dissolves
+- The vacuole becomes larger
+- The chloroplasts leave the cell
+! Water leaves the cell by osmosis, so the contents shrink while the rigid wall keeps its shape. This is called plasmolysis.
+
+? A poison blocks the use of oxygen in mitochondria. Which cells are affected least?
+= Mature red blood cells
+- Heart muscle cells
+- Neurons
+- Kidney tubule cells
+- Liver cells
+! Mature red blood cells have no mitochondria and get their ATP from glycolysis alone, so they do not depend on oxygen for energy.
+
+? A drug stops ribosomes from working in bacteria but not in human cytosol. Why is this possible?
+= Bacterial and human cytosolic ribosomes have different structures
+- Human cells have no ribosomes
+- Bacteria do not make proteins
+- Human ribosomes are inside the nucleus
+- Bacterial ribosomes are made only of protein
+! Bacteria have 70S ribosomes and the human cytosol has 80S ones. Several antibiotics exploit this difference and block bacterial protein synthesis only.
+
+? Why are antibiotics useless against influenza?
+= Viruses lack the structures that antibiotics attack
+- Influenza viruses are too large
+- Viruses have already become resistant to all antibiotics
+- Antibiotics act only inside the stomach
+- Influenza is caused by a fungus
+! Antibiotics act on bacterial structures such as cell walls or 70S ribosomes. Viruses have none of these and use the machinery of our own cells.
+
+? Two parents without cystic fibrosis have a child with the condition, which is recessive. What is the probability that their next child also has it?
+= 1/4
+- 0
+- 1/2
+- 3/4
+- 1
+! Both parents must be carriers (Aa × Aa). Every pregnancy has the same 1/4 probability: what happened with the first child does not change it.
+
+? A person with blood group AB and a person with blood group 0 have a child. Which blood groups are possible for the child?
+= A or B
+- AB or 0
+- Only AB
+- Only 0
+- A, B, AB or 0
+! The AB parent passes on either the A or the B allele, the other parent always passes on 0. The child is therefore A0 or B0, that is group A or group B.
+
+? In pea plants, purple flowers (P) are dominant over white (p). Which cross shows whether a purple-flowered plant is PP or Pp?
+= Crossing it with a white-flowered plant
+- Crossing it with a PP plant
+- Growing it in the dark
+- Counting its chromosomes
+- Measuring how tall it is
+! This is a test cross. With pp, a PP plant gives only purple offspring, while a Pp plant gives about half white ones. Crossing with PP gives only purple in both cases.
+
+? A DNA molecule is 30% adenine. What percentage is cytosine?
+= 20%
+- 30%
+- 40%
+- 60%
+- 70%
+! Adenine pairs with thymine, so they make up 60% together. The remaining 40% is shared equally by guanine and cytosine: 20% each.
+
+? The template strand of DNA reads 3′–TAC GGA–5′. Which mRNA is made from it?
+= 5′–AUG CCU–3′
+- 5′–ATG CCT–3′
+- 5′–UAC GGA–3′
+- 5′–AUG GGA–3′
+- 5′–TAC GGA–3′
+! The bases pair up A–U, T–A, C–G and G–C. RNA contains uracil instead of thymine, so any option with T is wrong.
+
+? A mutation changes one base of a gene, but the protein is identical. How can this be?
+= Several codons can code for the same amino acid
+- Proteins are not made from genes
+- The ribosome corrects every mutation
+- A gene contains only one codon
+- Mutations affect only the RNA
+! The genetic code is redundant: most amino acids have more than one codon. A change to a synonymous codon leaves the protein unchanged.
+
+? Why is deleting one base usually more harmful than replacing one base?
+= It shifts the reading of all the codons that follow
+- It removes a whole chromosome
+- It always stops DNA replication
+- It can happen only in egg cells
+- It changes the type of sugar in DNA
+! Bases are read in groups of three. If one is missing, every later codon changes. A substitution affects at most one codon.
+
+? A cell with 20 chromosomes divides by meiosis. How many chromosomes does each final cell have?
+= 10
+- 5
+- 20
+- 40
+- 80
+! Meiosis halves the number of chromosomes: the DNA is copied once, but the cell divides twice, giving four cells with 10 chromosomes each.
+
+? A muscle cell and a neuron of the same person look very different. What is the main reason?
+= They express different genes
+- They contain different genes
+- They have different numbers of chromosomes
+- One comes from the egg, the other from the sperm
+- One of them has no DNA
+! Almost all body cells carry the same DNA. What changes is which genes are switched on, and therefore which proteins are made.
+
+? After a long run a person sweats a lot and does not drink. What happens to ADH and urine?
+= ADH rises and there is little, concentrated urine
+- ADH falls and there is little, concentrated urine
+- ADH rises and there is plenty of dilute urine
+- ADH falls and there is plenty of dilute urine
+- Neither changes
+! The blood becomes more concentrated, so more ADH is released. The kidneys reabsorb more water and the urine is scarce and dark.
+
+? The urine of a person contains a lot of glucose. What is the most likely explanation?
+= Blood glucose is higher than the kidneys can reabsorb
+- The person has eaten too much protein
+- The kidneys make glucose from urea
+- The bladder has absorbed too much water
+- The person has produced too much insulin
+! Glucose is filtered and normally all reabsorbed. When blood glucose is very high, as in untreated diabetes, the carriers are saturated and the excess stays in the urine.
+
+? Why does carbon monoxide poisoning deprive tissues of oxygen?
+= It binds tightly to haemoglobin in place of oxygen
+- It destroys the alveoli within seconds
+- It stops the heart from beating
+- It turns oxygen into carbon dioxide
+- It dissolves red blood cells
+! Carbon monoxide has a far greater affinity for haemoglobin than oxygen, so less oxygen is carried even though the person is still breathing.
+
+? At high altitude the body gradually adapts. Which change helps to carry more oxygen?
+= Producing more red blood cells
+- Producing fewer platelets
+- Breathing more slowly
+- Lowering the heart rate
+- Making haemoglobin without iron
+! Low oxygen stimulates the kidneys to release erythropoietin, which increases the production of red blood cells in the bone marrow.
+
+? The wall of the left ventricle is thicker than that of the right one. Why?
+= It pumps blood through the whole body, against a higher pressure
+- It holds much more blood
+- It receives blood from the veins
+- It contains the pacemaker
+- It pumps only blood without oxygen
+! The two ventricles pump the same volume, but the left one feeds the systemic circulation, where resistance and pressure are much higher than in the lungs.
+
+? A person’s gall bladder is removed. Which foods may be harder to digest at first?
+= Fatty foods
+- Starchy foods
+- Foods rich in sugar
+- Foods rich in vitamin C
+- Salty foods
+! The liver still makes bile, but there is no store of concentrated bile to release after a meal, so large amounts of fat are emulsified less well.
+
+? Touching something hot, you pull your hand away before feeling pain. Why?
+= The reflex passes through the spinal cord before the signal reaches the brain
+- The brain decides faster than the spinal cord
+- Pain does not travel along nerves
+- The hand has its own small brain
+- Muscles sense heat without any nerves
+! In the reflex arc the sensory neuron connects with motor neurons in the spinal cord. The information that produces the feeling of pain reaches the brain slightly later.
+
+? Why is a second infection with the same virus often milder than the first?
+= Memory cells respond faster and more strongly
+- The virus always becomes weaker with time
+- The body no longer has cells to infect
+- Red blood cells learn to destroy the virus
+- The skin becomes thicker
+! After the first infection, memory B and T cells remain. When the same antigen returns, they multiply quickly and antibodies appear sooner.
+
+? In a food chain, grass contains 10 000 kJ of energy. If about 10% passes to each next level, how much reaches the animals that eat the herbivores?
+= 100 kJ
+- 10 kJ
+- 1000 kJ
+- 5000 kJ
+- 9000 kJ
+! Herbivores receive about 1000 kJ, and the animals that eat them about 100 kJ. The rest is lost mainly as heat or is not eaten or digested.
+
+? In a pond all the predatory fish are removed. What is the most likely first effect?
+= The small fish they used to eat increase
+- The small fish disappear at once
+- The algae stop photosynthesis
+- The water becomes salty
+- The plankton turns into plants
+! Without predators the prey survive more. Later the small fish may eat too much plankton, and the effect passes down the chain.
+
+? On an island, birds with thicker beaks survive a drought better because they crack hard seeds. What will probably be seen in the next generation?
+= A thicker beak on average
+- The same beak in all birds
+- A thinner beak on average
+- Birds that grow a thicker beak by using it
+- No birds with thin beaks at all
+! If beak size is inherited, survivors pass it on and the average shifts. Individuals do not change their beak through use, and variation does not vanish in one generation.
+
+? An enzyme from the stomach is placed in a solution at pH 8. What do you expect?
+= It works poorly, because its optimum pH is about 2
+- It works faster, because pH does not matter
+- It turns into a carbohydrate
+- It works best, because blood has a pH above 7
+- It digests itself at once into fatty acids
+! Pepsin is adapted to a very acidic environment. Far from its optimum pH its shape and charges change, and the substrate no longer binds well.
+
+? With a fixed amount of enzyme, adding more and more substrate speeds up the reaction only up to a point. Why?
+= All the active sites are occupied
+- The enzyme is used up in the reaction
+- The substrate becomes an enzyme
+- The temperature drops to zero
+- The product stops existing
+! At saturation every enzyme molecule is already busy. To go faster you would need more enzyme. The enzyme is not consumed.
+
+? In an experiment, one group of plants gets fertiliser and the other does not. Light and water are the same. What is the group without fertiliser for?
+= It is a control, for comparison
+- It is an independent variable
+- It proves that fertiliser is harmful
+- It is a mistake in the experiment
+- It makes the sample less varied
+! Without a control you could not tell whether growth depends on the fertiliser or would have happened anyway.
+
+? A leaf kept in the light with no carbon dioxide stops producing starch. What does this show?
+= Carbon dioxide is needed to make sugars
+- Light is not needed for photosynthesis
+- Starch is made from oxygen
+- Leaves do not respire
+- Chlorophyll contains no magnesium
+! The carbon atoms in starch come from CO₂. The experiment removes only that factor, so the effect can be attributed to it.
+
+? A person with an X-linked recessive condition (XY) and a person without the allele (XX) have children. Which statement is correct?
+= All XX children will be carriers
+- All XY children will have the condition
+- Half of the XX children will have the condition
+- No child will receive the allele
+- Half of the XY children will be carriers
+! The XY parent passes the X with the allele to every XX child, who also gets a normal X. XY children receive the Y from that parent, so they do not inherit the allele.
+
+? Why can a person who has had their pancreas removed not control blood glucose without treatment?
+= The pancreas is the source of insulin
+- The pancreas stores all the body’s glucose
+- The pancreas filters glucose from the blood
+- The pancreas produces bile
+- The pancreas absorbs sugars from food
+! The islets of the pancreas secrete insulin and glucagon. Without insulin, many cells cannot take up glucose properly and it accumulates in the blood.
+
+? Why does fever above a certain level become dangerous?
+= Many proteins start to lose their shape
+- Blood turns into a solid
+- DNA doubles in quantity
+- Water leaves the body as oxygen
+- Cells start photosynthesis
+! Enzymes and other proteins work within a narrow range of temperatures. Too much heat breaks the weak bonds that keep them folded.

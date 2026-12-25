@@ -1,0 +1,239 @@
+? A hammer and a feather are dropped together on the Moon, where there is no air. Which lands first?
+= They land together
+- The hammer
+- The feather
+- Neither falls, because there is no gravity
+- It depends on the mass of the Moon
+! Without air, all bodies fall with the same acceleration. On the Moon it is about one sixth of the Earth’s, but it is equal for both.
+
+? A bus brakes suddenly and the passengers lurch forward. Why?
+= Their bodies tend to keep the velocity they had
+- A force pushes them from behind
+- Gravity increases during braking
+- The seat pulls them forward
+- Their mass becomes smaller
+! This is inertia, described by Newton’s first law. The bus slows down, while the passengers keep moving until something slows them too.
+
+? A horse pulls a cart and the cart pulls the horse with an equal and opposite force. Why can the cart still move?
+= The two forces act on different bodies
+- The horse’s force is actually greater
+- The two forces cancel only at rest
+- The third law does not apply to animals
+- The cart has no mass
+! To know whether the cart moves, look only at the forces on the cart. The force it exerts acts on the horse and cannot cancel anything on the cart.
+
+? A lift moves upwards at constant speed. Compared with your weight, the force of the floor on you is:
+= equal
+- greater
+- smaller
+- zero
+- twice as great
+! Constant velocity means zero resultant force. The floor pushes harder than your weight only while the lift is accelerating upwards.
+
+? Two cars have the same mass, but one travels at twice the speed. Its braking distance, with the same braking force, is:
+= four times as long
+- twice as long
+- the same
+- half as long
+- eight times as long
+! Kinetic energy depends on the square of the speed: doubling it gives four times the energy, and the same force needs four times the distance to absorb it.
+
+? A satellite moves around the Earth in a circle at constant speed. Which statement is correct?
+= It accelerates towards the Earth
+- It has no acceleration
+- No force acts on it
+- It accelerates away from the Earth
+- Its velocity never changes
+! The speed is constant, but the direction changes all the time. Gravity provides the acceleration towards the centre.
+
+? You climb the same stairs first walking and then running. What changes?
+= The power
+- The work done against gravity
+- The gravitational potential energy gained
+- Your weight
+- The height reached
+! The work against gravity depends only on weight and height. Doing it in less time requires more power.
+
+? A ball is dropped and bounces to half its original height. What happened to the “missing” energy?
+= It turned mainly into heat and sound
+- It was destroyed
+- It stayed in the ball as potential energy
+- It turned into mass
+- It passed to gravity
+! Total energy is conserved. In the bounce, part of the mechanical energy warms the ball and the floor and part becomes sound.
+
+? Why does a sharp knife cut better than a blunt one with the same force?
+= The same force on a smaller area gives a higher pressure
+- The sharp knife is heavier
+- The blunt knife has no friction
+- The force becomes greater on its own
+- The pressure becomes lower
+! Pressure is force divided by area. The thinner the edge, the smaller the area and the greater the pressure.
+
+? A boat of steel floats, but a steel ball sinks. Why?
+= The boat displaces much more water for its weight
+- The steel of the boat is less dense
+- The ball weighs more than any boat
+- Water pushes only on flat objects
+- The boat has no weight in water
+! The hollow shape makes the average density of the boat, air included, lower than that of water. The ball displaces too little water to be supported.
+
+? A piece of ice floats in a full glass of water. When it melts, the water level:
+= stays the same
+- rises and overflows
+- falls sharply
+- first falls and then overflows
+- depends on the shape of the glass
+! Floating ice displaces water equal to its own weight. When it melts it becomes exactly that amount of water.
+
+? Three containers of different shapes hold water up to the same height. The pressure at the bottom is:
+= the same in all three
+- greater in the widest one
+- greater in the narrowest one
+- greater in the one with most water
+- zero in all three
+! The pressure due to a liquid depends on its density, on g and on depth, not on the shape or on the total amount.
+
+? A metal spoon and a wooden spoon are in the same room. The metal one feels colder. Why?
+= Metal conducts heat away from the hand faster
+- Metal is at a lower temperature
+- Wood produces heat
+- Metal contains cold
+- Wood has no temperature
+! Both are at room temperature. Metal is a good conductor and takes heat from the hand quickly, and the skin senses this loss.
+
+? 100 g of water at 80 °C are mixed with 100 g of water at 20 °C. With no heat loss, the final temperature is:
+= 50 °C
+- 30 °C
+- 60 °C
+- 80 °C
+- 100 °C
+! The masses are equal and the substance is the same, so the final temperature is halfway between the two.
+
+? Ice at 0 °C is heated slowly. While it melts, its temperature:
+= stays at 0 °C
+- rises steadily
+- falls below 0 °C
+- jumps to 100 °C
+- rises and then falls
+! The energy supplied goes into breaking the bonds of the crystal, not into raising the temperature, until all the ice has melted.
+
+? A cyclist’s tyre has a higher pressure after a long ride in the sun. Assuming constant volume, the reason is that:
+= the air inside is warmer
+- there is more air inside
+- the air has become heavier
+- atmospheric pressure has dropped to zero
+- the rubber turns into gas
+! At constant volume pressure is proportional to absolute temperature: warmer air has faster molecules.
+
+? Two identical bulbs in series are connected to a battery. One is removed, leaving a gap. The other:
+= goes out
+- shines more brightly
+- shines the same
+- shines at half brightness
+- blinks
+! In series there is only one path for the current. If it is interrupted at any point, no current flows anywhere.
+
+? Two identical bulbs in parallel are connected to an ideal battery. One is removed. The other:
+= shines the same
+- goes out
+- shines twice as brightly
+- shines at half brightness
+- burns out at once
+! In parallel each bulb has its own path and the full voltage of the battery. Removing one does not change the voltage across the other.
+
+? A copper wire is replaced by another of the same length but twice the cross-section. Its resistance:
+= halves
+- doubles
+- stays the same
+- becomes four times smaller
+- becomes four times greater
+! Resistance is proportional to length and inversely proportional to cross-section: a thicker wire offers charges more room.
+
+? A plastic ruler rubbed with wool attracts small pieces of paper. Why?
+= It has gained electric charge
+- It has become a magnet
+- It has lost its mass
+- Its gravity has increased
+- It has become a metal
+! Rubbing transfers electrons between the two materials. The charged ruler shifts the charges in the paper and attracts it.
+
+? The distance between two charges is tripled. The force between them becomes:
+= nine times smaller
+- three times smaller
+- six times smaller
+- three times greater
+- nine times greater
+! In Coulomb’s law the force is inversely proportional to the square of the distance: 3² = 9.
+
+? A magnet is held still inside a coil connected to an ammeter. The current is:
+= zero, because the flux does not change
+- constant, because the magnet is inside
+- maximum, because the field is strongest
+- alternating
+- infinite, because there is no battery
+! A current is induced only while the magnetic flux changes, for example when the magnet is moving in or out.
+
+? You see lightning and hear the thunder 6 s later. Taking the speed of sound as 340 m/s, how far away was it, roughly?
+= 2 km
+- 340 m
+- 600 m
+- 6 km
+- 20 km
+! 340 × 6 = 2040 m, about 2 km. Light arrives almost instantly, so the delay is due to the sound alone.
+
+? Sound cannot travel from the Sun to the Earth, but light can. Why?
+= Sound needs a medium, light does not
+- Sound is too slow to arrive
+- The Sun is silent
+- Light is a mechanical wave
+- The atmosphere blocks all sound
+! Sound is a vibration of matter and does not travel through a vacuum. Light is an electromagnetic wave and does.
+
+? A straw in a glass of water looks bent. Which phenomenon explains this?
+= Refraction
+- Reflection
+- Diffraction
+- Interference
+- Resonance
+! Light changes speed and direction as it passes from water to air, so the submerged part appears in a different place.
+
+? An ambulance moves away from you. Compared with when it is stationary, its siren sounds:
+= lower in pitch
+- higher in pitch
+- the same in pitch
+- louder and higher
+- completely silent
+! This is the Doppler effect: as the source moves away, the crests arrive further apart, so the frequency you hear is lower.
+
+? Light passes from air into glass. Which quantity does NOT change?
+= The frequency
+- The speed
+- The wavelength
+- The speed and the wavelength together
+- The direction, whatever the angle
+! The frequency is set by the source. In glass, light slows down and its wavelength gets shorter in proportion.
+
+? A red object lit only by green light looks:
+= almost black
+- red
+- green
+- yellow
+- white
+! A red object reflects red light and absorbs the rest. If the only light available is green, almost nothing is reflected.
+
+? A sample of a radioactive isotope has a half-life of 5 days. After 10 days, the fraction left is:
+= one quarter
+- none
+- one half
+- one eighth
+- one tenth
+! After 5 days half is left, and after another 5 days half of that half. It never drops to zero at once.
+
+? A stone is thrown horizontally from a cliff and another is dropped from the same height at the same instant. Ignoring air:
+= they reach the ground together
+- the thrown one arrives first
+- the dropped one arrives first
+- the thrown one never comes down
+- the heavier one arrives first
+! Horizontal motion does not affect vertical motion: both start with zero vertical velocity and have the same acceleration.

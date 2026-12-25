@@ -7,7 +7,8 @@ una riga vuota: `?` domanda, `=` risposta giusta, `-` sbagliate, `!` spiegazione
 Dopo `~` c'è la stessa domanda in inglese; se mancano le opzioni valgono quelle
 italiane, con il punto al posto della virgola. Un blocco che comincia con `~` è
 solo in inglese. In `letture.txt` ogni brano comincia con `## lingua tipo | titolo`.
-Le domande di logica con le figure sono in `figure.py`.
+Le domande di logica con le figure sono in `figure.py`. La maggior parte di quelle
+di scienze in inglese nasce in `inglese.py`.
 
 A biologia, chimica e fisica si aggiungono quelle della prova finale e del
 «Simulatore Medicina» che stanno al livello delle superiori (`TENUTE`).
@@ -18,6 +19,7 @@ import re
 from pathlib import Path
 
 import figure
+import inglese
 from motore import codice
 from seconda_prova import DATI
 
@@ -68,7 +70,7 @@ def numero(t):
     if not m:
         return None
     n = float(m[2].replace(' ', '').replace(',', '.')) / float(m[3] or 1)
-    return (-n if m[1] == '−' else n), m[4]
+    return (-n if m[1] == '−' else n), m[4].strip()
 
 
 def leggi(righe):
@@ -139,6 +141,15 @@ def con_figure():
     return fuori
 
 
+def altre_inglesi(materia):
+    """Le domande solo inglesi di `inglese.py`; quelle nate dalla stessa scheda hanno la stessa chiave."""
+    testo = (inglese.QUI / f'ragionamento-{materia}.txt').read_text(encoding='utf-8')
+    scritte = [leggi(b.split('\n')) for b in testo.strip().split('\n\n')]
+    tutte = [(d['domanda'], d, {}) for d in scritte] + [(k, d, {'serie': True}) for k, d in inglese.domande(materia)]
+    return [{**prepara(d, f'e-{materia[:3]}-{codice(k)[:6]}', posto), **segno}
+            for (k, d, segno), posto in zip(tutte, posti(f'en-{materia}', len(tutte)))]
+
+
 def riprese(materia):
     """Domande a scelta già scritte a mano per la prova finale."""
     for coda in ('', '-2', '-3', '-4', '-ragionamento'):
@@ -181,6 +192,7 @@ if __name__ == '__main__':
         gruppi = nuove(materia)
         if materia in ('biologia', 'chimica', 'fisica'):
             gruppi['it'] += [*riprese(materia), *simulatore(materia)]
+            gruppi['en'] += altre_inglesi(materia)
         if materia == 'logica':
             for lingua, disegnate in con_figure().items():
                 gruppi[lingua] += disegnate

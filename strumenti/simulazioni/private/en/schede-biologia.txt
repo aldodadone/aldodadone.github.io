@@ -1,0 +1,352 @@
+# Which cell structure | cell structure and function
+the mitochondrion | releases energy from pyruvate and produces most of the ATP in aerobic respiration
+the ribosome | joins amino acids into polypeptides following the mRNA sequence
+the chloroplast | uses light energy to make sugars from carbon dioxide and water
+the Golgi apparatus | modifies, sorts and packages proteins into vesicles
+the lysosome | contains enzymes that digest worn-out organelles and engulfed material
+the smooth endoplasmic reticulum | makes lipids and helps to detoxify drugs
+the rough endoplasmic reticulum | carries ribosomes and makes proteins destined for export or membranes
+the nucleolus | makes ribosomal RNA and assembles the subunits of ribosomes
+the peroxisome | breaks down hydrogen peroxide with the enzyme catalase
+the centrosome | organises the microtubules that form the spindle in animal cells
+the central vacuole | stores water and solutes and keeps a plant cell firm
+the cell wall | gives a plant cell its shape and stops it from bursting in pure water
+
+# Which part of the cytoskeleton or cell surface | component and description
+the microtubule | is a hollow tube of tubulin along which vesicles are carried
+the actin filament | is the thinnest filament and slides over myosin in muscle
+the intermediate filament | is a rope-like filament, such as keratin, that resists stretching
+the cilium | is a short, hair-like projection that moves mucus along the airways
+the flagellum | is a long tail that propels a human sperm cell
+the microvillus | is a finger-like fold of the membrane that increases the surface for absorption
+the tight junction | seals neighbouring cells together so that fluid cannot leak between them
+the gap junction | is a channel that lets small molecules pass directly between animal cells
+
+# Which transport process | transport process and description
+simple diffusion | moves small non-polar molecules straight through the lipid bilayer, down their gradient
+facilitated diffusion | moves substances down their gradient through a membrane protein, without ATP
+osmosis | is the net movement of water across a selectively permeable membrane
+primary active transport | moves substances against their gradient using energy directly from ATP
+phagocytosis | brings large particles, such as bacteria, into the cell inside a vesicle
+pinocytosis | brings droplets of extracellular fluid into the cell inside small vesicles
+exocytosis | releases material when a vesicle fuses with the plasma membrane
+
+# Which biological molecule | molecule and role
+glycogen | stores glucose in animal liver and muscle
+starch | stores glucose in plant seeds and tubers
+cellulose | is a glucose polymer that strengthens plant cell walls and that humans cannot digest
+chitin | is a polysaccharide found in insect exoskeletons and fungal cell walls
+a triglyceride | consists of glycerol joined to three fatty acids and is a long-term energy store
+a phospholipid | has a polar head and two non-polar tails and forms the bilayer of membranes
+cholesterol | is a steroid that adjusts the fluidity of animal cell membranes
+haemoglobin | is an iron-containing protein that carries oxygen in red blood cells
+collagen | is a fibrous protein that gives tensile strength to tendons and skin
+messenger RNA | carries a copy of a gene’s coding sequence from the DNA to the ribosome
+transfer RNA | brings a specific amino acid to the ribosome and has an anticodon
+ATP | is the molecule that directly supplies energy to most cellular work
+
+# Which level of protein structure or change | term and meaning
+primary structure | is the order of amino acids in a polypeptide chain
+secondary structure | includes α-helices and β-sheets held by hydrogen bonds along the backbone
+tertiary structure | is the overall three-dimensional shape of a single polypeptide
+quaternary structure | is the arrangement of two or more polypeptides in one protein
+denaturation | is the loss of a protein’s shape, for example because of heat, without breaking its peptide bonds
+
+# Which term about enzymes | term and meaning
+the active site | is the region of an enzyme where the substrate binds
+the substrate | is the molecule on which an enzyme acts
+a cofactor | is a non-protein helper, such as a metal ion, that some enzymes need
+a competitive inhibitor | resembles the substrate and occupies the active site
+a non-competitive inhibitor | binds away from the active site and changes the enzyme’s shape
+activation energy | is the energy barrier that an enzyme lowers
+the optimum pH | is the acidity at which an enzyme works fastest
+
+# Which stage of energy metabolism | stage and description
+glycolysis | splits glucose into two pyruvate molecules in the cytosol
+the Krebs cycle | completes the oxidation of acetyl groups to CO₂ in the mitochondrial matrix
+the electron transport chain | passes electrons to oxygen and pumps protons across the inner mitochondrial membrane
+lactic fermentation | turns pyruvate into lactate and regenerates NAD⁺ without oxygen
+alcoholic fermentation | turns pyruvate into ethanol and CO₂ in yeast
+the light-dependent stage of photosynthesis | splits water and produces ATP and NADPH in the thylakoid membranes
+the Calvin cycle | uses ATP and NADPH to fix CO₂ into sugar in the stroma
+
+# Which term about the cell cycle | stage and event
+G1 phase | is the period of growth between the end of division and the start of DNA replication
+S phase | is the period in which the DNA is replicated
+G2 phase | is the period of growth and checking between DNA replication and mitosis
+prophase | is the stage in which chromosomes condense and the spindle starts to form
+metaphase | is the stage in which chromosomes line up at the equator of the cell
+anaphase | is the stage in which sister chromatids separate and move to opposite poles
+telophase | is the stage in which nuclear envelopes form again around two sets of chromosomes
+cytokinesis | is the division of the cytoplasm into two daughter cells
+
+# Which term about chromosomes and meiosis | term and meaning
+crossing over | is the exchange of DNA between homologous chromosomes in prophase I
+independent assortment | is the random orientation of homologous pairs at metaphase I
+non-disjunction | is the failure of chromosomes to separate correctly, which can lead to trisomy
+a gamete | is a haploid cell that fuses with another at fertilisation
+a zygote | is the diploid cell formed when an egg and a sperm fuse
+the centromere | is the region that holds two sister chromatids together
+the telomere | is the repeated sequence that protects the end of a linear chromosome
+a homologous pair | consists of one maternal and one paternal chromosome carrying the same genes
+
+# Which term of genetics | term and meaning
+an allele | is one of the alternative versions of a gene
+the genotype | is the set of alleles carried by an individual
+the phenotype | is the observable characteristics of an individual
+a homozygous individual | carries two identical alleles of a gene
+a heterozygous individual | carries two different alleles of a gene
+codominance | is the full expression of both alleles, as in blood group AB
+incomplete dominance | is the appearance of an intermediate trait in the heterozygote, such as pink flowers
+epistasis | is the masking of the effect of one gene by another gene
+a polygenic trait | is a characteristic controlled by many genes, such as human height
+pleiotropy | is the influence of a single gene on several traits
+
+# Which molecular process or enzyme | term and role
+transcription | makes an RNA copy of a DNA template
+translation | builds a polypeptide from the codons of an mRNA
+DNA replication | copies both strands of the double helix before cell division
+RNA splicing | removes introns and joins exons in eukaryotic pre-mRNA
+DNA polymerase | adds nucleotides to the 3′ end of a growing DNA strand
+helicase | unwinds the DNA double helix by breaking hydrogen bonds between bases
+DNA ligase | joins DNA fragments by sealing breaks in the sugar–phosphate backbone
+reverse transcriptase | makes DNA from an RNA template, as in HIV
+a restriction enzyme | cuts DNA at a specific short sequence
+
+# Which type of mutation or genetic change | type and description
+a silent mutation | changes a codon without changing the amino acid
+a missense mutation | replaces one amino acid with another
+a nonsense mutation | turns a codon into a stop codon and shortens the protein
+a frameshift mutation | shifts the reading of all later codons after a base is inserted or deleted
+a translocation | moves a piece of a chromosome to a non-homologous chromosome
+an inversion | reverses the orientation of a segment within a chromosome
+polyploidy | gives an organism more than two complete sets of chromosomes
+
+# Which laboratory technique | technique and purpose
+the polymerase chain reaction (PCR) | makes millions of copies of a DNA sequence
+gel electrophoresis | separates DNA fragments by size in an electric field
+DNA sequencing | determines the order of nucleotides in a DNA molecule
+gene editing with CRISPR–Cas9 | uses a guide RNA to cut DNA at a chosen point
+a karyotype | shows all the chromosomes of a cell arranged in pairs
+electron microscopy | reveals the internal structure of organelles with a beam of electrons
+centrifugation | separates cell components by spinning them at high speed
+
+# Which inherited or chromosomal condition | condition and cause
+cystic fibrosis | is an autosomal recessive condition that makes mucus thick and sticky
+haemophilia A | is an X-linked recessive condition in which blood clots poorly
+Huntington’s disease | is an autosomal dominant condition that damages nerve cells, usually in adulthood
+Down syndrome | is caused by three copies of chromosome 21
+sickle cell disease | is a recessive condition due to a single amino acid change in haemoglobin
+Turner syndrome | occurs in people with a single X chromosome and no second sex chromosome
+
+# Which term of evolution | term and meaning
+natural selection | is the greater survival and reproduction of individuals with advantageous inherited traits
+genetic drift | is a random change in allele frequencies, strongest in small populations
+gene flow | is the movement of alleles between populations through migration
+speciation | is the formation of new species from an existing one
+convergent evolution | is the appearance of similar features in unrelated groups living in similar conditions
+artificial selection | is the breeding of plants or animals chosen by humans for their traits
+a vestigial structure | is a reduced organ that has lost most of its original function
+the founder effect | is the reduced genetic variety of a population started by a few individuals
+
+# Which of these | group and characteristic
+bacteria | are single-celled organisms without a nucleus, with peptidoglycan in their walls
+archaea | are prokaryotes without peptidoglycan, many of which live in extreme environments
+fungi | are eukaryotes that absorb food from outside and have walls made of chitin
+plants | are multicellular photosynthetic eukaryotes with cellulose cell walls
+animals | are multicellular heterotrophs whose cells have no wall
+viruses | are non-cellular particles that can reproduce only inside a host cell
+prions | are misfolded proteins that can cause disease without any nucleic acid
+
+# Which animals | group and characteristic
+mammals | have hair and feed their young with milk
+birds | have feathers and lay eggs with a hard shell
+reptiles | have dry, scaly skin and lay eggs with a leathery shell or give birth to live young, without producing milk
+amphibians | have moist skin without scales and usually go through an aquatic larval stage
+bony fish | have gills covered by an operculum and usually a swim bladder
+insects | have six legs and a body divided into head, thorax and abdomen
+arachnids | have eight legs and no antennae
+molluscs | have a soft body with a muscular foot and often a shell
+
+# Which term of ecology | term and meaning
+a population | is all the individuals of one species living in the same area
+a community | is all the populations of different species living in the same area
+an ecosystem | is a community together with its non-living environment
+an ecological niche | is the role of a species, including its resources and interactions
+a producer | makes its own organic matter, usually by photosynthesis
+a primary consumer | feeds directly on producers
+a decomposer | breaks down dead matter and returns minerals to the soil
+the carrying capacity | is the largest population that an environment can support over time
+
+# Which relationship between species | relationship and description
+mutualism | benefits both species
+parasitism | benefits one species and harms its living host
+commensalism | benefits one species and leaves the other essentially unaffected
+predation | involves one animal killing and eating another
+competition | harms both species because they need the same limited resource
+
+# Which part of the heart or circulation | part and function
+the left ventricle | pumps oxygenated blood into the aorta
+the right ventricle | pumps deoxygenated blood towards the lungs
+the right atrium | receives deoxygenated blood from the venae cavae
+the left atrium | receives oxygenated blood from the pulmonary veins
+the mitral valve | stops blood flowing back from the left ventricle into the left atrium
+the tricuspid valve | stops blood flowing back from the right ventricle into the right atrium
+the sinoatrial node | starts each heartbeat as the natural pacemaker
+a coronary artery | supplies oxygenated blood to the heart muscle
+a capillary | exchanges gases and nutrients with tissues through a wall one cell thick
+the hepatic portal vein | carries nutrient-rich blood from the intestine to the liver
+
+# Which component of blood | component and role
+the red blood cell | transports oxygen and has no nucleus when mature
+the platelet | helps to form a plug and start clotting at a wound
+the neutrophil | is the most common white cell and engulfs bacteria early in an infection
+the B lymphocyte | can develop into a plasma cell that secretes antibodies
+the cytotoxic T lymphocyte | kills cells infected by viruses
+the helper T lymphocyte | activates other immune cells by releasing cytokines
+fibrinogen | is the plasma protein converted into an insoluble mesh during clotting
+albumin | is the most abundant plasma protein and helps to keep water in the blood
+
+# Which part of the respiratory system | part and function
+the alveolus | is the tiny air sac where gases are exchanged with the blood
+the trachea | is the tube kept open by C-shaped rings of cartilage
+the diaphragm | is the main muscle of quiet breathing in
+the larynx | contains the vocal folds
+the epiglottis | covers the airway during swallowing
+the pleura | is the double membrane that surrounds each lung
+the bronchiole | is a narrow airway without cartilage that leads towards the alveoli
+
+# Which organ of the digestive system | organ and function
+the stomach | secretes hydrochloric acid and starts protein digestion
+the liver | produces bile and stores glycogen
+the gall bladder | stores and concentrates bile
+the pancreas | releases lipase, amylase and trypsinogen into the duodenum
+the large intestine | absorbs water and houses most of the gut bacteria
+the oesophagus | pushes food from the pharynx to the stomach by peristalsis
+the ileum | is the final part of the small intestine and absorbs vitamin B₁₂
+
+# Which digestive enzyme or secretion | secretion and action
+salivary amylase | begins the digestion of starch in the mouth
+pepsin | digests proteins in the acidic environment of the stomach
+pancreatic lipase | splits triglycerides in the small intestine
+trypsin | digests proteins in the slightly alkaline environment of the small intestine
+lactase | splits milk sugar into glucose and galactose
+bile | emulsifies fats but contains no digestive enzymes
+
+# Which part of the urinary system | part and function
+the glomerulus | filters blood under pressure
+the proximal tubule | reabsorbs most of the filtered glucose and amino acids
+the loop of Henle | creates the salt gradient in the medulla that allows urine to be concentrated
+the collecting duct | adjusts the final volume of urine under the control of ADH
+the ureter | carries urine from the kidney to the bladder
+the urethra | carries urine from the bladder out of the body
+
+# Which hormone | hormone and effect
+insulin | lowers blood glucose by helping cells to take it up
+glucagon | is released by the pancreas when blood glucose is low
+adrenaline | prepares the body for fight or flight and speeds up the heart
+thyroxine | increases the basal metabolic rate and contains iodine
+antidiuretic hormone | makes the kidneys reabsorb more water
+aldosterone | makes the kidneys retain sodium and excrete potassium
+parathyroid hormone | raises blood calcium, partly by releasing it from bone
+growth hormone | is released by the pituitary and stimulates the growth of long bones
+melatonin | is released by the pineal gland in the dark and helps to regulate sleep
+oxytocin | stimulates contractions of the uterus and the release of milk
+erythropoietin | is released by the kidney and stimulates the production of red blood cells
+cortisol | is a steroid released by the adrenal cortex during prolonged stress
+
+# Which part of the nervous system | part and function
+the cerebellum | coordinates movement and balance
+the medulla oblongata | controls heartbeat and breathing automatically
+the hypothalamus | regulates body temperature and links the nervous and endocrine systems
+the hippocampus | is essential for forming new long-term memories
+the occipital lobe | processes visual information
+the corpus callosum | connects the two cerebral hemispheres
+the spinal cord | carries signals between brain and body and contains the circuits of many reflexes
+
+# Which part of a neuron or synapse | part and function
+the dendrite | receives signals from other neurons
+the axon | conducts the action potential away from the cell body
+the myelin sheath | insulates the axon and speeds up conduction
+the node of Ranvier | is a gap in the insulation where the action potential is regenerated
+the synaptic vesicle | stores neurotransmitter molecules before their release
+the receptor on the postsynaptic membrane | binds the neurotransmitter and changes the next cell
+
+# Which part of the eye or ear | part and function
+the retina | contains the light-sensitive cells of the eye
+the lens | changes shape to focus on near or distant objects
+the iris | controls the size of the pupil
+the cornea | is the transparent front surface that refracts most of the light entering the eye
+the optic nerve | carries visual information to the brain
+the cochlea | turns sound vibrations into nerve impulses
+a semicircular canal | detects rotation of the head
+the eardrum | vibrates when sound waves reach the end of the ear canal
+
+# Which tissue | tissue and characteristic
+epithelial tissue | covers surfaces and lines cavities with tightly packed cells
+adipose tissue | stores fat and insulates the body
+cartilage | is firm, flexible and has no blood vessels
+bone tissue | has a hard matrix containing calcium phosphate
+smooth muscle | contracts involuntarily and has no stripes
+cardiac muscle | is striped, branched and contracts without conscious control
+skeletal muscle | is striped and usually under voluntary control
+nervous tissue | is specialised in generating and conducting electrical signals
+
+# Which part of the movement system | part and description
+a tendon | connects muscle to bone
+a ligament | connects bone to bone at a joint
+synovial fluid | lubricates the inside of a movable joint
+red bone marrow | produces blood cells
+the sarcomere | is the contractile unit of striated muscle
+the osteoclast | is the cell that breaks down bone matrix
+the osteoblast | is the cell that forms new bone matrix
+
+# Which part of the reproductive system or stage of development | term and description
+the ovary | releases oocytes and produces oestrogen and progesterone
+the testis | produces sperm and testosterone
+the fallopian tube | is the usual site of fertilisation
+the uterus | is the organ in whose lining the embryo implants
+the placenta | exchanges nutrients, gases and waste between the pregnant person and the fetus
+the blastocyst | is the hollow ball of cells that implants about a week after fertilisation
+the corpus luteum | forms from the follicle after ovulation and secretes progesterone
+the epididymis | is where sperm mature and are stored
+
+# Which term of immunity | term and meaning
+an antigen | is a molecule recognised by the adaptive immune system
+an antibody | is a Y-shaped protein that binds to a specific target
+innate immunity | acts quickly and in the same way against many different microbes
+active immunity | develops when the body makes its own antibodies after an infection or a vaccine
+passive immunity | comes from ready-made antibodies, such as those passed on in breast milk
+a memory cell | allows a faster response when the same microbe returns
+an allergy | is an excessive immune response to a harmless substance
+an autoimmune disease | is an attack by the immune system on the body’s own tissues
+
+# Which vitamin or mineral | nutrient and effect of deficiency
+vitamin C | causes scurvy, with bleeding gums, when it is lacking
+vitamin D | causes rickets in children, with soft bones, when it is lacking
+vitamin A | causes night blindness when it is lacking
+vitamin K | causes poor blood clotting when it is lacking
+vitamin B₁₂ | causes anaemia and nerve damage when it is lacking, often in unsupplemented vegan diets
+iron | causes anaemia with small, pale red blood cells when it is lacking
+iodine | causes goitre, an enlarged thyroid, when it is lacking
+thiamine (vitamin B₁) | causes beriberi when it is lacking
+
+# Which infectious disease | disease and cause
+malaria | is caused by a protozoan carried by Anopheles mosquitoes
+tuberculosis | is caused by a bacterium that usually affects the lungs
+influenza | is caused by a virus whose surface proteins change often, so vaccines are updated yearly
+AIDS | is caused by an untreated infection with a virus that destroys helper T lymphocytes
+cholera | is caused by a bacterium spread by contaminated water, with severe watery diarrhoea
+candidiasis | is caused by a yeast that normally lives on skin and mucous membranes
+tetanus | is caused by a toxin from a bacterium that can enter through a deep wound
+measles | is caused by a very contagious airborne virus and gives a widespread rash
+
+# Which plant structure | plant structure and function
+the xylem | carries water and minerals from roots to leaves
+the phloem | carries sugars from leaves to the other organs
+the stoma | is the pore through which leaves exchange gases
+the root hair | increases the surface of the root for absorbing water
+the waxy cuticle | reduces water loss from the surface of a leaf
+the anther | is the part of the stamen where pollen forms
+the ovule | is the structure that becomes a seed after fertilisation
+the meristem | is the region of dividing cells that lets a plant grow

@@ -1,9 +1,9 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612260030';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612260030';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260030';
+import { esc } from '../../js/comune.js?v=202612260100';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612260100';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;
@@ -47,16 +47,21 @@ function scriviViste(viste) {
   }
 }
 
-// Prima le mai viste. Se non bastano, il giro di quel gruppo ricomincia.
+// Prima le mai viste, e fra queste circa metà di quelle scritte una a una: `serie`
+// segna le domande nate da una scheda o da un calcolo. Due con la stessa chiave
+// non escono insieme. Se le nuove non bastano, il giro di quel gruppo ricomincia.
 function pesca(gruppo, n, viste, uscite) {
   const libere = mescola(gruppo).filter((d) => !uscite.has(d.chiave));
   const nuove = libere.filter((d) => !viste.has(d.id));
-  if (nuove.length < n) gruppo.forEach((d) => viste.delete(d.id));
-  const prese = [...nuove, ...libere.filter((d) => !nuove.includes(d))].slice(0, n);
-  prese.forEach((d) => {
-    viste.add(d.id);
+  const aMano = nuove.filter((d) => !d.serie).slice(0, Math.ceil(n / 2));
+  const prese = [];
+  [...aMano, ...nuove, ...libere].forEach((d) => {
+    if (prese.length === n || uscite.has(d.chiave)) return;
+    prese.push(d);
     uscite.add(d.chiave);
   });
+  if (prese.some((d) => viste.has(d.id))) gruppo.forEach((d) => viste.delete(d.id));
+  prese.forEach((d) => viste.add(d.id));
   return prese;
 }
 

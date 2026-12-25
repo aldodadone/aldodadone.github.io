@@ -1,0 +1,220 @@
+# Which term about atoms | term and meaning
+the atomic number | is the number of protons in the nucleus
+the mass number | is the total number of protons and neutrons in the nucleus
+an isotope | is an atom of the same element with a different number of neutrons
+a cation | is an ion with more protons than electrons
+an anion | is an ion with more electrons than protons
+a valence electron | is an electron in the outermost shell that can take part in bonding
+an orbital | is a region of space around the nucleus that can hold at most two electrons
+the ground state | is the arrangement of electrons with the lowest energy
+
+# Which particle or radiation | particle or radiation and description
+the proton | has a charge of +1 and a mass of about 1 u
+the neutron | has no charge and a mass of about 1 u
+the electron | occupies the shells around the nucleus and has a charge of −1
+the alpha particle | consists of two protons and two neutrons
+the beta-minus particle | is an electron emitted by a nucleus when a neutron turns into a proton
+the gamma ray | is electromagnetic radiation with no mass and no charge emitted by a nucleus
+
+# Which scientist | scientist and contribution
+John Dalton | proposed that matter is made of indivisible atoms combining in simple ratios
+J. J. Thomson | discovered the electron using cathode rays
+Ernest Rutherford | showed with gold foil that the atom has a tiny, dense, positive nucleus
+Niels Bohr | proposed that electrons occupy orbits with fixed energies
+Dmitri Mendeleev | arranged the elements in a periodic table and predicted undiscovered ones
+Amedeo Avogadro | proposed that equal volumes of gases contain equal numbers of molecules
+Antoine Lavoisier | established the conservation of mass in chemical reactions
+Marie Curie | discovered polonium and radium
+
+# Which elements | group and characteristic
+the alkali metals | have one valence electron and react vigorously with water
+the alkaline earth metals | have two valence electrons and form 2+ ions
+the halogens | have seven valence electrons and form 1− ions
+the noble gases | have a full outer shell and are almost unreactive
+the transition metals | often form coloured compounds and ions with different charges
+
+# Which term about the periodic table | property and meaning
+ionisation energy | is the energy needed to remove an electron from a gaseous atom
+electron affinity | is the energy change when a gaseous atom gains an electron
+electronegativity | is the tendency of a bonded atom to attract the shared electrons
+the atomic radius | is half the distance between the nuclei of two identical bonded atoms
+metallic character | is the tendency to lose electrons easily, strongest at the bottom left of the table
+
+# Which bond or force | bond or force and description
+an ionic bond | is the attraction between oppositely charged ions
+a non-polar covalent bond | is a pair of electrons shared equally between two atoms
+a polar covalent bond | is a pair of electrons shared unequally between two atoms
+a metallic bond | is the attraction between positive ions and delocalised electrons
+a hydrogen bond | is the attraction between H bonded to N, O or F and a lone pair on another N, O or F
+a London dispersion force | is the weak attraction between temporary dipoles, present in all molecules
+a coordinate bond | is a covalent bond in which both electrons come from the same atom
+
+# Which molecule | molecule and shape or bond
+CO₂ | is linear and non-polar, with two C=O double bonds
+H₂O | is bent and polar, with an angle of about 104.5°
+NH₃ | is a trigonal pyramid with one lone pair on the central atom
+CH₄ | is a regular tetrahedron with angles of 109.5°
+BF₃ | is flat and triangular, with angles of 120°
+N₂ | is made of two atoms joined by a triple bond
+O₂ | is an element made of two atoms joined by a double bond
+
+# Which type of solid | type of solid and property
+an ionic solid | conducts electricity when molten or dissolved but not when solid
+a metallic solid | conducts electricity when solid and can be hammered into sheets
+a covalent network solid | has a very high melting point because a giant lattice of atoms is bonded together, as in quartz
+a molecular solid | melts at a low temperature because only weak forces hold its molecules together
+an amorphous solid | has no regular long-range order and softens gradually, like glass
+
+# Which change of state | change and description
+melting | is the change from solid to liquid
+freezing | is the change from liquid to solid
+evaporation | is the change from liquid to gas at the surface, at any temperature
+condensation | is the change from gas to liquid
+sublimation | is the change from solid to gas
+deposition | is the change from gas to solid
+boiling | is the change from liquid to gas throughout the liquid, at a fixed temperature for a given pressure
+
+# Which method of separation | method and use
+filtration | separates an insoluble solid from a liquid
+simple distillation | separates a liquid from a dissolved solid and collects the liquid
+fractional distillation | separates liquids with different boiling points, such as the components of crude oil
+paper chromatography | separates dyes that travel at different speeds with a solvent
+crystallisation | recovers a dissolved solid in crystals by letting the solution cool or evaporate
+a separating funnel | separates two liquids that do not mix, such as oil and water
+magnetic separation | separates iron filings from sulfur powder
+
+# Which kind of matter | term and meaning
+an element | consists of atoms with the same atomic number
+a compound | consists of different elements chemically combined in a fixed ratio
+a homogeneous mixture | has the same composition throughout and variable proportions
+a heterogeneous mixture | has parts with different composition that can be distinguished
+an allotrope | is one of the different structural forms of the same element, like graphite and diamond
+an alloy | is a mixture of a metal with other elements, such as steel
+
+# Which gas law | law and content
+Boyle’s law | says that at constant temperature pressure is inversely proportional to volume
+Charles’s law | says that at constant pressure volume is proportional to absolute temperature
+Gay-Lussac’s law | says that at constant volume pressure is proportional to absolute temperature
+Avogadro’s law | says that at constant temperature and pressure volume is proportional to the number of moles
+Dalton’s law | says that the total pressure of a gas mixture is the sum of the partial pressures
+
+# Which measure of amount or concentration | measure and definition
+molarity | is the number of moles of solute per litre of solution
+molality | is the number of moles of solute per kilogram of solvent
+percentage by mass | is the grams of solute in 100 g of solution
+the mole fraction | is the moles of one component divided by the total moles
+molar mass | is the mass in grams of one mole of a substance
+Avogadro’s constant | is the number of particles in one mole, about 6 × 10²³
+
+# Which term about solutions | term and meaning
+the solvent | is the component present in the larger amount, in which the other dissolves
+the solute | is the component that is dissolved
+a saturated solution | contains the maximum amount of solute that dissolves at that temperature
+an electrolyte | is a substance that forms ions in water and lets it conduct electricity
+osmotic pressure | is the pressure that must be applied to stop solvent flowing through a semipermeable membrane
+boiling point elevation | is the effect by which a dissolved salt makes water boil above 100 °C at 1 atm
+
+# Which type of reaction | type and general form
+synthesis | combines two or more substances into one product
+decomposition | breaks one compound into two or more simpler substances
+single displacement | replaces one element in a compound with another element
+double displacement | exchanges ions between two compounds
+combustion | is a rapid reaction with oxygen that releases heat and light
+neutralisation | is the reaction of an acid with a base to give a salt and usually water
+
+# Which factor or term of kinetics and equilibrium | term and meaning
+a catalyst | speeds up a reaction without being consumed, by lowering the activation energy
+chemical equilibrium | is the state in which forward and reverse reactions proceed at the same rate
+the transition state | is the highest-energy arrangement along the path of a reaction
+the reaction rate | is the change in concentration of a reactant or product per unit time
+Le Chatelier’s principle | says that a system at equilibrium shifts so as to oppose a change
+the equilibrium constant | is a ratio of product and reactant concentrations that changes only with temperature
+
+# Which thermochemical term | term and meaning
+an exothermic reaction | releases heat to the surroundings and has a negative ΔH
+an endothermic reaction | absorbs heat from the surroundings and has a positive ΔH
+entropy | is a measure of how dispersed the energy and matter of a system are
+Hess’s law | says that the enthalpy change does not depend on the path followed
+bond energy | is the energy needed to break one mole of a given bond in the gas phase
+
+# Which term about acids and bases | term and meaning
+a Brønsted–Lowry acid | is any species that donates a proton, whether strong or weak
+a Brønsted–Lowry base | is any species that accepts a proton
+a Lewis acid | is any species that accepts a pair of electrons
+a strong acid | is an acid completely dissociated in water
+a weak acid | is an acid only partly dissociated in water
+a buffer | resists changes in pH when small amounts of acid or base are added
+an indicator | changes colour over a certain range of pH
+an amphoteric substance | can react both as an acid and as a base
+
+# Which acid or base | substance and description
+hydrochloric acid | is a strong acid found in the stomach
+sulfuric acid | is a strong acid with formula H₂SO₄, used in car batteries
+nitric acid | is a strong acid with formula HNO₃
+acetic acid | is the weak acid in vinegar
+carbonic acid | is the weak acid formed when CO₂ dissolves in water
+sodium hydroxide | is a strong base also called caustic soda
+ammonia | is a weak base with formula NH₃
+
+# Which term of electrochemistry | term and meaning
+oxidation | is the loss of electrons
+reduction | is the gain of electrons
+the oxidising agent | is the species that gains electrons in a redox reaction
+the reducing agent | is the species that loses electrons in a redox reaction
+the anode | is the electrode where electrons are lost by the reacting species
+the cathode | is the electrode where electrons are gained by the reacting species
+electrolysis | uses electrical energy to drive a non-spontaneous reaction
+a galvanic cell | turns the energy of a spontaneous reaction into electrical energy
+
+# Which organic compounds | family and characteristic
+the alkanes | contain only single bonds between carbon atoms and have general formula CₙH₂ₙ₊₂ when open-chain
+the alkenes | contain a carbon–carbon double bond
+the alkynes | contain a carbon–carbon triple bond
+the alcohols | contain an –OH group bonded to a saturated carbon
+the aldehydes | contain a –CHO group at the end of the chain
+the ketones | contain a C=O group between two carbon atoms
+the carboxylic acids | contain a –COOH group
+the esters | contain a –COO– group between two carbon chains and often smell of fruit
+the amines | contain a nitrogen atom bonded to one or more carbon groups, without a C=O next to it
+the amides | contain a –CO–N– group, the same as in a peptide bond
+
+# Which organic compound | compound and description
+methane | is the simplest hydrocarbon and the main component of natural gas
+ethanol | is the alcohol produced by yeast during fermentation
+ethene | is the simplest alkene and the monomer of polyethene
+benzene | is a six-carbon ring with delocalised electrons
+glucose | is a six-carbon sugar with formula C₆H₁₂O₆
+acetone | is the simplest ketone and is used as a nail varnish remover
+glycerol | is an alcohol with three –OH groups found in fats
+formaldehyde | is the simplest aldehyde
+
+# Which organic reaction | reaction and description
+hydrogenation | adds H₂ to a double bond and turns an unsaturated compound into a saturated one
+esterification | joins a carboxylic acid and an alcohol, releasing water
+hydrolysis | breaks a bond by reaction with water
+addition polymerisation | joins many alkene molecules into a long chain without by-products
+peptide bond formation | joins two amino acids, releasing water
+saponification | turns a fat into soap by reaction with a strong base
+
+# Which type of isomerism or related term | term and meaning
+a structural isomer | has the same molecular formula but atoms connected in a different order
+a cis–trans isomer | differs in the position of groups around a double bond that cannot rotate
+an enantiomer | is a mirror image that cannot be superimposed on the original molecule
+a chiral carbon | is bonded to four different groups
+a functional group | is the group of atoms that gives an organic compound its typical reactions
+
+# Which common substance | common substance and formula
+table salt | has the formula NaCl
+baking soda | has the formula NaHCO₃
+limestone | consists mainly of CaCO₃
+quicklime | has the formula CaO
+ozone | has the formula O₃
+hydrogen peroxide | has the formula H₂O₂
+rust | consists mainly of hydrated Fe₂O₃
+
+# Which environmental problem or process | term and main cause
+acid rain | is caused mainly by sulfur and nitrogen oxides dissolving in water droplets
+the thinning of the ozone layer | is caused mainly by chlorofluorocarbons (CFCs)
+the enhanced greenhouse effect | is caused mainly by rising levels of CO₂ and methane
+carbon monoxide poisoning | is caused by a gas from incomplete combustion that binds to haemoglobin
+eutrophication | is caused by excess nitrates and phosphates that feed algae

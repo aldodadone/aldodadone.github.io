@@ -1,0 +1,239 @@
+? A sealed flask contains burning wood shavings. After the combustion, the total mass of the flask and its contents is:
+= the same as before
+- lower, because the wood has disappeared
+- higher, because smoke has formed
+- zero for the contents
+- lower, because heat has mass that escapes
+! In a closed container nothing enters or leaves: the atoms are rearranged into other substances, but their total mass does not change.
+
+? An open beaker with a carbonate and acid loses mass during the reaction. Why?
+= Carbon dioxide escapes into the air
+- Atoms are destroyed by the acid
+- The beaker absorbs the acid
+- Mass is not conserved with acids
+- The salt formed has no mass
+! The reaction produces CO₂. If the beaker were closed, the mass would stay the same.
+
+? Why does sodium chloride conduct electricity when melted but not when solid?
+= Its ions can move only in the liquid
+- Its electrons become free on heating
+- Melting turns it into a metal
+- The solid contains no ions
+- The liquid contains water
+! Ions are present in both states. In the solid they are locked in the lattice, in the liquid they move and carry the charge.
+
+? Diamond and graphite are both pure carbon but have very different hardness. Why?
+= Their atoms are bonded in different arrangements
+- They contain different isotopes
+- Diamond contains metals
+- Graphite is a compound
+- Their atoms have different numbers of protons
+! In diamond every atom has four strong bonds in a rigid network. Graphite is made of layers that slide over one another.
+
+? Water boils at a much higher temperature than hydrogen sulfide, H₂S. Why?
+= Water molecules form hydrogen bonds with each other
+- Water molecules are heavier
+- H₂S is an ionic compound
+- The bonds inside H₂O break on boiling
+- Water contains dissolved salts
+! H₂S is heavier, yet it boils at about −60 °C. In water the strong attractions between molecules must be overcome. The O–H bonds inside the molecule do not break.
+
+? Why do we cook pasta more slowly in the mountains?
+= Water boils at a lower temperature
+- Water boils at a higher temperature
+- The flame produces no heat
+- Pasta contains less water
+- Salt does not dissolve at altitude
+! At altitude atmospheric pressure is lower, so water boils below 100 °C. Pasta cooks in cooler water and needs more time.
+
+? Sugar dissolves faster in hot tea than in cold tea. What is the main reason?
+= Molecules move faster and hit the crystals more often and harder
+- Sugar turns into a gas when hot
+- Hot tea contains no water
+- Sugar becomes a salt
+- Heat destroys the sugar molecules
+! At a higher temperature particles have more kinetic energy, so molecules leave the crystal and mix more quickly.
+
+? A powdered tablet reacts with water faster than a whole one. Why?
+= The surface in contact with water is larger
+- The powder has a greater mass
+- The powder contains a catalyst
+- Grinding changes the chemical formula
+- The powder has a higher temperature
+! The reaction takes place at the surface of the solid. Breaking it up exposes many more particles without changing the substance.
+
+? A solution of pH 3 is compared with one of pH 5. The first has a concentration of H⁺ that is:
+= 100 times higher
+- 2 times higher
+- 20 times higher
+- 100 times lower
+- 2 times lower
+! Each pH unit corresponds to a factor of 10. Two units mean 10 × 10 = 100, and a lower pH means more H⁺.
+
+? 1 mL of acid at pH 2 is diluted with water to 10 mL. The new pH is about:
+= 3
+- 1
+- 2
+- 7
+- 12
+! Diluting ten times makes the H⁺ concentration ten times smaller, from 10⁻² to 10⁻³ mol/L. The pH rises by one unit.
+
+? Equal volumes of 0.1 M HCl and 0.1 M NaOH are mixed. At 25 °C the pH of the result is:
+= 7
+- 0
+- 1
+- 13
+- 14
+! The moles of H⁺ and OH⁻ are equal and neutralise each other completely. Only water and NaCl remain, and that solution is neutral.
+
+? In N₂ + 3 H₂ ⇌ 2 NH₃, all gases, the pressure is increased. What happens?
+= The equilibrium shifts towards ammonia
+- The equilibrium shifts towards nitrogen and hydrogen
+- Nothing changes, because pressure never matters
+- The reaction stops
+- Ammonia turns into a solid
+! The system opposes the increase by moving to the side with fewer moles of gas: 2 instead of 4.
+
+? A reversible reaction is exothermic in the forward direction. Raising the temperature:
+= favours the reverse reaction
+- favours the forward reaction
+- does not affect the equilibrium
+- makes the reaction irreversible
+- lowers the rate of both reactions
+! Heat behaves like a product: adding it pushes the equilibrium back. Both rates increase, but the reverse one increases more.
+
+? A catalyst is added to a system already at equilibrium. The amount of product:
+= does not change
+- increases
+- decreases
+- doubles
+- drops to zero
+! A catalyst speeds up the forward and the reverse reaction to the same extent. It helps to reach equilibrium sooner, but does not shift it.
+
+? A metal X displaces copper from copper sulfate, but does not displace zinc from zinc sulfate. In order of decreasing reactivity:
+= zinc, X, copper
+- copper, X, zinc
+- X, zinc, copper
+- zinc, copper, X
+- copper, zinc, X
+! A more reactive metal displaces a less reactive one. X is therefore more reactive than copper and less reactive than zinc.
+
+? An iron nail is left in dry air, another in damp air. The second one rusts much more. What does this show?
+= Water is needed for rusting
+- Oxygen is not needed for rusting
+- Iron contains water
+- Dry air contains no oxygen
+- Rust is a form of pure iron
+! Oxygen is present in both cases: the only difference is water. To show that oxygen is needed too, a third experiment without oxygen would be required.
+
+? An atom gains two electrons. Which statement is correct?
+= It becomes an ion with charge 2−
+- It becomes an ion with charge 2+
+- It becomes a different element
+- Its mass number increases by 2
+- Its atomic number decreases by 2
+! Electrons carry negative charge. The nucleus does not change, so the element and its mass number remain the same.
+
+? ³⁵Cl and ³⁷Cl have the same chemical behaviour. Why?
+= They have the same number of electrons, arranged in the same way
+- They have the same number of neutrons
+- They have the same mass
+- They are both noble gases
+- They come from different elements
+! Chemical behaviour depends on the electrons. The two isotopes differ only by two neutrons in the nucleus.
+
+? Chlorine has an average atomic mass of about 35.5 u, and its isotopes have mass 35 and 37. This means that:
+= the isotope of mass 35 is more abundant
+- the isotope of mass 37 is more abundant
+- the two isotopes are equally abundant
+- there is an isotope of mass 35.5
+- chlorine atoms contain half a neutron
+! The average is closer to 35 than to 37, so the lighter isotope weighs more in the calculation: it makes up about three quarters.
+
+? Which pair of elements most probably forms an ionic compound?
+= Potassium and bromine
+- Carbon and oxygen
+- Nitrogen and hydrogen
+- Sulfur and chlorine
+- Copper and zinc
+! Potassium is a metal that easily loses an electron and bromine a non-metal that easily gains one. Copper and zinc give an alloy, the other pairs covalent molecules.
+
+? CO₂ has polar bonds but is a non-polar molecule. Why?
+= It is linear, so the two bond dipoles cancel out
+- Carbon and oxygen have the same electronegativity
+- It has a bent shape
+- It contains ionic bonds
+- It has no electrons in its bonds
+! The two dipoles are equal and point in opposite directions. In water, which is bent, they do not cancel.
+
+? Which of these gases is the densest at the same temperature and pressure? (H = 1, He = 4, C = 12, N = 14, O = 16)
+= CO₂
+- O₂
+- N₂
+- CH₄
+- He
+! Equal volumes contain the same number of molecules, so density depends on molar mass: CO₂ has 44 g/mol, O₂ 32, N₂ 28, CH₄ 16 and He 4.
+
+? A gas in a rigid container is heated. Why does its pressure increase?
+= The particles hit the walls more often and harder
+- The number of particles increases
+- The particles become larger
+- The volume decreases
+- The particles stick together
+! The volume and the number of particles are fixed. A higher temperature means faster particles, and so more frequent and more violent collisions.
+
+? Two compounds have the formula C₂H₆O: one is a liquid at 25 °C, the other a gas. How is this possible?
+= Their atoms are connected in a different order
+- One of the two formulas must be wrong
+- They contain different isotopes
+- One is a mixture
+- They have different molar masses
+! They are structural isomers. Ethanol has an –OH group and forms hydrogen bonds, dimethyl ether does not, so it boils at a much lower temperature.
+
+? Bromine water loses its colour when shaken with a hydrocarbon in the dark. The hydrocarbon is most probably:
+= an alkene
+- an alkane
+- a noble gas
+- a carboxylic acid
+- an amine
+! Bromine adds quickly to a carbon–carbon double bond. Alkanes do not react in the dark.
+
+? In Zn + Cu²⁺ → Zn²⁺ + Cu, which species is the oxidising agent?
+= Cu²⁺
+- Zn
+- Zn²⁺
+- Cu
+- None of them
+! Cu²⁺ gains two electrons, so it is reduced and oxidises the zinc. The oxidising agent is the species that is itself reduced.
+
+? Soap removes grease because its molecules:
+= have one end that attracts water and one that attracts fat
+- turn grease into water
+- are strong acids
+- contain no carbon
+- raise the boiling point of water
+! The polar head stays in water and the long non-polar tail enters the grease. Tiny droplets form that the water carries away.
+
+? A student wants 0.1 M salt water and has only a 1 M solution. What should they do to get 100 mL?
+= Take 10 mL and add water up to 100 mL
+- Take 1 mL and add water up to 100 mL
+- Take 10 mL and add 100 mL of water
+- Take 90 mL and add 10 mL of water
+- Boil 100 mL until 10 mL is left
+! The dilution is ten times, so a tenth of the final volume is needed: 10 mL. Adding 100 mL of water would give 110 mL, not 100.
+
+? Which change shows that a chemical reaction has taken place?
+= Two clear solutions form a solid when mixed
+- Ice melts in a glass
+- Salt disappears in water when stirred
+- Perfume spreads through a room
+- A metal wire bends
+! The solid is a new, insoluble substance. In the other cases the substances stay the same and change only state, place or shape.
+
+? The electron configuration of an element ends in 3s² 3p⁵. Which ion does it form most easily?
+= X⁻
+- X⁺
+- X²⁺
+- X⁵⁺
+- X⁵⁻
+! It has seven outer electrons and needs only one more to reach a full shell. It is chlorine, a halogen.
