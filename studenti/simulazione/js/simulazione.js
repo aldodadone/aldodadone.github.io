@@ -1,8 +1,8 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612251345';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251345';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612251800';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612251800';
 
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 const SOGLIA = 18;
@@ -103,6 +103,23 @@ function argomenti(d) {
   return [d.tema ?? d.id, ...(/^[a-zà-ù]{3,}$/.test(parola) ? [parola] : [])];
 }
 
+// Le domande scritte una per una sono molte meno di quelle nate dalle schede (che
+// hanno un `tema`): alternandole escono spesso. Prima quelle mai viste.
+function alterna(domande, viste) {
+  const fila = [];
+  for (const vista of [false, true]) {
+    const gruppi = [[], []];
+    for (const d of domande) if (viste.has(d.id) === vista) gruppi[d.tema ? 1 : 0].push(d);
+    let turno = Math.random() < 0.5 ? 0 : 1;
+    while (gruppi[0].length || gruppi[1].length) {
+      if (!gruppi[turno].length) turno = 1 - turno;
+      fila.push(gruppi[turno].shift());
+      turno = 1 - turno;
+    }
+  }
+  return fila;
+}
+
 function pescaDomande() {
   const viste = leggiViste();
   const caselle = new Map([...pesi.keys()].map((chiave) => [chiave, []]));
@@ -119,14 +136,14 @@ function pescaDomande() {
   let segno = Math.random() * passo;
   let fine = 0;
   for (const [chiave, domande] of mescola([...caselle])) {
-    domande.sort((a, b) => viste.has(a.id) - viste.has(b.id));
+    const ordinate = alterna(domande, viste);
     fine += pesi.get(chiave);
     let posti = 0;
     while (segno < fine) {
       posti += 1;
       segno += passo;
     }
-    for (const d of domande) {
+    for (const d of ordinate) {
       if (posti > 0 && prese.length < quante && !uscito(d)) {
         posti -= 1;
         prendi(d);
