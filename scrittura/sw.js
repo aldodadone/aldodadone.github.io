@@ -8,7 +8,8 @@
    I testi di chi scrive non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'scrittura-2';
+const VERSIONE = 'scrittura-3';
+const TINTA = 'semargine-tinta'; /* il colore della palette scelta, lasciato da js/installa.js */
 const PAGINE = ['index.html', 'foglio.html', 'guida.html'];
 const ATTESA = 4000;
 
@@ -61,10 +62,23 @@ async function daCopia(req) {
   return r;
 }
 
+/* il manifesto prende il colore della palette, così la schermata di avvio non stacca */
+async function manifesto(req) {
+  const r = await daRete(req);
+  try {
+    const t = await (await caches.open(TINTA)).match('tinta'), tinta = t && await t.text();
+    if (!/^#[0-9A-F]{6}$/.test(tinta || '')) return r;
+    const m = await r.clone().json();
+    m.background_color = m.theme_color = tinta;
+    return new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json' } });
+  } catch (e) { return r; }
+}
+
 self.addEventListener('fetch', e => {
   const r = e.request;
   /* radio e altri siti restano fuori */
   if (r.method !== 'GET' || !nostra(r.url)) return;
   if (r.mode === 'navigate') { if (r.url.startsWith(self.registration.scope)) e.respondWith(daRete(r)); return; }
+  if (/\/scrittura\/manifest\.webmanifest$/.test(new URL(r.url).pathname)) { e.respondWith(manifesto(r)); return; }
   if (/\.(css|js|woff2|svg|webp|png|webmanifest)$/.test(new URL(r.url).pathname)) e.respondWith(daCopia(r));
 });

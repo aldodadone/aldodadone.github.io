@@ -9,7 +9,7 @@
 .casa a.pillola{text-decoration:none}
 .casa-testa .pillola{min-height:48px}
 .casa-testa .pillola svg{width:23px;height:23px}
-.casa-guida{padding-inline:14px 18px}
+:is(.casa-guida,.casa-torna){padding-inline:14px 18px}
 .casa-icona{width:48px;padding:0;justify-content:center}
 .casa-corpo{flex:1;padding-bottom:56px}
 .casa-su{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 24px}
@@ -46,6 +46,20 @@
 .casa-piede a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 .casa .avviso{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 
+/* l'invito a installarla: resta in basso mentre si scorre, senza spostare le copertine */
+.porta-app{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:min(620px,calc(100% - 28px));margin:0 auto 14px;padding:12px 12px 12px 14px;border-radius:30px;background:var(--t2);box-shadow:0 0 0 6px var(--fondo);transition:opacity .7s ease,translate .8s cubic-bezier(.25,.75,.25,1),display .7s allow-discrete}
+@starting-style{.porta-app{opacity:0;translate:0 24px}}
+.porta-app[hidden]{opacity:0;translate:0 24px}
+.porta-app img{flex:none;border-radius:15px}
+.porta-app p{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.35}
+.porta-app b{display:block;margin-bottom:2px;font-size:16px;line-height:1.25}
+.porta-app .btn{flex:none;min-height:46px;padding:8px 20px;font-size:16px}
+.porta-app .tondo-chiudi{flex:none;background:none}
+.finestra-installa ol{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.finestra-installa li{flex-wrap:nowrap;gap:16px;padding:16px 18px;font-size:17px;line-height:1.4}
+.finestra-installa li svg{flex:none;width:30px;height:30px}
+.finestra-installa p{margin:0}
+
 .nuovo-scelte{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .nuovo-scelte a{display:flex;flex-direction:column;padding:22px 20px;border-radius:26px;background:var(--t1);color:inherit;text-decoration:none}
 .nuovo-scelte a+a{background:var(--t2)}
@@ -62,15 +76,21 @@
   .casa-testa{padding-block:calc(16px + env(safe-area-inset-top,0px)) 6px}
   .casa-testa nav{gap:6px}
   .casa-testa .pillola{min-height:46px}.casa-icona{width:46px}
-  .casa-guida{padding-inline:11px 14px}
+  :is(.casa-guida,.casa-torna){padding-inline:11px 14px}
   .casa-su{margin:18px 0}
   .casa-su .scelta{width:100%;min-width:0}
   .scaffale{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 }
 @media (max-width:379px){
   .sotto{margin-left:0}.sotto p{font-size:14px;letter-spacing:-.01em}
-  .casa-guida{width:46px;padding:0;justify-content:center}
-  .casa-guida span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.casa-guida,.casa-torna){width:46px;padding:0;justify-content:center}
+  :is(.casa-guida,.casa-torna) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:520px){
+  .porta-app{flex-wrap:wrap;gap:10px 12px;padding:14px}
+  .porta-app p{padding-right:34px}
+  .porta-app .btn{flex:1 1 100%;justify-content:center}
+  .porta-app .tondo-chiudi{position:absolute;right:6px;top:6px}
 }
 @media (max-width:440px){.nuovo-scelte{grid-template-columns:1fr}}
 /* tornando dal foglio la copertina riempie tutto lo spazio mentre si rimpicciolisce */
