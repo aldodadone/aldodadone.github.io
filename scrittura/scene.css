@@ -10,12 +10,17 @@
 .in-scena .velo-scena{opacity:1}
 .scena{position:fixed;inset:0;z-index:16;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;outline:0;transition:opacity .8s ease;
   -webkit-mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px));mask:linear-gradient(transparent,#000 44px,#000 calc(100% - 104px),transparent calc(100% - 62px))}
-.torna-testo{position:fixed;z-index:17;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:50px;padding:8px 24px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);font:700 16px/1.2 var(--testi);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
-.torna-testo:focus-visible{border-radius:999px}
+.su{position:fixed;z-index:17;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:none;align-items:center;gap:6px;max-width:min(60vw,260px);min-height:50px;padding:8px 20px 8px 12px;border:0;border-radius:999px;background:var(--t1);color:var(--testo);box-shadow:0 6px 18px rgba(12,20,32,.18);font:700 16px/1.2 var(--testi);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s ease}
+.su:focus-visible{border-radius:999px}
+.su svg{flex:none;width:22px;height:22px}
+.su span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-scena .su:not([hidden]){display:flex}
+@media (max-width:960px),(max-width:1400px) and (pointer:coarse){.su:not([hidden]){display:flex}:root:not(.in-scena) .su{z-index:12}}
+:root[data-mano="sinistra"] .su{left:auto;right:calc(16px + env(safe-area-inset-right,0px))}
 .in-scena .avviso{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- capitoli ---------- */
-.fra-capitoli .capitoli,.fra-capitoli #capitoli-torna{opacity:1;pointer-events:auto;visibility:visible}
+.fra-capitoli .capitoli{opacity:1;pointer-events:auto;visibility:visible}
 /* il foglio vero sparisce di colpo: al suo posto c'è già quello che si compatta */
 .fra-capitoli main,.si-riapre main{opacity:0;transition:none}
 .si-riapre .capitoli{transition-duration:.45s}
@@ -58,5 +63,5 @@
 /* il foglio finto che cambia misura fra lo scrittoio e il suo capitolo */
 .volo{position:fixed;z-index:18;overflow:hidden;background:var(--foglio);pointer-events:none;will-change:left,top,width,height}
 .volo-foglio,.volo-mini{position:absolute;left:0;top:0;transform-origin:0 0}
-@media (prefers-reduced-motion:reduce){.barra,main,.tutto,.scena,.velo-scena,.torna-testo{transition:none!important}:root:root :is(.parte,.capitoli *)::before,:root:root .capitoli *{animation:none!important}}
-@media print{.scena,.velo-scena,.torna-testo{display:none!important}}
+@media (prefers-reduced-motion:reduce){.barra,main,.tutto,.scena,.velo-scena{transition:none!important}:root:root :is(.parte,.capitoli *)::before,:root:root .capitoli *{animation:none!important}}
+@media print{.scena,.velo-scena{display:none!important}}

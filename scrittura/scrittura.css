@@ -21,9 +21,12 @@ body{transition:background-color .35s ease,color .35s ease}
 .ambienti label:has(:focus-visible){outline:3px solid var(--acqua);outline-offset:2px}
 .torna svg{width:34px;height:34px}
 .barra .torna,.barra .torna:hover{background:none;color:inherit}
+.barra .torna:has(+.briciola:not([hidden])){margin-right:0}
+.barra .briciola{position:relative;margin-right:auto;margin-left:-14px;padding:8px 12px 8px 22px;background:none}.barra .briciola:hover{background:none;color:inherit}
+.barra .briciola::before{content:"";position:absolute;left:3px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid;border-width:2.4px 2.4px 0 0;transform:rotate(45deg);opacity:.6}
 /* comandi in alto: solo icone; il nome resta per chi usa un lettore di schermo e al passaggio del mouse */
 .barra .nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.barra .pillola:not(.torna,.aggiungi-radio){position:relative;justify-content:center;width:52px;height:52px;padding:0}
+.barra .pillola:not(.torna,.briciola,.aggiungi-radio){position:relative;justify-content:center;width:52px;height:52px;padding:0}
 .barra .pillola:not(.torna,.aggiungi-radio)>svg{width:27px;height:27px}
 .barra .pieno{fill:currentColor;fill-opacity:.2}
 .barra .goccia{stroke:none;fill:var(--senape)}.barra .goccia+.goccia{fill:var(--acqua)}.barra .goccia+.goccia+.goccia{fill:var(--terracotta)}
@@ -325,9 +328,10 @@ body{transition:background-color .35s ease,color .35s ease}
   .velo{position:fixed;inset:0;z-index:14;background:rgba(12,20,32,.35);pointer-events:none}
   .pannello-lingua.aperto+.velo{display:block;pointer-events:auto}
   .barra .torna{padding-inline:4px}
+  .barra .briciola{margin-left:0}
   .barra .torna svg{width:36px;height:36px}
   .barra{position:static}
-  .barra>.wrap>:not(.torna){display:none}
+  .barra>.wrap>:not(.torna,.briciola:not([hidden])){display:none}
   .concentra .barra{display:none}
   .comandi-testo{top:env(safe-area-inset-top,0px)}
   .tavolo{padding-bottom:120px}

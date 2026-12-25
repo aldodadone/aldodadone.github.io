@@ -202,6 +202,7 @@
     racconta(dice);
     segnaTappe(apertura, punto);
     muovi();
+    document.dispatchEvent(new CustomEvent('scrittura:gradino'));
   }
   function narra(s, n, y) {
     var x = TIPI[tipoDi(s)].livelli[n];
@@ -581,7 +582,14 @@
     vivo = false;
     S.esci('nell-albero');
   }
-  $('albero-torna').addEventListener('click', torna);
+  /* per gerarchia.js: che cosa c'è sopra, gradino per gradino */
+  window.ScritturaAlbero = { risali: indietro, gradini: function () {
+    if (!vivo) return [];
+    var l = ['Testo'], s = aperto && scheda(aperto);
+    if (s) l.push('Albero');
+    if (s && attivo) l.push(s.nome || TIPI[tipoDi(s)].nome);
+    return l;
+  } };
   scena.addEventListener('click', function (e) { if (!e.target.closest('.nodo,#albero-domanda,#albero-tappe')) { if (aperto) risali(); } });
   if (window.visualViewport) visualViewport.addEventListener('resize', function () { var s = vivo && aperto && scheda(aperto); if (s) segnaTappe(s, puntoDi(s)); });
   window.addEventListener('resize', function () { if (vivo) { if (attivo) misura(); disponi(); stendi(); } });

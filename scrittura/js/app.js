@@ -726,7 +726,7 @@
     foglio.dataset.invito = spazio.invito;
     $('apri-testi').title = spazio.testi;
     $('nuovo').title = spazio.nuovo;
-    try { history.replaceState(null, '', '?spazio=' + nome); } catch (e) { /* l'indirizzo resta com'è */ }
+    try { history.replaceState(history.state, '', '?spazio=' + nome); } catch (e) { /* l'indirizzo resta com'è */ }
     document.dispatchEvent(new CustomEvent('scrittura:spazio', { detail: nome }));
 
     var d = A.leggi(), ultimo = d.testi.filter(function (t) { return t.id === d.corrente; })[0];
@@ -767,6 +767,8 @@
     parte: function (verso) {
       if (!/\/(index\.html)?([?#].*)?$/.test(verso)) return null;
       try { sessionStorage.setItem('aldodadone.scrittura.aperto', testo.id); } catch (e) { /* si torna al primo posto */ }
+      var mini = document.querySelector('.fra-capitoli .mio .mini');
+      if (mini) return { progetto: mini, titolo: null };
       /* se il foglio è lungo ne parte solo la parte che si vede, dov'è */
       var r = carta.getBoundingClientRect(), su = Math.max(r.top, 0);
       if (r.top < 0 || r.bottom > innerHeight) {

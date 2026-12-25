@@ -112,7 +112,7 @@
   function capo(parti, i) { while (i > 0 && parti[i].livello === 2) i--; return i; }
   function disegna() {
     var parti = leggi(), io = qui(parti), t = parole(), n = parti.filter(function (p) { return p.livello; }).length;
-    $('struttura-esito').textContent = n ? 'Tocca un foglietto e si riapre. Con le frecce lo sposti, insieme a tutto quello che contiene.' : t.vuoto;
+    $('struttura-esito').textContent = n ? 'Tocca un foglietto per scriverci. Con le frecce lo sposti, insieme a tutto quello che contiene.' : t.vuoto;
     lista.textContent = '';
     if (!parti.length) parti.push({ livello: 0, el: null, nodi: [], conta: 0 });
     parti = parti.filter(function (p) { return p.livello || p.conta || parti.length === 1; });
@@ -133,7 +133,7 @@
         li.appendChild(miniatura(p, parti.slice(i + 1).filter(function (_, k) { return capo(parti, i + 1 + k) === i; }), zoom, i === mio));
         vai.setAttribute('aria-label', titolo + ', ' + dati + (i === mio ? ', stavi scrivendo qui' : ''));
         var lato = crea('span', 'parte-dati', dati);
-        if (i === mio) lato.appendChild(crea('b', '', 'Sei qui'));
+        if (i === mio) lato.appendChild(crea('b', '', 'Continua qui'));
         vai.appendChild(lato);
       } else vai.append(crea('b', '', titolo), crea('span', '', dati));
       vai.addEventListener('click', function () { torna(li, i === io || i === mio && capo(parti, io) === i ? null : li.nodo); });
@@ -265,7 +265,10 @@
   }
   var radice = document.documentElement;
   $('apri-capitoli').addEventListener('click', apri);
-  $('capitoli-torna').addEventListener('click', function () { torna(); });
+  window.ScritturaCapitoli = {
+    ci: function () { return !!foglio.querySelector(':scope > h2, :scope > h3'); },
+    aperti: function () { return aperta; }, apri: apri, nome: function () { return SPAZI[A.spazio].capitoli; }
+  };
 
   /* ---------- aggiungere ---------- */
   function aggiungi(livello) {

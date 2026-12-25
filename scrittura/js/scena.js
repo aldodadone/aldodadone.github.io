@@ -1,14 +1,13 @@
 /* ==========================================================================
    Le viste che nascono dal foglio: l'Albero e i Capitoli.
    Il foglio perde colore ma resta al suo posto; tornando, il cursore e la
-   pagina sono dov'erano. Il tasto indietro del telefono risale di un passo,
-   non lascia la storia.
+   pagina sono dov'erano. Come si risale è in gerarchia.js.
    ========================================================================== */
 (function () {
   'use strict';
   var P = window.ScritturaFoglio, radice = document.documentElement;
   function $(id) { return document.getElementById(id); }
-  var viva = null, indietro = null, posto = null, segno = null, guardia = null, spegni = 0;
+  var viva = null, indietro = null, posto = null, segno = null, spegni = 0;
   var sotto = [document.querySelector('.barra'), document.querySelector('main'), $('tutto')];
 
   document.addEventListener('selectionchange', function () {
@@ -17,11 +16,6 @@
   });
   document.addEventListener('focusin', function (e) { if (!viva && e.target.id === 'titolo') segno = null; });
 
-  function ascolta() {
-    if (!window.CloseWatcher) return;
-    guardia = new window.CloseWatcher();
-    guardia.onclose = function () { guardia = null; if (!viva) return; indietro(); if (viva) ascolta(); };
-  }
   document.addEventListener('keydown', function (e) {
     if (!viva || e.key !== 'Escape') return;
     e.preventDefault();
@@ -41,7 +35,6 @@
     void vista.offsetWidth; /* perché la dissolvenza parta */
     radice.classList.add('in-scena', nome);
     sotto.forEach(function (e) { e.inert = true; });
-    ascolta();
   }
   /* dove: un punto del foglio in cui andare; senza, si torna dov'eravamo */
   function esci(nome, dove) {
@@ -50,7 +43,6 @@
     viva = null;
     radice.classList.remove('in-scena', nome);
     sotto.forEach(function (e) { e.inert = false; });
-    if (guardia) { guardia.destroy(); guardia = null; }
     if (!dove) {
       if (segno && segno.startContainer.isConnected && P.foglio.contains(segno.startContainer)) {
         P.foglio.focus({ preventScroll: true });
