@@ -17,6 +17,11 @@ La cartella `italiano/` contiene il corso di italiano L2 (A1–B2), online su [a
 Anche qui è la versione già pronta (`dist/` del progetto `italiano-l2`): per aggiornarla si sostituisce il contenuto della cartella.
 La firma dell'attestato va messa in `italiano/firma/firma.png` (istruzioni in `italiano/firma/LEGGIMI.md`).
 
+## Assistente alla scrittura
+
+La cartella `scrittura/` contiene l'editor con il controllo del linguaggio inclusivo, online su [aldodadone.github.io/scrittura/](https://aldodadone.github.io/scrittura/). Non usa librerie né servizi esterni: i testi restano nel browser di chi scrive.
+Le parole segnalate, le spiegazioni e le alternative stanno tutte in `scrittura/js/regole.js`, con le istruzioni in cima al file.
+
 ## Crediti
 
 La mappa dell'Unione europea nella pagina Progetti è adattata da [MapSVG](https://mapsvg.com/) (pacchetto `@svg-maps/world`), con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it): i 27 paesi sono stati uniti in un'unica forma e i contorni leggermente smussati.

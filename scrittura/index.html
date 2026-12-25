@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistente alla scrittura · Aldo Dadone</title>
+<meta name="description" content="Un editor gratuito in italiano, con il controllo del linguaggio inclusivo. Senza account: i testi restano nel tuo browser.">
+<meta property="og:title" content="Assistente alla scrittura · Aldo Dadone">
+<meta property="og:description" content="Un editor gratuito in italiano, con il controllo del linguaggio inclusivo. Senza account: i testi restano nel tuo browser.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://aldodadone.github.io/img/og/progetti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css?v=202612221517">
+<link rel="stylesheet" href="scrittura.css?v=202612251">
+<link rel="canonical" href="https://aldodadone.github.io/scrittura/">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <button class="tema" type="button" aria-label="Tema scuro" aria-pressed="false" title="Passa al tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button>
+    <details class="menu">
+      <summary>Menù</summary>
+      <nav class="menu-pannello" aria-label="Menù del sito">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/chi-sono.html">Chi sono</a></li>
+          <li>
+            <p class="menu-titolo">Cosa faccio</p>
+            <ul class="menu-due">
+              <li><a href="/formazione.html">Formazione</a></li>
+              <li><a href="/scuole.html">Per le scuole</a></li>
+              <li><a href="/consulenza.html">Consulenza</a></li>
+              <li><a href="/progetti.html">Progetti</a></li>
+              <li><a href="/grafica.html">Grafica</a></li>
+              <li>
+                <p class="menu-titolo menu-titolo-2">I miei lavori</p>
+                <ul class="menu-tre">
+                  <li><a href="/officine/index.html">Officine Asva</a></li>
+                  <li><a href="/studenti/index.html">Esercitatore</a></li>
+                  <li><a href="/asvanorsk/">Asvanorsk</a></li>
+                  <li><a href="/italiano/">Piano piano</a></li>
+                  <li><a href="/beamboard/">Beamboard</a></li>
+                  <li><a href="/scrittura/" aria-current="page">Assistente alla scrittura</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="/contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="contenuto">
+  <section class="wrap s-testa">
+    <h1>Assistente alla scrittura</h1>
+    <p>Scrivi qui: il testo si salva da solo in questo browser e non viene inviato a nessuno. Intanto l’assistente ti segnala le parole su cui vale la pena riflettere. A decidere sei tu.</p>
+  </section>
+
+  <div class="wrap tavolo">
+    <section aria-label="Il tuo testo">
+      <div class="comandi-testo">
+        <div class="formati" role="group" aria-label="Formato">
+          <button type="button" data-formato="b" aria-pressed="false" aria-label="Grassetto" title="Grassetto (Ctrl+B)"><b>G</b></button>
+          <button type="button" data-formato="i" aria-pressed="false" aria-label="Corsivo" title="Corsivo (Ctrl+I)"><i>C</i></button>
+          <button type="button" data-formato="h2" aria-pressed="false" aria-label="Titolo" title="Titolo">T1</button>
+          <button type="button" data-formato="h3" aria-pressed="false" aria-label="Sottotitolo" title="Sottotitolo">T2</button>
+          <button type="button" data-formato="ul" aria-pressed="false" aria-label="Elenco puntato" title="Elenco puntato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+          <button type="button" data-formato="ol" aria-pressed="false" aria-label="Elenco numerato" title="Elenco numerato"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5 5.5 4v4.5M4 14.5c0-1.6 2.4-1.6 2.4 0 0 1.2-2.4 2-2.4 3.5h2.6"/></svg></button>
+          <button type="button" data-formato="blockquote" aria-pressed="false" aria-label="Citazione" title="Citazione: qui il controllo non interviene">«»</button>
+        </div>
+        <button type="button" class="pillola vai-segnalazioni" id="vai-segnalazioni" hidden></button>
+        <div class="gestione">
+          <button type="button" class="pillola" id="nuovo">Nuovo</button>
+          <button type="button" class="pillola" id="apri-testi">I miei testi</button>
+          <details class="scarica" id="scarica">
+            <summary class="pillola">Scarica</summary>
+            <div class="scarica-voci">
+              <button type="button" data-scarica="word">Documento Word (.docx)</button>
+              <button type="button" data-scarica="testo">Testo semplice (.txt)</button>
+              <button type="button" data-scarica="stampa">Stampa o salva in PDF</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <input class="titolo-testo" id="titolo" type="text" placeholder="Titolo" aria-label="Titolo del testo" autocomplete="off" maxlength="200">
+      <div class="foglio vuoto" id="foglio" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Testo" lang="it" spellcheck="true" data-invito="Comincia a scrivere, o incolla un testo."></div>
+      <div class="piede-testo"><p id="conta"></p><p id="stato"></p></div>
+      <button type="button" class="link" id="esempio">Prova con un testo di esempio</button>
+    </section>
+
+    <aside class="pannello-lingua" id="pannello" aria-labelledby="t-lingua">
+      <h2 id="t-lingua">Linguaggio inclusivo</h2>
+      <label class="interruttore"><input type="checkbox" id="controllo" checked> Controlla mentre scrivo</label>
+      <p class="esito" id="esito" tabindex="-1"></p>
+      <ul class="segnalazioni" id="segnalazioni"></ul>
+      <p class="promemoria" id="promemoria">Sono spunti, non correzioni. Il controllo riconosce le parole, ma non il contesto: un personaggio può parlare come vuole.</p>
+      <button type="button" class="link" id="ripristina" hidden></button>
+    </aside>
+  </div>
+  <noscript><p class="wrap">Per scrivere qui serve JavaScript attivo nel browser.</p></noscript>
+</main>
+
+<dialog class="finestra" id="finestra-testi" aria-labelledby="t-testi">
+  <div class="finestra-testa"><h2 id="t-testi">I miei testi</h2><button type="button" class="pillola" id="chiudi-testi">Chiudi</button></div>
+  <p id="nessun-testo">Non c’è ancora nessun testo salvato.</p>
+  <ul id="elenco-testi"></ul>
+  <p>I testi stanno solo in questo browser: se cancelli i suoi dati, spariscono. Ogni tanto scaricane una copia, che puoi riaprire anche su un altro dispositivo.</p>
+  <div class="finestra-azioni">
+    <button type="button" class="pillola" id="copia-tutto">Scarica una copia di tutto</button>
+    <label class="pillola apri-file">Apri un file<input type="file" id="riprendi" accept=".json,.txt,.md,application/json,text/plain"></label>
+  </div>
+</dialog>
+<div class="avviso" id="avviso" role="status" hidden></div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>
+    <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
+  </div>
+</footer>
+<script src="../js/menu.js?v=202612101716" defer></script>
+<script src="../js/tema.js?v=202612101716" defer></script>
+<script src="js/regole.js?v=202612251" defer></script>
+<script src="js/inclusivo.js?v=202612251" defer></script>
+<script src="js/documento.js?v=202612251" defer></script>
+<script src="js/archivio.js?v=202612251" defer></script>
+<script src="js/app.js?v=202612251" defer></script>
+</body>
+</html>

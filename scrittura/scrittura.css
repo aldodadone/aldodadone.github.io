@@ -1,0 +1,112 @@
+/* Assistente alla scrittura. Colori, caratteri e pulsanti arrivano da ../css/style.css. */
+[hidden]{display:none!important}
+.s-testa{padding-block:32px 24px}
+.s-testa h1{font-size:clamp(36px,5vw,60px);margin-bottom:12px}
+.s-testa p:last-child{margin:0;max-width:44em;color:var(--tenue)}
+.tavolo{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start;padding-bottom:96px}
+
+/* comandi */
+.comandi-testo{position:sticky;top:calc(76px + env(safe-area-inset-top,0px));z-index:6;background:var(--fondo);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:10px}
+.formati{display:flex;gap:4px;border-radius:14px;background:var(--t1);padding:4px}
+.formati button{min-width:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:inherit;font:700 16px/1 var(--testi);cursor:pointer;display:grid;place-items:center}
+.formati button:hover{background:var(--linea)}
+.formati button[aria-pressed="true"]{background:var(--testo);color:var(--fondo)}
+.formati svg{width:20px;height:20px}
+.pillola{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--t2);color:inherit;font:700 16px/1.3 var(--testi);cursor:pointer;list-style:none}
+.pillola:hover{background:var(--linea)}
+.pillola::-webkit-details-marker{display:none}
+.gestione{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.scarica{position:relative}
+.scarica-voci{position:absolute;right:0;top:calc(100% + 8px);z-index:8;width:250px;padding:8px;border:2px solid var(--linea);border-radius:18px;background:var(--fondo);display:grid}
+.scarica-voci button{border:0;border-radius:12px;background:none;color:inherit;font:600 16px/1.3 var(--testi);text-align:left;padding:12px 14px;min-height:44px;cursor:pointer}
+.scarica-voci button:hover{background:var(--t1)}
+
+/* foglio */
+.titolo-testo{display:block;width:100%;margin:22px 0 10px;padding:4px 0;border:0;background:none;color:inherit;font:600 clamp(28px,3.6vw,40px)/1.2 var(--titoli);letter-spacing:-.01em}
+.titolo-testo::placeholder,.foglio.vuoto::before{color:var(--tenue);opacity:1}
+.titolo-testo:focus-visible{outline:0;box-shadow:0 2px 0 var(--acqua);border-radius:0}
+.foglio{position:relative;min-height:46vh;padding:4px 0 40px;font-size:19px;line-height:1.75;overflow-wrap:anywhere;outline:0}
+.foglio:focus-visible{outline:0}
+.foglio.vuoto::before{content:attr(data-invito);position:absolute;pointer-events:none}
+.foglio>:first-child{margin-top:0}
+.foglio p{margin:0 0 1em}
+.foglio h2{font-size:30px;line-height:1.2;margin:1.4em 0 .5em}
+.foglio h3{font-size:22px;margin:1.4em 0 .4em}
+.foglio blockquote{margin:0 0 1em;padding:16px 22px;border-radius:18px;background:var(--t2)}
+.foglio blockquote>:last-child{margin-bottom:0}
+.foglio ul,.foglio ol{margin:0 0 1em;padding-left:1.5em}
+::highlight(segnala){background-color:rgba(201,167,92,.36)}
+::highlight(scelta){background-color:rgba(201,167,92,.78);color:#16233B}
+.piede-testo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;border-top:2px solid var(--linea);padding-top:12px;font-size:15px;color:var(--tenue)}
+.piede-testo p{margin:0}
+.piede-testo .errore{color:var(--testo);font-weight:800}
+.link{border:0;background:none;padding:8px 0;color:inherit;font:700 16px/1.4 var(--testi);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+/* segnalazioni */
+.pannello-lingua{position:sticky;top:calc(86px + env(safe-area-inset-top,0px));max-height:calc(100vh - 110px);overflow-y:auto;border-radius:28px;background:var(--t1);padding:24px 20px;scroll-margin-top:90px}
+.pannello-lingua h2{font-size:26px;line-height:1.15;margin-bottom:12px}
+.interruttore{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer}
+.interruttore input{width:22px;height:22px;margin:0;accent-color:var(--pulsante)}
+.esito{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--tenue)}
+.esito:focus{outline:0}
+.promemoria{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--tenue)}
+.segnalazioni{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.segnalazione{border-radius:18px;background:var(--fondo);overflow:hidden}
+.segnalazione-apri{display:block;width:100%;border:0;background:none;color:inherit;font:400 16px/1.45 var(--testi);text-align:left;padding:14px 16px;cursor:pointer;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.segnalazione-apri:focus-visible{outline-offset:-3px;border-radius:18px}
+.segnalazione-tema{display:block;font-weight:700;font-size:14px;color:var(--occhiello);margin-bottom:2px}
+.segnalazione mark{background:rgba(201,167,92,.36);color:inherit;font-weight:700;border-radius:4px;padding:0 2px}
+.segnalazione-corpo{padding:0 16px 10px;font-size:16px;line-height:1.55}
+.segnalazione-corpo p{margin:0 0 12px}
+.segnalazione-corpo .segnalazione-prova{margin-bottom:8px;font-size:15px;color:var(--tenue)}
+.alternative{display:grid;gap:6px;margin-bottom:12px}
+.alternative button{border:0;border-radius:12px;background:var(--t2);color:inherit;font:700 16px/1.35 var(--testi);text-align:left;padding:11px 14px;min-height:44px;cursor:pointer}
+.alternative button:hover{background:var(--testo);color:var(--fondo)}
+.segnalazione-via{border:0;background:none;color:var(--tenue);font:600 15px/1.4 var(--testi);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px;cursor:pointer}
+.vai-segnalazioni{display:none}
+
+/* i miei testi */
+.finestra{width:min(560px,calc(100vw - 32px));max-height:min(80vh,720px);border:0;border-radius:28px;padding:26px 24px;background:var(--fondo);color:var(--testo);overflow-y:auto}
+.finestra::backdrop{background:rgba(12,20,32,.6)}
+.finestra-testa{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.finestra h2{font-size:30px}
+.finestra ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.finestra li{display:flex;align-items:center;border-radius:16px;background:var(--t1)}
+.testo-apri{flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px 16px;cursor:pointer;overflow-wrap:anywhere}
+.testo-apri b,.testo-apri span{display:block;line-height:1.4}
+.testo-apri span{font-size:15px;color:var(--tenue)}
+.testo-apri[aria-current] b::after{content:" · aperto";font-weight:500;color:var(--tenue)}
+.testo-elimina{border:0;background:none;color:var(--tenue);font:600 15px/1 var(--testi);padding:16px;min-height:44px;cursor:pointer}
+.testo-elimina:hover{color:var(--testo);text-decoration:underline}
+.finestra p{font-size:16px;line-height:1.55;color:var(--tenue);margin:0 0 16px}
+.finestra-azioni{display:flex;flex-wrap:wrap;gap:8px}
+.apri-file input{position:absolute;opacity:0;width:1px;height:1px}
+.apri-file:focus-within{outline:3px solid var(--acqua);outline-offset:3px}
+
+.avviso{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:16px;border-radius:16px;background:var(--testo);color:var(--fondo);padding:12px 18px;font-size:16px;line-height:1.4}
+.avviso button{border:0;background:none;color:inherit;font:800 16px/1.3 var(--testi);text-decoration:underline;text-underline-offset:3px;padding:8px 0;cursor:pointer}
+
+@media (max-width:960px){
+  .tavolo{grid-template-columns:minmax(0,1fr)}
+  .pannello-lingua{position:static;max-height:none}
+  .vai-segnalazioni{display:inline-flex;background:var(--testo);color:var(--fondo)}
+}
+@media (max-width:600px){
+  .s-testa{padding-block:16px 12px}
+  .comandi-testo{position:static}
+  .gestione{margin-left:0;order:-1;width:100%}
+  .formati{width:100%;justify-content:space-between}
+  .formati button{min-width:40px;padding:0 6px}
+  .pillola{padding-inline:13px}
+  .scarica-voci{right:auto;left:0}
+  .vai-segnalazioni{position:sticky;top:calc(84px + env(safe-area-inset-top,0px));z-index:6}
+  .foglio{font-size:18px;min-height:40vh}
+}
+@media print{
+  header,footer,.s-testa,.comandi-testo,.pannello-lingua,.piede-testo,.avviso,.salta,#esempio{display:none!important}
+  body{background:#fff;color:#000}
+  .tavolo{display:block;padding:0}
+  .foglio{font-size:12pt;padding:0}
+  .foglio blockquote{background:none;padding:0 0 0 1cm}
+  ::highlight(segnala),::highlight(scelta){background-color:transparent}
+}
