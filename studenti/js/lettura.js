@@ -1,0 +1,211 @@
+// Aiuti alla lettura: testo, spazi, carattere, ascolto e parole difficili.
+// Si carica nell'<head>, così le scelte valgono prima che la pagina si veda.
+// Le scelte restano su questo dispositivo.
+(function () {
+  'use strict';
+  var CHIAVE = 'aldodadone.lettura.v1';
+  var radice = document.documentElement;
+  var qui = document.currentScript ? document.currentScript.src : '';
+  var voce = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  var GRUPPI = [
+    ['testo', 'Grandezza', [['', 'Normale'], ['grande', 'Grande'], ['massimo', 'Molto grande']]],
+    ['spazi', 'Spazi tra lettere e righe', [['', 'Normali'], ['ampi', 'Ampi']]],
+    ['carattere', 'Carattere', [['', 'Del sito'], ['chiaro', 'Lettere più distinte']]],
+    ['ascolta', 'Ascolta le domande', [['', 'No'], ['normale', 'Sì'], ['lenta', 'Sì, piano']]],
+    ['parole', 'Spiega le parole difficili', [['', 'No'], ['si', 'Sì']]]
+  ].filter(function (g) { return g[0] !== 'ascolta' || voce; });
+
+  var scelte = {};
+  try {
+    var lette = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {};
+    GRUPPI.forEach(function (g) {
+      if (g[2].some(function (v) { return v[0] && v[0] === lette[g[0]]; })) scelte[g[0]] = lette[g[0]];
+    });
+  } catch (e) { /* senza memoria valgono solo per questa pagina */ }
+
+  function applica() {
+    ['testo', 'spazi', 'carattere'].forEach(function (nome) {
+      if (scelte[nome]) radice.dataset[nome] = scelte[nome];
+      else delete radice.dataset[nome];
+    });
+  }
+  applica();
+
+  // --- ascolto ---
+  var SU = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  var GIU = '₀₁₂₃₄₅₆₇₈₉';
+  function daLeggere(testo) {
+    return testo
+      .replace(/_{2,}/g, ' spazio vuoto ')
+      .replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, e) {
+        return '10 alla ' + e.replace('⁻', 'meno ').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SU.indexOf(c); });
+      })
+      .replace(/([a-zà-ù)])²/g, '$1 al quadrato').replace(/([a-zà-ù)])³/g, '$1 al cubo')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return ' ' + SU.indexOf(c); })
+      .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (c) { return ' ' + GIU.indexOf(c) + ' '; })
+      .replace(/⁺/g, ' più').replace(/⁻/g, ' meno')
+      .replace(/⇌/g, ' in equilibrio con ').replace(/→/g, ' dà ')
+      .replace(/·/g, ' per ').replace(/×/g, ' per ').replace(/(\d) : (\d)/g, '$1 diviso $2')
+      .replace(/−/g, ' meno ').replace(/√/g, ' radice di ').replace(/ = /g, ' uguale a ')
+      .replace(/Δ/g, 'delta ').replace(/°C/g, ' gradi').replace(/Ω/g, ' ohm').replace(/µ/g, 'micro')
+      .replace(/5’/g, '5 primo').replace(/3’/g, '3 primo')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var inCorso = null;
+  var tenute = []; // alcuni browser perdono le frasi se nessuno le conserva
+  function ferma() {
+    if (voce) window.speechSynthesis.cancel();
+    if (inCorso) {
+      inCorso.textContent = inCorso.dataset.nome;
+      inCorso = null;
+    }
+    tenute = [];
+  }
+  function leggi(bottone, testi) {
+    var eraLui = inCorso === bottone;
+    ferma();
+    if (eraLui) return;
+    inCorso = bottone;
+    bottone.textContent = 'Ferma';
+    // una frase per volta: quelle lunghe, su alcuni telefoni, si interrompono
+    var frasi = [];
+    testi.forEach(function (t) {
+      frasi = frasi.concat(daLeggere(t).match(/[^.?!;]+(?:[.?!;](?!\s)[^.?!;]+)*[.?!;]*/g) || []);
+    });
+    var italiana = window.speechSynthesis.getVoices().filter(function (v) { return /^it/i.test(v.lang); })[0];
+    frasi.forEach(function (f, k) {
+      var u = new SpeechSynthesisUtterance(f);
+      u.lang = 'it-IT';
+      if (italiana) u.voice = italiana;
+      u.rate = scelte.ascolta === 'lenta' ? 0.7 : 0.95;
+      u.onend = function () { if (k === frasi.length - 1 && inCorso === bottone) ferma(); };
+      u.onerror = function () { if (inCorso === bottone) ferma(); };
+      tenute.push(u);
+      window.speechSynthesis.speak(u);
+    });
+  }
+  function bottoneAscolta(nome, testi) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ascolta';
+    b.textContent = b.dataset.nome = nome;
+    b.addEventListener('click', function () { leggi(b, testi()); });
+    return b;
+  }
+
+  // --- parole difficili ---
+  var parole = null;
+  function caricaParole() {
+    if (!parole) {
+      parole = fetch(new URL('../dati/parole.json', qui)).then(function (r) {
+        if (!r.ok) throw new Error('parole');
+        return r.json();
+      }).then(function (voci) {
+        return voci.map(function (v) {
+          return { nome: v.nome, vuol: v.vuol, cerca: new RegExp('(?<![\\p{L}])(?:' + v.cerca + ')(?![\\p{L}])', 'iu') };
+        });
+      }).catch(function () { parole = null; return []; });
+    }
+    return parole;
+  }
+
+  // --- sulla domanda ---
+  function testo(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function opzioni(scheda) {
+    return Array.prototype.map.call(scheda.querySelectorAll('.opzione'), function (o) {
+      return testo(o.querySelector('.tasto')) + ': ' + testo(o.lastElementChild) + '.';
+    });
+  }
+  function aggiorna() {
+    if (inCorso && !inCorso.isConnected) ferma();
+    var domanda = document.querySelector('.esercizio #domanda');
+    if (!domanda) return;
+    var scheda = domanda.closest('.esercizio');
+
+    var ascolta = scheda.querySelector('.ascolta-domanda');
+    if (scelte.ascolta && !ascolta) {
+      ascolta = bottoneAscolta('Ascolta', function () { return [testo(domanda)].concat(opzioni(scheda)); });
+      ascolta.classList.add('ascolta-domanda');
+      domanda.after(ascolta);
+    } else if (!scelte.ascolta && ascolta) ascolta.remove();
+
+    var feedback = scheda.querySelector('.feedback');
+    var spiega = feedback && feedback.querySelector('.ascolta');
+    if (feedback && scelte.ascolta && !spiega) {
+      feedback.append(bottoneAscolta('Ascolta la spiegazione', function () {
+        return Array.prototype.filter.call(feedback.children, function (c) { return !c.matches('button'); }).map(testo);
+      }));
+    } else if (spiega && !scelte.ascolta) spiega.remove();
+
+    var box = scheda.querySelector('.parole');
+    if (!scelte.parole) {
+      if (box) box.remove();
+      return;
+    }
+    if (box || scheda.dataset.parole) return;
+    scheda.dataset.parole = 'si';
+    caricaParole().then(function (voci) {
+      if (!scheda.isConnected || !scelte.parole) { delete scheda.dataset.parole; return; }
+      var tutto = [testo(domanda)].concat(opzioni(scheda)).join(' ');
+      var trovate = voci.filter(function (v) { return v.cerca.test(tutto); });
+      if (!trovate.length) return;
+      var dl = document.createElement('dl');
+      dl.className = 'parole';
+      dl.setAttribute('aria-label', 'Parole difficili');
+      trovate.forEach(function (v) {
+        var div = document.createElement('div');
+        var dt = document.createElement('dt');
+        var dd = document.createElement('dd');
+        dt.textContent = v.nome;
+        dd.textContent = v.vuol;
+        div.append(dt, dd);
+        dl.append(div);
+      });
+      (scheda.querySelector('.ascolta-domanda') || domanda).after(dl);
+    });
+  }
+
+  // --- pannello ---
+  function costruisci() {
+    var testata = document.querySelector('.testata');
+    var tema = testata && testata.querySelector('.tema');
+    if (!tema) return;
+    var d = document.createElement('details');
+    d.className = 'lettura';
+    d.innerHTML = '<summary title="Aiuti alla lettura"><span aria-hidden="true">Aa</span><span class="solo-lettori">Aiuti alla lettura</span></summary>' +
+      '<form class="lettura-pannello">' + GRUPPI.map(function (g) {
+        return '<fieldset><legend>' + g[1] + '</legend><div class="scelta-fila">' + g[2].map(function (v) {
+          return '<label class="scelta-voce"><input type="radio" name="' + g[0] + '" value="' + v[0] + '"' +
+            ((scelte[g[0]] || '') === v[0] ? ' checked' : '') + '><span>' + v[1] + '</span></label>';
+        }).join('') + '</div></fieldset>';
+      }).join('') + '</form>';
+    tema.before(d);
+    d.querySelector('form').addEventListener('change', function (ev) {
+      if (ev.target.value) scelte[ev.target.name] = ev.target.value;
+      else delete scelte[ev.target.name];
+      try { localStorage.setItem(CHIAVE, JSON.stringify(scelte)); } catch (e) { /* solo per ora */ }
+      if (ev.target.name === 'ascolta') ferma();
+      if (ev.target.name === 'parole') {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-parole]'), function (s) { delete s.dataset.parole; });
+      }
+      applica();
+      aggiorna();
+    });
+    d.querySelector('form').addEventListener('submit', function (ev) { ev.preventDefault(); });
+    document.addEventListener('click', function (ev) { if (d.open && !d.contains(ev.target)) d.open = false; });
+    d.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+
+    var palco = document.getElementById('palco');
+    if (palco) {
+      new MutationObserver(aggiorna).observe(palco, { childList: true, subtree: true });
+      aggiorna();
+    }
+    window.addEventListener('pagehide', ferma);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', costruisci);
+  else costruisci();
+})();

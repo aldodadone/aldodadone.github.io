@@ -7,7 +7,7 @@
 .prova-timer{display:inline-flex;align-items:center;border-radius:999px;background:var(--t2);padding:8px 16px;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prova-timer.urgente{background:var(--t3);color:var(--terracotta-scuro)}
 .prova-griglia{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
-.prova-griglia button{display:grid;place-items:center;height:32px;border:2px solid var(--linea);border-radius:10px;background:var(--fondo);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.prova-griglia button{min-width:0;padding:0;display:grid;place-items:center;height:32px;border:2px solid var(--linea);border-radius:10px;background:var(--fondo);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .prova-griglia button:hover{border-color:var(--testo)}
 .prova-griglia button.datta{background:var(--t2);border-color:var(--acqua)}
 .prova-griglia button.segnata{background:var(--t1);border-color:var(--senape)}

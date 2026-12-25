@@ -1,0 +1,357 @@
+[
+ {
+  "nome": "a parità di",
+  "cerca": "a parità d[iae]\\w*|a parità",
+  "vuol": "se questa cosa resta uguale nei casi che confronti"
+ },
+ {
+  "nome": "abbinamento",
+  "cerca": "abbinament[oi]",
+  "vuol": "due cose messe insieme perché vanno d’accordo"
+ },
+ {
+  "nome": "affetto da",
+  "cerca": "affett[oaie]",
+  "vuol": "che ha una malattia"
+ },
+ {
+  "nome": "al massimo",
+  "cerca": "al massimo",
+  "vuol": "non più di: quel numero o di meno"
+ },
+ {
+  "nome": "almeno",
+  "cerca": "almeno",
+  "vuol": "non meno di: quel numero o di più"
+ },
+ {
+  "nome": "assorbire",
+  "cerca": "assorb(?:e|ono|ire|ito|ita)",
+  "vuol": "prendere dentro di sé"
+ },
+ {
+  "nome": "attendersi",
+  "cerca": "ci si aspetta|ci si attende|si attend(?:e|ono)|si aspetta",
+  "vuol": "pensare che succederà, con un ragionamento"
+ },
+ {
+  "nome": "caratterizzare",
+  "cerca": "caratterizza(?:no)?",
+  "vuol": "essere tipico di qualcosa"
+ },
+ {
+  "nome": "carenza",
+  "cerca": "carenz[ae]",
+  "vuol": "quando manca una cosa o ce n’è troppo poca"
+ },
+ {
+  "nome": "cedere",
+  "cerca": "ced(?:e|ono|ere|uto|uta|uti)",
+  "vuol": "dare qualcosa ad altri"
+ },
+ {
+  "nome": "ciascuno",
+  "cerca": "ciascun[oa]?",
+  "vuol": "ogni persona o ogni cosa, una per una"
+ },
+ {
+  "nome": "compatibile",
+  "cerca": "compatibil[ei]",
+  "vuol": "che può andare d’accordo con i dati, che non li contraddice"
+ },
+ {
+  "nome": "compiere",
+  "cerca": "compi(?:e|ono|ere|uto|uti)",
+  "vuol": "fare, portare a termine"
+ },
+ {
+  "nome": "complessivo",
+  "cerca": "complessiv[oaei]",
+  "vuol": "totale, di tutto insieme"
+ },
+ {
+  "nome": "condotto",
+  "cerca": "condott[oi]",
+  "vuol": "un tubo in cui passa un liquido o un gas"
+ },
+ {
+  "nome": "costante",
+  "cerca": "costante|costanti",
+  "vuol": "che non cambia; oppure un numero fisso di una formula"
+ },
+ {
+  "nome": "dedurre",
+  "cerca": "dedurre|deduce|si può concludere|concludere",
+  "vuol": "capire una cosa ragionando sui dati"
+ },
+ {
+  "nome": "determinare",
+  "cerca": "determina(?:no|re|ta|to)?",
+  "vuol": "decidere, essere la causa di qualcosa"
+ },
+ {
+  "nome": "di norma",
+  "cerca": "di norma",
+  "vuol": "quasi sempre, nei casi normali"
+ },
+ {
+  "nome": "diluire",
+  "cerca": "dilui(?:sce|scono|re|to|ta)|diluizione",
+  "vuol": "aggiungere acqua, o un altro liquido, per avere una soluzione meno concentrata"
+ },
+ {
+  "nome": "dispersioni",
+  "cerca": "dispersion[ei]",
+  "vuol": "calore o energia che si perde nell’ambiente"
+ },
+ {
+  "nome": "dissociarsi",
+  "cerca": "dissocia(?:no|to|ta|ti)?|dissociazione",
+  "vuol": "dividersi in ioni"
+ },
+ {
+  "nome": "entrambi",
+  "cerca": "entramb[ie]",
+  "vuol": "tutti e due"
+ },
+ {
+  "nome": "ereditare",
+  "cerca": "eredita(?:no|re|to)?|ereditari[oaei]",
+  "vuol": "ricevere dai genitori attraverso il DNA"
+ },
+ {
+  "nome": "esaurirsi",
+  "cerca": "esauri(?:sce|scono|to|rsi)",
+  "vuol": "finire del tutto"
+ },
+ {
+  "nome": "favorire",
+  "cerca": "favori(?:sce|scono|re|to|ta)",
+  "vuol": "aiutare a succedere"
+ },
+ {
+  "nome": "finché",
+  "cerca": "finché",
+  "vuol": "fino al momento in cui"
+ },
+ {
+  "nome": "fornire",
+  "cerca": "forni(?:sce|scono|re|to|ta|ti)",
+  "vuol": "dare quello che serve"
+ },
+ {
+  "nome": "fune",
+  "cerca": "fun[ei]",
+  "vuol": "una corda robusta"
+ },
+ {
+  "nome": "galleggiare",
+  "cerca": "galleggia(?:no|re)?",
+  "vuol": "restare a galla, senza andare a fondo"
+ },
+ {
+  "nome": "ideale",
+  "cerca": "ideal[ei]",
+  "vuol": "perfetto, come nella teoria e non nella realtà"
+ },
+ {
+  "nome": "immerso",
+  "cerca": "immers[oaei]",
+  "vuol": "messo dentro un liquido"
+ },
+ {
+  "nome": "impedire",
+  "cerca": "impedi(?:sce|scono|re|to|ta)",
+  "vuol": "non far succedere, bloccare"
+ },
+ {
+  "nome": "in eccesso",
+  "cerca": "in eccesso|eccesso",
+  "vuol": "in quantità maggiore di quella che serve"
+ },
+ {
+  "nome": "in media",
+  "cerca": "in media",
+  "vuol": "facendo la media: a volte di più, a volte di meno"
+ },
+ {
+  "nome": "in prevalenza",
+  "cerca": "in prevalenza|prevalente|prevalentemente",
+  "vuol": "per la maggior parte"
+ },
+ {
+  "nome": "incomprimibile",
+  "cerca": "incomprimibil[ei]",
+  "vuol": "che non si può schiacciare per fargli occupare meno spazio"
+ },
+ {
+  "nome": "indotto",
+  "cerca": "indott[oaei]",
+  "vuol": "fatto nascere da qualcos’altro"
+ },
+ {
+  "nome": "mentre",
+  "cerca": "mentre",
+  "vuol": "nello stesso momento; oppure «invece»"
+ },
+ {
+  "nome": "modulo",
+  "cerca": "in modulo|il modulo|modulo",
+  "vuol": "il valore di una grandezza senza il segno, oppure quanto è lungo un vettore"
+ },
+ {
+  "nome": "neutralizzare",
+  "cerca": "neutralizza(?:no|re|to)?|neutralizzazione",
+  "vuol": "annullare l’effetto acido o basico"
+ },
+ {
+  "nome": "notazione scientifica",
+  "cerca": "notazione scientifica",
+  "vuol": "scrivere un numero con le potenze di 10, per esempio 3 · 10⁵"
+ },
+ {
+  "nome": "opposto",
+  "cerca": "oppost[oaei]",
+  "vuol": "contrario, dall’altra parte"
+ },
+ {
+  "nome": "percorrere",
+  "cerca": "percorr(?:e|ono|ere)|percors[oaie]",
+  "vuol": "fare una strada, passare attraverso"
+ },
+ {
+  "nome": "perpendicolare",
+  "cerca": "perpendicolar[ei]|perpendicolarmente",
+  "vuol": "che forma un angolo di 90 gradi"
+ },
+ {
+  "nome": "plausibile",
+  "cerca": "plausibil[ei]",
+  "vuol": "che può essere vero, credibile"
+ },
+ {
+  "nome": "portatore",
+  "cerca": "portat(?:ore|rice|ori|rici)(?: san[oaie])?",
+  "vuol": "chi ha nel DNA la variante di una malattia e può trasmetterla, di solito senza avere la malattia"
+ },
+ {
+  "nome": "privo di",
+  "cerca": "priv[oaei]",
+  "vuol": "senza"
+ },
+ {
+  "nome": "proporzionale",
+  "cerca": "(?:inversamente |direttamente )?proporzional[ei]",
+  "vuol": "quando due cose cambiano insieme con la stessa regola: se una raddoppia, raddoppia anche l’altra. Se è «inversamente», quando una raddoppia l’altra si dimezza"
+ },
+ {
+  "nome": "provocare",
+  "cerca": "provoca(?:no|re|ta|to)?",
+  "vuol": "far succedere, essere la causa"
+ },
+ {
+  "nome": "puntiforme",
+  "cerca": "puntiform[ei]",
+  "vuol": "così piccolo che si può disegnare come un punto"
+ },
+ {
+  "nome": "quota",
+  "cerca": "quota|quote",
+  "vuol": "una parte del totale; oppure l’altezza rispetto a terra"
+ },
+ {
+  "nome": "racchiudere",
+  "cerca": "racchiu(?:de|dono|so|sa|dere)",
+  "vuol": "tenere dentro, chiudere tutto intorno"
+ },
+ {
+  "nome": "recipiente",
+  "cerca": "recipient[ei]",
+  "vuol": "un contenitore, come una bottiglia o una scatola"
+ },
+ {
+  "nome": "rettilineo",
+  "cerca": "rettiline[oaei]",
+  "vuol": "che va dritto, in linea retta"
+ },
+ {
+  "nome": "rispetto a",
+  "cerca": "rispetto a\\w*",
+  "vuol": "in confronto a"
+ },
+ {
+  "nome": "risultante",
+  "cerca": "risultante|risultanti",
+  "vuol": "quello che si ottiene sommando tutto insieme"
+ },
+ {
+  "nome": "rivestire",
+  "cerca": "riveste|rivestono|rivestit[oaei]|rivestimento",
+  "vuol": "coprire tutto intorno"
+ },
+ {
+  "nome": "scambiare",
+  "cerca": "scambi(?:a|ano|are|o)",
+  "vuol": "dare una cosa e riceverne un’altra"
+ },
+ {
+  "nome": "sciogliere",
+  "cerca": "scio(?:glie|lgono|gliere|lto|lta|lti|lte)|disciolt[oaei]",
+  "vuol": "mescolare un solido in un liquido finché non si vede più"
+ },
+ {
+  "nome": "sezione",
+  "cerca": "sezion[ei]",
+  "vuol": "la superficie che vedi se tagli un tubo o un filo"
+ },
+ {
+  "nome": "sollevare",
+  "cerca": "solleva(?:to|ta|re|no)?",
+  "vuol": "alzare da terra"
+ },
+ {
+  "nome": "sottrarre",
+  "cerca": "sottra(?:e|rre|tto)",
+  "vuol": "togliere"
+ },
+ {
+  "nome": "spinta",
+  "cerca": "spinta|spinte",
+  "vuol": "una forza che preme in una direzione"
+ },
+ {
+  "nome": "spontaneo",
+  "cerca": "spontane[oaei]",
+  "vuol": "che avviene da solo, senza aiuto dall’esterno"
+ },
+ {
+  "nome": "successivo",
+  "cerca": "successiv[oaei]",
+  "vuol": "che viene dopo"
+ },
+ {
+  "nome": "tranne",
+  "cerca": "tranne|eccetto",
+  "vuol": "tutti, ma non questo"
+ },
+ {
+  "nome": "trascurare",
+  "cerca": "trascurando|trascurabil[ei]|trascur\\w+",
+  "vuol": "non considerare una cosa, perché ha un effetto molto piccolo"
+ },
+ {
+  "nome": "trattenere",
+  "cerca": "tratt(?:iene|engono|enere)",
+  "vuol": "non lasciare andare"
+ },
+ {
+  "nome": "tratto",
+  "cerca": "tratt[oi]",
+  "vuol": "un pezzo, una parte"
+ },
+ {
+  "nome": "urtare",
+  "cerca": "urta(?:no|re)?|urto|urti",
+  "vuol": "colpire muovendosi"
+ }
+]
