@@ -7,14 +7,14 @@
   'use strict';
   window.ScritturaSpazi = {
     creativa: {
-      nome: 'Scrittura creativa', breve: 'Creativa', testi: 'Storie', nuovo: 'Nuova', capitoli: 'Capitoli',
+      nome: 'Scrittura creativa', breve: 'Creativa', testi: 'Storie', progetto: 'Storia', nuovo: 'Nuova', capitoli: 'Capitoli',
       struttura: { uno: 'Capitolo', sotto: 'Scena', nuovo: 'Nuovo capitolo', nuovoSotto: 'Nuova scena', vuoto: 'Dividi la storia in capitoli, e i capitoli in scene. Poi li riordini da qui.' },
       invito: 'Comincia la tua storia, o incolla un testo.',
       promemoria: 'Sono suggerimenti, non correzioni. Il controllo riconosce le parole, ma non il contesto: un personaggio può parlare come vuole.',
       esempio: ['La finestra di Marta (esempio)', '<p>La finestra di Marta dava sul cortile. Ogni sera, dalla finestra, contava le luci accese: quella dei vicini, quella dell’anziano del terzo piano, quella che non si spegneva mai.</p><p>Quella sera la finestra era rimasta aperta. Qualcuno, in cortile, parlava a bassa voce.</p><blockquote><p>«Ciao a tutti», disse Nadir. «Scusate il ritardo.»</p></blockquote><p>Marta chiuse la finestra, poi la riaprì. I ragazzi del palazzo erano già scesi, e con loro la ragazza costretta in sedia a rotelle che ogni giovedì vinceva a carte.</p>']
     },
     accademica: {
-      nome: 'Scrittura accademica', breve: 'Accademica', testi: 'Lavori', nuovo: 'Nuovo', capitoli: 'Sezioni',
+      nome: 'Scrittura accademica', breve: 'Accademica', testi: 'Lavori', progetto: 'Lavoro', nuovo: 'Nuovo', capitoli: 'Sezioni',
       struttura: { uno: 'Sezione', sotto: 'Sottosezione', nuovo: 'Nuova sezione', nuovoSotto: 'Nuova sottosezione', vuoto: 'Dividi il lavoro in sezioni e sottosezioni. Poi le riordini da qui.' },
       invito: 'Comincia a scrivere, o incolla un testo.',
       promemoria: 'Sono suggerimenti, non correzioni. Il controllo riconosce le parole, ma non il contesto: in una citazione restano quelle della fonte.',

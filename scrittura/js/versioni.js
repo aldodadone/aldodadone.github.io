@@ -1,81 +1,14 @@
 /* ==========================================================================
-   Le versioni precedenti di ogni testo, nel browser di chi scrive (IndexedDB).
+   Le versioni precedenti di ogni testo (vedi deposito.js per dove stanno).
    Se ne salva una quando si ricomincia a scrivere, com'era il testo, e una ogni
-   dieci minuti di lavoro. Quelle con un nome restano sempre; delle altre se ne
-   tengono al massimo QUANTE, togliendo per prime le più ravvicinate.
+   dieci minuti di lavoro.
    ========================================================================== */
 (function () {
   'use strict';
-  var A = window.ScritturaArchivio, P = window.ScritturaFoglio, D = window.ScritturaDocumento, C = window.ScritturaConfronto, crea = P.crea;
+  var A = window.ScritturaArchivio, T = window.ScritturaPassaggi, P = window.ScritturaFoglio, D = window.ScritturaDocumento, C = window.ScritturaConfronto, crea = P.crea;
   function $(id) { return document.getElementById(id); }
-  var OGNI = 10 * 60000, QUANTE = 40, RECENTI = 10, ORFANE = 30 * 86400000;
-
-  /* ---------- archivio ---------- */
-  var memoria = null; /* se il browser non concede IndexedDB, valgono finché la pagina è aperta */
-  var apertura = new Promise(function (si, no) {
-    var r = indexedDB.open('aldodadone.scrittura', 1);
-    r.onupgradeneeded = function () { r.result.createObjectStore('versioni', { keyPath: 'id' }).createIndex('testo', 'testo'); };
-    r.onsuccess = function () { si(r.result); };
-    r.onerror = r.onblocked = function () { no(r.error); };
-  }).catch(function () { memoria = []; return null; });
-
-  function fai(modo, fn) {
-    return apertura.then(function (db) {
-      return new Promise(function (si, no) {
-        var t = db.transaction('versioni', modo), r = fn(t.objectStore('versioni'));
-        t.oncomplete = function () { si(r && r.result); };
-        t.onerror = t.onabort = function () { no(t.error); };
-      });
-    });
-  }
-  function elenco(testo) {
-    return apertura.then(function (db) {
-      return db ? fai('readonly', function (s) { return s.index('testo').getAll(testo); }) : memoria.filter(function (v) { return v.testo === testo; });
-    }).then(function (l) { return l.sort(function (a, b) { return b.quando - a.quando; }); });
-  }
-  function scrivi(v) {
-    return apertura.then(function (db) {
-      if (db) return fai('readwrite', function (s) { return s.put(v); });
-      memoria = memoria.filter(function (x) { return x.id !== v.id; }).concat(v);
-    });
-  }
-  function togli(ids) {
-    return apertura.then(function (db) {
-      if (db) return fai('readwrite', function (s) { ids.forEach(function (id) { s.delete(id); }); });
-      memoria = memoria.filter(function (v) { return ids.indexOf(v.id) < 0; });
-    });
-  }
-
-  function quante(html) {
-    var d = new DOMParser().parseFromString(html.replace(/<\/(?:p|h\d|li|blockquote)>|<br>/g, '$& '), 'text/html');
-    return (d.body.textContent.match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu) || []).length;
-  }
-  /* non si salva due volte di fila la stessa stesura */
-  function aggiungi(c, quando, nome) {
-    return elenco(c.id).then(function (l) {
-      var u = l[0];
-      if (u && u.html === c.html && u.titolo === c.titolo) {
-        if (!nome) return u;
-        u.nome = nome;
-        return scrivi(u).then(function () { return u; });
-      }
-      var v = { id: A.nuovoId(), testo: c.id, quando: quando || Date.now(), titolo: c.titolo, html: c.html, parole: quante(c.html) };
-      if (nome) v.nome = nome;
-      return scrivi(v).then(function () { return sfoltisci([v].concat(l)); }).then(function () { return v; });
-    });
-  }
-  function sfoltisci(l) {
-    var libere = l.filter(function (v) { return !v.nome; }).sort(function (a, b) { return b.quando - a.quando; }), via = [];
-    while (libere.length > QUANTE) {
-      var k = RECENTI, poco = Infinity;
-      for (var i = RECENTI; i < libere.length - 1; i++) {
-        var vuoto = libere[i - 1].quando - libere[i + 1].quando;
-        if (vuoto < poco) { poco = vuoto; k = i; }
-      }
-      via.push(libere.splice(k, 1)[0].id);
-    }
-    return via.length ? togli(via) : null;
-  }
+  var V = window.ScritturaDeposito, elenco = V.elenco, aggiungi = V.aggiungi, quante = V.quante;
+  var OGNI = 10 * 60000, ORFANE = 30 * 86400000;
 
   /* ---------- salvataggio da sole ---------- */
   var ora = { id: null }; /* { id, base: com'era all'apertura, ultima: quando si è salvata l'ultima versione } */
@@ -100,24 +33,17 @@
 
   /* le versioni dei testi eliminati spariscono dopo un mese, non subito: c'è chi ci ripensa */
   setTimeout(function () {
-    apertura.then(function (db) {
+    V.tutte().then(function (l) {
       var vivi = A.tutti().map(function (t) { return t.id; });
-      if (!db || !vivi.length) return;
-      return fai('readonly', function (s) { return s.getAll(); }).then(function (l) {
-        var via = l.filter(function (v) { return vivi.indexOf(v.testo) < 0 && Date.now() - v.quando > ORFANE; }).map(function (v) { return v.id; });
-        return via.length ? togli(via) : null;
-      });
+      if (!vivi.length) return;
+      var via = l.filter(function (v) { return vivi.indexOf(v.testo) < 0 && Date.now() - v.quando > ORFANE; }).map(function (v) { return v.id; });
+      return via.length ? V.togli(via) : null;
     }).catch(function () { /* si riprova alla prossima visita */ });
   }, 5000);
 
   /* ---------- finestra ---------- */
   var finestra = $('finestra-versioni'), scelta = null;
-  function giorno(ms) {
-    var d = new Date(ms), oggi = new Date(), ieri = new Date(Date.now() - 86400000);
-    var g = d.toDateString() === oggi.toDateString() ? 'Oggi' : d.toDateString() === ieri.toDateString() ? 'Ieri'
-      : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: d.getFullYear() === oggi.getFullYear() ? undefined : 'numeric' });
-    return g + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-  }
+  var giorno = window.ScritturaComune.giorno;
   function scarto(v) {
     var n = v.parole - quante(P.contenuto().html);
     return P.plurale(v.parole, 'parola', 'parole') + (n ? ' · ' + P.plurale(Math.abs(n), 'parola', 'parole') + (n > 0 ? ' in più' : ' in meno') + ' di adesso' : '');
@@ -138,12 +64,16 @@
         b.type = 'button';
         li.style.setProperty('--i', i);
         b.append(crea('b', '', v.nome || giorno(v.quando)), crea('span', '', (v.nome ? giorno(v.quando) + ' · ' : '') + scarto(v)));
-        b.addEventListener('click', function () { mostraUna(v); });
+        b.addEventListener('click', function () {
+          T.passa(function () { mostraUna(v); }, { finestra: [finestra, laFinestra], 'titolo-finestra': [b.querySelector('b'), ilTitolo], domanda: [$('versioni-elenco'), function () { return $('versioni-una'); }] }, 'avanti');
+        });
         li.appendChild(b);
         ul.appendChild(li);
       });
     }).catch(function () { $('versioni-esito').textContent = 'Non riesco a leggere le versioni in questo browser.'; });
   }
+  function laFinestra() { return finestra; }
+  function ilTitolo() { return $('t-versioni'); }
   function mostraUna(v) {
     scelta = v;
     $('versioni-elenco').hidden = true;
@@ -183,11 +113,18 @@
   $('apri-versioni').addEventListener('click', function () {
     P.salva();
     $('versione-nome').value = '';
-    mostraElenco().then(function () { finestra.showModal(); finestra.scrollTop = 0; });
+    mostraElenco().then(function () { T.apri(finestra, $('apri-versioni')); });
   });
-  $('chiudi-versioni').addEventListener('click', function () { finestra.close(); });
-  finestra.addEventListener('click', function (e) { if (e.target === finestra) finestra.close(); });
-  $('versioni-indietro').addEventListener('click', function () { mostraElenco().then(function () { $('t-versioni').focus({ preventScroll: true }); }); });
+  $('chiudi-versioni').addEventListener('click', function () { T.chiudi(finestra); });
+  T.segui(finestra);
+  $('versioni-indietro').addEventListener('click', function () { 
+    T.passa(function () {
+      $('versioni-elenco').hidden = false;
+      $('versioni-una').hidden = true;
+      $('t-versioni').textContent = 'Versioni';
+    }, { finestra: [finestra, laFinestra], domanda: [$('versioni-una'), function () { return $('versioni-elenco'); }] }, 'indietro');
+    mostraElenco().then(function () { $('t-versioni').focus({ preventScroll: true }); });
+  });
   $('riprendi-versione').addEventListener('click', function () { riprendi(scelta); });
   $('modulo-versione').addEventListener('submit', function (e) {
     e.preventDefault();
