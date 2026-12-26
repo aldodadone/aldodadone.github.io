@@ -1,7 +1,7 @@
 /* ==========================================================================
    Solo in Accademica: un foglio unico, che non si divide mai.
-   - Scorrendo veloce la pagina si allontana e a destra compare il filo, con una
-     tappa per sezione; rallentando torna vicina. Il filo si può anche tirare.
+   - Scorrendo a destra compare il filo, con una tappa per sezione, che si può
+     anche tirare. Il testo resta fermo com'è.
    - Accanto a ogni titolo c'è scritto a che punto è la sezione. «Da fare» e
      «In corso» vengono da sole, «Finita» la dice chi scrive: è data-stato="2"
      sul titolo, e viaggia con il testo.
@@ -41,7 +41,7 @@
   function presto() { if (!attesa) attesa = requestAnimationFrame(misura); }
   function misura() {
     attesa = 0;
-    if (gira || cur.s !== 1 || !qui()) return; /* si riprova quando la pagina si posa */
+    if (!qui()) return;
     var r = pagina.getBoundingClientRect(), f = foglio.getBoundingClientRect();
     pagY = r.top + window.scrollY;
     tappe = [].filter.call(foglio.children, function (e) { return e.nodeName === 'H2'; }).map(function (h) {
@@ -91,37 +91,7 @@
     ultima = -1;
   }
 
-  /* ---------- la distanza: una molla sola, si può interrompere in ogni momento ----------
-     o: di quanto la pagina è spostata dal suo posto; s: quanto è lontana (1 vicina, 0.5 lontana) */
-  var LONTANA = 0.5, cur = { o: 0, s: 1 }, meta = { o: 0, s: 1 }, gira = 0, prima = 0;
-  /* sul telefono si accosta a sinistra, così i titoli lunghi ci stanno */
-  function lato(s) { return P.stretto.matches ? -(pagLargo * (1 - s) / 2 - 20) * (1 - s) / (1 - LONTANA) : 0; }
-  var pagLargo = 0;
-  function applica() { pagina.style.transform = cur.s === 1 ? '' : 'translate(' + lato(cur.s) + 'px,' + cur.o + 'px) scale(' + cur.s + ')'; }
-  function passo(t) {
-    var k = 1 - Math.exp(-Math.min(40, t - prima || 16) / 105);
-    prima = t;
-    cur.o += (meta.o - cur.o) * k;
-    cur.s += (meta.s - cur.s) * k;
-    if (Math.abs(meta.o - cur.o) < 0.4 && Math.abs(meta.s - cur.s) < 0.0008) {
-      cur = { o: meta.o, s: meta.s };
-      gira = 0;
-      applica();
-      if (cur.s === 1) { misura(); document.dispatchEvent(new Event('scrittura:posata')); }
-      return;
-    }
-    applica();
-    gira = requestAnimationFrame(passo);
-  }
-  function verso(o, s) {
-    meta = { o: o, s: s };
-    if (gira || (cur.s === s && cur.o === o)) return;
-    pagLargo = pagina.offsetWidth;
-    prima = performance.now();
-    gira = requestAnimationFrame(passo);
-  }
-  function lontana(si) { carta.classList.toggle('da-lontano', si); }
-
+  /* ---------- scorrendo compare il filo ---------- */
   var y0 = 0, t0 = 0, vel = 0, posa, scritto = 0;
   foglio.addEventListener('input', function () { scritto = performance.now(); });
   window.addEventListener('scroll', function () {
@@ -132,20 +102,10 @@
     segna(tira ? tira.i : dove());
     if (dt > 150 || dt < 1 || d > innerHeight) { vel = 0; return; } /* fermi da un po', o un salto fatto da un comando */
     vel += (d / dt - vel) * 0.25;
-    if (t - scritto < 500) return; /* la pagina che segue chi scrive non è uno slancio */
-    if (vel > 0.25 && !filo.classList.contains('moto')) { filo.classList.add('moto'); carta.classList.add('in-moto'); }
+    if (t - scritto < 500) return; /* la pagina che segue chi scrive non cerca un punto */
+    if (vel > 0.25) filo.classList.add('moto');
     clearTimeout(posa);
-    posa = setTimeout(function () {
-      vel = 0;
-      lontana(false);
-      verso(0, 1);
-      posa = setTimeout(function () { filo.classList.remove('moto'); carta.classList.remove('in-moto'); }, 900);
-    }, 140);
-    if (!P.movimento()) return;
-    var s = 1 - fra(0, (vel - 1) / 2.6, 1) * (1 - LONTANA), m = innerHeight * 0.45 - pagY + window.scrollY;
-    lontana(s < 0.72);
-    verso(m * (1 - s), s);
-    if (cur.s < 0.999) { cur.o = m * (1 - cur.s); applica(); }
+    posa = setTimeout(function () { vel = 0; filo.classList.remove('moto'); }, 1000);
   }, { passive: true });
 
   /* ---------- il filo ---------- */
@@ -162,7 +122,7 @@
   /* la sezione che si sta guardando; in fondo alla pagina si guarda più in basso, se no le ultime non arriverebbero mai */
   function dove() {
     var resta = document.documentElement.scrollHeight - innerHeight - window.scrollY;
-    var a = (window.scrollY + innerHeight * 0.35 + Math.max(0, innerHeight * 0.6 - resta) - pagY - cur.o) / cur.s, q = 0;
+    var a = (window.scrollY + innerHeight * 0.35 + Math.max(0, innerHeight * 0.6 - resta)) - pagY, q = 0;
     tappe.forEach(function (t, i) { if (t.y < a) q = i; });
     return q;
   }

@@ -61,7 +61,7 @@
     return { nodo: n, da: a, a: a, pezzi: [{ t: anno }], mostra: anno, forte: false };
   }
   function mostra() {
-    pronta = document.activeElement === foglio && !pagina.style.transform ? indovina() : null; /* mentre la pagina si muove le misure sono false */
+    pronta = document.activeElement === foglio ? indovina() : null;
     var r = pronta && getSelection().getRangeAt(0).getClientRects()[0];
     if (!r) { nascondi(); return; }
     var stile = getComputedStyle(foglio), q = pagina.getBoundingClientRect(), f = foglio.getBoundingClientRect(), diNuovo = eco.hidden || eco.textContent !== pronta.mostra;
@@ -94,7 +94,6 @@
   eco.addEventListener('click', accetta);
   foglio.addEventListener('input', mostra);
   document.addEventListener('selectionchange', function () { if (!eco.hidden && document.activeElement !== eco) mostra(); });
-  document.addEventListener('scrittura:posata', mostra);
   document.addEventListener('scrittura:aperto', nascondi);
   foglio.addEventListener('keydown', function (e) {
     if (!pronta) return;
