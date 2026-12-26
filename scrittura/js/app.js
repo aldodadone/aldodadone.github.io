@@ -583,11 +583,16 @@
   var RADIO = 'aldodadone.scrittura.radio';
   var volume = $('volume'), statoRadio = $('radio-stato'), radioScelta = null, inPausa = false, inProva = null;
   var bottoniSuono = [].slice.call(document.querySelectorAll('[data-suono]'));
+  var suonoSuo = null;
   function segnaSuoni() {
     var accesi = [].filter.call($('blocco-suoni').querySelectorAll('[data-suono],[data-radio]'), function (b) { return b.getAttribute('aria-pressed') === 'true'; }), suona = accesi.length > 0;
     $('che-suona').textContent = accesi.map(function (b) { return (b.querySelector('b') || b).textContent.trim(); }).join(', ');
     $('suoni').classList.toggle('suona', suona);
-    $('ferma-suoni').hidden = !suona;
+    /* il suono del progetto non parte da solo: si accende da qui */
+    var suo = bottoniSuono.filter(function (b) { return b.dataset.suono === suonoSuo; })[0];
+    $('ferma-suoni').hidden = !suona && !suo;
+    $('ferma-suoni').querySelector('b').textContent = suona ? 'Spegni l’audio' : 'Accendi l’audio';
+    if (!suona && suo) $('che-suona').textContent = suo.textContent.trim();
     clearTimeout(riposo);
     if (suona && !suonava) ultimoTocco = Date.now();
     suonava = suona;
@@ -632,10 +637,12 @@
   bottoniSuono.forEach(function (b) {
     b.addEventListener('click', function () { suono(b, b.getAttribute('aria-pressed') !== 'true'); });
   });
-  $('ferma-suoni').addEventListener('click', function () {
+  function soloSuono(nome) {
     S.spegniRadio();
-    bottoniSuono.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') suono(b, false); });
-  });
+    bottoniSuono.forEach(function (b) { var si = b.dataset.suono === nome; if (si !== (b.getAttribute('aria-pressed') === 'true')) suono(b, si); });
+  }
+  $('ferma-suoni').addEventListener('click', function () { soloSuono(suonava ? null : suonoSuo); });
+  document.addEventListener('scrittura:aspetto', function (e) { suonoSuo = e.detail.suono; segnaSuoni(); });
 
   function ascolta(url) {
     if (radioScelta === url && !inPausa) { S.spegniRadio(); return; }
@@ -748,6 +755,7 @@
     contenuto: function () { return { id: testo.id, titolo: titolo.value.trim(), html: foglio.innerHTML }; },
     /* tutto il testo in una volta: una versione ripresa */
     metti: function (t, html) { titolo.value = t; altezzaTitolo(); foglio.innerHTML = html; cambiato(); controlla(); salva(); },
+    soloSuono: soloSuono,
     evidenzia: function (tutte, una) { altri = { tutte: tutte, scelta: una }; colora(); }
   };
 

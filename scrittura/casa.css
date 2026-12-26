@@ -19,7 +19,7 @@
 
 .scaffale{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 22px}
 .scaffale li{min-width:0;margin:0;padding:0;container-type:inline-size}
-.tomo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;aspect-ratio:4/5;padding:8.5cqi 9cqi;overflow:hidden;border-radius:26px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tomo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;aspect-ratio:4/5;padding:8.5cqi 9cqi;overflow:hidden;border-radius:26px;color:var(--testo);text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tomo b{position:relative;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-family:var(--titoli);font-weight:600;font-size:clamp(16px,11.2cqi,23px);line-height:1.14;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
 .tomo .genere{position:absolute;left:11cqi;top:7.5cqi;font-weight:700;font-size:14px;line-height:1.3}
 .tomo:focus-visible{outline:3px solid var(--acqua);outline-offset:4px}
@@ -30,8 +30,11 @@
 .quaderno b{font-size:clamp(14px,9.4cqi,20px)}
 .copertina{position:absolute;inset:0;width:100%;height:100%}
 .copertina .k1{fill:var(--terracotta);opacity:.45}.copertina .k2{fill:var(--acqua);opacity:.75}.copertina .k3{fill:var(--senape)}
+.tomo[data-carattere="grazie"] b{font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif",serif}
+.tomo[data-carattere="leggibile"] b{font-family:"Atkinson Hyperlegible",var(--testi)}
 .copertina path{fill:none;stroke-width:3;stroke-linecap:round}
 .copertina .onda{stroke:var(--testo);opacity:.75}.copertina .margine{stroke:var(--pulsante);stroke-width:4}.copertina .righe{stroke:var(--linea)}
+.copertina .piena{fill:var(--acqua);stroke:none;opacity:.45}
 .nuovo.tomo{align-items:center;justify-content:center;gap:12px;text-align:center;box-shadow:inset 0 0 0 2.5px var(--testo)}
 .nuovo .piu{width:40px;height:40px}
 .sotto{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin:8px 0 0 2px}
@@ -93,5 +96,8 @@
   .porta-app .tondo-chiudi{position:absolute;right:6px;top:6px}
 }
 @media (max-width:440px){.nuovo-scelte{grid-template-columns:1fr}}
+/* una copertina tenuta premuta: resta lei, il resto sfuma */
+.sfuma :is(.casa-testa,.casa-su,.casa-piede,.porta-app,.scaffale li:not(.preso),.preso .sotto){opacity:.12}
+.preso .tomo{scale:1.03}
 /* tornando dal foglio la copertina riempie tutto lo spazio mentre si rimpicciolisce */
 html::view-transition-new(progetto){height:100%;object-fit:cover}

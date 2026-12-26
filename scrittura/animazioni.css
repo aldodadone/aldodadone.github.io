@@ -58,6 +58,12 @@
     /* colori: passando da una palette all'altra tutto sfuma insieme */
     & :is(body,.barra,.carta,.comandi-testo,.pannello-lingua,.segnalazione,.parte,.formati){transition:background-color .7s ease,color .7s ease,box-shadow .45s ease}
 
+    /* la cascata dell'aspetto: le entrate sono in aspetto.js, che le fa anche tornare indietro */
+    & :is(.casa-testa,.casa-su,.casa-piede,.scaffale li,.sotto){transition:opacity .45s ease}
+    & .piano>*{transition:background-color .45s ease,color .45s ease}
+    & .piano{transition:opacity .3s ease}
+    & .copertina.nuova{animation:m-appare .5s ease}
+
     /* pulsanti: cambiano tinta con calma e cedono appena sotto il dito */
     & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.linguette button,.ambienti label,.scelta label,.colore,.parte-freccia,.tendina-voci>button,.cassetto-dentro button,.cassetto-testa){transition:background-color .45s ease,color .45s ease,box-shadow .45s ease,scale .45s var(--curva)}
     & :is(.pillola,.btn,.tondo-chiudi,.tessere button,.suoni button,.radio,.alternative button,.formati button,.ambienti label,.parte-freccia:not(:disabled)):active{scale:.96;transition-duration:.45s,.45s,.45s,.16s}
