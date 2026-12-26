@@ -74,6 +74,10 @@
     <p class="occhiello">Per chi seguo</p>
     <h1 id="t-tit">Esercizi</h1>
     <p class="lead">Rispondi, leggi perché, vai avanti. Il progresso resta su questo dispositivo, senza account e senza tracciamenti.</p>
+    <a class="riprendi" id="ripassa" href="ripasso.html" hidden>
+      <span><b id="ripassa-quanti">Errori</b><span>Da ripassare oggi</span></span>
+      <span class="vai">Ripassa</span>
+    </a>
     <form class="componi frase" id="componi" aria-label="Scegli che cosa fare" hidden>
       <p>Voglio fare <span class="campo"><select name="cosa" aria-label="Che cosa fare"></select></span>
         di <span class="campo"><select name="materia" aria-label="Materia"></select></span><span data-argomento> su <span class="campo"><select name="argomento" aria-label="Argomento"></select></span></span>
@@ -81,7 +85,7 @@
       <p class="quante-nota" id="quante-nota" role="status"></p>
       <button type="submit" class="btn btn-pieno">Inizia</button>
     </form>
-    <p class="scorciatoie"><a id="ripassa" href="ripasso.html" hidden>Ripassa gli errori</a><a href="progressi.html">I tuoi progressi</a></p>
+    <p class="scorciatoie"><a href="progressi.html">I tuoi progressi</a></p>
   </section>
 
   <section class="wrap" aria-labelledby="t-riprendi" id="blocco-riprendi" hidden>

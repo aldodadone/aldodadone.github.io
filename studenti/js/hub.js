@@ -6,11 +6,11 @@ import { leggiProgresso, statoIndice } from './comune.js?v=202612260100';
 
 const INDICE = 'dati/indice.json';
 
-// il chip del ripasso c'è solo quando serve
+// il riquadro del ripasso c'è solo quando serve
 const { oggi } = daRipassare();
 const ripassa = document.getElementById('ripassa');
 if (ripassa && oggi) {
-  ripassa.textContent = oggi === 1 ? 'Ripassa un errore' : `Ripassa ${oggi} errori`;
+  document.getElementById('ripassa-quanti').textContent = oggi === 1 ? 'Un errore' : `${oggi} errori`;
   ripassa.href = `ripasso.html?m=tutte&n=${Math.min(oggi, 10)}`;
   ripassa.hidden = false;
 }

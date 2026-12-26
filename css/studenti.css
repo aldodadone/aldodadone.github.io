@@ -277,7 +277,11 @@
 .scorciatoie{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .scorciatoie>:is(a,button){box-sizing:border-box;display:inline-flex;align-items:center;min-height:42px;padding:4px 18px;border:0;border-radius:999px;background:var(--t1);color:inherit;font:inherit;font-weight:800;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer}
 .scorciatoie>:is(a,button):hover{background:var(--t2)}
-.scorciatoie>#ripassa{background:var(--t3)}
+/* una riga sola anche sul telefono, così «Inizia» resta vicino */
+#ripassa{flex-wrap:nowrap;box-sizing:border-box;max-width:560px;margin:4px 0 22px;padding:14px 20px}
+#ripassa[hidden]{display:none}
+#ripassa .vai{flex:none}
+[data-vista="compatta"] #ripassa{margin:2px 0 12px;padding:8px 14px}
 .scorciatoie>:is(a,button):focus-visible,.rinforza a:focus-visible,.segnala:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
 .vuoto{margin:0;max-width:36em;color:var(--tenue)}
 #p-niente{margin-top:12px}
