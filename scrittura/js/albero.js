@@ -340,7 +340,7 @@
         spuntano.push(f);
       }
       f.w = w;
-      var d = curva(mezzo + a.tx, a.ty + (w.a === 'radice' ? 84 : w.modo === 'tratto' ? a.th || 0 : 0), mezzo + b.tx, b.ty - (w.modo === 'ramo' || w.modo === 'tratto' ? MEZZO - 1 : 0));
+      var d = curva(mezzo + a.tx, a.ty + (w.a === 'radice' ? 84 : w.modo === 'tratto' ? a.th || 0 : 0), mezzo + b.tx, b.ty - (w.modo === 'ramo' || w.modo === 'tratto' ? MEZZO + 2 : 0));
       if (f.d === d) return;
       f.d = d;
       /* chi c'era già si sposta insieme al suo nodo, senza l'attesa di quando è nato */
