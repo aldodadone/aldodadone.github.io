@@ -1,8 +1,8 @@
 /* ==========================================================================
    Solo nello spazio creativo: l'albero della storia.
    Dal titolo nasce un tronco; personaggi e luoghi sono i suoi rami, e ogni
-   risposta fa crescere il ramo dopo. Il foglio non si chiude e non si copre:
-   si scolorisce, resta dietro, e quando si torna il cursore è dov'era.
+   risposta fa crescere il ramo dopo. Il foglio non si chiude: si
+   scolorisce, e quando si torna il cursore è dov'era.
    Non c'è niente da salvare: quello che si scrive è già al suo posto.
    ========================================================================== */
 (function () {
@@ -55,7 +55,7 @@
     legami: '<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2.500 19c.5-3 2-4.500 4.500-4.500s4 1.500 5 3c1-1.500 2.500-3 5-3s4 1.500 4.500 4.500"/>',
     quando: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', altro: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>', piu: '<path d="M12 5v14M5 12h14"/>'
   };
-  var FOGLIA = 'M0 0C2-11 13-15 22-12C20-2 11 4 0 0Z', NS = 'http://www.w3.org/2000/svg';
+  var NS = 'http://www.w3.org/2000/svg';
 
   /* ---------- quello che c'è scritto ---------- */
   function tipoDi(s) { return TIPI[s.tipo] ? s.tipo : 'personaggio'; }
@@ -112,7 +112,8 @@
   var N = {}, F = {}; /* nodi e fili: ognuno insegue il suo posto */
   var vivo = false, aperto = null, attivo = null, nuovo = null, visti = {}, saltati = {}, testoFermo = [], detto = false;
   var alto = 0, altezza = 0, assesta = 0;
-  var RIGA = 146, PASSO = 166, RACCONTO = 84, BINARIO = 54, PASSAGGIO = 700, racconto = null, tappe = $('albero-tappe');
+  /* CIMA: dove sale il ramo aperto; STACCO: da dove si piega un ramo a dove arriva; MEZZO: metà di un nodo */
+  var RIGA = 142, PASSO = 150, STACCO = 78, MEZZO = 29, CIMA = 176, BINARIO = 54, PASSAGGIO = 700, racconto = null, tappe = $('albero-tappe');
 
   function scheda(id) {
     return elenco().filter(function (s) { return s.id === id; })[0] || (nuovo && nuovo.id === id ? nuovo : null);
@@ -137,67 +138,57 @@
     var l = elenco().slice();
     if (nuovo && !l.some(function (s) { return s.id === nuovo.id; })) l.push(nuovo);
     scena.style.setProperty('--largo', Math.floor(largo - 4) + 'px');
-    var apertura = aperto && scheda(aperto), punto = apertura && puntoDi(apertura), livello = punto ? punto.riga || 0 : -1, dice = null, FUORI = 0.27, LONTANO = 0.12;
-    var y = 96, rigaAperta = -1, ultimaRiga = Math.ceil(l.length / 2);
-    vuole.push({ k: 'radice', tipo: 'radice', x: 0, y: y, testo: titolo(), aria: aperto ? titolo() + ': torna a tutto l’albero' : titolo() + ': torna al testo', v: aperto ? 0.45 : 1 });
-    y += 40;
-    if (!aperto) { dice = { k: l.length ? 'tutto' : 'inizio', y: y + 14, sotto: true, frase: l.length ? 'Tocca un ramo per farlo crescere, o aggiungine uno.' : 'Ogni storia ha qualcuno e un posto. Da chi cominci?' }; y += 66; }
+    var apertura = aperto && scheda(aperto), punto = apertura && puntoDi(apertura), livello = punto ? punto.riga || 0 : -1, dice = null, FUORI = 0.4;
+    var y = 88, rigaAperta = -1, fine = 0, ultimaRiga = Math.ceil(l.length / 2);
+    vuole.push({ k: 'radice', tipo: 'radice', x: 0, y: y, testo: titolo(), aria: aperto ? titolo() + ': torna a tutto l’albero' : titolo() + ': torna al testo', v: aperto ? 0 : 1 });
+    if (!aperto) { dice = { k: l.length ? 'tutto' : 'inizio', y: y + 34, sotto: true, frase: l.length ? 'Tocca un ramo per farlo crescere, o aggiungine uno.' : 'Ogni storia ha qualcuno e un posto. Da chi cominci?' }; }
+    y += 104;
     var righe = [];
     for (var r = 0; r <= ultimaRiga; r++) {
-      y += r ? PASSO : 100;
-      if (aperto && Math.floor(indice(l, aperto) / 2) === r && livello < 1) y += RACCONTO - 6;
+      y += r ? PASSO : STACCO;
       righe.push(y);
       if (r === ultimaRiga) break;
       for (var c = 0; c < 2 && r * 2 + c < l.length; c++) {
         var s = l[r * 2 + c], qui = aperto === s.id, n = volte(s.nome), lontano = aperto && !qui, m = c ? 1 : -1;
-        var nome = s.nome || 'Senza nome', cosa = TIPI[tipoDi(s)].nome, accanto = lontano && Math.floor(indice(l, aperto) / 2) === r, luceQui = accanto && W < 700 ? 0 : LONTANO, sotto = n ? P.plurale(n, 'volta', 'volte') + ' nel testo' : cosa;
+        var nome = s.nome || 'Senza nome', cosa = TIPI[tipoDi(s)].nome, accanto = lontano && Math.floor(indice(l, aperto) / 2) === r, con = pezzi(risposta(s, tratto(s, 'legami'))), sotto = con.length ? 'con ' + con.join(', ') : n ? P.plurale(n, 'volta', 'volte') + ' nel testo' : cosa;
         if (qui) rigaAperta = r;
-        vuole.push({ k: s.id, tipo: 'ramo', x: qui ? 0 : m * (lontano && Math.floor(indice(l, aperto) / 2) === r ? Math.min(W * 0.4, 300) : lato), y: y, icona: tipoDi(s), testo: nome, sotto: sotto,
-          acceso: !!s.nome, attivo: qui && attivo === 'nome', fuori: lontano || qui && livello > 0, v: lontano ? luceQui : qui && livello > 0 ? 0.6 : 1, muto: accanto,
-          aria: nome + ', ' + cosa + (n ? ', ' + sotto : ''), espanso: qui });
-        fili.push({ k: 'g' + s.id, a: 'giunto' + r, b: s.id, modo: 'ramo', pieno: !!s.nome, v: lontano ? luceQui : qui && livello > 0 ? 0.45 : 1, foglia: true, verso: m, spesso: 7 });
+        vuole.push({ k: s.id, tipo: 'ramo', di: tipoDi(s), x: qui ? 0 : m * lato, y: qui ? CIMA : y, icona: tipoDi(s), testo: nome, sotto: sotto,
+          acceso: !!s.nome, attivo: qui && attivo === 'nome', fuori: lontano || qui && livello > 0, v: lontano ? 0 : 1, muto: accanto,
+          aria: nome + ', ' + cosa + (sotto !== cosa ? ', ' + sotto : ''), espanso: qui });
+        fili.push({ k: 'g' + s.id, a: 'giunto' + r, b: s.id, modo: 'ramo', v: aperto ? 0 : 1 });
         if (qui && livello < 1) dice = livello < 0 ? { k: s.id + '*', y: y, frase: nome + ' ha messo radici. Tocca quello che vuoi cambiare.' } : narra(s, 0, y);
       }
-      if (rigaAperta === r) y += albero(l[indice(l, aperto)], y);
+      if (rigaAperta === r) fine = CIMA + albero(l[indice(l, aperto)], CIMA);
     }
     function albero(s, da) {
       var fondo = 0, posti = {}, elem = tratti(s), rigaAttiva = attivo ? livello : 99;
-      if (livello > 0) dice = narra(s, livello, da + livello * RIGA + RACCONTO);
+      if (livello > 0) dice = narra(s, livello, 0);
       elem.slice(1).forEach(function (d) {
         if (!nato(s, d)) return;
-        var v = risposta(s, d).trim(), si = attivo === d.id, giu = d.riga * RIGA + (livello > 0 && d.riga >= livello ? RACCONTO : 0) + (d.riga > rigaAttiva ? alto - 26 : 0), luce = livello < 0 || d.riga === livello, k = s.id + '/' + d.id;
+        var v = risposta(s, d).trim(), si = attivo === d.id, giu = d.riga * RIGA + (d.riga > rigaAttiva ? alto - 26 : 0), luce = livello < 0 || d.riga === livello, k = s.id + '/' + d.id;
         fondo = Math.max(fondo, giu);
         posti[d.id] = true;
-        vuole.push({ k: k, tipo: 'tratto', x: d.x * largo, y: da + giu, icona: ICONE[d.id] ? d.id : tipoDi(s) + '/' + d.id, testo: v || d.nome, acceso: !!v, attivo: si, pronto: !v,
+        vuole.push({ k: k, di: tipoDi(s), tipo: 'tratto', x: d.x * largo, y: da + giu, icona: ICONE[d.id] ? d.id : tipoDi(s) + '/' + d.id, testo: v || d.nome, acceso: !!v, attivo: si, pronto: !v,
           fuori: !luce, v: !luce ? FUORI : attivo && !si ? 0.75 : 1, muto: !!attivo && !si && d.riga === rigaAttiva, aria: d.nome + (v ? ': ' + v : ', da scrivere'), nasce: s.id });
       });
       elem.slice(1).forEach(function (d) {
-        if (posti[d.id]) d.da.forEach(function (p) { fili.push({ k: s.id + p + d.id, a: p === 'nome' ? s.id : s.id + '/' + p, b: s.id + '/' + d.id, modo: 'tratto', pieno: !!risposta(s, d).trim() || attivo === d.id, foglia: !!risposta(s, d).trim(), v: livello < 0 || d.riga === livello ? 1 : FUORI, verso: d.x < 0 ? -1 : 1, spesso: Math.max(2.5, 6 - d.riga) }); });
+        if (posti[d.id]) d.da.forEach(function (p) { fili.push({ k: s.id + p + d.id, a: p === 'nome' ? s.id : s.id + '/' + p, b: s.id + '/' + d.id, modo: 'tratto', v: livello < 0 || d.riga <= livello ? 1 : FUORI }); });
       });
-      if (attivo) fondo = Math.max(fondo, rigaAttiva * RIGA + (livello > 0 ? RACCONTO : 0) + alto + 20);
-      if (!attivo && haQualcosa(s)) { fondo += 118; vuole.push({ k: s.id + '#via', tipo: 'azione', x: 0, y: da + fondo, testo: 'Elimina', aria: 'Elimina ' + (s.nome || 'questo ramo'), v: 0.7, nasce: s.id }); }
+      if (attivo) fondo = Math.max(fondo, rigaAttiva * RIGA + alto + 20);
+      if (!attivo && haQualcosa(s)) { fondo += RIGA * 0.85; vuole.push({ k: s.id + '#via', tipo: 'azione', x: 0, y: da + fondo, testo: 'Elimina', aria: 'Elimina ' + (s.nome || 'questo ramo'), v: 0.7, nasce: s.id }); }
       return fondo + 10;
     }
-    var gemme = aperto ? LONTANO : 1;
+    var gemme = aperto ? 0 : 1;
     [['personaggio', -1], ['luogo', 1]].forEach(function (x) {
-      vuole.push({ k: '+' + x[0], tipo: 'gemma', x: x[1] * lato, y: y, icona: 'piu', testo: TIPI[x[0]].nome, aria: 'Nuovo ' + x[0], v: gemme, fuori: !!aperto });
-      fili.push({ k: 'g+' + x[0], a: 'giunto' + ultimaRiga, b: '+' + x[0], modo: 'ramo', pieno: false, v: gemme, verso: x[1], spesso: 5 });
+      vuole.push({ k: '+' + x[0], di: x[0], tipo: 'gemma', x: x[1] * lato, y: y, icona: 'piu', testo: TIPI[x[0]].nome, aria: 'Nuovo ' + x[0], v: gemme, fuori: !!aperto });
+      fili.push({ k: 'g+' + x[0], a: 'giunto' + ultimaRiga, b: '+' + x[0], modo: 'ramo', v: gemme });
     });
     /* il tronco: un segmento per riga, da un giunto all'altro */
     righe.forEach(function (yr, r) {
-      vuole.push({ k: 'giunto' + r, tipo: 'giunto', x: 0, y: yr - 86, v: 1 });
-      fili.push({ k: 't' + r, a: r ? 'giunto' + (r - 1) : 'radice', b: 'giunto' + r, modo: 'tronco', pieno: r < ultimaRiga, v: rigaAperta >= 0 && r > rigaAperta ? 0 : aperto ? 0.35 : 1, spesso: Math.max(6, 11 - r * 1.5) });
+      vuole.push({ k: 'giunto' + r, tipo: 'giunto', x: 0, y: yr - STACCO, v: 1 });
+      fili.push({ k: 't' + r, a: r ? 'giunto' + (r - 1) : 'radice', b: 'giunto' + r, modo: 'tronco', v: gemme });
     });
-    /* chi conta per chi: un filo leggero, quando si guarda tutto l'albero */
-    if (!aperto) l.forEach(function (s) {
-      var con = pezzi(risposta(s, tratto(s, 'legami'))).map(function (x) { return x.toLocaleLowerCase('it'); });
-      l.forEach(function (z) {
-        if (z === s || !z.nome || con.indexOf(z.nome.toLocaleLowerCase('it')) < 0 || F['l' + z.id + s.id] && fili.some(function (f) { return f.k === 'l' + z.id + s.id; })) return;
-        fili.push({ k: 'l' + s.id + z.id, a: s.id, b: z.id, modo: 'legame', lato: indice(l, s.id) % 2 ? 1 : -1, v: 0.75 });
-      });
-    });
-
-    altezza = y + 200;
+    altezza = (aperto ? fine : y) + 150;
     racconta(dice);
     rendi(vuole, fili);
     segnaTappe(apertura, punto);
@@ -220,6 +211,7 @@
     if (!racconto) {
       racconto = { k: d.k, e: crea('p', 'racconto') };
       racconto.e.id = 'albero-racconto';
+      racconto.e.classList.toggle('in-cima', !d.sotto);
       mondo.insertBefore(racconto.e, casa);
     }
     racconto.sotto = d.sotto;
@@ -304,7 +296,8 @@
       n.tx = w.x; n.ty = w.y; n.to = w.v;
       if (!n.e) return;
       dopo = n.e;
-      n.e.className = 'nodo ' + w.tipo + (w.acceso ? ' acceso' : '') + (w.pronto ? ' pronto' : '') + (w.attivo ? ' attivo' : '') + (w.muto ? ' muto' : '') + (w.fuori ? ' fuori' : '');
+      n.e.className = 'nodo ' + w.tipo + (w.acceso ? ' acceso' : '') + (w.pronto ? ' pronto' : '') + (w.attivo ? ' attivo' : '') + (w.muto ? ' muto' : '') + (w.fuori ? ' fuori' : '') + (w.di ? ' di-' + w.di : '');
+      n.e.inert = w.v === 0;
       if (w.icona && n.icona !== w.icona) { n.icona = w.icona; n.b.innerHTML = icona(w.icona); }
       n.b.setAttribute('aria-label', w.aria);
       if (w.tipo === 'ramo') n.b.setAttribute('aria-expanded', w.espanso ? 'true' : 'false');
@@ -330,7 +323,7 @@
     function posto(n, scala) { return 'translate(' + (mezzo + n.tx) + 'px,' + n.ty + 'px)' + (scala ? ' scale(' + scala + ')' : ''); }
     nuovi.forEach(function (n) { n.e.style.opacity = 0; n.e.style.transform = posto(n, 0.7); });
     /* i rami dopo partono da sotto l'etichetta. Le misure tutte insieme, una volta sola */
-    vuole.forEach(function (w) { var n = N[w.k]; n.th = n.t && n.sotto ? n.t.offsetTop + n.t.offsetHeight - 2 : 0; });
+    vuole.forEach(function (w) { var n = N[w.k]; n.th = aperto && (w.attivo || w.muto) ? alto + 14 : n.t && n.sotto ? n.t.offsetTop + n.t.offsetHeight + 4 : 0; });
 
     var restano = {}, spuntano = [];
     fili.forEach(function (w) {
@@ -339,20 +332,20 @@
       if (!f || f.via) {
         if (f) f.g.remove();
         f = F[w.k] = { g: document.createElementNS(NS, 'g') };
-        f.g.innerHTML = '<path class="spento"' + (w.modo === 'legame' ? '' : ' pathLength="1"') + '/><path class="pieno" pathLength="1"/><path class="foglia" d="' + FOGLIA + '"/>';
-        f.spento = f.g.children[0]; f.luce = f.g.children[1]; f.foglia = f.g.children[2];
-        fogli.appendChild(f.g);
+        f.g.innerHTML = '<path pathLength="1"/>';
+        f.p = f.g.firstChild;
+        fogli.insertBefore(f.g, fogli.firstChild); /* i rami nuovi nascono dietro a quelli che ci sono già */
         f.g.setAttribute('class', 'filo germoglio ' + w.modo);
         spuntano.push(f);
       }
       f.w = w;
-      f.spento.style.strokeWidth = f.luce.style.strokeWidth = w.spesso || '';
-      var d = curva(w, mezzo + a.tx, a.ty + (w.a === 'radice' ? 26 : w.modo === 'tratto' ? a.th || 0 : 0), mezzo + b.tx, b.ty - (w.modo === 'ramo' || w.modo === 'tratto' ? 29 : 0));
-      if (f.d === d.d) return;
-      f.d = d.d;
-      f.spento.setAttribute('d', d.d);
-      f.luce.setAttribute('d', d.d);
-      f.foglia.style.transform = 'translate(' + d.x + 'px,' + d.y + 'px) scaleX(' + (w.verso || 1) + ') rotate(-12deg)';
+      var d = curva(mezzo + a.tx, a.ty + (w.a === 'radice' ? 84 : w.modo === 'tratto' ? a.th || 0 : 0), mezzo + b.tx, b.ty - (w.modo === 'ramo' || w.modo === 'tratto' ? MEZZO - 1 : 0));
+      if (f.d === d) return;
+      f.d = d;
+      /* chi c'era già si sposta insieme al suo nodo, senza l'attesa di quando è nato */
+      f.g.style.setProperty('--dopo', '0ms');
+      f.g.style.setProperty('--dura', '700ms');
+      f.p.setAttribute('d', d);
     });
     Object.keys(F).forEach(function (k) {
       var f = F[k];
@@ -364,10 +357,13 @@
     });
 
     /* si cresce dal titolo alle punte; il nodo si apre quando il ramo gli arriva sotto */
-    function turno(f) { return N[f.w.a].ty + (f.w.modo === 'tronco' ? 0 : f.w.modo === 'legame' ? 1e4 : 1); }
-    spuntano.sort(function (f, g) { return turno(f) - turno(g); }).forEach(function (f, i) {
-      f.dopo = Math.min(i * 90, 1100);
-      if (f.w.modo !== 'tronco' && N[f.w.b].nuovo) N[f.w.b].dopo = f.dopo + 420;
+    function turno(f) { return N[f.w.a].ty + (f.w.modo === 'tronco' ? 0 : 1); }
+    var arriva = {}, passo = Math.min(240, 1200 / Math.max(1, fili.filter(function (w) { return w.modo === 'tronco'; }).length));
+    spuntano.sort(function (f, g) { return turno(f) - turno(g); }).forEach(function (f) {
+      f.dopo = arriva[f.w.a] || 0;
+      f.dura = f.w.modo === 'tronco' ? passo : 620;
+      arriva[f.w.b] = f.dopo + f.dura * (f.w.modo === 'tronco' ? 0.96 : 0.6);
+      if (f.w.modo !== 'tronco' && N[f.w.b].nuovo) N[f.w.b].dopo = arriva[f.w.b];
     });
 
     void casa.offsetWidth; /* da qui in poi si va: chi è nuovo ha già il suo punto di partenza */
@@ -383,33 +379,25 @@
     fili.forEach(function (w) {
       var f = F[w.k], nasce = spuntano.indexOf(f) >= 0;
       f.g.style.setProperty('--dopo', (nasce && mosso ? f.dopo : 0) + 'ms');
+      f.g.style.setProperty('--dura', (nasce ? f.dura : 700) + 'ms');
       f.g.style.opacity = w.v;
-      f.g.setAttribute('class', 'filo ' + w.modo + (w.pieno ? ' vivo' : '') + (w.foglia ? ' con-foglia' : ''));
+      f.g.setAttribute('class', 'filo ' + w.modo);
     });
-    if (racconto) racconto.e.style.transform = 'translate(' + mezzo + 'px,' + racconto.y + 'px) translate(-50%,' + (racconto.sotto ? '0' : 'calc(-100% - 50px)') + ')';
+    if (racconto) racconto.e.style.transform = racconto.sotto ? 'translate(' + mezzo + 'px,' + racconto.y + 'px) translate(-50%,0)' : '';
     /* la domanda sta attaccata al suo ramo */
     if (attivo) {
       var n = N[chiave()], largo = fiore.offsetWidth;
-      fiore.style.transform = 'translate(' + Math.max(14, Math.min(scena.clientWidth - largo - BINARIO - 8, mezzo + n.tx - largo / 2)) + 'px,' + (n.ty + 46) + 'px)';
+      fiore.style.transform = 'translate(' + Math.max(14, Math.min(scena.clientWidth - largo - BINARIO - 8, mezzo + n.tx - largo / 2)) + 'px,' + (n.ty + MEZZO + 12) + 'px)';
     }
     stendi();
     clearTimeout(assesta);
     assesta = setTimeout(function () { if (vivo) stendi(true); }, PASSAGGIO + 300);
   }
-  /* un ramo vero non è mai dritto né uguale a un altro: ognuno ha la sua piega, sempre la stessa */
-  function curva(w, x1, y1, x2, y2) {
-    var dx = x2 - x1, dy = y2 - y1, caso = 0;
-    for (var i = 0; i < w.k.length; i++) caso = (caso * 31 + w.k.charCodeAt(i)) % 97;
-    var piega = (caso / 96 - 0.5) * 2;
-    function q(v) { return Math.round(v * 10) / 10; }
-    if (w.modo === 'legame') {
-      var su = Math.abs(dx) < 30 ? (w.lato || -1) * 74 : 0;
-      return { d: 'M' + q(x1) + ' ' + q(y1) + 'Q' + q((x1 + x2) / 2 + su) + ' ' + q((y1 + y2) / 2 - (su ? 0 : 46)) + ' ' + q(x2) + ' ' + q(y2) };
-    }
-    var c1x = x1 + dx * 0.1 + piega * 7, c1y = y1 + dy * 0.62, c2x = x2 - dx * 0.16 - piega * 6, c2y = y2 - dy * 0.46;
-    if (w.modo === 'tronco') { c1x = x1 + piega * 5; c1y = y1 + dy / 3; c2x = x2 - piega * 5; c2y = y2 - dy / 3; }
-    return { d: 'M' + q(x1) + ' ' + q(y1) + 'C' + q(c1x) + ' ' + q(c1y) + ' ' + q(c2x) + ' ' + q(c2y) + ' ' + q(x2) + ' ' + q(y2),
-      x: q((x1 + 3 * c1x + 3 * c2x + x2) / 8), y: q((y1 + 3 * c1y + 3 * c2y + y2) / 8) };
+  /* ogni ramo esce lungo il tronco e poi piega: così l'attacco non si vede */
+  function q(v) { return Math.round(v * 10) / 10; }
+  function curva(x1, y1, x2, y2) {
+    var dy = (y2 - y1) * 0.6;
+    return 'M' + q(x1) + ' ' + q(y1) + 'C' + [x1, y1 + dy, x2, y2 - dy, x2, y2].map(q).join(' ');
   }
   /* la scena si allunga subito e si accorcia da ferma, così non salta */
   function stendi(ferma) {
@@ -418,7 +406,7 @@
   }
   function guarda(k) {
     var n = N[k];
-    scena.scrollTo({ top: n ? Math.max(0, n.ty - Math.max(aperto ? 168 : 104, scena.clientHeight * 0.2)) : 0, behavior: P.movimento() ? 'smooth' : 'instant' });
+    scena.scrollTo({ top: n ? Math.max(0, n.ty - Math.max(aperto ? 176 : 104, scena.clientHeight * 0.2)) : 0, behavior: P.movimento() ? 'smooth' : 'instant' });
   }
 
   /* ---------- le domande ---------- */
