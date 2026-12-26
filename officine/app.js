@@ -138,31 +138,36 @@ let pronto=0;
 /* che cosa viene dopo: [dove, frase intera, frase breve] */
 function prossimo(){const i=S(n).cap;if(i==='com')return[0,'Comincia lo studio','Studio'];return i<TAV[n].length-1?[i+1,'Avanti: '+TAV[n][i+1].t.toLowerCase(),TAV[n][i+1].t]:['lav','Aggiungi i tuoi lavori','Lavori']}
 function apri(i,pl=0,pt=0,v=1){const s=S(n);s.cap=i;s.pla=pl;s.pt=pt;pila=pila.slice(0,2);if(i!=='com')pila.push(['stu',null]);orig={...tocco};lato=v;mostra('cap',v,orig)}
-function dopo(d){const k=d.dataset.k;visti(d);d.querySelectorAll('input[data-c]').forEach(regola);if(k==='cap')return libro(d,d.querySelector('.gi'));if(k==='por'&&d.querySelector('.atb'))foglio().then(h=>d.querySelector('.atb').innerHTML=h,()=>dire('Connessione assente: l’attestato si vede appena torna.'));if(k==='gui')return guida(d,d.querySelector('.gi'));if(k==='per'&&!visto){visto=true;percorso(d,USCITA+120)}
+function dopo(d){const k=d.dataset.k;visti(d);d.querySelectorAll('input[data-c]').forEach(regola);if(k==='cap')return libro(d,d.querySelector('.gi'));if(k==='por'&&d.querySelector('.atb'))foglio().then(h=>d.querySelector('.atb').innerHTML=h,()=>dire('Connessione assente: l’attestato si vede appena torna.'));if(k==='gui')return guida(d,d.querySelector('.gi'));if(k==='per'&&!visto){visto=true;percorso(d,430)}
  const a=d.querySelector('[data-rel]');if(a){const c=()=>{d.querySelector('#cp').textContent=`${par(n)} parole su ${MIN}, contando tutte e tre le risposte`};a.oninput=()=>{const p=[...parti(n)],u=lavora(n);p[S(n).ir]=a.value;u.parti=p;u.testo=unisci(p);c()};c()}}
 /* la guida è nella pagina come testo semplice: qui diventa schede da sfogliare */
 const FOGLI=[PEZZI[0],PEZZI[3],g(l('M14 54 62 12')+c(66,9,5,'m')+r(84,8,42,46,'o',5)+r(92,16,26,6,'n',3)+c(105,37,9,'v')),g(r(34,4,38,52,'v',6)+r(41,12,24,18,'gl',3)+r(41,36,24,4,'cr',2)+r(41,44,16,4,'cr',2)+l('M84 30H118M106 18l12 12-12 12')),g(r(24,5,92,46,'o',6)+r(36,14,52,6,'n',3)+r(36,26,38,4,'cr',2)+c(98,38,10,'v')+l('M93 38l4 4 7-8','cl')),PEZZI[1]];
 function guida(d,g){const b=[];GUIDA.forEach((a,i)=>[{outerHTML:`<div class="sc t${i%3}">${FOGLI[i]}</div>`},...a.children].forEach((e,j)=>b.push({h:e.outerHTML,n:!j})));b.splice(b.findIndex((x,i)=>i&&x.n),0,{h:'<p class="ril"><button type="button" class="b" data-f="rileggi">Rileggi la lettera di benvenuto</button></p>'});impagina(g,b);const q=g.children.length,p=d.querySelector('.pu'),[x,y]=d.querySelectorAll('.r .b'),
  agg=()=>{const i=pag(g),u=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;p.innerHTML='<i></i>'.repeat(q)+`<span class="sr">Scheda ${i+1} di ${q}</span>`;p.children[i].classList.add('qui');x.disabled=!i;y.disabled=u};let t;g.onscroll=()=>{clearTimeout(t);t=setTimeout(agg,70)};agg()}
-/* Raggiera: tutto parte dal dito. I pezzi vecchi si scostano e spariscono, poi i nuovi si dispongono intorno.
-   v: 1 avanti, -1 indietro. Si muovono solo transform e opacity. USCITA: i millisecondi della prima metà. */
+/* Ci si muove sempre in linea retta. In verticale nella presentazione, fino alle otto commesse;
+   in orizzontale da lì in poi. Solo transform e opacity, e due schermate non si coprono mai.
+   v: 1 avanti, -1 indietro. */
+const INTRO=/^(lan|let|per)$/,attesa_=(d,t)=>{d.style.pointerEvents='none';setTimeout(()=>d.style.pointerEvents='',t)};
+/* le due schermate scorrono una sotto l'altra, come fogli dello stesso rotolo */
+function scendi(x,d,v){const t={duration:640,easing:'cubic-bezier(.3,.1,.15,1)',fill:'both'},su=k=>({transform:`translateY(${k*100}%)`});attesa_(d,320);return[x.animate([{transform:'none'},su(-v)],t),d.animate([su(v),{transform:'none'}],t)]}
+/* dentro le commesse: una esce di lato, poi entra l'altra, a partire dai riquadri vicini al dito.
+   USCITA: i millisecondi della prima metà */
 const lontano=(g,q)=>Math.hypot(Math.max(g.x-q.left,q.right-g.x),Math.max(g.y-q.top,q.bottom-g.y))+2;
 const riq=e=>{const a=A.getBoundingClientRect(),b=e.getBoundingClientRect();return{left:b.left-a.left,top:b.top-a.top,right:b.right-a.left,bottom:b.bottom-a.top}};
 const USCITA=200;
-function raggiera(x,d,g,v){const R=lontano(g,riq(d)),
+function onda(x,d,g,v){const R=lontano(g,riq(d)),
  /* tutto quello che c'è nella schermata si muove: i riquadri uno per uno, il resto a blocchi. Niente resta fermo sotto */
  cose=z=>[...z.children].flatMap(e=>e.matches('.gu,.tv,.la')?[...e.children]:[e]).filter(e=>e.offsetParent);
  x.style.background='none';x.style.zIndex=3;
  /* i tocchi aspettano che la schermata nuova si veda */
- d.style.pointerEvents='none';setTimeout(()=>d.style.pointerEvents='',USCITA+90);
+ attesa_(d,USCITA+90);
  /* prima si misura tutto, poi si muove: una sola lettura della pagina */
- const m=[...cose(d).map(e=>[e,0]),...cose(x).map(e=>[e,1])].map(([e,esce])=>{const q=riq(e),dx=(q.left+q.right)/2-g.x,dy=(q.top+q.bottom)/2-g.y,n=Math.hypot(dx,dy)||1;return{e,esce,k:Math.min(1,n/R),X:dx/n,Y:dy/n}});
- const verso=v<0?-1:1;
+ const m=[...cose(d).map(e=>[e,0]),...cose(x).map(e=>[e,1])].map(([e,esce])=>{const q=riq(e),n=Math.hypot((q.left+q.right)/2-g.x,(q.top+q.bottom)/2-g.y);return{e,esce,k:Math.min(1,n/R)}});
  /* una schermata esce del tutto, poi entra l'altra: non si vedono mai insieme */
- return m.map(({e,esce,k,X,Y})=>{const w=(esce?24:-36)*verso,via=`translate(${(X*w).toFixed(1)}px,${(Y*w).toFixed(1)}px) scale(${esce===(v>0?1:0)?1.03:.95})`;
+ return m.map(({e,esce,k})=>{const via=`translateX(${(esce?-32:44)*v}px)`;
   return e.animate(esce?[{opacity:1,transform:'none'},{opacity:0,transform:via}]:[{opacity:0,transform:via},{opacity:1,transform:'none'}],{duration:esce?USCITA-30:460,delay:esce?k*30:USCITA+k*130,easing:esce?'ease-in':'cubic-bezier(.16,.72,.22,1)',fill:'both'})})}
 /* lungo il filo si scorre in orizzontale: si muove solo il contenuto, testata e pulsanti restano fermi.
-   lato: 1 avanti, -1 indietro, 0 si entra o si esce (raggiera) */
+   lato: 1 avanti, -1 indietro, 0 si entra o si esce (vedi sopra) */
 let lato=0;const CORPO='.uno,.cr,.rq,.posti';
 function scivola(x,d,o){x.style.background='none';x.style.zIndex=3;for(const e of x.children)if(!e.matches(CORPO))e.style.visibility='hidden';
  const w=A.clientWidth,t={duration:460,easing:'cubic-bezier(.3,.1,.15,1)',fill:'both'},m=(z,f)=>z.querySelector(CORPO)?.animate(f,t);
@@ -171,7 +176,7 @@ let pulisci=()=>{};
 function mostra(k,v,g=tocco){const o=lato;lato=0;pulisci();ferma();const x=A.lastElementChild;ora=k;const d=monta(k);passo();
  if(!x||v===undefined){A.replaceChildren(d);dopo(d);return}
  x.inert=true;A.append(d);dopo(d);
- if(quieto())x.style.visibility='hidden';const an=quieto()?[d.animate([{opacity:0},{opacity:1}],{duration:140})]:o?scivola(x,d,o):raggiera(x,d,g,v);
+ if(quieto())x.style.visibility='hidden';const an=quieto()?[d.animate([{opacity:0},{opacity:1}],{duration:140})]:o?scivola(x,d,o):INTRO.test(x.dataset.k)||INTRO.test(k)?scendi(x,d,v):onda(x,d,g,v);
  pulisci=()=>{pulisci=()=>{};an.forEach(a=>a.cancel());d.style.zIndex='';A.replaceChildren(d)};
  const mio=pulisci;Promise.all(an.map(a=>a.finished)).then(()=>{if(pulisci===mio)mio()},()=>{});
  if(v)d.querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}
@@ -183,7 +188,7 @@ addEventListener('popstate',e=>{const p=e.state?.p||0;if(zitto){zitto=0;liv=p;re
 /* il percorso si compone una volta: il filo avanza e a ogni tappa compare un foglio; meno di due secondi */
 function percorso(d,da=0){if(quieto())return;const f=d.querySelector('.fl'),o=f.offsetWidth>f.offsetHeight,e='cubic-bezier(.16,.72,.22,1)';
  f.animate([{transform:o?'scaleX(0)':'scaleY(0)'},{transform:'none'}],{duration:1300,delay:da,easing:'linear',fill:'backwards'});
- d.querySelectorAll('.via li').forEach((l,i)=>{const t={duration:380,delay:da+i*310,easing:e,fill:'backwards'};l.children[0].animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],t);l.children[1].animate([{opacity:0,transform:o?'translateY(8px)':'translateX(10px)'},{opacity:1,transform:'none'}],{...t,delay:t.delay+90})})}
+ d.querySelectorAll('.via li').forEach((l,i)=>{const t={duration:380,delay:da+i*310,easing:e,fill:'backwards'};l.children[0].animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],t);l.children[1].animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{...t,delay:t.delay+90})})}
 const F={
 entra(){if(dati.benvenuto)return F.tavolo();const t={...tocco};prendi('attestato').catch(()=>{}).then(()=>{tocco=t;vai('let')})},
 /* la linguetta si alza e la lettera esce: mezzo secondo */
