@@ -739,6 +739,22 @@
     controlla();
   });
 
+  /* la radio e i suoni si fermano cambiando pagina: al ritorno si riaccendono con un tocco */
+  var SUONAVA = 'aldodadone.scrittura.suonava';
+  window.addEventListener('pagehide', function () {
+    if (!suonava) return;
+    try { sessionStorage.setItem(SUONAVA, JSON.stringify({ radio: radioScelta, suoni: bottoniSuono.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.suono; }) })); } catch (e) { /* si riaccende a mano */ }
+  });
+  window.addEventListener('pageshow', function (e) {
+    var era = null;
+    try { era = JSON.parse(sessionStorage.getItem(SUONAVA)); sessionStorage.removeItem(SUONAVA); } catch (x) { /* niente da riaccendere */ }
+    if (!era || e.persisted && suonava) return;
+    avvisa('L’audio si è fermato cambiando pagina.', 'Riaccendi', function () {
+      if (era.radio) ascolta(era.radio);
+      bottoniSuono.forEach(function (b) { if (era.suoni.indexOf(b.dataset.suono) >= 0) suono(b, true); });
+    });
+  });
+
   window.addEventListener('pagehide', salva);
   document.addEventListener('visibilitychange', function () { if (document.hidden) salva(); });
   window.addEventListener('beforeunload', function (e) { if (!salva()) e.preventDefault(); });

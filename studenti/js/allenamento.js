@@ -8,8 +8,8 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612260930';
-import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260930';
+} from './comune.js?v=202612262330';
+import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612262330';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -59,6 +59,8 @@ function plurale(n, uno, molti) {
 // ---------------------------------------------------------- sessione in corso
 // Resta sul dispositivo: se la pagina si chiude, si riprende da dove si era.
 
+let bozza = null; // la risposta scritta e non ancora verificata: [id, testo]
+
 function chiaveSessione() {
   return `${CHIAVE_SESSIONE}.${MATERIA}.${tutto ? 'tutti' : banca[0]._arg}`;
 }
@@ -78,7 +80,8 @@ function salvaSessione() {
         esiti: [...esiti],
         scelte: [...scelte],
         saltate: [...saltate],
-        trascorso: tempo()
+        trascorso: tempo(),
+        bozza
       })
     );
   } catch (e) {
@@ -108,11 +111,12 @@ function sessioneInterrotta() {
       esiti: validi(s.esiti),
       scelte: validi(s.scelte),
       saltate: s.saltate.filter((id) => dentro.has(id)),
-      trascorso: Number(s.trascorso) || 0
+      trascorso: Number(s.trascorso) || 0,
+      bozza: Array.isArray(s.bozza) && dentro.has(s.bozza[0]) ? s.bozza : null
     };
     const libera = (e) => !ripresa.esiti.has(e.id) && !ripresa.saltate.includes(e.id);
     ripresa.indice = ripresa.coda.findIndex(libera);
-    return ripresa.esiti.size || ripresa.saltate.length ? ripresa : null;
+    return ripresa.esiti.size || ripresa.saltate.length || ripresa.bozza ? ripresa : null;
   } catch (e) {
     return null;
   }
@@ -125,6 +129,7 @@ function avvia(domande) {
   scelte.clear();
   saltate.clear();
   trascorso = 0;
+  bozza = null;
   ripartita = Date.now();
   passaggio('dentro', () => {
     mostra();
@@ -141,6 +146,7 @@ function riprendi(s) {
   s.scelte.forEach((v, id) => scelte.set(id, v));
   s.saltate.forEach((id) => saltate.add(id));
   trascorso = s.trascorso;
+  bozza = s.bozza;
   ripartita = Date.now();
   if (s.indice === -1) {
     resoconto();
@@ -411,6 +417,9 @@ function mostra() {
     } else {
       primario.disabled = form.querySelector('input[name="risposta"]').value.trim() === '';
     }
+    const campo = form.querySelector('input[name="risposta"]' + (esercizio.tipo === 'scelta' ? ':checked' : ''));
+    bozza = campo && campo.value.trim() ? [esercizio.id, campo.value] : null;
+    salvaSessione();
   });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -419,9 +428,20 @@ function mostra() {
   });
   form.querySelector('#salta').addEventListener('click', () => {
     if (fase !== 'rispondi') return;
+    bozza = null;
     saltate.add(esercizio.id);
     avanti();
   });
+
+  if (bozza && bozza[0] === esercizio.id) {
+    const campi = [...form.querySelectorAll('input[name="risposta"]')];
+    const suo = esercizio.tipo === 'scelta' ? campi.find((c) => c.value === bozza[1]) : campi[0];
+    if (suo) {
+      if (esercizio.tipo === 'scelta') suo.checked = true;
+      else suo.value = bozza[1];
+      form.querySelector('#primario').disabled = false;
+    }
+  } else bozza = null;
 
   salvaSessione();
   disegnaBarra();
@@ -463,6 +483,7 @@ function verifica() {
     input.disabled = true;
   }
 
+  bozza = null;
   esiti.set(esercizio.id, corretto);
   scelte.set(esercizio.id, dato);
   if (RIPASSO) registraRipasso(esercizio, corretto);

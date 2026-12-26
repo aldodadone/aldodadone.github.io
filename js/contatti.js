@@ -35,6 +35,22 @@
     var statoCopia = modulo.querySelector(".stato-copia");
     var bottoneCopia = modulo.querySelector("[data-copia]");
 
+    /* se si va su un'altra pagina e si torna, il messaggio è ancora qui: resta in questa scheda finché non la si chiude */
+    var BOZZA = "aldodadone.contatti", campi = modulo.elements;
+    try {
+      var bozza = JSON.parse(sessionStorage.getItem(BOZZA));
+      if (bozza && !campi.nome.value && !campi.messaggio.value) {
+        campi.nome.value = bozza.nome;
+        campi.messaggio.value = bozza.messaggio;
+        if (campi.tipo) campi.tipo.selectedIndex = bozza.tipo;
+      }
+    } catch (errore) { /* si riparte dal modulo vuoto */ }
+    modulo.addEventListener("input", function () {
+      try {
+        sessionStorage.setItem(BOZZA, JSON.stringify({ nome: campi.nome.value, messaggio: campi.messaggio.value, tipo: campi.tipo ? campi.tipo.selectedIndex : 0 }));
+      } catch (errore) { /* il messaggio vale per questa pagina */ }
+    });
+
     modulo.addEventListener("submit", function (evento) {
       evento.preventDefault();
       var nome = modulo.elements.nome.value.trim();
