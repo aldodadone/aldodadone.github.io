@@ -5,6 +5,7 @@
   'use strict';
   var voci = document.querySelectorAll('.schede-temi > li');
   if (!voci.length) return;
+  var M = window.Memoria;
   [].forEach.call(voci, function (li, i) {
     var h = li.querySelector('h3');
     var p = li.querySelector('p');
@@ -27,7 +28,9 @@
     b.addEventListener('click', function () {
       var aperto = li.classList.toggle('aperto');
       b.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+      if (M) M.ricorda(corpo.id, aperto || undefined);
     });
+    if (M && M.leggi(corpo.id)) { li.classList.add('aperto'); b.setAttribute('aria-expanded', 'true'); }
   });
   document.documentElement.classList.add('temi-attivi');
 })();

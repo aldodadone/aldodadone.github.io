@@ -1,11 +1,11 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612262330';
-import { cifra, confronto, disegna, ricordaProva, deboli } from '../../js/andamento.js?v=202612262330';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612262330';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612262330';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612262330';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612270130';
+import { cifra, confronto, disegna, leggiStoria, ricordaProva, deboli } from '../../js/andamento.js?v=202612270130';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612270130';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612270130';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612270130';
 
 const SOGLIA = 18;
 const PENALITA = 0.1;
@@ -50,6 +50,38 @@ function salvaProva() {
     );
   } catch (e) {
     /* navigazione privata: la prova vale solo finché la pagina resta aperta */
+  }
+}
+
+// Il risultato resta in questa scheda: chi apre il ripasso e torna, o ricarica,
+// ritrova voto e correzione. Chi ci arriva da un collegamento comincia una prova nuova.
+const tornato = performance.getEntriesByType('navigation')[0]?.type !== 'navigate';
+const chiaveEsito = () => `aldodadone.prova.esito.${prova.id}.${quante}`;
+
+function ricordaEsito(durata, automatica) {
+  try {
+    sessionStorage.setItem(
+      chiaveEsito(),
+      JSON.stringify({ ordine: prova.domande.map((d) => d.id), risposte: [...risposte], durata, automatica })
+    );
+  } catch (e) {
+    /* il risultato vale finché la pagina resta aperta */
+  }
+}
+
+function riprendiEsito() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(chiaveEsito()) || 'null');
+    const perId = new Map(gruppo.map((d) => [d.id, d]));
+    if (!tornato || !s?.ordine.length || !s.ordine.every((id) => perId.has(id))) return false;
+    prova.domande = s.ordine.map((id) => perId.get(id));
+    risposte = new Map(s.risposte);
+    finita = true;
+    barra.hidden = true;
+    disegnaEsito(calcola(), s.durata, s.automatica, leggiStoria()[prova.id] ?? []);
+    return true;
+  } catch (e) {
+    return false;
   }
 }
 
@@ -507,6 +539,7 @@ function concludi(automatica) {
   const durata = Math.min(Date.now() - avvio, durataMs);
   const esito = calcola();
   const storia = conserva(esito);
+  ricordaEsito(durata, automatica);
   passaggio('dentro', () => {
     barra.hidden = true;
     disegnaEsito(esito, durata, automatica, storia);
@@ -608,8 +641,9 @@ document.addEventListener('keydown', (ev) => {
   }
 
   document.title = `Prova di ${prova.nome} · Aldo Dadone`;
-  barra.hidden = false;
   ripresa = riprendiProva();
+  if (!ripresa && riprendiEsito()) return;
+  barra.hidden = false;
   if (!ripresa) pescaDomande();
   avviaTimer(ripresa);
   // se nel frattempo il tempo è scaduto, avviaTimer ha già consegnato

@@ -14,15 +14,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=202612262330">
+<link rel="stylesheet" href="../css/style.css?v=202612270130">
 <link rel="stylesheet" href="../css/studenti.css?v=202612261830">
 <link rel="canonical" href="https://aldodadone.github.io/studenti/">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icone/180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="js/passaggi.js?v=202612262330"></script>
-<script src="js/lettura.js?v=202612262330"></script>
+<script src="js/passaggi.js?v=202612270130"></script>
+<script src="js/lettura.js?v=202612270130"></script>
 <script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
@@ -78,7 +78,7 @@
       <span><b id="ripassa-quanti">Errori</b><span>Da ripassare oggi</span></span>
       <span class="vai">Ripassa</span>
     </a>
-    <form class="componi frase" id="componi" aria-label="Scegli che cosa fare" hidden>
+    <form class="componi frase" id="componi" data-memoria="no" aria-label="Scegli che cosa fare" hidden>
       <p>Voglio fare <span class="campo"><select name="cosa" aria-label="Che cosa fare"></select></span>
         di <span class="campo"><select name="materia" aria-label="Materia"></select></span><span data-argomento> su <span class="campo"><select name="argomento" aria-label="Argomento"></select></span></span>
         con <span class="insieme"><input name="quante" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="10" aria-label="Quante domande" aria-describedby="quante-nota"> domande</span></p>
@@ -174,10 +174,11 @@
     <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
   </div>
 </footer>
-<script type="module" src="js/posizione.js?v=202612262330"></script>
-<script type="module" src="js/hub.js?v=202612262330"></script>
-<script src="../js/menu.js?v=202612262330" defer></script>
-<script src="../js/tema.js?v=202612262330" defer></script>
-<script src="../js/proponi.js?v=202612262330" defer></script>
+<script src="../js/memoria.js?v=202612270130" defer></script>
+<script type="module" src="js/posizione.js?v=202612270130"></script>
+<script type="module" src="js/hub.js?v=202612270130"></script>
+<script src="../js/menu.js?v=202612270130" defer></script>
+<script src="../js/tema.js?v=202612270130" defer></script>
+<script src="../js/proponi.js?v=202612270130" defer></script>
 </body>
 </html>

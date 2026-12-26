@@ -20,7 +20,7 @@ const lavora=k=>{if(!dati.iniziato)dati.iniziato=Date.now();const u=M.apri(dati,
 const unisci=p=>p.map(x=>x.trim()).filter(Boolean).join('\n\n');
 const parti=k=>{const u=u_(k);return u.parti&&unisci(u.parti)===(u.testo||'').trim()?u.parti:[u.testo||'','','']};
 const chiusa=k=>!!u_(k).chiusa,par=k=>M.contaParole(u_(k).testo),veri=k=>u_(k).criteri.filter(Boolean).length,MIN=M.PAROLE_MINIME;
-/* dove sei dentro ogni unità: vale finché la pagina è aperta */
+/* dove sei dentro ogni unità: vale finché la scheda è aperta (vedi POSTO, in fondo) */
 const daFare=k=>{const i=[0,1,2,3,4,5,6].findIndex(j=>!u_(k).criteri[j]);return i<0?7:i};
 const st={},S=k=>st[k]||(st[k]={cap:0,pla:0,pt:0,ic:chiusa(k)?0:daFare(k),ir:0});
 
@@ -251,7 +251,17 @@ const GUIDA=[...A.querySelectorAll('article')],INGRESSO=A.querySelector('.ingres
 const DOVE={guida:'gui',portfolio:'por',impostazioni:'imp'}[location.hash.slice(1)];
 /* chi arriva per la prima volta trova la pagina iniziale, chi ritorna le sue commesse */
 const INIZIO=dati.benvenuto||Object.keys(dati.unita).length?'casa':'lan';
-if(DOVE)pila=[[INIZIO,null]];mostra(DOVE||INIZIO);pronto=1;
+if(DOVE)pila=[[INIZIO,null]];
+/* chi va altrove e torna, o ricarica, ritrova la schermata dov'era */
+const POSTO='officine-asva-posto',alPosto=()=>{try{sessionStorage.setItem(POSTO,JSON.stringify({ora,n,st,visto,pila:pila.map(x=>x[0])}))}catch(e){}};
+addEventListener('pagehide',alPosto);document.addEventListener('visibilitychange',()=>{if(document.hidden)alPosto()});
+const comincia=()=>{mostra(DOVE||INIZIO);pronto=1};
+{let p=null;try{p=DOVE?null:JSON.parse(sessionStorage.getItem(POSTO))}catch(e){}
+ if(!p||!V[p.ora]||p.ora===INIZIO||p.ora==='lan'||INIZIO==='lan'&&!INTRO.test(p.ora)&&p.ora!=='gui')comincia();
+ else Promise.all([p.n?carica(p.n):0,p.n?immagini(p.n):0,p.ora==='let'?prendi('attestato').catch(()=>{}):0]).then(()=>{n=p.n;visto=p.visto;Object.assign(st,p.st);pila=p.pila.map(k=>[k,null]);mostra(p.ora);pronto=1}).catch(comincia)}
+/* il tema può essere cambiato in un'altra pagina del sito */
+const TEMA=()=>{const t=tema();if(t)RAD.dataset.theme=t==='scuro'?'dark':'light';else delete RAD.dataset.theme};
+addEventListener('pageshow',e=>{if(e.persisted)TEMA()});addEventListener('storage',e=>{if(e.key==='aldodadone.tema')TEMA()});
 /* se cambia la misura dello schermo le schede si rifanno */
 let rs,lg=A.clientWidth;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(A.clientWidth!==lg&&!/ver|fine|imp|let/.test(ora)){lg=A.clientWidth;mostra(ora)}},150)});
 }

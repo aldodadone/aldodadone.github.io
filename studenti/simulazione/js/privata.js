@@ -1,11 +1,11 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612262330';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612262330';
-import { confronto, disegna, ricordaProva } from '../../js/andamento.js?v=202612262330';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612262330';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612262330';
+import { esc } from '../../js/comune.js?v=202612270130';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612270130';
+import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612270130';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612270130';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612270130';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;
@@ -122,9 +122,31 @@ function dimentica() {
   }
 }
 
-function riprendi() {
+// Il risultato resta in questa scheda: chi va altrove e torna, o ricarica, lo ritrova.
+const tornato = performance.getEntriesByType('navigation')[0]?.type !== 'navigate';
+const CHIAVE_ESITO = `${CHIAVE}.esito`;
+
+function ricordaEsito() {
   try {
-    const letto = JSON.parse(localStorage.getItem(CHIAVE) || 'null');
+    sessionStorage.setItem(
+      CHIAVE_ESITO,
+      JSON.stringify({ ...stato, ordine: domande.map((d) => d.id), risposte: [...stato.risposte], segnate: [...stato.segnate] })
+    );
+  } catch (e) {
+    /* il risultato vale finché la pagina resta aperta */
+  }
+}
+
+function riprendiEsito() {
+  if (!tornato || !riprendi(sessionStorage, CHIAVE_ESITO)) return false;
+  storia = leggiStoria()[test.id] ?? [];
+  disegnaEsito();
+  return true;
+}
+
+function riprendi(dove = localStorage, chiave = CHIAVE) {
+  try {
+    const letto = JSON.parse(dove.getItem(chiave) || 'null');
     if (!letto || Date.now() - letto.toccata > UN_GIORNO || letto.ordine.length !== quanteDi(test)) return false;
     const tutte = new Map();
     Object.values(fondi).flat().forEach((d) => tutte.set(d.id, d));
@@ -435,6 +457,7 @@ function concludi() {
   stato.fase = 'finita';
   dimentica();
   conserva();
+  ricordaEsito();
   passaggio('dentro', () => {
     disegnaEsito();
     inCima();
@@ -591,6 +614,7 @@ document.addEventListener('keydown', (ev) => {
     return;
   }
   if (!riprendi()) {
+    if (riprendiEsito()) return;
     nuovaProva();
     return;
   }

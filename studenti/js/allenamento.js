@@ -8,8 +8,8 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612262330';
-import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612262330';
+} from './comune.js?v=202612270130';
+import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612270130';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -61,7 +61,11 @@ function plurale(n, uno, molti) {
 
 let bozza = null; // la risposta scritta e non ancora verificata: [id, testo]
 
+// il ripasso si ricorda in questa scheda: domani le domande saranno altre
+const memoria = () => (RIPASSO ? sessionStorage : localStorage);
+
 function chiaveSessione() {
+  if (RIPASSO) return `${CHIAVE_SESSIONE}.ripasso.${materiaRipasso}.${unitaRipasso}`;
   return `${CHIAVE_SESSIONE}.${MATERIA}.${tutto ? 'tutti' : banca[0]._arg}`;
 }
 
@@ -70,9 +74,8 @@ function tempo() {
 }
 
 function salvaSessione() {
-  if (RIPASSO) return; // l'elenco degli errori si ricorda già da sé
   try {
-    localStorage.setItem(
+    memoria().setItem(
       chiaveSessione(),
       JSON.stringify({
         ids: coda.map((e) => e.id),
@@ -90,9 +93,8 @@ function salvaSessione() {
 }
 
 function dimenticaSessione() {
-  if (RIPASSO) return;
   try {
-    localStorage.removeItem(chiaveSessione());
+    memoria().removeItem(chiaveSessione());
   } catch (e) {
     /* niente da togliere */
   }
@@ -100,7 +102,7 @@ function dimenticaSessione() {
 
 function sessioneInterrotta() {
   try {
-    const s = JSON.parse(localStorage.getItem(chiaveSessione()) || 'null');
+    const s = JSON.parse(memoria().getItem(chiaveSessione()) || 'null');
     if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
     const perId = new Map(banca.map((e) => [e.id, e]));
     if (!s.ids.every((id) => perId.has(id))) return null;
@@ -754,6 +756,24 @@ const unitaRipasso = Number(chiesto.get('u')) || 0;
 const quanteRipasso = Math.min(Math.max(Number(chiesto.get('n')) || 10, 1), 500);
 let titoloRipasso = 'Ripasso degli errori';
 
+// Chi ricarica o torna indietro ritrova il ripasso a metà, o il suo resoconto.
+async function ripassoInterrotto() {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return null;
+  try {
+    const { ids } = JSON.parse(sessionStorage.getItem(chiaveSessione()));
+    banca = unitaRipasso ? await domandeDiUnita(materiaRipasso, unitaRipasso) : await domandeDa(ids);
+    if (unitaRipasso) titoloRipasso = banca[0]?._argNome ?? titoloRipasso;
+    return sessioneInterrotta();
+  } catch (e) {
+    return null;
+  }
+}
+
+function scriviBriciola() {
+  const qui = document.getElementById('briciola-ripasso');
+  if (qui) qui.textContent = unitaRipasso ? titoloRipasso : NOMI[materiaRipasso] ?? 'Tutte le materie';
+}
+
 async function avviaRipasso() {
   let domande = [];
   try {
@@ -775,8 +795,7 @@ async function avviaRipasso() {
     avviso('Le domande non si caricano. Controlla la connessione e riprova.');
     return;
   }
-  const qui = document.getElementById('briciola-ripasso');
-  if (qui) qui.textContent = unitaRipasso ? titoloRipasso : NOMI[materiaRipasso] ?? 'Tutte le materie';
+  scriviBriciola();
   if (domande.length) avvia(domande);
   else avviso('Qui non c’è niente da ripassare. Gli errori che farai negli allenamenti e nelle prove arriveranno da soli.');
 }
@@ -816,7 +835,11 @@ function finisci() {
 (async () => {
   if (RIPASSO) {
     document.getElementById('finisci').addEventListener('click', finisci);
-    avviaRipasso();
+    const interrotto = await ripassoInterrotto();
+    if (interrotto) {
+      scriviBriciola();
+      riprendi(interrotto);
+    } else avviaRipasso();
     return;
   }
   try {

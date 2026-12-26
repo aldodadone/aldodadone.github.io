@@ -93,7 +93,8 @@
   lista.classList.add('lt-tappe');
   document.documentElement.classList.add('lt-attiva');
 
-  var attuale = tappe.length - 1;
+  var M = window.Memoria, era = M && M.leggi('tappa');
+  var attuale = tappe[era] ? era : tappe.length - 1;
   var annoMostrato = null;
   var fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -140,6 +141,7 @@
     conta.textContent = (i + 1) + ' ' + T.di + ' ' + tappe.length;
     mostraAnno(tappe[i].anno, dir);
     altezza();
+    if (dir && M) M.ricorda('tappa', i);
   }
 
   // tastiera e trascinamento col dito
