@@ -37,10 +37,13 @@
 #albero-campo::placeholder{color:var(--tenue);opacity:1}
 #albero-domanda i{display:block;height:3px;width:46px;margin:0 auto;border-radius:3px;background:var(--pulsante);transition:width .7s cubic-bezier(.25,.75,.25,1)}
 #albero-domanda:focus-within i{width:100%}
+#albero-letto{margin:8px 0 0;padding:6px 4px;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;font:400 20px/1.45 var(--testi)}
 #albero-gocce{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}#albero-gocce:empty{display:none}
-#albero-gocce button{min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--t2);color:inherit;font:600 16px/1.2 var(--testi);cursor:pointer;transition:background-color .4s ease,color .4s ease}
+#albero-modifica{display:block;margin:12px auto 0}
+:is(#albero-gocce button,#albero-modifica){min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--t2);color:inherit;font:600 16px/1.2 var(--testi);cursor:pointer;transition:background-color .4s ease,color .4s ease}
 #albero-gocce [aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
-#albero-gocce button:focus-visible{border-radius:999px}
+:is(#albero-gocce button,#albero-modifica):focus-visible{border-radius:999px}
+#albero-domanda [hidden]{display:none}
 #albero-avanti{display:grid;place-items:center;width:52px;height:52px;margin:14px auto 0;padding:0;border:0;border-radius:50%;background:var(--pulsante);color:var(--pulsante-testo);cursor:pointer}
 #albero-avanti:focus-visible{border-radius:50%}
 #albero-avanti svg{width:24px;height:24px}

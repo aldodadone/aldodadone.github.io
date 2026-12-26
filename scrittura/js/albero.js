@@ -109,6 +109,7 @@
   /* ---------- la scena ---------- */
   var scena = $('albero'), mondo = $('albero-mondo'), fogli = $('albero-fili'), casa = $('albero-nodi'), fiore = $('albero-domanda');
   var campo = $('albero-campo'), gocce = $('albero-gocce'), chiede = $('albero-chiede');
+  var letto = $('albero-letto'), modifica = $('albero-modifica'), avantiB = $('albero-avanti'), legge = false, rivede = false;
   var N = {}, F = {}; /* nodi e fili: ognuno insegue il suo posto */
   var vivo = false, aperto = null, attivo = null, nuovo = null, visti = {}, saltati = {}, testoFermo = [], detto = false;
   var alto = 0, altezza = 0, assesta = 0;
@@ -140,7 +141,7 @@
     scena.style.setProperty('--largo', Math.floor(largo - 4) + 'px');
     var apertura = aperto && scheda(aperto), punto = apertura && puntoDi(apertura), livello = punto ? punto.riga || 0 : -1, dice = null, FUORI = 0.4;
     var y = 88, rigaAperta = -1, fine = 0, ultimaRiga = Math.ceil(l.length / 2);
-    vuole.push({ k: 'radice', tipo: 'radice', x: 0, y: y, testo: titolo(), aria: aperto ? titolo() + ': torna a tutto l’albero' : titolo() + ': torna al testo', v: aperto ? 0 : 1 });
+    vuole.push({ k: 'radice', tipo: 'radice', x: 0, y: y, testo: titolo(), aria: titolo() + ': torna al testo', v: aperto ? 0 : 1 });
     if (!aperto) { dice = { k: l.length ? 'tutto' : 'inizio', y: y + 34, sotto: true, frase: l.length ? 'Tocca un ramo per farlo crescere, o aggiungine uno.' : 'Ogni storia ha qualcuno e un posto. Da chi cominci?' }; }
     y += 104;
     var righe = [];
@@ -418,14 +419,22 @@
     alto = h;
     return cambia;
   }
-  function chiedi(id) {
-    var s = scheda(aperto), d = tratto(s, id);
+  /* quello che è già scritto prima si legge; si cambia solo con «Modifica» (scrive) */
+  function chiedi(id, scrive) {
+    var s = scheda(aperto), d = tratto(s, id), scritta = risposta(s, d), scriveva = document.activeElement === campo;
     attivo = id;
+    legge = !scrive && !!scritta.trim();
+    rivede = !!scrive;
+    letto.hidden = modifica.hidden = !legge;
+    campo.hidden = campo.nextElementSibling.hidden = gocce.hidden = avantiB.hidden = legge;
+    avantiB.setAttribute('aria-label', rivede ? 'Fatto' : 'Continua');
+    avantiB.querySelector('path').setAttribute('d', rivede ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M6 13l6 6 6-6');
+    letto.textContent = scritta;
     visti[s.id + '/' + id] = true;
     fiore.hidden = false;
     if (P.movimento()) fiore.animate([{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }], { duration: 500, delay: 120, easing: 'ease-out', fill: 'backwards' });
     chiede.textContent = d.chiede;
-    campo.value = risposta(s, d);
+    campo.value = scritta;
     campo.placeholder = d.aiuto || '';
     gocce.textContent = '';
     (d.scelte ? d.scelte() : []).forEach(function (parola) {
@@ -444,6 +453,7 @@
     misura();
     disponi();
     guarda(chiave());
+    if (legge) { if (scriveva) N[chiave()].b.focus({ preventScroll: true }); return; }
     campo.focus({ preventScroll: true }); /* subito, o il telefono non apre la tastiera */
     campo.setSelectionRange(campo.value.length, campo.value.length);
   }
@@ -455,9 +465,17 @@
     misura();
     disponi();
   }
-  function raccogli() { attivo = null; alto = 0; fiore.hidden = true; }
+  modifica.addEventListener('click', function () { chiedi(attivo, true); });
+  /* finita una modifica si torna a leggere, non si passa ad altro */
+  function rileggi() {
+    if (!rivede || !risposta(scheda(aperto), tratto(scheda(aperto), attivo)).trim()) return false;
+    chiedi(attivo);
+    return true;
+  }
+  function raccogli() { attivo = null; legge = rivede = false; alto = 0; fiore.hidden = true; }
   /* la risposta entra nel suo ramo, e il pensiero passa al ramo dopo */
   function avanti() {
+    if (rileggi()) return;
     var s = scheda(aperto), l = tratti(s), i = l.map(function (d) { return d.id; }).indexOf(attivo);
     if (!risposta(s, l[i])) saltati[s.id + '/' + attivo] = true; else plop(chiave());
     var p = l.slice(i + 1).concat(l.slice(0, i)).filter(function (d) { return !risposta(s, d) && !saltati[s.id + '/' + d.id] && nato(s, d); })[0];
@@ -471,11 +489,11 @@
   campo.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); avanti(); }
   });
-  $('albero-avanti').addEventListener('click', avanti);
+  avantiB.addEventListener('click', avanti);
 
   /* ---------- toccare, salire, tornare ---------- */
   function tocca(k) {
-    if (k === 'radice') { if (aperto) { risali(); if (aperto) risali(); } else torna(); return; }
+    if (k === 'radice') { if (!aperto) torna(); return; }
     if (k[0] === '+') { 
       lascia();
       nuovo = { id: A.nuovoId(), tipo: k.slice(1), nome: '' };
@@ -508,6 +526,7 @@
   }
   function risali() {
     var era = aperto;
+    if (attivo && rileggi()) return;
     if (attivo) raccogli(); else lascia();
     if (aperto && !haQualcosa(scheda(aperto))) lascia();
     disponi();
@@ -563,6 +582,7 @@
     var l = ['Testo'], s = aperto && scheda(aperto);
     if (s) l.push('Albero');
     if (s && attivo) l.push(s.nome || TIPI[tipoDi(s)].nome);
+    if (s && attivo && rivede) l.push(tratto(s, attivo).nome || 'Nome');
     return l;
   } };
   scena.addEventListener('click', function (e) { if (!e.target.closest('.nodo,#albero-domanda,#albero-tappe')) { if (aperto) risali(); } });
