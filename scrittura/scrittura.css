@@ -369,7 +369,7 @@ body{transition:background-color .35s ease,color .35s ease}
   .tutto .pieno{fill:currentColor;fill-opacity:.2}
   #tutto-concentra .chiudi{display:none}
   .concentra :is(.cassetto,.tessere button:not(#tutto-concentra,[data-comando="albero"])){display:none}
-  .ferma-suoni{width:100%;justify-content:center;margin-top:8px}
+  .ferma-suoni{margin-top:8px}
   .avviso,.concentra .avviso{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:600px){
