@@ -1,9 +1,19 @@
 // Pagina iniziale della sezione: scelta rapida, conteggi e «riprendi».
 // Legge solo l'indice, pochi KB: i dati completi servono solo nel player.
 import { componi } from './componi.js?v=202612260100';
+import { daRipassare } from './ripasso.js?v=202612260100';
 import { leggiProgresso, statoIndice } from './comune.js?v=202612260100';
 
 const INDICE = 'dati/indice.json';
+
+// il chip del ripasso c'è solo quando serve
+const { oggi } = daRipassare();
+const ripassa = document.getElementById('ripassa');
+if (ripassa && oggi) {
+  ripassa.textContent = oggi === 1 ? 'Ripassa un errore' : `Ripassa ${oggi} errori`;
+  ripassa.href = `ripasso.html?m=tutte&n=${Math.min(oggi, 10)}`;
+  ripassa.hidden = false;
+}
 
 (async () => {
   let materie = [];

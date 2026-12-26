@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ripasso degli errori · Aldo Dadone</title>
+<meta name="description" content="Le domande sbagliate negli allenamenti e nelle prove, da riprovare finché non si sanno.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Ripasso degli errori · Aldo Dadone">
+<meta property="og:description" content="Le domande sbagliate negli allenamenti e nelle prove, da riprovare finché non si sanno.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://aldodadone.github.io/img/og/esercitatore.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css?v=202612260130">
+<link rel="stylesheet" href="../css/studenti.css?v=202612260100">
+<link rel="stylesheet" href="../css/simulazione.css?v=202612260100">
+<meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A26" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icone/180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/passaggi.js?v=202612260100"></script>
+<script src="js/lettura.js?v=202612260100"></script>
+<script>try{var t=localStorage.getItem("aldodadone.tema");if(t==="scuro")document.documentElement.dataset.theme="dark";if(t==="chiaro")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body data-materia="ripasso">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+  <div class="wrap testata">
+    <a class="marchio" href="../index.html" aria-label="Aldo Dadone, pagina iniziale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.5" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.4" fill="currentColor"/></svg>
+      Aldo Dadone
+    </a>
+    <button class="tema" type="button" aria-label="Tema scuro" aria-pressed="false" title="Passa al tema chiaro o scuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button>
+    <details class="menu">
+      <summary>Menù</summary>
+      <nav class="menu-pannello" aria-label="Menù del sito">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/chi-sono.html">Chi sono</a></li>
+          <li>
+            <p class="menu-titolo">Cosa faccio</p>
+            <ul class="menu-due">
+              <li><a href="/formazione.html">Formazione</a></li>
+              <li><a href="/scuole.html">Per le scuole</a></li>
+              <li><a href="/consulenza.html">Consulenza</a></li>
+              <li><a href="/progetti.html">Progetti</a></li>
+              <li><a href="/grafica.html">Grafica</a></li>
+              <li>
+                <p class="menu-titolo menu-titolo-2">I miei lavori</p>
+                <ul class="menu-tre">
+                  <li><a href="/officine/index.html">Officine Asva</a></li>
+                  <li><a href="/studenti/index.html" aria-current="page">Esercitatore</a></li>
+                  <li><a href="/asvanorsk/">Asvanorsk</a></li>
+                  <li><a href="/italiano/">Piano piano</a></li>
+                  <li><a href="/beamboard/">Beamboard</a></li>
+                  <li><a href="/scrittura/">Semargine</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><a href="/contatti.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+<nav class="contesto posizione" data-radice="" aria-label="Dove sei nell’esercitatore"><div class="wrap"><ol><li><a href="index.html">Esercizi</a></li><li><a href="progressi.html">Ripasso</a></li><li class="qui"><span aria-current="page" id="briciola-ripasso">Errori</span></li></ol></div></nav>
+</header>
+<main id="contenuto">
+  <section class="wrap player" aria-labelledby="t-player">
+    <h1 class="solo-lettori" id="t-player">Ripasso degli errori</h1>
+    <div class="barra-sessione" id="barra" hidden>
+      <div class="punti" id="punti" aria-hidden="true"></div>
+      <p class="contatore" id="contatore" aria-live="polite">1 di 8</p>
+      <button type="button" class="finisci" id="finisci">Finisci</button>
+    </div>
+    <div class="player-griglia">
+      <div id="palco">
+        <div class="esercizio">
+          <p class="et-meta">Ripasso</p>
+          <p class="domanda">Caricamento delle domande…</p>
+        </div>
+      </div>
+      <aside class="sessione" id="sessione" aria-label="Sessione"></aside>
+    </div>
+    <noscript>
+      <p class="avviso errore">Il ripasso ha bisogno di JavaScript per ricordare gli errori e correggere le risposte.</p>
+    </noscript>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aldo Dadone</span>
+    <span>Sito realizzato seguendo le linee guida W3C per il web sostenibile, senza cookie e senza tracciamenti.</span>
+    <span><a href="/sostenibilita.html">Sostenibilità</a></span>
+    <span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>
+  </div>
+</footer>
+<script type="module" src="js/posizione.js?v=202612260100"></script>
+<script type="module" src="js/allenamento.js?v=202612260100"></script>
+<script src="../js/menu.js?v=202612260100" defer></script>
+<script src="../js/tema.js?v=202612260100" defer></script>
+</body>
+</html>

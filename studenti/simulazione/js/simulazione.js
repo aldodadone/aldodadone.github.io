@@ -2,6 +2,9 @@
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
 import { esc, verificaTesto } from '../../js/comune.js?v=202612260100';
+import { cifra, confronto, disegna, ricordaProva, deboli } from '../../js/andamento.js?v=202612260100';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612260100';
+import { bottoneSegnala } from '../../js/segnala.js?v=202612260100';
 import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612260100';
 import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
 
@@ -425,12 +428,34 @@ function disegnaCorrezione() {
         <p class="tua">La tua risposta: <b>${etichetta(domanda, data)}</b></p>
         ${giusta ? '' : `<p>Risposta giusta: <b>${rispostaGiusta(domanda)}</b></p>`}
         <p class="spiega">${esc(domanda.spiegazione)}</p>
+        ${bottoneSegnala(domanda.id)}
       </article>`,
     )
     .join('');
 }
 
-function disegnaEsito(esito, durata, automatica) {
+// Quello che resta della prova: il voto nella storia, gli errori nel ripasso.
+function conserva(esito) {
+  const date = prova.domande.filter((d) => rispostaData(d));
+  segnaRipasso(date.map((d) => [`e|${prova.id}|${d.unita}|${d.id}`, corretta(d, rispostaData(d))]));
+  if (!date.length) return []; // consegnata in bianco: non dice niente
+  return ricordaProva(prova.id, {
+    voto: esito.voto,
+    su: 30,
+    n: prova.domande.length,
+    unita: Object.fromEntries(esito.unita.filter((u) => u.totale).map((u) => [u.id, [u.corrette, u.totale]]))
+  });
+}
+
+function andamento(storia) {
+  const daFare = deboli(storia, prova.unita);
+  return `${storia.length > 1 ? `<h3>Prova dopo prova</h3>${disegna(storia, SOGLIA)}<p class="and-nota">${confronto(storia)}</p>` : ''}
+    ${daFare.length ? `<h3>Da rinforzare</h3><ul class="rinforza">${daFare
+      .map((u) => `<li><a href="../ripasso.html?m=${prova.id}&amp;u=${u.id}&amp;n=10">${esc(u.titolo)} <small>${cifra(u.giuste)} su ${cifra(u.viste)}</small></a></li>`)
+      .join('')}</ul>` : ''}`;
+}
+
+function disegnaEsito(esito, durata, automatica, storia) {
   const tempo = orologio(durata);
   palco.innerHTML = `<div class="riepilogo">
     ${automatica ? '<p class="avviso errore">Tempo scaduto: la prova è stata consegnata automaticamente.</p>' : ''}
@@ -441,8 +466,10 @@ function disegnaEsito(esito, durata, automatica) {
     <div class="prova-metriche">${metriche(esito, tempo)}</div>
     <h3>Accuratezza per unità</h3>
     <ul class="prova-unita">${unita(esito)}</ul>
+    ${andamento(storia)}
     <div class="azioni-esercizio">
-      <button type="button" class="btn btn-pieno" id="riprova">Un’altra prova</button>
+      ${esito.errate ? `<a class="btn btn-pieno" href="../ripasso.html?m=${prova.id}&amp;n=${esito.errate}">${esito.errate === 1 ? 'Ripassa l’errore' : `Ripassa i ${esito.errate} errori`}</a>` : ''}
+      <button type="button" class="btn ${esito.errate ? 'btn-vuoto' : 'btn-pieno'}" id="riprova">Un’altra prova</button>
       <a class="btn btn-vuoto" href="index.html">Cambia materia</a>
       <a class="btn btn-vuoto" href="../index.html">Tutte le materie</a>
     </div>
@@ -469,7 +496,7 @@ function disegnaEsito(esito, durata, automatica) {
       <div><dt>Grezzo</dt><dd>${decimale(esito.grezzo, esito.grezzo % 1 === 0 ? 0 : 1)}/${prova.domande.length}</dd></div>
       <div><dt>Tempo</dt><dd>${tempo}</dd></div>
     </dl>
-    <p class="nota">La correzione resta in questa pagina: nessun risultato viene inviato o salvato.</p>
+    <p class="nota">Il voto e gli errori restano su questo dispositivo: non viene inviato niente.</p>
     <a href="index.html">Cambia materia</a>`;
 }
 
@@ -480,9 +507,11 @@ function concludi(automatica) {
   confermaAperta = false;
   window.clearInterval(intervallo);
   const durata = Math.min(Date.now() - avvio, durataMs);
+  const esito = calcola();
+  const storia = conserva(esito);
   passaggio('dentro', () => {
     barra.hidden = true;
-    disegnaEsito(calcola(), durata, automatica);
+    disegnaEsito(esito, durata, automatica, storia);
     inCima();
     palco.querySelector('h2').focus({ preventScroll: true });
   });

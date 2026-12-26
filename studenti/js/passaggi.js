@@ -64,7 +64,7 @@
     var parti = new URL(indirizzo).pathname.split('/studenti/')[1];
     if (parti === undefined) return -1;
     if (!parti || parti === 'index.html') return 0;
-    return /(allenamento|prova|privata)\.html$/.test(parti) ? 2 : 1;
+    return /(allenamento|prova|privata|ripasso)\.html$/.test(parti) ? 2 : 1;
   }
   function chip(n) {
     return document.querySelector('.posizione ol>li:nth-child(' + n + ')');

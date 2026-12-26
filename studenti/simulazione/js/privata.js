@@ -3,6 +3,9 @@
 // Tutto resta sul dispositivo: nessun invio, nessun account.
 import { esc } from '../../js/comune.js?v=202612260100';
 import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612260100';
+import { confronto, disegna, ricordaProva } from '../../js/andamento.js?v=202612260100';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612260100';
+import { bottoneSegnala } from '../../js/segnala.js?v=202612260100';
 import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
@@ -411,9 +414,28 @@ function barraEsito(nome, destra, quota, sotto = '') {
   return `<li><div class="riga"><span>${esc(nome)}</span><span>${destra}</span></div><div class="barra"><span style="width:${Math.max(0, Math.min(100, quota))}%"></span></div>${sotto ? `<p class="soglia">${sotto}</p>` : ''}</li>`;
 }
 
+// Quello che resta della prova: il punteggio nella storia, gli errori nel
+// ripasso. Le domande su un brano no: senza il testo davanti non hanno senso.
+let storia = [];
+function conserva() {
+  const date = domande.filter((d) => data(d) !== undefined);
+  storia = [];
+  if (!date.length) return;
+  segnaRipasso(
+    date
+      .filter((d) => !d.brano)
+      .map((d) => {
+        const file = Object.keys(fondi).find((f) => fondi[f].some((x) => x.id === d.id));
+        return [`p|${file}|${file.replace('-en', '')}|${d.id}`, data(d) === d.risposta];
+      })
+  );
+  storia = ricordaProva(test.id, { voto: calcola().punti, su: massimoDi(test), n: domande.length, unita: {} });
+}
+
 function concludi() {
   stato.fase = 'finita';
   dimentica();
+  conserva();
   passaggio('dentro', () => {
     disegnaEsito();
     inCima();
@@ -450,6 +472,7 @@ function disegnaEsito() {
         return barraEsito(NOMI[m], `${c.corrette}/${c.totale}`, (c.corrette / c.totale) * 100);
       })
       .join('')}</ul>
+    ${storia.length > 1 ? `<h3>Prova dopo prova</h3>${disegna(storia, test.soglia)}<p class="and-nota">${confronto(storia)}</p>` : ''}
     <div class="azioni-esercizio">
       <button type="button" class="btn btn-pieno" id="riprova">Un’altra prova</button>
       <a class="btn btn-vuoto" href="${ELENCO}">Cambia università</a>
@@ -476,7 +499,7 @@ function disegnaEsito() {
       <div><dt>Punti</dt><dd>${numero(esito.punti)}</dd></div>
       <div><dt>Tempo</dt><dd>${tempo}</dd></div>
     </dl>
-    <p class="nota">La correzione resta in questa pagina: nessun risultato viene inviato o salvato.</p>
+    <p class="nota">Il punteggio e gli errori restano su questo dispositivo: non viene inviato niente.</p>
     <a href="${ELENCO}">Cambia università</a>`;
 }
 
@@ -499,6 +522,7 @@ function disegnaCorrezione() {
           ${giusta ? '' : `<p><span lang="it">Risposta giusta:</span> <b>${LETTERE[d.risposta]}. ${risposta(d, d.risposta)}</b></p>`}
           <p class="spiega">${esc(d.spiegazione)}</p>
         </div>
+        ${bottoneSegnala(d.id)}
       </article>`;
     })
     .join('');

@@ -1,6 +1,7 @@
 // Scelta rapida: che cosa fare, di quale materia, su quale argomento e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
 import { esc } from './comune.js?v=202612260100';
+import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612260100';
 import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612260100';
 
 const CHIAVE = 'aldodadone.scelta.v2';
@@ -18,6 +19,7 @@ export function componi(form, materie) {
   const { cosa, materia, argomento, quante } = form.elements;
   const parteArgomento = form.querySelector('[data-argomento]');
   const nota = form.querySelector('#quante-nota');
+  const errori = materieDaRipassare();
   let ricordo = {};
   try {
     ricordo = JSON.parse(localStorage.getItem(CHIAVE)) || {};
@@ -26,8 +28,11 @@ export function componi(form, materie) {
   }
   // allenamento e prova hanno ciascuno il proprio numero
   const numeri = { allenamento: '10', prova: String(DOMANDE_ESAME), ...ricordo.numeri };
+  // nel ripasso il numero segue gli errori che ci sono
+  const proponi = () => (cosa.value === 'ripasso' ? String(Math.min(massimo(), 10)) : numeri[cosa.value]);
 
   const massimo = () => {
+    if (cosa.value === 'ripasso') return daRipassare(materia.value).chiavi.length;
     if (cosa.value === 'prova') return PROVE[materia.value].totale;
     const { argomenti } = materie.find((m) => m.id === materia.value);
     const somma = (voci) => voci.reduce((n, a) => n + a.n, 0);
@@ -42,24 +47,39 @@ export function componi(form, materie) {
     const n = leggiQuante(quante.value, tetto);
     quante.removeAttribute('aria-invalid');
     nota.classList.remove('errore');
+    if (cosa.value === 'ripasso') {
+      const { chiavi, oggi, prossima } = daRipassare(materia.value);
+      nota.textContent = oggi
+        ? `${oggi === 1 ? 'Ce n’è una' : `Ce ne sono ${oggi}`} da ripassare oggi${chiavi.length > oggi ? ` e ${chiavi.length - oggi} nei prossimi giorni` : ''}.`
+        : `Per oggi hai finito: ${chiavi.length === 1 ? 'la prossima torna' : 'le prossime tornano'} da ${quandoTorna(prossima)}. Puoi comunque anticiparle.`;
+      return;
+    }
     nota.textContent = `Puoi scegliere da 1 a ${tetto} domande.${
       cosa.value === 'prova' ? ` ${n ? `Avrai ${minutiPer(n)} ${minutiPer(n) === 1 ? 'minuto' : 'minuti'}: a` : 'A'}ll’esame sono ${DOMANDE_ESAME} in ${minutiPer(DOMANDE_ESAME)}.` : ''
     }`;
   };
 
   const aggiornaArgomenti = (valore) => {
-    parteArgomento.hidden = cosa.value === 'prova';
+    parteArgomento.hidden = cosa.value !== 'allenamento';
+    if (parteArgomento.hidden) {
+      scriviNota();
+      return;
+    }
     const m = materie.find((x) => x.id === materia.value);
     riempi(argomento, [['tutti', 'tutti gli argomenti'], ['deboli', 'ciò che so meno'], ...m.argomenti.map((a) => [a.id, a.nome])], valore);
     scriviNota();
   };
   const aggiornaMaterie = (valore) => {
+    if (cosa.value === 'ripasso') {
+      riempi(materia, [...(errori.length > 1 ? [['tutte', 'tutte le materie']] : []), ...errori.map((m) => [m.id, m.nome])], valore);
+      return;
+    }
     riempi(materia, materie.filter((m) => cosa.value !== 'prova' || PROVE[m.id]).map((m) => [m.id, m.nome]), valore);
   };
 
-  riempi(cosa, COSA, ricordo.cosa);
-  quante.value = numeri[cosa.value];
+  riempi(cosa, errori.length ? [...COSA, ['ripasso', 'un ripasso degli errori']] : COSA, ricordo.cosa);
   aggiornaMaterie(ricordo.materia);
+  quante.value = proponi();
   aggiornaArgomenti(ricordo.argomento);
 
   // le parole che restano scivolano al loro nuovo posto invece di saltare
@@ -69,16 +89,19 @@ export function componi(form, materie) {
   ].filter((el) => el.getClientRects().length));
 
   cosa.addEventListener('change', () => riordina(() => {
-    quante.value = numeri[cosa.value];
-    aggiornaMaterie(materia.value);
+    aggiornaMaterie(cosa.value === 'ripasso' ? 'tutte' : materia.value);
+    quante.value = proponi();
     aggiornaArgomenti(argomento.value);
   }));
   // le voci che valgono per ogni materia restano scelte
-  materia.addEventListener('change', () => riordina(() => aggiornaArgomenti(argomento.value)));
+  materia.addEventListener('change', () => riordina(() => {
+    if (cosa.value === 'ripasso') quante.value = proponi();
+    aggiornaArgomenti(argomento.value);
+  }));
   argomento.addEventListener('change', () => riordina(scriviNota));
   quante.addEventListener('focus', () => quante.select());
   quante.addEventListener('input', () => {
-    numeri[cosa.value] = quante.value;
+    if (cosa.value !== 'ripasso') numeri[cosa.value] = quante.value;
     scriviNota();
   });
 
@@ -98,7 +121,11 @@ export function componi(form, materie) {
       /* navigazione privata: la scelta vale solo adesso */
     }
     // le parole scelte diventano i chip in alto della pagina che si apre
-    window.passaggio.porta(cosa.value === 'prova' ? { 3: materia } : { 2: materia, 3: argomento });
+    window.passaggio.porta(cosa.value !== 'allenamento' ? { 3: materia } : { 2: materia, 3: argomento });
+    if (cosa.value === 'ripasso') {
+      window.location.href = `ripasso.html?m=${materia.value}&n=${n}`;
+      return;
+    }
     if (cosa.value === 'prova') {
       window.location.href = `simulazione/prova.html?m=${materia.value}&n=${n}`;
       return;

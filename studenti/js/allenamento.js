@@ -9,8 +9,12 @@ import {
   numeroIt,
   esc
 } from './comune.js?v=202612260100';
+import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260100';
+import { bottoneSegnala } from './segnala.js?v=202612260100';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
+// la pagina del ripasso mette insieme domande di materie e prove diverse
+const RIPASSO = MATERIA === 'ripasso';
 const CODICE = MATERIA.slice(0, 3).toUpperCase();
 const LETTERE = ['A', 'B', 'C', 'D', 'E'];
 
@@ -65,6 +69,7 @@ function tempo() {
 }
 
 function salvaSessione() {
+  if (RIPASSO) return; // l'elenco degli errori si ricorda già da sé
   try {
     localStorage.setItem(
       chiaveSessione(),
@@ -83,6 +88,7 @@ function salvaSessione() {
 }
 
 function dimenticaSessione() {
+  if (RIPASSO) return;
   try {
     localStorage.removeItem(chiaveSessione());
   } catch (e) {
@@ -266,7 +272,7 @@ function scegli() {
   if (sessioneBox) {
     sessioneBox.innerHTML = `<h2>Sessione</h2>
       <p class="nota">Il progresso resta su questo dispositivo. Niente account, niente tracciamenti.</p>
-      <a href="../index.html">Torna alle materie</a>`;
+      <a href="${RIPASSO ? '' : '../'}index.html">Torna alle materie</a>`;
   }
 }
 
@@ -316,7 +322,7 @@ function disegnaBarra() {
         <div><dt>Rimanenti</dt><dd>${Math.max(totale - esiti.size - saltate.size, 0)}</dd></div>
       </dl>
       <p class="nota">Il progresso resta su questo dispositivo. Niente account, niente tracciamenti.</p>
-      <a href="../index.html">Torna alle materie</a>
+      <a href="${RIPASSO ? '' : '../'}index.html">Torna alle materie</a>
     `;
   }
 }
@@ -348,14 +354,14 @@ function testoGiusto(esercizio) {
 
 function areaRisposta(esercizio) {
   if (esercizio.tipo === 'scelta') {
-    return `<fieldset class="opzioni-gruppo">
+    return `<fieldset class="opzioni-gruppo${esercizio.figure ? ' disegnate' : ''}">
       <legend class="solo-lettori">Scegli una risposta</legend>
       ${esercizio.opzioni
         .map(
           (opzione, k) => `<label class="opzione">
             <input type="radio" name="risposta" value="${k}">
             <span class="tasto" aria-hidden="true">${LETTERE[k]}</span>
-            <span>${esc(opzione)}</span>
+            <span>${esercizio.figure ? quadro(esercizio.figure[k], opzione) : esc(opzione)}</span>
           </label>`
         )
         .join('')}
@@ -377,13 +383,16 @@ function mostra() {
   corrente = esercizio;
   fase = 'rispondi';
 
-  const meta = tutto
+  const meta = RIPASSO
+    ? `${esc(esercizio._materia)} · ${esc(esercizio._argNome)}`
+    : tutto
     ? `Tutti gli argomenti · ${esc(esercizio._argNome)}`
     : `${esc(materiaNome)} · ${esc(esercizio._argNome)} · ${esc(esercizio._livello)}`;
 
-  palco.innerHTML = `<article class="esercizio">
-    <p class="et-meta">${meta}</p>
+  palco.innerHTML = `<article class="esercizio"${esercizio.lingua === 'en' ? ' lang="en"' : ''}>
+    <p class="et-meta" lang="it">${meta}</p>
     <p class="domanda" id="domanda" tabindex="-1">${esercizio.domanda}</p>
+    ${esercizio.figura ? `<div class="figura figura-domanda${esercizio.figura.larga ? ' larga' : ''}" role="img" aria-label="${esc(esercizio.figura.testo)}">${esercizio.figura.svg}</div>` : ''}
     <form class="rispondi" novalidate>
       <div class="area-risposta">${areaRisposta(esercizio)}</div>
       <div class="area-feedback"></div>
@@ -457,15 +466,19 @@ function verifica() {
 
   esiti.set(esercizio.id, corretto);
   scelte.set(esercizio.id, dato);
-  registraEsito(MATERIA, esercizio._arg, esercizio.id, corretto);
+  if (RIPASSO) registraRipasso(esercizio, corretto);
+  else {
+    registraEsito(MATERIA, esercizio._arg, esercizio.id, corretto);
+    segnaRipasso([[`a|${MATERIA}|${esercizio._arg}|${esercizio.id}`, corretto]]);
+  }
   salvaSessione();
   form.querySelector('#salta').remove();
 
   let html = `<div class="feedback${corretto ? '' : ' errore'}" tabindex="-1" role="status">`;
   html += `<b>${corretto ? '✓ Corretto' : '✗ Non ancora'}</b>`;
   if (!corretto) {
-    html += `<p class="giusta-risposta">La risposta giusta è: <strong>${esc(testoGiusto(esercizio))}</strong>${
-      dato ? ` — tu avevi scritto: ${esc(dato)}` : ''
+    html += `<p class="giusta-risposta">La risposta giusta è: <strong>${esercizio.figure ? `la ${'ABCDEF'[esercizio.opzioni.indexOf(testoGiusto(esercizio))]}` : esc(testoGiusto(esercizio))}</strong>${
+      dato && !esercizio.figure ? ` — tu avevi scritto: ${esc(dato)}` : ''
     }</p>`;
   }
   // quando la risposta non è fra le opzioni, si dice sempre qual era
@@ -476,7 +489,7 @@ function verifica() {
       .map((p) => `<li>${p}</li>`)
       .join('')}</ol></details>`;
   }
-  html += '</div>';
+  html += `${bottoneSegnala(esercizio._chiave ?? esercizio.id)}</div>`;
 
   form.querySelector('.area-feedback').innerHTML = html;
   fase = 'letto';
@@ -575,6 +588,18 @@ function giustaPerEsteso(e) {
   return esc(e.vera ? `${testoGiusto(e)} (era ${e.vera})` : testoGiusto(e));
 }
 
+// Le domande con le figure le mostrano anche qui: a parole non si riconoscono.
+const quadro = (svg, testo) => `<span class="figura">${svg}<span class="solo-lettori">${esc(testo)}</span></span>`;
+
+function vista(e, risposta, parole) {
+  const k = e.figure ? e.opzioni.indexOf(risposta) : -1;
+  return k < 0 ? parole : quadro(e.figure[k], risposta);
+}
+
+function domandaVista(e) {
+  return `<p class="res-domanda">${e.domanda}</p>${e.figura ? `<div class="figura figura-domanda">${e.figura.svg}<span class="solo-lettori">${esc(e.figura.testo)}</span></div>` : ''}`;
+}
+
 function resoconto() {
   fase = 'fine';
   passaggio('dentro', disegnaResoconto);
@@ -596,12 +621,13 @@ function disegnaResoconto() {
     { classe: 'no', segno: '✗', nome: 'Da rivedere', n: sbagliati.length },
     { classe: 'salto', segno: '→', nome: 'Saltate', n: daFare.length }
   ];
-  const nome = tutto ? 'Tutti gli argomenti' : coda[0]._argNome;
+  const nome = RIPASSO ? titoloRipasso : tutto ? 'Tutti gli argomenti' : coda[0]._argNome;
   const salvati = esitiSalvati(MATERIA, banca);
+  const continua = RIPASSO ? continuaRipasso() : 'Nuova sessione';
 
   palco.innerHTML = `<div class="resoconto">
     <section class="res-testa" aria-labelledby="t-resoconto">
-      <p class="res-luogo">${esc(materiaNome)} · ${esc(nome)}</p>
+      <p class="res-luogo">${RIPASSO ? '' : `${esc(materiaNome)} · `}${esc(nome)}</p>
       <h2 id="t-resoconto" tabindex="-1">Il tuo resoconto</h2>
       <div class="res-corpo">
         <div class="res-anello">${anello(parti, totale)}
@@ -618,31 +644,31 @@ function disegnaResoconto() {
     <div class="azioni-esercizio">
       ${daFare.length ? `<button type="button" class="btn btn-pieno" id="saltate">${daFare.length === 1 ? 'Rispondi a quella saltata' : `Rispondi alle ${daFare.length} saltate`}</button>` : ''}
       ${sbagliati.length ? `<button type="button" class="btn ${daFare.length ? 'btn-vuoto' : 'btn-pieno'}" id="rifai">Rifai gli errori</button>` : ''}
-      <button type="button" class="btn ${daFare.length || sbagliati.length ? 'btn-vuoto' : 'btn-pieno'}" id="nuova">Nuova sessione</button>
+      ${continua ? `<button type="button" class="btn ${daFare.length || sbagliati.length ? 'btn-vuoto' : 'btn-pieno'}" id="nuova">${continua}</button>` : ''}
     </div>
 
     ${perArgomento()}
 
     ${sbagliati.length ? `<h3>Da rivedere</h3><ul class="res-domande">${sbagliati
       .map(
-        (e) => `<li class="no"><p class="res-domanda">${e.domanda}</p>
-          <dl><div><dt>La tua risposta</dt><dd>${esc(scelte.get(e.id) || 'nessuna')}</dd></div>
-          <div class="giusta"><dt>Risposta giusta</dt><dd>${giustaPerEsteso(e)}</dd></div></dl>
+        (e) => `<li class="no"${e.lingua === 'en' ? ' lang="en"' : ''}>${domandaVista(e)}
+          <dl><div><dt>La tua risposta</dt><dd>${vista(e, scelte.get(e.id), esc(scelte.get(e.id) || 'nessuna'))}</dd></div>
+          <div class="giusta"><dt>Risposta giusta</dt><dd>${vista(e, testoGiusto(e), giustaPerEsteso(e))}</dd></div></dl>
           <details><summary>Perché</summary>${spiegazione(e)}</details></li>`
       )
       .join('')}</ul>` : ''}
 
     ${daFare.length ? `<h3>Saltate</h3><ul class="res-domande">${daFare
       .map(
-        (e) => `<li><p class="res-domanda">${e.domanda}</p>
-          <details><summary>Mostra la risposta</summary><p><b>${giustaPerEsteso(e)}</b></p>${spiegazione(e)}</details></li>`
+        (e) => `<li${e.lingua === 'en' ? ' lang="en"' : ''}>${domandaVista(e)}
+          <details><summary>Mostra la risposta</summary>${vista(e, testoGiusto(e), `<p><b>${giustaPerEsteso(e)}</b></p>`)}${spiegazione(e)}</details></li>`
       )
       .join('')}</ul>` : ''}
 
-    <p class="res-progresso">${tutto ? 'In tutta la materia' : 'In questo argomento'} finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>
+    <p class="res-progresso">${RIPASSO ? notaRipasso() : `${tutto ? 'In tutta la materia' : 'In questo argomento'} finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.`}</p>
     <div class="azioni-esercizio">
       <button type="button" class="btn btn-vuoto" id="codice">Copia il risultato</button>
-      <a class="btn btn-vuoto" href="index.html">Torna alla materia</a>
+      <a class="btn btn-vuoto" href="index.html">${RIPASSO ? 'Tutti gli esercizi' : 'Torna alla materia'}</a>
     </div>
     <p class="risposta-aiuto" id="nota-copia" role="status"></p>
   </div>`;
@@ -657,7 +683,11 @@ function disegnaResoconto() {
 }
 
 function collegaResoconto(corretti, sbagliati, daFare) {
-  document.getElementById('nuova').addEventListener('click', () => {
+  document.getElementById('nuova')?.addEventListener('click', () => {
+    if (RIPASSO) {
+      avviaRipasso();
+      return;
+    }
     dimenticaSessione();
     passaggio('fuori', () => {
       scegli();
@@ -677,7 +707,7 @@ function collegaResoconto(corretti, sbagliati, daFare) {
     });
   });
   document.getElementById('codice').addEventListener('click', async () => {
-    const etichetta = tutto ? 'tutti' : coda[0]._arg;
+    const etichetta = RIPASSO ? 'errori' : tutto ? 'tutti' : coda[0]._arg;
     const testo = `${CODICE}-${etichetta}-${corretti}/${coda.length}`;
     const nota = document.getElementById('nota-copia');
     try {
@@ -691,10 +721,84 @@ function collegaResoconto(corretti, sbagliati, daFare) {
 
 function avviso(messaggio) {
   palco.innerHTML = `<div class="riepilogo"><h2>Un momento</h2><p class="sommario">${messaggio}</p>
-    <div class="azioni-esercizio"><a class="btn btn-pieno" href="index.html">Torna alla materia</a></div></div>`;
+    <div class="azioni-esercizio"><a class="btn btn-pieno" href="index.html">${RIPASSO ? 'Tutti gli esercizi' : 'Torna alla materia'}</a></div></div>`;
+}
+
+// ---------------------------------------------------------- ripasso
+// ripasso.html?m=fisica&n=10      gli errori di una materia, o di tutte
+// ripasso.html?m=fisica&u=3&n=10  domande d'esame su un'unità da rinforzare
+
+const chiesto = new URLSearchParams(window.location.search);
+const materiaRipasso = Object.hasOwn(NOMI, chiesto.get('m')) ? chiesto.get('m') : 'tutte';
+const unitaRipasso = Number(chiesto.get('u')) || 0;
+const quanteRipasso = Math.min(Math.max(Number(chiesto.get('n')) || 10, 1), 500);
+let titoloRipasso = 'Ripasso degli errori';
+
+async function avviaRipasso() {
+  let domande = [];
+  try {
+    if (unitaRipasso) {
+      banca = banca.length ? banca : await domandeDiUnita(materiaRipasso, unitaRipasso);
+      titoloRipasso = banca[0]?._argNome ?? titoloRipasso;
+      const fatte = new Set(coda.map((e) => e.id));
+      domande = mescola(banca).sort((a, b) => fatte.has(a.id) - fatte.has(b.id)).slice(0, quanteRipasso);
+    } else {
+      const scelte = daRipassare(materiaRipasso).chiavi.slice(0, quanteRipasso);
+      domande = mescola(await domandeDa(scelte));
+      // una domanda tolta dalla banca non si può più ripassare
+      const trovate = new Set(domande.map((e) => e._chiave));
+      const perse = scelte.filter((c) => !trovate.has(c));
+      if (perse.length) togliDalRipasso(perse);
+      banca = domande;
+    }
+  } catch (e) {
+    avviso('Le domande non si caricano. Controlla la connessione e riprova.');
+    return;
+  }
+  const qui = document.getElementById('briciola-ripasso');
+  if (qui) qui.textContent = unitaRipasso ? titoloRipasso : NOMI[materiaRipasso] ?? 'Tutte le materie';
+  if (domande.length) avvia(domande);
+  else avviso('Qui non c’è niente da ripassare. Gli errori che farai negli allenamenti e nelle prove arriveranno da soli.');
+}
+
+function continuaRipasso() {
+  if (unitaRipasso) return 'Altre domande';
+  return daRipassare(materiaRipasso).oggi ? 'Continua il ripasso' : '';
+}
+
+function notaRipasso() {
+  if (unitaRipasso) return 'Le domande sbagliate finiscono nel ripasso degli errori.';
+  const { chiavi, oggi, prossima } = daRipassare(materiaRipasso);
+  if (!chiavi.length) return 'Non resta niente da ripassare: le hai sapute tutte tre volte.';
+  if (oggi) return `Per oggi ne ${oggi === 1 ? 'resta una' : `restano ${oggi}`}. Una domanda esce dal ripasso dopo tre risposte giuste, in giorni diversi.`;
+  return `Per oggi hai finito. ${chiavi.length === 1 ? 'La domanda che resta torna' : `Le ${chiavi.length} che restano tornano`} da ${quandoTorna(prossima)}: una domanda esce dopo tre risposte giuste, in giorni diversi.`;
+}
+
+function finisci() {
+  // il resoconto riguarda solo le domande già affrontate
+  coda = coda.filter((e) => esiti.has(e.id) || saltate.has(e.id));
+  if (coda.length) {
+    resoconto();
+    return;
+  }
+  if (RIPASSO) {
+    window.location.href = 'index.html';
+    return;
+  }
+  dimenticaSessione();
+  passaggio('fuori', () => {
+    scegli();
+    scorriAlPlayer();
+    palco.querySelector('h2').focus({ preventScroll: true });
+  });
 }
 
 (async () => {
+  if (RIPASSO) {
+    document.getElementById('finisci').addEventListener('click', finisci);
+    avviaRipasso();
+    return;
+  }
   try {
     const risposta = await fetch(`../dati/${MATERIA}.json`);
     if (!risposta.ok) throw new Error('dati non disponibili');
@@ -735,20 +839,7 @@ function avviso(messaggio) {
     return;
   }
 
-  document.getElementById('finisci').addEventListener('click', () => {
-    // il resoconto riguarda solo le domande già affrontate
-    coda = coda.filter((e) => esiti.has(e.id) || saltate.has(e.id));
-    if (coda.length) {
-      resoconto();
-      return;
-    }
-    dimenticaSessione();
-    passaggio('fuori', () => {
-      scegli();
-      scorriAlPlayer();
-      palco.querySelector('h2').focus({ preventScroll: true });
-    });
-  });
+  document.getElementById('finisci').addEventListener('click', finisci);
   // dalla scelta rapida si parte subito, a meno che ci sia una sessione a metà
   const quante = parametri.get('n');
   if (/^(\d+|tutte)$/.test(quante || '') && !sessioneInterrotta()) {

@@ -1,0 +1,43 @@
+{
+  "id": "/studenti/",
+  "name": "Esercizi",
+  "short_name": "Esercizi",
+  "description": "Esercizi e prove d’esame di matematica, fisica, chimica e biologia, con la correzione spiegata. Anche senza rete.",
+  "lang": "it",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F3",
+  "theme_color": "#F7F6F3",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icone/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icone/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ripassa gli errori",
+      "url": "ripasso.html?m=tutte&n=10"
+    },
+    {
+      "name": "Prova d’esame",
+      "url": "simulazione/index.html"
+    }
+  ]
+}
