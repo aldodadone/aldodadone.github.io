@@ -4,22 +4,22 @@
 :root{--foglio:var(--fondo)}
 .btn-vuoto{color:var(--testo)} /* i <button> da soli sarebbero neri */
 @supports (color:light-dark(#000,#fff)){
-  :root:root:root,.tondi[data-colori="malva"]{
+  :root:root:root,:is(.tondi,.tomo,.tinta)[data-colori="malva"]{
     --fondo:light-dark(#F4ECEA,#241D22); --foglio:light-dark(#FDFBFA,#30292E); --testo:light-dark(#35252D,#F8F2F3); --tenue:light-dark(#5B4D53,#C7C1C2); --linea:light-dark(#D5CCCC,#463F43); --t1:light-dark(#DDBFC4,#604952); --t2:light-dark(#B6C8D7,#4C4E5B); --t3:light-dark(#D8C0C8,#694353); --senape:light-dark(#91797E,#DDBFC4); --acqua:light-dark(#7D818D,#B4C6D6); --terracotta:light-dark(#9D7785,#B58A99); --pulsante:light-dark(#74485A,#DDBFC4); --pulsante-testo:light-dark(#FBF7F7,#1F191D); --occhiello:light-dark(#6C4454,#DDBFC4); --s1:#DDBFC4; --s2:#B58A99; --s3:#B4C6D6;
   }
-  :root:root:root[data-colori="miami"],.tondi[data-colori="miami"]{
+  :root:root:root[data-colori="miami"],:is(.tondi,.tomo,.tinta)[data-colori="miami"]{
     --fondo:light-dark(#FBF1E6,#172526); --foglio:light-dark(#FEFCFA,#243132); --testo:light-dark(#1F3536,#FDF4EE); --tenue:light-dark(#495958,#CCC7C3); --linea:light-dark(#D8D3CA,#3C4646); --t1:light-dark(#F3C6AC,#435653); --t2:light-dark(#B9DCCB,#485164); --t3:light-dark(#D6CAE5,#555147); --senape:light-dark(#8D8072,#B9DCCB); --acqua:light-dark(#6D8981,#CDBFE0); --terracotta:light-dark(#828396,#F3C6AC); --pulsante:light-dark(#2C6666,#F3C6AC); --pulsante-testo:light-dark(#FDF9F5,#141F20); --occhiello:light-dark(#295D5D,#F3C6AC); --s1:#F3C6AC; --s2:#CDBFE0; --s3:#B9DCCB;
   }
-  :root:root:root[data-colori="videocassetta"],.tondi[data-colori="videocassetta"]{
+  :root:root:root[data-colori="videocassetta"],:is(.tondi,.tomo,.tinta)[data-colori="videocassetta"]{
     --fondo:light-dark(#F6EDC4,#23252F); --foglio:light-dark(#FDFBF2,#2F313A); --testo:light-dark(#2A2C38,#FBF3F7); --tenue:light-dark(#515153,#CAC4C9); --linea:light-dark(#D5CEAE,#46464F); --t1:light-dark(#EBC3D8,#5B4B62); --t2:light-dark(#BFE0E6,#415262); --t3:light-dark(#CDC2E5,#4A4667); --senape:light-dark(#8E7A8C,#EBC3D8); --acqua:light-dark(#72828C,#BFE0E6); --terracotta:light-dark(#827D98,#C6BAE3); --pulsante:light-dark(#4A4D5C,#F6EDC4); --pulsante-testo:light-dark(#FBF8E7,#1E1F28); --occhiello:light-dark(#4A4D5C,#F6EDC4); --s1:#EBC3D8; --s2:#C6BAE3; --s3:#BFE0E6;
   }
-  :root:root:root[data-colori="polaroid"],.tondi[data-colori="polaroid"]{
+  :root:root:root[data-colori="polaroid"],:is(.tondi,.tomo,.tinta)[data-colori="polaroid"]{
     --fondo:light-dark(#FBEBD3,#291F1D); --foglio:light-dark(#FEFBF5,#352B29); --testo:light-dark(#38272A,#FCF2ED); --tenue:light-dark(#5D4C4B,#CBC1BD); --linea:light-dark(#DCCCB8,#4B413E); --t1:light-dark(#F2BFA6,#694538); --t2:light-dark(#C4DFE3,#4E4D4D); --t3:light-dark(#E5BEB0,#6D4538); --senape:light-dark(#9D796D,#F2BFA6); --acqua:light-dark(#7B7F82,#C4DFE3); --terracotta:light-dark(#A07569,#D9A08E); --pulsante:light-dark(#565572,#F2BFA6); --pulsante-testo:light-dark(#FDF7ED,#231A19); --occhiello:light-dark(#524F6A,#F2BFA6); --s1:#F2BFA6; --s2:#D9A08E; --s3:#C4DFE3;
   }
-  :root:root:root[data-colori="memphis"],.tondi[data-colori="memphis"]{
+  :root:root:root[data-colori="memphis"],:is(.tondi,.tomo,.tinta)[data-colori="memphis"]{
     --fondo:light-dark(#F7F2E8,#1B2136); --foglio:light-dark(#FDFCFA,#282D41); --testo:light-dark(#242B45,#FBF7E8); --tenue:light-dark(#4C5164,#CAC9C2); --linea:light-dark(#D5D2CE,#3F4352); --t1:light-dark(#EBD58A,#405662); --t2:light-dark(#A7D1CB,#634664); --t3:light-dark(#EBBEC5,#55534B); --senape:light-dark(#8C8368,#8CC3BC); --acqua:light-dark(#63888E,#E3A3AE); --terracotta:light-dark(#9E7888,#EBD58A); --pulsante:light-dark(#45538A,#EBD58A); --pulsante-testo:light-dark(#FCFAF6,#171C2E); --occhiello:light-dark(#45538A,#EBD58A); --s1:#EBD58A; --s2:#E3A3AE; --s3:#8CC3BC;
   }
-  :root:root:root[data-colori="walkman"],.tondi[data-colori="walkman"]{
+  :root:root:root[data-colori="walkman"],:is(.tondi,.tomo,.tinta)[data-colori="walkman"]{
     --fondo:light-dark(#E9E8F2,#20233A); --foglio:light-dark(#FAFAFC,#2C2F45); --testo:light-dark(#20233A,#E5E3EE); --tenue:light-dark(#484B60,#B7B7C5); --linea:light-dark(#C9C8D5,#404257); --t1:light-dark(#C1BCD5,#3A3A5E); --t2:light-dark(#99C6CE,#334864); --t3:light-dark(#DEB5C8,#523B63); --senape:light-dark(#7D74A8,#948CB7); --acqua:light-dark(#62808E,#8FC1C9); --terracotta:light-dark(#98738B,#D49BB5); --pulsante:light-dark(#3A3A5E,#8FC1C9); --pulsante-testo:light-dark(#F6F6FA,#1B1E31); --occhiello:light-dark(#3A3A5E,#8FC1C9); --s1:#7D74A8; --s2:#D49BB5; --s3:#8FC1C9;
   }
 }

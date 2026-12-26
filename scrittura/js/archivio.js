@@ -121,13 +121,15 @@
       localStorage.setItem(TESTO + t.id, html);
       cambia(function (d) {
         var v = trova(d, t.id);
-        if (!v) { v = { id: t.id, creato: t.creato || Date.now(), spazio: t.spazio || SPAZIO }; d.testi.push(v); }
+        if (!v) { v = { id: t.id, creato: t.creato || Date.now(), spazio: t.spazio || SPAZIO }; if (t.aspetto) v.aspetto = t.aspetto; d.testi.push(v); }
         v.titolo = t.titolo;
         v.parole = t.parole;
         v.modificato = t.modificato;
         if (v.spazio === SPAZIO) d.correnti[SPAZIO] = t.id;
       });
     },
+    /* colori, carattere e copertina del progetto: non contano come una modifica al testo */
+    aspetto: function (id, o) { return !!trova(cambia(function (d) { var v = trova(d, id); if (v) v.aspetto = o; }), id); },
     apri: function (id) { try { cambia(function (d) { d.correnti[SPAZIO] = id; }); } catch (e) { /* vale per questa visita */ } },
     elimina: function (id) {
       cambia(function (d) {

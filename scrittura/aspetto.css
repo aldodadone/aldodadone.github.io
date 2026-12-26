@@ -1,0 +1,25 @@
+/* L'aspetto di un progetto: una cascata di soli bottoni, senza riquadro intorno (js/aspetto.js). */
+.velo-aspetto{position:fixed;inset:0;z-index:11}
+.piano{position:fixed;z-index:13;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;margin:-6px;padding:6px}
+.piano.scorre{overflow:auto;overscroll-behavior:contain}
+.goccia{flex:none;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:6px 15px;border:0;border-radius:23px;background:var(--t2);color:var(--testo);box-shadow:0 0 0 2px var(--fondo);font:700 15px/1.2 var(--testi);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.goccia[hidden]{display:none}
+.goccia:has(.tinta){gap:7px;padding-inline:13px 5px;letter-spacing:-.015em}
+.goccia span{min-width:0;overflow-wrap:anywhere}
+.goccia:focus-visible{border-radius:23px;outline-offset:1px}
+.goccia[aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
+.goccia.testa{background:var(--testo);color:var(--fondo)}
+.tinta{flex:none;width:22px;height:22px;margin-left:-4px;border-radius:50%;background:linear-gradient(135deg,var(--foglio) 50%,var(--pulsante) 50%);box-shadow:0 0 0 2px var(--testo)}
+.piano.dietro{opacity:0}.piano>.partito{visibility:hidden}
+.nome-atmosfera{padding:4px 4px 4px 14px;background:var(--foglio);box-shadow:0 0 0 2px var(--testo)}
+.nome-atmosfera input{flex:1;min-width:0;border:0;background:none;color:inherit;font:600 16px/1.2 var(--testi);outline:0;-webkit-user-select:text;user-select:text}
+.nome-atmosfera button{flex:none;min-height:38px;padding:4px 12px;border:0;border-radius:19px;background:var(--pulsante);color:var(--pulsante-testo);font:700 15px/1.2 var(--testi)}
+.piano-disegno{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.piano-disegno .testa{grid-column:1/-1}
+.goccia.mini{padding:0;border-radius:16px;background:none;box-shadow:none}
+.mini .tomo{width:100%;padding:0;border-radius:14px}.mini .libro{border-radius:6px 14px 14px 6px;box-shadow:inset 5px 0 0 color-mix(in srgb,var(--testo) 12%,transparent)}
+.mini[aria-pressed="true"]{background:none;box-shadow:0 0 0 3px var(--fondo),0 0 0 6px var(--testo)}
+/* le pagine che si possono scegliere */
+[data-pagina="rientro"] .foglio p{margin:0}[data-pagina="rientro"] .foglio p+p{text-indent:1.5em}
+[data-pagina="stretta"] .foglio{max-width:30em;padding-inline:1em}
+@media print{.aspetto{display:none}}

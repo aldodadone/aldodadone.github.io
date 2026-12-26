@@ -28,7 +28,7 @@
     });
     menu.classList.toggle('sceglie', !!c);
   }
-  apri.addEventListener('click', function () { mostra(menu.hidden); });
+  apri.addEventListener('click', function () { if (window.ScritturaAspetto.livelli()) window.ScritturaAspetto.chiudi(); else mostra(menu.hidden); });
   document.addEventListener('pointerdown', function (e) { if (!$('tutto').contains(e.target)) mostra(false); });
   $('tutto').addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || menu.hidden) return;
@@ -44,6 +44,7 @@
     dispositivo: function () { $('apri-dispositivo').click(); },
     capitoli: function () { $('apri-capitoli').click(); },
     albero: function () { $('apri-albero').click(); },
+    aspetto: function () { $('apri-aspetto').click(); },
     concentra: function () { $('concentra').click(); },
     impostazioni: function () { window.ScritturaPassaggi.apri(impostazioni, apri); }
   };
@@ -87,6 +88,57 @@
       if (scelte[k]) r.checked = r.value === scelte[k];
       r.addEventListener('change', function () { radice.setAttribute(attributo, r.value); ricorda(k, r.value); });
     });
+  });
+
+  /* ---------- l'aspetto del progetto aperto ----------
+     Vince su quello di tutta l'app, solo per le cose che il progetto ha scelto. */
+  var V = window.ScritturaAspetto, suo = {};
+  function applica(o) {
+    var g = V.generali(), e = Object.assign({}, g, o);
+    suo = o;
+    radice.dataset.colori = e.colori;
+    var tema = o.luce || g.tema;
+    if (tema) radice.dataset.theme = tema === 'scuro' ? 'dark' : 'light'; else delete radice.dataset.theme;
+    radice.dataset.carattere = e.carattere;
+    radice.dataset.pagina = e.pagina;
+    ['colori', 'carattere'].forEach(function (k) { [].forEach.call(document.querySelectorAll('input[name="' + k + '"]'), function (r) { r.checked = r.value === e[k]; }); });
+    [].forEach.call(document.querySelectorAll('.tema'), function (b) { b.setAttribute('aria-pressed', e.luce === 'scuro' ? 'true' : 'false'); });
+    document.dispatchEvent(new CustomEvent('scrittura:aspetto', { detail: e }));
+  }
+  document.addEventListener('scrittura:aperto', function () { V.chiudi(); applica(V.di(P.testoId())); });
+  /* un foglio nuovo, o una copia: quello scelto prima di salvarlo passa nell'archivio */
+  document.addEventListener('scrittura:salvato', function () { var id = P.testoId(); if (Object.keys(suo).length && !Object.keys(window.ScritturaArchivio.voce(id).aspetto || {}).length) V.scrivi(id, suo); });
+  /* le impostazioni toccano quello che si vede: se il progetto ha la sua scelta, cambia quella */
+  function mio(k, v) { var o = Object.assign({}, suo); o[k] = v; V.scrivi(P.testoId(), o); applica(o); }
+  document.addEventListener('change', function (e) {
+    var k = e.target.name;
+    if ((k === 'colori' || k === 'carattere') && suo[k]) { e.stopPropagation(); mio(k, e.target.value); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (!suo.luce || !e.target.closest('.tema')) return;
+    e.stopPropagation();
+    mio('luce', suo.luce === 'scuro' ? 'chiaro' : 'scuro');
+  }, true);
+  $('apri-aspetto').addEventListener('click', function () {
+    var stretto = P.stretto.matches, da = stretto ? apri : this;
+    V.apri({
+      id: P.testoId(), nome: 'questo progetto', origine: da, subito: 'atmosfera',
+      posa: function (p) {
+        var r = da.getBoundingClientRect(), sinistra = stretto && radice.dataset.mano === 'sinistra', s = p.style;
+        s.width = Math.min(220, innerWidth - 32) + 'px';
+        s.left = sinistra ? r.left + 'px' : !stretto ? Math.max(12, Math.min(r.left, innerWidth - 232)) + 'px' : '';
+        s.right = stretto && !sinistra ? innerWidth - r.right + 'px' : '';
+        s.maxHeight = (stretto ? r.top : innerHeight - r.bottom) - 24 + 'px';
+        s[stretto ? 'bottom' : 'top'] = (stretto ? innerHeight - r.top : r.bottom) + 12 + 'px';
+      },
+      dopo: function (o, cosa) { applica(o); if (cosa === 'suono') P.soloSuono(o.suono); },
+      chiusa: function () {
+        apri.setAttribute('aria-expanded', 'false');
+        apri.setAttribute('aria-label', 'Apri i comandi');
+        da.focus({ preventScroll: true });
+      }
+    });
+    if (stretto) { apri.setAttribute('aria-expanded', 'true'); apri.setAttribute('aria-label', 'Chiudi'); }
   });
 
   var correttore = $('correttore');

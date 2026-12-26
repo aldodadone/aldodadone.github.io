@@ -15,7 +15,7 @@
     return JSON.stringify({
       formato: FORMATO, versione: 3,
       testi: testi.map(function (t) {
-        return { id: t.id, spazio: t.spazio, titolo: t.titolo, creato: t.creato, modificato: t.modificato, parole: t.parole, html: A.contenuto(t.id), schede: A.schede(t.id) };
+        return { id: t.id, spazio: t.spazio, titolo: t.titolo, creato: t.creato, modificato: t.modificato, parole: t.parole, html: A.contenuto(t.id), schede: A.schede(t.id), aspetto: t.aspetto };
       }),
       fonti: studio ? A.fonti() : []
     });
@@ -38,7 +38,7 @@
           id: typeof x.id === 'string' && /^[a-z0-9]{6,40}$/.test(x.id) ? x.id : null,
           spazio: Object.prototype.hasOwnProperty.call(SPAZI, x.spazio) ? x.spazio : schede.length ? 'creativa' : A.spazio,
           titolo: String(x.titolo || ''), creato: +x.creato || Date.now(), modificato: +x.modificato || Date.now(),
-          html: D.pulisci(String(x.html || '')), schede: schede
+          html: D.pulisci(String(x.html || '')), schede: schede, aspetto: window.ScritturaAspetto.pulisci(x.aspetto)
         };
       }),
       fonti: Array.isArray(d.fonti) ? d.fonti.filter(function (f) { return f && typeof f.id === 'string' && window.ScritturaFonti.TIPI[f.tipo]; }) : []
@@ -79,6 +79,7 @@
         if (v.spazio !== x.spazio) A.sposta(v.id, x.spazio);
         x.parole = V.quante(x.html);
         A.salva(x, x.html);
+        A.aspetto(v.id, x.aspetto);
       }
       /* nessuna scheda si perde: di quelle presenti in tutti e due vale la più recente */
       var mie = A.schede(v.id), una = arriva ? x.schede : mie, altra = arriva ? mie : x.schede;

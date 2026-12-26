@@ -89,6 +89,8 @@
     if (tinta === ultima) return;
     ultima = tinta;
     barre.forEach(function (m) { m.content = tinta; });
+    /* nel foglio i colori possono essere quelli di un progetto solo */
+    if (document.getElementById('foglio')) return;
     if (window.caches && window.isSecureContext) caches.open(TINTA).then(function (k) { return k.put('tinta', new Response(tinta)); }).catch(function () {});
   }
   new MutationObserver(tingi).observe(radice, { attributes: true, attributeFilter: ['data-colori', 'data-theme'] });
