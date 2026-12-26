@@ -38,7 +38,7 @@ const PAGINE = {
 
   'semargine': ['scrittura/', 'Semargine', 'Per scrivere storie e tesine', 'Con il linguaggio inclusivo sempre acceso', null, { prima: scaffale }],
   'semargine-guida': ['scrittura/guida.html', 'Semargine', 'Guida', 'Come funziona, dalla prima parola', null],
-  'officine': ['officine/', 'Officine Asva', 'Percorso di grafica', 'Otto commesse, attestato e portfolio', null],
+  'officine': ['officine/', 'Officine Asva', 'Impara la grafica facendola', 'Otto commesse, portfolio e attestato', null, { poi: soloQuadro }],
   'asvanorsk': ['asvanorsk/', 'asvanorsk.', 'Norvegese dall’A1 al B2', 'Spiegato in italiano, con racconti e audio', null, { poi: chiudiGuida }],
   'pianopiano': ['italiano/', 'pianopiano.', 'Italiano L2 dall’A1 al B2', 'Spiegato in nove lingue, con racconti e audio', null, { poi: inInglese }],
 
@@ -81,6 +81,11 @@ async function senzaDisegno(p) { await p.addStyleTag({ content: 'main > :first-c
 async function chiudiGuida(p) {
   await p.waitForTimeout(400);
   await p.keyboard.press('Escape');
+}
+
+/* Officine: della pagina iniziale si tiene solo il disegno, il titolo è già a sinistra */
+async function soloQuadro(p) {
+  await p.addStyleTag({ content: '.lan>.t,.lan>.r,.di,#pro{display:none!important}.lan{padding:60px 200px 100px 60px!important}#app{max-width:none!important;margin:0!important}' });
 }
 
 const STILE = `
