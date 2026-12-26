@@ -47,5 +47,23 @@
     return breve && !eOggi ? g : g + ', ' + d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
   }
 
-  window.ScritturaComune = { crea: crea, plurale: plurale, avvisa: avvisa, scarica: scarica, nomeFile: nomeFile, giorno: giorno };
+  /* tenere premuto: vale il dito, il tasto destro e il tasto menù della tastiera. se(): quando non vale */
+  function tieni(a, fai, se) {
+    var attesa, x, y, fatto = false;
+    function lascia() { clearTimeout(attesa); }
+    a.addEventListener('pointerdown', function (e) {
+      fatto = false;
+      if (e.button || se && !se()) return;
+      x = e.clientX; y = e.clientY;
+      attesa = setTimeout(vai, 400);
+    });
+    function vai() { lascia(); fatto = true; fai(); }
+    a.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) lascia(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { a.addEventListener(n, lascia); });
+    /* tasto destro, tasto menù della tastiera, e il telefono che aprirebbe il suo menù */
+    a.addEventListener('contextmenu', function (e) { if (se && !se()) return; e.preventDefault(); if (!fatto) vai(); });
+    a.addEventListener('click', function (e) { if (!fatto) return; fatto = false; e.preventDefault(); e.stopImmediatePropagation(); });
+  }
+
+  window.ScritturaComune = { tieni: tieni, crea: crea, plurale: plurale, avvisa: avvisa, scarica: scarica, nomeFile: nomeFile, giorno: giorno };
 })();

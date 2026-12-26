@@ -9,7 +9,7 @@
    I testi di chi scrive non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'scrittura-9';
+const VERSIONE = 'scrittura-10';
 /* caratteri che si scaricano solo se servono: altri alfabeti latini e «Più leggibile» */
 const SU_RICHIESTA = /latin-ext|atkinson/;
 const TINTA = 'semargine-tinta'; /* il colore della palette scelta, lasciato da js/installa.js */

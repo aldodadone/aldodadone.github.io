@@ -365,6 +365,21 @@ body{transition:background-color .35s ease,color .35s ease}
   .cassetto-dentro svg{flex:none;width:22px;height:22px}
   .tessere,.cassetti>*{transition:opacity .5s ease}
   .sceglie :is(.tessere,.cassetti>:not(.aperto)){opacity:.45}
+  /* i riquadri si scelgono: vedi js/riquadri.js */
+  .tessere button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .tessere small{display:none}
+  .tessere b{font:inherit}
+  .cassetti>.cassetto-testa>span:not(:has(b)){font:700 16px/1.3 var(--testi)}
+  .tessere .esce{background:var(--pulsante);color:var(--pulsante-testo)}
+  .scambia .tessere button:not(.esce){opacity:.45}
+  .scambia :is(.cassetti,.ferma-suoni){display:none}
+  .scambi{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .scambi button{display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 10px 6px 13px;border:0;border-radius:22px;background:var(--t1);color:inherit;font:700 15px/1.2 var(--testi);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .scambi svg{flex:none;width:22px;height:22px}
+  .scambi span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+  .scambi button:focus-visible{border-radius:22px;outline-offset:-3px}
+  @media(max-width:350px){.scambi button{gap:6px;padding:6px 6px 6px 9px;font-size:14px}.scambi svg{width:20px;height:20px}}
+  .scambi .da-capo{grid-column:1/-1;justify-content:center;background:none;box-shadow:inset 0 0 0 2px var(--linea)}
   .tutto .pieno{fill:currentColor;fill-opacity:.2}
   #tutto-concentra .chiudi{display:none}
   .concentra :is(.cassetto,.tessere button:not(#tutto-concentra,[data-comando="albero"])){display:none}

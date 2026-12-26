@@ -51,6 +51,7 @@
     if (radice.classList.contains('concentra')) l.push({ sali: function () { $('concentra').click(); } });
     if (P.stretto.matches && pannello.classList.contains('aperto')) l.push({ sali: function () { P.mostraPannello(false, true); } });
     if (!menu.hidden) l.push({ sali: function () { $('tutto-apri').click(); } });
+    if (window.ScritturaRiquadri.aperti()) l.push({ sali: function () { window.ScritturaRiquadri.chiudi(); } });
     for (var i = window.ScritturaAspetto.livelli(); i > 0; i--) l.push({ sali: window.ScritturaAspetto.indietro });
     B.gradini().forEach(function (nome) { l.push({ sopra: nome, sali: B.risali }); });
     return l;
