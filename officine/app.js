@@ -128,35 +128,39 @@ function libro(d,g){const s=S(n),q=pronte(g,'cap'),l=passoG(g),p=d.querySelector
  const c=cap().c.length,agg=()=>{const i=q>1?pag(g):0;s.pt=i;p.innerHTML=q>1?`${'<i></i>'.repeat(q)}<span class="sr">Testo ${i+1} di ${q}</span>`:'';p.children[i]?.classList.add('qui');
   const a=d.querySelector('[data-f=lav]'),fine=i>=q-1,u=fine&&s.pla>=c-1,w=prossimo();d.querySelector('[data-f=lin]').disabled=!i&&!s.pla&&s.cap==='com';
   a.innerHTML=u?`<span>${w[2]}</span> ›`:'›';a.setAttribute('aria-label',u?w[1]:'Avanti')};let t;g.onscroll=()=>{clearTimeout(t);t=setTimeout(agg,70)};agg();
- const z=d.querySelector('.sc');if(!quieto()&&z.querySelector('.gd'))anima(z,300);
+ const z=d.querySelector('.sc');if(!quieto()&&z.querySelector('.gd'))anima(z,USCITA+220);
  }
 /* il visto appena guadagnato si disegna una volta sola */
 let gia={};
 function visti(d){if(quieto())return;d.querySelectorAll('.filo .si .vis,.filo [aria-current] .vis,.bo .vis').forEach((e,i)=>{const p=e.closest('button,.po'),k=n+p.dataset.cp+'|'+p.dataset.pl+'|'+p.dataset.vr+'|'+p.dataset.cap+'|'+p.dataset.va+'|'+p.dataset.u;if(gia[k])return;gia[k]=1;if(!pronto)return;
- e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:420,delay:200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});e.querySelector('path').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:320,delay:440,easing:'ease-out',fill:'backwards'})})}
+ e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:420,delay:USCITA+180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});e.querySelector('path').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:320,delay:USCITA+420,easing:'ease-out',fill:'backwards'})})}
 let pronto=0;
 /* che cosa viene dopo: [dove, frase intera, frase breve] */
 function prossimo(){const i=S(n).cap;if(i==='com')return[0,'Comincia lo studio','Studio'];return i<TAV[n].length-1?[i+1,'Avanti: '+TAV[n][i+1].t.toLowerCase(),TAV[n][i+1].t]:['lav','Aggiungi i tuoi lavori','Lavori']}
 function apri(i,pl=0,pt=0,v=1){const s=S(n);s.cap=i;s.pla=pl;s.pt=pt;pila=pila.slice(0,2);if(i!=='com')pila.push(['stu',null]);orig={...tocco};lato=v;mostra('cap',v,orig)}
-function dopo(d){const k=d.dataset.k;visti(d);d.querySelectorAll('input[data-c]').forEach(regola);if(k==='cap')return libro(d,d.querySelector('.gi'));if(k==='por'&&d.querySelector('.atb'))foglio().then(h=>d.querySelector('.atb').innerHTML=h,()=>dire('Connessione assente: l’attestato si vede appena torna.'));if(k==='gui')return guida(d,d.querySelector('.gi'));if(k==='per'&&!visto){visto=true;percorso(d,260)}
+function dopo(d){const k=d.dataset.k;visti(d);d.querySelectorAll('input[data-c]').forEach(regola);if(k==='cap')return libro(d,d.querySelector('.gi'));if(k==='por'&&d.querySelector('.atb'))foglio().then(h=>d.querySelector('.atb').innerHTML=h,()=>dire('Connessione assente: l’attestato si vede appena torna.'));if(k==='gui')return guida(d,d.querySelector('.gi'));if(k==='per'&&!visto){visto=true;percorso(d,USCITA+120)}
  const a=d.querySelector('[data-rel]');if(a){const c=()=>{d.querySelector('#cp').textContent=`${par(n)} parole su ${MIN}, contando tutte e tre le risposte`};a.oninput=()=>{const p=[...parti(n)],u=lavora(n);p[S(n).ir]=a.value;u.parti=p;u.testo=unisci(p);c()};c()}}
 /* la guida è nella pagina come testo semplice: qui diventa schede da sfogliare */
 const FOGLI=[PEZZI[0],PEZZI[3],g(l('M14 54 62 12')+c(66,9,5,'m')+r(84,8,42,46,'o',5)+r(92,16,26,6,'n',3)+c(105,37,9,'v')),g(r(34,4,38,52,'v',6)+r(41,12,24,18,'gl',3)+r(41,36,24,4,'cr',2)+r(41,44,16,4,'cr',2)+l('M84 30H118M106 18l12 12-12 12')),g(r(24,5,92,46,'o',6)+r(36,14,52,6,'n',3)+r(36,26,38,4,'cr',2)+c(98,38,10,'v')+l('M93 38l4 4 7-8','cl')),PEZZI[1]];
 function guida(d,g){const b=[];GUIDA.forEach((a,i)=>[{outerHTML:`<div class="sc t${i%3}">${FOGLI[i]}</div>`},...a.children].forEach((e,j)=>b.push({h:e.outerHTML,n:!j})));b.splice(b.findIndex((x,i)=>i&&x.n),0,{h:'<p class="ril"><button type="button" class="b" data-f="rileggi">Rileggi la lettera di benvenuto</button></p>'});impagina(g,b);const q=g.children.length,p=d.querySelector('.pu'),[x,y]=d.querySelectorAll('.r .b'),
  agg=()=>{const i=pag(g),u=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;p.innerHTML='<i></i>'.repeat(q)+`<span class="sr">Scheda ${i+1} di ${q}</span>`;p.children[i].classList.add('qui');x.disabled=!i;y.disabled=u};let t;g.onscroll=()=>{clearTimeout(t);t=setTimeout(agg,70)};agg()}
-/* Raggiera: tutto parte dal dito. I pezzi vecchi si scostano, i nuovi si dispongono intorno.
-   v: 1 avanti, -1 indietro, 0 passo nella stessa pagina. Si muovono solo transform e opacity. */
-const PEZZO='.cr,.rq,.uno';
+/* Raggiera: tutto parte dal dito. I pezzi vecchi si scostano e spariscono, poi i nuovi si dispongono intorno.
+   v: 1 avanti, -1 indietro. Si muovono solo transform e opacity. USCITA: i millisecondi della prima metà. */
 const lontano=(g,q)=>Math.hypot(Math.max(g.x-q.left,q.right-g.x),Math.max(g.y-q.top,q.bottom-g.y))+2;
 const riq=e=>{const a=A.getBoundingClientRect(),b=e.getBoundingClientRect();return{left:b.left-a.left,top:b.top-a.top,right:b.right-a.left,bottom:b.bottom-a.top}};
-function raggiera(x,d,g,v){const P='.t,.un,.tl,.s>.m,.gi,.im,.att,.r,.s>p,.ill,.di,.bus:not([hidden]),.car:not([hidden]),.uti,'+PEZZO,R=lontano(g,riq(d)),cose=z=>v?[...z.querySelectorAll(P)]:z.querySelector('.uno')?z===x?[...z.querySelectorAll('.sc,.tx')]:[...z.querySelectorAll('.sc>*,.tx')]:[...(z.querySelector(PEZZO)||z).children];
+const USCITA=200;
+function raggiera(x,d,g,v){const R=lontano(g,riq(d)),
+ /* tutto quello che c'è nella schermata si muove: i riquadri uno per uno, il resto a blocchi. Niente resta fermo sotto */
+ cose=z=>[...z.children].flatMap(e=>e.matches('.gu,.tv,.la')?[...e.children]:[e]).filter(e=>e.offsetParent);
  x.style.background='none';x.style.zIndex=3;
- if(!v){x.querySelectorAll('.t,.r').forEach(e=>e.style.visibility='hidden');const q=x.querySelector(PEZZO);if(q){q.style.background='none';q.style.borderColor='transparent'}}
+ /* i tocchi aspettano che la schermata nuova si veda */
+ d.style.pointerEvents='none';setTimeout(()=>d.style.pointerEvents='',USCITA+90);
  /* prima si misura tutto, poi si muove: una sola lettura della pagina */
  const m=[...cose(d).map(e=>[e,0]),...cose(x).map(e=>[e,1])].map(([e,esce])=>{const q=riq(e),dx=(q.left+q.right)/2-g.x,dy=(q.top+q.bottom)/2-g.y,n=Math.hypot(dx,dy)||1;return{e,esce,k:Math.min(1,n/R),X:dx/n,Y:dy/n}});
- const L=v?40:18,verso=v<0?-1:1;
- return m.map(({e,esce,k,X,Y})=>{const w=(esce?1:-1)*verso*L,via=e.classList.contains('sc')||e.classList.contains('gd')?'none':`translate(${(X*w).toFixed(1)}px,${(Y*w).toFixed(1)}px) scale(${esce===(v>=0?1:0)?1.03:.95})`;
-  return e.animate(esce?[{opacity:1,transform:'none'},{opacity:0,offset:.7},{opacity:0,transform:via}]:[{opacity:0,transform:via},{opacity:1,transform:'none'}],{duration:esce?240:v?480:380,delay:esce?k*30:85+k*(v?170:60),easing:esce?'ease-out':'cubic-bezier(.16,.72,.22,1)',fill:'both'})})}
+ const verso=v<0?-1:1;
+ /* una schermata esce del tutto, poi entra l'altra: non si vedono mai insieme */
+ return m.map(({e,esce,k,X,Y})=>{const w=(esce?24:-36)*verso,via=`translate(${(X*w).toFixed(1)}px,${(Y*w).toFixed(1)}px) scale(${esce===(v>0?1:0)?1.03:.95})`;
+  return e.animate(esce?[{opacity:1,transform:'none'},{opacity:0,transform:via}]:[{opacity:0,transform:via},{opacity:1,transform:'none'}],{duration:esce?USCITA-30:460,delay:esce?k*30:USCITA+k*130,easing:esce?'ease-in':'cubic-bezier(.16,.72,.22,1)',fill:'both'})})}
 /* lungo il filo si scorre in orizzontale: si muove solo il contenuto, testata e pulsanti restano fermi.
    lato: 1 avanti, -1 indietro, 0 si entra o si esce (raggiera) */
 let lato=0;const CORPO='.uno,.cr,.rq,.posti';
@@ -167,7 +171,7 @@ let pulisci=()=>{};
 function mostra(k,v,g=tocco){const o=lato;lato=0;pulisci();ferma();const x=A.lastElementChild;ora=k;const d=monta(k);passo();
  if(!x||v===undefined){A.replaceChildren(d);dopo(d);return}
  x.inert=true;A.append(d);dopo(d);
- const an=quieto()?[d.animate([{opacity:0},{opacity:1}],{duration:140})]:o?scivola(x,d,o):raggiera(x,d,g,v);
+ if(quieto())x.style.visibility='hidden';const an=quieto()?[d.animate([{opacity:0},{opacity:1}],{duration:140})]:o?scivola(x,d,o):raggiera(x,d,g,v);
  pulisci=()=>{pulisci=()=>{};an.forEach(a=>a.cancel());d.style.zIndex='';A.replaceChildren(d)};
  const mio=pulisci;Promise.all(an.map(a=>a.finished)).then(()=>{if(pulisci===mio)mio()},()=>{});
  if(v)d.querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}
