@@ -88,7 +88,9 @@
       p.re.lastIndex = 0;
       while ((m = p.re.exec(testo))) {
         if (giaDoppia(testo, m.index, m.index + m[0].length, p.voce)) continue;
-        esce.push(segnala(p.voce, m, alternative(p.voce, m[1], m[2])));
+        var s = segnala(p.voce, m, alternative(p.voce, m[1], m[2]));
+        if (/^(?:i|gli)$/i.test(m[1])) s.gruppo = p.voce; /* può essere il soggetto della frase */
+        esce.push(s);
       }
     });
     voci.forEach(function (v) {
@@ -117,5 +119,38 @@
     return s;
   }
 
-  radice.ScritturaInclusivo = { analizza: analizza };
+  /* «gli insegnanti hanno» → «il personale docente ha». Cambia solo il verbo che segue subito, e solo se la forma è sicura. */
+  var VERBI = { hanno: 'ha', sono: 'è', danno: 'dà', stanno: 'sta', fanno: 'fa', vanno: 'va', sanno: 'sa', possono: 'può', devono: 'deve', debbono: 'deve', vogliono: 'vuole', vengono: 'viene', tengono: 'tiene', erano: 'era', siano: 'sia',
+    escono: 'esce', salgono: 'sale', scelgono: 'sceglie', tolgono: 'toglie', raccolgono: 'raccoglie', accolgono: 'accoglie', propongono: 'propone', pongono: 'pone', muoiono: 'muore', siedono: 'siede', piacciono: 'piace', lontano: '', invano: '', piano: '', buono: '' };
+  function alSingolare(v) {
+    if (Object.prototype.hasOwnProperty.call(VERBI, v)) return VERBI[v];
+    if (/.ranno$/.test(v)) return v.slice(0, -4) + 'à';
+    if (/.arono$/.test(v)) return v.slice(0, -5) + 'ò';
+    if (/.irono$/.test(v)) return v.slice(0, -5) + 'ì';
+    if (/[ae]ngono$|lgono$|[eu]ggono$|erono$/.test(v)) return /ggono$/.test(v) ? v.slice(0, -3) + 'e' : '';
+    if (/..ebbero$|.ssero$/.test(v)) return v.slice(0, -2);
+    if (/..ono$/.test(v)) return v.slice(0, -3) + 'e';
+    if (/..ano$/.test(v)) return v.slice(0, -2);
+    return '';
+  }
+  /* dopo: il testo che segue. Torna { via, metti }, o null se è meglio che ci pensi chi scrive */
+  function accorda(s, nuovo, dopo) {
+    var g = s.gruppo, n = nuovo.toLowerCase(), genere = !g ? '' : g.chi && n === 'chi ' + g.chi ? 'chi' : g.insieme && n.slice(-g.insieme[1].length) === g.insieme[1] ? g.insieme[0] : '';
+    var m = genere && /^([\s\u00a0]+(?:(?:non|si|ci|ne)[\s\u00a0]+)*)(\p{Ll}+)(?!\p{L})/u.exec(dopo), v = m && alSingolare(m[2]);
+    if (!v) return null;
+    var via = m[0], metti = m[1] + v, resto = dopo.slice(via.length);
+    if (/^(?:sono|erano|siano|sembrano|saranno|vengono|stanno|restano|rimangono|sentono)$/.test(m[2])) {
+      /* «sono arrivati» si accorda fino in fondo, «sono felici» no: si lascia tutto com'è */
+      var p = /^([\s\u00a0]+(?:(?:già|stati|sempre|molto|più|anche)[\s\u00a0]+)*)(\p{Ll}+)/u.exec(resto);
+      if (p && /[ie]$/.test(p[2]) && !/^(?:e|che|di|ai|dei|nei|se|insieme|sempre)$/.test(p[2])) {
+        if (genere === 'chi' || !/(?:[aiu]t|[rse]s|[st]t|is)i$/.test(p[2])) return null;
+        var o = genere === 'f' ? 'a' : 'o';
+        via += p[0];
+        metti += p[1].replace('stati', 'stat' + o) + p[2].slice(0, -1) + o;
+      }
+    }
+    return { via: via, metti: metti };
+  }
+
+  radice.ScritturaInclusivo = { analizza: analizza, accorda: accorda };
 })(typeof window !== 'undefined' ? window : globalThis);
