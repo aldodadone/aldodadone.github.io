@@ -506,6 +506,7 @@
 [data-vista="compatta"][data-testo="piccolo"] :is(#palco,.argomenti,.lead){zoom:.94}
 [data-vista="compatta"][data-testo="piccolo"] :is(.et-meta,.livello,.stato,.tasto,.sessione h2,.prova-metrica span,.prova-unita .riga,.prova-riga .testata){font-size:14px}
 [data-vista="compatta"] footer{padding:14px 0 18px;font-size:14px}
+[data-vista="compatta"] footer .wrap a{min-height:32px;font-size:13px}
 @media print{.lettura,.ascolta{display:none!important}}
 
 /* --- passaggi animati (js/passaggi.js) ---

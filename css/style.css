@@ -108,7 +108,13 @@ nav a:hover{background:var(--t2)}
 .contatti p{max-width:30em;margin:0 0 32px;font-size:20px}
 .cerchi{position:absolute;right:-120px;bottom:-140px;width:460px;height:460px;z-index:0}
 footer{border-top:2px solid var(--linea);padding:28px 0 36px;color:var(--tenue);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px}
+footer .wrap>span:nth-child(2){flex:1 1 300px;padding-inline:16px}
+/* i link a fine pagina: chip piccole, con intorno lo spazio per il dito */
+footer .wrap a{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--t1);box-shadow:inset 0 0 0 1.5px var(--linea);color:var(--tenue);font-size:14px;font-weight:400;line-height:1.2;text-decoration:none}
+footer .wrap a::after{content:"";position:absolute;inset:-5px 0}
+footer .wrap a:hover{color:var(--testo);box-shadow:inset 0 0 0 1.5px var(--tenue);text-decoration:none}
+@media(max-width:760px){footer .wrap>span:nth-child(2){flex-basis:100%;padding-inline:0}}
 
 @media (max-width:1065px){
 }

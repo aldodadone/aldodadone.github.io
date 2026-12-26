@@ -205,8 +205,12 @@ p{margin:0 0 14px}
 .invito .wrap-interno{position:relative;z-index:1}
 
 footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 40px;font-size:14px;color:var(--ink-muted)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{color:inherit}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px}
+footer .wrap>span:nth-child(2){flex:1 1 300px;padding-inline:16px}
+footer .wrap a{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;background:var(--surface-raised);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-muted);font-size:13px;font-weight:400;line-height:1.2;text-decoration:none}
+footer .wrap a::after{content:"";position:absolute;inset:-6px 0}
+footer .wrap a:hover{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-muted);text-decoration:none}
+@media(max-width:760px){footer .wrap>span:nth-child(2){flex-basis:100%;padding-inline:0}}
 
 /* entrata: una volta sola, niente movimento continuo */
 @media (prefers-reduced-motion:no-preference){
