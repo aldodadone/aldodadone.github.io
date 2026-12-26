@@ -223,22 +223,10 @@
     }
     var u = stato.unita[n];
     if (!u.criteri) u.criteri = [];
-    /* se l’unità ha più criteri di quando è stata aperta, la verifica si allinea:
-       le caselle già segnate restano, quelle nuove partono da verificare */
-    if (!u.chiusa && u.criteri.length < attesi) {
-      var nuove = attesi - u.criteri.length;
-      for (var k = 0; k < nuove; k++) u.criteri.push(false);
-      u.criteriNuovi = (u.criteriNuovi || 0) + nuove;
-    } else if (u.criteri.length > attesi) {
-      u.criteri = u.criteri.slice(0, attesi);
-    }
+    /* se i criteri sono cambiati da quando l’unità è stata aperta, quelli segnati restano */
+    if (!u.chiusa) while (u.criteri.length < attesi) u.criteri.push(false);
+    if (u.criteri.length > attesi) u.criteri = u.criteri.slice(0, attesi);
     return u;
-  }
-
-  /* Ogni unità è sempre accessibile: il percorso propone un ordine, non lo impone.
-     La funzione resta perché il resto del motore la interroga. */
-  function sbloccata(stato, n) {
-    return n >= 1 && n <= TOTALE;
   }
 
   function puoChiudere(u) {
@@ -442,7 +430,7 @@
     righe.push('Percorso svolto dal ' + formattaData(date.inizio) + ' al ' + formattaData(date.fine) + '.');
     righe.push('Attestato n. ' + codiceAttestato(stato) + '.');
     righe.push('');
-    righe.push('Otto unità di lavoro, ciascuna con una commessa, un tempo minimo di elaborazione e una verifica scritta. Il portfolio segue l’ordine del processo: che cosa è stato richiesto, con quali criteri è stato giudicato, quali decisioni sono state prese.');
+    righe.push('Otto unità di lavoro, ciascuna con una commessa e una verifica scritta. Il portfolio segue l’ordine del processo: che cosa è stato richiesto, con quali criteri è stato giudicato, quali decisioni sono state prese.');
     righe.push('');
     righe.push('## Indice');
     righe.push('');
@@ -606,7 +594,6 @@
     unitaDi: unitaDi,
     contaParole: contaParole,
     apri: apri,
-    sbloccata: sbloccata,
     puoChiudere: puoChiudere,
     chiudi: chiudi,
     quadro: quadro,
