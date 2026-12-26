@@ -1,6 +1,6 @@
 // La storia delle prove: voto dopo voto e argomenti più deboli. Resta su questo
 // dispositivo, le ultime trenta per ogni prova.
-import { dataBreve, esc } from './comune.js?v=202612260100';
+import { dataBreve, esc } from './comune.js?v=202612260930';
 
 const CHIAVE = 'aldodadone.storia.v1';
 const QUANTE = 30;

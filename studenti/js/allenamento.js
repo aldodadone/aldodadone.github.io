@@ -8,8 +8,8 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612260100';
-import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260100';
+} from './comune.js?v=202612260930';
+import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260930';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse

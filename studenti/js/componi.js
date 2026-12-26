@@ -1,8 +1,8 @@
 // Scelta rapida: che cosa fare, di quale materia, su quale argomento e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612260100';
-import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612260100';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612260100';
+import { esc } from './comune.js?v=202612260930';
+import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612260930';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612260930';
 
 const CHIAVE = 'aldodadone.scelta.v2';
 const COSA = [

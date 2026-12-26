@@ -1,11 +1,11 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, verificaTesto } from '../../js/comune.js?v=202612260100';
-import { cifra, confronto, disegna, ricordaProva, deboli } from '../../js/andamento.js?v=202612260100';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612260100';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612260100';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
+import { esc, verificaTesto } from '../../js/comune.js?v=202612260930';
+import { cifra, confronto, disegna, ricordaProva, deboli } from '../../js/andamento.js?v=202612260930';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612260930';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612260930';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260930';
 
 const SOGLIA = 18;
 const PENALITA = 0.1;

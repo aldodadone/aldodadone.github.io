@@ -8,7 +8,7 @@
    I progressi non passano di qui: stanno nella memoria del browser.
    ========================================================================== */
 'use strict';
-const VERSIONE = 'esercizi-202612260100';
+const VERSIONE = 'esercizi-202612260930';
 const DATI = 'esercizi-dati';
 const PAGINE = ['index.html', 'ripasso.html', 'progressi.html', 'simulazione/index.html', 'simulazione/prova.html', 'simulazione/private.html', 'simulazione/privata.html',
   ...['matematica', 'fisica', 'chimica', 'biologia'].flatMap((m) => [`${m}/index.html`, `${m}/allenamento.html`])];

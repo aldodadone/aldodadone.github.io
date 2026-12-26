@@ -1,5 +1,5 @@
 // L'esercitatore come app e senza rete (vedi ../sw.js).
-import { PROVE } from './prove.js?v=202612260100';
+import { PROVE } from './prove.js?v=202612260930';
 
 const qui = (u) => new URL(`../${u}`, import.meta.url).href;
 const COPIA = 'esercizi-dati';

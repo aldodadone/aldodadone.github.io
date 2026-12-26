@@ -1,8 +1,8 @@
 // I chip in testata dicono dove sei, uno sopra l'altro dal generale al
 // particolare. Quelli con la freccia aprono una tendina per cambiare materia o
 // argomento senza tornare indietro.
-import './app.js?v=202612260100';
-import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612260100';
+import './app.js?v=202612260930';
+import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612260930';
 
 const riga = document.querySelector('.posizione');
 const radice = riga?.dataset.radice ?? '';
