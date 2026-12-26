@@ -277,7 +277,7 @@
   }
 
   window.ScritturaAspetto = {
-    pulisci: pulisci, di: di, scrivi: scrivi, generali: generali, valori: VARIABILI, apri: apri, chiudi: chiudi, indietro: indietro,
+    pulisci: pulisci, di: di, scrivi: scrivi, generali: generali, valori: VARIABILI, apri: apri, chiudi: chiudi, indietro: indietro, anima: anima, riavvolgi: riavvolgi, movimento: movimento,
     livelli: function () { return !aperta ? 0 : aperta.scelte && aperta.radici ? 2 : 1; }
   };
 })();

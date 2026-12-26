@@ -16,6 +16,7 @@
     apri.setAttribute('aria-expanded', si ? 'true' : 'false');
     apri.setAttribute('aria-label', si ? 'Chiudi i comandi' : 'Apri i comandi');
     apriCassetto(null);
+    window.ScritturaRiquadri.chiudi(true);
   }
   [].forEach.call(menu.querySelectorAll('.tessere>button,.cassetti>*'), function (b, i) { b.style.setProperty('--i', i); });
   /* un cassetto alla volta: quello aperto resta in luce, il resto si attenua */

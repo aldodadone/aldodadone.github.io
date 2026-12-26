@@ -70,7 +70,7 @@
     li.append(a, sotto);
     vesti(a, P.pulisci(t.aspetto));
     a.draggable = false;
-    tieni(a, function () { personalizza(t, a); });
+    K.tieni(a, function () { personalizza(t, a); });
     return li;
   }
 
@@ -78,22 +78,6 @@
   function vesti(a, o) {
     ['colori', 'carattere'].forEach(function (k) { if (o[k]) a.dataset[k] = o[k]; else delete a.dataset[k]; });
     a.style.colorScheme = o.luce ? (o.luce === 'scuro' ? 'dark' : 'light') : '';
-  }
-  function tieni(a, fai) {
-    var attesa, x, y, fatto = false;
-    function lascia() { clearTimeout(attesa); }
-    a.addEventListener('pointerdown', function (e) {
-      fatto = false;
-      if (e.button) return;
-      x = e.clientX; y = e.clientY;
-      attesa = setTimeout(vai, 400);
-    });
-    function vai() { lascia(); fatto = true; fai(); }
-    a.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) lascia(); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { a.addEventListener(n, lascia); });
-    /* tasto destro, tasto menù della tastiera, e il telefono che aprirebbe il menù del link */
-    a.addEventListener('contextmenu', function (e) { e.preventDefault(); if (!fatto) vai(); });
-    a.addEventListener('click', function (e) { if (!fatto) return; fatto = false; e.preventDefault(); e.stopImmediatePropagation(); });
   }
   function personalizza(t, a) {
     var li = a.parentNode, corpo = document.body, resto = document.querySelectorAll('.casa-testa,.casa-corpo,.casa-piede,.porta-app');
