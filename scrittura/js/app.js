@@ -587,7 +587,6 @@
     var accesi = [].filter.call($('blocco-suoni').querySelectorAll('[data-suono],[data-radio]'), function (b) { return b.getAttribute('aria-pressed') === 'true'; }), suona = accesi.length > 0;
     $('che-suona').textContent = accesi.map(function (b) { return (b.querySelector('b') || b).textContent.trim(); }).join(', ');
     $('suoni').classList.toggle('suona', suona);
-    $('tutto').classList.toggle('suona', suona);
     $('ferma-suoni').hidden = !suona;
     clearTimeout(riposo);
     if (suona && !suonava) ultimoTocco = Date.now();
