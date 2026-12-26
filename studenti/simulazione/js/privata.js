@@ -5,7 +5,6 @@ import { esc } from '../../js/comune.js?v=202612260100';
 import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612260100';
 import { confronto, disegna, ricordaProva } from '../../js/andamento.js?v=202612260100';
 import { segnaRipasso } from '../../js/ripasso.js?v=202612260100';
-import { bottoneSegnala } from '../../js/segnala.js?v=202612260100';
 import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
@@ -522,7 +521,6 @@ function disegnaCorrezione() {
           ${giusta ? '' : `<p><span lang="it">Risposta giusta:</span> <b>${LETTERE[d.risposta]}. ${risposta(d, d.risposta)}</b></p>`}
           <p class="spiega">${esc(d.spiegazione)}</p>
         </div>
-        ${bottoneSegnala(d.id)}
       </article>`;
     })
     .join('');

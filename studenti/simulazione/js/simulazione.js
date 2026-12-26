@@ -4,7 +4,6 @@
 import { esc, verificaTesto } from '../../js/comune.js?v=202612260100';
 import { cifra, confronto, disegna, ricordaProva, deboli } from '../../js/andamento.js?v=202612260100';
 import { segnaRipasso } from '../../js/ripasso.js?v=202612260100';
-import { bottoneSegnala } from '../../js/segnala.js?v=202612260100';
 import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612260100';
 import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612260100';
 
@@ -428,7 +427,6 @@ function disegnaCorrezione() {
         <p class="tua">La tua risposta: <b>${etichetta(domanda, data)}</b></p>
         ${giusta ? '' : `<p>Risposta giusta: <b>${rispostaGiusta(domanda)}</b></p>`}
         <p class="spiega">${esc(domanda.spiegazione)}</p>
-        ${bottoneSegnala(domanda.id)}
       </article>`,
     )
     .join('');

@@ -35,15 +35,6 @@
     var statoCopia = modulo.querySelector(".stato-copia");
     var bottoneCopia = modulo.querySelector("[data-copia]");
 
-    // dagli esercizi si arriva qui con la segnalazione di un errore già scritta
-    var errore = new URLSearchParams(window.location.search).get("errore");
-    if (errore && modulo.elements.messaggio) {
-      modulo.elements.messaggio.value = errore + "\n\n";
-      modulo.elements.tipo.value = "Altro";
-      oggettoBase = "Un errore negli esercizi";
-      modulo.elements.nome.focus();
-    }
-
     modulo.addEventListener("submit", function (evento) {
       evento.preventDefault();
       var nome = modulo.elements.nome.value.trim();

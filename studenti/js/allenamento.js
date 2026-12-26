@@ -10,7 +10,6 @@ import {
   esc
 } from './comune.js?v=202612260100';
 import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260100';
-import { bottoneSegnala } from './segnala.js?v=202612260100';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -489,7 +488,7 @@ function verifica() {
       .map((p) => `<li>${p}</li>`)
       .join('')}</ol></details>`;
   }
-  html += `${bottoneSegnala(esercizio._chiave ?? esercizio.id)}</div>`;
+  html += '</div>';
 
   form.querySelector('.area-feedback').innerHTML = html;
   fase = 'letto';
