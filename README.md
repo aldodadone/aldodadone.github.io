@@ -50,7 +50,11 @@ Caratteri della stampa di esempio: Great Vibes e DM Mono, entrambi con licenza S
 
 `asvanorsk/` e `italiano/` sono versioni già pronte: se si sostituiscono con una nuova `dist/`, vanno riportati a mano questi punti.
 - `italiano/sw.js`: le unità non stanno più nell'elenco iniziale. Si salvano quando si aprono o quando si scarica il loro audio (regola `pianopiano-unita` e righe in fondo al file).
-- `sito.css` e il collegamento `canonical` in `index.html`, in tutte e due le cartelle.
+- `sito.css`, il collegamento `canonical` e l'anteprima del link (`og:image` con le sue misure e `twitter:card`) in `index.html`, in tutte e due le cartelle.
+
+## Anteprime dei link
+
+Le immagini che compaiono quando si condivide una pagina stanno in `img/og/`, una per pagina, e si rifanno tutte insieme con `strumenti/anteprime/anteprime.js` (le istruzioni sono in cima al file). Vanno rifatte quando una pagina cambia aspetto o se ne aggiunge una. Dopo si aggiorna il `?v=` negli `og:image`, altrimenti WhatsApp e gli altri continuano a mostrare l'immagine vecchia.
 
 ## Carattere dei testi
 
