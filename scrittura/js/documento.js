@@ -18,14 +18,14 @@
     var corrente = null;
     var liste = 0;
 
-    function apri(tipo, lista) {
-      corrente = { tipo: tipo, lista: lista || 0, pezzi: [] };
+    function apri(tipo, lista, finita) {
+      corrente = { tipo: tipo, lista: lista || 0, pezzi: [], finita: finita };
       esce.push(corrente);
     }
     function scrivi(t, stile) {
       if (!corrente) {
         if (!t.trim()) return;
-        apri(stile.tipo, stile.lista);
+        apri(stile.tipo, stile.lista, stile.finita);
       }
       var u = corrente.pezzi[corrente.pezzi.length - 1];
       if (u && u.b === stile.b && u.i === stile.i) u.t += t;
@@ -66,6 +66,7 @@
         else { corrente = null; s.tipo = dentroCitazione ? 'blockquote' : BLOCCHI[nome]; }
         /* i titoli sono già in grassetto da soli */
         if (s.tipo === 'h2' || s.tipo === 'h3') s.b = false;
+        s.finita = s.tipo === 'h2' && n.getAttribute('data-stato') === '2'; /* vedi slancio.js */
         figli(n, s);
         corrente = null;
         return;
@@ -108,7 +109,7 @@
         if (!lista) { lista = { tipo: b.tipo, id: b.lista }; esce += '<' + b.tipo + '>'; }
         esce += '<li>' + dentro + '</li>';
       } else {
-        esce += '<' + b.tipo + '>' + dentro + '</' + b.tipo + '>';
+        esce += '<' + b.tipo + (b.finita ? ' data-stato="2"' : '') + '>' + dentro + '</' + b.tipo + '>';
       }
     });
     if (lista) esce += '</' + lista.tipo + '>';

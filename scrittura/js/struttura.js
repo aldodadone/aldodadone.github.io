@@ -125,7 +125,7 @@
       li.dataset.livello = p.livello;
       if (foglietto) for (var k = i + 1; k < parti.length && capo(parti, k) === i; k++) conta += parti[k].conta;
       vai.type = 'button';
-      var dati = P.plurale(conta, 'parola', 'parole'), titolo = p.livello ? nome(p.el) : 'Inizio';
+      var Z = window.ScritturaSezioni, dati = (A.spazio === 'accademica' && p.livello === 1 && !p.fissa ? Z.NOMI[Z.stato(p.el)] + ' · ' : '') + P.plurale(conta, 'parola', 'parole'), titolo = p.livello ? nome(p.el) : 'Inizio';
       if (i === io || i === mio) vai.setAttribute('aria-current', 'true');
       if (foglietto) {
         li.classList.add('capo');

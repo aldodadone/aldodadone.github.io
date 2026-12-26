@@ -102,7 +102,7 @@
     var visti = citate(), ett = etichette(fonti), lettere = F.lettere(fonti), n = Object.keys(visti).length;
     $('fonti-esito').textContent = !fonti.length
       ? 'Cerca libri e articoli, o scrivi tu i dati: alle regole di APA penso io.'
-      : 'Tocca una fonte per citarla nel punto in cui stai scrivendo.';
+      : 'Tocca una fonte per citarla. Oppure, mentre scrivi, apri una parentesi e comincia il cognome.';
       var b = $('bibliografia');
     b.hidden = !n;
     b.className = 'btn btn-pieno';
@@ -199,9 +199,7 @@
     if (blocco && foglio.contains(blocco) && blocco !== foglio) prima.setStart(blocco, 0);
     if (/[^\s(«“\[]$/.test(prima.toString())) pezzi = [{ t: ' ' }].concat(pezzi);
     scrivi(punto, pezzi);
-    P.cambiato();
-    P.controlla();
-    P.avvisa('Citazione inserita.');
+    P.avvisa(componi() ? 'Citazione inserita, e la fonte è in Bibliografia.' : 'Citazione inserita.');
   }
 
   /* ---------- bibliografia in fondo al testo ---------- */
@@ -213,8 +211,9 @@
     for (var n = t.nextSibling; n && !/^H[1-6]$/.test(n.nodeName); n = n.nextSibling) voci.push(n);
     return { titolo: t, voci: voci };
   }
-  $('bibliografia').addEventListener('click', function () {
-    var visti = citate(), lettere = F.lettere(fonti), prima = foglio.innerHTML, bib = trovaBibliografia();
+  /* mette in fondo le fonti citate, in ordine; dice se la bibliografia prima non c'era */
+  function componi() {
+    var visti = citate(), lettere = F.lettere(fonti), bib = trovaBibliografia();
     var titolo = bib && bib.titolo;
     var voci = F.ordina(fonti).filter(function (f) { return visti[f.id]; }).map(function (f) { return vesti(crea('p'), F.voce(f, lettere[f.id])); });
     if (bib) bib.voci.forEach(function (n) {
@@ -228,17 +227,21 @@
       voci.splice(i, 0, n);
     });
     else {
-      while (foglio.lastElementChild && !foglio.lastElementChild.textContent.trim()) foglio.lastElementChild.remove();
+      /* via le righe vuote in fondo, ma non quella di una sezione ancora da scrivere */
+      for (var u = foglio.lastElementChild; u && !u.textContent.trim() && u.previousElementSibling && !/^H/.test(u.previousElementSibling.nodeName); u = foglio.lastElementChild) u.remove();
       titolo = foglio.appendChild(crea('h2', '', 'Bibliografia'));
     }
     var dopo = titolo.nextSibling;
     voci.forEach(function (v) { foglio.insertBefore(v, dopo); });
-    var fatto = foglio.innerHTML;
     P.cambiato();
     P.controlla();
+    return !bib;
+  }
+  $('bibliografia').addEventListener('click', function () {
+    var prima = foglio.innerHTML, nuova = componi(), fatto = foglio.innerHTML;
     P.mostraPannello(false);
-    titolo.scrollIntoView({ block: 'center' });
-    P.avvisa(bib ? 'Bibliografia aggiornata.' : 'Bibliografia creata, con le sole fonti citate.', 'Annulla', function () {
+    trovaBibliografia().titolo.scrollIntoView({ block: 'center' });
+    P.avvisa(nuova ? 'Bibliografia creata, con le sole fonti citate.' : 'Bibliografia aggiornata.', 'Annulla', function () {
       if (foglio.innerHTML !== fatto) { P.avvisa('Hai già cambiato il testo: non posso tornare indietro da qui.'); return; }
       foglio.innerHTML = prima;
       P.cambiato();
@@ -481,4 +484,6 @@
     /* non si ridisegna l'elenco sotto le dita di chi sta compilando le pagine */
     if (aperta('fonti') && !$('fonti').contains(document.activeElement)) mostraFonti();
   });
+  /* per scrivendo.js */
+  window.ScritturaStudio = { etichette: etichette, scrivi: scrivi, componi: componi };
 })();
