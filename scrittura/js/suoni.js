@@ -196,6 +196,8 @@
     r.volume = volume;
     r.addEventListener('playing', function () { clearTimeout(tempo); if (radio === r) racconta('accesa'); });
     r.addEventListener('waiting', function () { if (radio === r) racconta('attesa'); });
+    /* messa in pausa da fuori: una telefonata, un altro audio, i comandi del telefono */
+    r.addEventListener('pause', function () { if (radio === r) racconta('pausa'); });
     r.addEventListener('error', function () { clearTimeout(tempo); if (radio === r) spegniRadio('errore'); });
     r.src = url;
     racconta('attesa');

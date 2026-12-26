@@ -246,6 +246,9 @@
     mostraPannello(false);
     foglio.focus({ preventScroll: true });
     var sel = getSelection();
+    /* il verbo subito dopo si accorda da solo, quando è sicuro */
+    var fine = s.range.endContainer, verbo = fine.nodeType === 3 && I.accorda(s, nuovo, fine.data.slice(s.range.endOffset));
+    if (verbo) { s.range.setEnd(fine, s.range.endOffset + verbo.via.length); nuovo += verbo.metti; }
     sel.removeAllRanges();
     sel.addRange(s.range);
     /* insertText lascia funzionare Annulla (Ctrl+Z) */
@@ -256,7 +259,7 @@
     }
     cambiato();
     controlla();
-    avvisa('Fatto. Rileggi la frase: verbi e aggettivi possono cambiare.', 'Annulla', function () {
+    avvisa(verbo ? 'Fatto. Ora è «' + verbo.metti.trim() + '». Rileggi il resto della frase.' : 'Fatto. Rileggi la frase: verbi e aggettivi possono cambiare.', 'Annulla', function () {
       foglio.focus({ preventScroll: true });
       document.execCommand('undo');
     });
@@ -578,12 +581,12 @@
   /* ---------- suoni ---------- */
   var S = window.ScritturaSuoni, VOLUME = 'aldodadone.scrittura.volume';
   var RADIO = 'aldodadone.scrittura.radio';
-  var volume = $('volume'), statoRadio = $('radio-stato'), radioScelta = null, inProva = null;
+  var volume = $('volume'), statoRadio = $('radio-stato'), radioScelta = null, inPausa = false, inProva = null;
   var bottoniSuono = [].slice.call(document.querySelectorAll('[data-suono]'));
   function segnaSuoni() {
-    var suona = radioScelta !== null || bottoniSuono.some(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    var accesi = [].filter.call($('blocco-suoni').querySelectorAll('[data-suono],[data-radio]'), function (b) { return b.getAttribute('aria-pressed') === 'true'; }), suona = accesi.length > 0;
+    $('che-suona').textContent = accesi.map(function (b) { return (b.querySelector('b') || b).textContent.trim(); }).join(', ');
     $('suoni').classList.toggle('suona', suona);
-    $('tutto').classList.toggle('suona', suona);
     $('ferma-suoni').hidden = !suona;
     clearTimeout(riposo);
     if (suona && !suonava) ultimoTocco = Date.now();
@@ -635,13 +638,13 @@
   });
 
   function ascolta(url) {
-    if (radioScelta === url) { S.spegniRadio(); return; }
+    if (radioScelta === url && !inPausa) { S.spegniRadio(); return; }
     S.accendiRadio(url);
     radioScelta = url;
     segnaRadio();
   }
   function segnaRadio() {
-    [].forEach.call(document.querySelectorAll('[data-radio]'), function (b) { b.setAttribute('aria-pressed', b.dataset.radio === radioScelta ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('[data-radio]'), function (b) { b.setAttribute('aria-pressed', b.dataset.radio === radioScelta && !inPausa ? 'true' : 'false'); });
     segnaSuoni();
   }
   $('blocco-suoni').addEventListener('click', function (e) {
@@ -695,7 +698,8 @@
 
   S.suCambioRadio(function (stato) {
     if (stato === 'spenta' || stato === 'errore') radioScelta = null;
-    var frase = { attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'Questa radio non risponde. Prova l’altra, o scegli un suono d’ambiente.' }[stato];
+    inPausa = stato === 'pausa';
+    var frase = { pausa: 'La radio è in pausa.', attesa: 'Mi collego alla radio…', accesa: 'La radio è accesa.', spenta: '', errore: 'Questa radio non risponde. Prova l’altra, o scegli un suono d’ambiente.' }[stato];
     /* una radio nuova si aggiunge solo se suona davvero */
     if (inProva && stato === 'accesa') {
       var nuova = inProva;
