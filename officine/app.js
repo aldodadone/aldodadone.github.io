@@ -1,868 +1,217 @@
-/* ==========================================================================
-   OFFICINE ASVA · interfaccia del percorso
-   Si occupa soltanto della pagina: legge e scrive lo stato nel dispositivo,
-   disegna l'unità aperta, il tempo residuo e il portfolio.
-   ========================================================================== */
-(function () {
-  'use strict';
-
-  var M = window.Motore;
-  if (!M) return;
-
-  var CHIAVE = 'officine-asva-v1';
-  var stato = leggi();
-  var firma = '';
-  var salvataggio = null;
-  var lavori = {};            /* elaborati per numero di unità: {nome, dati} */
-  var archivio = archivioLavori();
-
-  /* ---- stato sul dispositivo -------------------------------------------- */
-
-  function leggi() {
-    try {
-      var grezzo = window.localStorage.getItem(CHIAVE);
-      if (grezzo) {
-        var letto = JSON.parse(grezzo);
-        if (letto && letto.versione === 1) return letto;
-      }
-    } catch (e) { /* modalità privata o dati illeggibili */ }
-    return M.statoIniziale();
-  }
-
-  function scrivi() {
-    window.clearTimeout(salvataggio);
-    salvataggio = window.setTimeout(function () {
-      try { window.localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* nulla da fare */ }
-    }, 250);
-  }
-
-  function adesso() { return Date.now(); }
-
-  /* ---- archivio degli elaborati: IndexedDB, con riserva in memoria -------- */
-
-  function archivioLavori() {
-    var connessione = null;
-    var memoria = {};
-    var chiesto = false;
-
-    function apri() {
-      if (chiesto) return Promise.resolve(connessione);
-      chiesto = true;
-      return new Promise(function (ok) {
-        if (!window.indexedDB) return ok(null);
-        var richiesta;
-        try { richiesta = window.indexedDB.open('officine-asva-lavori', 1); } catch (e) { return ok(null); }
-        richiesta.onupgradeneeded = function () { richiesta.result.createObjectStore('lavori'); };
-        richiesta.onsuccess = function () { connessione = richiesta.result; ok(connessione); };
-        richiesta.onerror = function () { ok(null); };
-      });
-    }
-
-    function tutto() {
-      return apri().then(function (db) {
-        if (!db) return memoria;
-        return new Promise(function (ok) {
-          var letto = {};
-          try {
-            var cursore = db.transaction('lavori', 'readonly').objectStore('lavori').openCursor();
-            cursore.onsuccess = function () {
-              var riga = cursore.result;
-              if (!riga) return ok(letto);
-              letto[riga.key] = riga.value;
-              riga.continue();
-            };
-            cursore.onerror = function () { ok(letto); };
-          } catch (e) { ok(letto); }
-        });
-      }).catch(function () { return memoria; });
-    }
-
-    function salva(n, lista) {
-      memoria[n] = lista;
-      return apri().then(function (db) {
-        if (!db) return false;
-        return new Promise(function (ok) {
-          try {
-            var transazione = db.transaction('lavori', 'readwrite');
-            transazione.objectStore('lavori').put(lista, String(n));
-            transazione.oncomplete = function () { ok(true); };
-            transazione.onerror = function () { ok(false); };
-          } catch (e) { ok(false); }
-        });
-      }).catch(function () { return false; });
-    }
-
-    return { tutto: tutto, salva: salva };
-  }
-
-  /* riduce l'immagine prima di salvarla: 1400 px sul lato lungo, JPEG */
-  function comprimi(file) {
-    return new Promise(function (ok) {
-      var lettore = new FileReader();
-      lettore.onerror = function () { ok(null); };
-      lettore.onload = function () {
-        var immagine = new Image();
-        immagine.onerror = function () { ok(null); };
-        immagine.onload = function () {
-          var lato = 1400;
-          var scala = Math.min(1, lato / Math.max(immagine.width, immagine.height));
-          var tela = document.createElement('canvas');
-          tela.width = Math.max(1, Math.round(immagine.width * scala));
-          tela.height = Math.max(1, Math.round(immagine.height * scala));
-          var pennello = tela.getContext('2d');
-          pennello.fillStyle = '#ffffff';
-          pennello.fillRect(0, 0, tela.width, tela.height);
-          pennello.drawImage(immagine, 0, 0, tela.width, tela.height);
-          ok({ nome: file.name.replace(/\.[^.]+$/, ''), dati: tela.toDataURL('image/jpeg', 0.78) });
-        };
-        immagine.src = lettore.result;
-      };
-      lettore.readAsDataURL(file);
-    });
-  }
-
-  function miniature(n) {
-    var lista = lavori[n] || [];
-    if (!lista.length) return '<p class="o-aiuto" style="margin:0">Nessun elaborato caricato.</p>';
-    return lista.map(function (e, i) {
-      var nome = e.nome || 'Elaborato ' + (i + 1);
-      return '<figure class="o-elaborato">' +
-        '<img src="' + e.dati + '" alt="Elaborato ' + (i + 1) + ' dell’unità ' + n + '">' +
-        '<figcaption><span>' + esc(nome) + '</span>' +
-          '<button type="button" class="o-elaborato__togli" data-togli="' + i + '" aria-label="Togli ' + esc(nome) + '">×</button>' +
-        '</figcaption></figure>';
-    }).join('');
-  }
-
-  function collegaElaborati(n) {
-    var area = document.querySelector('[data-elaborati]');
-    var campo = document.getElementById('file-lavori');
-    var esito = document.querySelector('[data-esito-lavori]');
-    if (!campo || !area) return;
-
-    function ridisegna() { area.innerHTML = miniature(n); }
-    ridisegna();
-
-    campo.addEventListener('change', function () {
-      var scelti = Array.prototype.slice.call(campo.files || []).filter(function (f) {
-        return /^image\//.test(f.type);
-      });
-      if (!scelti.length) { campo.value = ''; return; }
-      if (esito) esito.textContent = 'Carico le immagini…';
-      Promise.all(scelti.map(comprimi)).then(function (risultati) {
-        var buoni = risultati.filter(Boolean);
-        var lista = (lavori[n] || []).slice();
-        buoni.forEach(function (e) { if (lista.length < 8) lista.push(e); });
-        lavori[n] = lista;
-        archivio.salva(n, lista);
-        ridisegna();
-        campo.value = '';
-        if (esito) {
-          var messaggio = buoni.length ? 'Aggiunti ' + buoni.length + '.' : 'Nessuna immagine leggibile.';
-          if (buoni.length < scelti.length) messaggio += ' Qualche file non era un’immagine ed è rimasto fuori.';
-          if (lista.length >= 8) messaggio += ' Il limite è di otto elaborati per unità.';
-          esito.textContent = messaggio;
-        }
-      });
-    });
-
-    area.addEventListener('click', function (e) {
-      var bottone = e.target.closest ? e.target.closest('[data-togli]') : null;
-      if (!bottone) return;
-      var lista = (lavori[n] || []).slice();
-      lista.splice(Number(bottone.getAttribute('data-togli')), 1);
-      lavori[n] = lista;
-      archivio.salva(n, lista);
-      ridisegna();
-      if (esito) esito.textContent = 'Elaborato tolto.';
-    });
-  }
-
-  /* ---- utilità ---------------------------------------------------------- */
-
-  function esc(valore) {
-    return String(valore === null || valore === undefined ? '' : valore).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function tutti(sel, dove) {
-    return Array.prototype.slice.call((dove || document).querySelectorAll(sel));
-  }
-
-  function scarica(nome, testo) {
-    try {
-      var blob = new Blob([testo], { type: 'text/markdown;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = nome;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
-    } catch (e) {
-      var nuova = window.open('', '_blank');
-      if (nuova) { nuova.document.write('<pre>' + esc(testo) + '</pre>'); }
-    }
-  }
-
-  function segno(q) {
-    return (q.chiuso ? 'fine' : '') + '|' + (q.corrente || '');
-  }
-
-  function contatore(parole) {
-    return parole + ' parole su ' + M.PAROLE_MINIME;
-  }
-
-  function manca(parole, criteri) {
-    var daVerificare = criteri.filter(function (v) { return !v; }).length;
-    var pezzi = [];
-    if (daVerificare > 0) {
-      pezzi.push(daVerificare + (daVerificare === 1 ? ' criterio da verificare' : ' criteri da verificare'));
-    }
-    if (parole < M.PAROLE_MINIME) {
-      pezzi.push((M.PAROLE_MINIME - parole) + ' parole mancanti');
-    }
-    if (!pezzi.length) return 'La verifica è completa: chiudendo l’unità viene generato il file.';
-    return 'Per chiudere l’unità restano ' + pezzi.join(' e ') + '.';
-  }
-
-  /* ---- viste ------------------------------------------------------------ */
-
-  function vistaNome() {
-    return '<div class="o-lavoro">' +
-      '<p class="o-occhiello">Prima di cominciare</p>' +
-      '<h2>Il nome sul portfolio</h2>' +
-      '<p class="o-aiuto" style="max-width:42em;font-size:16px">Il nome compare nei file di lavoro e nell’attestato. Resta su questo dispositivo e non viene inviato altrove: il percorso non prevede account.</p>' +
-      '<div class="o-campo" style="max-width:420px"><label for="nome">Nome e cognome</label><input id="nome" name="nome" autocomplete="name" enterkeyhint="done"></div>' +
-      '<p class="o-aiuto" data-errore hidden style="color:var(--terracotta-chiaro)">Scrivi almeno due caratteri.</p>' +
-      '<div><button class="o-btn o-btn--pieno" id="avvia">Inizia la prima unità</button></div>' +
-      '</div>';
-  }
-
-  function vistaUnita(n, u) {
-    var d = M.UNITA[n - 1];
-    var parole = M.contaParole(u.testo);
-    var criteri = u.criteri;
-    var tuttiVerificati = criteri.every(Boolean);
-    var pronta = tuttiVerificati && parole >= M.PAROLE_MINIME;
-
-    /* il modulo di studio sta prima della commessa: stessa unità, altro registro */
-    var modulo = (window.Moduli && window.Moduli.blocco) ? window.Moduli.blocco(n) : '';
-
-    var elencoCriteri = d.criteri.map(function (c, i) {
-      return '<li><label class="o-criterio"><input type="checkbox" data-criterio="' + i + '"' + (criteri[i] ? ' checked' : '') + '>' +
-        '<span class="o-criterio__testo">' + esc(c) + '</span></label></li>';
-    }).join('');
-
-    return '<div class="o-lavoro">' +
-      navUnita(n) +
-      '<div class="o-lavoro__testa">' +
-        '<p class="o-occhiello">Unità ' + n + ' di ' + M.TOTALE + ' · percorso libero</p>' +
-        '<h2>' + esc(d.titolo) + '</h2>' +
-        '<p class="o-aiuto" style="font-size:16px">' + esc(d.sintesi) + '</p>' +
-      '</div>' +
-      modulo +
-      '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
-        return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
-      }).join('') +
-        (d.serve ? '<p class="o-brief__serve"><span>Prerequisiti dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
-      '</div>' +
-      materialiUnita(n) +
-      '<div>' +
-        '<h3 style="margin-bottom:8px">Elaborati grafici</h3>' +
-        '<p class="o-aiuto" style="margin-bottom:12px">Carica fino a otto immagini degli elaborati. Finiscono nel portfolio e nel file dell’unità; restano su questo dispositivo.</p>' +
-        '<div class="o-elaborati" data-elaborati></div>' +
-        '<div class="o-riga" style="margin-top:14px;align-items:center">' +
-          '<label class="o-btn o-btn--vuoto o-btn--piccolo">Aggiungi immagini' +
-            '<input id="file-lavori" class="o-solo-lettori" type="file" accept="image/*" multiple>' +
-          '</label>' +
-          '<p class="o-aiuto" data-esito-lavori role="status" aria-live="polite" style="margin:0"></p>' +
-        '</div>' +
-      '</div>' +
-      '<div>' +
-        '<h3 style="margin-bottom:8px">Verifica dei criteri</h3>' +
-        '<p class="o-aiuto" style="margin-bottom:12px">Segna un criterio soltanto se il lavoro lo soddisfa. I criteri non sono una graduatoria: sono condizioni.</p>' +
-        (u.criteriNuovi && !tuttiVerificati
-          ? '<p class="o-aiuto" style="margin:0 0 10px">Questa unità era aperta con meno criteri: le verifiche già fatte restano, i ' + u.criteriNuovi + ' nuovi sono in fondo all’elenco e vanno verificati anche loro per chiudere.</p>'
-          : '') +
-        '<ul class="o-criteri">' + elencoCriteri + '</ul>' +
-      '</div>' +
-      '<div>' +
-        '<h3 style="margin-bottom:8px">Relazione di autovalutazione</h3>' +
-        '<p class="o-aiuto" style="margin-bottom:12px">Descrivi le decisioni prese, le alternative scartate e il motivo per cui il risultato soddisfa i criteri. Minimo ' + M.PAROLE_MINIME + ' parole.</p>' +
-        '<div class="o-campo"><label class="o-solo-lettori" for="relazione">Relazione di autovalutazione</label>' +
-        '<textarea id="relazione" spellcheck="true" placeholder="Che cosa hai deciso, in che ordine, e perché.">' + esc(u.testo) + '</textarea></div>' +
-        '<p class="o-contatore" data-parole>' + contatore(parole) + '</p>' +
-      '</div>' +
-      '<div class="o-riga" style="justify-content:space-between;align-items:flex-end;gap:16px">' +
-        '<button class="o-btn o-btn--pieno" id="chiudi"' + (pronta ? '' : ' disabled') + '>Chiudi l’unità e genera il file</button>' +
-        '<p class="o-aiuto" data-manca style="max-width:28em">' + manca(parole, criteri) + '</p>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function navUnita(n) {
-    var voci = M.UNITA.map(function (d, i) {
-      var k = i + 1;
-      var u = stato.unita && stato.unita[k];
-      return '<li role="none"><button type="button" role="option" class="o-unita-scelta__voce' +
-        (k === n ? ' is-scelta' : '') + '" data-vai="' + k + '" aria-selected="' + (k === n) + '">' +
-        '<span class="o-unita-scelta__n">' + ('0' + k).slice(-2) + '</span>' +
-        '<span class="o-unita-scelta__tit">' + esc(d.titolo) + '</span>' +
-        (u && u.chiusa ? '<span class="o-unita-scelta__fatta" aria-label="chiusa">✓</span>' : '') +
-        '</button></li>';
-    }).join('');
-
-    var d = M.UNITA[n - 1];
-
-    /* una tendina sola, a ogni larghezza: un bottone che apre l’elenco delle
-       unità. Non è un <select> nativo perché quello, dentro certe cornici,
-       non si apre: così il menù è nostro e funziona ovunque. */
-    return '<div class="o-unita-scelta" data-tendina>' +
-      '<span class="o-unita-scelta__et">Unità ' + n + ' di ' + M.TOTALE + '</span>' +
-      '<button type="button" class="o-unita-scelta__bottone" data-apri-tendina' +
-        ' aria-expanded="false" aria-controls="unita-lista">' +
-        '<span class="o-unita-scelta__val">' + ('0' + n).slice(-2) + ' · ' + esc(d.titolo) + '</span>' +
-        '<span class="o-unita-scelta__freccia" aria-hidden="true"></span>' +
-      '</button>' +
-      '<ul class="o-unita-scelta__lista" id="unita-lista" role="listbox" aria-label="Scegli l’unità da aprire" hidden>' +
-        voci +
-      '</ul>' +
-      '</div>';
-  }
-
-  function materialiUnita(n) {
-    var d = M.UNITA[n - 1];
-    var lista = d.materiali || [];
-    if (!lista.length) return '';
-    var voci = lista.map(function (m) {
-      return '<li><a href="' + m.file + '" download>' +
-        '<span class="o-materiali__tipo">' + esc(m.tipo) + '</span>' +
-        '<span class="o-materiali__tit">' + esc(m.titolo) + '</span></a></li>';
-    }).join('');
-    return '<div class="o-materiali">' +
-              '<h3 style="margin-bottom:8px">Allegati della commessa</h3>' +
-      '<p class="o-aiuto" style="margin-bottom:12px">I file che accompagnano la richiesta. Vanno letti prima di cominciare: la consegna li dà per acquisiti.</p>' +
-      '<ul class="o-materiali__elenco">' + voci + '</ul>' +
-      (d.materialiZip
-        ? '<p style="margin:14px 0 0"><a class="o-btn o-btn--vuoto o-btn--piccolo" href="' + d.materialiZip + '" download>Scarica tutti gli allegati (ZIP)</a></p>'
-        : '') +
-      '</div>';
-  }
-
-  function vistaChiusa(n, u) {
-    var d = M.UNITA[n - 1];
-    var verifica = M.criteriVerificati(u, n);
-    return '<div class="o-lavoro">' +
-      navUnita(n) +
-      '<div class="o-lavoro__testa">' +
-        '<p class="o-occhiello">Unità ' + n + ' di ' + M.TOTALE + ' · chiusa il ' + M.formattaData(u.chiusa) + '</p>' +
-        '<h2>' + esc(d.titolo) + '</h2>' +
-        '<p class="o-aiuto" style="font-size:16px">' + esc(d.sintesi) + '</p>' +
-      '</div>' +
-      '<div class="o-brief">' + String(d.brief).split(/\n{2,}/).map(function (blocco) {
-        return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
-      }).join('') +
-        (d.serve ? '<p class="o-brief__serve"><span>Prerequisiti dall’unità precedente</span>' + esc(d.serve) + '</p>' : '') +
-      '</div>' +
-      materialiUnita(n) +
-      '<div>' +
-        '<h3 style="margin-bottom:8px">I criteri verificati</h3>' +
-        '<ul class="o-portfolio__elenco">' + verifica.elenco.map(function (c) {
-          return '<li>' + (c.fatto ? '✓ ' : '— ') + esc(c.testo) + '</li>';
-        }).join('') + '</ul>' +
-      '</div>' +
-      '<div>' +
-        '<h3 style="margin-bottom:8px">Autovalutazione</h3>' +
-        '<p class="o-portfolio__testo">' + esc(String(u.testo || '').trim()) + '</p>' +
-      '</div>' +
-      '<div class="o-riga">' +
-        '<button class="o-btn o-btn--vuoto" data-scarica="' + n + '">Scarica il file dell’unità ' + n + '</button>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function collegaNav() {
-    tutti('[data-vai]').forEach(function (bottone) {
-      bottone.addEventListener('click', function () {
-        stato.vista = Number(bottone.getAttribute('data-vai'));
-        scrivi();
-        renderPercorso();
-      });
-    });
-  }
-
-  /* la tendina delle unità: gli ascolti stanno sul documento, così valgono
-     anche per il pannello ridisegnato dopo ogni scelta */
-  function chiudiTendina() {
-    tutti('[data-tendina]').forEach(function (t) {
-      var b = t.querySelector('[data-apri-tendina]');
-      var l = t.querySelector('.o-unita-scelta__lista');
-      if (b) b.setAttribute('aria-expanded', 'false');
-      if (l) l.hidden = true;
-      t.classList.remove('is-aperto');
-    });
-  }
-
-  function alternaTendina(bottone) {
-    var tendina = bottone.closest('[data-tendina]');
-    var lista = tendina.querySelector('.o-unita-scelta__lista');
-    if (bottone.getAttribute('aria-expanded') === 'true') { chiudiTendina(); return; }
-    chiudiTendina();
-    bottone.setAttribute('aria-expanded', 'true');
-    lista.hidden = false;
-    tendina.classList.add('is-aperto');
-    var scelta = lista.querySelector('.is-scelta');
-    if (scelta) scelta.focus({ preventScroll: true });
-  }
-
-  function collegaTendina() {
-    document.addEventListener('click', function (e) {
-      var t = e.target;
-      if (!t || !t.closest) return;
-      var voce = t.closest('.o-unita-scelta__voce');
-      if (voce) {
-        var n = Number(voce.getAttribute('data-vai'));
-        chiudiTendina();
-        if (!n || n < 1 || n > M.TOTALE || n === Number(stato.vista)) return;
-        stato.vista = n;
-        scrivi();
-        renderPercorso();
-        return;
-      }
-      var bottone = t.closest('[data-apri-tendina]');
-      if (bottone) { alternaTendina(bottone); return; }
-      if (!t.closest('[data-tendina]')) chiudiTendina();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') chiudiTendina();
-      if (!e.target || !e.target.closest) return;
-      var lista = e.target.closest('.o-unita-scelta__lista');
-      if (!lista) return;
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-      var voci = tutti('.o-unita-scelta__voce', lista);
-      var i = voci.indexOf(document.activeElement);
-      if (i === -1) return;
-      e.preventDefault();
-      var p = e.key === 'ArrowDown' ? i + 1 : i - 1;
-      if (p < 0) p = voci.length - 1;
-      if (p >= voci.length) p = 0;
-      voci[p].focus();
-    });
-  }
-
-  function unitaScelta(q) {
-    var scelta = Number(stato.vista);
-    if (scelta >= 1 && scelta <= M.TOTALE) return scelta;
-    return q.corrente || 1;
-  }
-
-  function vistaFine() {
-    return '<div class="o-lavoro">' +
-      '<p class="o-occhiello">Percorso concluso</p>' +
-      '<h2>Le otto unità sono chiuse</h2>' +
-      '<p class="o-aiuto" style="max-width:42em;font-size:16px">Il portfolio raccoglie i file delle otto unità nell’ordine del processo di lavoro. L’attestato riporta le date e un codice di riferimento.</p>' +
-      '<div class="o-riga">' +
-        '<a class="o-btn o-btn--pieno" href="portfolio.html">Apri il portfolio</a>' +
-        '<button class="o-btn o-btn--vuoto" data-portfolio-md>Scarica il portfolio in Markdown</button>' +
-      '</div>' +
-      '</div>';
-  }
-
-  /* ---- disegno della pagina percorso ------------------------------------ */
-
-  function barra(q) {
-    var b = document.querySelector('[data-barra]');
-    var t = document.querySelector('[data-avanzamento]');
-    if (b) b.style.width = Math.round((q.completate / q.totale) * 100) + '%';
-    if (t) {
-      t.textContent = q.completate === 0
-        ? 'Nessuna unità chiusa. Tutte le unità sono già aperte.'
-        : q.completate + (q.completate === 1 ? ' unità chiusa' : ' unità chiuse') + ' su ' + q.totale + '.';
-    }
-  }
-
-  function aggiornaRiepilogo() {
-    var el = document.querySelector('[data-unita-chiuse]');
-    if (!el) return;
-    if (!stato.nome) {
-      el.textContent = 'Nessun percorso su questo dispositivo.';
-      return;
-    }
-    var q = M.quadro(stato, adesso());
-    el.textContent = stato.nome + ' · ' + q.completate + (q.completate === 1 ? ' unità chiusa' : ' unità chiuse') + ' su ' + q.totale + '.';
-  }
-
-  function aggiornaStorico(q) {
-    var sezione = document.getElementById('sezione-storico');
-    var elenco = document.getElementById('storico');
-    if (!sezione || !elenco) return;
-    var chiuse = M.riepilogo(stato).filter(function (r) { return r.chiusa; });
-    if (!chiuse.length) { sezione.hidden = true; elenco.innerHTML = ''; return; }
-    sezione.hidden = false;
-    elenco.innerHTML = chiuse.map(function (r) {
-      return '<li><div><span class="o-storico__tit">Unità ' + r.n + ' · ' + esc(r.titolo) + '</span>' +
-        '<span class="o-storico__meta">Chiusa il ' + M.formattaData(r.chiusa) + ' · ' + r.parole + ' parole</span></div>' +
-        '<button class="o-btn o-btn--vuoto o-btn--piccolo" data-scarica="' + r.n + '">Scarica il file</button></li>';
-    }).join('');
-  }
-
-  function renderPercorso() {
-    var pannello = document.getElementById('pannello');
-    if (!pannello) return;
-    var q = M.quadro(stato, adesso());
-    firma = segno(q);
-    barra(q);
-
-    if (!stato.nome) {
-      pannello.innerHTML = vistaNome();
-      collegaNome();
-      aggiornaStorico(q);
-      return;
-    }
-
-    if (q.chiuso) {
-      pannello.innerHTML = vistaFine();
-      aggiornaStorico(q);
-      return;
-    }
-
-    var n = unitaScelta(q);
-    var gia = stato.unita && stato.unita[n];
-    if (gia && gia.chiusa) {
-      pannello.innerHTML = vistaChiusa(n, gia);
-      collegaNav();
-      aggiornaStorico(q);
-      return;
-    }
-
-    var u = M.apri(stato, n, adesso());
-    scrivi();
-    pannello.innerHTML = vistaUnita(n, u);
-    if (window.Lettore && window.Lettore.monta) window.Lettore.monta(pannello);
-    collegaUnita(n, u);
-    collegaElaborati(n);
-    collegaNav();
-    aggiornaStorico(q);
-  }
-
-  function collegaNome() {
-    var campo = document.getElementById('nome');
-    var bottone = document.getElementById('avvia');
-    var errore = document.querySelector('[data-errore]');
-    if (!campo || !bottone) return;
-
-    campo.focus();
-    function conferma() {
-      var valore = campo.value.trim();
-      if (valore.length < 2) {
-        if (errore) errore.hidden = false;
-        campo.focus();
-        return;
-      }
-      stato.nome = valore;
-      stato.iniziato = adesso();
-      scrivi();
-      renderPercorso();
-    }
-    bottone.addEventListener('click', conferma);
-    campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') conferma(); });
-  }
-
-  function collegaUnita(n, u) {
-    var area = document.getElementById('relazione');
-    var bottone = document.getElementById('chiudi');
-    var conta = document.querySelector('[data-parole]');
-    var nota = document.querySelector('[data-manca]');
-    var caselle = tutti('[data-criterio]');
-
-    function aggiorna() {
-      var parole = M.contaParole(area.value);
-      var tuttiVerificati = u.criteri.every(Boolean);
-      var pronta = tuttiVerificati && parole >= M.PAROLE_MINIME;
-      if (conta) {
-        conta.textContent = contatore(parole);
-        conta.classList.toggle('o-contatore--ok', parole >= M.PAROLE_MINIME);
-      }
-      if (bottone) bottone.disabled = !pronta;
-      if (nota) nota.textContent = manca(parole, u.criteri);
-    }
-
-    if (area) {
-      area.addEventListener('input', function () {
-        u.testo = area.value;
-        u.parole = M.contaParole(area.value);
-        scrivi();
-        aggiorna();
-      });
-    }
-
-    caselle.forEach(function (casella) {
-      casella.addEventListener('change', function () {
-        var i = Number(casella.getAttribute('data-criterio'));
-        u.criteri[i] = casella.checked;
-        scrivi();
-        aggiorna();
-      });
-    });
-
-    if (bottone) {
-      bottone.addEventListener('click', function () {
-        if (!M.puoChiudere(u)) return;
-        M.chiudi(stato, n, adesso());
-        stato.vista = Math.min(n + 1, M.TOTALE);
-        scrivi();
-        var file = M.componiFile(stato, n, lavori[n]);
-        if (file) scarica(M.nomeFile(n), file);
-        renderPercorso();
-      });
-    }
-  }
-
-  /* ---- importazione dei file .md --------------------------------------- */
-
-  function bloccoImport() {
-    return '<div class="o-lavoro" style="gap:14px">' +
-      '<div>' +
-        '<p class="o-occhiello">Importazione</p>' +
-        '<h3 style="font-size:20px;margin-bottom:6px">Importare i file di lavoro</h3>' +
-        '<p class="o-aiuto" style="max-width:46em">Se hai cambiato browser o cancellato i dati, carica qui i file .md scaricati alla chiusura delle unità: vengono ricostruiti lo stato e il portfolio. Le unità già presenti non vengono sovrascritte.</p>' +
-      '</div>' +
-      '<div class="o-riga">' +
-        '<label class="o-btn o-btn--vuoto">Scegli i file .md' +
-          '<input id="file-importa" class="o-solo-lettori" type="file" accept=".md,text/markdown,text/plain" multiple>' +
-        '</label>' +
-        '<p class="o-aiuto" data-esito role="status" aria-live="polite"></p>' +
-      '</div>' +
-      '</div>';
-  }
-
-  function leggiTutti(file) {
-    return Promise.all(file.map(function (f) {
-      if (typeof f.text === 'function') return f.text();
-      return new Promise(function (ok, ko) {
-        var lettore = new FileReader();
-        lettore.onload = function () { ok(String(lettore.result)); };
-        lettore.onerror = function () { ko(lettore.error); };
-        lettore.readAsText(f);
-      });
-    })).catch(function () { return []; });
-  }
-
-  function salvaOra() {
-    window.clearTimeout(salvataggio);
-    try { window.localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* nulla da fare */ }
-  }
-
-  function messaggioImport(importate, presenti, scartati) {
-    var pezzi = [];
-    if (importate.length) {
-      pezzi.push('Unità importate: ' + importate.join(', ') + '.');
-    }
-    if (presenti.length) {
-      pezzi.push('Già presenti, lasciate com’erano: ' + presenti.join(', ') + '.');
-    }
-    if (scartati) {
-      pezzi.push('File non riconosciuti: ' + scartati + '.');
-    }
-    if (!pezzi.length) pezzi.push('Nessun file da importare.');
-    return pezzi.join(' ');
-  }
-
-  function collegaImport() {
-    var campo = document.getElementById('file-importa');
-    var esito = document.querySelector('[data-esito]');
-    if (!campo) return;
-
-
-    campo.addEventListener('change', function () {
-      var scelti = Array.prototype.slice.call(campo.files || []);
-      if (!scelti.length) return;
-
-      leggiTutti(scelti).then(function (testi) {
-        var importate = [];
-        var presenti = [];
-        var scartati = 0;
-        var lavoriDaSalvare = [];
-
-        testi.forEach(function (testo) {
-          var res = M.importaTesto(stato, testo);
-          if (res.esito === 'importato') importate.push(res.n);
-          else if (res.esito === 'presente') presenti.push(res.n);
-          else scartati++;
-          if (res.elaborati && res.elaborati.length && !(lavori[res.n] || []).length) {
-            lavori[res.n] = res.elaborati;
-            lavoriDaSalvare.push(res.n);
-          }
-        });
-
-        lavoriDaSalvare.forEach(function (n) { archivio.salva(n, lavori[n]); });
-
-        salvaOra();
-        importate.sort(function (a, b) { return a - b; });
-        presenti.sort(function (a, b) { return a - b; });
-
-        aggiornaRiepilogo();
-        if (document.getElementById('pannello')) renderPercorso();
-        if (document.getElementById('portfolio')) renderPortfolio();
-
-        if (esito) esito.textContent = messaggioImport(importate, presenti, scartati);
-        campo.value = '';
-      });
-    });
-  }
-
-  /* ---- portfolio -------------------------------------------------------- */
-
-  function elaboratiHtml(n) {
-    var lista = lavori[n] || [];
-    if (!lista.length) return '';
-    return '<div class="o-elaborati">' + lista.map(function (e, i) {
-      return '<figure class="o-elaborato">' +
-        '<img src="' + e.dati + '" alt="Elaborato ' + (i + 1) + ' dell’unità ' + n + ': ' + esc(e.nome || '') + '">' +
-        '<figcaption>' + esc(e.nome || 'Elaborato ' + (i + 1)) + '</figcaption></figure>';
-    }).join('') + '</div>';
-  }
-
-  function schedaPortfolio(r) {
-    var criteri = r.criteri.map(function (c) {
-      return '<li>' + (c.fatto ? '✓ ' : '· ') + esc(c.testo) + '</li>';
-    }).join('');
-    return '<article class="o-portfolio__unita">' +
-      '<p class="o-occhiello">Unità ' + r.n + '</p>' +
-      '<h3>' + esc(r.titolo) + '</h3>' +
-      '<p class="o-aiuto">Aperta il ' + M.formattaData(r.avvio) + ' · chiusa il ' + M.formattaData(r.chiusa) + ' · ' + r.parole + ' parole</p>' +
-      '<div class="o-portfolio__commessa">' +
-        '<h4 style="margin:18px 0 6px">Commessa</h4>' +
-        String(r.brief).split(/\n{2,}/).map(function (blocco) {
-          return '<p>' + esc(blocco).replace(/\n/g, '<br>') + '</p>';
-        }).join('') +
-        elaboratiHtml(r.n) +
-      '</div>' +
-      '<h4 style="margin:18px 0 6px">Criteri verificati</h4>' +
-      '<ul class="o-portfolio__elenco">' + criteri + '</ul>' +
-      (r.criteriParziali
-        ? '<p class="o-aiuto">Unità chiusa quando i criteri erano ' + r.criteri.length + ': i ' + (r.criteriAttuali - r.criteri.length) + ' aggiunti dopo non erano previsti e non sono verificati qui.</p>'
-        : '') +
-      '<h4 class="o-portfolio__autovalutazione" style="margin:18px 0 6px">Autovalutazione</h4>' +
-      '<p class="o-portfolio__testo">' + esc(r.testo) + '</p>' +
-      '<h4 style="margin:18px 0 6px">Nota metodologica</h4>' +
-      '<p class="o-aiuto">' + esc(r.nota) + '</p>' +
-      '</article>';
-  }
-
-  function renderPortfolio() {
-    var box = document.getElementById('portfolio');
-    if (!box) return;
-
-    /* quando il portfolio è composto la copertina fa da apertura: la scheda
-       introduttiva della pagina sparisce, per non ripetere lo stesso titolo */
-    var testa = document.getElementById('testa-portfolio');
-    if (testa) testa.hidden = !!(stato.nome && M.quadro(stato, adesso()).chiuso);
-
-    if (!stato.nome) {
-      box.innerHTML = '<div class="o-card o-card--piatto">' +
-        '<p class="o-aiuto" style="font-size:16px;max-width:42em">Il percorso non è ancora iniziato su questo dispositivo. Il portfolio si compone quando le otto unità sono chiuse: si comincia dalla prima.</p>' +
-        '<div class="o-azioni" style="margin-top:18px"><a class="o-btn o-btn--pieno" href="percorso.html">Inizia il percorso</a></div>' +
-        '</div>';
-      return;
-    }
-
-    var q = M.quadro(stato, adesso());
-    if (!q.chiuso) {
-      box.innerHTML = '<div class="o-card o-card--piatto">' +
-        '<p class="o-aiuto" style="font-size:16px;max-width:42em">Il portfolio non è ancora disponibile: si compone soltanto quando tutte le unità sono chiuse. Al momento risultano concluse ' + q.completate + ' unità su ' + M.TOTALE + '.</p>' +
-        '<div class="o-progresso" style="margin-top:16px"><span class="o-progresso__barra" style="width:' + Math.round((q.completate / q.totale) * 100) + '%"></span></div>' +
-        '<div class="o-azioni" style="margin-top:18px"><a class="o-btn o-btn--vuoto" href="percorso.html">Torna al percorso</a></div>' +
-        '</div>';
-      return;
-    }
-
-    var date = M.datePercorso(stato);
-    var codice = M.codiceAttestato(stato);
-    var righe = M.riepilogo(stato);
-
-    box.innerHTML = '<div class="o-portfolio">' +
-      '<div class="o-copertina">' +
-        '<span class="o-logotipo o-logotipo--piccolo"><span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></span>' +
-        '<p class="o-occhiello" style="margin-top:20px">Portfolio del percorso</p>' +
-        '<h1>' + esc(stato.nome) + '</h1>' +
-        '<p class="o-lead">Otto unità svolte dal ' + M.formattaData(date.inizio) + ' al ' + M.formattaData(date.fine) + '.</p>' +
-      '</div>' +
-      '<div class="o-attestato">' +
-        '<div class="o-attestato__marca"><span class="o-logotipo o-logotipo--piccolo">' +
-          '<span class="o-logotipo__riga">Officine</span><span class="o-logotipo__nome">Asva</span></span></div>' +
-        '<div>' +
-          '<h3 class="o-attestato__tit">Attestato di partecipazione</h3>' +
-          '<p class="o-attestato__testo">' + esc(stato.nome) + ' ha completato le otto unità del percorso Officine Asva dal ' +
-            M.formattaData(date.inizio) + ' al ' + M.formattaData(date.fine) + '. Codice di riferimento: ' + codice + '.</p>' +
-          '<p class="o-aiuto">L’attestato documenta lo svolgimento del percorso e non certifica competenze professionali.</p>' +
-        '</div>' +
-      '</div>' +
-      '<div class="o-riga o-noprint">' +
-        '<button class="o-btn o-btn--pieno" id="stampa">Stampa o salva in PDF</button>' +
-        '<button class="o-btn o-btn--vuoto" id="portfolio-md">Scarica in Markdown</button>' +
-      '</div>' +
-      righe.map(schedaPortfolio).join('') +
-      '</div>';
-
-    var stampa = document.getElementById('stampa');
-    if (stampa) stampa.addEventListener('click', function () { window.print(); });
-    var md = document.getElementById('portfolio-md');
-    if (md) md.addEventListener('click', function () {
-      var testo = M.componiPortfolio(stato, lavori);
-      if (testo) scarica('officine-asva-portfolio.md', testo);
-    });
-  }
-
-  /* ---- avvio ------------------------------------------------------------ */
-
-  document.addEventListener('click', function (e) {
-    var bersaglio = e.target.closest ? e.target.closest('[data-scarica]') : null;
-    if (bersaglio) {
-      var n = Number(bersaglio.getAttribute('data-scarica'));
-      var file = M.componiFile(stato, n, lavori[n]);
-      if (file) scarica(M.nomeFile(n), file);
-      return;
-    }
-    var tutto = e.target.closest ? e.target.closest('[data-portfolio-md]') : null;
-    if (tutto) {
-      var testo = M.componiPortfolio(stato, lavori);
-      if (testo) scarica('officine-asva-portfolio.md', testo);
-    }
-  });
-
-  function ciclo() {
-    window.setInterval(function () {
-      var q = M.quadro(stato, adesso());
-      if (segno(q) !== firma) renderPercorso();
-    }, 15000);
-  }
-
-  function avvia() {
-    var areaImport = document.getElementById('importa');
-    if (areaImport) {
-      areaImport.innerHTML = bloccoImport();
-      collegaImport();
-    }
-
-    aggiornaRiepilogo();
-    collegaTendina();
-
-    if (document.getElementById('pannello')) {
-      renderPercorso();
-      ciclo();
-    }
-    if (document.getElementById('portfolio')) {
-      renderPortfolio();
-    }
-  }
-
-  archivio.tutto().then(function (letti) {
-    lavori = letti || {};
-    avvia();
-  }).catch(function () { avvia(); });
-})();
+/* Officine Asva · l'app: otto commesse su un tavolo.
+   Dati e immagini restano sul dispositivo; il motore scrive e rilegge i file. */
+{
+const M=Motore,CH='officine-asva-v1',RAD=document.documentElement;
+const A=document.getElementById('app'),U=M.UNITA,mq=matchMedia('(prefers-reduced-motion:reduce)'),quieto=()=>mq.matches||RAD.dataset.movimento==='ridotto';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let n=0,tocco={x:180,y:300},orig=null,pila=[];
+
+/* ---- dati sul dispositivo: stessa forma di sempre, con in più le tavole viste e le tre risposte ---- */
+const leggi=()=>{try{const d=JSON.parse(localStorage.getItem(CH));if(d&&d.versione===1)return d}catch(e){}return M.statoIniziale()};
+let dati=leggi(),attesa;
+const salva=()=>{clearTimeout(attesa);attesa=0;try{localStorage.setItem(CH,JSON.stringify(dati))}catch(e){dire('Non riesco a salvare su questo dispositivo: scarica i file prima di uscire.')}};
+const poi=()=>{clearTimeout(attesa);attesa=setTimeout(salva,250)};
+addEventListener('pagehide',()=>attesa&&salva());document.addEventListener('visibilitychange',()=>{if(document.hidden&&attesa)salva()});
+/* due schede aperte insieme non si cancellano il lavoro a vicenda */
+addEventListener('storage',e=>{if(e.key===CH&&!attesa)dati=leggi()});
+const VUOTA={criteri:[],testo:'',chiusa:null},u_=k=>M.unitaDi(dati,k)||VUOTA;
+const lavora=k=>{if(!dati.iniziato)dati.iniziato=Date.now();const u=M.apri(dati,k,Date.now());if(!u.viste)u.viste={};poi();return u};
+/* la relazione è un testo solo: le tre risposte si ricordano a parte */
+const unisci=p=>p.map(x=>x.trim()).filter(Boolean).join('\n\n');
+const parti=k=>{const u=u_(k);return u.parti&&unisci(u.parti)===(u.testo||'').trim()?u.parti:[u.testo||'','','']};
+const chiusa=k=>!!u_(k).chiusa,par=k=>M.contaParole(u_(k).testo),veri=k=>u_(k).criteri.filter(Boolean).length,MIN=M.PAROLE_MINIME;
+/* dove sei dentro ogni unità: vale finché la pagina è aperta */
+const daFare=k=>{const i=[0,1,2,3,4,5,6].findIndex(j=>!u_(k).criteri[j]);return i<0?7:i};
+const st={},S=k=>st[k]||(st[k]={cap:0,pla:0,pt:0,ic:chiusa(k)?0:daFare(k),ir:0});
+
+/* ---- immagini dei lavori: IndexedDB, un'unità alla volta ---- */
+const lavori={};let db;
+const base=()=>db=db||new Promise(ok=>{try{const r=indexedDB.open('officine-asva-lavori',1);r.onupgradeneeded=()=>r.result.createObjectStore('lavori');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+const immagini=async k=>{if(lavori[k])return lavori[k];const d=await base();const v=d?await new Promise(ok=>{try{const r=d.transaction('lavori').objectStore('lavori').get(String(k));r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()}catch(e){ok()}}):null;return lavori[k]=lavori[k]||v||[]};
+const conserva=async(k,l)=>{lavori[k]=l;const d=await base(),bene=d&&await new Promise(ok=>{try{const t=d.transaction('lavori','readwrite');t.objectStore('lavori').put(l,String(k));t.oncomplete=()=>ok(1);t.onerror=t.onabort=()=>ok(0)}catch(e){ok(0)}});if(!bene)dire('Le immagini non si salvano su questo dispositivo: chiudi l’unità e scarica il file prima di uscire.');return bene};
+/* 1400 px sul lato lungo, in JPEG: il file resta leggero */
+const comprimi=f=>new Promise(ok=>{const u=URL.createObjectURL(f),i=new Image(),fine=v=>{URL.revokeObjectURL(u);ok(v)};i.onerror=()=>fine(null);i.onload=()=>{const z=Math.min(1,1400/Math.max(i.width,i.height)),t=document.createElement('canvas');t.width=Math.max(1,Math.round(i.width*z));t.height=Math.max(1,Math.round(i.height*z));const p=t.getContext('2d');p.fillStyle='#fff';p.fillRect(0,0,t.width,t.height);p.drawImage(i,0,0,t.width,t.height);fine({nome:f.name.replace(/\.[^.]+$/,''),dati:t.toDataURL('image/jpeg',.78)})};i.src=u});
+const scarica=(nome,testo)=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([testo],{type:'text/markdown;charset=utf-8'}));a.href=u;a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)};
+
+/* messaggio breve, letto anche dai lettori di schermo */
+const DI=document.getElementById('dire');let td;
+const dire=t=>{DI.textContent=t;clearTimeout(td);td=setTimeout(()=>DI.textContent='',7000)};
+
+/* riempie le schede quanto basta allo schermo: niente scorrimento verticale.
+   Un blocco che non ci sta passa alla scheda dopo; un paragrafo si divide tra due frasi, o tra due parole */
+function impagina(g,bl){g.textContent='';let c;const nuova=()=>{c=document.createElement('article');c.className='ca';g.append(c)},el=h=>{const t=document.createElement('template');t.innerHTML=h;return[...t.content.children]},pieno=()=>c.scrollHeight>c.clientHeight+1;
+ for(const b of bl){if(b.n||!c)nuova();const e=el(b.h),x=e[0];c.append(...e);if(!pieno())continue;
+  if(c.children.length>e.length&&(x.tagName!=='P'||x.className)){e.forEach(q=>q.remove());nuova();c.append(...e);continue}
+  if(x.tagName==='P'){let resto=x.innerHTML.match(/[^.!?]+(?:[.!?]+(?!\s|<|$)[^.!?]*)*[.!?»”)]*(?:\s+|$)|<[^>]+>/g)||[x.innerHTML];if(resto.join('')!==x.innerHTML)resto=[x.innerHTML];
+   let p=x;p.innerHTML='';while(resto.length){let q=0,t='';while(q<resto.length){p.innerHTML=t+resto[q];if(pieno())break;t+=resto[q++]}
+    if(!q){if(c.children.length===1){/* frase più lunga dello spazio: si divide tra due parole */const f=resto.shift();p.innerHTML=f;if(pieno()&&!f.includes('<')){const v=f.split(/(?<=\s)/);let a=v.length-1;while(a>1){p.textContent=v.slice(0,a).join('');if(!pieno())break;a--}resto.unshift(v.slice(a).join(''))}if(!resto.length)break}}else{p.innerHTML=t;resto.splice(0,q);if(!resto.length)break}
+    if(!q&&p.innerHTML&&c.children.length>1)p.remove();p=document.createElement('p');nuova();c.append(p)}}}
+ return g.children.length}
+const testa=(p,t,ind=true,x='')=>`<header class="t">${ind?'<button type="button" class="ind" data-ind aria-label="Torna indietro">‹</button>':''}<div><small>${p}</small><h1 tabindex="-1">${t}</h1></div>${x}</header>`;
+/* un capitolo è un gruppo di tavole: la commessa ('com') o un capitolo dello studio (0, 1, 2…) */
+const cap=(i=S(n).cap)=>i==='com'?commessa(U[n-1]):TAV[n][i];
+const segni=()=>u_(n).viste||{},conta=i=>chiusa(n)?cap(i).c.length:cap(i).c.filter((_,j)=>segni()[i+'.'+j]).length,finito=i=>conta(i)===cap(i).c.length;
+const primo=i=>Math.max(0,cap(i).c.findIndex((_,j)=>!segni()[i+'.'+j]));
+const studiato=()=>TAV[n].every((_,i)=>finito(i)),iniziato=()=>TAV[n].some((_,i)=>conta(i)),pieno=k=>veri(k)===7&&par(k)>=MIN;
+const VISTO='<svg class="vis" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M9.500 16.800l4.600 4.600 8.800-10.200" pathLength="1"/></svg>',bollo=x=>x?`<span class="bo">${VISTO}<span class="sr">Completato</span></span>`:'';
+/* il filo: dove sei si legge per intero, il fatto ha il visto, il resto aspetta piccolo e leggero.
+   v: [nome, fatto, iniziato] */
+const fila=(v,q,d,e)=>`<nav class="filo" aria-label="${e}">${v.map(([x,f,c],i)=>`<button type="button" data-${d}="${i}" ${i===q?'aria-current="step"':`class="${f?'si':c?'':'no'}"`} aria-label="${i+1}. ${x}${f?', completato':''}">${f?VISTO:''}${i===q?`<span>${x}</span>`:f?'':i+1}</button>`).join('')}</nav>`;
+const filo=()=>S(n).cap==='com'?fila(cap().c.map((x,j)=>[x[1],chiusa(n)||segni()['com.'+j],0]),S(n).pla,'pl','Parti della commessa'):fila(TAV[n].map((c,i)=>[c.t,finito(i),conta(i)]),S(n).cap,'cp','Capitoli');
+const FASI=[['com','Commessa'],['stu','Studia'],['lav','Lavori'],['ver','Verifica']];
+const stato=k=>chiusa(k)?'Chiusa':M.unitaDi(dati,k)?'In corso':'Da iniziare';
+const cima=f=>{const i=FASI.findIndex(x=>x[0]===f);return testa(`Unità ${n} · ${U[n-1].titolo}`,FASI[i][1])};
+/* due inchiostri che si sovrappongono sulla carta, come in stampa */
+const g=(x,h=60)=>`<svg viewBox="0 0 140 ${h}" aria-hidden="true">${x}</svg>`,r=(x,y,w,h,c,q=3,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" class="${c}" ${o}/>`,c=(x,y,q,k)=>`<circle cx="${x}" cy="${y}" r="${q}" class="${k}"/>`,l=(d,k='tr')=>`<path d="${d}" class="${k}"/>`;
+const ARTE=[
+g(r(4,4,118,24,'n',6)+r(4,35,78,10,'v',5)+r(4,52,44,4,'o',2)),
+g(l('M2 50H138M2 26H138','fi')+'<text x="4" y="50" class="n" style="font:600 62px \'Space Grotesk\'">A</text><text x="58" y="50" class="v" style="font:600 62px \'Space Grotesk\'">a</text>'+c(116,43,7,'o')),
+g([0,1,2,3].map(i=>r(4+i*34,2,28,56,'co',4)).join('')+r(4,8,62,26,'n',5)+r(72,8,28,10,'o',4)+r(72,40,62,12,'v',5)),
+g(c(46,30,27,'v')+c(72,30,27,'o')+c(98,30,27,'m')),
+g('<g opacity=".28">'+c(98,20,12,'o')+l('M4 58 42 16 68 44 84 30 136 58Z','v')+'</g><svg x="34" y="6" width="50" height="48" viewBox="34 6 50 48">'+l('M4 58 42 16 68 44 84 30 136 58Z','v')+'</svg>'+l('M34 18V6H46M72 6H84V18M84 42V54H72M46 54H34V42')),
+g(l('M0 57H140','fi')+r(8,4,37,50,'v',4)+c(26,22,10,'cr')+r(14,40,25,6,'cr',3)+r(66,20,25,34,'v',3)+c(78.500,32,6.500,'cr')+r(70,44,17,4,'cr',2)+r(110,34,15,20,'v',2.500)+c(117.500,41,4,'cr')),
+g(r(6,3,38,54,'v',5)+c(25,22,11,'gl')+r(56,17,40,40,'v',5)+c(76,33,11,'gl')+r(108,8,27,49,'v',5)+c(121.500,26,9,'gl')),
+g(l('M16 42C40 -6 50 66 74 26S108 12 122 22')+c(16,42,8,'co2')+c(46,29,8,'o')+c(74,26,8,'o')+c(99,15,8,'v')+c(124,24,14,'n'))],
+PEZZI=[
+g(r(24,6,92,50,'o',8)+l('M28 12 70 38 112 12')),
+g(l('M70 14C56 5 38 5 22 9V53C38 49 56 49 70 57Z','v')+l('M70 14C84 5 102 5 118 9V53C102 49 84 49 70 57Z','n')+l('M34 20C43 18 52 19 60 23M34 31C43 29 52 30 60 34M80 23C88 19 97 18 106 20','cl')),
+g(r(24,4,44,40,'o',6)+r(50,12,44,40,'v',6)+r(76,18,42,40,'m',6)),
+g([0,1,2].map(i=>c(32,10+i*20,8,i<2?'v':'co2')+r(50,6+i*20,[66,48,58][i],8,'n',4)).join('')+l('M28 10l3 3 5-6M28 30l3 3 5-6','cl'))];
+const testo=()=>{const x=cap().c[S(n).pla],t=document.createElement('template');t.innerHTML=x[3];return[...t.content.children].flatMap(e=>e.tagName==='UL'?[...e.children].map(q=>({h:`<ul>${q.outerHTML}</ul>`})):[{h:e.outerHTML}])};
+const V={
+casa(){return `<header class="t"><a class="ind" href="../index.html" aria-label="Aldo Dadone, torna al sito"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#A9853F"/><circle cx="18" cy="18" r="11.500" fill="#1D3557"/><circle cx="18" cy="18" r="6" fill="#1F6A63"/><circle cx="35" cy="36" r="3.400" fill="currentColor"/></svg></a><div><small>Officine Asva</small><h1 tabindex="-1">Otto commesse di grafica</h1></div></header><div class="gu">${U.map((u,i)=>{const k=i+1,t=stato(k);
+ return `<button type="button" class="un" data-u="${k}">${ARTE[i]}${bollo(chiusa(k))}<span class="nm"><b>${u.titolo}</b>${t==='Da iniziare'?'':`<i>${t}</i>`}</span></button>`}).join('')}</div><nav class="r" aria-label="Altre pagine">${[['gui','Guida'],['por','Portfolio'],['imp','Impostazioni']].map(x=>`<button type="button" class="b" data-va="${x[0]}">${x[1]}</button>`).join('')}</nav>`},
+tav(){const v=veri(n),l=lavori[n].length,no=TAV[n].length,R=[['com','Commessa',finito('com')?'Letta':conta('com')?'In corso':'Da leggere',finito('com')],['stu','Studio',iniziato()?`${TAV[n].filter((_,i)=>finito(i)).length} di ${no} capitoli`:`${no} capitoli`,studiato()],['lav','Lavori',l?`${l} di 8 immagini`:chiusa(n)?'Nessuna immagine':'Fino a 8 immagini',l>0],['ver','Verifica',`${v} di 7 criteri`,pieno(n)]];
+ const q=chiusa(n)?['data-f="file"','Scarica il file']:!finito('com')?['data-va="com"','Leggi la commessa']:!studiato()?['data-va="stu"',iniziato()?'Continua lo studio':'Comincia lo studio']:!l?['data-va="lav"','Aggiungi i tuoi lavori']:!pieno(n)?['data-va="ver"','Vai alla verifica']:['data-f="chiudi"','Chiudi l’unità'];
+ return testa(`Unità ${n} di 8${chiusa(n)?' · chiusa il '+M.formattaData(u_(n).chiusa):''}`,U[n-1].titolo)+`<p class="m">${U[n-1].sintesi}</p><div class="tv">${R.map((r,i)=>`<button type="button" class="tl" data-va="${r[0]}">${PEZZI[i]}${bollo(r[3])}<b>${r[1]}</b><span class="st">${r[2]}</span></button>`).join('')}</div><div class="r"><button type="button" class="b v" ${q[0]}>${q[1]}</button></div>`},
+stu(){
+ return cima('stu')+`<div class="gu cap6">${TAV[n].map((c,i)=>{const v=conta(i);return `<button type="button" class="un" data-cap="${i}">${scena(c.s)}${bollo(finito(i))}<span class="nm"><b>${c.t}</b><i>${v?v===c.c.length?'Completato':`${v} di ${c.c.length} tavole`:`${c.c.length} tavole`}</i></span></button>`}).join('')}</div>`},
+/* Libro: la tavola resta ferma, il testo si sfoglia di lato solo se non ci sta */
+cap(){const s=S(n),c=cap(),j=s.pla,x=c.c[j],ht=x[0][0]==='<';if(!chiusa(n)&&!segni()[s.cap+'.'+j])lavora(n).viste[s.cap+'.'+j]=1;
+ return testa(`${s.cap==='com'?'Unità '+n+' · Commessa':c.t} · ${j+1} di ${c.c.length}`,x[1],true,(ht?'':'<button type="button" class="ri" data-f="rivedi" aria-label="Anima la tavola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z"/></svg></button>')+filo())+`<div class="uno ${x[5]||''}"><div class="sc t${j%3}">${ht?x[0]:scena(x[0],1)}${x[4]||''}</div><div class="tx"><h2>${x[2]}</h2><div class="gi te" tabindex="0" role="group" aria-label="Testo della tavola"></div></div></div><div class="r"><button type="button" class="b" data-f="lin" aria-label="Indietro">‹</button><p class="m pu"></p><button type="button" class="b v" data-f="lav" aria-label="Avanti">›</button></div>`},
+/* otto posti: si vede subito quanti ne mancano */
+lav(){const l=lavori[n],x=chiusa(n);return testa(`Unità ${n} · Lavori`,l.length?`${l.length} di 8 immagini`:x?'Nessuna immagine':'Le tue immagini')+`<div class="gu posti">${Array.from({length:8},(_,i)=>i<l.length?`<figure class="po pi"><img src="${l[i].dati}" alt="Immagine ${i+1}: ${esc(l[i].nome||'senza nome')}"><figcaption>${esc(l[i].nome||'Immagine '+(i+1))}</figcaption>${x?'':`<button type="button" class="tog" data-via="${i}" aria-label="Togli ${esc(l[i].nome||'l’immagine '+(i+1))}">×</button>`}</figure>`:i===l.length&&!x?'<label class="po pp"><input type="file" accept="image/*" multiple class="sr" data-img><span aria-hidden="true">+</span><b>Aggiungi</b></label>':`<div class="po" aria-hidden="true">${i+1}</div>`).join('')}</div><div class="r"><button type="button" class="b" data-f="prima" aria-label="Torna allo studio">‹</button><p class="m pu"></p><button type="button" class="b v" data-va="ver"><span>Verifica</span> ›</button></div>`},
+ver(){const s=S(n),i=s.ic,cr=u_(n).criteri,DO=['Che cosa hai deciso, e in che ordine?','Che cosa hai scartato, e perché?','Perché il risultato rispetta i criteri?'],q=s.ir,x=chiusa(n),PU=`<p class="m pu">${i>6?DO.map((_,j)=>`<i${j===q?' class="qui"':''}></i>`).join(''):''}</p>`,
+ h=testa(`Unità ${n} · Verifica`,i<7?`Criterio ${i+1} di 7`:`Relazione · ${q+1} di 3`)+fila([...U[n-1].criteri.map((_,j)=>[`Criterio ${j+1}`,cr[j],0]),['Relazione',par(n)>=MIN,par(n)]],i,'vr','Criteri e relazione'),ind='<button type="button" class="b" data-f="vin" aria-label="Indietro">‹</button>',av='<button type="button" class="b v" data-f="vav" aria-label="Avanti">›</button>';
+ if(i<7)return h+`<div class="cr t${i%3}"><p>${esc(U[n-1].criteri[i])}</p></div><div class="r">${ind}${x?PU+av:`<button type="button" class="b" data-f="no" style="flex:1">Non ancora</button><button type="button" class="b v" data-f="si">${VISTO}<span>Sì</span></button>`}</div>`;
+ return h+`<div class="rq"><h2>${DO[q]}</h2><textarea aria-label="${DO[q]}" data-rel ${x?'readonly':''} placeholder="${x?'':'Scrivi come lo racconteresti a chi ti ha dato il lavoro.'}">${esc(parti(n)[q])}</textarea><p class="m" id="cp"></p></div><div class="r">${ind}${PU}${q<2?av:x?'<button type="button" class="b v" data-f="file">Scarica il file</button>':'<button type="button" class="b v" data-f="chiudi">Chiudi l’unità</button>'}</div>`},
+/* il nome si chiede solo qui, quando serve davvero */
+fine(){const mc=7-veri(n),mp=Math.max(0,MIN-par(n)),ok=!mc&&!mp;return testa(`Unità ${n} · ${U[n-1].titolo}`,ok?'Chiudi l’unità':'Manca ancora qualcosa')+(ok?`<form class="cr t1" id="chi"><label for="nome">Che nome vuoi sul file e sull’attestato?</label><input id="nome" type="text" required maxlength="80" autocomplete="name" value="${esc(dati.nome||'')}"><p class="m">Resta su questo dispositivo. Dopo la chiusura puoi rileggere l’unità, ma non modificarla.</p></form><div class="r"><button class="b v" form="chi">Chiudi e scarica il file</button></div>`:`<div class="cr t0">${mc?`<p>${mc===1?'1 criterio':mc+' criteri'} da verificare</p>`:''}${mp?`<p>${mp===1?'1 parola':mp+' parole'} per la relazione</p>`:''}</div><div class="r"><button type="button" class="b v" data-f="manca">Continua la verifica</button></div>`)},
+gui(){return testa('Officine Asva','Guida')+'<div class="gi te" tabindex="0" role="group" aria-label="Guida"></div><div class="r"><button type="button" class="b" data-f="gin" aria-label="Indietro">‹</button><p class="m pu"></p><button type="button" class="b v" data-f="gav" aria-label="Avanti">›</button></div>'},
+imp(){const g=(k,t,v,q)=>`<fieldset class="sce"><legend>${t}</legend>${v.map(([a,b])=>`<label><input type="radio" name="${k}" value="${a}"${a===q?' checked':''}><span>${b}</span></label>`).join('')}</fieldset>`;
+ return testa('Officine Asva','Impostazioni')+`<div class="im">${g('tema','Colori',[['','Come il sistema'],['chiaro','Chiaro'],['scuro','Scuro']],tema())+g('testo','Testo',[['normale','Normale'],['grande','Grande'],['massimo','Molto grande']],RAD.dataset.testo||'normale')+g('contrasto','Contrasto',[['normale','Normale'],['alto','Rinforzato']],RAD.dataset.contrasto||'normale')+g('movimento','Movimento',[['auto','Come il sistema'],['ridotto','Ridotto']],RAD.dataset.movimento||'auto')}
+ <div class="ria"><h2>Riprendere da un altro dispositivo</h2><p class="m">Scegli i file .md scaricati alla chiusura: tornano unità, immagini e attestato.</p><label class="b"><input type="file" accept=".md,text/markdown,text/plain" multiple class="sr" data-md>Scegli i file</label></div></div>`},
+por(){const q=M.quadro(dati,0),d=M.datePercorso(dati);return testa('Officine Asva','Portfolio')+(q.chiuso?`<div class="cr t1 att"><p>Attestato di partecipazione</p><strong>${esc(dati.nome)}</strong><p class="m">Ha completato le otto unità di Officine Asva dal ${M.formattaData(d.inizio)} al ${M.formattaData(d.fine)}. Codice ${M.codiceAttestato(dati)}.</p><p class="m">Documenta il percorso svolto e non certifica competenze professionali.</p></div><div class="r"><button type="button" class="b" data-f="tutto">Scarica .md</button><button type="button" class="b v" data-f="stampa">Stampa o salva in PDF</button></div>`
+ :`<div class="cr t0"><p>${q.completate?`${q.completate} unità ${q.completate===1?'chiusa':'chiuse'} su 8`:'Il portfolio si compone da solo'}</p><p class="m">Quando le otto unità sono chiuse, qui trovi l’attestato e il portfolio con tutti i lavori, pronto da stampare.</p><div class="otto" aria-hidden="true">${U.map((_,i)=>chiusa(i+1)?VISTO:'<i></i>').join('')}</div></div><div class="r"><button type="button" class="b v" data-ind>Torna alle unità</button></div>`)}
+};
+let ora='casa';
+function monta(k){const d=document.createElement('div');d.className='s '+k;d.innerHTML=V[k]();d.dataset.k=k;return d}
+/* le schede si impaginano una volta sola e si tengono da parte: l'apertura non aspetta */
+const cassa={},chiave=k=>[k,n,k==='cap'?[S(n).cap,S(n).pla]:'',A.clientWidth,A.clientHeight].join();
+function pronte(g,k){const c=chiave(k);if(cassa[c])g.innerHTML=cassa[c];else{impagina(g,testo());cassa[c]=g.innerHTML}return g.children.length}
+const passoG=g=>g.children[1]?g.children[1].offsetLeft-g.children[0].offsetLeft:1;
+const pag=g=>Math.round(g.scrollLeft/passoG(g));
+function libro(d,g){const s=S(n),q=pronte(g,'cap'),l=passoG(g),p=d.querySelector('.pu');if(s.pt)g.scrollLeft=Math.min(q-1,s.pt)*l;
+ const c=cap().c.length,agg=()=>{const i=q>1?pag(g):0;s.pt=i;p.innerHTML=q>1?`${'<i></i>'.repeat(q)}<span class="sr">Testo ${i+1} di ${q}</span>`:'';p.children[i]?.classList.add('qui');
+  const a=d.querySelector('[data-f=lav]'),fine=i>=q-1,u=fine&&s.pla>=c-1,w=prossimo();d.querySelector('[data-f=lin]').disabled=!i&&!s.pla&&s.cap==='com';
+  a.innerHTML=u?`<span>${w[2]}</span> ›`:'›';a.setAttribute('aria-label',u?w[1]:'Avanti')};let t;g.onscroll=()=>{clearTimeout(t);t=setTimeout(agg,70)};agg();
+ const z=d.querySelector('.sc');if(!quieto()&&z.querySelector('.gd'))anima(z,300);
+ }
+/* il visto appena guadagnato si disegna una volta sola */
+let gia={};
+function visti(d){if(quieto())return;d.querySelectorAll('.filo .si .vis,.filo [aria-current] .vis,.bo .vis').forEach((e,i)=>{const p=e.closest('button,.po'),k=n+p.dataset.cp+'|'+p.dataset.pl+'|'+p.dataset.vr+'|'+p.dataset.cap+'|'+p.dataset.va+'|'+p.dataset.u;if(gia[k])return;gia[k]=1;if(!pronto)return;
+ e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.65},{transform:'none',opacity:1}],{duration:420,delay:200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});e.querySelector('path').animate([{strokeDasharray:'0 1'},{strokeDasharray:'1 1'}],{duration:320,delay:440,easing:'ease-out',fill:'backwards'})})}
+let pronto=0;
+/* che cosa viene dopo: [dove, frase intera, frase breve] */
+function prossimo(){const i=S(n).cap;if(i==='com')return[0,'Comincia lo studio','Studio'];return i<TAV[n].length-1?[i+1,'Avanti: '+TAV[n][i+1].t.toLowerCase(),TAV[n][i+1].t]:['lav','Aggiungi i tuoi lavori','Lavori']}
+function apri(i,pl=0,pt=0,v=1){const s=S(n);s.cap=i;s.pla=pl;s.pt=pt;pila=pila.slice(0,2);if(i!=='com')pila.push(['stu',null]);orig={...tocco};lato=v;mostra('cap',v,orig)}
+function dopo(d){const k=d.dataset.k;visti(d);d.querySelectorAll('input[data-c]').forEach(regola);if(k==='cap')return libro(d,d.querySelector('.gi'));if(k==='gui')return guida(d,d.querySelector('.gi'));
+ const a=d.querySelector('[data-rel]');if(a){const c=()=>{d.querySelector('#cp').textContent=`${par(n)} parole su ${MIN}, contando tutte e tre le risposte`};a.oninput=()=>{const p=[...parti(n)],u=lavora(n);p[S(n).ir]=a.value;u.parti=p;u.testo=unisci(p);c()};c()}}
+/* la guida è nella pagina come testo semplice: qui diventa schede da sfogliare */
+const FOGLI=[PEZZI[0],PEZZI[3],g(l('M14 54 62 12')+c(66,9,5,'m')+r(84,8,42,46,'o',5)+r(92,16,26,6,'n',3)+c(105,37,9,'v')),g(r(34,4,38,52,'v',6)+r(41,12,24,18,'gl',3)+r(41,36,24,4,'cr',2)+r(41,44,16,4,'cr',2)+l('M84 30H118M106 18l12 12-12 12')),g(r(24,5,92,46,'o',6)+r(36,14,52,6,'n',3)+r(36,26,38,4,'cr',2)+c(98,38,10,'v')+l('M93 38l4 4 7-8','cl')),PEZZI[1]];
+function guida(d,g){const b=[];GUIDA.forEach((a,i)=>[{outerHTML:`<div class="sc t${i%3}">${FOGLI[i]}</div>`},...a.children].forEach((e,j)=>b.push({h:e.outerHTML,n:!j})));impagina(g,b);const q=g.children.length,p=d.querySelector('.pu'),[x,y]=d.querySelectorAll('.r .b'),
+ agg=()=>{const i=pag(g),u=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;p.innerHTML='<i></i>'.repeat(q)+`<span class="sr">Scheda ${i+1} di ${q}</span>`;p.children[i].classList.add('qui');x.disabled=!i;y.disabled=u};let t;g.onscroll=()=>{clearTimeout(t);t=setTimeout(agg,70)};agg()}
+/* Raggiera: tutto parte dal dito. I pezzi vecchi si scostano, i nuovi si dispongono intorno.
+   v: 1 avanti, -1 indietro, 0 passo nella stessa pagina. Si muovono solo transform e opacity. */
+const PEZZO='.cr,.rq,.uno';
+const lontano=(g,q)=>Math.hypot(Math.max(g.x-q.left,q.right-g.x),Math.max(g.y-q.top,q.bottom-g.y))+2;
+const riq=e=>{const a=A.getBoundingClientRect(),b=e.getBoundingClientRect();return{left:b.left-a.left,top:b.top-a.top,right:b.right-a.left,bottom:b.bottom-a.top}};
+function raggiera(x,d,g,v){const P='.t,.un,.tl,.s>.m,.gi,.im,.r,.s>p,'+PEZZO,R=lontano(g,riq(d)),cose=z=>v?[...z.querySelectorAll(P)]:z.querySelector('.uno')?z===x?[...z.querySelectorAll('.sc,.tx')]:[...z.querySelectorAll('.sc>*,.tx')]:[...(z.querySelector(PEZZO)||z).children];
+ x.style.background='none';x.style.zIndex=3;
+ if(!v){x.querySelectorAll('.t,.r').forEach(e=>e.style.visibility='hidden');const q=x.querySelector(PEZZO);if(q){q.style.background='none';q.style.borderColor='transparent'}}
+ /* prima si misura tutto, poi si muove: una sola lettura della pagina */
+ const m=[...cose(d).map(e=>[e,0]),...cose(x).map(e=>[e,1])].map(([e,esce])=>{const q=riq(e),dx=(q.left+q.right)/2-g.x,dy=(q.top+q.bottom)/2-g.y,n=Math.hypot(dx,dy)||1;return{e,esce,k:Math.min(1,n/R),X:dx/n,Y:dy/n}});
+ const L=v?40:18,verso=v<0?-1:1;
+ return m.map(({e,esce,k,X,Y})=>{const w=(esce?1:-1)*verso*L,via=e.classList.contains('sc')||e.classList.contains('gd')?'none':`translate(${(X*w).toFixed(1)}px,${(Y*w).toFixed(1)}px) scale(${esce===(v>=0?1:0)?1.03:.95})`;
+  return e.animate(esce?[{opacity:1,transform:'none'},{opacity:0,offset:.7},{opacity:0,transform:via}]:[{opacity:0,transform:via},{opacity:1,transform:'none'}],{duration:esce?240:v?480:380,delay:esce?k*30:85+k*(v?170:60),easing:esce?'ease-out':'cubic-bezier(.16,.72,.22,1)',fill:'both'})})}
+/* lungo il filo si scorre in orizzontale: si muove solo il contenuto, testata e pulsanti restano fermi.
+   lato: 1 avanti, -1 indietro, 0 si entra o si esce (raggiera) */
+let lato=0;const CORPO='.uno,.cr,.rq,.posti';
+function scivola(x,d,o){x.style.background='none';x.style.zIndex=3;for(const e of x.children)if(!e.matches(CORPO))e.style.visibility='hidden';
+ const w=A.clientWidth,t={duration:460,easing:'cubic-bezier(.3,.1,.15,1)',fill:'both'},m=(z,f)=>z.querySelector(CORPO)?.animate(f,t);
+ return[m(x,[{transform:'none'},{transform:`translateX(${-o*w}px)`}]),m(d,[{transform:`translateX(${o*w}px)`},{transform:'none'}])].filter(Boolean)}
+let pulisci=()=>{};
+function mostra(k,v,g=tocco){const o=lato;lato=0;pulisci();ferma();const x=A.lastElementChild;ora=k;const d=monta(k);passo();
+ if(!x||v===undefined){A.replaceChildren(d);dopo(d);return}
+ x.inert=true;A.append(d);dopo(d);
+ const an=quieto()?[d.animate([{opacity:0},{opacity:1}],{duration:140})]:o?scivola(x,d,o):raggiera(x,d,g,v);
+ pulisci=()=>{pulisci=()=>{};an.forEach(a=>a.cancel());d.style.zIndex='';A.replaceChildren(d)};
+ const mio=pulisci;Promise.all(an.map(a=>a.finished)).then(()=>{if(pulisci===mio)mio()},()=>{});
+ if(v)d.querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}
+const vai=k=>{pila.push([ora,orig]);orig={...tocco};mostra(k,1,orig)},torna=()=>{const p=pila.pop()||['casa',null],g=orig||tocco;orig=p[1];mostra(p[0],-1,g)};
+/* il tasto indietro del telefono fa quello che fa la freccia in alto */
+let liv=history.state?.p||0,zitto=0;
+const passo=()=>{if(zitto)return;const w=ora==='casa'?0:Math.max(1,pila.length);if(w>liv)while(liv<w)history.pushState({p:++liv},'');else if(w<liv){const d=w-liv;liv=w;zitto=1;history.go(d)}};
+addEventListener('popstate',e=>{const p=e.state?.p||0;if(zitto){zitto=0;liv=p;return passo()}if(p<liv){liv=p;while(pila.length>p+1)pila.pop();torna()}else if(p>liv)liv=p,passo()});
+const F={
+gin(){scorri(-1)},gav(){scorri(1)},
+rivedi(){anima(A.lastElementChild.querySelector('.sc'))},
+/* avanti e indietro: prima il testo, poi la tavola */
+lav(){const s=S(n),g=A.lastElementChild.querySelector('.te');if(pag(g)<g.children.length-1)return scorri(1);tavola(1)},
+lin(){const s=S(n),g=A.lastElementChild.querySelector('.te');if(pag(g)>0)return scorri(-1);tavola(-1,99)},
+oltre(){const w=prossimo()[0];if(typeof w==='number')apri(w);else{pila=pila.slice(0,2);orig={...tocco};lato=1;mostra(w,1,orig)}},
+/* dai lavori si torna all'ultima tavola dello studio */
+prima(){const i=TAV[n].length-1;apri(i,cap(i).c.length-1,99,-1)},
+vin(){const s=S(n);lato=-1;if(s.ic===7&&s.ir){s.ir--;return mostra('ver',0)}if(s.ic){s.ic--;return mostra('ver',0)}pila=pila.slice(0,2);const g=tocco;orig=null;mostra('lav',-1,g)},
+si(){segna(true)},no(){segna(false)},vav(){const s=S(n);s.ic<7?s.ic++:s.ir++;lato=1;mostra('ver',0)},
+chiudi(){vai('fine')},
+file(){const f=M.componiFile(dati,n,lavori[n]);if(f)scarica(M.nomeFile(n),f)},
+async tutto(){await Promise.all(U.map((_,i)=>immagini(i+1)));const t=M.componiPortfolio(dati,lavori);if(t)scarica('officine-asva-portfolio.md',t)},
+stampa,
+manca(){S(n).ic=daFare(n);pila=pila.filter(x=>x[0]!=='ver');orig=pila.at(-1)[0]==='tav'?orig:{...tocco};mostra('ver',1)}};
+function segna(v){const s=S(n);lavora(n).criteri[s.ic++]=v;lato=1;mostra('ver',0)}
+/* ---- portfolio su carta: si compone solo quando si stampa ---- */
+async function stampa(){await Promise.all(U.map((_,i)=>immagini(i+1)));const q=document.createElement('div'),d=M.datePercorso(dati),P=t=>esc(t).split(/\n{2,}/).map(x=>`<p>${x.replace(/\n/g,'<br>')}</p>`).join('');q.id='carta';
+ q.innerHTML=`<section><small>Officine Asva · Portfolio del percorso</small><h1>${esc(dati.nome)}</h1><p>Otto unità svolte dal ${M.formattaData(d.inizio)} al ${M.formattaData(d.fine)}.</p><div class="at"><h2>Attestato di partecipazione</h2><p>${esc(dati.nome)} ha completato le otto unità del percorso Officine Asva. Codice di riferimento: ${M.codiceAttestato(dati)}.</p><p>L’attestato documenta lo svolgimento del percorso e non certifica competenze professionali.</p></div></section>`+M.riepilogo(dati).map(r=>`<section><small>Unità ${r.n} · dal ${M.formattaData(r.avvio)} al ${M.formattaData(r.chiusa)}</small><h2>${esc(r.titolo)}</h2><h3>Commessa</h3>${P(r.brief)}${(lavori[r.n]||[]).map(e=>`<figure><img src="${e.dati}" alt="${esc(e.nome||'')}"><figcaption>${esc(e.nome||'')}</figcaption></figure>`).join('')}<h3>Criteri verificati</h3><ul>${r.criteri.map(c=>`<li>${c.fatto?'✓':'·'} ${esc(c.testo)}</li>`).join('')}</ul>${r.criteriParziali?`<p>Unità chiusa quando i criteri erano ${r.criteri.length}: quelli aggiunti dopo non sono verificati qui.</p>`:''}<h3>Autovalutazione</h3>${P(r.testo)}</section>`).join('');
+ document.body.append(q);await Promise.all([...q.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));addEventListener('afterprint',()=>q.remove(),{once:true});window.print()}
+/* ---- impostazioni ---- */
+const tema=()=>{try{return localStorage.getItem('aldodadone.tema')||''}catch(e){return''}};
+function imposta(k,v){try{if(k==='tema'){if(v)localStorage.setItem('aldodadone.tema',v);else localStorage.removeItem('aldodadone.tema');if(v)RAD.dataset.theme=v==='scuro'?'dark':'light';else delete RAD.dataset.theme;return}
+ RAD.dataset[k]=v;localStorage.setItem('officine-asva-impostazioni',JSON.stringify({testo:RAD.dataset.testo||'normale',contrasto:RAD.dataset.contrasto||'normale',movimento:RAD.dataset.movimento||'auto'}))}catch(e){}}
+/* ---- file scelti: immagini dei lavori e unità da riprendere ---- */
+async function aggiungi(c){const k=n,f=[...c.files],b=(await Promise.all(f.map(comprimi))).filter(Boolean),l=[...lavori[k]],posto=8-l.length;l.push(...b.slice(0,posto));if(b.length){lavora(k);await conserva(k,l)}if(ora==='lav'&&n===k){mostra('lav');A.querySelector('[data-img]')?.focus()}
+ if(b.length<f.length)dire('Qualche file non era un’immagine leggibile ed è rimasto fuori.');else if(b.length>posto)dire('Ogni unità tiene otto immagini: le altre sono rimaste fuori.')}
+async function riprendi(c){const si=[],gia=[];let no=0;for(const f of c.files){let r;try{r=M.importaTesto(dati,await f.text())}catch(e){r={esito:'scarto'}}if(r.esito==='scarto'){no++;continue}(r.esito==='importato'?si:gia).push(r.n);if(r.elaborati?.length&&(r.esito==='importato'||!(await immagini(r.n)).length))await conserva(r.n,r.elaborati.slice(0,8));delete st[r.n]}
+ salva();c.value='';const L=(t,x)=>x.length?`${t}: ${x.sort().join(', ')}. `:'';dire(L('Unità riprese',si)+L('Già chiuse qui, lasciate com’erano',gia)+(no?`File non riconosciuti: ${no}.`:''))}
+/* una tavola avanti o indietro; ai bordi si passa al capitolo vicino o alla chiusura */
+function tavola(v,pt=0){const s=S(n),t=s.pla+v,c=cap().c.length;if(t>=0&&t<c){s.pla=t;s.pt=pt;lato=v;return mostra('cap',0)}
+ if(v>0)return F.oltre();if(s.cap===0)return apri('com',3,99,-1);if(s.cap>0)apri(s.cap-1,cap(s.cap-1).c.length-1,99,-1)}
+function scorri(v){const g=A.lastElementChild.querySelector('.gi'),l=passoG(g);g.scrollTo({left:(Math.round(g.scrollLeft/l)+v)*l,behavior:quieto()?'auto':'smooth'})}
+A.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=A.getBoundingClientRect(),c=b.getBoundingClientRect(),d=b.dataset;tocco={x:c.left+c.width/2-r.left,y:c.top+c.height/2-r.top};if(e.clientX||e.clientY){tocco.x=e.clientX-r.left;tocco.y=e.clientY-r.top}
+ if(d.via)return conserva(n,lavori[n].filter((_,i)=>i!==+d.via)).then(()=>{mostra('lav');A.querySelector('[data-img]')?.focus()});
+ if(d.c){ferma();regola(b)}else if(d.cap||d.va==='com'){const s=S(n);s.cap=d.cap?+d.cap:'com';s.pla=primo(s.cap);s.pt=0;vai('cap')}else if(d.pl){const s=S(n);lato=Math.sign(+d.pl-s.pla);if(lato){s.pla=+d.pl;s.pt=0;mostra('cap',0)}}else if(d.vr){lato=Math.sign(+d.vr-S(n).ic);if(lato){S(n).ic=+d.vr;mostra('ver',0)}}else if(d.cp){const i=+d.cp;if(i!==S(n).cap)apri(i,primo(i),0,i>S(n).cap?1:-1)}else if(d.u){const k=+d.u,t={...tocco};Promise.all([carica(k),immagini(k)]).then(()=>{n=k;tocco=t;vai('tav')},()=>dire('Connessione assente: riprova tra poco.'))}else if('ind' in d)torna();else if(d.va==='ver'&&ora==='lav'){pila=pila.slice(0,2);orig={...tocco};lato=1;mostra('ver',1)}else if(d.va)vai(d.va);else if(d.f)F[d.f]()});
+A.addEventListener('change',e=>{const c=e.target,d=c.dataset;if('img' in d)aggiungi(c);else if('md' in d)riprendi(c);else if(c.type==='radio')imposta(c.name,c.value)});
+A.addEventListener('submit',e=>{e.preventDefault();const v=e.target.nome.value.trim();if(!v)return;dati.nome=v;if(M.chiudi(dati,n,Date.now())){salva();F.file();const g=orig;pila=[];orig=null;if(M.quadro(dati,0).chiuso){pila=[['casa',null]];mostra('por',1,tocco)}else mostra('casa',-1,g||tocco)}});
+A.addEventListener('input',e=>{if(e.target.dataset.c){ferma();regola(e.target)}});
+/* si sfoglia anche passando il dito sulla tavola */
+let dito=null;A.addEventListener('pointerdown',e=>{dito=e.target.closest('.sc')&&!e.target.closest('button,input,label')?[e.clientX,e.clientY]:null});
+A.addEventListener('pointerup',e=>{if(!dito)return;const x=e.clientX-dito[0],y=e.clientY-dito[1];dito=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4){const r=A.getBoundingClientRect();tocco={x:e.clientX-r.left,y:e.clientY-r.top};tavola(x<0?1:-1)}});
+A.addEventListener('keydown',e=>{if(ora==='cap'&&/Arrow(Left|Right)/.test(e.key)&&e.target.type!=='range'){e.preventDefault();F[e.key==='ArrowRight'?'lav':'lin']()}else if(e.key==='Escape'&&ora!=='casa')torna()});
+/* chi aveva cominciato con la versione precedente ha già letto la commessa */
+for(let k=1;k<9;k++){const u=M.unitaDi(dati,k);if(u&&!u.chiusa&&!u.viste){u.viste={};if(veri(k)||par(k))for(let j=0;j<4;j++)u.viste['com.'+j]=1}}
+const GUIDA=[...A.querySelectorAll('article')];
+const DOVE={guida:'gui',portfolio:'por',impostazioni:'imp'}[location.hash.slice(1)];
+if(DOVE)pila=[['casa',null]];mostra(DOVE||'casa');pronto=1;
+/* se cambia la misura dello schermo le schede si rifanno */
+let rs,lg=A.clientWidth;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(A.clientWidth!==lg&&!/ver|fine|imp/.test(ora)){lg=A.clientWidth;mostra(ora)}},150)});
+}
