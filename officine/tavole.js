@@ -43,7 +43,7 @@ window.TAV={};window.KIT={r,c,l,t,fo,rg,pe,nu,no,si,K,et,tt,fr,fv,vv,due,tre,tel
 /* si scarica solo l'unità che si apre: prima i testi, poi le tavole */
 window.D={};window.Moduli={registra:(n,d)=>{D[n]=d}};
 const presi={},V=document.currentScript.src.split('?')[1]||'';
-const prendi=f=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=`${f}.js?${V}`;e.onload=ok;e.onerror=()=>{e.remove();ko()};document.head.append(e)});
+const prendi=window.prendi=f=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=`${f}.js?${V}`;e.onload=ok;e.onerror=()=>{e.remove();ko()};document.head.append(e)});
 window.carica=n=>presi[n]=presi[n]||prendi(`testi-${n}`).then(()=>prendi(`tavole-${n}`)).catch(e=>{delete presi[n];throw e});
 window.scena=(k,g)=>`<svg viewBox="0 0 320 210" class="z-${k}${g?' gd':''}" data-k="${k}" aria-hidden="true">${SC[k]}</svg>`;
 /* comandi: ogni cursore muove il disegno e dice che cosa succede */
