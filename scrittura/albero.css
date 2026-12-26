@@ -1,60 +1,59 @@
 /* ==========================================================================
-   L'albero della storia (js/albero.js). Il foglio dietro perde colore ma resta.
+   L'albero della storia (js/albero.js).
    ========================================================================== */
 .nell-albero .albero{opacity:1;pointer-events:auto;visibility:visible}
 #albero-mondo{position:relative;min-height:100%}
 #albero-fili{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.filo path{fill:none;stroke-linecap:round}
 /* tutto il movimento sta qui: i nodi si spostano con transform e opacity, i rami si allungano */
-.filo{transition:opacity .4s ease var(--dopo,0s)}
-.filo path{transition:d .7s cubic-bezier(.25,.75,.25,1),stroke-dashoffset 1s cubic-bezier(.35,.1,.25,1) var(--dopo,0s),stroke .5s ease}
-.filo:not(.legame) .spento,.filo .pieno{stroke-dasharray:1 1.1;stroke-dashoffset:0}
+.filo{transition:opacity .5s ease var(--dopo,0s)}
+.filo path{fill:none;stroke:color-mix(in srgb,var(--testo) 16%,var(--t1));stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1.1;transition:d var(--dura,.7s) cubic-bezier(.25,.75,.25,1) var(--dopo,0s),stroke-dashoffset var(--dura,.7s) cubic-bezier(.25,.75,.25,1) var(--dopo,0s)}
+.filo.tronco,.filo.germoglio{transition-duration:.15s}.filo.tronco path{transition-timing-function:linear}
 .filo.germoglio{opacity:0}
-.filo.germoglio path,.filo:not(.vivo) .pieno{stroke-dashoffset:1.05!important}
-.filo .spento{stroke:color-mix(in srgb,var(--testo) 24%,var(--fondo))}
-.filo .pieno{stroke:var(--pulsante)}
-.filo .foglia{fill:var(--acqua);opacity:0;transition:opacity .5s ease calc(var(--dopo,0s) + .6s),transform .7s cubic-bezier(.25,.75,.25,1)}.con-foglia .foglia{opacity:1}
-.filo:is(.tronco,.legame) .foglia,.filo.legame .pieno{display:none}
-.filo.legame .spento{stroke:var(--acqua);stroke-width:2.500;stroke-dasharray:1 9}
+.filo.germoglio path{stroke-dashoffset:1.05}
+/* qui il foglio sparisce del tutto: la sua sagoma faceva macchia dietro ai rami */
+.nell-albero main{opacity:0}
 .nodo{position:absolute;left:0;top:0;width:0;height:0;cursor:pointer;transition:transform .7s cubic-bezier(.25,.75,.25,1),opacity .4s ease}
-.nodo button{position:absolute;left:-32px;top:-32px;width:64px;height:64px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--fondo);color:inherit;cursor:pointer;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--testo) 30%,var(--fondo));transition:background-color .7s ease,box-shadow .7s ease,color .5s ease}
-.nodo button:focus-visible{outline:3px solid var(--acqua);outline-offset:4px;border-radius:50%}
-.nodo svg{width:28px;height:28px}
-.nodo.ramo button{left:-36px;top:-36px;width:72px;height:72px}.nodo.ramo svg{width:32px;height:32px}
-.nodo.acceso button{background:var(--pulsante);color:var(--pulsante-testo);box-shadow:none}
-.nodo.pronto button{box-shadow:inset 0 0 0 3px var(--pulsante)}
-.nodo.attivo button{background:var(--t1);color:inherit;box-shadow:inset 0 0 0 3px var(--pulsante),0 0 0 9px color-mix(in srgb,var(--pulsante) 18%,transparent)}
-.nodo.gemma button{box-shadow:none;border:3px dashed color-mix(in srgb,var(--testo) 55%,var(--fondo))}
-.nodo>span:not(.plop){position:absolute;top:38px;left:0;transform:translateX(-50%);width:max-content;max-width:min(118px,var(--largo,118px));padding:2px 5px;border-radius:9px;background:var(--fondo);text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
-.nodo.ramo>span:not(.plop){top:42px;max-width:min(150px,38vw)}
+.nodo button{position:absolute;left:-30px;top:-30px;width:60px;height:60px;padding:0;display:grid;place-items:center;border:0;border-radius:22px;background:var(--tinta);color:inherit;cursor:pointer;transition:background-color .6s ease,color .5s ease}
+.nodo button:focus-visible{outline:2px solid var(--acqua);outline-offset:4px;border-radius:22px}
+.nodo svg{width:24px;height:24px;stroke-width:1.75}
+.nodo>span:not(.plop){position:absolute;top:36px;left:0;transform:translateX(-50%);width:max-content;max-width:min(118px,var(--largo,118px));text-align:center;font-size:14px;line-height:1.3;transition:opacity .5s ease}
+.nodo.ramo>span:not(.plop){max-width:min(150px,38vw)}
 .nodo b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word;font-weight:600}
 .nodo:is(.ramo,.gemma) b{font-size:16px}
-.nodo.pronto b{color:var(--tenue)}
-.nodo small{display:block;font-size:13px;color:var(--tenue)}
+.nodo:is(.pronto,.gemma) b{color:var(--tenue)}
+.nodo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--tenue)}
 .nodo:is(.attivo,.muto)>span:not(.plop){opacity:0}
-.nodo.radice button{left:0;top:-26px;transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);height:52px;padding:4px 18px;border-radius:26px;box-shadow:none;font:600 25px/1.15 var(--titoli);letter-spacing:-.01em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* le tinte: una per i personaggi, una per i luoghi */
+.nodo{--tinta:var(--t1)}.nodo.di-luogo{--tinta:var(--t2)}
+.nodo:is(.pronto,.gemma) button{background:color-mix(in srgb,var(--tinta) 32%,var(--fondo))}
+.nodo.attivo button{background:var(--pulsante);color:var(--pulsante-testo)}
+.nodo.radice button{left:0;top:-26px;transform:translateX(-50%);width:max-content;max-width:min(86vw,560px);height:52px;padding:4px 18px;border-radius:26px;background:none;font:600 27px/1.15 var(--titoli);letter-spacing:-.01em;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nodo.fuori.muto{pointer-events:none}
-.nodo.azione button{left:0;top:-23px;transform:translateX(-50%);width:max-content;height:46px;padding:4px 20px;border-radius:23px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--testo) 40%,var(--fondo));font:600 15px/1.2 var(--testi)}
+.nodo.azione button{left:0;top:-23px;transform:translateX(-50%);width:max-content;height:46px;padding:4px 20px;border-radius:23px;background:none;color:var(--tenue);font:600 15px/1.2 var(--testi)}
 :is(.nodo.radice,.nodo.azione) button:focus-visible{border-radius:26px}
-#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 76px));border-radius:26px;background:var(--fondo);box-shadow:0 0 14px 10px var(--fondo);transition:transform .7s cubic-bezier(.25,.75,.25,1)}
+#albero-domanda{position:absolute;left:0;top:0;width:min(360px,calc(100vw - 76px));border-radius:26px;transition:transform .7s cubic-bezier(.25,.75,.25,1)}
 #albero-chiede{display:block;text-align:center;font:600 25px/1.2 var(--titoli);text-wrap:balance}
 #albero-campo{display:block;box-sizing:border-box;width:100%;min-height:0;margin:8px 0 0;padding:6px 4px;border:0;border-radius:0;outline:0;background:none;color:inherit;text-align:center;resize:none;overflow:hidden;font:400 20px/1.45 var(--testi);caret-color:var(--pulsante)}
 #albero-campo::placeholder{color:var(--tenue);opacity:1}
 #albero-domanda i{display:block;height:3px;width:46px;margin:0 auto;border-radius:3px;background:var(--pulsante);transition:width .7s cubic-bezier(.25,.75,.25,1)}
 #albero-domanda:focus-within i{width:100%}
+#albero-letto{margin:8px 0 0;padding:6px 4px;text-align:center;white-space:pre-wrap;overflow-wrap:break-word;font:400 20px/1.45 var(--testi)}
 #albero-gocce{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}#albero-gocce:empty{display:none}
-#albero-gocce button{min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--t2);color:inherit;font:600 16px/1.2 var(--testi);cursor:pointer;transition:background-color .4s ease,color .4s ease}
+#albero-modifica{display:block;margin:12px auto 0}
+:is(#albero-gocce button,#albero-modifica){min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--t2);color:inherit;font:600 16px/1.2 var(--testi);cursor:pointer;transition:background-color .4s ease,color .4s ease}
 #albero-gocce [aria-pressed="true"]{background:var(--pulsante);color:var(--pulsante-testo)}
-#albero-gocce button:focus-visible{border-radius:999px}
+:is(#albero-gocce button,#albero-modifica):focus-visible{border-radius:999px}
+#albero-domanda [hidden]{display:none}
 #albero-avanti{display:grid;place-items:center;width:52px;height:52px;margin:14px auto 0;padding:0;border:0;border-radius:50%;background:var(--pulsante);color:var(--pulsante-testo);cursor:pointer}
 #albero-avanti:focus-visible{border-radius:50%}
 #albero-avanti svg{width:24px;height:24px}
 /* plop: un cerchio concentrico, leggero */
-.plop{position:absolute;left:-36px;top:-36px;width:72px;height:72px;box-sizing:border-box;border:2px solid var(--pulsante);border-radius:50%;pointer-events:none;animation:a-anello .6s ease-out both}
+.plop{position:absolute;left:-32px;top:-32px;width:64px;height:64px;box-sizing:border-box;border:2px solid var(--pulsante);border-radius:24px;pointer-events:none;animation:a-anello .6s ease-out both}
 @keyframes a-anello{from{transform:scale(.9);opacity:.6}to{transform:scale(1.5);opacity:0}}
 /* il racconto del livello in luce */
-.racconto{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 84px));padding:2px 8px;border-radius:14px;background:var(--fondo);box-shadow:0 0 10px 6px var(--fondo);text-align:center;font-size:16px;line-height:1.35;text-wrap:balance;pointer-events:none;transition:opacity .4s ease}
+.racconto{position:absolute;left:0;top:0;margin:0;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 84px));padding:2px 8px;text-align:center;font-size:16px;line-height:1.35;text-wrap:balance;pointer-events:none;transition:opacity .4s ease}
 .racconto :is(b,span){display:block}.racconto b{font:600 21px/1.25 var(--titoli)}
+.racconto.in-cima{position:fixed;z-index:1;width:auto;max-width:none;right:54px;padding:calc(40px + env(safe-area-inset-top,0px)) 16px 22px;background:linear-gradient(var(--fondo) 82%,transparent)}
 .racconto.via{opacity:0}
 :root:not([data-animazioni="no"]) .racconto:not(.via)>*{animation:a-dice .8s cubic-bezier(.25,.75,.25,1) .15s backwards}
 :root:not([data-animazioni="no"]) .racconto:not(.via) b+span{animation-delay:.32s}
@@ -62,14 +61,14 @@
 /* il percorso in miniatura */
 .tappe{position:fixed;right:max(0px,calc(50% - 370px));top:0;z-index:2;width:54px;height:100%;pointer-events:none}
 .tappe[hidden]{display:none}
-.tappe>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round;stroke:color-mix(in srgb,var(--testo) 22%,var(--fondo))}
+.tappe>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2;stroke-linecap:round;stroke:color-mix(in srgb,var(--testo) 18%,var(--fondo))}
 .tappe .fatto{stroke:var(--pulsante);stroke-dasharray:1 1;transition:stroke-dashoffset 1s cubic-bezier(.25,.75,.25,1)}
 .tappe button{position:absolute;left:0;top:0;width:54px;padding:0;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.tappe i{display:grid;place-items:center;width:12px;height:12px;border-radius:50%;background:var(--fondo);box-shadow:inset 0 0 0 2.5px color-mix(in srgb,var(--testo) 50%,var(--fondo));transition:width .6s cubic-bezier(.3,1.5,.5,1),height .6s cubic-bezier(.3,1.5,.5,1),background-color .6s ease,box-shadow .6s ease}
-.tappe .vicina i{width:15px;height:15px;box-shadow:inset 0 0 0 3px var(--pulsante)}
+.tappe i{display:grid;place-items:center;width:10px;height:10px;border-radius:50%;background:var(--fondo);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--testo) 50%,var(--fondo));transition:width .6s cubic-bezier(.3,1.5,.5,1),height .6s cubic-bezier(.3,1.5,.5,1),background-color .6s ease,box-shadow .6s ease}
+.tappe .vicina i{width:12px;height:12px;box-shadow:inset 0 0 0 2px var(--pulsante)}
 .tappe .fatta i{background:var(--pulsante);box-shadow:none}
 .tappe .qui{z-index:1}
-.tappe .qui i{width:36px;height:36px;background:var(--pulsante);color:var(--pulsante-testo);box-shadow:none}
+.tappe .qui i{width:32px;height:32px;background:var(--pulsante);color:var(--pulsante-testo);box-shadow:none}
 .tappe i svg{width:20px;height:20px}
 .tappe button:not(.qui) i svg{display:none}
 .tappe .qui i{position:relative}
