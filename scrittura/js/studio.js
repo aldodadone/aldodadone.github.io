@@ -349,7 +349,20 @@
     });
     anteprima();
   }
+  /* una fonte nuova lasciata a metà si ritrova alla prossima apertura */
+  var BOZZA = 'aldodadone.scrittura.fonte', daTenere = false;
+  function iniziata(b) {
+    return !!b && Object.keys(b).some(function (k) {
+      return k !== 'id' && k !== 'tipo' && (Array.isArray(b[k]) ? b[k].some(function (p) { return p.cognome || p.nome; }) : typeof b[k] === 'string' && b[k].trim() && !(F.TIPI[b.tipo].campi.some(function (c) { return c.nome === k && c.scelte; })));
+    });
+  }
+  function leggiBozza() { try { var b = JSON.parse(localStorage.getItem(BOZZA)); return b && F.TIPI[b.tipo] && iniziata(b) ? b : null; } catch (e) { return null; } }
+  function tieni() {
+    if (!daTenere) return;
+    try { if (iniziata(bozza)) localStorage.setItem(BOZZA, JSON.stringify(bozza)); else localStorage.removeItem(BOZZA); } catch (e) { /* vale finché la finestra è aperta */ }
+  }
   function anteprima() {
+    tieni();
     $('fonte-errore').textContent = '';
     vesti($('fonte-anteprima'), F.voce(bozza));
   }
@@ -359,7 +372,10 @@
   }
   function preparaModulo(f, trovata) {
     inModifica = !!f;
-    bozza = f ? JSON.parse(JSON.stringify(f)) : Object.assign({ tipo: 'libro' }, trovata && JSON.parse(JSON.stringify(trovata)), { id: A.nuovoId() });
+    daTenere = !f && !trovata;
+    var ripresa = daTenere && leggiBozza();
+    $('fonte-svuota').hidden = !ripresa;
+    bozza = ripresa || (f ? JSON.parse(JSON.stringify(f)) : Object.assign({ tipo: 'libro' }, trovata && JSON.parse(JSON.stringify(trovata)), { id: A.nuovoId() }));
     $('t-fonte').textContent = f ? 'Modifica la fonte' : trovata ? 'Controlla e salva' : 'Nuova fonte';
     $('fonte-trovata').hidden = !trovata;
     tipo.value = bozza.tipo;
@@ -441,6 +457,7 @@
       if (inCorso === mia) dici('Gli archivi non rispondono. Riprova tra poco, o scrivi tu i dati.', {});
     });
   });
+  $('fonte-svuota').addEventListener('click', function () { try { localStorage.removeItem(BOZZA); } catch (e) { /* non c'era */ } preparaModulo(null, null); $('fonte-anno').focus(); });
   $('chiudi-fonte').addEventListener('click', function () { T.chiudi(finestra); });
 
   $('modulo-fonte').addEventListener('submit', function (e) {
@@ -459,6 +476,7 @@
       if (v) pulita[c.nome] = v;
     });
     finestra.close();
+    if (daTenere) { daTenere = false; try { localStorage.removeItem(BOZZA); } catch (x) { /* non c'era */ } }
     fonteAperta = pulita.id;
     var n = cambiaFonti(function (l) {
       return l.filter(function (x) { return x.id !== pulita.id; }).concat(pulita);

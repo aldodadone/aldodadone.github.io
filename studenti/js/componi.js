@@ -1,8 +1,8 @@
 // Scelta rapida: che cosa fare, di quale materia, su quale argomento e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612260930';
-import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612260930';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612260930';
+import { esc } from './comune.js?v=202612270130';
+import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612270130';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612270130';
 
 const CHIAVE = 'aldodadone.scelta.v2';
 const COSA = [
@@ -91,7 +91,7 @@ export function componi(form, materie) {
   cosa.addEventListener('change', () => riordina(() => {
     aggiornaMaterie(cosa.value === 'ripasso' ? 'tutte' : materia.value);
     quante.value = proponi();
-    aggiornaArgomenti(argomento.value);
+    aggiornaArgomenti(argomento.value || ricordo.argomento);
   }));
   // le voci che valgono per ogni materia restano scelte
   materia.addEventListener('change', () => riordina(() => {
@@ -105,6 +105,17 @@ export function componi(form, materie) {
     scriviNota();
   });
 
+  const ricorda = () => {
+    try {
+      localStorage.setItem(CHIAVE, JSON.stringify({ cosa: cosa.value, materia: materia.value, argomento: argomento.value || ricordo.argomento, numeri }));
+    } catch (e) {
+      /* navigazione privata: la scelta vale solo adesso */
+    }
+  };
+  // la scelta resta anche se si va altrove prima di cominciare
+  window.addEventListener('pagehide', ricorda);
+  document.addEventListener('visibilitychange', () => document.hidden && ricorda());
+
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const n = leggiQuante(quante.value, massimo());
@@ -115,11 +126,7 @@ export function componi(form, materie) {
       quante.focus();
       return;
     }
-    try {
-      localStorage.setItem(CHIAVE, JSON.stringify({ cosa: cosa.value, materia: materia.value, argomento: argomento.value, numeri }));
-    } catch (e) {
-      /* navigazione privata: la scelta vale solo adesso */
-    }
+    ricorda();
     // le parole scelte diventano i chip in alto della pagina che si apre
     window.passaggio.porta(cosa.value !== 'allenamento' ? { 3: materia } : { 2: materia, 3: argomento });
     if (cosa.value === 'ripasso') {

@@ -92,6 +92,12 @@
     if (++giri > 120) window.clearInterval(orologio);
   }, 1000);
 
+  /* se il tema è cambiato in un'altra pagina, tornando indietro ci si adegua:
+     lezioni ed esercizi a metà si riaprono da soli */
+  function tema() { try { return localStorage.getItem('aldodadone.tema'); } catch (e) { return null; } }
+  var era = tema();
+  window.addEventListener('pageshow', function (e) { if (e.persisted && tema() !== era) location.reload(); });
+
   if (document.body) avvia();
   else document.addEventListener('DOMContentLoaded', avvia);
 })();

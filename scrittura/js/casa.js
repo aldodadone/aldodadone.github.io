@@ -59,7 +59,9 @@
     a.href = 'foglio.html?spazio=' + t.spazio + '&testo=' + encodeURIComponent(t.id);
     a.append(disegno(t.id, t.spazio, t.aspetto && t.aspetto.disegno), crea('span', 'genere', SPAZI[t.spazio].progetto), crea('b', '', titolo(t)));
     var p = crea('p');
-    p.append(K.giorno(t.modificato || Date.now(), true), crea('br'), plurale(t.parole || 0, 'parola', 'parole'));
+    /* una storia cominciata dall'albero non è vuota: si vede chi c'è */
+    var nomi = t.parole ? [] : A.schede(t.id).map(function (s) { return s.nome; }).filter(Boolean);
+    p.append(K.giorno(t.modificato || Date.now(), true), crea('br'), nomi.length ? 'Nell’albero: ' + nomi.slice(0, 2).join(', ') + (nomi.length > 2 ? ' +' + (nomi.length - 2) : '') : plurale(t.parole || 0, 'parola', 'parole'));
     var altre = crea('button', 'altro');
     altre.type = 'button';
     altre.setAttribute('aria-label', 'Altre azioni per ' + titolo(t));

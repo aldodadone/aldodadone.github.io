@@ -1,7 +1,7 @@
 // Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
 // sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
-import { esc } from '../../js/comune.js?v=202612260930';
-import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612260930';
+import { esc } from '../../js/comune.js?v=202612270130';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612270130';
 
 const CHIAVE = 'aldodadone.privata.scelta.v1';
 const form = document.getElementById('scegli-privata');
@@ -67,13 +67,19 @@ const riordina = (cambia) =>
   window.passaggio('riordina', cambia, [...form.querySelectorAll('.campo,.btn'), scheda].filter((el) => el.getClientRects().length));
 ateneo.addEventListener('change', () => riordina(() => cambiaAteneo()));
 corso.addEventListener('change', () => riordina(disegna));
-form.addEventListener('submit', (ev) => {
-  ev.preventDefault();
+// la scelta resta anche se si va altrove prima di cominciare
+const ricorda = () => {
   try {
     localStorage.setItem(CHIAVE, corso.value);
   } catch (e) {
     /* navigazione privata: la scelta vale solo adesso */
   }
+};
+window.addEventListener('pagehide', ricorda);
+document.addEventListener('visibilitychange', () => document.hidden && ricorda());
+form.addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  ricorda();
   // l'ateneo scelto diventa il chip in alto della pagina che si apre
   window.passaggio.porta({ 3: ateneo });
   window.location.href = `privata.html?t=${corso.value}`;

@@ -46,10 +46,16 @@ Lo sfondo della pagina Muskoka è una rielaborazione grafica dei dati [Natural E
 La stampa di esempio di Lake Muskoka nella pagina `muskoka/cottages/` usa la sagoma del lago e delle isole da OpenStreetMap: © OpenStreetMap contributors, licenza [ODbL](https://opendatacommons.org/licenses/odbl/).
 Caratteri della stampa di esempio: Great Vibes e DM Mono, entrambi con licenza SIL Open Font License 1.1.
 
+## La memoria delle pagine
+
+Chi esce da una pagina e ci torna, da un link, con Indietro o ricaricando, la ritrova com'era. Se ne occupa `js/memoria.js`, uguale per tutto il sito: le istruzioni sono in cima al file. Resta nella scheda del browser finché non la si chiude.
+Semargine, l'Esercitatore, le Officine e i due corsi tengono in più il lavoro vero e proprio, che resta anche dopo aver chiuso il browser. Il tema chiaro o scuro è uno solo per tutti (`aldodadone.tema`).
+
 ## Ritocchi da ripetere quando si aggiornano i corsi
 
 `asvanorsk/` e `italiano/` sono versioni già pronte: se si sostituiscono con una nuova `dist/`, vanno riportati a mano questi punti.
 - `italiano/sw.js`: le unità non stanno più nell'elenco iniziale. Si salvano quando si aprono o quando si scarica il loro audio (regola `pianopiano-unita` e righe in fondo al file).
+- `assets/index-ripresa-1.js`, in tutte e due le cartelle: è il file principale del corso con i ritocchi che tengono lezioni ed esercizi lasciati a metà, fanno salire il tasto indietro di un gradino e seguono il tema del sito. Le funzioni aggiunte cominciano per `sito` e stanno in fondo al file; le chiamate si trovano cercando `sito`. Se il file cambia, cambia anche il nome, in `index.html` e in `sw.js`.
 - `sito.css`, il collegamento `canonical` e l'anteprima del link (`og:image` con le sue misure e `twitter:card`) in `index.html`, in tutte e due le cartelle.
 
 ## Anteprime dei link

@@ -916,3 +916,9 @@ button.btn{font:inherit;font-size:16px;font-weight:700;line-height:1.25;cursor:p
 
 /* zone che scorrono di lato: raggiungibili anche con la tastiera */
 .storie:focus-visible,.per-chi .temi:focus-visible{outline:3px solid var(--acqua);outline-offset:-3px;border-radius:18px}
+
+/* da una pagina all'altra si sfuma, invece di ricominciare di colpo */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}

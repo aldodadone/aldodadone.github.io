@@ -27,6 +27,14 @@
     segna();
   }
 
+  function riprendi() {
+    var t = null;
+    try { t = localStorage.getItem(CHIAVE); } catch (e) { return; }
+    if (t) document.documentElement.dataset.theme = t === 'scuro' ? 'dark' : 'light';
+    else delete document.documentElement.dataset.theme;
+    segna();
+  }
+
   function avvia() {
     segna();
     var pulsanti = document.querySelectorAll('.tema');
@@ -41,6 +49,10 @@
     };
     if (mq.addEventListener) mq.addEventListener('change', cambia);
     else if (mq.addListener) mq.addListener(cambia);
+    /* il tema può cambiare altrove: in un'altra scheda, o in una pagina aperta
+       dopo questa, che tornando indietro ricompare com'era */
+    window.addEventListener('storage', function (e) { if (e.key === CHIAVE) riprendi(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) riprendi(); });
   }
 
   if (document.readyState === 'loading') {

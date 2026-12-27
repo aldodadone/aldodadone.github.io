@@ -199,6 +199,13 @@
   }
 
   // --- pannello ---
+  function salvati() {
+    try {
+      return Object.keys(localStorage).filter(function (k) {
+        return /^aldodadone\./.test(k) && !/^aldodadone\.(tema|scrittura)/.test(k);
+      }).sort().map(function (k) { return k + localStorage.getItem(k); }).join();
+    } catch (e) { return ''; }
+  }
   function costruisci() {
     var testata = document.querySelector('.testata');
     var tema = testata && testata.querySelector('.tema');
@@ -206,7 +213,7 @@
     var d = document.createElement('details');
     d.className = 'lettura';
     d.innerHTML = '<summary title="Aiuti alla lettura"><span aria-hidden="true">Aa</span><span class="solo-lettori">Aiuti alla lettura</span></summary>' +
-      '<form class="lettura-pannello">' + GRUPPI.map(function (g) {
+      '<form class="lettura-pannello" data-memoria="no">' + GRUPPI.map(function (g) {
         var etichetta = '<span class="etichetta"' + (g[0] === 'ascolta' && !voce ? '' : ' aria-hidden="true"') + '>' + g[1] + '</span>';
         if (g[0] === 'ascolta' && !voce) {
           return '<fieldset>' + etichetta + '<p>Qui la voce non è disponibile. Apri questa pagina in un browser, per esempio Chrome o Safari.</p></fieldset>';
@@ -245,6 +252,11 @@
       aggiorna();
     }
     window.addEventListener('pagehide', ferma);
+    // tornando indietro il browser può rimettere la pagina com'era: se intanto
+    // progressi o scelte sono cambiati, si rilegge tutto
+    var firma = '';
+    window.addEventListener('pagehide', function () { firma = salvati(); });
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted && firma !== salvati()) location.reload(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', costruisci);
   else costruisci();

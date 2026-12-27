@@ -739,6 +739,22 @@
     controlla();
   });
 
+  /* la radio e i suoni si fermano cambiando pagina: al ritorno si riaccendono con un tocco */
+  var SUONAVA = 'aldodadone.scrittura.suonava';
+  window.addEventListener('pagehide', function () {
+    if (!suonava) return;
+    try { sessionStorage.setItem(SUONAVA, JSON.stringify({ radio: radioScelta, suoni: bottoniSuono.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.suono; }) })); } catch (e) { /* si riaccende a mano */ }
+  });
+  window.addEventListener('pageshow', function (e) {
+    var era = null;
+    try { era = JSON.parse(sessionStorage.getItem(SUONAVA)); sessionStorage.removeItem(SUONAVA); } catch (x) { /* niente da riaccendere */ }
+    if (!era || e.persisted && suonava) return;
+    avvisa('L’audio si è fermato cambiando pagina.', 'Riaccendi', function () {
+      if (era.radio) ascolta(era.radio);
+      bottoniSuono.forEach(function (b) { if (era.suoni.indexOf(b.dataset.suono) >= 0) suono(b, true); });
+    });
+  });
+
   window.addEventListener('pagehide', salva);
   document.addEventListener('visibilitychange', function () { if (document.hidden) salva(); });
   window.addEventListener('beforeunload', function (e) { if (!salva()) e.preventDefault(); });
@@ -804,9 +820,52 @@
     var chiesto = new URLSearchParams(location.search), v = A.voce(chiesto.get('testo'));
     if (v && v.spazio === A.spazio) A.apri(v.id);
     entra(A.spazio);
+    aPunto();
     if (chiesto.get('nuovo')) { apri(null); if (!stretto.matches) titolo.focus(); }
     avviato = true;
   };
+
+  /* ---------- il punto del foglio in cui si era, testo per testo ----------
+     { testo: [paragrafo in cima allo schermo, pixel già passati] }, gli ultimi venti */
+  var PUNTI = 'aldodadone.scrittura.punti', punto = null, attesaPunto;
+  function leggiPunti() { try { return JSON.parse(localStorage.getItem(PUNTI)) || {}; } catch (e) { return {}; } }
+  function segnaPunto() {
+    if (radice.classList.contains('in-scena') || carta.style.position === 'fixed') return;
+    var i = [].findIndex.call(foglio.children, function (e) { return e.getBoundingClientRect().bottom > 0; });
+    punto = window.scrollY > 40 && i >= 0 ? [testo.id, i, Math.round(-foglio.children[i].getBoundingClientRect().top)] : [testo.id];
+  }
+  function salvaPunto() {
+    if (!punto) return;
+    var p = leggiPunti(), id = punto[0];
+    delete p[id]; /* così l'ultimo finisce in fondo */
+    if (punto.length > 1) p[id] = punto.slice(1);
+    Object.keys(p).slice(0, -20).forEach(function (k) { delete p[k]; });
+    try { localStorage.setItem(PUNTI, JSON.stringify(p)); } catch (e) { /* si riapre dall'inizio */ }
+  }
+  /* arrivando dalla copertina il foglio è tagliato all'altezza dello schermo:
+     ci si sposta appena il passaggio finisce */
+  function aPunto() {
+    var p = leggiPunti()[testo.id];
+    if (!p || !foglio.children[p[0]]) return;
+    var id = testo.id;
+    window.addEventListener('pageshow', function () {
+      function vai() {
+        var e = foglio.children[p[0]];
+        if (testo.id !== id || !e || radice.classList.contains('in-scena')) return;
+        window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY + p[1], behavior: 'instant' });
+        if (movimento()) carta.animate([{ opacity: 0 }, { opacity: 1 }], 240);
+      }
+      /* al primo disegno si sa se c'è un passaggio in corso */
+      requestAnimationFrame(function () {
+        if (radice.dataset.passaggio !== 'pagina') return vai();
+        new MutationObserver(function (m, o) { if (radice.dataset.passaggio !== 'pagina') { o.disconnect(); if (window.scrollY < 40) vai(); } })
+          .observe(radice, { attributes: true, attributeFilter: ['data-passaggio'] });
+      });
+    }, { once: true });
+  }
+  window.addEventListener('scroll', function () { clearTimeout(attesaPunto); attesaPunto = setTimeout(segnaPunto, 150); }, { passive: true });
+  window.addEventListener('pagehide', salvaPunto);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) salvaPunto(); });
 
   /* ---------- dal foglio allo scaffale e ritorno ---------- */
   var carta = document.querySelector('.carta');

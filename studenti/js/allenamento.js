@@ -8,8 +8,8 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612260930';
-import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612260930';
+} from './comune.js?v=202612270130';
+import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612270130';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -59,7 +59,13 @@ function plurale(n, uno, molti) {
 // ---------------------------------------------------------- sessione in corso
 // Resta sul dispositivo: se la pagina si chiude, si riprende da dove si era.
 
+let bozza = null; // la risposta scritta e non ancora verificata: [id, testo]
+
+// il ripasso si ricorda in questa scheda: domani le domande saranno altre
+const memoria = () => (RIPASSO ? sessionStorage : localStorage);
+
 function chiaveSessione() {
+  if (RIPASSO) return `${CHIAVE_SESSIONE}.ripasso.${materiaRipasso}.${unitaRipasso}`;
   return `${CHIAVE_SESSIONE}.${MATERIA}.${tutto ? 'tutti' : banca[0]._arg}`;
 }
 
@@ -68,9 +74,8 @@ function tempo() {
 }
 
 function salvaSessione() {
-  if (RIPASSO) return; // l'elenco degli errori si ricorda già da sé
   try {
-    localStorage.setItem(
+    memoria().setItem(
       chiaveSessione(),
       JSON.stringify({
         ids: coda.map((e) => e.id),
@@ -78,7 +83,8 @@ function salvaSessione() {
         esiti: [...esiti],
         scelte: [...scelte],
         saltate: [...saltate],
-        trascorso: tempo()
+        trascorso: tempo(),
+        bozza
       })
     );
   } catch (e) {
@@ -87,9 +93,8 @@ function salvaSessione() {
 }
 
 function dimenticaSessione() {
-  if (RIPASSO) return;
   try {
-    localStorage.removeItem(chiaveSessione());
+    memoria().removeItem(chiaveSessione());
   } catch (e) {
     /* niente da togliere */
   }
@@ -97,7 +102,7 @@ function dimenticaSessione() {
 
 function sessioneInterrotta() {
   try {
-    const s = JSON.parse(localStorage.getItem(chiaveSessione()) || 'null');
+    const s = JSON.parse(memoria().getItem(chiaveSessione()) || 'null');
     if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
     const perId = new Map(banca.map((e) => [e.id, e]));
     if (!s.ids.every((id) => perId.has(id))) return null;
@@ -108,11 +113,12 @@ function sessioneInterrotta() {
       esiti: validi(s.esiti),
       scelte: validi(s.scelte),
       saltate: s.saltate.filter((id) => dentro.has(id)),
-      trascorso: Number(s.trascorso) || 0
+      trascorso: Number(s.trascorso) || 0,
+      bozza: Array.isArray(s.bozza) && dentro.has(s.bozza[0]) ? s.bozza : null
     };
     const libera = (e) => !ripresa.esiti.has(e.id) && !ripresa.saltate.includes(e.id);
     ripresa.indice = ripresa.coda.findIndex(libera);
-    return ripresa.esiti.size || ripresa.saltate.length ? ripresa : null;
+    return ripresa.esiti.size || ripresa.saltate.length || ripresa.bozza ? ripresa : null;
   } catch (e) {
     return null;
   }
@@ -125,6 +131,7 @@ function avvia(domande) {
   scelte.clear();
   saltate.clear();
   trascorso = 0;
+  bozza = null;
   ripartita = Date.now();
   passaggio('dentro', () => {
     mostra();
@@ -141,6 +148,7 @@ function riprendi(s) {
   s.scelte.forEach((v, id) => scelte.set(id, v));
   s.saltate.forEach((id) => saltate.add(id));
   trascorso = s.trascorso;
+  bozza = s.bozza;
   ripartita = Date.now();
   if (s.indice === -1) {
     resoconto();
@@ -411,6 +419,9 @@ function mostra() {
     } else {
       primario.disabled = form.querySelector('input[name="risposta"]').value.trim() === '';
     }
+    const campo = form.querySelector('input[name="risposta"]' + (esercizio.tipo === 'scelta' ? ':checked' : ''));
+    bozza = campo && campo.value.trim() ? [esercizio.id, campo.value] : null;
+    salvaSessione();
   });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -419,9 +430,20 @@ function mostra() {
   });
   form.querySelector('#salta').addEventListener('click', () => {
     if (fase !== 'rispondi') return;
+    bozza = null;
     saltate.add(esercizio.id);
     avanti();
   });
+
+  if (bozza && bozza[0] === esercizio.id) {
+    const campi = [...form.querySelectorAll('input[name="risposta"]')];
+    const suo = esercizio.tipo === 'scelta' ? campi.find((c) => c.value === bozza[1]) : campi[0];
+    if (suo) {
+      if (esercizio.tipo === 'scelta') suo.checked = true;
+      else suo.value = bozza[1];
+      form.querySelector('#primario').disabled = false;
+    }
+  } else bozza = null;
 
   salvaSessione();
   disegnaBarra();
@@ -463,6 +485,7 @@ function verifica() {
     input.disabled = true;
   }
 
+  bozza = null;
   esiti.set(esercizio.id, corretto);
   scelte.set(esercizio.id, dato);
   if (RIPASSO) registraRipasso(esercizio, corretto);
@@ -733,6 +756,24 @@ const unitaRipasso = Number(chiesto.get('u')) || 0;
 const quanteRipasso = Math.min(Math.max(Number(chiesto.get('n')) || 10, 1), 500);
 let titoloRipasso = 'Ripasso degli errori';
 
+// Chi ricarica o torna indietro ritrova il ripasso a metà, o il suo resoconto.
+async function ripassoInterrotto() {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return null;
+  try {
+    const { ids } = JSON.parse(sessionStorage.getItem(chiaveSessione()));
+    banca = unitaRipasso ? await domandeDiUnita(materiaRipasso, unitaRipasso) : await domandeDa(ids);
+    if (unitaRipasso) titoloRipasso = banca[0]?._argNome ?? titoloRipasso;
+    return sessioneInterrotta();
+  } catch (e) {
+    return null;
+  }
+}
+
+function scriviBriciola() {
+  const qui = document.getElementById('briciola-ripasso');
+  if (qui) qui.textContent = unitaRipasso ? titoloRipasso : NOMI[materiaRipasso] ?? 'Tutte le materie';
+}
+
 async function avviaRipasso() {
   let domande = [];
   try {
@@ -754,8 +795,7 @@ async function avviaRipasso() {
     avviso('Le domande non si caricano. Controlla la connessione e riprova.');
     return;
   }
-  const qui = document.getElementById('briciola-ripasso');
-  if (qui) qui.textContent = unitaRipasso ? titoloRipasso : NOMI[materiaRipasso] ?? 'Tutte le materie';
+  scriviBriciola();
   if (domande.length) avvia(domande);
   else avviso('Qui non c’è niente da ripassare. Gli errori che farai negli allenamenti e nelle prove arriveranno da soli.');
 }
@@ -795,7 +835,11 @@ function finisci() {
 (async () => {
   if (RIPASSO) {
     document.getElementById('finisci').addEventListener('click', finisci);
-    avviaRipasso();
+    const interrotto = await ripassoInterrotto();
+    if (interrotto) {
+      scriviBriciola();
+      riprendi(interrotto);
+    } else avviaRipasso();
     return;
   }
   try {

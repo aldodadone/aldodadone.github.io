@@ -1,6 +1,6 @@
 // Pagina della materia: riempie progresso e stati, filtra per livello.
 // Legge solo l'indice: i dati completi si caricano nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612260930';
+import { leggiProgresso, statoIndice } from './comune.js?v=202612270130';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 
@@ -47,9 +47,11 @@ const MATERIA = document.body.dataset.materia || 'matematica';
 
   // filtri per livello
   const filtri = Array.from(document.querySelectorAll('.filtro'));
+  const { Memoria } = window;
   filtri.forEach((filtro) => {
     filtro.addEventListener('click', () => {
       const valore = filtro.dataset.filtro;
+      Memoria.ricorda('livello', valore);
       filtri.forEach((f) => f.setAttribute('aria-pressed', String(f === filtro)));
       const righe = Array.from(document.querySelectorAll('#argomenti li'));
       window.passaggio('riordina', () => {
@@ -63,4 +65,6 @@ const MATERIA = document.body.dataset.materia || 'matematica';
       }, righe);
     });
   });
+  const era = Memoria.leggi('livello');
+  if (era && era !== 'tutti') filtri.find((f) => f.dataset.filtro === era)?.click();
 })();
