@@ -166,3 +166,4 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 /* capitoli lunghi, scrittura guidata, prova di livello */
 .let.lu p{font-size:19px;line-height:1.7;font-weight:500;margin-bottom:10px}.fo{font-size:14px;color:var(--ten);margin-top:16px}.th{font-size:19px;margin:26px 0 4px}.bre .no0 svg.i{color:var(--ten)}.ckl{display:flex;gap:14px;align-items:flex-start;min-height:44px;padding:12px 0;border-bottom:1.5px solid var(--riga);font-size:18px;line-height:1.45;cursor:pointer}.ckl input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--fj)}.tes{font-size:18px;line-height:1.65}.prz{text-align:left;margin-top:18px}.di .cm{justify-content:center}
 .co{overflow-x:hidden}
+mark{background:none;color:var(--fj);font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
