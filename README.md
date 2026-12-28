@@ -18,6 +18,19 @@ HTML, CSS e JavaScript semplici, senza librerie: si modifica direttamente nella 
 - `sw.js`: tiene sul dispositivo quello che si è aperto. Quando si cambia un file va aggiornato il numero di versione, uguale in `index.html`, `app.js` (`VER`) e `sw.js` (`V` e l'elenco dei file).
 - I progressi stanno in `asva-v12`, le impostazioni in `asvanorsk-impostazioni`. Chi aveva cominciato con la versione precedente (`norsk-profil-v2`) ritrova le lezioni fatte: se ne occupa `eredita()` in `app.js`.
 
+## asvakorean.
+
+La cartella `asvakorean/` contiene il corso di coreano (A1–C1), online su [aldodadone.github.io/asvakorean/](https://aldodadone.github.io/asvakorean/). Sorella di asvanorsk: HTML, CSS e JavaScript semplici, senza librerie.
+- `index.html`, `stile.css`, `app.js` (percorso, lezioni, esercizi, mappa del viaggio, cartoline, dizionario, esami, guida e impostazioni), `sito.css` e `sito.js` (menù e piè di pagina del sito).
+- `dati/corso.js`: la mappa di livelli e unità (18 unità, dalla A1-1 alla C1-3). `unita/<id>.js`: lezione, grammatica, vocabolario, lettura, scrittura, esercizi di ogni unità; si caricano quando si apre l'unità.
+- `dati/hangul.js` (alfabeto Hangul in tre lezioni), `dati/cultura.js`, `dati/letture.js` (testi letterari liberi da diritti, con crediti e fonti), `dati/esame.js` (informazioni TOPIK ed esempi), `dati/dizionario.js` (generato dal lessico di unità e Hangul).
+- Viaggio: `dati/luoghi.js` ha i 18 luoghi (nome coreano e italiano, scena, posizione sulla mappa, testo della cartolina), `disegni.js` disegna in SVG le illustrazioni dei luoghi, i timbri e la sagoma della mappa. `#/mappa` mostra la penisola con i punti delle tappe; ogni unità mostra la sua illustrazione e, quando tutte e sette le sezioni sono fatte, aggiunge una cartolina (`P.cartoline`, dentro `asvakorean-progresso`).
+- Audio: `dati/voce.js` elenca i 911 file in `voce/*.mp3` (circa 12 MB, mono 22050 Hz): battute della lezione, lettura, vocabolario (parola ed esempio), esercizi di ascolto, dettato e pronuncia, poesie, parole dell'alfabeto. Sono generati con Piper e la voce `ko_KR-kss-medium` (dataset KSS, CC BY-NC-SA 4.0). Il resto (esempi di grammatica, scrittura, dizionario, cultura) usa la voce del browser in `ko-KR`; se il dispositivo non ha la voce, il sito lo dice. «Ascolta tutto» legge una lezione, una lettura o una poesia frase per frase; l'ascolto automatico legge la risposta giusta dopo ogni esercizio.
+- Esercizi di nove tipi (scelta, ascolto, completa, abbina, riordina, pronuncia, dettato, trova l'errore, trasforma). Durante gli esercizi si apre «Rivedi la regola». Gli errori tornano a fine tappa e nel ripasso di domani; le risposte giuste tornano dopo 2, 5, 12, 30 e 75 giorni. Il ripasso di oggi e gli errori sono nella pagina iniziale (`#/ripasso`). Se si ricarica a metà esercizi, il corso riprende dalla stessa domanda (`sessionStorage`, `asvakorean-qui`).
+- La guida (`#/guida`) raccoglie le impostazioni (tema, velocità della voce, ascolto automatico, testo 90–130%, carattere leggibile, interlinea, contrasto, animazioni, traduzioni), il codice per esportare/importare i progressi e «Scarica tutto per l'offline» (service worker: unità, audio, dizionario, stili).
+- I progressi, il ripasso e gli errori stanno in `asvakorean-progresso`, le impostazioni in `asvakorean-impostazioni`. Il tema chiaro/scuro è condiviso con il resto del sito (`aldodadone.tema`).
+- `sw.js`: tiene sul dispositivo quello che si è aperto. Quando si cambia un file va aggiornato il numero di versione, uguale in `index.html`, `app.js` (`VER`) e `sw.js` (`V` e l'elenco dei file).
+
 ## pianopiano. · Italiano L2
 
 La cartella `italiano/` contiene il corso di italiano L2 (A1–B2), online su [aldodadone.github.io/italiano/](https://aldodadone.github.io/italiano/).
