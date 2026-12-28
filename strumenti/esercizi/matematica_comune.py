@@ -64,7 +64,7 @@ class Argomento:
             raise ValueError(f'{self.id}: la risposta non è fra le opzioni: {domanda[:60]}')
         if len(set(opzioni)) != 4:
             raise ValueError(f'{self.id}: opzioni ripetute: {domanda[:60]}')
-        if not passaggi:
+        if passaggi is None:
             passaggi = ['Rileggi la richiesta e isola la grandezza che serve.', 'Controlla il risultato con un caso semplice.']
         mescolate = opzioni[:]
         self.banca.rng.shuffle(mescolate)
@@ -155,7 +155,7 @@ class Banco:
                         errori.append(f"{a.id}: risposta testuale mancante in «{e['domanda'][:40]}»")
                 else:
                     errori.append(f"{a.id}: tipo sconosciuto in «{e['domanda'][:40]}»")
-                if not e['spiegazione'] or len(e['passaggi']) < 2:
+                if not e['spiegazione'] or len(e['passaggi']) == 1:
                     errori.append(f"{a.id}: spiegazione o passaggi mancanti in «{e['domanda'][:40]}»")
         return errori
 

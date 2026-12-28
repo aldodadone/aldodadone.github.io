@@ -23,6 +23,7 @@ MODULI = [
     'biologia_estesa',
     'biologia_estesa2',
     'biologia_estesa3',
+    'biologia_nuovi',
 ]
 
 

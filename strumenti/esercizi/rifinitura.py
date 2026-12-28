@@ -63,8 +63,25 @@ _UNO = [
 ]
 
 
+# «il 80%» → «l’80%», «nel acqua» → «nell’acqua», «di il raggio» → «del raggio»
+_ELISE = {'il': 'l’', 'del': 'dell’', 'al': 'all’', 'dal': 'dall’', 'nel': 'nell’', 'sul': 'sull’'}
+_DI = {'il ': 'del ', 'lo ': 'dello ', 'la ': 'della ', "l'": "dell'", 'l’': 'dell’'}
+
+
+def _articoli(s):
+    def elidi(m):
+        nuovo = _ELISE[m[1].lower()]
+        return nuovo.capitalize() if m[1][0].isupper() else nuovo
+    s = re.sub(r'\b([Ii]l|del|al|dal|nel|sul) (?=(?:1|11|8|8\d|8\d\d)(?:,\d+)?\s?%)', elidi, s)
+    s = re.sub(r'\b([Ii]l|nel|del) (?=iodio)', lambda m: {'il': 'lo ', 'Il': 'Lo ', 'nel': 'nello ', 'del': 'dello '}[m[1]], s)
+    s = re.sub(r'\b([Ii]l|nel|del) (?=z[a-z]{3})', lambda m: {'il': 'lo ', 'Il': 'Lo ', 'nel': 'nello ', 'del': 'dello '}[m[1]], s)
+    s = re.sub(r'\b([Ii]l|del|al|dal|nel|sul) (?=[aeou][a-z]{3})', elidi, s)
+    s = s.replace('nel glicerina', 'nella glicerina')
+    return re.sub(r"(?<=ordine di grandezza )di (il |lo |la |l['’])", lambda m: _DI[m[1]], s)
+
+
 def _comune(s):
-    s = _potenze(s)
+    s = _articoli(_potenze(s))
     s = _RE_SINGOLARE.sub(lambda m: f'1 {_SINGOLARI[m[1]]}', s)
     for plurale, singolare in _UNO:
         s = re.sub(plurale, singolare, s)
@@ -74,7 +91,7 @@ def _comune(s):
 
 
 def _matematica(s):
-    s = _potenze(s)
+    s = _articoli(_potenze(s))
     # i decimali con la virgola, senza zeri inutili: 200.0 → 200 · 0.50 → 0,5
     s = re.sub(r'(\d+)\.(\d+)', lambda m: m[1] + (',' + m[2].rstrip('0') if m[2].strip('0') else ''), s)
     # 1x → x · 1 sin x → sin x

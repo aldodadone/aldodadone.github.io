@@ -1543,7 +1543,7 @@
         {
           "id": "ott-4",
           "tipo": "numero",
-          "domanda": "Con la lente dell'esercizio precedente l'oggetto è a 30 cm e l'immagine a 15 cm. Quanto vale l'ingrandimento?",
+          "domanda": "Una lente forma, di un oggetto a 30 cm, un'immagine a 15 cm. Quanto vale l'ingrandimento?",
           "risposta": 0.5,
           "tolleranza": 0.02,
           "unita": "",

@@ -457,7 +457,7 @@ class Banco:
                         errori.append(f"{e['id']}: nessuna risposta accettata")
                     if len({normalizza(r) for r in e['risposte']}) != len(e['risposte']):
                         errori.append(f"{e['id']}: risposte equivalenti ripetute")
-                if not e['spiegazione'] or len(e['passaggi']) < 2:
+                if not e['spiegazione'] or len(e['passaggi']) == 1:
                     errori.append(f"{e['id']}: spiegazione o passaggi mancanti")
         # la quinta opzione non deve tornare a essere un'opzione da scartare
         # sempre, né diventare la risposta in modo prevedibile

@@ -179,7 +179,7 @@ def aggiungi(b):
                                                      ('C₆H₁₂O₆', 180, 90, 72 / 180, 'il carbonio'), ('Fe₂O₃', 160, 320, 112 / 160, 'il ferro'),
                                                      ('CuSO₄', 160, 80, 64 / 160, 'il rame'), ('MgO', 40, 120, 24 / 40, 'il magnesio')]):
         grammi = round(massa * quota, 2)
-        q(arg, i, f'Quanti grammi di {elemento.replace("l'", " ").strip()} si trovano in {numero_it(massa)} g di {formula} (massa molare {numero_it(mm)} g/mol)?',
+        q(arg, i, f'Quanti grammi di {elemento.removeprefix("l'").removeprefix("il ")} si trovano in {numero_it(massa)} g di {formula} (massa molare {numero_it(mm)} g/mol)?',
           grammi, 'g', [round(massa - grammi, 2), round(grammi / 2, 2), round(grammi * 2, 2), round(massa / mm, 2)],
           f'La frazione in massa dell\'elemento è {numero_it(round(quota, 3))}: {numero_it(massa)} · {numero_it(round(quota, 3))} = {numero_it(grammi)} g.',
           ['Si rapporta la massa dell\'elemento alla massa molare del composto.', f'La frazione vale {numero_it(round(quota, 3))}.', f'In {numero_it(massa)} g ci sono {numero_it(grammi)} g dell\'elemento.'])

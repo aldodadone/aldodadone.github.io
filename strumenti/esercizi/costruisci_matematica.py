@@ -17,6 +17,7 @@ MODULI = [
     'matematica_integrali',
     'matematica_rinforzi',
     'matematica_rinforzi2',
+    'matematica_nuovi',
 ]
 
 

@@ -27,22 +27,28 @@ def aggiungi(b):
         ("lucertola", 0.05, 2, "coccodrillo", 200, 400),
         ("coniglio nano", 2, 40, "coniglio grande", 8, 160),
     ]
+    articoli = {
+        "struzzo": ("lo ", "uno "), "aquila": ("l’", "un’"), "rondine": ("la ", "una "), "mucca": ("la ", "una "),
+        "pecora": ("la ", "una "), "lucertola": ("la ", "una "), "elefante": ("l’", "un "),
+    }
     for i, (nome1, massa1, o1, nome2, massa2, o2) in enumerate(b.campione(animali_consumi, 10)):
         specifico1 = round(o1 / massa1, 1)
         specifico2 = round(o2 / massa2, 1)
-        opzione1 = f"Il {nome1}"
-        opzione2 = f"Il {nome2}"
+        il1, un1 = articoli.get(nome1, ("il ", "un "))
+        il2, un2 = articoli.get(nome2, ("il ", "un "))
+        opzione1 = f"{il1.capitalize()}{nome1}"
+        opzione2 = f"{il2.capitalize()}{nome2}"
         if specifico1 > specifico2:
             giusta = opzione1
-            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico1)} mL/kg al minuto per il {nome1} e {numero_it(specifico2)} per il {nome2}: gli animali piccoli consumano più ossigeno per chilogrammo."
+            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico1)} mL/kg al minuto per {il1}{nome1} e {numero_it(specifico2)} per {il2}{nome2}: gli animali piccoli consumano più ossigeno per chilogrammo."
         elif specifico2 > specifico1:
             giusta = opzione2
-            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico2)} mL/kg al minuto per il {nome2} e {numero_it(specifico1)} per il {nome1}."
+            spiegazione = f"Dividendo il consumo per la massa si ottengono {numero_it(specifico2)} mL/kg al minuto per {il2}{nome2} e {numero_it(specifico1)} per {il1}{nome1}."
         else:
             giusta = "I due animali hanno lo stesso consumo per chilogrammo"
             spiegazione = f"Entrambi consumano {numero_it(specifico1)} mL/kg al minuto: cresce il consumo totale con la massa, non il consumo specifico."
         arg.scelta(
-            f"Un {nome1} di {numero_it(massa1)} kg consuma {numero_it(o1)} mL di ossigeno al minuto; un {nome2} di {numero_it(massa2)} kg ne consuma {numero_it(o2)}. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+            f"{un1.capitalize()}{nome1} di {numero_it(massa1)} kg consuma {numero_it(o1)} mL di ossigeno al minuto; {un2}{nome2} di {numero_it(massa2)} kg ne consuma {numero_it(o2)}. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
             [opzione1, opzione2, "I due animali hanno lo stesso consumo per chilogrammo", "Non si può stabilire senza conoscere l'età"],
             giusta,
             spiegazione,

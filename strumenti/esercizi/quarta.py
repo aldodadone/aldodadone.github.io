@@ -319,7 +319,7 @@ BIOLOGIA = {
     'Le banche dei semi conservano:': 'Campioni di suolo sterile',
     # --- biologia: animali ----------------------------------------------------
     'Un ratto di 0,3 kg consuma 15 mL di ossigeno al minuto; un cane di 20 kg ne consuma 200. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?': 'Dipende solo dalla temperatura corporea',
-    'Un lucertola di 0,05 kg consuma 2 mL di ossigeno al minuto; un coccodrillo di 200 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?': 'Il coccodrillo, perché è più grande',
+    'Una lucertola di 0,05 kg consuma 2 mL di ossigeno al minuto; un coccodrillo di 200 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?': 'Il coccodrillo, perché è più grande',
     'Quale carattere distingue gli animali dai vegetali?': 'Hanno cellule senza nucleo',
     'Il phylum più numeroso è quello dei:': 'Nematodi',
     'I nematodi sono:': 'Vermi segmentati con setole',

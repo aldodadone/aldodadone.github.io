@@ -2010,7 +2010,7 @@
     {
      "id": "bio-0108",
      "tipo": "scelta",
-     "domanda": "Qual è la percentuale in massa di carbonio nel acido acetico C₂H₄O₂? (C = 12 g/mol)",
+     "domanda": "Qual è la percentuale in massa di carbonio nell’acido acetico C₂H₄O₂? (C = 12 g/mol)",
      "opzioni": [
       "80 %",
       "60 %",
@@ -2030,7 +2030,7 @@
     {
      "id": "bio-0109",
      "tipo": "scelta",
-     "domanda": "Qual è la percentuale in massa di carbonio nel acido succinico C₄H₈O₄? (C = 12 g/mol)",
+     "domanda": "Qual è la percentuale in massa di carbonio nell’acido succinico C₄H₈O₄? (C = 12 g/mol)",
      "opzioni": [
       "20,4 %",
       "40,7 %",
@@ -2069,7 +2069,7 @@
     {
      "id": "bio-0111",
      "tipo": "scelta",
-     "domanda": "Qual è la percentuale in massa di carbonio nel acido lattico C₃H₆O₃? (C = 12 g/mol)",
+     "domanda": "Qual è la percentuale in massa di carbonio nell’acido lattico C₃H₆O₃? (C = 12 g/mol)",
      "opzioni": [
       "80 %",
       "60 %",
@@ -2088,7 +2088,7 @@
     {
      "id": "bio-0112",
      "tipo": "scelta",
-     "domanda": "Qual è la percentuale in massa di carbonio nel glicerina C₃H₈O₃? (C = 12 g/mol)",
+     "domanda": "Qual è la percentuale in massa di carbonio nella glicerina C₃H₈O₃? (C = 12 g/mol)",
      "opzioni": [
       "19,6 %",
       "60,9 %",
@@ -2127,7 +2127,7 @@
     {
      "id": "bio-0114",
      "tipo": "scelta",
-     "domanda": "Qual è la percentuale in massa di carbonio nel etanolo C₂H₆O? (C = 12 g/mol)",
+     "domanda": "Qual è la percentuale in massa di carbonio nell’etanolo C₂H₆O? (C = 12 g/mol)",
      "opzioni": [
       "26,1 %",
       "62,2 %",
@@ -6321,6 +6321,432 @@
       "60 · 7.",
       "Si ottengono 420 kcal."
      ]
+    },
+    {
+     "id": "bio-0334",
+     "tipo": "testo",
+     "domanda": "Un enzima ha Vmax = 100 μmol/min e Km = 2 mM. A che velocità lavora se il substrato è 6 mM? Rispondi in μmol/min.",
+     "risposte": [
+      "75",
+      "75 μmol/min"
+     ],
+     "valore": 75,
+     "unita": "μmol/min",
+     "tolleranza": 0.757,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 100 · 6 : 8 = 75.",
+     "passaggi": [
+      "Km + [S] = 8 mM.",
+      "100 · 6 : 8 = 75."
+     ]
+    },
+    {
+     "id": "bio-0335",
+     "tipo": "scelta",
+     "domanda": "Un enzima ha Vmax = 80 μmol/min e Km = 5 mM. A che velocità lavora se il substrato è 5 mM?",
+     "opzioni": [
+      "400 μmol/min",
+      "40 μmol/min",
+      "80 μmol/min",
+      "20 μmol/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 80 · 5 : 10 = 40. Con [S] = Km si è a metà della velocità massima.",
+     "passaggi": [
+      "Km + [S] = 10 mM.",
+      "80 · 5 : 10 = 40."
+     ]
+    },
+    {
+     "id": "bio-0336",
+     "tipo": "scelta",
+     "domanda": "Un enzima ha Vmax = 50 μmol/min e Km = 1 mM. A che velocità lavora se il substrato è 4 mM?",
+     "opzioni": [
+      "50 μmol/min",
+      "40 μmol/min",
+      "10 μmol/min",
+      "200 μmol/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 50 · 4 : 5 = 40.",
+     "passaggi": [
+      "Km + [S] = 5 mM.",
+      "50 · 4 : 5 = 40."
+     ]
+    },
+    {
+     "id": "bio-0337",
+     "tipo": "testo",
+     "domanda": "Un enzima ha Vmax = 120 μmol/min e Km = 3 mM. A che velocità lavora se il substrato è 1 mM? Rispondi in μmol/min.",
+     "risposte": [
+      "30",
+      "30 μmol/min"
+     ],
+     "valore": 30,
+     "unita": "μmol/min",
+     "tolleranza": 0.303,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 120 · 1 : 4 = 30.",
+     "passaggi": [
+      "Km + [S] = 4 mM.",
+      "120 · 1 : 4 = 30."
+     ]
+    },
+    {
+     "id": "bio-0338",
+     "tipo": "scelta",
+     "domanda": "Un enzima ha Vmax = 60 μmol/min e Km = 0,5 mM. A che velocità lavora se il substrato è 2 mM?",
+     "opzioni": [
+      "48 μmol/min",
+      "240 μmol/min",
+      "12 μmol/min",
+      "60 μmol/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 60 · 2 : 2,5 = 48.",
+     "passaggi": [
+      "Km + [S] = 2,5 mM.",
+      "60 · 2 : 2,5 = 48."
+     ]
+    },
+    {
+     "id": "bio-0339",
+     "tipo": "scelta",
+     "domanda": "Un enzima ha Vmax = 40 μmol/min e Km = 4 mM. A che velocità lavora se il substrato è 12 mM?",
+     "opzioni": [
+      "40 μmol/min",
+      "120 μmol/min",
+      "30 μmol/min",
+      "10 μmol/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 40 · 12 : 16 = 30.",
+     "passaggi": [
+      "Km + [S] = 16 mM.",
+      "40 · 12 : 16 = 30."
+     ]
+    },
+    {
+     "id": "bio-0340",
+     "tipo": "testo",
+     "domanda": "Un enzima ha Vmax = 90 μmol/min e Km = 2 mM. A che velocità lavora se il substrato è 2 mM? Rispondi in μmol/min.",
+     "risposte": [
+      "45",
+      "45 μmol/min"
+     ],
+     "valore": 45,
+     "unita": "μmol/min",
+     "tolleranza": 0.454,
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 90 · 2 : 4 = 45. Con [S] = Km si è a metà della velocità massima.",
+     "passaggi": [
+      "Km + [S] = 4 mM.",
+      "90 · 2 : 4 = 45."
+     ]
+    },
+    {
+     "id": "bio-0341",
+     "tipo": "scelta",
+     "domanda": "Un enzima ha Vmax = 150 μmol/min e Km = 10 mM. A che velocità lavora se il substrato è 5 mM?",
+     "opzioni": [
+      "150 μmol/min",
+      "25 μmol/min",
+      "100 μmol/min",
+      "75 μmol/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "50 μmol/min",
+     "spiegazione": "v = Vmax · [S] : (Km + [S]) = 150 · 5 : 15 = 50.",
+     "passaggi": [
+      "Km + [S] = 15 mM.",
+      "150 · 5 : 15 = 50."
+     ]
+    },
+    {
+     "id": "bio-0342",
+     "tipo": "testo",
+     "domanda": "Una proteina ha 150 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "risposte": [
+      "453"
+     ],
+     "valore": 453,
+     "tolleranza": 0,
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (150 + 1) · 3 = 453.",
+     "passaggi": [
+      "150 · 3 = 450.",
+      "Con lo stop: 450 + 3 = 453."
+     ]
+    },
+    {
+     "id": "bio-0343",
+     "tipo": "scelta",
+     "domanda": "Una proteina ha 99 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "opzioni": [
+      "33",
+      "594",
+      "102",
+      "297",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "300",
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (99 + 1) · 3 = 300.",
+     "passaggi": [
+      "99 · 3 = 297.",
+      "Con lo stop: 297 + 3 = 300."
+     ]
+    },
+    {
+     "id": "bio-0344",
+     "tipo": "scelta",
+     "domanda": "Una proteina ha 300 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "opzioni": [
+      "1800",
+      "303",
+      "100",
+      "900",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "903",
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (300 + 1) · 3 = 903.",
+     "passaggi": [
+      "300 · 3 = 900.",
+      "Con lo stop: 900 + 3 = 903."
+     ]
+    },
+    {
+     "id": "bio-0345",
+     "tipo": "testo",
+     "domanda": "Una proteina ha 450 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "risposte": [
+      "1353"
+     ],
+     "valore": 1353,
+     "tolleranza": 0,
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (450 + 1) · 3 = 1353.",
+     "passaggi": [
+      "450 · 3 = 1350.",
+      "Con lo stop: 1350 + 3 = 1353."
+     ]
+    },
+    {
+     "id": "bio-0346",
+     "tipo": "scelta",
+     "domanda": "Una proteina ha 51 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "opzioni": [
+      "156",
+      "54",
+      "306",
+      "153",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (51 + 1) · 3 = 156.",
+     "passaggi": [
+      "51 · 3 = 153.",
+      "Con lo stop: 153 + 3 = 156."
+     ]
+    },
+    {
+     "id": "bio-0347",
+     "tipo": "scelta",
+     "domanda": "Una proteina ha 120 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "opzioni": [
+      "123",
+      "363",
+      "360",
+      "720",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (120 + 1) · 3 = 363.",
+     "passaggi": [
+      "120 · 3 = 360.",
+      "Con lo stop: 360 + 3 = 363."
+     ]
+    },
+    {
+     "id": "bio-0348",
+     "tipo": "testo",
+     "domanda": "Una proteina ha 220 amminoacidi. Quanti nucleotidi ha la parte di mRNA che la codifica, contando il codone di stop?",
+     "risposte": [
+      "663"
+     ],
+     "valore": 663,
+     "tolleranza": 0,
+     "spiegazione": "Ogni amminoacido richiede 3 nucleotidi, più 3 per lo stop: (220 + 1) · 3 = 663.",
+     "passaggi": [
+      "220 · 3 = 660.",
+      "Con lo stop: 660 + 3 = 663."
+     ]
+    },
+    {
+     "id": "bio-0349",
+     "tipo": "scelta",
+     "domanda": "Un enzima umano, scaldato a 70 °C e riportato a 37 °C, non funziona più perché:",
+     "opzioni": [
+      "Il suo gene è stato modificato dal calore",
+      "Ha perso alcuni dei suoi amminoacidi",
+      "Il suo substrato è stato consumato",
+      "Ha perso la sua forma tridimensionale",
+      "I suoi legami peptidici si sono spezzati"
+     ],
+     "risposta": 3,
+     "spiegazione": "Il calore rompe i legami deboli che tengono ripiegata la proteina. La sequenza resta la stessa.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0350",
+     "tipo": "scelta",
+     "domanda": "Aumentando molto il substrato, un inibitore enzimatico perde quasi tutto il suo effetto. L’inibitore è:",
+     "opzioni": [
+      "Irreversibile, perché si lega con un legame covalente",
+      "Competitivo, perché si contende il sito attivo",
+      "Non competitivo, perché consuma il substrato",
+      "Competitivo, perché cambia la forma del substrato",
+      "Non competitivo, perché si lega lontano dal sito attivo"
+     ],
+     "risposta": 1,
+     "spiegazione": "Se il substrato è molto più abbondante vince quasi sempre lui. La velocità massima non cambia, sale solo la Km apparente.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0351",
+     "tipo": "scelta",
+     "domanda": "Nell’anemia falciforme un solo amminoacido cambia la forma dell’emoglobina. Questo mostra che:",
+     "opzioni": [
+      "La struttura quaternaria determina quella primaria",
+      "Ogni mutazione rende una proteina inutilizzabile",
+      "La struttura primaria determina quella tridimensionale",
+      "Gli amminoacidi si scambiano di posto da soli",
+      "La forma di una proteina non dipende dalla sequenza"
+     ],
+     "risposta": 2,
+     "spiegazione": "Al posto del glutammato, carico, c’è la valina, che è idrofoba: le molecole si attaccano fra loro.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0352",
+     "tipo": "scelta",
+     "domanda": "Le persone non digeriscono la cellulosa, ma l’amido sì, anche se tutti e due sono fatti di glucosio, perché:",
+     "opzioni": [
+      "La cellulosa è una molecola troppo piccola per essere riconosciuta dagli enzimi",
+      "Nell’amido i legami sono di tipo β e si rompono da soli",
+      "Nella cellulosa il glucosio è legato a proteine vegetali",
+      "Nella cellulosa i legami sono di tipo β e non abbiamo l’enzima adatto",
+      "La cellulosa è formata da fruttosio e non da glucosio"
+     ],
+     "risposta": 3,
+     "spiegazione": "L’amilasi riconosce solo i legami α. Le mucche ci riescono grazie ai microbi che ospitano.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0353",
+     "tipo": "scelta",
+     "domanda": "Una proteina che attraversa la membrana ha, nel tratto immerso, soprattutto amminoacidi:",
+     "opzioni": [
+      "Idrofobi",
+      "Con carica positiva",
+      "Con lo zolfo",
+      "Con carica negativa",
+      "Molto polari"
+     ],
+     "risposta": 0,
+     "spiegazione": "Quel tratto è a contatto con le code dei fosfolipidi, che respingono le cariche.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0354",
+     "tipo": "scelta",
+     "domanda": "In un campione gli zuccheri danno positivo al test di Benedict solo dopo averli scaldati con un acido. Il campione conteneva:",
+     "opzioni": [
+      "Saccarosio, che l’acido divide in glucosio e fruttosio",
+      "Amido, che senza un acido caldo non si scioglie nemmeno",
+      "Glucosio, che l’acido trasforma in saccarosio",
+      "Fruttosio, che reagisce solo a caldo con l’acido",
+      "Proteine, che l’acido trasforma in zuccheri"
+     ],
+     "risposta": 0,
+     "spiegazione": "Il saccarosio non è riducente: i suoi due gruppi reattivi sono impegnati nel legame. Dopo l’idrolisi tornano liberi.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0355",
+     "tipo": "scelta",
+     "domanda": "Perché gli animali immagazzinano energia soprattutto come grassi e non come glicogeno?",
+     "opzioni": [
+      "Danno più energia per grammo e non trattengono acqua",
+      "Si usano più in fretta quando serve energia subito",
+      "Occupano meno energia per essere trasformati in proteine",
+      "Si sciolgono nel sangue e arrivano dappertutto",
+      "Contengono più ossigeno e bruciano meglio"
+     ],
+     "risposta": 0,
+     "spiegazione": "Il glicogeno lega molta acqua e pesa. Però è più rapido da usare: per questo ne teniamo una scorta piccola.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0356",
+     "tipo": "scelta",
+     "domanda": "Un DNA ricco di coppie G−C si separa a temperatura più alta perché fra G e C ci sono:",
+     "opzioni": [
+      "Tre legami a idrogeno invece di due",
+      "Legami covalenti invece di legami a idrogeno",
+      "Tre legami peptidici invece di due",
+      "Due legami a idrogeno invece di tre",
+      "Legami ionici con il gruppo fosfato"
+     ],
+     "risposta": 0,
+     "spiegazione": "Contano anche gli impilamenti fra basi, più forti nelle coppie G−C.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0357",
+     "tipo": "scelta",
+     "domanda": "Un amminoacido non essenziale è un amminoacido che:",
+     "opzioni": [
+      "Non serve per costruire proteine",
+      "Non si trova nelle proteine umane",
+      "Il corpo elimina senza usarlo",
+      "Si trova soltanto nei cibi vegetali",
+      "Il corpo riesce a produrre da solo"
+     ],
+     "risposta": 4,
+     "spiegazione": "«Essenziale» vuol dire che bisogna prenderlo dal cibo, non che sia più importante.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0358",
+     "tipo": "scelta",
+     "domanda": "Una macchia di sangue si lava con acqua fredda, perché a caldo le proteine:",
+     "opzioni": [
+      "Si trasformano in grassi solidi",
+      "Si legano al calcio dell’acqua",
+      "Si denaturano e formano una rete insolubile",
+      "Si idrolizzano in amminoacidi appiccicosi",
+      "Si sciolgono e colorano di più il tessuto"
+     ],
+     "risposta": 2,
+     "spiegazione": "È quello che succede all’albume in padella: aprendosi, le catene si legano fra loro e alle fibre.",
+     "passaggi": []
+    },
+    {
+     "id": "bio-0359",
+     "tipo": "scelta",
+     "domanda": "Due catene di DNA complementari sono 5′-ATGC-3′ e:",
+     "opzioni": [
+      "5′-CGTA-3′",
+      "5′-GCAT-3′",
+      "5′-TACG-3′",
+      "5′-UACG-3′",
+      "5′-ATGC-3′"
+     ],
+     "risposta": 1,
+     "spiegazione": "I due filamenti sono antiparalleli: scritto da 3′ a 5′ il complementare è TACG, quindi da 5′ a 3′ si legge GCAT.",
+     "passaggi": []
     }
    ]
   },
@@ -12391,6 +12817,427 @@
       "9 · 8.",
       "Si ottengono 72 cellule."
      ]
+    },
+    {
+     "id": "cel-0320",
+     "tipo": "testo",
+     "domanda": "In una coltura 10 cellule su 200 sono in mitosi e il ciclo dura 20 ore. Quanto dura circa la mitosi? Rispondi in h.",
+     "risposte": [
+      "1",
+      "1 h"
+     ],
+     "valore": 1,
+     "unita": "h",
+     "tolleranza": 0.0101,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 10 : 200 · 20 = 1 h.",
+     "passaggi": [
+      "10 : 200 = 0,05.",
+      "0,05 · 20 = 1 h."
+     ]
+    },
+    {
+     "id": "cel-0321",
+     "tipo": "scelta",
+     "domanda": "In una coltura 5 cellule su 100 sono in mitosi e il ciclo dura 24 ore. Quanto dura circa la mitosi?",
+     "opzioni": [
+      "22,8 h",
+      "48 h",
+      "0,6 h",
+      "2,4 h",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "1,2 h",
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 5 : 100 · 24 = 1,2 h.",
+     "passaggi": [
+      "5 : 100 = 0,05.",
+      "0,05 · 24 = 1,2 h."
+     ]
+    },
+    {
+     "id": "cel-0322",
+     "tipo": "scelta",
+     "domanda": "In una coltura 20 cellule su 400 sono in mitosi e il ciclo dura 18 ore. Quanto dura circa la mitosi?",
+     "opzioni": [
+      "17,1 h",
+      "0,9 h",
+      "1,8 h",
+      "9 h",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 20 : 400 · 18 = 0,9 h.",
+     "passaggi": [
+      "20 : 400 = 0,05.",
+      "0,05 · 18 = 0,9 h."
+     ]
+    },
+    {
+     "id": "cel-0323",
+     "tipo": "testo",
+     "domanda": "In una coltura 40 cellule su 500 sono in mitosi e il ciclo dura 25 ore. Quanto dura circa la mitosi? Rispondi in h.",
+     "risposte": [
+      "2",
+      "2 h"
+     ],
+     "valore": 2,
+     "unita": "h",
+     "tolleranza": 0.0202,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 40 : 500 · 25 = 2 h.",
+     "passaggi": [
+      "40 : 500 = 0,08.",
+      "0,08 · 25 = 2 h."
+     ]
+    },
+    {
+     "id": "cel-0324",
+     "tipo": "scelta",
+     "domanda": "In una coltura 10 cellule su 250 sono in mitosi e il ciclo dura 30 ore. Quanto dura circa la mitosi?",
+     "opzioni": [
+      "1,2 h",
+      "30 h",
+      "2,4 h",
+      "28,8 h",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 10 : 250 · 30 = 1,2 h.",
+     "passaggi": [
+      "10 : 250 = 0,04.",
+      "0,04 · 30 = 1,2 h."
+     ]
+    },
+    {
+     "id": "cel-0325",
+     "tipo": "scelta",
+     "domanda": "In una coltura 15 cellule su 300 sono in mitosi e il ciclo dura 22 ore. Quanto dura circa la mitosi?",
+     "opzioni": [
+      "1,1 h",
+      "14,67 h",
+      "20,9 h",
+      "2,2 h",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 15 : 300 · 22 = 1,1 h.",
+     "passaggi": [
+      "15 : 300 = 0,05.",
+      "0,05 · 22 = 1,1 h."
+     ]
+    },
+    {
+     "id": "cel-0326",
+     "tipo": "testo",
+     "domanda": "In una coltura 40 cellule su 1000 sono in mitosi e il ciclo dura 20 ore. Quanto dura circa la mitosi? Rispondi in h.",
+     "risposte": [
+      "0,8",
+      "0,8 h"
+     ],
+     "valore": 0.8,
+     "unita": "h",
+     "tolleranza": 0.00808,
+     "spiegazione": "La parte di cellule in mitosi corrisponde alla parte di ciclo occupata: 40 : 1000 · 20 = 0,8 h.",
+     "passaggi": [
+      "40 : 1000 = 0,04.",
+      "0,04 · 20 = 0,8 h."
+     ]
+    },
+    {
+     "id": "cel-0327",
+     "tipo": "testo",
+     "domanda": "Una specie ha 2n = 46. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "risposte": [
+      "92"
+     ],
+     "valore": 92,
+     "tolleranza": 0,
+     "spiegazione": "I cromosomi sono 46 e ognuno, dopo la duplicazione, ha 2 cromatidi: 92.",
+     "passaggi": [
+      "Cromosomi: 46.",
+      "46 · 2 = 92."
+     ]
+    },
+    {
+     "id": "cel-0328",
+     "tipo": "scelta",
+     "domanda": "Una specie ha 2n = 8. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "opzioni": [
+      "32",
+      "16",
+      "4",
+      "8",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "I cromosomi sono 8 e ognuno, dopo la duplicazione, ha 2 cromatidi: 16.",
+     "passaggi": [
+      "Cromosomi: 8.",
+      "8 · 2 = 16."
+     ]
+    },
+    {
+     "id": "cel-0329",
+     "tipo": "scelta",
+     "domanda": "Una specie ha 2n = 24. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "opzioni": [
+      "12",
+      "24",
+      "48",
+      "96",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "I cromosomi sono 24 e ognuno, dopo la duplicazione, ha 2 cromatidi: 48.",
+     "passaggi": [
+      "Cromosomi: 24.",
+      "24 · 2 = 48."
+     ]
+    },
+    {
+     "id": "cel-0330",
+     "tipo": "testo",
+     "domanda": "Una specie ha 2n = 38. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "risposte": [
+      "76"
+     ],
+     "valore": 76,
+     "tolleranza": 0,
+     "spiegazione": "I cromosomi sono 38 e ognuno, dopo la duplicazione, ha 2 cromatidi: 76.",
+     "passaggi": [
+      "Cromosomi: 38.",
+      "38 · 2 = 76."
+     ]
+    },
+    {
+     "id": "cel-0331",
+     "tipo": "scelta",
+     "domanda": "Una specie ha 2n = 14. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "opzioni": [
+      "7",
+      "14",
+      "56",
+      "28",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "I cromosomi sono 14 e ognuno, dopo la duplicazione, ha 2 cromatidi: 28.",
+     "passaggi": [
+      "Cromosomi: 14.",
+      "14 · 2 = 28."
+     ]
+    },
+    {
+     "id": "cel-0332",
+     "tipo": "scelta",
+     "domanda": "Una specie ha 2n = 64. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "opzioni": [
+      "32",
+      "64",
+      "256",
+      "128",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "I cromosomi sono 64 e ognuno, dopo la duplicazione, ha 2 cromatidi: 128.",
+     "passaggi": [
+      "Cromosomi: 64.",
+      "64 · 2 = 128."
+     ]
+    },
+    {
+     "id": "cel-0333",
+     "tipo": "testo",
+     "domanda": "Una specie ha 2n = 20. Quanti cromatidi ci sono in una cellula all’inizio della mitosi, prima che si separino?",
+     "risposte": [
+      "40"
+     ],
+     "valore": 40,
+     "tolleranza": 0,
+     "spiegazione": "I cromosomi sono 20 e ognuno, dopo la duplicazione, ha 2 cromatidi: 40.",
+     "passaggi": [
+      "Cromosomi: 20.",
+      "20 · 2 = 40."
+     ]
+    },
+    {
+     "id": "cel-0334",
+     "tipo": "scelta",
+     "domanda": "Si danno a una cellula amminoacidi radioattivi. In quale ordine la radioattività compare in una proteina da esportare?",
+     "opzioni": [
+      "Reticolo ruvido, Golgi, vescicole, esterno",
+      "Golgi, reticolo ruvido, vescicole, esterno",
+      "Vescicole, reticolo ruvido, Golgi, esterno",
+      "Reticolo ruvido, vescicole, esterno, Golgi",
+      "Mitocondrio, Golgi, reticolo ruvido, esterno"
+     ],
+     "risposta": 0,
+     "spiegazione": "La proteina nasce sui ribosomi del reticolo, si modifica nel Golgi e viene portata fuori dalle vescicole.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0335",
+     "tipo": "scelta",
+     "domanda": "Le cellule del pancreas che producono enzimi hanno moltissimo:",
+     "opzioni": [
+      "Citoscheletro di actina",
+      "Reticolo endoplasmatico ruvido",
+      "Vacuolo centrale",
+      "Reticolo endoplasmatico liscio",
+      "Numero di centrioli"
+     ],
+     "risposta": 1,
+     "spiegazione": "Gli enzimi digestivi sono proteine da esportare. Il reticolo liscio abbonda invece dove si producono steroidi o si smaltiscono farmaci.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0336",
+     "tipo": "scelta",
+     "domanda": "Un farmaco blocca la formazione dei microtubuli. Le cellule in divisione si fermano perché:",
+     "opzioni": [
+      "Non riescono a condensare i cromosomi",
+      "Non riescono a dissolvere il nucleo",
+      "Non riescono a produrre ATP",
+      "Non riescono a formare il fuso",
+      "Non riescono a duplicare il DNA"
+     ],
+     "risposta": 3,
+     "spiegazione": "Senza fuso i cromosomi restano sparsi e la metafase non finisce: è così che agiscono alcuni chemioterapici.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0337",
+     "tipo": "scelta",
+     "domanda": "Un argomento a favore dell’origine batterica dei mitocondri è che:",
+     "opzioni": [
+      "Hanno un DNA circolare e ribosomi propri",
+      "Hanno un nucleo con doppia membrana",
+      "Si formano ogni volta dal reticolo",
+      "Vivono da soli fuori dalla cellula",
+      "Producono gli stessi enzimi dei lisosomi"
+     ],
+     "risposta": 0,
+     "spiegazione": "I ribosomi somigliano a quelli batterici e i mitocondri si dividono per scissione, come i batteri.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0338",
+     "tipo": "scelta",
+     "domanda": "Una cellula ha parete, ribosomi e DNA libero nel citoplasma. È:",
+     "opzioni": [
+      "Un procariote",
+      "Un fungo",
+      "Un virus",
+      "Una cellula vegetale",
+      "Una cellula animale"
+     ],
+     "risposta": 0,
+     "spiegazione": "Parete e ribosomi li hanno anche piante e funghi, ma il loro DNA sta in un nucleo.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0339",
+     "tipo": "scelta",
+     "domanda": "Nelle malattie da accumulo lisosomiale la cellula si riempie di materiali perché manca:",
+     "opzioni": [
+      "Un canale che li fa entrare",
+      "Un gene che li duplica",
+      "Un enzima che li demolisce",
+      "Un ribosoma che li produce",
+      "Un vacuolo che li conserva"
+     ],
+     "risposta": 2,
+     "spiegazione": "I lisosomi continuano a ricevere molecole che non riescono a digerire, come nella malattia di Tay-Sachs.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0340",
+     "tipo": "scelta",
+     "domanda": "Perché le cellule che si dividono di continuo sono le più colpite dalla radioterapia?",
+     "opzioni": [
+      "Assorbono molte più radiazioni perché sono più grandi delle altre",
+      "Hanno più DNA delle altre in ogni momento",
+      "Il danno al DNA le blocca quando lo devono copiare e separare",
+      "Non hanno nessun sistema per riparare il DNA",
+      "Hanno una membrana più sottile delle altre"
+     ],
+     "risposta": 2,
+     "spiegazione": "Per questo colpisce il tumore ma anche pelle, midollo osseo e intestino.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0341",
+     "tipo": "scelta",
+     "domanda": "La differenza principale fra apoptosi e necrosi è che nell’apoptosi la cellula:",
+     "opzioni": [
+      "Si divide più volte e poi muore per mancanza di spazio",
+      "Scoppia e libera il suo contenuto",
+      "Viene uccisa da un batterio",
+      "Si smonta in modo programmato senza infiammazione",
+      "Muore sempre per mancanza di ossigeno"
+     ],
+     "risposta": 3,
+     "spiegazione": "L’apoptosi serve anche allo sviluppo: è così che si separano le dita nell’embrione.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0342",
+     "tipo": "scelta",
+     "domanda": "Nella profase I della meiosi avviene il crossing-over. Se non avvenisse:",
+     "opzioni": [
+      "Le cellule figlie sarebbero due invece di quattro",
+      "I gameti sarebbero tutti identici fra loro",
+      "La seconda divisione meiotica non servirebbe",
+      "I gameti avrebbero un numero doppio di cromosomi rispetto al normale",
+      "I gameti sarebbero comunque diversi, per l’assortimento dei cromosomi"
+     ],
+     "risposta": 4,
+     "spiegazione": "Ogni coppia si dispone a caso: con 23 coppie ci sono già oltre 8 milioni di combinazioni.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0343",
+     "tipo": "scelta",
+     "domanda": "Una cellula in G₁ ha una quantità di DNA pari a Q. Alla fine della meiosi ogni gamete ha:",
+     "opzioni": [
+      "2Q",
+      "Q/2",
+      "4Q",
+      "Q/4",
+      "Q"
+     ],
+     "risposta": 1,
+     "spiegazione": "Il DNA si duplica una volta, 2Q, e poi si divide due volte: 2Q : 4 = Q/2.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0344",
+     "tipo": "scelta",
+     "domanda": "Un globulo rosso umano maturo non può produrre nuove proteine perché:",
+     "opzioni": [
+      "Non ha glucosio a disposizione",
+      "Ha solo DNA mitocondriale",
+      "Non ha nucleo né ribosomi",
+      "Non riceve ossigeno per sé",
+      "Non ha membrana plasmatica"
+     ],
+     "risposta": 2,
+     "spiegazione": "Perdendo gli organelli fa spazio all’emoglobina, ma dura solo circa 120 giorni.",
+     "passaggi": []
+    },
+    {
+     "id": "cel-0345",
+     "tipo": "scelta",
+     "domanda": "Le ciglia delle vie aeree sono immobili in una persona. È probabile che abbia:",
+     "opzioni": [
+      "Infezioni respiratorie frequenti",
+      "Un numero ridotto di globuli rossi",
+      "Una perdita di massa ossea",
+      "Una digestione molto lenta",
+      "Una vista poco nitida"
+     ],
+     "risposta": 0,
+     "spiegazione": "Le ciglia spostano il muco che intrappola polvere e batteri. Spesso, nei maschi, sono fermi anche gli spermatozoi.",
+     "passaggi": []
     }
    ]
   },
@@ -18699,6 +19546,311 @@
       "300 · 2.",
       "Entrano 600 ioni."
      ]
+    },
+    {
+     "id": "mem-0333",
+     "tipo": "testo",
+     "domanda": "Per lo ione Na⁺ la concentrazione fuori dalla cellula è 150 mM e dentro 15 mM. A quale potenziale lo ione è in equilibrio? (E = 61 · log(fuori/dentro), in mV) Rispondi in mV.",
+     "risposte": [
+      "61",
+      "61 mV"
+     ],
+     "valore": 61,
+     "unita": "mV",
+     "tolleranza": 0.616,
+     "spiegazione": "fuori/dentro = 10: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "150 : 15 = 10.",
+      "E = 61 mV."
+     ]
+    },
+    {
+     "id": "mem-0334",
+     "tipo": "scelta",
+     "domanda": "Per lo ione K⁺ la concentrazione fuori dalla cellula è 15 mM e dentro 150 mM. A quale potenziale lo ione è in equilibrio? (E = 61 · log(fuori/dentro), in mV)",
+     "opzioni": [
+      "−122 mV",
+      "−61 mV",
+      "−30,5 mV",
+      "61 mV",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "fuori/dentro = 0,1: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "15 : 150 = 0,1.",
+      "E = −61 mV."
+     ]
+    },
+    {
+     "id": "mem-0335",
+     "tipo": "scelta",
+     "domanda": "Per lo ione Cl⁻ la concentrazione fuori dalla cellula è 120 mM e dentro 12 mM. A quale potenziale lo ione è in equilibrio? (E = −61 · log(fuori/dentro), in mV)",
+     "opzioni": [
+      "−30,5 mV",
+      "−122 mV",
+      "−61 mV",
+      "61 mV",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "fuori/dentro = 10: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "120 : 12 = 10.",
+      "E = −61 mV."
+     ]
+    },
+    {
+     "id": "mem-0336",
+     "tipo": "testo",
+     "domanda": "Per lo ione Ca²⁺ la concentrazione fuori dalla cellula è 100 mM e dentro 1 mM. A quale potenziale lo ione è in equilibrio? (E = 30,5 · log(fuori/dentro), in mV) Rispondi in mV.",
+     "risposte": [
+      "61",
+      "61 mV"
+     ],
+     "valore": 61,
+     "unita": "mV",
+     "tolleranza": 0.616,
+     "spiegazione": "fuori/dentro = 100: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "100 : 1 = 100.",
+      "E = 61 mV."
+     ]
+    },
+    {
+     "id": "mem-0337",
+     "tipo": "scelta",
+     "domanda": "Per lo ione Na⁺ la concentrazione fuori dalla cellula è 200 mM e dentro 2 mM. A quale potenziale lo ione è in equilibrio? (E = 61 · log(fuori/dentro), in mV)",
+     "opzioni": [
+      "122 mV",
+      "61 mV",
+      "1220 mV",
+      "244 mV",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "fuori/dentro = 100: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "200 : 2 = 100.",
+      "E = 122 mV."
+     ]
+    },
+    {
+     "id": "mem-0338",
+     "tipo": "scelta",
+     "domanda": "Per lo ione K⁺ la concentrazione fuori dalla cellula è 1 mM e dentro 100 mM. A quale potenziale lo ione è in equilibrio? (E = 61 · log(fuori/dentro), in mV)",
+     "opzioni": [
+      "−61 mV",
+      "−244 mV",
+      "122 mV",
+      "−122 mV",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "fuori/dentro = 0,01: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "1 : 100 = 0,01.",
+      "E = −122 mV."
+     ]
+    },
+    {
+     "id": "mem-0339",
+     "tipo": "testo",
+     "domanda": "Per lo ione Ca²⁺ la concentrazione fuori dalla cellula è 10 mM e dentro 1 mM. A quale potenziale lo ione è in equilibrio? (E = 30,5 · log(fuori/dentro), in mV) Rispondi in mV.",
+     "risposte": [
+      "30,5",
+      "30",
+      "30,5 mV",
+      "30 mV"
+     ],
+     "valore": 30.5,
+     "unita": "mV",
+     "tolleranza": 0.308,
+     "spiegazione": "fuori/dentro = 10: il logaritmo dice di quante potenze di 10 le due concentrazioni sono diverse.",
+     "passaggi": [
+      "10 : 1 = 10.",
+      "E = 30,5 mV."
+     ]
+    },
+    {
+     "id": "mem-0340",
+     "tipo": "scelta",
+     "domanda": "Una cellula vegetale messa in acqua distillata si gonfia ma non scoppia perché:",
+     "opzioni": [
+      "La membrana non lascia passare l’acqua",
+      "La cellula è già più concentrata dell’acqua",
+      "I cloroplasti consumano l’acqua in eccesso",
+      "La parete si oppone all’entrata di altra acqua",
+      "Il vacuolo espelle tutta l’acqua che entra"
+     ],
+     "risposta": 3,
+     "spiegazione": "La pressione sulla parete, il turgore, cresce finché bilancia l’osmosi. Una cellula animale senza parete si rompe.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0341",
+     "tipo": "scelta",
+     "domanda": "Si blocca la produzione di ATP. Quale passaggio continua per un po’ senza problemi?",
+     "opzioni": [
+      "La fagocitosi di un batterio",
+      "L’ossigeno che entra per diffusione",
+      "L’esocitosi di un ormone",
+      "Lo ione calcio pompato nel reticolo",
+      "La pompa sodio-potassio"
+     ],
+     "risposta": 1,
+     "spiegazione": "La diffusione segue il gradiente. Gli altri processi richiedono energia.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0342",
+     "tipo": "scelta",
+     "domanda": "La velocità con cui una sostanza entra in una cellula cresce con la concentrazione e poi si stabilizza. La sostanza passa:",
+     "opzioni": [
+      "Tramite un trasportatore che si satura",
+      "Per esocitosi da vescicole interne",
+      "Per osmosi attraverso le acquaporine",
+      "Soltanto quando la membrana si rompe",
+      "Per diffusione semplice fra i lipidi"
+     ],
+     "risposta": 0,
+     "spiegazione": "Con la diffusione semplice la velocità continuerebbe a crescere. Qui i trasportatori sono tutti occupati.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0343",
+     "tipo": "scelta",
+     "domanda": "Un veleno blocca la pompa sodio-potassio. Le cellule si gonfiano perché:",
+     "opzioni": [
+      "Le proteine escono e l’acqua entra al loro posto",
+      "Dentro si accumula potassio e l’acqua lo segue",
+      "Dentro si accumula sodio e l’acqua lo segue",
+      "Il glucosio non riesce più a uscire",
+      "La membrana diventa impermeabile all’acqua"
+     ],
+     "risposta": 2,
+     "spiegazione": "La pompa tiene bassa la quantità di ioni dentro la cellula: ferma lei, il gradiente si perde.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0344",
+     "tipo": "scelta",
+     "domanda": "Gli organismi che vivono al freddo hanno nelle membrane più acidi grassi insaturi, che servono a:",
+     "opzioni": [
+      "Impedire all’acqua di uscire",
+      "Mantenere la membrana fluida",
+      "Produrre calore bruciandosi",
+      "Legare meglio il colesterolo",
+      "Rendere la membrana più rigida"
+     ],
+     "risposta": 1,
+     "spiegazione": "Le pieghe dei doppi legami tengono distanti le code, che altrimenti si compatterebbero.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0345",
+     "tipo": "scelta",
+     "domanda": "Nella fibrosi cistica un canale per il cloruro non funziona e il muco è denso perché:",
+     "opzioni": [
+      "Più sali escono dalla cellula e più acqua li segue",
+      "Meno sali escono dalla cellula e meno acqua li segue",
+      "Il cloruro reagisce con le proteine del muco",
+      "Le cellule producono una quantità doppia di muco",
+      "L’acqua esce dal muco per evaporazione"
+     ],
+     "risposta": 1,
+     "spiegazione": "L’acqua si muove per osmosi: senza cloruro fuori, il muco non si idrata.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0346",
+     "tipo": "scelta",
+     "domanda": "Una bevanda per la reidratazione contiene sale e zucchero insieme perché:",
+     "opzioni": [
+      "Lo zucchero trasforma il sale in acqua",
+      "Insieme rendono la bevanda molto più concentrata del sangue, che si diluisce",
+      "Il sodio e il glucosio entrano insieme nell’intestino e l’acqua li segue",
+      "Il glucosio uccide i batteri che causano la diarrea",
+      "Il sale blocca l’assorbimento del glucosio"
+     ],
+     "risposta": 2,
+     "spiegazione": "È un cotrasporto: la stessa proteina porta sodio e glucosio. È un’idea semplice che ha salvato milioni di vite.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0347",
+     "tipo": "scelta",
+     "domanda": "Una sostanza piccola e lipofila, rispetto a uno ione, attraversa il doppio strato:",
+     "opzioni": [
+      "Alla stessa velocità",
+      "Solo con un canale",
+      "Molto più difficilmente",
+      "Molto più facilmente",
+      "Solo consumando ATP"
+     ],
+     "risposta": 3,
+     "spiegazione": "L’interno della membrana è idrofobo: uno ione dovrebbe lasciare l’acqua che lo circonda.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0348",
+     "tipo": "scelta",
+     "domanda": "Il LDL entra nelle cellule legandosi a un recettore. Se il recettore è difettoso:",
+     "opzioni": [
+      "Il colesterolo nel sangue aumenta",
+      "La membrana perde i fosfolipidi",
+      "Il fegato smette di produrre bile",
+      "Il colesterolo nel sangue diminuisce",
+      "Le cellule si riempiono di colesterolo"
+     ],
+     "risposta": 0,
+     "spiegazione": "È l’ipercolesterolemia familiare: le particelle restano in circolo e si depositano nelle arterie.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0349",
+     "tipo": "scelta",
+     "domanda": "Le giunzioni strette fra le cellule dell’intestino servono a:",
+     "opzioni": [
+      "Collegare il citoscheletro alla matrice",
+      "Impedire che le sostanze passino fra una cellula e l’altra",
+      "Far passare ioni da una cellula all’altra",
+      "Tenere unite le cellule quando il tessuto viene tirato e strappato",
+      "Trasmettere impulsi elettrici rapidi"
+     ],
+     "risposta": 1,
+     "spiegazione": "Così tutto deve attraversare le cellule, che scelgono cosa assorbire. A comunicare sono le giunzioni comunicanti.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0350",
+     "tipo": "scelta",
+     "domanda": "Il potenziale a riposo di un neurone è vicino a quello di equilibrio del potassio perché la membrana a riposo:",
+     "opzioni": [
+      "È impermeabile a tutti gli ioni",
+      "È molto più permeabile al potassio che al sodio",
+      "Ha solo canali per il cloruro aperti",
+      "È molto più permeabile al sodio che al potassio",
+      "Contiene la stessa quantità dei due ioni"
+     ],
+     "risposta": 1,
+     "spiegazione": "Uscendo, il potassio lascia dentro cariche negative. La pompa mantiene i gradienti.",
+     "passaggi": []
+    },
+    {
+     "id": "mem-0351",
+     "tipo": "scelta",
+     "domanda": "Una soluzione 0,3 M di urea ha la stessa osmolarità del sangue, ma i globuli rossi vi scoppiano perché:",
+     "opzioni": [
+      "L’urea scioglie i lipidi della membrana",
+      "L’urea reagisce con l’emoglobina",
+      "L’urea esce dalla cellula e l’acqua la segue",
+      "L’urea entra nella cellula e l’acqua la segue",
+      "L’urea blocca la pompa sodio-potassio"
+     ],
+     "risposta": 3,
+     "spiegazione": "Isosmotica non vuol dire isotonica: contano solo i soluti che non attraversano la membrana.",
+     "passaggi": []
     }
    ]
   },
@@ -24583,6 +25735,406 @@
       "50 · 2.",
       "Si ottengono 100 ATP."
      ]
+    },
+    {
+     "id": "met-0310",
+     "tipo": "testo",
+     "domanda": "Un processo produce 10 NADH, 2 FADH₂ e, in modo diretto, 4 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto? Rispondi in ATP.",
+     "risposte": [
+      "32",
+      "32 ATP"
+     ],
+     "valore": 32,
+     "unita": "ATP",
+     "tolleranza": 0,
+     "spiegazione": "10 · 2,5 + 2 · 1,5 + 4 = 32 ATP.",
+     "passaggi": [
+      "NADH: 25.",
+      "FADH₂: 3.",
+      "Con quelli diretti: 32."
+     ]
+    },
+    {
+     "id": "met-0311",
+     "tipo": "scelta",
+     "domanda": "Un processo produce 6 NADH, 2 FADH₂ e, in modo diretto, 2 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto?",
+     "opzioni": [
+      "10 ATP",
+      "20 ATP",
+      "18 ATP",
+      "24 ATP",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "6 · 2,5 + 2 · 1,5 + 2 = 20 ATP.",
+     "passaggi": [
+      "NADH: 15.",
+      "FADH₂: 3.",
+      "Con quelli diretti: 20."
+     ]
+    },
+    {
+     "id": "met-0312",
+     "tipo": "scelta",
+     "domanda": "Un processo produce 3 NADH, 1 FADH₂ e, in modo diretto, 1 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto?",
+     "opzioni": [
+      "12 ATP",
+      "9 ATP",
+      "20 ATP",
+      "5 ATP",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "10 ATP",
+     "spiegazione": "3 · 2,5 + 1 · 1,5 + 1 = 10 ATP.",
+     "passaggi": [
+      "NADH: 7,5.",
+      "FADH₂: 1,5.",
+      "Con quelli diretti: 10."
+     ]
+    },
+    {
+     "id": "met-0313",
+     "tipo": "testo",
+     "domanda": "Un processo produce 8 NADH, 4 FADH₂ e, in modo diretto, 2 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto? Rispondi in ATP.",
+     "risposte": [
+      "28",
+      "28 ATP"
+     ],
+     "valore": 28,
+     "unita": "ATP",
+     "tolleranza": 0,
+     "spiegazione": "8 · 2,5 + 4 · 1,5 + 2 = 28 ATP.",
+     "passaggi": [
+      "NADH: 20.",
+      "FADH₂: 6.",
+      "Con quelli diretti: 28."
+     ]
+    },
+    {
+     "id": "met-0314",
+     "tipo": "scelta",
+     "domanda": "Un processo produce 2 NADH, 0 FADH₂ e, in modo diretto, 2 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto?",
+     "opzioni": [
+      "8 ATP",
+      "14 ATP",
+      "5 ATP",
+      "4 ATP",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "7 ATP",
+     "spiegazione": "2 · 2,5 + 0 · 1,5 + 2 = 7 ATP.",
+     "passaggi": [
+      "NADH: 5.",
+      "FADH₂: 0.",
+      "Con quelli diretti: 7."
+     ]
+    },
+    {
+     "id": "met-0315",
+     "tipo": "scelta",
+     "domanda": "Un processo produce 4 NADH, 2 FADH₂ e, in modo diretto, 0 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto?",
+     "opzioni": [
+      "16 ATP",
+      "6 ATP",
+      "13 ATP",
+      "26 ATP",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "4 · 2,5 + 2 · 1,5 + 0 = 13 ATP.",
+     "passaggi": [
+      "NADH: 10.",
+      "FADH₂: 3.",
+      "Con quelli diretti: 13."
+     ]
+    },
+    {
+     "id": "met-0316",
+     "tipo": "testo",
+     "domanda": "Un processo produce 12 NADH, 2 FADH₂ e, in modo diretto, 6 ATP. Se ogni NADH vale 2,5 ATP e ogni FADH₂ 1,5, quanti ATP si ottengono in tutto? Rispondi in ATP.",
+     "risposte": [
+      "39",
+      "39 ATP"
+     ],
+     "valore": 39,
+     "unita": "ATP",
+     "tolleranza": 0,
+     "spiegazione": "12 · 2,5 + 2 · 1,5 + 6 = 39 ATP.",
+     "passaggi": [
+      "NADH: 30.",
+      "FADH₂: 3.",
+      "Con quelli diretti: 39."
+     ]
+    },
+    {
+     "id": "met-0317",
+     "tipo": "testo",
+     "domanda": "Un acido grasso saturo ha 16 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "risposte": [
+      "7"
+     ],
+     "valore": 7,
+     "tolleranza": 0,
+     "spiegazione": "Si formano 8 acetil-CoA e l’ultimo taglio ne dà due insieme: 8 − 1 = 7 giri.",
+     "passaggi": [
+      "16 : 2 = 8 acetil-CoA.",
+      "I tagli sono uno in meno: 7."
+     ]
+    },
+    {
+     "id": "met-0318",
+     "tipo": "scelta",
+     "domanda": "Un acido grasso saturo ha 18 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "opzioni": [
+      "7",
+      "8",
+      "9",
+      "18",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Si formano 9 acetil-CoA e l’ultimo taglio ne dà due insieme: 9 − 1 = 8 giri.",
+     "passaggi": [
+      "18 : 2 = 9 acetil-CoA.",
+      "I tagli sono uno in meno: 8."
+     ]
+    },
+    {
+     "id": "met-0319",
+     "tipo": "scelta",
+     "domanda": "Un acido grasso saturo ha 12 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "opzioni": [
+      "4",
+      "12",
+      "10",
+      "6",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "5",
+     "spiegazione": "Si formano 6 acetil-CoA e l’ultimo taglio ne dà due insieme: 6 − 1 = 5 giri.",
+     "passaggi": [
+      "12 : 2 = 6 acetil-CoA.",
+      "I tagli sono uno in meno: 5."
+     ]
+    },
+    {
+     "id": "met-0320",
+     "tipo": "testo",
+     "domanda": "Un acido grasso saturo ha 14 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "risposte": [
+      "6"
+     ],
+     "valore": 6,
+     "tolleranza": 0,
+     "spiegazione": "Si formano 7 acetil-CoA e l’ultimo taglio ne dà due insieme: 7 − 1 = 6 giri.",
+     "passaggi": [
+      "14 : 2 = 7 acetil-CoA.",
+      "I tagli sono uno in meno: 6."
+     ]
+    },
+    {
+     "id": "met-0321",
+     "tipo": "scelta",
+     "domanda": "Un acido grasso saturo ha 20 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "opzioni": [
+      "20",
+      "8",
+      "10",
+      "9",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Si formano 10 acetil-CoA e l’ultimo taglio ne dà due insieme: 10 − 1 = 9 giri.",
+     "passaggi": [
+      "20 : 2 = 10 acetil-CoA.",
+      "I tagli sono uno in meno: 9."
+     ]
+    },
+    {
+     "id": "met-0322",
+     "tipo": "scelta",
+     "domanda": "Un acido grasso saturo ha 10 atomi di carbonio. Quanti giri di β-ossidazione servono per ridurlo tutto ad acetil-CoA?",
+     "opzioni": [
+      "10",
+      "3",
+      "4",
+      "5",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "Si formano 5 acetil-CoA e l’ultimo taglio ne dà due insieme: 5 − 1 = 4 giri.",
+     "passaggi": [
+      "10 : 2 = 5 acetil-CoA.",
+      "I tagli sono uno in meno: 4."
+     ]
+    },
+    {
+     "id": "met-0323",
+     "tipo": "scelta",
+     "domanda": "Un veleno rende la membrana mitocondriale interna permeabile ai protoni. La cellula:",
+     "opzioni": [
+      "Consuma meno ossigeno e produce più ATP",
+      "Smette di consumare ossigeno e produce poco ATP",
+      "Consuma ossigeno e produce più ATP del normale",
+      "Smette di consumare glucosio e si raffredda",
+      "Consuma ossigeno ma produce poco ATP e molto calore"
+     ],
+     "risposta": 4,
+     "spiegazione": "Senza gradiente l’ATP sintasi si ferma, ma gli elettroni continuano a scorrere fino all’ossigeno.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0324",
+     "tipo": "scelta",
+     "domanda": "Il cianuro blocca il passaggio degli elettroni all’ossigeno. La prima conseguenza è che:",
+     "opzioni": [
+      "L’ossigeno nel sangue si esaurisce",
+      "Il gradiente di protoni aumenta senza limite",
+      "Il glucosio non entra più nelle cellule",
+      "NADH non si riossida e il ciclo di Krebs si ferma",
+      "La fermentazione si blocca per mancanza di ATP"
+     ],
+     "risposta": 3,
+     "spiegazione": "Senza NAD⁺ i passaggi che lo usano non possono andare avanti. L’ossigeno c’è ma non viene usato.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0325",
+     "tipo": "scelta",
+     "domanda": "Nei muscoli sotto sforzo il piruvato diventa lattato. Il vantaggio è che:",
+     "opzioni": [
+      "Si elimina l’acido prodotto dal ciclo di Krebs",
+      "Si producono altri due ATP dal piruvato",
+      "Si libera l’ossigeno contenuto nel piruvato",
+      "Si recupera NAD⁺ e la glicolisi può continuare",
+      "Si forma nuovo glucosio dentro il muscolo"
+     ],
+     "risposta": 3,
+     "spiegazione": "La trasformazione in lattato non dà energia: serve a non fermare la glicolisi.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0326",
+     "tipo": "scelta",
+     "domanda": "Un lievito cresce molto di più con l’ossigeno che senza, con lo stesso glucosio, perché:",
+     "opzioni": [
+      "Senza ossigeno il glucosio non viene demolito",
+      "La fermentazione consuma ATP in ogni tappa invece di produrne",
+      "La respirazione ricava molto più ATP da ogni glucosio",
+      "L’ossigeno è un nutriente ricco di energia",
+      "Con l’ossigeno il glucosio entra più in fretta"
+     ],
+     "risposta": 2,
+     "spiegazione": "Circa 30 ATP contro 2. L’alcol, scarto della fermentazione, contiene ancora molta energia.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0327",
+     "tipo": "scelta",
+     "domanda": "Si illumina una pianta con acqua che contiene ¹⁸O. L’ossigeno pesante si ritrova:",
+     "opzioni": [
+      "Nel glucosio prodotto",
+      "Nell’ATP dei cloroplasti",
+      "Nell’O₂ liberato",
+      "Nella CO₂ assorbita",
+      "Nella clorofilla"
+     ],
+     "risposta": 2,
+     "spiegazione": "L’ossigeno che respiriamo viene dall’acqua spezzata nella fase luminosa, non dalla CO₂.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0328",
+     "tipo": "scelta",
+     "domanda": "Al buio improvviso, in un cloroplasto, il ciclo di Calvin si ferma dopo poco perché:",
+     "opzioni": [
+      "Gli enzimi del ciclo sono distrutti dal buio",
+      "La CO₂ non può entrare senza luce",
+      "Finiscono ATP e NADPH prodotti alla luce",
+      "La clorofilla deve assorbire direttamente la CO₂",
+      "L’ossigeno accumulato lo blocca"
+     ],
+     "risposta": 2,
+     "spiegazione": "Il ciclo non usa la luce, ma dipende dai prodotti della fase luminosa.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0329",
+     "tipo": "scelta",
+     "domanda": "Dopo giorni senza mangiare il fegato produce corpi chetonici perché:",
+     "opzioni": [
+      "Servono a costruire nuove proteine muscolari",
+      "Il cervello può usare direttamente gli acidi grassi",
+      "Il cervello può usarli quando il glucosio scarseggia",
+      "Sono la forma in cui si accumula il glicogeno",
+      "Aiutano l’intestino ad assorbire i grassi"
+     ],
+     "risposta": 2,
+     "spiegazione": "Si formano dall’acetil-CoA dei grassi e attraversano la barriera del cervello, che gli acidi grassi non superano.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0330",
+     "tipo": "scelta",
+     "domanda": "L’insulina, dopo un pasto, fa diminuire il glucosio nel sangue soprattutto:",
+     "opzioni": [
+      "Stimolando il fegato a produrne di nuovo",
+      "Facendolo entrare in muscoli e grasso e formare glicogeno",
+      "Bloccando la glicolisi in tutte le cellule",
+      "Trasformandolo tutto in amminoacidi e proteine nel fegato",
+      "Eliminandolo con l’urina attraverso i reni"
+     ],
+     "risposta": 1,
+     "spiegazione": "Il glucagone, a digiuno, fa il contrario: scioglie il glicogeno e libera glucosio.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0331",
+     "tipo": "scelta",
+     "domanda": "Un prodotto finale blocca il primo enzima della sua via. Il vantaggio è:",
+     "opzioni": [
+      "Non sprecare materiali quando il prodotto basta",
+      "Accumulare gli intermedi della via",
+      "Produrre sempre la massima quantità possibile",
+      "Distruggere l’enzima dopo l’uso",
+      "Rendere la via irreversibile"
+     ],
+     "risposta": 0,
+     "spiegazione": "È il feedback negativo: quando il prodotto cala, l’enzima si riattiva.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0332",
+     "tipo": "scelta",
+     "domanda": "Le mele tagliate anneriscono meno con il succo di limone perché:",
+     "opzioni": [
+      "L’acidità e la vitamina C ostacolano l’enzima e l’ossidazione",
+      "Il limone aumenta la temperatura della superficie e secca la polpa",
+      "Il limone fa evaporare l’acqua della mela",
+      "L’acidità accelera l’enzima finché si consuma",
+      "Lo zucchero del limone nutre le cellule della mela"
+     ],
+     "risposta": 0,
+     "spiegazione": "L’enzima lavora a pH vicino a 6: con il limone il pH scende e rallenta.",
+     "passaggi": []
+    },
+    {
+     "id": "met-0333",
+     "tipo": "scelta",
+     "domanda": "Nella respirazione, la CO₂ che espiriamo si forma:",
+     "opzioni": [
+      "Dal piruvato e nel ciclo di Krebs",
+      "Dall’ossigeno che accetta gli elettroni",
+      "Nella catena di trasporto degli elettroni",
+      "Nella glicolisi, nel citoplasma",
+      "Dalla sintesi di ATP"
+     ],
+     "risposta": 0,
+     "spiegazione": "I carboni del glucosio escono come CO₂ prima della catena. L’ossigeno respirato diventa invece acqua.",
+     "passaggi": []
     }
    ]
   },
@@ -30817,6 +32369,422 @@
       "200 · 3.",
       "Servono 600 basi."
      ]
+    },
+    {
+     "id": "gen-0329",
+     "tipo": "testo",
+     "domanda": "In una PCR si parte da 10 molecole di DNA. Quante ce ne sono, al massimo, dopo 5 cicli?",
+     "risposte": [
+      "320"
+     ],
+     "valore": 320,
+     "tolleranza": 0,
+     "spiegazione": "A ogni ciclo raddoppiano: 10 · 2⁵ = 320.",
+     "passaggi": [
+      "2⁵ = 32.",
+      "10 · 32 = 320."
+     ]
+    },
+    {
+     "id": "gen-0330",
+     "tipo": "scelta",
+     "domanda": "In una PCR si parte da 3 molecole di DNA. Quante ce ne sono, al massimo, dopo 10 cicli?",
+     "opzioni": [
+      "30",
+      "3072",
+      "60",
+      "1536",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "A ogni ciclo raddoppiano: 3 · 2¹⁰ = 3072.",
+     "passaggi": [
+      "2¹⁰ = 1024.",
+      "3 · 1024 = 3072."
+     ]
+    },
+    {
+     "id": "gen-0331",
+     "tipo": "scelta",
+     "domanda": "In una PCR si parte da 25 molecole di DNA. Quante ce ne sono, al massimo, dopo 4 cicli?",
+     "opzioni": [
+      "16",
+      "200",
+      "400",
+      "100",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "A ogni ciclo raddoppiano: 25 · 2⁴ = 400.",
+     "passaggi": [
+      "2⁴ = 16.",
+      "25 · 16 = 400."
+     ]
+    },
+    {
+     "id": "gen-0332",
+     "tipo": "testo",
+     "domanda": "In una PCR si parte da 5 molecole di DNA. Quante ce ne sono, al massimo, dopo 6 cicli?",
+     "risposte": [
+      "320"
+     ],
+     "valore": 320,
+     "tolleranza": 0,
+     "spiegazione": "A ogni ciclo raddoppiano: 5 · 2⁶ = 320.",
+     "passaggi": [
+      "2⁶ = 64.",
+      "5 · 64 = 320."
+     ]
+    },
+    {
+     "id": "gen-0333",
+     "tipo": "scelta",
+     "domanda": "In una PCR si parte da 4 molecole di DNA. Quante ce ne sono, al massimo, dopo 8 cicli?",
+     "opzioni": [
+      "64",
+      "32",
+      "1024",
+      "512",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "A ogni ciclo raddoppiano: 4 · 2⁸ = 1024.",
+     "passaggi": [
+      "2⁸ = 256.",
+      "4 · 256 = 1024."
+     ]
+    },
+    {
+     "id": "gen-0334",
+     "tipo": "scelta",
+     "domanda": "In una PCR si parte da 100 molecole di DNA. Quante ce ne sono, al massimo, dopo 3 cicli?",
+     "opzioni": [
+      "600",
+      "800",
+      "400",
+      "300",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "A ogni ciclo raddoppiano: 100 · 2³ = 800.",
+     "passaggi": [
+      "2³ = 8.",
+      "100 · 8 = 800."
+     ]
+    },
+    {
+     "id": "gen-0335",
+     "tipo": "testo",
+     "domanda": "In una PCR si parte da 10 molecole di DNA. Quante ce ne sono, al massimo, dopo 7 cicli?",
+     "risposte": [
+      "1280"
+     ],
+     "valore": 1280,
+     "tolleranza": 0,
+     "spiegazione": "A ogni ciclo raddoppiano: 10 · 2⁷ = 1280.",
+     "passaggi": [
+      "2⁷ = 128.",
+      "10 · 128 = 1280."
+     ]
+    },
+    {
+     "id": "gen-0336",
+     "tipo": "testo",
+     "domanda": "Un plasmide circolare di 5 mila basi ha 3 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "risposte": [
+      "3"
+     ],
+     "valore": 3,
+     "tolleranza": 0,
+     "spiegazione": "Un cerchio tagliato una volta resta un pezzo solo: i frammenti sono quanti i tagli: 3.",
+     "passaggi": [
+      "Tagli: 3.",
+      "Frammenti: 3."
+     ]
+    },
+    {
+     "id": "gen-0337",
+     "tipo": "scelta",
+     "domanda": "Un frammento lineare di DNA di 5 mila basi ha 3 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "opzioni": [
+      "3",
+      "8",
+      "6",
+      "5",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "4",
+     "spiegazione": "Ogni taglio aggiunge un pezzo a quello di partenza: 4.",
+     "passaggi": [
+      "Tagli: 3.",
+      "Frammenti: 4."
+     ]
+    },
+    {
+     "id": "gen-0338",
+     "tipo": "scelta",
+     "domanda": "Un frammento lineare di DNA di 8 mila basi ha 2 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "opzioni": [
+      "2",
+      "4",
+      "3",
+      "6",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "Ogni taglio aggiunge un pezzo a quello di partenza: 3.",
+     "passaggi": [
+      "Tagli: 2.",
+      "Frammenti: 3."
+     ]
+    },
+    {
+     "id": "gen-0339",
+     "tipo": "testo",
+     "domanda": "Un plasmide circolare di 4 mila basi ha 1 sito di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "risposte": [
+      "1"
+     ],
+     "valore": 1,
+     "tolleranza": 0,
+     "spiegazione": "Un cerchio tagliato una volta resta un pezzo solo: i frammenti sono quanti i tagli: 1.",
+     "passaggi": [
+      "Tagli: 1.",
+      "Frammenti: 1."
+     ]
+    },
+    {
+     "id": "gen-0340",
+     "tipo": "scelta",
+     "domanda": "Un plasmide circolare di 6 mila basi ha 4 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "opzioni": [
+      "5",
+      "2",
+      "8",
+      "6",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "4",
+     "spiegazione": "Un cerchio tagliato una volta resta un pezzo solo: i frammenti sono quanti i tagli: 4.",
+     "passaggi": [
+      "Tagli: 4.",
+      "Frammenti: 4."
+     ]
+    },
+    {
+     "id": "gen-0341",
+     "tipo": "scelta",
+     "domanda": "Un frammento lineare di DNA di 12 mila basi ha 5 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "opzioni": [
+      "5",
+      "10",
+      "6",
+      "7",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "Ogni taglio aggiunge un pezzo a quello di partenza: 6.",
+     "passaggi": [
+      "Tagli: 5.",
+      "Frammenti: 6."
+     ]
+    },
+    {
+     "id": "gen-0342",
+     "tipo": "testo",
+     "domanda": "Un plasmide circolare di 10 mila basi ha 6 siti di taglio per un enzima di restrizione. Quanti frammenti si ottengono?",
+     "risposte": [
+      "6"
+     ],
+     "valore": 6,
+     "tolleranza": 0,
+     "spiegazione": "Un cerchio tagliato una volta resta un pezzo solo: i frammenti sono quanti i tagli: 6.",
+     "passaggi": [
+      "Tagli: 6.",
+      "Frammenti: 6."
+     ]
+    },
+    {
+     "id": "gen-0343",
+     "tipo": "scelta",
+     "domanda": "Quale mutazione cambia di solito di più una proteina?",
+     "opzioni": [
+      "La perdita di tre nucleotidi alla fine del gene",
+      "La sostituzione della terza base di un codone",
+      "La perdita di un nucleotide all’inizio del gene",
+      "La sostituzione di una base in un introne",
+      "La sostituzione di un amminoacido con uno simile"
+     ],
+     "risposta": 2,
+     "spiegazione": "Togliendo un nucleotide si sposta la lettura di tutti i codoni che seguono.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0344",
+     "tipo": "scelta",
+     "domanda": "Lo stesso gene produce proteine diverse nel fegato e nel cervello. È possibile grazie:",
+     "opzioni": [
+      "Alla perdita di DNA nelle cellule",
+      "Allo splicing alternativo",
+      "A un codice genetico diverso",
+      "A geni diversi nei due organi",
+      "Alla replicazione del solo gene utile"
+     ],
+     "risposta": 1,
+     "spiegazione": "Gli esoni dello stesso trascritto possono essere uniti in modi diversi. Il DNA delle cellule è lo stesso.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0345",
+     "tipo": "scelta",
+     "domanda": "Nell’esperimento di Meselson e Stahl, dopo una replicazione in ¹⁴N il DNA pesante dava una sola banda intermedia. Questo escludeva:",
+     "opzioni": [
+      "La complementarità delle basi",
+      "La presenza di azoto nel DNA",
+      "La replicazione conservativa",
+      "La struttura a doppia elica",
+      "La replicazione semiconservativa"
+     ],
+     "risposta": 2,
+     "spiegazione": "Se la doppia elica vecchia restasse intera si vedrebbero due bande, una pesante e una leggera.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0346",
+     "tipo": "scelta",
+     "domanda": "Un batterio E. coli cresce con lattosio ma senza glucosio. I geni del lattosio sono:",
+     "opzioni": [
+      "Spenti, perché il repressore è legato all’operatore",
+      "Attivi, perché il repressore si lega all’operatore",
+      "Spenti, perché manca il glucosio che li attiva",
+      "Attivi, perché il repressore si stacca e c’è l’attivatore",
+      "Attivi, perché il lattosio si lega al DNA"
+     ],
+     "risposta": 3,
+     "spiegazione": "Il lattosio allontana il repressore; la mancanza di glucosio fa arrivare la proteina che aiuta la polimerasi.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0347",
+     "tipo": "scelta",
+     "domanda": "Perché i farmaci che colpiscono i ribosomi batterici danneggiano poco i nostri?",
+     "opzioni": [
+      "I ribosomi batterici sono fatti di sole proteine",
+      "I ribosomi batterici sono 70S e i nostri del citoplasma 80S",
+      "I ribosomi batterici sono 80S e i nostri 70S",
+      "Le nostre cellule non usano ribosomi ma il nucleo",
+      "I batteri usano un codice genetico tutto loro, diverso dal nostro"
+     ],
+     "risposta": 1,
+     "spiegazione": "Restano possibili effetti sui mitocondri, che hanno ribosomi simili a quelli batterici.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0348",
+     "tipo": "scelta",
+     "domanda": "Si può produrre insulina umana in un batterio perché:",
+     "opzioni": [
+      "L’mRNA umano si trasforma in batterico",
+      "Il batterio ha già il gene dell’insulina",
+      "L’insulina è uno zucchero facile da copiare",
+      "Il batterio elimina gli introni come le nostre cellule",
+      "Il codice genetico è praticamente universale"
+     ],
+     "risposta": 4,
+     "spiegazione": "Bisogna però dare al batterio il gene senza introni, perché lui non sa toglierli.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0349",
+     "tipo": "scelta",
+     "domanda": "Un filamento stampo di DNA è 3′-TACGGA-5′. L’mRNA prodotto è:",
+     "opzioni": [
+      "3′-AUGCCU-5′",
+      "5′-UACGGA-3′",
+      "5′-AUGCCU-3′",
+      "5′-ATGCCT-3′",
+      "5′-UCCGUA-3′"
+     ],
+     "risposta": 2,
+     "spiegazione": "L’mRNA è complementare e antiparallelo allo stampo, con U al posto di T.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0350",
+     "tipo": "scelta",
+     "domanda": "Nelle cellule femminili dei mammiferi uno dei due cromosomi X è inattivo. Il gatto a macchie nere e arancioni mostra che:",
+     "opzioni": [
+      "Il gene del colore sta sul cromosoma Y",
+      "Il colore dipende dalla temperatura della pelle durante la crescita",
+      "L’X spento è sempre quello materno",
+      "L’X spento è scelto a caso e poi si mantiene nelle cellule figlie",
+      "Le due X sono attive in ogni cellula del pelo"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni macchia deriva da una cellula embrionale che aveva spento l’una o l’altra X.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0351",
+     "tipo": "scelta",
+     "domanda": "Nel filamento in ritardo la DNA polimerasi lavora a pezzi perché:",
+     "opzioni": [
+      "I nucleotidi arrivano a gruppi di tre",
+      "Può allungare una catena solo da 3′ a 5′",
+      "Ha bisogno di fermarsi per correggere",
+      "Può allungare una catena solo da 5′ a 3′",
+      "Trova molti introni lungo il percorso"
+     ],
+     "risposta": 3,
+     "spiegazione": "I due filamenti sono antiparalleli e la forca si apre in un solo verso: nascono i frammenti di Okazaki.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0352",
+     "tipo": "scelta",
+     "domanda": "Una sostanza chimica metila il DNA vicino all’inizio di un gene. Di solito il gene:",
+     "opzioni": [
+      "Cambia la sua sequenza di basi",
+      "Si esprime di meno",
+      "Produce una proteina più lunga",
+      "Viene eliminato dal cromosoma",
+      "Si esprime di più"
+     ],
+     "risposta": 1,
+     "spiegazione": "È una modifica epigenetica: la sequenza resta uguale ma diventa meno accessibile.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0353",
+     "tipo": "scelta",
+     "domanda": "L’enzima telomerasi è attivo nella maggior parte dei tumori. Permette alle cellule di:",
+     "opzioni": [
+      "Dividersi senza duplicare il DNA",
+      "Produrre ATP senza ossigeno",
+      "Evitare la formazione del fuso",
+      "Dividersi senza accorciare i cromosomi fino a fermarsi",
+      "Riparare tutte le mutazioni del DNA prima della mitosi"
+     ],
+     "risposta": 3,
+     "spiegazione": "A ogni divisione le estremità si accorciano. Le cellule normali, dopo un certo numero di volte, smettono.",
+     "passaggi": []
+    },
+    {
+     "id": "gen-0354",
+     "tipo": "scelta",
+     "domanda": "Un RNA corto, complementare a un mRNA, viene inserito in una cellula. L’effetto più probabile è:",
+     "opzioni": [
+      "Una proteina diversa, perché cambia il gene",
+      "Meno DNA, perché il gene viene tagliato",
+      "Più proteina, perché l’mRNA viene copiato",
+      "Meno proteina, perché l’mRNA viene bloccato o distrutto",
+      "Nessun effetto, perché l’RNA non si appaia con l’RNA"
+     ],
+     "risposta": 3,
+     "spiegazione": "È l’interferenza a RNA: si spegne un gene senza modificarlo.",
+     "passaggi": []
     }
    ]
   },
@@ -36713,6 +38681,578 @@
       "La probabilità del genotipo aa è 1/2.",
       "Ci si attendono 100 figli malati."
      ]
+    },
+    {
+     "id": "ere-0311",
+     "tipo": "testo",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 2 figli. Qual è la probabilità che nessuno sia malato? Rispondi in %.",
+     "risposte": [
+      "56,25",
+      "56,2",
+      "56",
+      "56,25 %",
+      "56,2 %",
+      "56 %"
+     ],
+     "valore": 56.25,
+     "unita": "%",
+     "tolleranza": 0.568,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 56,25%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "(3/4) moltiplicato 2 volte.",
+      "Il risultato è 56,25%."
+     ]
+    },
+    {
+     "id": "ere-0312",
+     "tipo": "scelta",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 2 figli. Qual è la probabilità che uno solo sia malato?",
+     "opzioni": [
+      "37,5 %",
+      "25 %",
+      "62,5 %",
+      "75 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 37,5%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "I casi possibili sono 2, ognuno con probabilità 0,1875.",
+      "Il risultato è 37,5%."
+     ]
+    },
+    {
+     "id": "ere-0313",
+     "tipo": "scelta",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 3 figli. Qual è la probabilità che nessuno sia malato?",
+     "opzioni": [
+      "75 %",
+      "25 %",
+      "42,19 %",
+      "57,81 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 42,19%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "(3/4) moltiplicato 3 volte.",
+      "Il risultato è 42,19%."
+     ]
+    },
+    {
+     "id": "ere-0314",
+     "tipo": "testo",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 2 figli. Qual è la probabilità che esattamente 2 siano malati? Rispondi in %.",
+     "risposte": [
+      "6,25",
+      "6,2",
+      "6,25 %",
+      "6,2 %"
+     ],
+     "valore": 6.25,
+     "unita": "%",
+     "tolleranza": 0.0631,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 6,25%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "I casi possibili sono 1, ognuno con probabilità 0,0625.",
+      "Il risultato è 6,25%."
+     ]
+    },
+    {
+     "id": "ere-0315",
+     "tipo": "scelta",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 3 figli. Qual è la probabilità che uno solo sia malato?",
+     "opzioni": [
+      "25 %",
+      "84,38 %",
+      "57,81 %",
+      "75 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "42,19 %",
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 42,19%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "I casi possibili sono 3, ognuno con probabilità 0,1406.",
+      "Il risultato è 42,19%."
+     ]
+    },
+    {
+     "id": "ere-0316",
+     "tipo": "scelta",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 4 figli. Qual è la probabilità che nessuno sia malato?",
+     "opzioni": [
+      "75 %",
+      "68,36 %",
+      "25 %",
+      "31,64 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 31,64%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "(3/4) moltiplicato 4 volte.",
+      "Il risultato è 31,64%."
+     ]
+    },
+    {
+     "id": "ere-0317",
+     "tipo": "testo",
+     "domanda": "Due portatori sani di una malattia recessiva hanno 4 figli. Qual è la probabilità che uno solo sia malato? Rispondi in %.",
+     "risposte": [
+      "42,1875",
+      "42,19",
+      "42,2",
+      "42",
+      "42,1875 %",
+      "42,19 %",
+      "42,2 %",
+      "42 %"
+     ],
+     "valore": 42.1875,
+     "unita": "%",
+     "tolleranza": 0.426,
+     "spiegazione": "Per ogni figlio la probabilità è 1/4 di essere malato e 3/4 di non esserlo: qui 42,19%.",
+     "passaggi": [
+      "Le nascite sono indipendenti: le probabilità si moltiplicano.",
+      "I casi possibili sono 4, ognuno con probabilità 0,1055.",
+      "Il risultato è 42,19%."
+     ]
+    },
+    {
+     "id": "ere-0318",
+     "tipo": "testo",
+     "domanda": "In un reincrocio 80 figli su 1000 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma? Rispondi in cM.",
+     "risposte": [
+      "8",
+      "8 cM"
+     ],
+     "valore": 8,
+     "unita": "cM",
+     "tolleranza": 0,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 80 : 1000 · 100 = 8.",
+     "passaggi": [
+      "80 : 1000 = 0,08.",
+      "Cioè 8%: 8 cM."
+     ]
+    },
+    {
+     "id": "ere-0319",
+     "tipo": "scelta",
+     "domanda": "In un reincrocio 30 figli su 200 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma?",
+     "opzioni": [
+      "15 cM",
+      "7,5 cM",
+      "85 cM",
+      "30 cM",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 30 : 200 · 100 = 15.",
+     "passaggi": [
+      "30 : 200 = 0,15.",
+      "Cioè 15%: 15 cM."
+     ]
+    },
+    {
+     "id": "ere-0320",
+     "tipo": "scelta",
+     "domanda": "In un reincrocio 45 figli su 500 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma?",
+     "opzioni": [
+      "4,5 cM",
+      "18 cM",
+      "9 cM",
+      "91 cM",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 45 : 500 · 100 = 9.",
+     "passaggi": [
+      "45 : 500 = 0,09.",
+      "Cioè 9%: 9 cM."
+     ]
+    },
+    {
+     "id": "ere-0321",
+     "tipo": "testo",
+     "domanda": "In un reincrocio 60 figli su 400 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma? Rispondi in cM.",
+     "risposte": [
+      "15",
+      "15 cM"
+     ],
+     "valore": 15,
+     "unita": "cM",
+     "tolleranza": 0,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 60 : 400 · 100 = 15.",
+     "passaggi": [
+      "60 : 400 = 0,15.",
+      "Cioè 15%: 15 cM."
+     ]
+    },
+    {
+     "id": "ere-0322",
+     "tipo": "scelta",
+     "domanda": "In un reincrocio 12 figli su 300 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma?",
+     "opzioni": [
+      "2 cM",
+      "8 cM",
+      "4 cM",
+      "96 cM",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 12 : 300 · 100 = 4.",
+     "passaggi": [
+      "12 : 300 = 0,04.",
+      "Cioè 4%: 4 cM."
+     ]
+    },
+    {
+     "id": "ere-0323",
+     "tipo": "scelta",
+     "domanda": "In un reincrocio 90 figli su 600 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma?",
+     "opzioni": [
+      "85 cM",
+      "30 cM",
+      "7,5 cM",
+      "15 cM",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 90 : 600 · 100 = 15.",
+     "passaggi": [
+      "90 : 600 = 0,15.",
+      "Cioè 15%: 15 cM."
+     ]
+    },
+    {
+     "id": "ere-0324",
+     "tipo": "testo",
+     "domanda": "In un reincrocio 17 figli su 100 mostrano combinazioni diverse da quelle dei genitori. Quanto distano i due geni sul cromosoma? Rispondi in cM.",
+     "risposte": [
+      "17",
+      "17 cM"
+     ],
+     "valore": 17,
+     "unita": "cM",
+     "tolleranza": 0,
+     "spiegazione": "La distanza in centimorgan è la percentuale di ricombinanti: 17 : 100 · 100 = 17.",
+     "passaggi": [
+      "17 : 100 = 0,17.",
+      "Cioè 17%: 17 cM."
+     ]
+    },
+    {
+     "id": "ere-0325",
+     "tipo": "testo",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 100. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana? Rispondi in %.",
+     "risposte": [
+      "18",
+      "18 %"
+     ],
+     "valore": 18,
+     "unita": "%",
+     "tolleranza": 0.182,
+     "spiegazione": "La frequenza dell’allele è q = √(1/100) = 0,1; i portatori sono 2pq = 18%.",
+     "passaggi": [
+      "q = 0,1 e p = 0,9.",
+      "2 · 0,9 · 0,1 = 0,18."
+     ]
+    },
+    {
+     "id": "ere-0326",
+     "tipo": "scelta",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 400. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana?",
+     "opzioni": [
+      "9,5 %",
+      "5 %",
+      "4,75 %",
+      "0,5 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La frequenza dell’allele è q = √(1/400) = 0,05; i portatori sono 2pq = 9,5%.",
+     "passaggi": [
+      "q = 0,05 e p = 0,95.",
+      "2 · 0,95 · 0,05 = 0,095."
+     ]
+    },
+    {
+     "id": "ere-0327",
+     "tipo": "scelta",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 2500. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana?",
+     "opzioni": [
+      "2 %",
+      "1,96 %",
+      "3,92 %",
+      "0,08 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "La frequenza dell’allele è q = √(1/2500) = 0,02; i portatori sono 2pq = 3,92%.",
+     "passaggi": [
+      "q = 0,02 e p = 0,98.",
+      "2 · 0,98 · 0,02 = 0,0392."
+     ]
+    },
+    {
+     "id": "ere-0328",
+     "tipo": "testo",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 10000. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana? Rispondi in %.",
+     "risposte": [
+      "1,98",
+      "2",
+      "1,98 %",
+      "2 %"
+     ],
+     "valore": 1.98,
+     "unita": "%",
+     "tolleranza": 0.02,
+     "spiegazione": "La frequenza dell’allele è q = √(1/10000) = 0,01; i portatori sono 2pq = 1,98%.",
+     "passaggi": [
+      "q = 0,01 e p = 0,99.",
+      "2 · 0,99 · 0,01 = 0,0198."
+     ]
+    },
+    {
+     "id": "ere-0329",
+     "tipo": "scelta",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 1600. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana?",
+     "opzioni": [
+      "9,75 %",
+      "2,5 %",
+      "0,125 %",
+      "2,44 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "4,875 %",
+     "spiegazione": "La frequenza dell’allele è q = √(1/1600) = 0,025; i portatori sono 2pq = 4,875%.",
+     "passaggi": [
+      "q = 0,025 e p = 0,975.",
+      "2 · 0,975 · 0,025 ≈ 0,0488."
+     ]
+    },
+    {
+     "id": "ere-0330",
+     "tipo": "scelta",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 625. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana?",
+     "opzioni": [
+      "0,32 %",
+      "7,68 %",
+      "3,84 %",
+      "4 %",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "La frequenza dell’allele è q = √(1/625) = 0,04; i portatori sono 2pq = 7,68%.",
+     "passaggi": [
+      "q = 0,04 e p = 0,96.",
+      "2 · 0,96 · 0,04 = 0,0768."
+     ]
+    },
+    {
+     "id": "ere-0331",
+     "tipo": "testo",
+     "domanda": "Una malattia recessiva colpisce 1 persona su 25. Secondo Hardy-Weinberg, quale percentuale della popolazione è portatrice sana? Rispondi in %.",
+     "risposte": [
+      "32",
+      "32 %"
+     ],
+     "valore": 32,
+     "unita": "%",
+     "tolleranza": 0.323,
+     "spiegazione": "La frequenza dell’allele è q = √(1/25) = 0,2; i portatori sono 2pq = 32%.",
+     "passaggi": [
+      "q = 0,2 e p = 0,8.",
+      "2 · 0,8 · 0,2 = 0,32."
+     ]
+    },
+    {
+     "id": "ere-0332",
+     "tipo": "scelta",
+     "domanda": "Un padre daltonico e una madre non portatrice hanno figli. La probabilità che un figlio maschio sia daltonico è:",
+     "opzioni": [
+      "50%",
+      "75%",
+      "25%",
+      "100%",
+      "0%"
+     ],
+     "risposta": 4,
+     "spiegazione": "Il gene è sull’X e ai maschi il padre passa l’Y. Le figlie saranno invece tutte portatrici.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0333",
+     "tipo": "scelta",
+     "domanda": "Una malattia compare in ogni generazione, colpisce maschi e femmine allo stesso modo e ogni malato ha almeno un genitore malato. È probabilmente:",
+     "opzioni": [
+      "Recessiva legata all’X",
+      "Mitocondriale",
+      "Autosomica recessiva",
+      "Legata al cromosoma Y",
+      "Autosomica dominante"
+     ],
+     "risposta": 4,
+     "spiegazione": "Se fosse recessiva potrebbe saltare generazioni. Una mitocondriale passerebbe solo dalle madri.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0334",
+     "tipo": "scelta",
+     "domanda": "Due genitori sordi dalla nascita per una causa recessiva hanno solo figli udenti. La spiegazione più semplice è che:",
+     "opzioni": [
+      "La sordità è diventata dominante",
+      "I figli hanno tutti una nuova mutazione",
+      "La sordità è un carattere legato all’Y",
+      "I genitori hanno mutazioni in geni diversi",
+      "I genitori hanno la mutazione nello stesso gene"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni genitore dà una copia funzionante del gene che nell’altro è mutato: si chiama complementazione.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0335",
+     "tipo": "scelta",
+     "domanda": "Una persona di gruppo AB e una di gruppo 0 non possono avere un figlio di gruppo:",
+     "opzioni": [
+      "A",
+      "A oppure B",
+      "B",
+      "AB",
+      "A, se è femmina"
+     ],
+     "risposta": 3,
+     "spiegazione": "Il genitore 0 dà sempre l’allele i: i figli sono Iᴬi oppure Iᴮi, quindi A o B.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0336",
+     "tipo": "scelta",
+     "domanda": "Un incrocio dà 9/16 rossi, 7/16 bianchi. Vuol dire che per il rosso servono:",
+     "opzioni": [
+      "Alleli codominanti di un solo gene",
+      "Due alleli dominanti dello stesso gene",
+      "Almeno un allele dominante in uno dei due geni",
+      "Due alleli recessivi in uno dei due geni",
+      "Almeno un allele dominante in tutti e due i geni"
+     ],
+     "risposta": 4,
+     "spiegazione": "9/16 è la classe con A_ e B_. Gli altri tre gruppi, 3 + 3 + 1, si sommano: è epistasi.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0337",
+     "tipo": "scelta",
+     "domanda": "Una malattia mitocondriale della madre passa:",
+     "opzioni": [
+      "Solo se anche il padre è malato",
+      "Solo alle figlie",
+      "A metà dei figli",
+      "Solo ai figli maschi",
+      "A tutti i figli e le figlie"
+     ],
+     "risposta": 4,
+     "spiegazione": "I mitocondri arrivano quasi solo dalla cellula uovo. La gravità però può essere diversa, perché ognuno riceve una quota variabile di quelli mutati.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0338",
+     "tipo": "scelta",
+     "domanda": "Due piante con fiori rosa, incrociate, danno 1/4 rossi, 1/2 rosa e 1/4 bianchi. È un caso di:",
+     "opzioni": [
+      "Eredità legata al sesso",
+      "Epistasi",
+      "Codominanza",
+      "Alleli multipli",
+      "Dominanza incompleta"
+     ],
+     "risposta": 4,
+     "spiegazione": "L’eterozigote ha un aspetto intermedio. Nella codominanza si vedrebbero tutti e due i caratteri insieme, come nel gruppo AB.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0339",
+     "tipo": "scelta",
+     "domanda": "Una donna sana ha un fratello con una malattia autosomica recessiva; i genitori sono sani. La probabilità che lei sia portatrice è:",
+     "opzioni": [
+      "1/2",
+      "1/4",
+      "2/3",
+      "1/3",
+      "3/4"
+     ],
+     "risposta": 2,
+     "spiegazione": "I casi possibili sono AA, Aa, aA e aa; sapendo che è sana si esclude aa e restano 2 portatrici su 3.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0340",
+     "tipo": "scelta",
+     "domanda": "Perché la trisomia 21 è compatibile con la vita e quella di altri cromosomi quasi mai?",
+     "opzioni": [
+      "Il cromosoma 21 è il più grande di tutti",
+      "Il cromosoma 21 non entra nei gameti",
+      "Il cromosoma 21 non porta geni",
+      "La copia in più viene spenta del tutto",
+      "Il cromosoma 21 porta pochi geni"
+     ],
+     "risposta": 4,
+     "spiegazione": "Una copia in più altera la quantità di tutte le proteine codificate: con meno geni lo squilibrio è minore.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0341",
+     "tipo": "scelta",
+     "domanda": "Due geni distano 60 cM sullo stesso cromosoma. In un incrocio si comportano:",
+     "opzioni": [
+      "Come se fossero su cromosomi diversi",
+      "Come se fossero sempre ereditati insieme",
+      "Senza mai dare figli ricombinanti",
+      "Con il 60% di figli ricombinanti",
+      "Come un unico gene con quattro alleli"
+     ],
+     "risposta": 0,
+     "spiegazione": "La ricombinazione osservata non supera il 50%: oltre quella distanza i geni sembrano indipendenti.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0342",
+     "tipo": "scelta",
+     "domanda": "L’altezza varia in modo continuo nella popolazione perché dipende:",
+     "opzioni": [
+      "Da un gene legato all’X",
+      "Da un gene con due alleli",
+      "Da molti geni e dall’ambiente",
+      "Soltanto dall’alimentazione",
+      "Da una mutazione recente"
+     ],
+     "risposta": 2,
+     "spiegazione": "Tanti geni con effetti piccoli, più cibo e salute, danno una distribuzione a campana.",
+     "passaggi": []
+    },
+    {
+     "id": "ere-0343",
+     "tipo": "scelta",
+     "domanda": "Un figlio ha una malattia dominante, ma i genitori e i nonni no. Fra le ipotesi, la più ragionevole è:",
+     "opzioni": [
+      "Tutti e due i genitori sono portatori sani",
+      "La malattia è diventata recessiva nel figlio",
+      "Il figlio ha ricevuto due alleli recessivi",
+      "La malattia è legata al cromosoma Y",
+      "Una nuova mutazione in un gamete di un genitore"
+     ],
+     "risposta": 4,
+     "spiegazione": "Di un carattere dominante a penetranza completa non esistono portatori sani. L’acondroplasia nasce spesso così.",
+     "passaggi": []
     }
    ]
   },
@@ -37394,7 +39934,7 @@
     {
      "id": "evo-0038",
      "tipo": "scelta",
-     "domanda": "In un reperto resta il 1,56% del carbonio-14 iniziale. Quanti anni sono passati? (emivita del carbonio-14: 5730 anni)",
+     "domanda": "In un reperto resta l’1,56% del carbonio-14 iniziale. Quanti anni sono passati? (emivita del carbonio-14: 5730 anni)",
      "opzioni": [
       "40110 anni",
       "34380 anni",
@@ -37403,7 +39943,7 @@
       "Nessuna delle precedenti"
      ],
      "risposta": 1,
-     "spiegazione": "Il 1,56% corrisponde a 6 dimezzamenti (100 : 2⁶), quindi 6 · 5730 = 34380 anni.",
+     "spiegazione": "L’1,56% corrisponde a 6 dimezzamenti (100 : 2⁶), quindi 6 · 5730 = 34380 anni.",
      "passaggi": [
       "Ogni emivita lascia metà del carbonio-14.",
       "100 : 2⁶ = 1,56%.",
@@ -37500,7 +40040,7 @@
      "passaggi": [
       "Ogni emivita dimezza la quantità.",
       "100 : 2⁶.",
-      "Resta il 1,562%."
+      "Resta l’1,562%."
      ]
     },
     {
@@ -38025,7 +40565,7 @@
     {
      "id": "evo-0072",
      "tipo": "scelta",
-     "domanda": "Una popolazione cresce del 1% ogni anno. Con la regola del 70 (anni di raddoppio ≈ 70 : tasso percentuale), in quanti anni raddoppia?",
+     "domanda": "Una popolazione cresce dell’1% ogni anno. Con la regola del 70 (anni di raddoppio ≈ 70 : tasso percentuale), in quanti anni raddoppia?",
      "opzioni": [
       "100 anni",
       "23,33 anni",
@@ -38176,7 +40716,7 @@
     {
      "id": "evo-0080",
      "tipo": "scelta",
-     "domanda": "Due specie mostrano una divergenza del 8% nelle sequenze di un gene. Se ogni ramo accumula l'1% di differenze ogni milione di anni, da quanti milioni di anni si sono separate?",
+     "domanda": "Due specie mostrano una divergenza dell’8% nelle sequenze di un gene. Se ogni ramo accumula l'1% di differenze ogni milione di anni, da quanti milioni di anni si sono separate?",
      "opzioni": [
       "2 milioni di anni",
       "16 milioni di anni",
@@ -38195,7 +40735,7 @@
     {
      "id": "evo-0081",
      "tipo": "testo",
-     "domanda": "Due specie mostrano una divergenza del 1% nelle sequenze di un gene. Se ogni ramo accumula l'1% di differenze ogni milione di anni, da quanti milioni di anni si sono separate?",
+     "domanda": "Due specie mostrano una divergenza dell’1% nelle sequenze di un gene. Se ogni ramo accumula l'1% di differenze ogni milione di anni, da quanti milioni di anni si sono separate?",
      "risposte": [
       "0,5",
       "0,5 milioni di anni"
@@ -42787,6 +45327,311 @@
       "q² = 0,81.",
       "Ci si aspettano 162 individui."
      ]
+    },
+    {
+     "id": "evo-0323",
+     "tipo": "testo",
+     "domanda": "In una popolazione ci sono 30 individui AA, 40 Aa e 30 aa. Quanto vale la frequenza dell’allele A?",
+     "risposte": [
+      "0,5"
+     ],
+     "valore": 0.5,
+     "tolleranza": 0.0051,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (60 + 40) : 200 = 0,5.",
+     "passaggi": [
+      "Copie di A: 100.",
+      "Alleli in tutto: 200.",
+      "100 : 200 = 0,5."
+     ]
+    },
+    {
+     "id": "evo-0324",
+     "tipo": "scelta",
+     "domanda": "In una popolazione ci sono 50 individui AA, 20 Aa e 30 aa. Quanto vale la frequenza dell’allele A?",
+     "opzioni": [
+      "0,6",
+      "0,4",
+      "0,5",
+      "0,7",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (100 + 20) : 200 = 0,6.",
+     "passaggi": [
+      "Copie di A: 120.",
+      "Alleli in tutto: 200.",
+      "120 : 200 = 0,6."
+     ]
+    },
+    {
+     "id": "evo-0325",
+     "tipo": "scelta",
+     "domanda": "In una popolazione ci sono 10 individui AA, 60 Aa e 30 aa. Quanto vale la frequenza dell’allele A?",
+     "opzioni": [
+      "0,4",
+      "0,6",
+      "0,7",
+      "0,1",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (20 + 60) : 200 = 0,4.",
+     "passaggi": [
+      "Copie di A: 80.",
+      "Alleli in tutto: 200.",
+      "80 : 200 = 0,4."
+     ]
+    },
+    {
+     "id": "evo-0326",
+     "tipo": "testo",
+     "domanda": "In una popolazione ci sono 64 individui AA, 32 Aa e 4 aa. Quanto vale la frequenza dell’allele A?",
+     "risposte": [
+      "0,8"
+     ],
+     "valore": 0.8,
+     "tolleranza": 0.00808,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (128 + 32) : 200 = 0,8.",
+     "passaggi": [
+      "Copie di A: 160.",
+      "Alleli in tutto: 200.",
+      "160 : 200 = 0,8."
+     ]
+    },
+    {
+     "id": "evo-0327",
+     "tipo": "scelta",
+     "domanda": "In una popolazione ci sono 20 individui AA, 40 Aa e 140 aa. Quanto vale la frequenza dell’allele A?",
+     "opzioni": [
+      "0,3",
+      "0,8",
+      "0,1",
+      "0,2",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (40 + 40) : 400 = 0,2.",
+     "passaggi": [
+      "Copie di A: 80.",
+      "Alleli in tutto: 400.",
+      "80 : 400 = 0,2."
+     ]
+    },
+    {
+     "id": "evo-0328",
+     "tipo": "scelta",
+     "domanda": "In una popolazione ci sono 45 individui AA, 30 Aa e 25 aa. Quanto vale la frequenza dell’allele A?",
+     "opzioni": [
+      "1,2",
+      "0,45",
+      "0,4",
+      "0,75",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "0,6",
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (90 + 30) : 200 = 0,6.",
+     "passaggi": [
+      "Copie di A: 120.",
+      "Alleli in tutto: 200.",
+      "120 : 200 = 0,6."
+     ]
+    },
+    {
+     "id": "evo-0329",
+     "tipo": "testo",
+     "domanda": "In una popolazione ci sono 90 individui AA, 60 Aa e 50 aa. Quanto vale la frequenza dell’allele A?",
+     "risposte": [
+      "0,6"
+     ],
+     "valore": 0.6,
+     "tolleranza": 0.00606,
+     "spiegazione": "Ogni AA porta due copie di A e ogni Aa una: (180 + 60) : 400 = 0,6.",
+     "passaggi": [
+      "Copie di A: 240.",
+      "Alleli in tutto: 400.",
+      "240 : 400 = 0,6."
+     ]
+    },
+    {
+     "id": "evo-0330",
+     "tipo": "scelta",
+     "domanda": "In una popolazione di batteri mai trattata con antibiotici si trovano già alcuni resistenti. Questo mostra che:",
+     "opzioni": [
+      "I batteri resistenti sono una specie diversa",
+      "L’antibiotico provoca proprio la mutazione che serve",
+      "I batteri imparano a difendersi dal farmaco",
+      "La resistenza si sviluppa solo con l’uso",
+      "La mutazione avviene prima e l’antibiotico seleziona"
+     ],
+     "risposta": 4,
+     "spiegazione": "Le mutazioni sono casuali. Il farmaco elimina gli altri e lascia spazio ai resistenti.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0331",
+     "tipo": "scelta",
+     "domanda": "L’allele dell’anemia falciforme è frequente dove c’è la malaria perché:",
+     "opzioni": [
+      "La malaria provoca la mutazione nei globuli rossi",
+      "Gli omozigoti malati sono immuni a ogni infezione",
+      "Gli eterozigoti sono più protetti dalla malaria",
+      "Il clima caldo rende dominante l’allele",
+      "La zanzara trasmette l’allele da una persona all’altra"
+     ],
+     "risposta": 2,
+     "spiegazione": "È un vantaggio dell’eterozigote: l’allele resta anche se chi ne ha due copie si ammala.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0332",
+     "tipo": "scelta",
+     "domanda": "Dieci uccelli arrivano su un’isola e danno origine a una popolazione con molti individui a becco giallo, rari sul continente. È:",
+     "opzioni": [
+      "Selezione stabilizzante",
+      "Effetto del fondatore",
+      "Evoluzione convergente",
+      "Selezione sessuale",
+      "Coevoluzione"
+     ],
+     "risposta": 1,
+     "spiegazione": "Il piccolo gruppo di partenza aveva per caso alleli poco rappresentativi: è deriva genetica.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0333",
+     "tipo": "scelta",
+     "domanda": "L’ala di un pipistrello e quella di una farfalla sono strutture:",
+     "opzioni": [
+      "Analoghe, perché hanno la stessa funzione ma origine diversa",
+      "Vestigiali, perché derivano da organi inutili",
+      "Analoghe, perché hanno la stessa origine embrionale",
+      "Omologhe, perché servono tutte e due a volare anche se diverse",
+      "Omologhe, perché hanno la stessa origine e funzione"
+     ],
+     "risposta": 0,
+     "spiegazione": "L’ala del pipistrello è invece omologa al braccio umano e alla pinna della balena.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0334",
+     "tipo": "scelta",
+     "domanda": "I neonati molto piccoli o molto grandi hanno più rischi di quelli di peso medio. Su questo carattere agisce una selezione:",
+     "opzioni": [
+      "Direzionale",
+      "Stabilizzante",
+      "Divergente",
+      "Sessuale",
+      "Artificiale"
+     ],
+     "risposta": 1,
+     "spiegazione": "Sono sfavoriti i due estremi, quindi la media resta e la varietà diminuisce.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0335",
+     "tipo": "scelta",
+     "domanda": "Due popolazioni di rane vivono nello stesso stagno ma si riproducono in mesi diversi. L’isolamento è:",
+     "opzioni": [
+      "Geografico, prima della fecondazione",
+      "Meccanico, prima della fecondazione",
+      "Comportamentale, dopo la fecondazione",
+      "Temporale, dopo la fecondazione",
+      "Temporale, prima della fecondazione"
+     ],
+     "risposta": 4,
+     "spiegazione": "Non si incontrano mai quando sono fertili. Il mulo sterile è invece un esempio di barriera dopo la fecondazione.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0336",
+     "tipo": "scelta",
+     "domanda": "Dire «le giraffe hanno il collo lungo perché lo hanno allungato per mangiare» è sbagliato perché:",
+     "opzioni": [
+      "L’evoluzione agisce sul singolo individuo",
+      "Le giraffe con il collo corto non sono mai esistite",
+      "Il collo delle giraffe non si è mai modificato",
+      "Solo le mutazioni utili si possono trasmettere",
+      "I caratteri acquisiti in vita non passano ai figli"
+     ],
+     "risposta": 4,
+     "spiegazione": "Chi per caso aveva un collo più lungo ha lasciato più figli: cambia la popolazione, non l’individuo.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0337",
+     "tipo": "scelta",
+     "domanda": "Nel guppy i maschi colorati piacciono alle femmine ma sono visti meglio dai predatori. Dove i predatori sono pochi ci si aspetta:",
+     "opzioni": [
+      "Nessuna differenza di colore",
+      "Maschi meno colorati",
+      "Femmine più colorate dei maschi",
+      "Maschi tutti uguali alle femmine",
+      "Maschi più colorati"
+     ],
+     "risposta": 4,
+     "spiegazione": "Diminuisce il costo del colore e prevale la selezione sessuale.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0338",
+     "tipo": "scelta",
+     "domanda": "La distanza genetica fra due specie è più piccola di quella che hanno con tutte le altre. Le due specie:",
+     "opzioni": [
+      "Hanno un antenato comune più recente",
+      "Derivano una dall’altra",
+      "Hanno lo stesso numero di cromosomi",
+      "Vivono per forza nello stesso ambiente",
+      "Hanno un antenato comune più antico"
+     ],
+     "risposta": 0,
+     "spiegazione": "Più tempo è passato dalla separazione, più differenze si sono accumulate.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0339",
+     "tipo": "scelta",
+     "domanda": "Umani e scimpanzé: quale frase è corretta?",
+     "opzioni": [
+      "Gli scimpanzé sono meno evoluti degli umani",
+      "Gli scimpanzé diventeranno umani in alcuni milioni di anni",
+      "Gli umani discendono dagli scimpanzé di oggi",
+      "Hanno smesso tutti e due di evolversi",
+      "Hanno un antenato comune vissuto milioni di anni fa"
+     ],
+     "risposta": 4,
+     "spiegazione": "Le due linee si sono separate circa 6-7 milioni di anni fa e hanno continuato a cambiare.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0340",
+     "tipo": "scelta",
+     "domanda": "Un incendio elimina a caso il 95% di una popolazione. Nei sopravvissuti ci si aspetta:",
+     "opzioni": [
+      "Più varietà genetica",
+      "Meno varietà genetica",
+      "Le stesse frequenze di prima",
+      "Una nuova specie già formata",
+      "Alleli solo vantaggiosi"
+     ],
+     "risposta": 1,
+     "spiegazione": "È un collo di bottiglia. Con poca varietà la popolazione risponde peggio ai cambiamenti: è il problema dei ghepardi.",
+     "passaggi": []
+    },
+    {
+     "id": "evo-0341",
+     "tipo": "scelta",
+     "domanda": "Una mutazione cambia un codone ma non l’amminoacido. Di solito per la selezione è:",
+     "opzioni": [
+      "Dannosa",
+      "Dominante",
+      "Vantaggiosa",
+      "Neutra",
+      "Letale"
+     ],
+     "risposta": 3,
+     "spiegazione": "Se la proteina è la stessa la selezione non la vede. Mutazioni così si accumulano a ritmo regolare e fanno da orologio.",
+     "passaggi": []
     }
    ]
   },
@@ -42799,16 +45644,16 @@
     {
      "id": "ani-0001",
      "tipo": "scelta",
-     "domanda": "Un passero di 0,03 kg consuma 7 mL di ossigeno al minuto; un aquila di 5 kg ne consuma 100. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Un passero di 0,03 kg consuma 7 mL di ossigeno al minuto; un’aquila di 5 kg ne consuma 100. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
-      "Il aquila",
+      "L’aquila",
       "Non si può stabilire senza conoscere l'età",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Il passero",
       "Nessuna delle precedenti"
      ],
      "risposta": 3,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 233,3 mL/kg al minuto per il passero e 20 per il aquila: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 233,3 mL/kg al minuto per il passero e 20 per l’aquila: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "7 : 0,03 e 100 : 5.",
@@ -42818,16 +45663,16 @@
     {
      "id": "ani-0002",
      "tipo": "scelta",
-     "domanda": "Un coniglio di 2 kg consuma 60 mL di ossigeno al minuto; un mucca di 600 kg ne consuma 2400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Un coniglio di 2 kg consuma 60 mL di ossigeno al minuto; una mucca di 600 kg ne consuma 2400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
-      "Il mucca",
+      "La mucca",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Non si può stabilire senza conoscere l'età",
       "Il coniglio",
       "Nessuna delle precedenti"
      ],
      "risposta": 3,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 30 mL/kg al minuto per il coniglio e 4 per il mucca: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 30 mL/kg al minuto per il coniglio e 4 per la mucca: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "60 : 2 e 2400 : 600.",
@@ -42837,16 +45682,16 @@
     {
      "id": "ani-0003",
      "tipo": "scelta",
-     "domanda": "Un colibrì di 0,004 kg consuma 2 mL di ossigeno al minuto; un struzzo di 100 kg ne consuma 300. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Un colibrì di 0,004 kg consuma 2 mL di ossigeno al minuto; uno struzzo di 100 kg ne consuma 300. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
       "Non si può stabilire senza conoscere l'età",
       "Il colibrì",
-      "Il struzzo",
+      "Lo struzzo",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Nessuna delle precedenti"
      ],
      "risposta": 1,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 500 mL/kg al minuto per il colibrì e 3 per il struzzo: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 500 mL/kg al minuto per il colibrì e 3 per lo struzzo: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "2 : 0,004 e 300 : 100.",
@@ -42914,7 +45759,7 @@
     {
      "id": "ani-0007",
      "tipo": "scelta",
-     "domanda": "Un lucertola di 0,05 kg consuma 2 mL di ossigeno al minuto; un coccodrillo di 200 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Una lucertola di 0,05 kg consuma 2 mL di ossigeno al minuto; un coccodrillo di 200 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
       "Il coccodrillo, perché è più grande",
       "Il coccodrillo",
@@ -42923,8 +45768,8 @@
       "Nessuna delle precedenti"
      ],
      "risposta": 4,
-     "vera": "Il lucertola",
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 40 mL/kg al minuto per il lucertola e 2 per il coccodrillo: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "vera": "La lucertola",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 40 mL/kg al minuto per la lucertola e 2 per il coccodrillo: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "2 : 0,05 e 400 : 200.",
@@ -42934,16 +45779,16 @@
     {
      "id": "ani-0008",
      "tipo": "scelta",
-     "domanda": "Un criceto di 0,1 kg consuma 8 mL di ossigeno al minuto; un pecora di 80 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Un criceto di 0,1 kg consuma 8 mL di ossigeno al minuto; una pecora di 80 kg ne consuma 400. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
       "Il criceto",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Non si può stabilire senza conoscere l'età",
-      "Il pecora",
+      "La pecora",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 80 mL/kg al minuto per il criceto e 5 per il pecora: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 80 mL/kg al minuto per il criceto e 5 per la pecora: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "8 : 0,1 e 400 : 80.",
@@ -42953,16 +45798,16 @@
     {
      "id": "ani-0009",
      "tipo": "scelta",
-     "domanda": "Un rondine di 0,02 kg consuma 5 mL di ossigeno al minuto; un gabbiano di 1 kg ne consuma 50. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
+     "domanda": "Una rondine di 0,02 kg consuma 5 mL di ossigeno al minuto; un gabbiano di 1 kg ne consuma 50. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
-      "Il rondine",
+      "La rondine",
       "Non si può stabilire senza conoscere l'età",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Il gabbiano",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 250 mL/kg al minuto per il rondine e 50 per il gabbiano: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 250 mL/kg al minuto per la rondine e 50 per il gabbiano: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "5 : 0,02 e 50 : 1.",
@@ -42975,13 +45820,13 @@
      "domanda": "Un topo di 0,02 kg consuma 4 mL di ossigeno al minuto; un elefante di 3000 kg ne consuma 6000. Quale dei due ha il consumo di ossigeno per chilogrammo più alto?",
      "opzioni": [
       "Il topo",
-      "Il elefante",
+      "L’elefante",
       "Non si può stabilire senza conoscere l'età",
       "I due animali hanno lo stesso consumo per chilogrammo",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Dividendo il consumo per la massa si ottengono 200 mL/kg al minuto per il topo e 2 per il elefante: gli animali piccoli consumano più ossigeno per chilogrammo.",
+     "spiegazione": "Dividendo il consumo per la massa si ottengono 200 mL/kg al minuto per il topo e 2 per l’elefante: gli animali piccoli consumano più ossigeno per chilogrammo.",
      "passaggi": [
       "Il consumo specifico è il consumo diviso per la massa.",
       "4 : 0,02 e 6000 : 3000.",
@@ -48902,6 +51747,416 @@
       "28 · 3.",
       "Sono 84 atti."
      ]
+    },
+    {
+     "id": "ani-0322",
+     "tipo": "testo",
+     "domanda": "Nell’urina la concentrazione di creatinina è 1,2 mg/mL, nel plasma 0,01 mg/mL e si forma 1 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto? Rispondi in mL/min.",
+     "risposte": [
+      "120",
+      "120 mL/min"
+     ],
+     "valore": 120,
+     "unita": "mL/min",
+     "tolleranza": 1.21,
+     "spiegazione": "Clearance = U · V : P = 1,2 · 1 : 0,01 = 120 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 1,2 mg.",
+      "1,2 : 0,01 = 120."
+     ]
+    },
+    {
+     "id": "ani-0323",
+     "tipo": "scelta",
+     "domanda": "Nell’urina la concentrazione di inulina è 30 mg/mL, nel plasma 0,5 mg/mL e si formano 2 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto?",
+     "opzioni": [
+      "3,33 mL/min",
+      "120 mL/min",
+      "60 mL/min",
+      "12 mL/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Clearance = U · V : P = 30 · 2 : 0,5 = 120 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 60 mg.",
+      "60 : 0,5 = 120."
+     ]
+    },
+    {
+     "id": "ani-0324",
+     "tipo": "scelta",
+     "domanda": "Nell’urina la concentrazione di creatinina è 0,8 mg/mL, nel plasma 0,01 mg/mL e si formano 1,5 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto?",
+     "opzioni": [
+      "120 mL/min",
+      "1,2 mL/min",
+      "12 mL/min",
+      "1,875 mL/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Clearance = U · V : P = 0,8 · 1,5 : 0,01 = 120 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 1,2 mg.",
+      "1,2 : 0,01 = 120."
+     ]
+    },
+    {
+     "id": "ani-0325",
+     "tipo": "testo",
+     "domanda": "Nell’urina la concentrazione di inulina è 60 mg/mL, nel plasma 0,5 mg/mL e si forma 1 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto? Rispondi in mL/min.",
+     "risposte": [
+      "120",
+      "120 mL/min"
+     ],
+     "valore": 120,
+     "unita": "mL/min",
+     "tolleranza": 1.21,
+     "spiegazione": "Clearance = U · V : P = 60 · 1 : 0,5 = 120 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 60 mg.",
+      "60 : 0,5 = 120."
+     ]
+    },
+    {
+     "id": "ani-0326",
+     "tipo": "scelta",
+     "domanda": "Nell’urina la concentrazione di creatinina è 0,5 mg/mL, nel plasma 0,01 mg/mL e si formano 2 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto?",
+     "opzioni": [
+      "100 mL/min",
+      "4 mL/min",
+      "1 mL/min",
+      "10 mL/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Clearance = U · V : P = 0,5 · 2 : 0,01 = 100 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 1 mg.",
+      "1 : 0,01 = 100."
+     ]
+    },
+    {
+     "id": "ani-0327",
+     "tipo": "scelta",
+     "domanda": "Nell’urina la concentrazione di inulina è 25 mg/mL, nel plasma 0,5 mg/mL e si formano 2,5 mL di urina al minuto. Quanti mL di plasma vengono ripuliti ogni minuto?",
+     "opzioni": [
+      "125 mL/min",
+      "5 mL/min",
+      "12,5 mL/min",
+      "62,5 mL/min",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Clearance = U · V : P = 25 · 2,5 : 0,5 = 125 mL/min.",
+     "passaggi": [
+      "Eliminati ogni minuto: 62,5 mg.",
+      "62,5 : 0,5 = 125."
+     ]
+    },
+    {
+     "id": "ani-0328",
+     "tipo": "testo",
+     "domanda": "Una persona fa 12 respiri al minuto da 500 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto? Rispondi in L.",
+     "risposte": [
+      "4,2",
+      "4,2 L"
+     ],
+     "valore": 4.2,
+     "unita": "L",
+     "tolleranza": 0.0424,
+     "spiegazione": "A ogni respiro arrivano 350 mL: 350 · 12 = 4200 mL.",
+     "passaggi": [
+      "500 − 150 = 350 mL.",
+      "Per 12 respiri: 4,2 L."
+     ]
+    },
+    {
+     "id": "ani-0329",
+     "tipo": "scelta",
+     "domanda": "Una persona fa 24 respiri al minuto da 250 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto?",
+     "opzioni": [
+      "9,6 L",
+      "3,6 L",
+      "2,4 L",
+      "6 L",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "A ogni respiro arrivano 100 mL: 100 · 24 = 2400 mL.",
+     "passaggi": [
+      "250 − 150 = 100 mL.",
+      "Per 24 respiri: 2,4 L."
+     ]
+    },
+    {
+     "id": "ani-0330",
+     "tipo": "scelta",
+     "domanda": "Una persona fa 6 respiri al minuto da 1000 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto?",
+     "opzioni": [
+      "0,9 L",
+      "6 L",
+      "6,9 L",
+      "10,2 L",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "5,1 L",
+     "spiegazione": "A ogni respiro arrivano 850 mL: 850 · 6 = 5100 mL.",
+     "passaggi": [
+      "1000 − 150 = 850 mL.",
+      "Per 6 respiri: 5,1 L."
+     ]
+    },
+    {
+     "id": "ani-0331",
+     "tipo": "testo",
+     "domanda": "Una persona fa 14 respiri al minuto da 600 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto? Rispondi in L.",
+     "risposte": [
+      "6,3",
+      "6,3 L"
+     ],
+     "valore": 6.3,
+     "unita": "L",
+     "tolleranza": 0.0636,
+     "spiegazione": "A ogni respiro arrivano 450 mL: 450 · 14 = 6300 mL.",
+     "passaggi": [
+      "600 − 150 = 450 mL.",
+      "Per 14 respiri: 6,3 L."
+     ]
+    },
+    {
+     "id": "ani-0332",
+     "tipo": "scelta",
+     "domanda": "Una persona fa 16 respiri al minuto da 400 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto?",
+     "opzioni": [
+      "6,4 L",
+      "4 L",
+      "8,8 L",
+      "2,4 L",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "A ogni respiro arrivano 250 mL: 250 · 16 = 4000 mL.",
+     "passaggi": [
+      "400 − 150 = 250 mL.",
+      "Per 16 respiri: 4 L."
+     ]
+    },
+    {
+     "id": "ani-0333",
+     "tipo": "scelta",
+     "domanda": "Una persona fa 20 respiri al minuto da 2000 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto?",
+     "opzioni": [
+      "3 L",
+      "43 L",
+      "40 L",
+      "37 L",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "A ogni respiro arrivano 1850 mL: 1850 · 20 = 37000 mL.",
+     "passaggi": [
+      "2000 − 150 = 1850 mL.",
+      "Per 20 respiri: 37 L."
+     ]
+    },
+    {
+     "id": "ani-0334",
+     "tipo": "testo",
+     "domanda": "Una persona fa 15 respiri al minuto da 450 mL, ma 150 mL restano ogni volta nelle vie aeree. Quanta aria nuova arriva agli alveoli in un minuto? Rispondi in L.",
+     "risposte": [
+      "4,5",
+      "4,5 L"
+     ],
+     "valore": 4.5,
+     "unita": "L",
+     "tolleranza": 0.0454,
+     "spiegazione": "A ogni respiro arrivano 300 mL: 300 · 15 = 4500 mL.",
+     "passaggi": [
+      "450 − 150 = 300 mL.",
+      "Per 15 respiri: 4,5 L."
+     ]
+    },
+    {
+     "id": "ani-0335",
+     "tipo": "scelta",
+     "domanda": "A parità di aria al minuto, respiri lenti e profondi ventilano meglio gli alveoli di quelli rapidi e brevi perché:",
+     "opzioni": [
+      "L’emoglobina lega l’ossigeno solo lentamente",
+      "I respiri brevi non fanno muovere per niente il diaframma",
+      "L’aria lenta contiene più ossigeno",
+      "Una quota fissa di ogni respiro resta nelle vie aeree",
+      "Gli alveoli si aprono solo a riposo"
+     ],
+     "risposta": 3,
+     "spiegazione": "Nello spazio morto restano circa 150 mL ogni volta: più respiri, più aria sprecata.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0336",
+     "tipo": "scelta",
+     "domanda": "Nei tessuti in attività l’emoglobina cede più ossigeno perché:",
+     "opzioni": [
+      "L’ossigeno consuma ATP per staccarsi",
+      "CO₂, acidità e temperatura ne riducono l’affinità",
+      "La pressione del sangue la spinge fuori dai vasi",
+      "CO₂, acidità e temperatura ne aumentano l’affinità",
+      "I globuli rossi si rompono e la liberano"
+     ],
+     "risposta": 1,
+     "spiegazione": "È l’effetto Bohr: dove si lavora di più l’ossigeno arriva di più.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0337",
+     "tipo": "scelta",
+     "domanda": "Una persona ha il fegato danneggiato e le si gonfia l’addome di liquido. Una causa è che nel sangue:",
+     "opzioni": [
+      "C’è più emoglobina, che attira l’acqua",
+      "Ci sono meno globuli rossi, che assorbono acqua",
+      "C’è meno albumina, che trattiene l’acqua nei vasi",
+      "Ci sono meno piastrine, che chiudono i capillari",
+      "C’è più albumina, che spinge l’acqua fuori"
+     ],
+     "risposta": 2,
+     "spiegazione": "L’albumina è prodotta dal fegato. Se manca, la pressione che richiama acqua nei capillari cala.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0338",
+     "tipo": "scelta",
+     "domanda": "Sudando molto senza bere, l’ormone antidiuretico (ADH) aumenta e l’urina diventa:",
+     "opzioni": [
+      "Poca e concentrata",
+      "Uguale a prima",
+      "Molta e concentrata",
+      "Poca e diluita",
+      "Molta e diluita"
+     ],
+     "risposta": 0,
+     "spiegazione": "L’ADH rende i dotti collettori permeabili all’acqua, che torna nel sangue.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0339",
+     "tipo": "scelta",
+     "domanda": "Nella sclerosi multipla la mielina si danneggia. L’impulso nervoso:",
+     "opzioni": [
+      "Diventa più veloce",
+      "Aumenta di ampiezza",
+      "Rallenta o si blocca",
+      "Passa solo dalle sinapsi",
+      "Cambia verso"
+     ],
+     "risposta": 2,
+     "spiegazione": "Con la mielina l’impulso salta da un nodo all’altro. Senza, la corrente si disperde lungo la fibra.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0340",
+     "tipo": "scelta",
+     "domanda": "Uno stimolo più forte viene segnalato da un neurone con:",
+     "opzioni": [
+      "Potenziali d’azione più alti",
+      "Un potenziale a riposo più negativo",
+      "Potenziali d’azione più lunghi",
+      "Più potenziali d’azione al secondo",
+      "Potenziali d’azione più veloci"
+     ],
+     "risposta": 3,
+     "spiegazione": "Il potenziale d’azione è tutto o niente: cambia la frequenza, non l’ampiezza.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0341",
+     "tipo": "scelta",
+     "domanda": "Un muscolo dopo la morte diventa rigido perché:",
+     "opzioni": [
+      "L’ATP in eccesso blocca la contrazione",
+      "Senza calcio la miosina non si lega all’actina",
+      "Senza ATP la miosina non si stacca dall’actina",
+      "I tendini si accorciano raffreddandosi",
+      "Le fibre muscolari si moltiplicano"
+     ],
+     "risposta": 2,
+     "spiegazione": "L’ATP serve anche a rilassarsi: lega la miosina e la fa staccare.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0342",
+     "tipo": "scelta",
+     "domanda": "La seconda volta che incontriamo un virus la risposta è più rapida perché:",
+     "opzioni": [
+      "I globuli rossi riconoscono il virus",
+      "Il virus la seconda volta è più debole",
+      "Ci sono già linfociti di memoria specifici",
+      "La pelle è diventata impermeabile al virus",
+      "Gli anticorpi della prima volta non diminuiscono mai"
+     ],
+     "risposta": 2,
+     "spiegazione": "È lo stesso principio dei vaccini: preparano la memoria senza la malattia.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0343",
+     "tipo": "scelta",
+     "domanda": "Una madre Rh negativa ha un secondo figlio Rh positivo. Il rischio nasce perché:",
+     "opzioni": [
+      "L’antigene Rh passa con l’allattamento",
+      "Dopo il primo parto può aver prodotto anticorpi anti-Rh",
+      "Il secondo figlio produce anticorpi contro la madre",
+      "Il sangue Rh negativo non trasporta ossigeno",
+      "Gli anticorpi anti-A diventano anti-Rh"
+     ],
+     "risposta": 1,
+     "spiegazione": "Gli anticorpi IgG passano la placenta. Per questo si fa una profilassi dopo il primo parto.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0344",
+     "tipo": "scelta",
+     "domanda": "Un animale a sangue caldo molto piccolo mangia di più, in proporzione, di uno grande perché:",
+     "opzioni": [
+      "Ha meno superficie rispetto al volume e trattiene calore",
+      "Ha una temperatura corporea molto più alta",
+      "Ha un intestino che assorbe meno sostanze",
+      "Ha più superficie rispetto al volume e disperde più calore",
+      "Ha cellule più grandi e più costose"
+     ],
+     "risposta": 3,
+     "spiegazione": "Un toporagno mangia ogni giorno più o meno quanto pesa; un elefante pochi punti percentuali.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0345",
+     "tipo": "scelta",
+     "domanda": "Una lesione distrugge le cellule β del pancreas. Dopo un pasto la persona avrà:",
+     "opzioni": [
+      "Poco glucosio nel sangue e glucosio nell’urina",
+      "Poco glucosio nel sangue e poca insulina",
+      "Glucosio normale e molto glucagone",
+      "Molto glucosio nel sangue e glucosio nell’urina",
+      "Molto glucosio nel sangue e molta insulina"
+     ],
+     "risposta": 3,
+     "spiegazione": "Senza insulina il glucosio resta in circolo; oltre un certo livello i reni non lo recuperano tutto.",
+     "passaggi": []
+    },
+    {
+     "id": "ani-0346",
+     "tipo": "scelta",
+     "domanda": "Nel cuore il nodo atrioventricolare rallenta l’impulso di un decimo di secondo. Serve a:",
+     "opzioni": [
+      "Impedire al sangue di tornare ai polmoni",
+      "Far contrarre atri e ventricoli nello stesso momento",
+      "Far riposare le valvole fra due battiti",
+      "Aumentare la pressione negli atri",
+      "Far riempire i ventricoli prima che si contraggano"
+     ],
+     "risposta": 4,
+     "spiegazione": "Prima si contraggono gli atri, che completano il riempimento, poi i ventricoli.",
+     "passaggi": []
     }
    ]
   },
@@ -49755,7 +53010,7 @@
     {
      "id": "pia-0046",
      "tipo": "scelta",
-     "domanda": "Da 200 semi germina il 80%. Quante piantine si ottengono?",
+     "domanda": "Da 200 semi germina l’80%. Quante piantine si ottengono?",
      "opzioni": [
       "40 piantine",
       "160 piantine",
@@ -49830,7 +53085,7 @@
     {
      "id": "pia-0050",
      "tipo": "testo",
-     "domanda": "Da 600 semi germina il 85%. Quante piantine si ottengono?",
+     "domanda": "Da 600 semi germina l’85%. Quante piantine si ottengono?",
      "risposte": [
       "510",
       "510 piantine"
@@ -54857,6 +58112,419 @@
       "45 · 6.",
       "Sono 270 g."
      ]
+    },
+    {
+     "id": "pia-0315",
+     "tipo": "testo",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −0,8 MPa e la pressione di turgore 0,3 MPa. Quanto vale il potenziale idrico? Rispondi in MPa.",
+     "risposte": [
+      "-0,5",
+      "-0,5 MPa"
+     ],
+     "valore": -0.5,
+     "unita": "MPa",
+     "tolleranza": 0.0051,
+     "spiegazione": "Ψ = Ψs + Ψp = −0,8 + 0,3 = −0,5 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−0,8 + 0,3 = −0,5."
+     ]
+    },
+    {
+     "id": "pia-0316",
+     "tipo": "scelta",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −1,2 MPa e la pressione di turgore 0,5 MPa. Quanto vale il potenziale idrico?",
+     "opzioni": [
+      "−0,7 MPa",
+      "−1,2 MPa",
+      "−1,7 MPa",
+      "0,7 MPa",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "Ψ = Ψs + Ψp = −1,2 + 0,5 = −0,7 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−1,2 + 0,5 = −0,7."
+     ]
+    },
+    {
+     "id": "pia-0317",
+     "tipo": "scelta",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −0,6 MPa e la pressione di turgore 0,2 MPa. Quanto vale il potenziale idrico?",
+     "opzioni": [
+      "−0,8 MPa",
+      "0,4 MPa",
+      "−0,6 MPa",
+      "−0,4 MPa",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ψ = Ψs + Ψp = −0,6 + 0,2 = −0,4 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−0,6 + 0,2 = −0,4."
+     ]
+    },
+    {
+     "id": "pia-0318",
+     "tipo": "testo",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −1 MPa e la pressione di turgore 0,4 MPa. Quanto vale il potenziale idrico? Rispondi in MPa.",
+     "risposte": [
+      "-0,6",
+      "-0,6 MPa"
+     ],
+     "valore": -0.6,
+     "unita": "MPa",
+     "tolleranza": 0.00606,
+     "spiegazione": "Ψ = Ψs + Ψp = −1 + 0,4 = −0,6 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−1 + 0,4 = −0,6."
+     ]
+    },
+    {
+     "id": "pia-0319",
+     "tipo": "scelta",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −0,9 MPa e la pressione di turgore 0,6 MPa. Quanto vale il potenziale idrico?",
+     "opzioni": [
+      "−0,9 MPa",
+      "−0,3 MPa",
+      "0,3 MPa",
+      "−1,5 MPa",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Ψ = Ψs + Ψp = −0,9 + 0,6 = −0,3 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−0,9 + 0,6 = −0,3."
+     ]
+    },
+    {
+     "id": "pia-0320",
+     "tipo": "scelta",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −1,5 MPa e la pressione di turgore 0,7 MPa. Quanto vale il potenziale idrico?",
+     "opzioni": [
+      "−1,5 MPa",
+      "−0,8 MPa",
+      "0,8 MPa",
+      "−2,2 MPa",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Ψ = Ψs + Ψp = −1,5 + 0,7 = −0,8 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−1,5 + 0,7 = −0,8."
+     ]
+    },
+    {
+     "id": "pia-0321",
+     "tipo": "testo",
+     "domanda": "In una cellula vegetale il potenziale osmotico è −0,7 MPa e la pressione di turgore 0,1 MPa. Quanto vale il potenziale idrico? Rispondi in MPa.",
+     "risposte": [
+      "-0,6",
+      "-0,6 MPa"
+     ],
+     "valore": -0.6,
+     "unita": "MPa",
+     "tolleranza": 0.00606,
+     "spiegazione": "Ψ = Ψs + Ψp = −0,7 + 0,1 = −0,6 MPa. In acqua pura entrerebbe ancora acqua.",
+     "passaggi": [
+      "I due potenziali si sommano.",
+      "−0,7 + 0,1 = −0,6."
+     ]
+    },
+    {
+     "id": "pia-0322",
+     "tipo": "testo",
+     "domanda": "Alla luce una foglia libera 15 mg di O₂ all’ora; al buio ne consuma 5. Quanto O₂ produce davvero la fotosintesi in un’ora di luce? Rispondi in mg.",
+     "risposte": [
+      "20",
+      "20 mg"
+     ],
+     "valore": 20,
+     "unita": "mg",
+     "tolleranza": 0.202,
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 15 + 5.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "15 + 5 = 20 mg."
+     ]
+    },
+    {
+     "id": "pia-0323",
+     "tipo": "scelta",
+     "domanda": "Alla luce una foglia libera 24 mg di O₂ all’ora; al buio ne consuma 8. Quanto O₂ produce davvero la fotosintesi in un’ora di luce?",
+     "opzioni": [
+      "24 mg",
+      "32 mg",
+      "8 mg",
+      "16 mg",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 24 + 8.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "24 + 8 = 32 mg."
+     ]
+    },
+    {
+     "id": "pia-0324",
+     "tipo": "scelta",
+     "domanda": "Alla luce una foglia libera 12 mg di O₂ all’ora; al buio ne consuma 3. Quanto O₂ produce davvero la fotosintesi in un’ora di luce?",
+     "opzioni": [
+      "3 mg",
+      "9 mg",
+      "30 mg",
+      "12 mg",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "15 mg",
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 12 + 3.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "12 + 3 = 15 mg."
+     ]
+    },
+    {
+     "id": "pia-0325",
+     "tipo": "testo",
+     "domanda": "Alla luce una foglia libera 33 mg di O₂ all’ora; al buio ne consuma 12. Quanto O₂ produce davvero la fotosintesi in un’ora di luce? Rispondi in mg.",
+     "risposte": [
+      "45",
+      "45 mg"
+     ],
+     "valore": 45,
+     "unita": "mg",
+     "tolleranza": 0.454,
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 33 + 12.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "33 + 12 = 45 mg."
+     ]
+    },
+    {
+     "id": "pia-0326",
+     "tipo": "scelta",
+     "domanda": "Alla luce una foglia libera 22 mg di O₂ all’ora; al buio ne consuma 6. Quanto O₂ produce davvero la fotosintesi in un’ora di luce?",
+     "opzioni": [
+      "16 mg",
+      "22 mg",
+      "6 mg",
+      "28 mg",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 22 + 6.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "22 + 6 = 28 mg."
+     ]
+    },
+    {
+     "id": "pia-0327",
+     "tipo": "scelta",
+     "domanda": "Alla luce una foglia libera 35 mg di O₂ all’ora; al buio ne consuma 15. Quanto O₂ produce davvero la fotosintesi in un’ora di luce?",
+     "opzioni": [
+      "100 mg",
+      "35 mg",
+      "15 mg",
+      "20 mg",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "50 mg",
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 35 + 15.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "35 + 15 = 50 mg."
+     ]
+    },
+    {
+     "id": "pia-0328",
+     "tipo": "testo",
+     "domanda": "Alla luce una foglia libera 17 mg di O₂ all’ora; al buio ne consuma 7. Quanto O₂ produce davvero la fotosintesi in un’ora di luce? Rispondi in mg.",
+     "risposte": [
+      "24",
+      "24 mg"
+     ],
+     "valore": 24,
+     "unita": "mg",
+     "tolleranza": 0.242,
+     "spiegazione": "Alla luce la foglia respira anche: a quello che si misura si aggiunge quello consumato, 17 + 7.",
+     "passaggi": [
+      "Quello misurato è il valore netto.",
+      "17 + 7 = 24 mg."
+     ]
+    },
+    {
+     "id": "pia-0329",
+     "tipo": "scelta",
+     "domanda": "Si toglie un anello di corteccia, con il floema, dal tronco di un albero. Dopo qualche settimana:",
+     "opzioni": [
+      "La parte sopra il taglio si gonfia e le radici soffrono",
+      "L’albero smette subito di fare fotosintesi",
+      "Le foglie appassiscono subito per mancanza d’acqua",
+      "Non cambia niente, perché la corteccia è morta",
+      "La parte sotto il taglio si gonfia di zuccheri"
+     ],
+     "risposta": 0,
+     "spiegazione": "Gli zuccheri scendono nel floema e si fermano al taglio. L’acqua continua a salire nel legno.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0330",
+     "tipo": "scelta",
+     "domanda": "Un vaso di gerani è illuminato solo da sinistra e si piega verso la luce perché l’auxina:",
+     "opzioni": [
+      "Attira i cloroplasti verso il lato illuminato",
+      "Si accumula a destra e lì le cellule si accorciano",
+      "Si accumula a sinistra e lì le cellule si allungano di più",
+      "Viene distrutta e il fusto si affloscia a sinistra",
+      "Si accumula a destra e lì le cellule si allungano di più"
+     ],
+     "risposta": 4,
+     "spiegazione": "Il lato in ombra cresce più in fretta e spinge il fusto verso la luce.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0331",
+     "tipo": "scelta",
+     "domanda": "In una giornata calda e secca gli stomi si chiudono. Lo svantaggio è che:",
+     "opzioni": [
+      "Esce meno zucchero e il floema si blocca",
+      "Entra più ossigeno e il ciclo di Calvin accelera",
+      "Entra più CO₂ e la foglia si acidifica",
+      "Esce più acqua e la foglia appassisce",
+      "Entra meno CO₂ e la fotosintesi rallenta"
+     ],
+     "risposta": 4,
+     "spiegazione": "È il compromesso di ogni pianta: risparmiare acqua o prendere CO₂.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0332",
+     "tipo": "scelta",
+     "domanda": "I cactus aprono gli stomi di notte. Il vantaggio è che:",
+     "opzioni": [
+      "Eliminano gli zuccheri in eccesso",
+      "Attirano gli impollinatori notturni",
+      "Fanno la fotosintesi al buio",
+      "Assorbono l’ossigeno più freddo",
+      "Fissano la CO₂ perdendo meno acqua"
+     ],
+     "risposta": 4,
+     "spiegazione": "La conservano sotto forma di acidi e la usano di giorno, a stomi chiusi: è il metabolismo CAM.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0333",
+     "tipo": "scelta",
+     "domanda": "Una mela matura in un sacchetto fa maturare le banane perché libera:",
+     "opzioni": [
+      "Anidride carbonica",
+      "Gibberellina",
+      "Acido abscissico",
+      "Etilene",
+      "Auxina"
+     ],
+     "risposta": 3,
+     "spiegazione": "L’etilene è un ormone gassoso: passa da un frutto all’altro.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0334",
+     "tipo": "scelta",
+     "domanda": "Le foglie appaiono verdi perché la clorofilla:",
+     "opzioni": [
+      "Assorbe tutti i colori allo stesso modo",
+      "Emette luce verde quando è attiva",
+      "Assorbe soprattutto la luce verde",
+      "Trasforma la luce rossa in verde e poi la riflette",
+      "Assorbe poco la luce verde, che viene riflessa"
+     ],
+     "risposta": 4,
+     "spiegazione": "Usa soprattutto il blu e il rosso. Con sola luce verde una pianta cresce male.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0335",
+     "tipo": "scelta",
+     "domanda": "L’acqua sale fino in cima a un albero di 50 metri soprattutto grazie:",
+     "opzioni": [
+      "Alla pressione delle radici, che la spinge su",
+      "Alla pressione dell’aria sul terreno",
+      "Al consumo di ATP nelle cellule dello xilema",
+      "All’evaporazione dalle foglie, che la tira su",
+      "Al battito ritmico dei vasi del legno"
+     ],
+     "risposta": 3,
+     "spiegazione": "Le molecole d’acqua sono unite da legami a idrogeno e formano una colonna. I vasi dello xilema sono cellule morte.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0336",
+     "tipo": "scelta",
+     "domanda": "Nella doppia fecondazione delle angiosperme si formano:",
+     "opzioni": [
+      "Due zigoti diploidi identici",
+      "Uno zigote aploide e un frutto diploide",
+      "Due embrioni, di cui uno muore",
+      "Uno zigote triploide e un tessuto di riserva diploide",
+      "Uno zigote diploide e un tessuto di riserva triploide"
+     ],
+     "risposta": 4,
+     "spiegazione": "Un nucleo spermatico feconda l’oosfera, l’altro si unisce a due nuclei: nasce l’endosperma.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0337",
+     "tipo": "scelta",
+     "domanda": "Un seme germina al buio e la piantina è lunga, pallida e sottile. Il vantaggio di crescere così è:",
+     "opzioni": [
+      "Evitare gli animali che mangiano le foglie",
+      "Raggiungere prima la luce con le riserve del seme",
+      "Assorbire più sali minerali dal terreno più profondo",
+      "Risparmiare acqua finché non piove",
+      "Produrre zuccheri senza la clorofilla"
+     ],
+     "risposta": 1,
+     "spiegazione": "Sottoterra la clorofilla non serve: tutta l’energia va nell’allungamento.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0338",
+     "tipo": "scelta",
+     "domanda": "Le leguminose arricchiscono il suolo perché nelle loro radici:",
+     "opzioni": [
+      "Vivono funghi che producono fosforo",
+      "Vivono batteri che liberano azoto nell’aria",
+      "Vivono batteri che fissano l’azoto dell’aria",
+      "Si accumulano nitrati portati dalla pioggia",
+      "Le cellule trasformano direttamente l’azoto dell’aria"
+     ],
+     "risposta": 2,
+     "spiegazione": "La pianta dà zuccheri ai rizobi e riceve ammonio. Nessuna pianta sa usare da sola N₂.",
+     "passaggi": []
+    },
+    {
+     "id": "pia-0339",
+     "tipo": "scelta",
+     "domanda": "Muschi e felci hanno bisogno di ambienti umidi per riprodursi perché:",
+     "opzioni": [
+      "Le loro spore germinano solo sott’acqua",
+      "Non hanno la clorofilla",
+      "I loro gameti maschili nuotano nell’acqua",
+      "Le loro radici assorbono solo vapore",
+      "I loro semi si seccano facilmente"
+     ],
+     "risposta": 2,
+     "spiegazione": "Con il polline le piante a seme si sono liberate da questo vincolo. Muschi e felci non hanno semi.",
+     "passaggi": []
     }
    ]
   },
@@ -60921,6 +64589,415 @@
       "220 : 11.",
       "Servono 20 km²."
      ]
+    },
+    {
+     "id": "eco-0320",
+     "tipo": "testo",
+     "domanda": "Si catturano e si marcano 50 animali, poi si liberano. Più tardi se ne catturano 40, di cui 8 marcati. Quanti animali ci sono circa in tutto?",
+     "risposte": [
+      "250"
+     ],
+     "valore": 250,
+     "tolleranza": 0,
+     "spiegazione": "La quota di marcati nella seconda cattura è 8 : 40, come nella popolazione: 50 · 40 : 8 = 250.",
+     "passaggi": [
+      "8 : 40 = 50 : N.",
+      "N = 2000 : 8 = 250."
+     ]
+    },
+    {
+     "id": "eco-0321",
+     "tipo": "scelta",
+     "domanda": "Si catturano e si marcano 100 animali, poi si liberano. Più tardi se ne catturano 60, di cui 12 marcati. Quanti animali ci sono circa in tutto?",
+     "opzioni": [
+      "1200",
+      "148",
+      "160",
+      "720",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "500",
+     "spiegazione": "La quota di marcati nella seconda cattura è 12 : 60, come nella popolazione: 100 · 60 : 12 = 500.",
+     "passaggi": [
+      "12 : 60 = 100 : N.",
+      "N = 6000 : 12 = 500."
+     ]
+    },
+    {
+     "id": "eco-0322",
+     "tipo": "scelta",
+     "domanda": "Si catturano e si marcano 30 animali, poi si liberano. Più tardi se ne catturano 50, di cui 5 marcati. Quanti animali ci sono circa in tutto?",
+     "opzioni": [
+      "250",
+      "80",
+      "150",
+      "75",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "300",
+     "spiegazione": "La quota di marcati nella seconda cattura è 5 : 50, come nella popolazione: 30 · 50 : 5 = 300.",
+     "passaggi": [
+      "5 : 50 = 30 : N.",
+      "N = 1500 : 5 = 300."
+     ]
+    },
+    {
+     "id": "eco-0323",
+     "tipo": "testo",
+     "domanda": "Si catturano e si marcano 80 animali, poi si liberano. Più tardi se ne catturano 100, di cui 20 marcati. Quanti animali ci sono circa in tutto?",
+     "risposte": [
+      "400"
+     ],
+     "valore": 400,
+     "tolleranza": 0,
+     "spiegazione": "La quota di marcati nella seconda cattura è 20 : 100, come nella popolazione: 80 · 100 : 20 = 400.",
+     "passaggi": [
+      "20 : 100 = 80 : N.",
+      "N = 8000 : 20 = 400."
+     ]
+    },
+    {
+     "id": "eco-0324",
+     "tipo": "scelta",
+     "domanda": "Si catturano e si marcano 45 animali, poi si liberano. Più tardi se ne catturano 40, di cui 9 marcati. Quanti animali ci sono circa in tutto?",
+     "opzioni": [
+      "200",
+      "76",
+      "360",
+      "85",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La quota di marcati nella seconda cattura è 9 : 40, come nella popolazione: 45 · 40 : 9 = 200.",
+     "passaggi": [
+      "9 : 40 = 45 : N.",
+      "N = 1800 : 9 = 200."
+     ]
+    },
+    {
+     "id": "eco-0325",
+     "tipo": "scelta",
+     "domanda": "Si catturano e si marcano 120 animali, poi si liberano. Più tardi se ne catturano 150, di cui 30 marcati. Quanti animali ci sono circa in tutto?",
+     "opzioni": [
+      "240",
+      "270",
+      "600",
+      "4500",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "La quota di marcati nella seconda cattura è 30 : 150, come nella popolazione: 120 · 150 : 30 = 600.",
+     "passaggi": [
+      "30 : 150 = 120 : N.",
+      "N = 18000 : 30 = 600."
+     ]
+    },
+    {
+     "id": "eco-0326",
+     "tipo": "testo",
+     "domanda": "Si catturano e si marcano 60 animali, poi si liberano. Più tardi se ne catturano 70, di cui 14 marcati. Quanti animali ci sono circa in tutto?",
+     "risposte": [
+      "300"
+     ],
+     "valore": 300,
+     "tolleranza": 0,
+     "spiegazione": "La quota di marcati nella seconda cattura è 14 : 70, come nella popolazione: 60 · 70 : 14 = 300.",
+     "passaggi": [
+      "14 : 70 = 60 : N.",
+      "N = 4200 : 14 = 300."
+     ]
+    },
+    {
+     "id": "eco-0327",
+     "tipo": "testo",
+     "domanda": "Una popolazione di 200 individui cresce con r = 0,5 all’anno in un ambiente che ne può sostenere 1000. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "risposte": [
+      "80"
+     ],
+     "valore": 80,
+     "tolleranza": 0,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 100 · 0,8 = 80.",
+     "passaggi": [
+      "rN = 100.",
+      "Spazio libero: (1000 − 200) : 1000 = 0,8.",
+      "Il prodotto è 80."
+     ]
+    },
+    {
+     "id": "eco-0328",
+     "tipo": "scelta",
+     "domanda": "Una popolazione di 500 individui cresce con r = 0,4 all’anno in un ambiente che ne può sostenere 1000. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "opzioni": [
+      "200",
+      "300",
+      "100",
+      "400",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 200 · 0,5 = 100.",
+     "passaggi": [
+      "rN = 200.",
+      "Spazio libero: (1000 − 500) : 1000 = 0,5.",
+      "Il prodotto è 100."
+     ]
+    },
+    {
+     "id": "eco-0329",
+     "tipo": "scelta",
+     "domanda": "Una popolazione di 300 individui cresce con r = 0,2 all’anno in un ambiente che ne può sostenere 400. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "opzioni": [
+      "15",
+      "60",
+      "80",
+      "20",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 0,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 60 · 0,25 = 15.",
+     "passaggi": [
+      "rN = 60.",
+      "Spazio libero: (400 − 300) : 400 = 0,25.",
+      "Il prodotto è 15."
+     ]
+    },
+    {
+     "id": "eco-0330",
+     "tipo": "testo",
+     "domanda": "Una popolazione di 800 individui cresce con r = 0,1 all’anno in un ambiente che ne può sostenere 1000. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "risposte": [
+      "16"
+     ],
+     "valore": 16,
+     "tolleranza": 0,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 80 · 0,2 = 16.",
+     "passaggi": [
+      "rN = 80.",
+      "Spazio libero: (1000 − 800) : 1000 = 0,2.",
+      "Il prodotto è 16."
+     ]
+    },
+    {
+     "id": "eco-0331",
+     "tipo": "scelta",
+     "domanda": "Una popolazione di 50 individui cresce con r = 1 all’anno in un ambiente che ne può sostenere 500. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "opzioni": [
+      "450",
+      "50",
+      "500",
+      "45",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 50 · 0,9 = 45.",
+     "passaggi": [
+      "rN = 50.",
+      "Spazio libero: (500 − 50) : 500 = 0,9.",
+      "Il prodotto è 45."
+     ]
+    },
+    {
+     "id": "eco-0332",
+     "tipo": "scelta",
+     "domanda": "Una popolazione di 1000 individui cresce con r = 0,3 all’anno in un ambiente che ne può sostenere 2000. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "opzioni": [
+      "600",
+      "75",
+      "300",
+      "450",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "150",
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 300 · 0,5 = 150.",
+     "passaggi": [
+      "rN = 300.",
+      "Spazio libero: (2000 − 1000) : 2000 = 0,5.",
+      "Il prodotto è 150."
+     ]
+    },
+    {
+     "id": "eco-0333",
+     "tipo": "testo",
+     "domanda": "Una popolazione di 900 individui cresce con r = 0,5 all’anno in un ambiente che ne può sostenere 1000. Quanti individui si aggiungono in un anno, secondo il modello logistico?",
+     "risposte": [
+      "45"
+     ],
+     "valore": 45,
+     "tolleranza": 0,
+     "spiegazione": "La crescita rN si riduce per lo spazio già occupato: 450 · 0,1 = 45.",
+     "passaggi": [
+      "rN = 450.",
+      "Spazio libero: (1000 − 900) : 1000 = 0,1.",
+      "Il prodotto è 45."
+     ]
+    },
+    {
+     "id": "eco-0334",
+     "tipo": "scelta",
+     "domanda": "Da un tratto di costa si tolgono le stelle marine, predatrici dei mitili. Dopo un anno le specie presenti sono:",
+     "opzioni": [
+      "Molte meno, perché i mitili occupano tutto lo spazio",
+      "Molte di più, perché manca un predatore",
+      "Molte meno, perché i mitili si estinguono senza predatori",
+      "Molte di più, perché i mitili si differenziano",
+      "Le stesse, perché le stelle marine sono poche"
+     ],
+     "risposta": 0,
+     "spiegazione": "La stella marina è una specie chiave: conta per il suo effetto, non per il numero.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0335",
+     "tipo": "scelta",
+     "domanda": "Un pesticida che si scioglie nei grassi è più concentrato negli uccelli rapaci che nell’acqua perché:",
+     "opzioni": [
+      "I rapaci lo producono digerendo le prede",
+      "Si accumula a ogni passaggio della catena alimentare",
+      "Viene eliminato solo dagli animali piccoli",
+      "I rapaci bevono molta più acqua degli altri animali",
+      "Evapora dall’acqua e cade sui rapaci"
+     ],
+     "risposta": 1,
+     "spiegazione": "Chi mangia molte prede ne raccoglie tutto il pesticida, che non si riesce a eliminare. È successo con il DDT.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0336",
+     "tipo": "scelta",
+     "domanda": "Le catene alimentari hanno di solito pochi anelli perché:",
+     "opzioni": [
+      "Gli animali grandi vivono troppo a lungo",
+      "I predatori si mangiano fra loro",
+      "I produttori sono sempre pochi",
+      "A ogni passaggio si perde gran parte dell’energia",
+      "Una parte della materia si distrugge a ogni passaggio"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ne passa circa il 10%. La materia invece torna in circolo grazie ai decompositori.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0337",
+     "tipo": "scelta",
+     "domanda": "In un lago arrivano molti concimi e dopo qualche settimana muoiono i pesci perché:",
+     "opzioni": [
+      "Le alghe producono troppo ossigeno",
+      "I decompositori delle alghe morte consumano l’ossigeno",
+      "L’acqua si raffredda troppo sotto lo strato spesso di alghe",
+      "Le alghe si nutrono direttamente dei pesci",
+      "I concimi sono velenosi per i pesci"
+     ],
+     "risposta": 1,
+     "spiegazione": "È l’eutrofizzazione: prima esplodono le alghe, poi la loro decomposizione toglie ossigeno.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0338",
+     "tipo": "scelta",
+     "domanda": "Due specie di uccelli mangiano insetti sullo stesso albero, una in cima e una in basso. Possono convivere perché:",
+     "opzioni": [
+      "Hanno la stessa nicchia ecologica",
+      "Appartengono alla stessa specie",
+      "Gli insetti sono infiniti",
+      "Una delle due è un parassita dell’altra",
+      "Usano parti diverse delle risorse"
+     ],
+     "risposta": 4,
+     "spiegazione": "Con la stessa identica nicchia, di solito, una esclude l’altra.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0339",
+     "tipo": "scelta",
+     "domanda": "Dopo un’eruzione la lava nuda viene colonizzata prima dai licheni perché:",
+     "opzioni": [
+      "Sono gli unici a resistere all’ombra",
+      "Vivono senza suolo e cominciano a formarlo",
+      "Crescono più in fretta di ogni altra specie",
+      "Si nutrono dei gas dell’eruzione",
+      "Hanno radici profonde che rompono la lava"
+     ],
+     "risposta": 1,
+     "spiegazione": "È una successione primaria. Dopo un incendio, con il suolo già presente, sarebbe secondaria e più rapida.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0340",
+     "tipo": "scelta",
+     "domanda": "In mare la biomassa del fitoplancton può essere minore di quella dello zooplancton che se ne nutre. È possibile perché il fitoplancton:",
+     "opzioni": [
+      "Non viene mai mangiato del tutto",
+      "Contiene più energia del Sole",
+      "Riceve energia dallo zooplancton",
+      "Si riproduce molto velocemente",
+      "Vive molto più a lungo"
+     ],
+     "risposta": 3,
+     "spiegazione": "La piramide della biomassa può essere rovesciata, quella dell’energia mai: conta quanto se ne produce nel tempo.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0341",
+     "tipo": "scelta",
+     "domanda": "Bruciare legna di un bosco che viene ripiantato aggiunge meno CO₂ del carbone perché:",
+     "opzioni": [
+      "La legna bruciando libera ossigeno",
+      "Gli alberi nuovi riassorbono la CO₂ in pochi decenni",
+      "La legna non contiene carbonio",
+      "La CO₂ della legna non trattiene il calore",
+      "Il carbone contiene carbonio di un tipo diverso"
+     ],
+     "risposta": 1,
+     "spiegazione": "Il carbone riporta in circolo carbonio rimasto sepolto per milioni di anni. Se il bosco non ricresce il vantaggio sparisce.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0342",
+     "tipo": "scelta",
+     "domanda": "Una specie arrivata da lontano si diffonde senza controllo soprattutto perché:",
+     "opzioni": [
+      "Le specie arrivate da lontano sono più evolute",
+      "Si incrocia con tutte le specie locali",
+      "Smette di avere bisogno di risorse",
+      "Nel nuovo ambiente mancano i suoi nemici naturali",
+      "Nel nuovo ambiente trova un clima sempre migliore"
+     ],
+     "risposta": 3,
+     "spiegazione": "Senza predatori e parassiti che la conoscono può crescere molto e togliere spazio alle altre.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0343",
+     "tipo": "scelta",
+     "domanda": "In una popolazione con molti giovani e una natalità appena scesa a due figli per coppia, il numero di persone:",
+     "opzioni": [
+      "Comincia subito a diminuire",
+      "Dipende solo dalla mortalità",
+      "Smette subito di crescere",
+      "Continua a crescere per qualche decennio",
+      "Si dimezza nel giro di una sola generazione"
+     ],
+     "risposta": 3,
+     "spiegazione": "I tanti giovani devono ancora avere figli: è lo slancio demografico.",
+     "passaggi": []
+    },
+    {
+     "id": "eco-0344",
+     "tipo": "scelta",
+     "domanda": "Togliere i decompositori da un ecosistema farebbe mancare ai produttori:",
+     "opzioni": [
+      "L’ossigeno",
+      "I consumatori",
+      "I sali minerali",
+      "La luce",
+      "L’acqua"
+     ],
+     "risposta": 2,
+     "spiegazione": "I nutrienti resterebbero bloccati negli organismi morti.",
+     "passaggi": []
     }
    ]
   },
@@ -61315,7 +65392,7 @@
      "valore": 64,
      "unita": "batteri",
      "tolleranza": 0,
-     "spiegazione": "Sopravvive il 8%: 800 · 8 : 100 = 64 batteri.",
+     "spiegazione": "Sopravvive l’8%: 800 · 8 : 100 = 64 batteri.",
      "passaggi": [
       "I sopravvissuti sono la percentuale rimasta.",
       "800 · 8 : 100.",
@@ -61325,7 +65402,7 @@
     {
      "id": "mic-0022",
      "tipo": "scelta",
-     "domanda": "Un antibiotico uccide il 85% di una popolazione di 1500 batteri. Quanti batteri sopravvivono?",
+     "domanda": "Un antibiotico uccide l’85% di una popolazione di 1500 batteri. Quanti batteri sopravvivono?",
      "opzioni": [
       "1500 batteri",
       "1275 batteri",
@@ -61344,7 +65421,7 @@
     {
      "id": "mic-0023",
      "tipo": "scelta",
-     "domanda": "Un antibiotico uccide il 80% di una popolazione di 2000 batteri. Quanti batteri sopravvivono?",
+     "domanda": "Un antibiotico uccide l’80% di una popolazione di 2000 batteri. Quanti batteri sopravvivono?",
      "opzioni": [
       "200 batteri",
       "2000 batteri",
@@ -61711,7 +65788,7 @@
      "passaggi": [
       "Riduzione del 90% significa che resta il 10%.",
       "0,1² = 0,01.",
-      "Resta il 1%."
+      "Resta l’1%."
      ]
     },
     {
@@ -62335,7 +66412,7 @@
      "passaggi": [
       "La soglia cresce con la contagiosità del patogeno.",
       "1 − 1/5 = 0,8.",
-      "Serve il 80% della popolazione immune."
+      "Serve l’80% della popolazione immune."
      ]
     },
     {
@@ -62430,7 +66507,7 @@
      "passaggi": [
       "La soglia cresce con la contagiosità del patogeno.",
       "1 − 1/6 = 0,833.",
-      "Serve il 83,3% della popolazione immune."
+      "Serve l’83,3% della popolazione immune."
      ]
     },
     {
@@ -66880,6 +70957,428 @@
       "90 : 900 = 0,1.",
       "Sopravvive il 10%."
      ]
+    },
+    {
+     "id": "mic-0314",
+     "tipo": "testo",
+     "domanda": "Si diluisce un campione 10⁴ volte e se ne spargono 0,1 mL su una piastra: crescono 50 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "risposte": [
+      "5"
+     ],
+     "valore": 5,
+     "tolleranza": 0,
+     "spiegazione": "Ogni colonia nasce da un batterio: 50 : 0,1 · 10⁴ = 5 milioni per mL.",
+     "passaggi": [
+      "50 : 0,1 = 500 per mL diluito.",
+      "Per 10⁴: 5 milioni."
+     ]
+    },
+    {
+     "id": "mic-0315",
+     "tipo": "scelta",
+     "domanda": "Si diluisce un campione 10⁵ volte e se ne spargono 0,1 mL su una piastra: crescono 120 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "opzioni": [
+      "60",
+      "12",
+      "1200",
+      "120",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni colonia nasce da un batterio: 120 : 0,1 · 10⁵ = 120 milioni per mL.",
+     "passaggi": [
+      "120 : 0,1 = 1200 per mL diluito.",
+      "Per 10⁵: 120 milioni."
+     ]
+    },
+    {
+     "id": "mic-0316",
+     "tipo": "scelta",
+     "domanda": "Si diluisce un campione 10⁵ volte e se ne spargono 0,2 mL su una piastra: crescono 80 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "opzioni": [
+      "8",
+      "20",
+      "400",
+      "40",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni colonia nasce da un batterio: 80 : 0,2 · 10⁵ = 40 milioni per mL.",
+     "passaggi": [
+      "80 : 0,2 = 400 per mL diluito.",
+      "Per 10⁵: 40 milioni."
+     ]
+    },
+    {
+     "id": "mic-0317",
+     "tipo": "testo",
+     "domanda": "Si diluisce un campione 10⁵ volte e se ne spargono 0,1 mL su una piastra: crescono 45 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "risposte": [
+      "45"
+     ],
+     "valore": 45,
+     "tolleranza": 0,
+     "spiegazione": "Ogni colonia nasce da un batterio: 45 : 0,1 · 10⁵ = 45 milioni per mL.",
+     "passaggi": [
+      "45 : 0,1 = 450 per mL diluito.",
+      "Per 10⁵: 45 milioni."
+     ]
+    },
+    {
+     "id": "mic-0318",
+     "tipo": "scelta",
+     "domanda": "Si diluisce un campione 10³ volte e se ne spargono 0,1 mL su una piastra: crescono 200 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "opzioni": [
+      "1",
+      "0,2",
+      "20",
+      "2",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Ogni colonia nasce da un batterio: 200 : 0,1 · 10³ = 2 milioni per mL.",
+     "passaggi": [
+      "200 : 0,1 = 2000 per mL diluito.",
+      "Per 10³: 2 milioni."
+     ]
+    },
+    {
+     "id": "mic-0319",
+     "tipo": "scelta",
+     "domanda": "Si diluisce un campione 10⁶ volte e se ne spargono 0,5 mL su una piastra: crescono 60 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "opzioni": [
+      "1200",
+      "240",
+      "120",
+      "60",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 2,
+     "spiegazione": "Ogni colonia nasce da un batterio: 60 : 0,5 · 10⁶ = 120 milioni per mL.",
+     "passaggi": [
+      "60 : 0,5 = 120 per mL diluito.",
+      "Per 10⁶: 120 milioni."
+     ]
+    },
+    {
+     "id": "mic-0320",
+     "tipo": "testo",
+     "domanda": "Si diluisce un campione 10⁴ volte e se ne spargono 0,1 mL su una piastra: crescono 150 colonie. Quanti batteri c’erano per mL, in milioni?",
+     "risposte": [
+      "15"
+     ],
+     "valore": 15,
+     "tolleranza": 0,
+     "spiegazione": "Ogni colonia nasce da un batterio: 150 : 0,1 · 10⁴ = 15 milioni per mL.",
+     "passaggi": [
+      "150 : 0,1 = 1500 per mL diluito.",
+      "Per 10⁴: 15 milioni."
+     ]
+    },
+    {
+     "id": "mic-0321",
+     "tipo": "testo",
+     "domanda": "Un cibo contiene 100 batteri che raddoppiano ogni 30 minuti. Quanti sono dopo 3 ore a temperatura ambiente?",
+     "risposte": [
+      "6400"
+     ],
+     "valore": 6400,
+     "tolleranza": 0,
+     "spiegazione": "In 3 ore ci sono 6 divisioni: 100 · 2⁶ = 6400.",
+     "passaggi": [
+      "180 : 30 = 6.",
+      "2⁶ = 64.",
+      "100 · 64 = 6400."
+     ]
+    },
+    {
+     "id": "mic-0322",
+     "tipo": "scelta",
+     "domanda": "Un cibo contiene 10 batteri che raddoppiano ogni 20 minuti. Quanti sono dopo 2 ore a temperatura ambiente?",
+     "opzioni": [
+      "60",
+      "640",
+      "320",
+      "120",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 1,
+     "spiegazione": "In 2 ore ci sono 6 divisioni: 10 · 2⁶ = 640.",
+     "passaggi": [
+      "120 : 20 = 6.",
+      "2⁶ = 64.",
+      "10 · 64 = 640."
+     ]
+    },
+    {
+     "id": "mic-0323",
+     "tipo": "scelta",
+     "domanda": "Un cibo contiene 50 batteri che raddoppiano ogni 30 minuti. Quanti sono dopo 4 ore a temperatura ambiente?",
+     "opzioni": [
+      "400",
+      "6400",
+      "800",
+      "12800",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "In 4 ore ci sono 8 divisioni: 50 · 2⁸ = 12800.",
+     "passaggi": [
+      "240 : 30 = 8.",
+      "2⁸ = 256.",
+      "50 · 256 = 12800."
+     ]
+    },
+    {
+     "id": "mic-0324",
+     "tipo": "testo",
+     "domanda": "Un cibo contiene 5 batteri che raddoppiano ogni 20 minuti. Quanti sono dopo 3 ore a temperatura ambiente?",
+     "risposte": [
+      "2560"
+     ],
+     "valore": 2560,
+     "tolleranza": 0,
+     "spiegazione": "In 3 ore ci sono 9 divisioni: 5 · 2⁹ = 2560.",
+     "passaggi": [
+      "180 : 20 = 9.",
+      "2⁹ = 512.",
+      "5 · 512 = 2560."
+     ]
+    },
+    {
+     "id": "mic-0325",
+     "tipo": "scelta",
+     "domanda": "Un cibo contiene 200 batteri che raddoppiano ogni 60 minuti. Quanti sono dopo 5 ore a temperatura ambiente?",
+     "opzioni": [
+      "12800",
+      "3200",
+      "2000",
+      "1000",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 4,
+     "vera": "6400",
+     "spiegazione": "In 5 ore ci sono 5 divisioni: 200 · 2⁵ = 6400.",
+     "passaggi": [
+      "300 : 60 = 5.",
+      "2⁵ = 32.",
+      "200 · 32 = 6400."
+     ]
+    },
+    {
+     "id": "mic-0326",
+     "tipo": "scelta",
+     "domanda": "Un cibo contiene 20 batteri che raddoppiano ogni 40 minuti. Quanti sono dopo 4 ore a temperatura ambiente?",
+     "opzioni": [
+      "120",
+      "640",
+      "240",
+      "1280",
+      "Nessuna delle precedenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "In 4 ore ci sono 6 divisioni: 20 · 2⁶ = 1280.",
+     "passaggi": [
+      "240 : 40 = 6.",
+      "2⁶ = 64.",
+      "20 · 64 = 1280."
+     ]
+    },
+    {
+     "id": "mic-0327",
+     "tipo": "testo",
+     "domanda": "Un cibo contiene 1000 batteri che raddoppiano ogni 30 minuti. Quanti sono dopo 2 ore a temperatura ambiente?",
+     "risposte": [
+      "16000"
+     ],
+     "valore": 16000,
+     "tolleranza": 0,
+     "spiegazione": "In 2 ore ci sono 4 divisioni: 1000 · 2⁴ = 16000.",
+     "passaggi": [
+      "120 : 30 = 4.",
+      "2⁴ = 16.",
+      "1000 · 16 = 16000."
+     ]
+    },
+    {
+     "id": "mic-0328",
+     "tipo": "scelta",
+     "domanda": "Un antibiotico non guarisce l’influenza perché:",
+     "opzioni": [
+      "L’influenza guarisce solo con il caldo",
+      "Gli antibiotici non arrivano ai polmoni",
+      "L’influenza è causata da un fungo",
+      "L’influenza è causata da un virus",
+      "I batteri dell’influenza sono resistenti"
+     ],
+     "risposta": 3,
+     "spiegazione": "Gli antibiotici colpiscono parete, ribosomi o enzimi dei batteri: i virus non li hanno.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0329",
+     "tipo": "scelta",
+     "domanda": "La penicillina uccide soprattutto i batteri in crescita perché:",
+     "opzioni": [
+      "Blocca il movimento dei flagelli",
+      "Distrugge il DNA in ogni momento",
+      "Toglie l’acqua dalla cellula",
+      "Scioglie la membrana già formata",
+      "Blocca la costruzione della parete"
+     ],
+     "risposta": 4,
+     "spiegazione": "Chi non sta costruendo parete ne risente poco. Le nostre cellule la parete non ce l’hanno.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0330",
+     "tipo": "scelta",
+     "domanda": "Un batterio diventa resistente ricevendo un plasmide da un’altra specie. Il processo si chiama:",
+     "opzioni": [
+      "Mutazione puntiforme spontanea",
+      "Trasferimento genico orizzontale",
+      "Scissione binaria",
+      "Riproduzione sessuata",
+      "Mitosi"
+     ],
+     "risposta": 1,
+     "spiegazione": "Con la coniugazione i geni passano fra individui, non solo alle figlie: la resistenza corre molto più in fretta.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0331",
+     "tipo": "scelta",
+     "domanda": "Ogni anno il vaccino antinfluenzale si aggiorna perché il virus:",
+     "opzioni": [
+      "Resta identico ma si riproduce di più",
+      "Distrugge gli anticorpi già presenti",
+      "Diventa resistente agli antibiotici",
+      "Cambia di continuo le proteine di superficie",
+      "Si nasconde nel DNA delle nostre cellule"
+     ],
+     "risposta": 3,
+     "spiegazione": "Le mutazioni in emoagglutinina e neuraminidasi fanno sì che gli anticorpi vecchi lo riconoscano meno.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0332",
+     "tipo": "scelta",
+     "domanda": "L’HIV è un retrovirus: per moltiplicarsi deve prima:",
+     "opzioni": [
+      "Dividersi per scissione",
+      "Tradurre il DNA in proteine",
+      "Produrre la sua energia",
+      "Copiare il suo RNA in DNA",
+      "Copiare il suo DNA in RNA"
+     ],
+     "risposta": 3,
+     "spiegazione": "Lo fa con la trascrittasi inversa, che è uno dei bersagli delle terapie. Chi si cura e ha una carica virale non misurabile non trasmette il virus.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0333",
+     "tipo": "scelta",
+     "domanda": "Conservare il cibo sotto sale impedisce ai batteri di crescere perché:",
+     "opzioni": [
+      "L’acqua entra e li fa scoppiare",
+      "L’acqua esce dalle loro cellule per osmosi",
+      "Il sale nutre i batteri buoni",
+      "Il sale aumenta la temperatura del cibo",
+      "Il sale scioglie il loro DNA"
+     ],
+     "risposta": 1,
+     "spiegazione": "L’ambiente è ipertonico. Lo stesso vale per lo zucchero nelle marmellate.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0334",
+     "tipo": "scelta",
+     "domanda": "Un batterio Gram negativo resiste meglio ad alcuni antibiotici perché ha:",
+     "opzioni": [
+      "Una membrana esterna in più",
+      "Una parete molto più spessa",
+      "Nessuna parete cellulare",
+      "Un nucleo che protegge il DNA",
+      "Ribosomi uguali ai nostri"
+     ],
+     "risposta": 0,
+     "spiegazione": "I Gram positivi hanno la parete spessa ma senza la membrana esterna, che fa da filtro.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0335",
+     "tipo": "scelta",
+     "domanda": "Interrompere un antibiotico appena si sta meglio, senza sentire chi lo ha prescritto, è rischioso perché:",
+     "opzioni": [
+      "I batteri imparano a evitare il farmaco",
+      "Il corpo si abitua al farmaco",
+      "Possono sopravvivere i batteri meno sensibili",
+      "Gli anticorpi smettono di funzionare",
+      "Il farmaco rimasto si trasforma in un veleno"
+     ],
+     "risposta": 2,
+     "spiegazione": "I primi a morire sono i più sensibili. La durata giusta la decide chi cura: a volte bastano pochi giorni.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0336",
+     "tipo": "scelta",
+     "domanda": "Lavarsi le mani con il sapone funziona bene contro i coronavirus perché il sapone:",
+     "opzioni": [
+      "Impedisce la divisione cellulare",
+      "Taglia il loro DNA",
+      "Rompe il loro involucro di lipidi",
+      "Li fa crescere fuori dalle cellule",
+      "Blocca i loro ribosomi"
+     ],
+     "risposta": 2,
+     "spiegazione": "I virus senza involucro, come il norovirus, resistono di più: contro di loro conta soprattutto sciacquare a lungo.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0337",
+     "tipo": "scelta",
+     "domanda": "Nella curva di crescita batterica, dopo la fase esponenziale il numero si stabilizza perché:",
+     "opzioni": [
+      "Finiscono i nutrienti e si accumulano scarti",
+      "Le cellule raggiungono la dimensione massima",
+      "Le mutazioni si fermano",
+      "Le cellule perdono il DNA",
+      "Il tempo di divisione si accorcia"
+     ],
+     "risposta": 0,
+     "spiegazione": "Le nascite e le morti si equilibrano: è la fase stazionaria.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0338",
+     "tipo": "scelta",
+     "domanda": "Una patologia da prioni è insolita perché l’agente infettivo:",
+     "opzioni": [
+      "È un fungo microscopico",
+      "È una proteina, senza acidi nucleici",
+      "È un DNA circolare senza proteine",
+      "È un batterio senza parete",
+      "È un RNA senza capside"
+     ],
+     "risposta": 1,
+     "spiegazione": "Il prione fa assumere la sua forma sbagliata alle proteine normali. Resiste anche a molte sterilizzazioni.",
+     "passaggi": []
+    },
+    {
+     "id": "mic-0339",
+     "tipo": "scelta",
+     "domanda": "Il microbiota intestinale è utile perché, fra le altre cose:",
+     "opzioni": [
+      "Produce insulina e abbassa la glicemia",
+      "Produce vitamina K e occupa lo spazio dei patogeni",
+      "Digerisce tutte le proteine al posto dello stomaco",
+      "Trasporta l’ossigeno nell’intestino",
+      "Uccide i globuli bianchi in eccesso"
+     ],
+     "risposta": 1,
+     "spiegazione": "Gli antibiotici possono ridurlo: per questo a volte danno diarrea o favoriscono altri batteri.",
+     "passaggi": []
     }
    ]
   }
