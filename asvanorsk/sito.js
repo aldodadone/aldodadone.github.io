@@ -1,4 +1,4 @@
-/* testata, menù e piè di pagina del sito, dentro l'app */
+/* menù e piè di pagina del sito, dentro il corso */
 (function () {
   'use strict';
 
@@ -44,8 +44,6 @@
     if (migliore) migliore.setAttribute('aria-current', 'page');
   }
 
-  /* il Menù sta in un angolo fisso, nello stesso punto del resto del sito,
-     anche nelle schermate dell'app che non hanno la barra in alto */
   function montaMenu() {
     if (document.querySelector('details.sito-menu')) return;
     var angolo = document.createElement('div');
@@ -84,18 +82,6 @@
     montaPiede();
     collega();
   }
-
-  var giri = 0;
-  var orologio = window.setInterval(function () {
-    avvia();
-    if (++giri > 120) window.clearInterval(orologio);
-  }, 1000);
-
-  /* se il tema è cambiato in un'altra pagina, tornando indietro ci si adegua:
-     lezioni ed esercizi a metà si riaprono da soli */
-  function tema() { try { return localStorage.getItem('aldodadone.tema'); } catch (e) { return null; } }
-  var era = tema();
-  window.addEventListener('pageshow', function (e) { if (e.persisted && tema() !== era) location.reload(); });
 
   if (document.body) avvia();
   else document.addEventListener('DOMContentLoaded', avvia);

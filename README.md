@@ -7,8 +7,13 @@ Il sito personale di Aldo Dadone, formatore e progettista didattico a Roma.
 ## asvanorsk.
 
 La cartella `asvanorsk/` contiene il corso di norvegese, online su [aldodadone.github.io/asvanorsk/](https://aldodadone.github.io/asvanorsk/).
-È la versione già pronta (generata con `npm run build`): i sorgenti, i test e gli strumenti per l'audio stanno nel progetto `asvanorsk` a parte.
-Per aggiornarla si sostituisce il contenuto della cartella con quello di `dist/`.
+HTML, CSS e JavaScript semplici, senza librerie: si modifica direttamente nella cartella.
+- `index.html`, `stile.css`, `app.js` (percorso, lezioni, mappa, guida e impostazioni), `sito.css` e `sito.js` (menù e piè di pagina del sito).
+- `vie.js`: le 49 unità, i luoghi e le tappe. `unita/dNN.js`: testi, regole ed esercizi di ogni unità; si scaricano quando si apre l'unità.
+- `voce/uNN.mp3` e `voce/lNN.mp3`: la voce di ogni unità e delle sue letture, in un file solo. Inizio e durata di ogni frase stanno in `CLIP` e `LC`, dentro `unita/dNN.js`: se cambia un testo letto a voce va rifatto anche l'audio. La voce è «talesyntese» di Piper (dati CC0).
+- `forme.js`, `varianti.js`, `cart.js`, `luoghi.js`, `mezzi.js`: i disegni di sentieri, cartoline e mappa. `formati.js`, `figure.js`, `scene.js`: quelli delle lezioni, che si scaricano con la prima lezione.
+- `sw.js`: tiene sul dispositivo quello che si è aperto. Quando si cambia un file va aggiornato il numero di versione, uguale in `index.html`, `app.js` (`VER`) e `sw.js` (`V` e l'elenco dei file).
+- I progressi stanno in `asva-v12`, le impostazioni in `asvanorsk-impostazioni`. Chi aveva cominciato con la versione precedente (`norsk-profil-v2`) ritrova le lezioni fatte: se ne occupa `eredita()` in `app.js`.
 
 ## pianopiano. · Italiano L2
 
@@ -51,12 +56,12 @@ Caratteri della stampa di esempio: Great Vibes e DM Mono, entrambi con licenza S
 Chi esce da una pagina e ci torna, da un link, con Indietro o ricaricando, la ritrova com'era. Se ne occupa `js/memoria.js`, uguale per tutto il sito: le istruzioni sono in cima al file. Resta nella scheda del browser finché non la si chiude.
 Semargine, l'Esercitatore, le Officine e i due corsi tengono in più il lavoro vero e proprio, che resta anche dopo aver chiuso il browser. Il tema chiaro o scuro è uno solo per tutti (`aldodadone.tema`).
 
-## Ritocchi da ripetere quando si aggiornano i corsi
+## Ritocchi da ripetere quando si aggiorna pianopiano.
 
-`asvanorsk/` e `italiano/` sono versioni già pronte: se si sostituiscono con una nuova `dist/`, vanno riportati a mano questi punti.
+`italiano/` è una versione già pronta: se si sostituisce con una nuova `dist/`, vanno riportati a mano questi punti.
 - `italiano/sw.js`: le unità non stanno più nell'elenco iniziale. Si salvano quando si aprono o quando si scarica il loro audio (regola `pianopiano-unita` e righe in fondo al file).
-- `assets/index-ripresa-1.js`, in tutte e due le cartelle: è il file principale del corso con i ritocchi che tengono lezioni ed esercizi lasciati a metà, fanno salire il tasto indietro di un gradino e seguono il tema del sito. Le funzioni aggiunte cominciano per `sito` e stanno in fondo al file; le chiamate si trovano cercando `sito`. Se il file cambia, cambia anche il nome, in `index.html` e in `sw.js`.
-- `sito.css`, il collegamento `canonical` e l'anteprima del link (`og:image` con le sue misure e `twitter:card`) in `index.html`, in tutte e due le cartelle.
+- `italiano/assets/index-ripresa-1.js`: è il file principale del corso con i ritocchi che tengono lezioni ed esercizi lasciati a metà, fanno salire il tasto indietro di un gradino e seguono il tema del sito. Le funzioni aggiunte cominciano per `sito` e stanno in fondo al file; le chiamate si trovano cercando `sito`. Se il file cambia, cambia anche il nome, in `index.html` e in `sw.js`.
+- `sito.css`, il collegamento `canonical` e l'anteprima del link (`og:image` con le sue misure e `twitter:card`) in `italiano/index.html`.
 
 ## Anteprime dei link
 

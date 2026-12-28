@@ -39,7 +39,7 @@ const PAGINE = {
   'semargine': ['scrittura/', 'Semargine', 'Per scrivere storie e tesine', 'Con il linguaggio inclusivo sempre acceso', null, { prima: scaffale }],
   'semargine-guida': ['scrittura/guida.html', 'Semargine', 'Guida', 'Come funziona, dalla prima parola', null],
   'officine': ['officine/', 'Officine Asva', 'Impara la grafica facendola', 'Otto commesse, portfolio e attestato', null, { poi: soloQuadro }],
-  'asvanorsk': ['asvanorsk/', 'asvanorsk.', 'Norvegese dall’A1 al B2', 'Spiegato in italiano, con racconti e audio', null, { poi: chiudiGuida }],
+  'asvanorsk': ['asvanorsk/', 'asvanorsk.', 'Norvegese dall’A1 al B2', 'Un viaggio in 49 luoghi, da Oslo a Capo Nord', null],
   'pianopiano': ['italiano/', 'pianopiano.', 'Italiano L2 dall’A1 al B2', 'Spiegato in nove lingue, con racconti e audio', null, { poi: inInglese }],
 
   /* BeamBoard ha un deposito suo: qui c'è solo l'immagine */

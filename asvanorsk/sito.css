@@ -1,30 +1,11 @@
-/* ===== parti del sito dentro l'app ======================================
-   Le forme sono quelle del sito: bordo pieno da 2,5 px, angoli da 10 px,
-   ombra netta. I colori restano quelli dell'app. */
-:root{
-  --sito-testo:var(--ink);--sito-fondo:var(--snow);--sito-superficie:var(--frost);
-  --sito-linea:var(--line);--sito-tenue:var(--muted);--sito-senape:#A9853F;
-  --sito-bordo:2.5px;--sito-raggio:10px;
-}
-.top{background:var(--sito-fondo)}
-.top .in,.top .in.wide{max-width:1180px;min-height:76px;padding:12px 132px 12px 28px;gap:10px}
-.top .brand{order:-1;margin-right:auto}
-.top .guide,.top .brand{
-  height:40px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
-  background:var(--sito-superficie);box-shadow:none;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-}
-.top .guide{padding:0 14px}
-.card{border-radius:28px}
-input.t{border:var(--sito-bordo) solid var(--sito-linea);border-radius:var(--sito-raggio);box-shadow:none}
-input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
-
+/* parti del sito dentro il corso: il menù nello stesso angolo e il piè di pagina */
+:root{--sito-testo:var(--ink);--sito-fondo:var(--bg);--sito-superficie:light-dark(#fff,#132434);--sito-linea:var(--riga);--sito-tenue:var(--ten);--sito-senape:#A9853F;--sito-bordo:2.5px;--sito-raggio:10px}
 /* lo stesso carattere del sito, per il solo pulsante e il suo menù */
 @font-face{font-family:"Inter";font-weight:400 800;font-display:swap;src:url(/fonts/inter-variabile.woff2) format("woff2")}
 
 /* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
 .sito-angolo{
-  position:fixed;z-index:61;top:calc(env(safe-area-inset-top,0px) + 15px);
+  position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 15px);
   right:max(28px,calc((100vw - 1180px) / 2 + 28px));
   font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
@@ -81,14 +62,8 @@ input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 .salta{position:absolute;left:-9999px;top:0;z-index:70;background:var(--sito-senape);color:var(--sito-testo);padding:12px 20px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
 .salta:focus{left:0}
 
-/* nelle schermate senza contenuto (scelta della lingua) il piede non sale in cima */
-#app:empty~.sito-piede{display:none}
-
 @media (max-width:600px){
   .sito-angolo{top:calc(env(safe-area-inset-top,0px) + 9px);right:20px}
-  .top .in,.top .in.wide{min-height:64px;padding:8px 116px 8px 20px;gap:8px}
-  .top .guide span{display:none}
-  .top .guide{padding:0 12px}
   .sito-piede{padding:24px 0 30px}
   .sito-piede .dentro{padding-inline:20px}
 }
@@ -101,17 +76,3 @@ input.t:focus{border-color:var(--sito-tenue);box-shadow:none}
 .sito-menu .menu-pannello::before{display:none}
 .sito-menu .menu-pannello a{border-radius:999px}
 
-/* ===== alleggerimento ====================================================
-   Niente vetro sfocato, niente sfondo topografico a tutto schermo, niente
-   parallasse e niente animazioni decorative infinite: pesano sui telefoni.
-   Restano solo i segnali che servono (audio in riproduzione, registrazione). */
-.glass,.chip,.ib,.foot,.trbar>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.glass,.chip,.ib,.trbar>div{background:var(--frost)!important}
-.foot{background:var(--snow)!important}
-#topo{display:none!important}
-.lay{transform:none!important}
-.aur,.aur.b,.glint,.sven.idle,.rain,.tl .run{animation:none!important}
-.top .guide,.top .brand,.ib{border-radius:999px!important}
-
-/* numeri delle unità: contrasto sufficiente anche con il tema scuro */
-.uc:not(.soon) .un{color:var(--fjord)}
