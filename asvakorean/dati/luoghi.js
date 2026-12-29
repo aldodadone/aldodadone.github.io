@@ -1,7 +1,7 @@
 /* asvakorean., i 18 luoghi del viaggio: mappa, illustrazioni e cartoline. © 2026 Aldo Dadone, CC BY-NC-SA 4.0 */
 window.LUOGHI = {
-  intro: 'Diciotto tappe in diciotto luoghi della Corea del Sud, una per unità. La mappa è stilizzata: i punti indicano le città, non sono in scala. Completa le sette tappe di un’unità per ricevere la sua cartolina.',
-  nota: 'Mappa stilizzata della Corea del Sud: i punti sono le città delle unità.',
+  intro: 'Diciotto tappe in diciotto luoghi della Corea del Sud, una per unità. La mappa è una carta fisica stilizzata: fiumi, montagne e un punto per ogni città. I punti non sono in scala. Completa le sette tappe di un’unità per ricevere la sua cartolina.',
+  nota: 'Mappa stilizzata della Corea del Sud: fiumi, montagne e le città delle unità.',
   elenco: {
     'a1-1': { ko: '서울', it: 'Seul', scena: 'citta', cielo: 'giorno', x: 142, y: 138,
       testo: 'Seul è la capitale della Corea del Sud, attraversata dal fiume Han. Qui si comincia: si saluta, ci si presenta e si scopre che il nome 서울 significa semplicemente «capitale».' },

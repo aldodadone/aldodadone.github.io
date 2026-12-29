@@ -396,7 +396,8 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 .mcar .mi svg{width:100%;height:100%}
 
 /* mappa: mondo disegnato in SVG, con i luoghi sopra */
-#mp{background:light-dark(#a9cfe3,#0f2436)}
+#mp{background:light-dark(#a9cfe3,#0f2436);--m-terra:light-dark(#e9e6d3,#263a49);--m-costa:light-dark(#9db3a0,#3f5f76);--m-monte:light-dark(#a8987a,#6d8ba1);--m-fiume:light-dark(#5b9cc4,#5b93bd);--m-confine:light-dark(#8a97a0,#5c7a90);--m-griglia:light-dark(#fff,#7fb4d2)}
+.mp-scala-t{font-size:9px;font-weight:700;fill:var(--m-confine);letter-spacing:.4px}
 #mappa-mondo{position:absolute;left:50%;top:50%;width:840px;height:1160px;margin:-580px 0 0 -420px;transform-origin:50% 50%;will-change:transform}
 #mappa-mondo>svg{position:absolute;inset:0;width:100%;height:100%;color:light-dark(#e9f2e8,#1d3448);pointer-events:none}
 #mappa-mondo>svg.route{color:transparent}
