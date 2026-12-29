@@ -10,6 +10,7 @@ UNITA['b1-3'] = {
     'Riferire le parole di altri con -ㄴ/는다고 해요.'
   ],
   lezione: {
+    formato: {"f":"novelle","m":{"kicker":"짧은 이야기","h":"고향의 나무","page":"12","paras":[[0],[1],[2],[3]]}},
     titolo: 'La città natale di Minsu',
     sottotitolo: 'Minsu racconta un ricordo d’infanzia.',
     intro: 'Ascolta il racconto. Nota il passato, -았어요, e l’esperienza riportata con -더라고요.',
@@ -103,6 +104,7 @@ UNITA['b1-3'] = {
     { ko: '슬펐어요', rom: 'seulpeosseoyo', it: 'ero triste (슬프다)', exKo: '그때는 조금 슬펐어요.', exRom: 'geuttaeneun jogeum seulpeosseoyo.', exIt: 'Allora ero un po’ triste.' }
   ],
   lettura: {
+    formato: {"f":"dagbok","m":{"date":"어린 시절 · 제주도","sig":"민수","paras":[[0],[1],[2]]}},
     titolo: '첫 여행', sottotitolo: 'Il primo viaggio (B1)',
     intro: 'Un ricordo di viaggio. Cerca -기 전에, -(으)ㄴ 후에, -(으)면서 e le forme del passato.',
     paragrafi: [

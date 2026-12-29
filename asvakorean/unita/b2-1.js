@@ -11,6 +11,7 @@ UNITA['b2-1'] = {
     'Usare con sicurezza il registro formale -ㅂ니다/습니다.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Allo sportello dei corsi',
     sottotitolo: 'Emilia si informa su un corso di coreano.',
     intro: 'Un dialogo in registro formale: la segretaria usa -ㅂ니다, Emilia cortesia quotidiana.',
@@ -132,6 +133,7 @@ UNITA['b2-1'] = {
     { ko: '회사', rom: 'hwesa', it: 'azienda, ditta', exKo: '새 회사에서 일해요.', exRom: 'sae hwesa-eseo ilhaeyo.', exIt: 'Lavoro in una nuova azienda.' }
   ],
   lettura: {
+    formato: {"f":"guide","m":{"h":"한국의 교통","places":["도시와 교통","서울의 지하철",null],"tip":2,"img":"a1-1"}},
     titolo: '한국의 교통', sottotitolo: 'I trasporti in Corea (B2)',
     intro: 'Un testo informativo sul trasporto pubblico in Corea. Osserva 반면에, 기 때문에 e -게 됐어요.',
     paragrafi: [

@@ -10,6 +10,7 @@ UNITA['a1-2'] = {
     'Aggiungere un elemento con «anche» (도).'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'In cartoleria',
     sottotitolo: 'Minsu vuole comprare una matita e una penna.',
     intro: 'Minsu entra in una cartoleria. Segui il dialogo: i dimostrativi cambiano a seconda di dove si trova l’oggetto.',
@@ -86,6 +87,7 @@ UNITA['a1-2'] = {
     { ko: '어서 오세요', rom: 'eoseo oseyo', it: 'benvenuto, benvenuta (al negozio)', exKo: '어서 오세요!', exRom: 'eoseo oseyo!', exIt: 'Benvenuto!' }
   ],
   lettura: {
+    formato: {"f":"bolig","m":{"loc":"서울 · 우리 집","price":"작은 방","per":"1인용","h":"제 방","chips":["책상","침대","가방","휴대폰"],"who":"에밀리아","role":"방 주인"}},
     titolo: '제 방', sottotitolo: 'La mia camera (A1)',
     intro: 'Un testo semplice per ripassare 있어요/없어요, 도 e i dimostrativi. Apri la traduzione dopo aver letto il coreano.',
     paragrafi: [

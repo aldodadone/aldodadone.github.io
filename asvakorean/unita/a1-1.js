@@ -10,6 +10,7 @@ UNITA['a1-1'] = {
     'Scambiare le prime battute in un dialogo semplice.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Al corso di coreano',
     sottotitolo: 'Un primo incontro tra due studenti nella hall della scuola.',
     intro: 'È il primo giorno di corso. Minsu ed Emilia si incontrano nella hall della scuola di lingue. Ascolta ogni battuta, ripetila e prova a coprire la traduzione italiana.',
@@ -73,6 +74,7 @@ UNITA['a1-1'] = {
     { ko: '사람', rom: 'saram', it: 'persona', exKo: '에밀리아 씨는 좋은 사람이에요.', exRom: 'Emilia ssi-neun joeun saram-ieyo.', exIt: 'Emilia è una brava persona.', notaLessico: '좋은 «buono» si studia più avanti.' }
   ],
   lettura: {
+    formato: {"f":"oppslag","m":{"int":"학교 게시판","notes":[{"l":[0],"c":"sign","head":"새 친구","from":"에밀리아"},{"l":[1],"c":"y","from":"에밀리아"},{"l":[2],"c":"b","from":"에밀리아"}]}},
     titolo: '새 친구', sottotitolo: 'Un nuovo amico (A1)',
     intro: 'Leggi il testo, poi apri la traduzione solo se serve. Le parole del glossario sono tutte nel testo.',
     paragrafi: [

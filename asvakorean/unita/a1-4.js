@@ -10,6 +10,7 @@ UNITA['a1-4'] = {
     'Scegliere e ordinare al ristorante in un dialogo semplice.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Al ristorante',
     sottotitolo: 'Emilia ordina il pranzo in un ristorante coreano.',
     intro: 'Segui l’ordinazione. Nota le parole della cortesia a tavola e i contatori dei numeri nativi.',
@@ -105,6 +106,7 @@ UNITA['a1-4'] = {
     { ko: '정말', rom: 'jeongmal', it: 'davvero, proprio', exKo: '정말 맛있어요.', exRom: 'jeongmal masisseoyo.', exIt: 'È davvero buono.' }
   ],
   lettura: {
+    formato: {"f":"oppskrift","m":{"h":"점심시간","time":"한 시간","serves":"두 명","dish":"zuppa","ing":["비빔밥","김치찌개","물","커피","돈"],"steps":[0,1,2]}},
     titolo: '점심시간', sottotitolo: 'L’ora di pranzo (A1)',
     intro: 'Leggi il testo e cerca i verbi al presente (해요), le negazioni (안) e i contatori.',
     paragrafi: [

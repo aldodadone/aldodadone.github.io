@@ -11,6 +11,7 @@ UNITA['b2-3'] = {
     'Dire «in modo che» con -도록.'
   ],
   lezione: {
+    formato: {"f":"intervju","m":{"show":"초록 지구","ep":"제 3화 · 함께 지키는 환경","len":"12:40","who":{"지수":"진행자","에밀리아":"손님"}}},
     titolo: 'Proteggere l’ambiente',
     sottotitolo: 'Jisu ed Emilia parlano di riciclo e tecnologia.',
     intro: 'Un dialogo in 해요체 con -기 위해, -(으)려면 e -도록. Nota anche «-(으)ㄹ 것으로 보여요», una previsione.',
@@ -117,6 +118,7 @@ UNITA['b2-3'] = {
     { ko: '아껴요', rom: 'akkyeoyo', it: 'risparmio, tengo caro (아끼다)', exKo: '물을 아껴요.', exRom: 'mureul akkyeoyo.', exIt: 'Risparmio l’acqua.' }
   ],
   lettura: {
+    formato: {"f":"avis","m":{"paper":"아침 신문","date":"2026년 3월 22일","nr":"제 17호","price":"무료","sec":"과학","h":"기술이 환경을 돕는 방법","lead":0,"quote":2,"by":"기자 박지훈","cap":"기술과 환경"}},
     titolo: '기술이 환경을 돕는 방법', sottotitolo: 'Tecnologia e ambiente: un testo informativo (B2)',
     intro: 'Un breve testo divulgativo. Cerca -기 위해, -도록, -(으)ㄴ/는 것으로 보인다 e le parole dell’ambiente.',
     paragrafi: [

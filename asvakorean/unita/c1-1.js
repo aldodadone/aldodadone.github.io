@@ -11,6 +11,7 @@ UNITA['c1-1'] = {
     'Riconoscere i connettivi scritti -며 e -(으)므로.'
   ],
   lezione: {
+    formato: {"f":"radio","m":{"station":"서울의 소리","freq":"98.7 FM","show":"오늘의 이야기","tc":["0:00","0:14","0:27","0:41","0:56"],"wx":[["서울","sun","18°"],["부산","rain","21°"],["제주","sun","23°"]]}},
     titolo: 'Perché studio il coreano',
     sottotitolo: 'Un breve discorso di Emilia in registro formale.',
     intro: 'Un discorso in -ㅂ니다/습니다 con -고자 합니다, -기 마련입니다, -ㄹ 수밖에 없습니다, -는 데다가.',
@@ -114,6 +115,7 @@ UNITA['c1-1'] = {
     { ko: '믿다', rom: 'mitda', it: 'credere, fidarsi', exKo: '저는 믿습니다.', exRom: 'jeoneun mitseumnida.', exIt: 'Io credo.' }
   ],
   lettura: {
+    formato: {"f":"dagbok","m":{"date":"3월 20일 금요일","sig":"에밀리아","paras":[[0],[1],[2],[3]]}},
     titolo: '배움에 대하여', sottotitolo: 'Sull’apprendimento: un breve testo in stile scritto (C1)',
     intro: 'Un testo argomentativo in registro piana (한다체), come un saggio breve. Osserva -기 마련이다, -ㄹ 수밖에 없다, -는 셈이다 e -는 데다가.',
     paragrafi: [

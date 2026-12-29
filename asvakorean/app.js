@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612292330';
+const VER='202612292355';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -129,7 +129,8 @@ function fermaSeq(){
   seqN++;fermaAudio();
   try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
   $$('.in-ascolto').forEach(n=>n.classList.remove('in-ascolto'));
-  $$('[data-sequenza][aria-pressed="true"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.innerHTML=ic('audio')+`<span>${esc(b.dataset.eti||'Ascolta tutto')}</span>`});
+  $$('.f-rad,.f-pod').forEach(n=>n.classList.remove('suona','viv'));
+  $$('[data-sequenza][aria-pressed="true"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.innerHTML=ic('audio')+(b.classList.contains('mano')?'':`<span>${esc(b.dataset.eti||'Ascolta tutto')}</span>`)});
 }
 function parla(testo,lenta,clip){
   if(clip&&haClip(clip)){fermaSeq();suonaClip(clip,lenta);return}
@@ -144,7 +145,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-parla]');i
 function leggiSequenza(nodi,btn){
   if(!nodi.length)return;
   fermaSeq();const mio=seqN;if(!voceKo&&'speechSynthesis' in window)caricaVoci();
-  btn.setAttribute('aria-pressed','true');btn.innerHTML=ic('stop')+'<span>Ferma</span>';
+  btn.setAttribute('aria-pressed','true');btn.innerHTML=ic('stop')+(btn.classList.contains('mano')?'':'<span>Ferma</span>');const radice=btn.closest('.f-rad,.f-pod');if(radice)radice.classList.add('suona','viv');
   let i=0;
   function passo(){
     if(mio!==seqN)return;
@@ -216,19 +217,19 @@ function cercaGlossa(tok){
   for(let j=0;j<cand.length;j++)if(D[cand[j]])return {voce:D[cand[j]],forma:cand[j]!==w?cand[j]:''};
   return null;
 }
-const paroleCliccabili=ko=>String(ko).split(/(\s+)/).map(t=>{
-  if(!t||/^\s+$/.test(t))return t;
-  return `<button type="button" class="par" data-parola-ko="${esc(t)}">${esc(t)}</button>`;
-}).join('');
-
+function formatoHTML(u,l,tipo,F){
+  const rows=tipo==='lez'
+    ?l.battute.map((b,i)=>['u-'+u.id+'-lez-'+i,b.ko,b.it,b.chi||'',b.rom||''])
+    :l.paragrafi.map((p,i)=>['u-'+u.id+'-lett-'+i,p.ko,p.it]);
+  const paesaggio=id=>{const L=luogoDi(id||u.id);return L&&window.DISEGNI?DISEGNI.paesaggio(L).replace('<svg ','<svg class="ftg" '):''};
+  const f=F||{f:'dialogo',m:{}};
+  return `<div class="rac ita">${FORMATI.rendi({f:f.f,m:f.m||{},r:rows},{parole:tipo==='lett',paesaggio})}</div>`;
+}
 function htmlLez(u){
   const l=u.lezione;
   return (l.intro?`<p class="intro">${l.intro}</p>`:'')+avvisoVoceHTML()+
-    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza=".battute .ko" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
-    '<div class="battute">'+l.battute.map((b,i)=>{
-      const cl='u-'+u.id+'-lez-'+i;
-      return `<div class="battuta"><span class="chi" aria-hidden="true">${esc((b.chi||'·').slice(0,1))}</span><div class="det"><div class="riga"><div>${b.chi?`<p class="occhiello" style="font-size:12px;margin-bottom:2px">${esc(b.chi)}</p>`:''}<p class="ko" lang="ko" data-ko="${esc(b.ko)}"${clipAttr(cl)}>${esc(b.ko)}</p>${romHTML(b.rom)}<p class="it">${esc(b.it)}</p></div>${parlaBtn(b.ko,null,cl)}</div></div></div>`;
-    }).join('')+'</div>'+
+    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza="#st .rr[data-ko]" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
+    formatoHTML(u,l,'lez',l.formato)+
     (l.note||[]).map(n=>`<div class="nota-cul"><b>${esc(n.titolo)}</b>${n.testo}</div>`).join('');
 }
 function htmlGram(u){
@@ -244,14 +245,11 @@ function htmlVoc(u){
     }).join('')+'</ul>';
 }
 function htmlLett(u){
-  const L=u.lettura,apri=IMP.traduzioni!==false;
+  const L=u.lettura;
   return avvisoVoceHTML()+(L.intro?`<p class="intro" style="margin-bottom:4px">${L.intro}</p>`:'')+
-    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza=".lettura .block-ko" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
+    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza="#st .rr[data-ko]" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
     '<p class="glossa-esito" id="glossa-esito" role="status" aria-live="polite">Tocca una parola coreana del testo per vederne il significato.</p>'+
-    L.paragrafi.map((p,i)=>{
-      const cl='u-'+u.id+'-lett-'+i;
-      return `<div class="lettura"><div class="riga-es"><p class="block-ko" lang="ko" data-ko="${esc(p.ko)}"${clipAttr(cl)}>${paroleCliccabili(p.ko)}</p>${parlaBtn(p.ko,null,cl)}</div>${p.rom?romHTML(p.rom):''}<details class="traduzione"${apri?' open':''}><summary>Traduzione italiana</summary><p>${esc(p.it)}</p></details></div>`;
-    }).join('')+
+    formatoHTML(u,L,'lett',L.formato)+
     '<div class="glossario"><h3>Glossario</h3><ul class="voci">'+L.glossario.map(g=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(g.ko)}</span>${romHTML(g.rom)}${parlaBtn(g.ko)}</div><p class="v-it">${esc(g.it)}</p></li>`).join('')+'</ul></div>';
 }
 function htmlScritta(u){
@@ -1324,6 +1322,7 @@ document.addEventListener('input',ev=>{
 document.addEventListener('change',ev=>{if(ev.target.id==='lv-diz')dizFiltra()});
 document.addEventListener('submit',ev=>{if(ev.target.id==='f-diz')ev.preventDefault()});
 document.addEventListener('keydown',ev=>{
+  if((ev.key==='Enter'||ev.key===' ')&&ev.target&&ev.target.matches&&ev.target.matches('.rr[role=button]')){ev.preventDefault();ev.target.click();return}
   if(ev.key==='Escape'){
     if($('#cd').open||$('#dl').open)return;
     if(!$('#ov').hidden||M.ape||M.volo){history.back();return}

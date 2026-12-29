@@ -10,6 +10,7 @@ UNITA['a2-1'] = {
     'Fare domande su cosa è successo e cosa succederà.'
   ],
   lezione: {
+    formato: {"f":"melding","m":{"contact":"민수","io":"에밀리아","times":["10:02","10:03","10:04","10:05","10:07","10:08"]}},
     titolo: 'Lunedì in classe',
     sottotitolo: 'Minsu ed Emilia si raccontano il fine settimana.',
     intro: 'Nota il passato (-았/었어요) nelle prime battute e il futuro (-(으)ㄹ 거예요) nelle ultime.',
@@ -91,6 +92,7 @@ UNITA['a2-1'] = {
     { ko: '시간', rom: 'sigan', it: 'tempo, ora', exKo: '시간이 없어요.', exRom: 'sigani eopseoyo.', exIt: 'Non ho tempo.' }
   ],
   lettura: {
+    formato: {"f":"agenda","m":{"week":"이번 주","month":"주말 계획","days":[["토","8","아침 10:00"],["토","8","오후 2:00"],["일","9",""]]}},
     titolo: '주말 계획', sottotitolo: 'Programmi per il fine settimana (A2)',
     intro: 'Minsu scrive i suoi programmi. Osserva il futuro (-(으)ㄹ 거예요) e le parole di tempo.',
     paragrafi: [

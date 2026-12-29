@@ -175,7 +175,7 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 .senza-rom .rom{display:none!important}
 .occhiello{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ten)}
 .it{color:var(--ten);font-size:15.5px;line-height:1.45;margin-top:3px}
-.senza-it .battuta .it,.senza-it .lettura .traduzione,.senza-it .scrittura .frase .it{display:none!important}
+.senza-it .rr small,.senza-it .frase .it{display:none!important}
 :root.leggibile .ko,:root.leggibile [lang=ko]{font-family:var(--kf)}
 .in-ascolto{background:var(--am3)!important;border-radius:8px;box-shadow:0 0 0 4px var(--am3)}
 .avviso-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;max-width:min(520px,calc(100vw - 28px));padding:12px 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;line-height:1.4;box-shadow:0 10px 28px #0b172055;text-align:center}
@@ -197,18 +197,10 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 .strumenti-voce{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .strumenti-voce .b1{min-height:46px;padding:0 20px;font-size:15px}
 
-/* lezione: battute */
-.lettura p{font-size:17.5px;line-height:1.6;margin-top:10px}
-.block-ko{font-size:clamp(20px,5vw,24px);font-weight:600;line-height:1.55;font-family:var(--kf)}
-.battute{display:grid;gap:14px;margin-top:16px}
-.battuta{display:flex;gap:12px;align-items:flex-start}
-.battuta .chi{width:42px;height:42px;border-radius:50%;background:var(--pi);color:var(--su);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none;font-family:var(--kf)}
-.battuta .det{flex:1;min-width:0;padding:11px 15px;border-radius:6px 20px 20px 20px;background:var(--velo)}
-.battuta .det p.ko,.battuta .det .ko{font-size:19px;font-weight:600;line-height:1.45;font-family:var(--kf)}
-.battuta .det .it{margin-top:2px}
-.battuta .riga{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+/* lezione: note */
 .nota-cul{margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--am3);font-size:16px;line-height:1.5}
-.nota-cul b{display:block;margin-bottom:2px}
+.nota-cul>b:first-child{display:block;margin-bottom:2px}
+.nota-cul b{color:var(--fj)}
 
 /* grammatica */
 .reg .corpo p{font-size:17px;line-height:1.6;margin-top:8px}
@@ -242,18 +234,9 @@ html.fermo *,html.fermo *::before,html.fermo *::after{animation:none!important;t
 .etichetta{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:99px;background:var(--fj3);color:var(--fj);vertical-align:middle}
 
 /* lettura: parole cliccabili e glossario */
-.riga-es{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-top:14px}
-.riga-es .block-ko{margin:0}
-.block-ko .par{font:inherit;color:inherit;padding:0 1px;border-radius:7px;border-bottom:1.5px dotted var(--bordo);transition:background-color .15s,color .15s}
-.block-ko .par:hover,.block-ko .par.attiva{background:var(--fj3);color:var(--fj);border-bottom-color:transparent}
 .glossa-esito{margin-top:12px;padding:11px 15px;border-radius:16px;background:var(--fj3);font-size:15.5px;line-height:1.5}
 .glossa-esito .ko{font-size:19px;font-weight:700}
 .nota-glossa{display:block;color:var(--ten);font-size:14px;margin-top:2px}
-.traduzione{margin-top:6px}
-.traduzione summary{cursor:pointer;display:inline-flex;align-items:center;min-height:38px;font-size:14px;font-weight:700;color:var(--fj);padding:0 2px}
-.traduzione p{font-size:16px;color:var(--ten);line-height:1.55;margin-top:2px}
-details.traduzione[open] summary{display:none}
-details.traduzione[open] p{margin-top:8px}
 .glossario{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--riga)}
 .glossario h3{font-size:19px;margin-bottom:6px}
 
@@ -420,3 +403,16 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 #rag.ape::before,#rag.ape>*{opacity:1}#rag.ape .luo{transform:translate(-50%,-172px)}#rag.ape .disco{transform:none}#rag.ape .op{transform:translate(var(--a),var(--b))}
 #rag.entra .luo,#rag.entra .op,#rag.entra .rai,#rag.entra .dim{opacity:0}#rag.entra .disco{transform:scale(6);box-shadow:none;transition:transform .62s cubic-bezier(.5,0,.1,1)}
 @media (prefers-reduced-motion:reduce){#rag .disco,#rag .op,#rag .luo,#rag .dim,#rag::before{transition:none}}
+
+/* formati delle lezioni e delle letture */
+.rr.parole{cursor:auto}
+.rr.parole:hover{background:none}
+.rr.parole .par{font:inherit;color:inherit;padding:0 1px;margin:0;border-radius:7px;border-bottom:1.5px dotted var(--bordo);display:inline;background:none;transition:background-color .15s,color .15s;cursor:pointer}
+.rr.parole .par:hover,.rr.parole .par.attiva{background:var(--fj3);color:var(--fj);border-bottom-color:transparent}
+.rr.parole .minip{display:inline-grid;place-items:center;width:28px;height:28px;min-height:28px;min-width:28px;padding:0;margin:0 5px 0 0;vertical-align:middle;border-radius:50%;background:var(--fj3);color:var(--fj);line-height:1}
+.rr.parole .minip:hover{background:var(--fj);color:var(--su)}
+.rr.parole .minip svg.i{width:15px;height:15px}
+.rr .rom{font-size:14.5px}
+.f-dia .rr .rom{line-height:var(--l);margin:0}
+.fog .rom{color:#40535f}
+.f-mai dt{width:62px;flex:none}

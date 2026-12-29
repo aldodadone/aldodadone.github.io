@@ -10,6 +10,7 @@ UNITA['b1-1'] = {
     'Scegliere il registro giusto tra 합쇼체, 해요체 e 반말.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Un regalo per la professoressa',
     sottotitolo: 'Emilia porta un regalo alla sua insegnante.',
     intro: 'È un dialogo in 해요체 con molti onorifici. Osserva come il verbo e le particelle cambiano quando il soggetto è la professoressa.',
@@ -96,6 +97,7 @@ UNITA['b1-1'] = {
     { ko: '고맙습니다', rom: 'gomapseumnida', it: 'grazie (cortese)', exKo: '어머, 고맙습니다.', exRom: 'eomeo, gomapseumnida.', exIt: 'Oh, grazie.' }
   ],
   lettura: {
+    formato: {"f":"brev","m":{"from":"에밀리아","to":"선생님","subj":"선생님께","paras":[[0],[1],[2]]}},
     titolo: '선생님께', sottotitolo: 'Al professore: un messaggio di ringraziamento (B1)',
     intro: 'Un breve messaggio in 해요체 con onorifici. Nota 선생님께서 주신 책 («il libro che lei mi ha dato»), 뵙고 싶어요 e 조심하세요.',
     paragrafi: [

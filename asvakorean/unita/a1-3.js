@@ -10,6 +10,7 @@ UNITA['a1-3'] = {
     'Raccontare semplicemente la propria giornata.'
   ],
   lezione: {
+    formato: {"f":"dagbok","m":{"date":"3월 2일 월요일","sig":"에밀리아","paras":[[0],[1],[2],[3]]}},
     titolo: 'La giornata di Emilia',
     sottotitolo: 'Emilia racconta come trascorre una giornata qualunque.',
     intro: 'Leggi e ascolta una frase alla volta. Prova poi a raccontare la tua giornata con gli stessi verbi.',
@@ -79,6 +80,7 @@ UNITA['a1-3'] = {
     { ko: '지하철', rom: 'jihacheol', it: 'metropolitana', exKo: '지하철로 가요?', exRom: 'jihacheollo gayo?', exIt: 'Vai in metropolitana?', notaLessico: '로/으로 «con, per mezzo di» si studia nel livello A2.' }
   ],
   lettura: {
+    formato: {"f":"agenda","m":{"week":"하루","month":"토니의 시간표","days":[["아침","8:00",""],["점심","12:00",""],["저녁","7:00",""]]}},
     titolo: '토니의 하루', sottotitolo: 'La giornata di Tony (A1)',
     intro: 'Leggi il testo e osserva le particelle: 에 per il luogo dove si va, 에서 per il luogo dove si fa qualcosa, 을/를 dopo l’oggetto.',
     paragrafi: [

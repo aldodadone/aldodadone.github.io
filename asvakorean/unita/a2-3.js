@@ -10,6 +10,7 @@ UNITA['a2-3'] = {
     'Parlare di corpo, sintomi, sport e hobby.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Che cosa fai nel tempo libero?',
     sottotitolo: 'Minsu ed Emilia parlano di sport, musica e passeggiate.',
     intro: 'Ascolta e ripeti. Cerca 수영할 수 있어요 («so nuotare») e 가서 («andando e poi»).',
@@ -92,6 +93,7 @@ UNITA['a2-3'] = {
     { ko: '걱정하지 마세요', rom: 'geokjeonghaji maseyo', it: 'non si preoccupi', exKo: '걱정하지 마세요. 괜찮아요.', exRom: 'geokjeonghaji maseyo. gwaenchanayo.', exIt: 'Non si preoccupi. Sto bene.' }
   ],
   lettura: {
+    formato: {"f":"dagbok","m":{"date":"3월 10일 월요일","sig":"에밀리아","paras":[[0],[1],[2]]}},
     titolo: '오늘은 쉬어요', sottotitolo: 'Oggi riposo (A2)',
     intro: 'Un testo su un piccolo malessere. Osserva -아/어서 (causa), 못 + verbo (impossibilità) e -지 마세요 (divieto).',
     paragrafi: [

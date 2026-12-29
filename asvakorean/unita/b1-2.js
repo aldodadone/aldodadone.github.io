@@ -10,6 +10,7 @@ UNITA['b1-2'] = {
     'Unire alternative con -거나 e parlare di esperienze con -아/어 보다.'
   ],
   lezione: {
+    formato: {"f":"melding","m":{"contact":"민수","io":"에밀리아","times":["14:02","14:03","14:05","14:06","14:08","14:09"]}},
     titolo: 'Programmi per il fine settimana',
     sottotitolo: 'Minsu ed Emilia confrontano i loro piani.',
     intro: 'Osserva -려고 해요 (intenzione), -는데 (sfondo) e -기로 했어요 (decisione).',
@@ -114,6 +115,7 @@ UNITA['b1-2'] = {
     { ko: '함께', rom: 'hamkke', it: 'insieme (più formale di 같이)', exKo: '친구와 함께 가요.', exRom: 'chinguwa hamkke gayo.', exIt: 'Vado insieme a un’amica.' }
   ],
   lettura: {
+    formato: {"f":"guide","m":{"h":"제주도 여행","places":["제주도","바다와 음식",null],"tip":2}},
     titolo: '제주도 여행', sottotitolo: 'Un viaggio a Jeju: i programmi di Emilia (B1)',
     intro: 'Leggi i progetti di viaggio. Osserva -기로 했어요 (decisione), -(으)려고 해요 (intenzione) e -은 후에.',
     paragrafi: [

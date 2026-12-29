@@ -10,6 +10,7 @@ UNITA['b2-2'] = {
     'Raccontare cause improvvise con -는 바람에 e misure con -(으)ㄹ 만큼.'
   ],
   lezione: {
+    formato: {"f":"melding","m":{"contact":"지수","io":"에밀리아","times":["09:10","09:11","09:12","09:13","09:14","09:15"]}},
     titolo: 'Una notizia su Minsu',
     sottotitolo: 'Jisu porta una novità a Emilia.',
     intro: 'Ascolta come Jisu riferisce ciò che ha sentito dire: -다고 해요. Nota anche 깜짝 놀랐어요 e 그렇군요.',
@@ -116,6 +117,7 @@ UNITA['b2-2'] = {
     { ko: '정말', rom: 'jeongmal', it: 'davvero, proprio', exKo: '정말요?', exRom: 'jeongmalyo?', exIt: 'Davvero?' }
   ],
   lettura: {
+    formato: {"f":"avis","m":{"paper":"아침 신문","date":"2026년 3월 20일","nr":"제 15호","price":"무료","sec":"사회","h":"민수 씨, 부산으로 새 출발","lead":0,"by":"기자 이지수","cap":"부산의 바다","img":"a2-1"}},
     titolo: '민수의 새 출발', sottotitolo: 'La nuova partenza di Minsu (B2)',
     intro: 'Un breve testo con discorso indiretto, -는 바람에 e -(으)ㄹ 텐데.',
     paragrafi: [

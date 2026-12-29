@@ -11,6 +11,7 @@ UNITA['a2-4'] = {
     'Muoversi nei servizi: banca, ufficio postale, ambulatorio.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Una prenotazione al telefono',
     sottotitolo: 'Emilia chiama un ristorante per prenotare un tavolo.',
     intro: 'È una breve telefonata. Nota le formule del telefono (여보세요, 성함이 어떻게 되세요?) e -고 싶은데요.',
@@ -123,6 +124,7 @@ UNITA['a2-4'] = {
     { ko: '도와주세요', rom: 'dowajuseyo', it: 'mi aiuti, per favore', exKo: '이거 도와주세요.', exRom: 'igeo dowajuseyo.', exIt: 'Mi aiuti con questo, per favore.' }
   ],
   lettura: {
+    formato: {"f":"melding","m":{"contact":"민수","io":"에밀리아","senders":["민수","민수","민수"],"times":["오후 6:10","오후 6:12","오후 6:15"]}},
     titolo: '문자 메시지', sottotitolo: 'Un messaggio per fissare un appuntamento (A2)',
     intro: 'Un messaggio di un amico. Cerca le proposte con -(으)ㄹ까요? e le richieste con -아/어 주세요.',
     paragrafi: [

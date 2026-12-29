@@ -33,7 +33,7 @@ window.LUOGHI = {
       testo: 'Chuncheon è circondata da laghi e isole, come l’isola di Nami. Tra una gita in barca e una leggenda raccontata sul molo, si impara a riferire le parole degli altri e a fare ipotesi.' },
     'b2-3': { ko: '포항', it: 'Pohang', scena: 'porto', cielo: 'sera', x: 599.4, y: 612.1,
       testo: 'Pohang è un porto industriale e una città di ricerca e università, sulla costa est. Qui si parla di ambiente, scienza e tecnologia: cosa dicono gli studi e cosa ci si può aspettare.' },
-    'c1-1': { ko: '세종', it: 'Sejong', scena: 'citta', cielo: 'giorno', x: 399.6, y: 558.3,
+    'c1-1': { ko: '세종', it: 'Sejong', scena: 'citta', cielo: 'giorno', x: 397.0, y: 537.0,
       testo: 'Sejong è la città amministrativa costruita da zero per ospitare i ministeri. È il posto adatto per imparare ad argomentare: sostenere un’idea, portare un esempio e chiudere con precisione.' },
     'c1-2': { ko: '속초', it: 'Sokcho', scena: 'monti', cielo: 'mare', x: 523.2, y: 350.0,
       testo: 'Sokcho sta tra il mare e le montagne del Seoraksan. I pescatori hanno un proverbio per ogni vento e i giornali ne raccontano le storie: qui si studiano proverbi, idiomi e lingua dei giornali.' },

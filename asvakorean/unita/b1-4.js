@@ -11,6 +11,7 @@ UNITA['b1-4'] = {
     'Dire da quanto tempo con -(으)ㄴ 지 … 됐어요.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'In farmacia',
     sottotitolo: 'Emilia ha un raffreddore e parla con il farmacista.',
     intro: 'Un dialogo con molti onorifici. Nota 아프세요, 아프셨어요 e 드세요 (onorifici) e la speranza «빨리 나으면 좋겠어요».',
@@ -122,6 +123,7 @@ UNITA['b1-4'] = {
     { ko: '취소해요', rom: 'chwisohaeyo', it: 'annullo, cancello (취소하다)', exKo: '예약을 취소해요.', exRom: 'ye-yageul chwisohaeyo.', exIt: 'Annullo la prenotazione.' }
   ],
   lettura: {
+    formato: {"f":"postkort","m":{"front":"제주도에서","to":["에밀리아","서울특별시 마포구","학교 앞"],"pm":"제주","stamp":"KOREA","img":"b1-2","paras":[[0],[1,2],[3]]}},
     titolo: '제주도에 다녀왔어요', sottotitolo: 'Un ricordo di viaggio (B1)',
     intro: 'Un breve racconto di viaggio. Cerca -(으)ㄹ 때, -(으)ㄴ 적이 없어요 e -(으)면 좋겠어요.',
     paragrafi: [

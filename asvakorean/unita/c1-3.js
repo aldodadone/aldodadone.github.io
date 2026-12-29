@@ -11,6 +11,7 @@ UNITA['c1-3'] = {
     'Scrivere di un’opera: -고 말한다, -라고 쓰여 있다, -다고 평가된다.'
   ],
   lezione: {
+    formato: {"f":"intervju","m":{"show":"번역의 세계","ep":"제 7화 · 시를 옮긴다는 것","len":"15:20","who":{"민수":"진행자","에밀리아":"손님"}}},
     titolo: 'Tradurre una poesia',
     sottotitolo: 'Minsu ed Emilia parlano di traduzione letteraria.',
     intro: 'Un dialogo tra due studenti di letteratura. Nota -기는커녕, -잖아요, 에 따라 e -을 것 같아서.',
@@ -114,6 +115,7 @@ UNITA['c1-3'] = {
     { ko: '분위기', rom: 'bunwigi', it: 'atmosfera, clima', exKo: '시의 분위기가 조용해요.', exRom: 'siui bunwigiga joyonghaeyo.', exIt: 'L’atmosfera della poesia è quieta.' }
   ],
   lettura: {
+    formato: {"f":"anmeldelse","m":{"place":"윤동주, 「서시」","addr":"시집 『하늘과 바람과 별과 시』 · 1941","who":"에밀리아","count":"문학 수업","date":"오늘","stars":5,"h":"고요한 고백, 깊은 울림","bars":[["표현",4],["성찰",5],["여운",5]]}},
     titolo: '윤동주 「서시」를 읽고', sottotitolo: 'Leggendo la «Poesia d’apertura» di Yun Dong-ju (C1)',
     intro: 'Un testo di critica didattico scritto per il corso (non un saggio pubblicato). Cita il primo verso della poesia, che trovi per intero nella sezione Letture e letteratura. Nota -는가 하면, -고 말한다 e -라고 쓰여 있다.',
     paragrafi: [

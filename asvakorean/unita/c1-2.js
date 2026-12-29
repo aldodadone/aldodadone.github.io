@@ -10,6 +10,7 @@ UNITA['c1-2'] = {
     'Scegliere il connettivo giusto per il livello di formalità.'
   ],
   lezione: {
+    formato: {"f":"dialogo","m":{}},
     titolo: 'Un proverbio coreano',
     sottotitolo: 'Minsu ed Emilia confrontano proverbi.',
     intro: 'Minsu spiega «티끌 모아 태산». Nota 이라는 말 (called), 뜻 (significato) e l’uso di -면 (se, quando).',
@@ -17,7 +18,7 @@ UNITA['c1-2'] = {
       { chi: '민수', ko: '에밀리아 씨, 한국 속담 중에 ‘티끌 모아 태산’이라는 말이 있어요.', rom: 'Emilia ssi, hanguk sokdam junge ‘tikeul moa taesan’-iraneun mari isseoyo.', it: 'Emilia, tra i proverbi coreani c’è «티끌 모아 태산».' },
       { chi: '민수', ko: '티끌은 작은 먼지고, 태산은 큰 산이에요. 작은 것도 모으면 큰 것이 된다는 뜻이에요.', rom: 'tikeureun jageun meonjigo, taesaneun keun san-ieyo. jageun geotdo moeumyeon keun geosi doendaneun tteus-ieyo.', it: '티끌 è una piccola polvere e 태산 è una grande montagna. Significa che, se si mettono insieme anche le cose piccole, diventano cose grandi.' },
       { chi: '민수', ko: '그래서 작은 돈도 아끼면 큰돈이 된다는 말로 자주 써요.', rom: 'geuraeseo jageun dondo akkimeyon keundoni doendaneun mallo jaju sseoyo.', it: 'Perciò si usa spesso per dire che, risparmiando anche piccole somme, si forma una somma grande.' },
-      { chi: '에밀리아', ko: '이탈리아에도 비슷한 속담이 있어요?', rom: 'Itallia-edo biseuthan sokdami isseoyo?', it: 'C’è un proverbio simile anche in Italia?' },
+      { chi: '민수', ko: '이탈리아에도 비슷한 속담이 있어요?', rom: 'Itallia-edo biseuthan sokdami isseoyo?', it: 'C’è un proverbio simile anche in Italia?' },
       { chi: '에밀리아', ko: '네, 이탈리아에도 작은 것을 모으면 크게 된다는 말이 있어요.', rom: 'ne, Itallia-edo jageun geoseul moeumyeon keuge doendaneun mari isseoyo.', it: 'Sì, anche in Italia c’è un detto: se si mettono insieme le piccole cose, diventano grandi.' }
     ],
     note: [
@@ -101,6 +102,7 @@ UNITA['c1-2'] = {
     { ko: '관계자', rom: 'gwangyeja', it: 'funzionario, addetto, persona coinvolta', exKo: '관계자에 따르면…', exRom: 'gwangyeja-e ttareumyeon…', exIt: 'Secondo i funzionari…' }
   ],
   lettura: {
+    formato: {"f":"avis","m":{"paper":"서울 아침","date":"2026년 3월 18일","nr":"제 78호","price":"무료","sec":"사회","h":"서울시, 자전거 도로 확대","lead":0,"by":"기자 박지훈","cap":"서울의 자전거 도로","img":"a1-1"}},
     titolo: '서울시, 자전거 도로 확대', sottotitolo: 'Testo didattico in stile giornalistico (C1)',
     intro: 'Attenzione: questo è un testo didattico inventato per esercitarsi sullo stile giornalistico, non una notizia reale. Nota -ㄹ 예정이라고 밝혔다, -에 따르면, -는데도 불구하고.',
     paragrafi: [

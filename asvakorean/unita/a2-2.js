@@ -10,6 +10,7 @@ UNITA['a2-2'] = {
     'Indicare origine e destinazione con 에서 …까지 e il mezzo con 걸어서.'
   ],
   lezione: {
+    formato: {"f":"brev","m":{"from":"에밀리아","to":"지수","subj":"제 집과 동네","paras":[[0],[1,2],[3,4]]}},
     titolo: 'Dove abito',
     sottotitolo: 'Emilia descrive la sua casa e il quartiere.',
     intro: 'Ascolta e leggi: ogni frase dice un luogo. Prova poi a dire dove si trovano gli oggetti nella tua stanza.',
@@ -104,6 +105,7 @@ UNITA['a2-2'] = {
     { ko: '걸어서', rom: 'georeoseo', it: 'a piedi', exKo: '학교까지 걸어서 가요.', exRom: 'hakgyokkaji georeoseo gayo.', exIt: 'Vado a scuola a piedi.' }
   ],
   lettura: {
+    formato: {"f":"guide","m":{"h":"우리 동네","places":["우리 집","시장과 편의점",null],"tip":2}},
     titolo: '우리 동네', sottotitolo: 'Il mio quartiere (A2)',
     intro: 'Leggi e individua i luoghi: 옆, 앞, 위, 아래, 밖. Poi prova a descrivere il tuo quartiere.',
     paragrafi: [
