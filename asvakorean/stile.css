@@ -395,32 +395,14 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 .fot .timbro text{font-family:var(--kf);font-weight:700}
 .mcar .mi svg{width:100%;height:100%}
 
-/* mappa: mondo disegnato in SVG, con i luoghi sopra */
-#mp{background:light-dark(#a9cfe3,#0f2436);--m-terra:light-dark(#e9e6d3,#263a49);--m-costa:light-dark(#9db3a0,#3f5f76);--m-monte:light-dark(#a8987a,#6d8ba1);--m-fiume:light-dark(#5b9cc4,#5b93bd);--m-confine:light-dark(#8a97a0,#5c7a90);--m-griglia:light-dark(#fff,#7fb4d2)}
-.mp-scala-t{font-size:9px;font-weight:700;fill:var(--m-confine);letter-spacing:.4px}
-#mappa-mondo{position:absolute;left:50%;top:50%;width:840px;height:1160px;margin:-580px 0 0 -420px;transform-origin:50% 50%;will-change:transform}
-#mappa-mondo>svg{position:absolute;inset:0;width:100%;height:100%;color:light-dark(#e9f2e8,#1d3448);pointer-events:none}
-#mappa-mondo>svg.route{color:transparent}
-#mappa-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#mappa-route path{fill:none;stroke:var(--am);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-#mpt button{position:absolute;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 6px #0e2a4240;border-radius:50%;background:light-dark(#fff,#22384c);color:var(--ink);transform:translate(-50%,-50%) scale(calc(1/var(--k,1)));transform-origin:50% 50%;width:46px;height:46px;font-size:17px}
-#mpt button svg.i{width:22px;height:22px}
-#mpt button.ok{background:var(--pi);color:var(--su)}
-#mpt button.qui{background:var(--fj);color:var(--su);box-shadow:0 0 0 5px light-dark(#fff,#0f1b28),0 0 0 9px var(--am),0 2px 6px #0e2a4240}
-#mpt button.sel{box-shadow:0 0 0 5px light-dark(#fff,#0f1b28),0 0 0 9px var(--fj),0 2px 6px #0e2a4240}
-#mpt button[data-mt]{width:auto;min-width:44px;padding:0 12px;border-radius:22px;font-size:14px;height:38px;gap:6px;display:flex;background:light-dark(#fff,#132434)}
-#mpt button[data-mt].ok{background:var(--pi3);color:var(--pi)}
-#mpt button[data-mt] svg.i{width:16px;height:16px}
+/* mappa: carta geografica a riquadri, con i luoghi sopra */
+#mp{background:light-dark(#bfdfec,#17384f)}
+#mcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mpt{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+#mpt button{position:absolute;left:0;top:0;height:44px;border-radius:22px}#mpt button:focus-visible{border-radius:22px}
+#mpt.mo{pointer-events:none}
 .mtop [data-ml][aria-pressed=true]{background:var(--fj);color:var(--su)}
+.mz [aria-disabled=true]{color:light-dark(#9fb0bc,#4f6373);box-shadow:none}
 #sch .mcar.ch0{color:var(--ten)}
 #sch .sbo{flex-wrap:wrap}
-#mappa-mondo{transition:transform .28s var(--ou)}
-#mp.drag #mappa-mondo{transition:none}
-.fot>svg:first-child{display:block;width:100%;height:auto}
-.risposta textarea{min-height:96px;border:2px solid var(--bordo);border-radius:16px;background:var(--bg);font-size:19px;padding:13px 16px;outline:0;display:block;width:100%}
-.risposta textarea:focus{border-color:var(--fj)}
-.risposta textarea.g,.in.g{border-color:var(--pi);background:var(--pi3)}
-.risposta textarea.s,.in.s{border-color:var(--ro);background:var(--ro3)}
-.gui .sbo .b2{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.gui .sbo .b2 svg.i{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.fot .timbro{transform:rotate(-12deg)}#mappa-mondo{transition:none}}
+@media (prefers-reduced-motion:reduce){.fot .timbro{transform:rotate(-12deg)}}
