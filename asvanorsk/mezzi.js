@@ -30,3 +30,4 @@ function fine(m,o){const{W,H,yb,yt,xp,gr,F,ne,colle,r,nome}=o,y=yb+64,xL=gr?W/2-
  const vx=gr?W/2+40:Math.max(120,Math.min(W-94,xp+44));
  return[s+`<ellipse cx="${vx}" cy="${y+(m==='t'?6:13)}" rx="${(m==='t'?38:27)*z}" ry="5" fill="#0e2a42" opacity=".2"/><g class="mz" transform="translate(${vx} ${y-(m==='t'?12:8)}) scale(${-z} ${z})">${mezzo[m]()}</g>`,c]}
 return{...D,mezzo,fine}})();
+/* mappa: onde, gabbiani e nuvole, e la rotta del postale (primo punto, poi spostamenti), in coordinate della mappa */
