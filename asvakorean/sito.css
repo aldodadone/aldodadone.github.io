@@ -5,7 +5,7 @@
 
 /* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
 .sito-angolo{
-  position:absolute;z-index:30;top:calc(env(safe-area-inset-top,0px) + 15px);
+  position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 15px);
   right:max(28px,calc((100vw - 1180px) / 2 + 28px));
   font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
