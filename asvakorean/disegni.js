@@ -104,7 +104,7 @@ window.DISEGNI = (function () {
       '<text x="44" y="46" text-anchor="middle" font-size="21" class="timbro-ko">' + e(luogo.ko) + '</text>' +
       '<text x="44" y="62" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.2">TAPPA ' + n + '</text></svg>';
   }
-  /* ---------- paesaggio della pagina del viaggio: cielo, colline, la casa e il treno in fondo ---------- */
+  /* ---------- scena in fondo alla pagina del luogo: colline, ferrovia sulla riva, casa e treno ---------- */
   function r0(v) { return Math.round(v * 10) / 10; }
   function rnd(n) { return function () { n = n * 16807 % 2147483647; return (n - 1) / 2147483646; }; }
   function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
@@ -134,62 +134,84 @@ window.DISEGNI = (function () {
     var pal = n ? pal0.map(function (c, i) { return mix(c, '#0f1b28', .56 + i * .03); }) : pal0;
     var acq = n ? ['#254c70', '#16334b', '#132a40'] : ['#7fb4d2', '#4a86ab', '#3c769c'];
     var b = o.yb || H * .6, yt = o.yt || H - 60, occ = o.occ || [], r = rnd((l.x || 0) * 31 + (l.y || 0) * 17 + 7);
-    var gr = W >= 900;
-    var g = [];
-    g.push('<defs><linearGradient id="cielo" x2="0" y2="1"><stop stop-color="' + ci[0] + '"/><stop offset=".42" stop-color="' + ci[1] + '"/><stop offset="1" stop-color="' + ci[1] + '"/></linearGradient><linearGradient id="mare" x2="0" y2="1"><stop stop-color="' + acq[0] + '"/><stop offset="1" stop-color="' + acq[1] + '"/></linearGradient></defs>');
+    var px = o.px == null ? W / 2 : o.px, L = 62, gy = b + 48, wl = b + L;
+    var g = [], i, k;
+    var tocca = function (r) { return occ.some(function (q) { return !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]); }); };
+    g.push('<defs><linearGradient id="cielo" x2="0" y2="1"><stop stop-color="' + ci[0] + '"/><stop offset=".46" stop-color="' + ci[1] + '"/><stop offset="1" stop-color="' + ci[1] + '"/></linearGradient><linearGradient id="mare" x2="0" y2="1"><stop stop-color="' + acq[2] + '"/><stop offset=".22" stop-color="' + acq[0] + '"/><stop offset="1" stop-color="' + acq[1] + '"/></linearGradient></defs>');
     g.push('<rect width="' + W + '" height="' + H + '" fill="url(#cielo)"/>');
-    g.push('<circle cx="' + r0(W * (/sera|alba|oro/.test(l.cielo || '') ? .2 : .82)) + '" cy="' + r0(Math.min(b * .34, 150)) + '" r="26" fill="' + ci[2] + '" opacity=".95"/>');
+    var sox = r0(W * (/sera|alba|oro/.test(l.cielo || '') ? .2 : .82)), soy = r0(Math.min(b * .32, 128));
+    g.push('<circle cx="' + sox + '" cy="' + soy + '" r="44" fill="' + ci[2] + '" opacity=".16"/><circle cx="' + sox + '" cy="' + soy + '" r="24" fill="' + ci[2] + '"/>');
     var cl = '';
-    for (var i = 0; i < 5; i++) { var cx = r0(W * (.1 + i * .2) + (r() - .5) * 30), cy = r0(Math.min(b * .3, 130) * (.3 + r() * .9)); cl += '<rect x="' + cx + '" y="' + cy + '" width="' + r0(46 + r() * 34) + '" height="11" rx="5.5"/><rect x="' + r0(cx + 14) + '" y="' + r0(cy - 8) + '" width="' + r0(24 + r() * 16) + '" height="11" rx="5.5"/>'; }
-    g.push('<g fill="#fff" opacity="' + (n ? .16 : .55) + '">' + cl + '</g>');
-    g.push(collina(b * .44, 46, W, b, r, pal[0]));
-    g.push(collina(b * .62, 52, W, b, r, pal[1]));
-    g.push(collina(b * .8, 44, W, b, r, pal[2]));
-    /* pini sulle colline, lontani dal sentiero e dalla casa */
-    var albero = n ? '#2c5a49' : '#4d7f62';
-    var libero = function (x, y, w) { return occ.every(function (q) { return x + w < q[0] || x - w > q[2] || y < q[1] || y - 60 > q[3]; }); };
-    var num = Math.max(6, Math.round(W / 84)), tp = '', fatti = [];
-    for (var t = 0; t < num; t++) {
-      var x = 24 + r() * (W - 48), y = b * (.66 + r() * .26);
-      if (!libero(x, y, 22)) continue;
-      if (y > b - 70 && x < 230) continue;
-      if (fatti.some(function (q) { return Math.abs(q[0] - x) < 26 && Math.abs(q[1] - y) < 22; })) continue;
+    for (i = 0; i < 5; i++) {
+      var cx = r0(W * (.09 + i * .21) + (r() - .5) * 24), cy = r0(Math.min(b * .3, 120) * (.22 + r() * .9)), cw = r0(42 + r() * 34), ch = 11;
+      cl += '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="' + ch / 2 + '"/><rect x="' + r0(cx + cw * .22) + '" y="' + r0(cy - 8) + '" width="' + r0(cw * .5) + '" height="' + ch + '" rx="' + ch / 2 + '"/><rect x="' + r0(cx + cw * .52) + '" y="' + r0(cy + 4) + '" width="' + r0(cw * .36) + '" height="' + (ch - 2) + '" rx="' + (ch - 2) / 2 + '"/>';
+    }
+    g.push('<g fill="#fff" opacity="' + (n ? .14 : .55) + '">' + cl + '</g>');
+    g.push(collina(b * .44, 46, W, wl, r, pal[0]));
+    g.push(collina(b * .62, 52, W, wl, r, pal[1]));
+    g.push(collina(b * .8, 44, W, wl, r, pal[2]));
+    /* pini sulle colline, lontani dalle scritte e dalla riva */
+    var albero = n ? '#2c5a49' : '#4d7f62', num = Math.max(5, Math.round(W / 92)), tp = '', fatti = [];
+    for (i = 0; i < num; i++) {
+      var x = 26 + r() * (W - 52), y = b * (.66 + r() * .24);
+      if (y > b - 34 || tocca([x - 26, y - 62, x + 26, y + 4])) continue;
+      if (fatti.some(function (q) { return Math.abs(q[0] - x) < 30 && Math.abs(q[1] - y) < 24; })) continue;
       fatti.push([x, y]);
-      tp += pino(r0(x), r0(y), r0(26 + r() * 26), albero);
+      tp += pino(r0(x), r0(y), r0(26 + r() * 24), albero);
     }
     g.push(tp);
-    /* acqua sotto la riva e ultima collina del colore della pagina */
-    g.push('<rect y="' + r0(b) + '" width="' + W + '" height="' + r0(H - b) + '" fill="url(#mare)"/>');
-    var on = '';
-    for (var k = 0; k < W / 17; k++) { var ox = r() * W, oy = b + 24 + r() * Math.max(20, yt - b - 26), lw = 9 + r() * 15; on += 'M' + r0(ox) + ' ' + r0(oy) + 'q' + r0(lw / 2) + ' -4 ' + r0(lw) + ' 0t' + r0(lw) + ' 0'; }
-    g.push('<path d="' + on + '" fill="none" stroke="#c3deec" stroke-opacity=".55" stroke-width="2.2"/>');
-    /* banchina, cartello del luogo, rotaia e treno */
-    var xc = gr && o.px ? Math.min(W - 190, o.px + 70) : W - 150, yc = b - 4, k2 = .95;
-    g.push('<rect x="0" y="' + r0(b - 6) + '" width="' + W + '" height="' + (gr ? 11 : 9) + '" fill="' + (n ? '#465866' : '#b9c4c9') + '"/>');
-    var nome = l.it || '', an = 17 + Math.round(nome.length * 9.6), sx = gr ? o.px - an / 2 - 6 : 34;
-    sx = Math.max(14, Math.min(W - an - 14, sx));
-    g.push('<g><rect x="' + r0(sx) + '" y="' + r0(b - 56) + '" width="' + an + '" height="29" rx="7" fill="#1d5c88"/><text x="' + r0(sx + an / 2) + '" y="' + r0(b - 36) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Nunito,system-ui,sans-serif">' + e(nome) + '</text><rect x="' + r0(sx + an * .26) + '" y="' + r0(b - 27) + '" width="4" height="21" fill="#6a7b86"/><rect x="' + r0(sx + an * .7) + '" y="' + r0(b - 27) + '" width="4" height="21" fill="#6a7b86"/></g>');
-    g.push('<path d="M-10 ' + r0(b + 74) + 'C' + r0(W * .16) + ' ' + r0(b + 74) + ' ' + r0(W * .18) + ' ' + r0(b + 38) + ' ' + r0(W * .4) + ' ' + r0(b + 38) + 'L' + r0(W + 10) + ' ' + r0(b + 38) + '" fill="none" stroke="' + (n ? '#5c4630' : '#8a6a4d') + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 11"/><path d="M-10 ' + r0(b + 74) + 'C' + r0(W * .16) + ' ' + r0(b + 74) + ' ' + r0(W * .18) + ' ' + r0(b + 38) + ' ' + r0(W * .4) + ' ' + r0(b + 38) + 'L' + r0(W + 10) + ' ' + r0(b + 38) + '" fill="none" stroke="' + (n ? '#8a7f74' : '#c9d2d7') + '" stroke-width="2"/>');
-    var tx = Math.min(W - 122, Math.max(W * .52, 150)), ty = b + 38;
-    g.push('<g transform="translate(' + r0(tx) + ' ' + r0(ty) + ')"><rect x="-8" y="-30" width="104" height="26" rx="9" fill="' + (n ? '#dbe6ee' : '#f7fafc') + '"/><rect x="-8" y="-14" width="104" height="6" fill="#1d5c88"/><rect x="0" y="-25" width="15" height="10" rx="2" fill="#33485a"/><rect x="20" y="-25" width="15" height="10" rx="2" fill="#33485a"/><rect x="40" y="-25" width="15" height="10" rx="2" fill="#33485a"/><rect x="60" y="-25" width="15" height="10" rx="2" fill="#33485a"/><rect x="79" y="-27" width="11" height="14" rx="3" fill="#eaa53c"/><circle cx="8" cy="-4" r="5" fill="#17293a"/><circle cx="34" cy="-4" r="5" fill="#17293a"/><circle cx="62" cy="-4" r="5" fill="#17293a"/><circle cx="86" cy="-4" r="5" fill="#17293a"/></g>');
-    /* la casa (hanok) accanto alla fermata */
-    g.push(hanok(r0(xc), r0(yc), k2, n));
-    var bo = collina(yt, 34, W, H + 20, rnd(12 + (l.x || 0)), 'var(--bg)');
-    g.push('<g transform="translate(0 -7)" opacity=".45">' + bo + '</g>' + bo);
+    if (!/citta/.test(l.scena)) g.push('<path d="M30 68 q5 -5 10 0 q5 -5 10 0 M58 58 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="' + (l.cielo === 'sera' ? '#f4e9df' : '#ffffff') + '" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>');
+    /* terraferma: prato e riva */
+    g.push(collina(b + 5, 12, W, wl, r, pal[3]));
+    g.push(collina(b + 11, 12, W, wl, r, pal[4]));
+    g.push('<rect x="0" y="' + r0(wl - 7) + '" width="' + W + '" height="7" fill="' + (n ? '#465866' : '#c7d3c4') + '"/>');
+    /* il cartello della fermata: la linea del percorso arriva qui */
+    var nome = l.it || '', an = 20 + Math.round(nome.length * 9.4), sx = Math.max(14 + an / 2, Math.min(W - 14 - an / 2, px)), bx = r0(sx - an / 2), by = r0(b + 1);
+    var ostacolo = [bx - 8, b, bx + an + 8, wl];
+    /* il treno prende la parte più larga accanto al cartello, la casa l'altra */
+    var TW = 114, hk = 1.05, hw2 = Math.round(92 * hk), hx = -1, tx = -1;
+    var spL = bx - 28, spR = W - 28 - (bx + an), dxT = spR >= spL;
+    var posto = function (dx, w) { var w0 = dx ? spR : spL; return w0 < w ? -1 : Math.round((dx ? bx + an + 14 : 14) + (w0 - w) / 2); };
+    var casaOk = function (x) { return x >= 0 && !tocca([x - 16, b - 44, x + hw2 + 18, b + L]) && !(x < bx + an + 18 && x + hw2 > bx - 18); };
+    tx = posto(dxT, TW); hx = posto(!dxT, hw2);
+    if (!casaOk(hx)) { var hx2 = posto(dxT, hw2); if (casaOk(hx2)) { hx = hx2; tx = posto(!dxT, TW); } }
+    if (hx < 0 || !casaOk(hx)) hx = -1;
+    if (tx < 0) tx = Math.round(Math.max(14, Math.min(W - 128, dxT ? W * .68 : W * .12)));
+    g.push(hanok(hx >= 0 ? hx : Math.round(Math.max(10, Math.min(W - 10 - hw2, dxT ? 12 : W - 12 - hw2))), r0(b + 42), hk, n));
+    /* massicciata, traversine e rotaia */
+    g.push('<rect x="0" y="' + r0(gy - 9) + '" width="' + W + '" height="18" fill="' + (n ? '#39434b' : '#c3b8a2') + '"/><rect x="0" y="' + r0(gy - 9) + '" width="' + W + '" height="1.4" fill="' + (n ? '#4a565f' : '#d6ccb8') + '"/><rect x="0" y="' + r0(gy + 7.6) + '" width="' + W + '" height="1.4" fill="' + (n ? '#2c363e' : '#ab9f89') + '"/>');
+    for (i = 0; i < Math.round(W / 22); i++) g.push('<circle cx="' + r0(r() * W) + '" cy="' + r0(gy - 6 + r() * 12) + '" r="' + r0(.8 + r() * .9) + '" fill="' + (n ? '#5a666f' : '#a99d87') + '"/>');
+    for (k = 6; k < W; k += 17) g.push('<rect x="' + r0(k) + '" y="' + r0(gy + 3.4) + '" width="9.5" height="3.6" rx="1" fill="' + (n ? '#5c4630' : '#8a6a4d') + '"/>');
+    g.push('<rect x="0" y="' + r0(gy + .6) + '" width="' + W + '" height="2.6" fill="' + (n ? '#7f93a1' : '#6f7f8a') + '"/><rect x="0" y="' + r0(gy + .6) + '" width="' + W + '" height="1" fill="#ffffff" opacity="' + (n ? .18 : .35) + '"/>');
+    /* pali e cartello */
+    g.push('<rect x="' + r0(bx + an * .26 - 2) + '" y="' + r0(by + 28) + '" width="4" height="' + r0(gy + 4 - by - 28) + '" rx="1.4" fill="' + (n ? '#72838f' : '#7f909b') + '"/><rect x="' + r0(bx + an * .74 - 2) + '" y="' + r0(by + 28) + '" width="4" height="' + r0(gy + 4 - by - 28) + '" rx="1.4" fill="' + (n ? '#72838f' : '#7f909b') + '"/>');
+    g.push('<rect x="' + bx + '" y="' + by + '" width="' + an + '" height="30" rx="8" fill="' + (n ? '#1b5580' : '#1d5c88') + '"/><rect x="' + r0(bx + 1.5) + '" y="' + r0(by + 1.5) + '" width="' + (an - 3) + '" height="3" rx="1.5" fill="#ffffff" opacity=".16"/><text x="' + r0(sx) + '" y="' + r0(by + 20.5) + '" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff" font-family="Nunito,system-ui,sans-serif">' + e(nome) + '</text>');
+    /* il treno, con la sua ombra sul binario */
+    g.push('<ellipse cx="' + r0(tx + 48) + '" cy="' + r0(gy + 2) + '" rx="54" ry="2.8" fill="#0e2a42" opacity=".2"/><g transform="translate(' + tx + ' ' + r0(gy - 1) + ')"><rect x="-10" y="-31" width="106" height="27" rx="8" fill="' + (n ? '#dbe6ee' : '#f8fbfd') + '"/><rect x="-10" y="-15" width="106" height="6" fill="#1d5c88"/><rect x="-10" y="-31" width="106" height="3" rx="1.5" fill="#ffffff" opacity=".5"/><rect x="0" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="20" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="40" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="60" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="79" y="-27" width="11" height="18" rx="2.5" fill="#eaa53c"/><circle cx="8" cy="-4" r="5" fill="#17293a"/><circle cx="34" cy="-4" r="5" fill="#17293a"/><circle cx="62" cy="-4" r="5" fill="#17293a"/><circle cx="86" cy="-4" r="5" fill="#17293a"/><circle cx="8" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="34" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="62" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="86" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="94.5" cy="-20" r="1.7" fill="#ffe9a8"/></g>');
+    /* acqua, schiuma e onde */
+    g.push('<rect x="0" y="' + r0(wl) + '" width="' + W + '" height="' + r0(H - wl) + '" fill="url(#mare)"/><rect x="0" y="' + r0(wl - 1) + '" width="' + W + '" height="3" fill="#ffffff" opacity="' + (n ? .14 : .4) + '"/>');
+    var on = '', passo = Math.max(14, yt - wl - 30);
+    for (k = 0; k < W / 19; k++) { var ox = r() * W, oy = wl + 12 + r() * passo, lw = 7 + r() * 13; on += 'M' + r0(ox) + ' ' + r0(oy) + 'q' + r0(lw / 2) + ' -3.6 ' + r0(lw) + ' 0t' + r0(lw) + ' 0'; }
+    g.push('<path d="' + on + '" fill="none" stroke="#ffffff" stroke-opacity="' + (n ? .22 : .42) + '" stroke-width="2.2" stroke-linecap="round"/>');
+    /* l'ultima onda, del colore della pagina */
+    var bo = collina(yt, 30, W, H + 20, rnd(12 + (l.x || 0)), 'var(--bg)');
+    g.push('<g transform="translate(0 -6)" opacity=".4">' + bo + '</g>' + bo);
     return '<svg id="pae" viewBox="0 0 ' + r0(W) + ' ' + r0(H) + '" aria-hidden="true">' + g.join('') + '</svg>';
   }
-  /* casa coreana: muri chiari, tetto di tegole con le punte in su, porta di legno e luce calda */
+  /* casa coreana: muri chiari, tetto di tegole con le punte in su, porta di legno e luci calde */
   function hanok(x, y, k, n) {
-    var teg = n ? '#3d5266' : '#4a5c6b', teg2 = n ? '#2c3e4f' : '#394957', muro = n ? '#c9d2d0' : '#f4efe2', leg = n ? '#8a6a4a' : '#b98b5c';
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' +
-      '<rect x="0" y="-44" width="92" height="44" fill="' + muro + '"/>' +
-      '<path d="M-12 -44 Q6 -62 46 -68 Q86 -62 104 -44 L96 -41 H-4 Z" fill="' + teg + '"/>' +
-      '<path d="M-12 -44 Q-16 -50 -10 -56 Q0 -66 10 -66 M104 -44 Q108 -50 102 -56 Q92 -66 82 -66" fill="none" stroke="' + teg2 + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M-6 -43 H98" stroke="' + teg2 + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<rect x="36" y="-38" width="20" height="38" fill="' + leg + '"/><path d="M46 -38 V0" stroke="' + teg2 + '" stroke-width="1.4"/>' +
-      '<rect x="8" y="-34" width="18" height="15" fill="' + (n ? '#ffc861' : '#ffe3a3') + '"/><path d="M17 -34 V-19 M8 -26.5 H26" stroke="' + leg + '" stroke-width="1.6"/>' +
-      '<rect x="66" y="-34" width="18" height="15" fill="' + (n ? '#ffc861' : '#ffe3a3') + '"/><path d="M75 -34 V-19 M66 -26.5 H84" stroke="' + leg + '" stroke-width="1.6"/>' +
-      '<rect x="-2" y="-1" width="96" height="4" fill="' + (n ? '#465866' : '#bfc9c6') + '"/></g>';
+    var teg = n ? '#3d5266' : '#4a5c6b', teg2 = n ? '#293a4a' : '#344555', muro = n ? '#c9d2d0' : '#f6f0e2', leg = n ? '#8a6a4a' : '#b98b5c', leg2 = n ? '#6a4f36' : '#8a643e';
+    return '<g transform="translate(' + r0(x) + ' ' + r0(y) + ') scale(' + k + ')">' +
+      '<rect x="-4" y="-3" width="100" height="5" rx="1.5" fill="' + teg2 + '" opacity=".45"/>' +
+      '<rect x="0" y="-44" width="92" height="42" fill="' + muro + '"/>' +
+      '<path d="M-14 -45 C-18 -48 -18 -53 -13 -56 C6 -65 26 -71 46 -72 C66 -71 86 -65 105 -56 C110 -53 110 -48 106 -45 L97 -42 H-5 Z" fill="' + teg + '"/>' +
+      '<path d="M-5 -43 H97" stroke="' + teg2 + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M0 -50 L-2 -55 M10 -55 L9 -60 M20 -60 L20 -65 M30 -64 L31 -68 M46 -69 V-72 M62 -64 L61 -68 M72 -60 L72 -65 M82 -55 L83 -60 M92 -50 L94 -55" stroke="' + teg2 + '" stroke-width="1.4" stroke-linecap="round" opacity=".5" fill="none"/>' +
+      '<rect x="36" y="-38" width="20" height="36" fill="' + leg + '"/><path d="M46 -38 V-2" stroke="' + leg2 + '" stroke-width="1.4"/><circle cx="42.5" cy="-20" r="1.6" fill="' + teg2 + '"/><circle cx="49.5" cy="-20" r="1.6" fill="' + teg2 + '"/>' +
+      '<rect x="8" y="-35" width="19" height="16" fill="' + (n ? '#ffc861' : '#ffe3a3') + '"/><path d="M17.5 -35 V-19 M8 -27 H27" stroke="' + leg + '" stroke-width="1.6"/>' +
+      '<rect x="65" y="-35" width="19" height="16" fill="' + (n ? '#ffc861' : '#ffe3a3') + '"/><path d="M74.5 -35 V-19 M65 -27 H84" stroke="' + leg + '" stroke-width="1.6"/>' +
+      '<rect x="34" y="-3" width="24" height="4" rx="1" fill="' + teg2 + '" opacity=".7"/>' +
+      '</g>';
   }
   return { paesaggio: paesaggio, timbro: timbro, sfondo: sfondo, colline: colline };
 })();

@@ -1,6 +1,6 @@
 /* asvakorean., i mezzi fra una città e l’altra. © 2026 Aldo Dadone, CC BY-NC-SA 4.0 */
-/* da ogni città alla successiva: t treno, c corriera, a aereo (i voli per e da Jeju) */
-const MEZ='ttctttccaacctcccc';
+/* da ogni città alla successiva: t treno, c corriera */
+const MEZ='ctctctctctctctctc';
 /* disegni di fianco del treno (TR, TF, TP) e della corriera (CO, CF, CV): servono nell’animazione del viaggio */
 const TR=[['M-37 4V-9q0-4 4-4H-2V4z','#c23b35'],['M1 4V-13H22C30-13 35.500-6 37 0 37.600 2.500 36.500 4 34 4z','#c23b35'],['M-37-1H-2V1.800H-37zM1-1H36.600L37.300 1.800H1z','#f3f7f9'],['M-37 4H-2V6.500H-34.500zM1 4H36C35.500 5.500 34 6.500 32 6.500H1z','#17293a'],['M-2-9H1V3H-2z','#17293a'],['M-33-10H-5V-13H-33zM5-13H21L20-15H8z','#8fa3b1']],
 CO=[['M-25 4V-12q0-4 4-4H18q4.500 0 5.300 4.500L25-1V4z','#1d5c88'],['M-25-1.500H24.900L25 1.300H-25z','#eaa53c'],['M-25 4H25V5.500H-25z','#17293a'],['M-14-18H4V-16H-14z','#8fa3b1']],
