@@ -72,13 +72,15 @@ def aggiungi(b):
     for i, (campo_b, area, angolo) in enumerate(b.campione([
         (bb, a, ang) for bb in (0.2, 0.4, 0.5, 0.8, 1.0) for a in (0.1, 0.2, 0.5) for ang in (30, 45, 60)
     ], 20)):
-        flusso = round(campo_b * area * math.cos(math.radians(angolo)) * 1000, 1)
+        # l'angolo è fra il campo e il piano della spira: conta il seno (coseno dell'angolo con la normale)
+        seno = math.sin(math.radians(angolo))
+        flusso = round(campo_b * area * seno * 1000, 1)
         arg.quantita(
-            f"Una spira di area {numero_it(area)} m² è inclinata di {numero_it(angolo)}° rispetto a un campo magnetico di {numero_it(campo_b)} T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+            f"Il piano di una spira di area {numero_it(area)} m² forma un angolo di {numero_it(angolo)}° con un campo magnetico di {numero_it(campo_b)} T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
             flusso, 'mWb',
-            [round(campo_b * area * 1000, 1), round(campo_b * area * math.sin(math.radians(angolo)) * 1000, 1), round(flusso * 2, 1), round(flusso / 2, 1)],
-            f"Φ = B A cos θ = {numero_it(campo_b)} · {numero_it(area)} · cos {numero_it(angolo)}° ≈ {numero_it(round(campo_b * area * math.cos(math.radians(angolo)), 4), 4)} Wb = {numero_it(flusso)} mWb.",
-            ['θ è l\'angolo fra il campo e la normale alla spira: conta il coseno.', f'B A = {numero_it(round(campo_b * area, 3))} Wb e cos {numero_it(angolo)}° = {numero_it(round(math.cos(math.radians(angolo)), 3))}.', f'Poiché 1 Wb = 1000 mWb: Φ ≈ {numero_it(flusso)} mWb.'],
+            [round(campo_b * area * math.cos(math.radians(angolo)) * 1000, 1), round(campo_b * area * 1000, 1), round(flusso * 2, 1), flusso / 2],
+            f"La normale alla spira forma con il campo un angolo di 90° − {numero_it(angolo)}° = {numero_it(90 - angolo)}°. Φ = B A cos {numero_it(90 - angolo)}° = {numero_it(campo_b)} · {numero_it(area)} · {numero_it(round(seno, 3))} ≈ {numero_it(flusso)} mWb.",
+            ['Nella formula Φ = B A cos θ l\'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.', f'θ = 90° − {numero_it(angolo)}° = {numero_it(90 - angolo)}° e cos {numero_it(90 - angolo)}° = {numero_it(round(seno, 3))}.', f'B A = {numero_it(campo_b)} · {numero_it(area)} = {numero_it(round(campo_b * area, 3))} Wb.', f'Poiché 1 Wb = 1000 mWb: Φ ≈ {numero_it(flusso)} mWb.'],
             forma(i),
         )
 

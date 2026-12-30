@@ -59040,26 +59040,27 @@
     {
      "id": "mag-0119",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 60° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 60° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "34,6 mWb",
-      "10 mWb",
-      "20 mWb",
       "40 mWb",
+      "69,2 mWb",
+      "34,6 mWb",
+      "20 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 2,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,1 · cos 60° ≈ 0,02 Wb = 20 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,4 · 0,1 · 0,866 ≈ 34,6 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 20 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,4 · 0,1 = 0,04 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 34,6 mWb."
      ]
     },
     {
      "id": "mag-0120",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 45° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 45° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
       "50 mWb",
       "35,4 mWb",
@@ -59068,228 +59069,240 @@
       "Nessuna delle precedenti"
      ],
      "risposta": 1,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,1 · cos 45° ≈ 0,0354 Wb = 35,4 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,5 · 0,1 · 0,707 ≈ 35,4 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,05 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,5 · 0,1 = 0,05 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 35,4 mWb."
      ]
     },
     {
      "id": "mag-0121",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 30° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 30° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "173,2 mWb",
-      "346,4 mWb",
-      "200 mWb",
       "100 mWb",
+      "50 mWb",
+      "173,2 mWb",
+      "200 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,2 · cos 30° ≈ 0,1732 Wb = 173,2 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 1 · 0,2 · 0,5 ≈ 100 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,2 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 173,2 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 1 · 0,2 = 0,2 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 100 mWb."
      ]
     },
     {
      "id": "mag-0122",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 30° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 30° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "200 mWb",
       "400 mWb",
       "346,4 mWb",
-      "692,8 mWb",
+      "200 mWb",
+      "100 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 2,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,5 · cos 30° ≈ 0,3464 Wb = 346,4 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,8 · 0,5 · 0,5 ≈ 200 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,4 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 346,4 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,8 · 0,5 = 0,4 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 200 mWb."
      ]
     },
     {
      "id": "mag-0123",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 30° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 30° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "100 mWb",
       "86,6 mWb",
       "50 mWb",
-      "173,2 mWb",
+      "100 mWb",
+      "25 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 1,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,1 · cos 30° ≈ 0,0866 Wb = 86,6 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 1 · 0,1 · 0,5 ≈ 50 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 86,6 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 1 · 0,1 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 50 mWb."
      ]
     },
     {
      "id": "mag-0124",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 45° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 45° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "14,2 mWb",
+      "14,15 mWb",
       "40 mWb",
       "56,6 mWb",
-      "14,15 mWb",
+      "283 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 4,
      "vera": "28,3 mWb",
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,1 · cos 45° ≈ 0,0283 Wb = 28,3 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,4 · 0,1 · 0,707 ≈ 28,3 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,4 · 0,1 = 0,04 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 28,3 mWb."
      ]
     },
     {
      "id": "mag-0125",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 30° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 30° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "43,3 mWb",
-      "86,6 mWb",
       "25 mWb",
+      "12,5 mWb",
       "50 mWb",
+      "43,3 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,1 · cos 30° ≈ 0,0433 Wb = 43,3 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,5 · 0,1 · 0,5 ≈ 25 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,05 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 43,3 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,5 · 0,1 = 0,05 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 25 mWb."
      ]
     },
     {
      "id": "mag-0126",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 60° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 60° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "20 mWb",
+      "138,6 mWb",
+      "40 mWb",
       "80 mWb",
-      "69,3 mWb",
-      "400 mWb",
+      "34,65 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 4,
-     "vera": "40 mWb",
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,2 · cos 60° ≈ 0,04 Wb = 40 mWb.",
+     "vera": "69,3 mWb",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,4 · 0,2 · 0,866 ≈ 69,3 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 40 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,4 · 0,2 = 0,08 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 69,3 mWb."
      ]
     },
     {
      "id": "mag-0127",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 60° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 60° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "433 mWb",
       "500 mWb",
       "250 mWb",
-      "125 mWb",
+      "433 mWb",
+      "866 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 2,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,5 · cos 60° ≈ 0,25 Wb = 250 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 1 · 0,5 · 0,866 ≈ 433 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,5 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 250 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 1 · 0,5 = 0,5 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 433 mWb."
      ]
     },
     {
      "id": "mag-0128",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 30° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 30° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "40 mWb",
       "80 mWb",
       "69,3 mWb",
-      "138,6 mWb",
+      "40 mWb",
+      "20 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 2,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,2 · cos 30° ≈ 0,0693 Wb = 69,3 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,4 · 0,2 · 0,5 ≈ 40 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 69,3 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,4 · 0,2 = 0,08 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 40 mWb."
      ]
     },
     {
      "id": "mag-0129",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 30° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 30° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "34,6 mWb",
-      "69,2 mWb",
-      "40 mWb",
       "20 mWb",
+      "10 mWb",
+      "34,6 mWb",
+      "40 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,1 · cos 30° ≈ 0,0346 Wb = 34,6 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,4 · 0,1 · 0,5 ≈ 20 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 34,6 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,4 · 0,1 = 0,04 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 20 mWb."
      ]
     },
     {
      "id": "mag-0130",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 30° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 30° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "86,6 mWb",
       "50 mWb",
-      "173,2 mWb",
       "100 mWb",
+      "25 mWb",
+      "86,6 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 0,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,5 · cos 30° ≈ 0,0866 Wb = 86,6 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,2 · 0,5 · 0,5 ≈ 50 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 86,6 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,2 · 0,5 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 50 mWb."
      ]
     },
     {
      "id": "mag-0131",
      "tipo": "scelta",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 60° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 60° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "opzioni": [
-      "138,6 mWb",
       "160 mWb",
-      "40 mWb",
       "80 mWb",
+      "277,2 mWb",
+      "138,6 mWb",
       "Nessuna delle precedenti"
      ],
      "risposta": 3,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,2 · cos 60° ≈ 0,08 Wb = 80 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,8 · 0,2 · 0,866 ≈ 138,6 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,16 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 80 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,8 · 0,2 = 0,16 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 138,6 mWb."
      ]
     },
     {
      "id": "mag-0132",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 45° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 45° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "70,7",
       "71",
@@ -59299,53 +59312,60 @@
      "valore": 70.7,
      "unita": "mWb",
      "tolleranza": 0.714,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,5 · cos 45° ≈ 0,0707 Wb = 70,7 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,2 · 0,5 · 0,707 ≈ 70,7 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,2 · 0,5 = 0,1 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 70,7 mWb."
      ]
     },
     {
      "id": "mag-0133",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 60° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 60° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
-      "100",
-      "100 mWb"
+      "173,2",
+      "173",
+      "173,2 mWb",
+      "173 mWb"
      ],
-     "valore": 100,
+     "valore": 173.2,
      "unita": "mWb",
-     "tolleranza": 1.01,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,2 · cos 60° ≈ 0,1 Wb = 100 mWb.",
+     "tolleranza": 1.75,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 1 · 0,2 · 0,866 ≈ 173,2 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,2 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 100 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 1 · 0,2 = 0,2 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 173,2 mWb."
      ]
     },
     {
      "id": "mag-0134",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 60° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 60° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
-      "50",
-      "50 mWb"
+      "86,6",
+      "87",
+      "86,6 mWb",
+      "87 mWb"
      ],
-     "valore": 50,
+     "valore": 86.6,
      "unita": "mWb",
-     "tolleranza": 0.505,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,2 · cos 60° ≈ 0,05 Wb = 50 mWb.",
+     "tolleranza": 0.875,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,5 · 0,2 · 0,866 ≈ 86,6 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 50 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,5 · 0,2 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 86,6 mWb."
      ]
     },
     {
      "id": "mag-0135",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 45° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 45° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "282,8",
       "283",
@@ -59355,17 +59375,18 @@
      "valore": 282.8,
      "unita": "mWb",
      "tolleranza": 2.86,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,5 · cos 45° ≈ 0,2828 Wb = 282,8 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,8 · 0,5 · 0,707 ≈ 282,8 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,4 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,8 · 0,5 = 0,4 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 282,8 mWb."
      ]
     },
     {
      "id": "mag-0136",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 45° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 45° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "56,6",
       "57",
@@ -59375,265 +59396,18 @@
      "valore": 56.6,
      "unita": "mWb",
      "tolleranza": 0.572,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,1 · cos 45° ≈ 0,0566 Wb = 56,6 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,8 · 0,1 · 0,707 ≈ 56,6 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,8 · 0,1 = 0,08 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 56,6 mWb."
      ]
     },
     {
      "id": "mag-0137",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 60° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "40",
-      "40 mWb"
-     ],
-     "valore": 40,
-     "unita": "mWb",
-     "tolleranza": 0.404,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,1 · cos 60° ≈ 0,04 Wb = 40 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 40 mWb."
-     ]
-    },
-    {
-     "id": "mag-0138",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 45° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "141,4",
-      "141",
-      "141,4 mWb",
-      "141 mWb"
-     ],
-     "valore": 141.4,
-     "unita": "mWb",
-     "tolleranza": 1.43,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,2 · cos 45° ≈ 0,1414 Wb = 141,4 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,2 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 141,4 mWb."
-     ]
-    },
-    {
-     "id": "mag-0139",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 60° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "100",
-      "100 mWb"
-     ],
-     "valore": 100,
-     "unita": "mWb",
-     "tolleranza": 1.01,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,5 · cos 60° ≈ 0,1 Wb = 100 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,2 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 100 mWb."
-     ]
-    },
-    {
-     "id": "mag-0140",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 45° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "70,7",
-      "71",
-      "70,7 mWb",
-      "71 mWb"
-     ],
-     "valore": 70.7,
-     "unita": "mWb",
-     "tolleranza": 0.714,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,1 · cos 45° ≈ 0,0707 Wb = 70,7 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 70,7 mWb."
-     ]
-    },
-    {
-     "id": "mag-0141",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 60° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "125",
-      "125 mWb"
-     ],
-     "valore": 125,
-     "unita": "mWb",
-     "tolleranza": 1.26,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,5 · cos 60° ≈ 0,125 Wb = 125 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,25 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 125 mWb."
-     ]
-    },
-    {
-     "id": "mag-0142",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 60° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "50",
-      "50 mWb"
-     ],
-     "valore": 50,
-     "unita": "mWb",
-     "tolleranza": 0.505,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,5 · cos 60° ≈ 0,05 Wb = 50 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 50 mWb."
-     ]
-    },
-    {
-     "id": "mag-0143",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 45° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "28,3",
-      "28",
-      "28,3 mWb",
-      "28 mWb"
-     ],
-     "valore": 28.3,
-     "unita": "mWb",
-     "tolleranza": 0.286,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,2 · cos 45° ≈ 0,0283 Wb = 28,3 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 28,3 mWb."
-     ]
-    },
-    {
-     "id": "mag-0144",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 30° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "138,6",
-      "139",
-      "138,6 mWb",
-      "139 mWb"
-     ],
-     "valore": 138.6,
-     "unita": "mWb",
-     "tolleranza": 1.4,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,2 · cos 30° ≈ 0,1386 Wb = 138,6 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,16 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 138,6 mWb."
-     ]
-    },
-    {
-     "id": "mag-0145",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 45° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "70,7",
-      "71",
-      "70,7 mWb",
-      "71 mWb"
-     ],
-     "valore": 70.7,
-     "unita": "mWb",
-     "tolleranza": 0.714,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,2 · cos 45° ≈ 0,0707 Wb = 70,7 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 70,7 mWb."
-     ]
-    },
-    {
-     "id": "mag-0146",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 45° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "353,6",
-      "354",
-      "353,6 mWb",
-      "354 mWb"
-     ],
-     "valore": 353.6,
-     "unita": "mWb",
-     "tolleranza": 3.57,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,5 · cos 45° ≈ 0,3536 Wb = 353,6 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,5 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 353,6 mWb."
-     ]
-    },
-    {
-     "id": "mag-0147",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 30° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "433",
-      "433 mWb"
-     ],
-     "valore": 433,
-     "unita": "mWb",
-     "tolleranza": 4.37,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,5 · cos 30° ≈ 0,433 Wb = 433 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,5 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 433 mWb."
-     ]
-    },
-    {
-     "id": "mag-0148",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 60° rispetto a un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "50",
-      "50 mWb"
-     ],
-     "valore": 50,
-     "unita": "mWb",
-     "tolleranza": 0.505,
-     "spiegazione": "Φ = B A cos θ = 1 · 0,1 · cos 60° ≈ 0,05 Wb = 50 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,1 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 50 mWb."
-     ]
-    },
-    {
-     "id": "mag-0149",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 30° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "34,6",
-      "35",
-      "34,6 mWb",
-      "35 mWb"
-     ],
-     "valore": 34.6,
-     "unita": "mWb",
-     "tolleranza": 0.349,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,2 · cos 30° ≈ 0,0346 Wb = 34,6 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 34,6 mWb."
-     ]
-    },
-    {
-     "id": "mag-0150",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 30° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 60° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "69,3",
       "69",
@@ -59643,17 +59417,18 @@
      "valore": 69.3,
      "unita": "mWb",
      "tolleranza": 0.7,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,1 · cos 30° ≈ 0,0693 Wb = 69,3 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,8 · 0,1 · 0,866 ≈ 69,3 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 30° = 0,866.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,8 · 0,1 = 0,08 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 69,3 mWb."
      ]
     },
     {
-     "id": "mag-0151",
+     "id": "mag-0138",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 45° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 45° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "141,4",
       "141",
@@ -59663,73 +59438,60 @@
      "valore": 141.4,
      "unita": "mWb",
      "tolleranza": 1.43,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,5 · cos 45° ≈ 0,1414 Wb = 141,4 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 1 · 0,2 · 0,707 ≈ 141,4 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,2 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 1 · 0,2 = 0,2 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 141,4 mWb."
      ]
     },
     {
-     "id": "mag-0152",
+     "id": "mag-0139",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 60° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 60° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
-      "25",
-      "25 mWb"
+      "173,2",
+      "173",
+      "173,2 mWb",
+      "173 mWb"
      ],
-     "valore": 25,
+     "valore": 173.2,
      "unita": "mWb",
-     "tolleranza": 0.253,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,1 · cos 60° ≈ 0,025 Wb = 25 mWb.",
+     "tolleranza": 1.75,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,4 · 0,5 · 0,866 ≈ 173,2 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,05 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 25 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,4 · 0,5 = 0,2 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 173,2 mWb."
      ]
     },
     {
-     "id": "mag-0153",
+     "id": "mag-0140",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 45° rispetto a un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 45° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
-      "56,6",
-      "57",
-      "56,6 mWb",
-      "57 mWb"
+      "70,7",
+      "71",
+      "70,7 mWb",
+      "71 mWb"
      ],
-     "valore": 56.6,
+     "valore": 70.7,
      "unita": "mWb",
-     "tolleranza": 0.572,
-     "spiegazione": "Φ = B A cos θ = 0,4 · 0,2 · cos 45° ≈ 0,0566 Wb = 56,6 mWb.",
+     "tolleranza": 0.714,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 1 · 0,1 · 0,707 ≈ 70,7 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,08 Wb e cos 45° = 0,707.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 56,6 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 1 · 0,1 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 70,7 mWb."
      ]
     },
     {
-     "id": "mag-0154",
+     "id": "mag-0141",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 60° rispetto a un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
-     "risposte": [
-      "200",
-      "200 mWb"
-     ],
-     "valore": 200,
-     "unita": "mWb",
-     "tolleranza": 2.02,
-     "spiegazione": "Φ = B A cos θ = 0,8 · 0,5 · cos 60° ≈ 0,2 Wb = 200 mWb.",
-     "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,4 Wb e cos 60° = 0,5.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 200 mWb."
-     ]
-    },
-    {
-     "id": "mag-0155",
-     "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 30° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 60° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "216,5",
       "216",
@@ -59739,17 +59501,161 @@
      "valore": 216.5,
      "unita": "mWb",
      "tolleranza": 2.19,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,5 · cos 30° ≈ 0,2165 Wb = 216,5 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,5 · 0,5 · 0,866 ≈ 216,5 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,25 Wb e cos 30° = 0,866.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,5 · 0,5 = 0,25 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 216,5 mWb."
      ]
     },
     {
-     "id": "mag-0156",
+     "id": "mag-0142",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,2 m² è inclinata di 60° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 60° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "86,6",
+      "87",
+      "86,6 mWb",
+      "87 mWb"
+     ],
+     "valore": 86.6,
+     "unita": "mWb",
+     "tolleranza": 0.875,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,2 · 0,5 · 0,866 ≈ 86,6 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,2 · 0,5 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 86,6 mWb."
+     ]
+    },
+    {
+     "id": "mag-0143",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 45° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "28,3",
+      "28",
+      "28,3 mWb",
+      "28 mWb"
+     ],
+     "valore": 28.3,
+     "unita": "mWb",
+     "tolleranza": 0.286,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,2 · 0,2 · 0,707 ≈ 28,3 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,2 · 0,2 = 0,04 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 28,3 mWb."
+     ]
+    },
+    {
+     "id": "mag-0144",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 30° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "80",
+      "80 mWb"
+     ],
+     "valore": 80,
+     "unita": "mWb",
+     "tolleranza": 0.808,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,8 · 0,2 · 0,5 ≈ 80 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,8 · 0,2 = 0,16 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 80 mWb."
+     ]
+    },
+    {
+     "id": "mag-0145",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 45° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "70,7",
+      "71",
+      "70,7 mWb",
+      "71 mWb"
+     ],
+     "valore": 70.7,
+     "unita": "mWb",
+     "tolleranza": 0.714,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,5 · 0,2 · 0,707 ≈ 70,7 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,5 · 0,2 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 70,7 mWb."
+     ]
+    },
+    {
+     "id": "mag-0146",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 45° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "353,6",
+      "354",
+      "353,6 mWb",
+      "354 mWb"
+     ],
+     "valore": 353.6,
+     "unita": "mWb",
+     "tolleranza": 3.57,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 1 · 0,5 · 0,707 ≈ 353,6 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 1 · 0,5 = 0,5 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 353,6 mWb."
+     ]
+    },
+    {
+     "id": "mag-0147",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 30° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "250",
+      "250 mWb"
+     ],
+     "valore": 250,
+     "unita": "mWb",
+     "tolleranza": 2.52,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 1 · 0,5 · 0,5 ≈ 250 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 1 · 0,5 = 0,5 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 250 mWb."
+     ]
+    },
+    {
+     "id": "mag-0148",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 60° con un campo magnetico di 1 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "86,6",
+      "87",
+      "86,6 mWb",
+      "87 mWb"
+     ],
+     "valore": 86.6,
+     "unita": "mWb",
+     "tolleranza": 0.875,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 1 · 0,1 · 0,866 ≈ 86,6 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 1 · 0,1 = 0,1 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 86,6 mWb."
+     ]
+    },
+    {
+     "id": "mag-0149",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 30° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "20",
       "20 mWb"
@@ -59757,37 +59663,180 @@
      "valore": 20,
      "unita": "mWb",
      "tolleranza": 0.202,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,2 · cos 60° ≈ 0,02 Wb = 20 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,2 · 0,2 · 0,5 ≈ 20 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,04 Wb e cos 60° = 0,5.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,2 · 0,2 = 0,04 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 20 mWb."
+     ]
+    },
+    {
+     "id": "mag-0150",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 30° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "40",
+      "40 mWb"
+     ],
+     "valore": 40,
+     "unita": "mWb",
+     "tolleranza": 0.404,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,8 · 0,1 · 0,5 ≈ 40 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,8 · 0,1 = 0,08 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 40 mWb."
+     ]
+    },
+    {
+     "id": "mag-0151",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 45° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "141,4",
+      "141",
+      "141,4 mWb",
+      "141 mWb"
+     ],
+     "valore": 141.4,
+     "unita": "mWb",
+     "tolleranza": 1.43,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,4 · 0,5 · 0,707 ≈ 141,4 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,4 · 0,5 = 0,2 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 141,4 mWb."
+     ]
+    },
+    {
+     "id": "mag-0152",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 60° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "43,3",
+      "43",
+      "43,3 mWb",
+      "43 mWb"
+     ],
+     "valore": 43.3,
+     "unita": "mWb",
+     "tolleranza": 0.437,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,5 · 0,1 · 0,866 ≈ 43,3 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,5 · 0,1 = 0,05 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 43,3 mWb."
+     ]
+    },
+    {
+     "id": "mag-0153",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 45° con un campo magnetico di 0,4 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "56,6",
+      "57",
+      "56,6 mWb",
+      "57 mWb"
+     ],
+     "valore": 56.6,
+     "unita": "mWb",
+     "tolleranza": 0.572,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,4 · 0,2 · 0,707 ≈ 56,6 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,4 · 0,2 = 0,08 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 56,6 mWb."
+     ]
+    },
+    {
+     "id": "mag-0154",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 60° con un campo magnetico di 0,8 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "346,4",
+      "346",
+      "346,4 mWb",
+      "346 mWb"
+     ],
+     "valore": 346.4,
+     "unita": "mWb",
+     "tolleranza": 3.5,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,8 · 0,5 · 0,866 ≈ 346,4 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,8 · 0,5 = 0,4 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 346,4 mWb."
+     ]
+    },
+    {
+     "id": "mag-0155",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 30° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "125",
+      "125 mWb"
+     ],
+     "valore": 125,
+     "unita": "mWb",
+     "tolleranza": 1.26,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,5 · 0,5 · 0,5 ≈ 125 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,5 · 0,5 = 0,25 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 125 mWb."
+     ]
+    },
+    {
+     "id": "mag-0156",
+     "tipo": "testo",
+     "domanda": "Il piano di una spira di area 0,2 m² forma un angolo di 60° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "risposte": [
+      "34,6",
+      "35",
+      "34,6 mWb",
+      "35 mWb"
+     ],
+     "valore": 34.6,
+     "unita": "mWb",
+     "tolleranza": 0.349,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 60° = 30°. Φ = B A cos 30° = 0,2 · 0,2 · 0,866 ≈ 34,6 mWb.",
+     "passaggi": [
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 60° = 30° e cos 30° = 0,866.",
+      "B A = 0,2 · 0,2 = 0,04 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 34,6 mWb."
      ]
     },
     {
      "id": "mag-0157",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,1 m² è inclinata di 30° rispetto a un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,1 m² forma un angolo di 30° con un campo magnetico di 0,2 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
-      "17,3",
-      "17",
-      "17,3 mWb",
-      "17 mWb"
+      "10",
+      "10 mWb"
      ],
-     "valore": 17.3,
+     "valore": 10,
      "unita": "mWb",
-     "tolleranza": 0.175,
-     "spiegazione": "Φ = B A cos θ = 0,2 · 0,1 · cos 30° ≈ 0,0173 Wb = 17,3 mWb.",
+     "tolleranza": 0.101,
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 30° = 60°. Φ = B A cos 60° = 0,2 · 0,1 · 0,5 ≈ 10 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,02 Wb e cos 30° = 0,866.",
-      "Poiché 1 Wb = 1000 mWb: Φ ≈ 17,3 mWb."
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 30° = 60° e cos 60° = 0,5.",
+      "B A = 0,2 · 0,1 = 0,02 Wb.",
+      "Poiché 1 Wb = 1000 mWb: Φ ≈ 10 mWb."
      ]
     },
     {
      "id": "mag-0158",
      "tipo": "testo",
-     "domanda": "Una spira di area 0,5 m² è inclinata di 45° rispetto a un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
+     "domanda": "Il piano di una spira di area 0,5 m² forma un angolo di 45° con un campo magnetico di 0,5 T. Quanto vale il flusso che la attraversa? Rispondi in mWb.",
      "risposte": [
       "176,8",
       "177",
@@ -59797,10 +59846,11 @@
      "valore": 176.8,
      "unita": "mWb",
      "tolleranza": 1.79,
-     "spiegazione": "Φ = B A cos θ = 0,5 · 0,5 · cos 45° ≈ 0,1768 Wb = 176,8 mWb.",
+     "spiegazione": "La normale alla spira forma con il campo un angolo di 90° − 45° = 45°. Φ = B A cos 45° = 0,5 · 0,5 · 0,707 ≈ 176,8 mWb.",
      "passaggi": [
-      "θ è l'angolo fra il campo e la normale alla spira: conta il coseno.",
-      "B A = 0,25 Wb e cos 45° = 0,707.",
+      "Nella formula Φ = B A cos θ l'angolo θ è fra il campo e la normale alla spira, non fra il campo e la spira.",
+      "θ = 90° − 45° = 45° e cos 45° = 0,707.",
+      "B A = 0,5 · 0,5 = 0,25 Wb.",
       "Poiché 1 Wb = 1000 mWb: Φ ≈ 176,8 mWb."
      ]
     },
