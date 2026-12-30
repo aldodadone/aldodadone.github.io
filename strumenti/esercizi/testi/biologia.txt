@@ -1,0 +1,1506 @@
+# biomolecole
+T molecole | k t | 200 5; 1000 3; 50 10; 600 2; 400 15; 25 4; 900 20; 150 8
+Q Un enzima trasforma {k} molecole di substrato al secondo. Quante ne trasforma, sempre al massimo della velocità, in {t} minuti?
+= k * t * 60
+X k * t // k * 60 // k * t * 3600
+S L’enzima non si consuma: ogni molecola ripete il lavoro per tutti i {t * 60} secondi.
+P {t} minuti = {t * 60} s. // {k} · {t * 60} = {r}.
+T nm | n | 20; 40; 60; 100; 30; 80; 200; 24
+Q In un’α-elica ogni amminoacido fa avanzare la catena di 0,15 nm. Quanto è lungo un tratto a elica di {n} amminoacidi?
+= n * 0.15
+X n * 0.34 // n * 1.5 // n / 3.6
+S Si moltiplica l’avanzamento di un amminoacido per il loro numero: {n} · 0,15 = {r}.
+P Ogni amminoacido: 0,15 nm. // {n} · 0,15 = {r} nm.
+T | a b | 5 2; 3 7; 6 4; 2 6; 8 5; 4 9; 9 3; 2 7
+Q A pH 7 un peptide ha {a} lisine (catena laterale +1) e {b} acidi glutammici (catena laterale −1). Le due estremità hanno una carica + e una −. Qual è la carica netta?
+= a - b
+X a + b // b - a // a - b + 1
+S Le estremità si annullano fra loro: contano solo le catene laterali, {a} positive e {b} negative.
+P Estremità: +1 − 1 = 0. // {a} − {b} = {r}.
+T subunità | nome m n | catalasi 60 4; una_proteina_del_muscolo 42 6; un_enzima_batterico 35 8; emocianina 75 12; una_ferritina 20 24; un_canale_di_membrana 55 5; un_enzima_del_fegato 48 2; un_recettore 90 3
+Q La massa di {nome} misurata intera è {m * n} kDa. Se si separano le catene, tutte uguali, ognuna pesa {m} kDa. Da quante subunità è formata?
+= n
+X 2 * n // n + 2 // n * 10
+S La struttura quaternaria mette insieme più catene: {m * n} : {m} = {r}.
+P Massa intera : massa di una catena. // {m * n} : {m} = {r}.
+T % | g k | 10 300; 20 400; 5 150; 30 500; 15 250; 8 180; 40 600; 12 450
+Q Una porzione di cibo dà {k} kcal e contiene {g} g di grassi (9 kcal per grammo). Quale percentuale delle calorie viene dai grassi?
+= g * 9 / k * 100
+X g / k * 100 // g * 4 / k * 100 // 100 - g * 9 / k * 100
+S I grammi non bastano, contano le calorie: {g} g di grassi ne danno {g * 9} su {k}.
+P {g} · 9 = {g * 9} kcal. // {g * 9} : {k} · 100 ≈ {r}%.
+D Una proteina messa in urea concentrata si srotola e perde la sua funzione. Tolta l’urea, la riacquista da sola. Che cosa si deduce?
+= L’informazione per ripiegarsi è nella sequenza degli amminoacidi
+- L’urea aveva tagliato la catena in piccoli pezzi, poi ricuciti // I legami peptidici si formano solo in presenza di urea concentrata // La forma della proteina non c’entra con la sua funzione // La proteina è stata sintetizzata di nuovo dai ribosomi
+S È l’esperimento di Anfinsen: la struttura primaria guida il ripiegamento, e i legami peptidici non si erano rotti.
+D In una proteina solubile in acqua, dove si trovano di solito gli amminoacidi con catene apolari, come leucina e valina?
+= Nella parte interna, lontano dall’acqua
+- Sulla superficie esterna, a contatto con l’acqua // Solo alle due estremità della catena // Soltanto nel sito attivo, legati al substrato // Mai presenti, perché non sono solubili
+S L’effetto idrofobico spinge le catene apolari verso l’interno, mentre quelle polari restano a contatto con l’acqua.
+D Un enzima dello stomaco lavora bene a pH 2. Passato nell’intestino, a pH 8, quasi si ferma. Perché?
+= Cambiano le cariche degli amminoacidi e quindi la forma del sito attivo
+- Il substrato a pH 8 non contiene più legami peptidici da tagliare nell’intestino // L’enzima si è consumato tutto nello stomaco durante la reazione // A pH 8 la reazione diventa impossibile per qualunque enzima digestivo // Nell’intestino la temperatura è troppo bassa per la pepsina
+S Ogni enzima ha un pH ottimale: fuori da lì alcuni gruppi acquistano o perdono H⁺ e il sito attivo cambia.
+D Aggiungendo molto più substrato, l’effetto di un inibitore non diminuisce affatto. Dove si lega, probabilmente?
+= In un punto diverso dal sito attivo
+- Nel sito attivo, al posto del substrato // Al substrato, che così diventa inattivo // Ai prodotti della reazione appena liberati // Al solvente, cioè alle molecole d’acqua
+S Se non compete per lo stesso posto, aumentare il substrato non serve: l’inibizione è non competitiva.
+D Perché una piccola quantità di enzima può trasformare una quantità enorme di substrato?
+= Esce intatto da ogni reazione e ricomincia
+- Si moltiplica da solo durante la reazione // Fornisce lui l’energia che manca ai reagenti // Sposta l’equilibrio tutto verso i prodotti // Si divide in tanti pezzi, tutti attivi
+S Un catalizzatore non si consuma: ogni molecola di enzima ripete il ciclo migliaia di volte.
+D Il lattosio ha un sapore dolce, ma chi non produce lattasi non ne ricava energia. Perché?
+= Un disaccaride intero non attraversa la parete intestinale
+- Il lattosio non contiene energia chimica, solo sapore // Senza lattasi il glucosio nel sangue viene distrutto // Il lattosio blocca i villi e impedisce ogni assorbimento // Il lattosio è un grasso e serve la bile per usarlo
+S L’intestino assorbe solo zuccheri semplici: il lattosio resta nel lume e lo fermentano i batteri.
+D Le piante conservano gli zuccheri come amido e non come glucosio libero. Qual è il vantaggio principale?
+= L’amido quasi non richiama acqua per osmosi
+- L’amido contiene più energia per ogni grammo // Il glucosio libero non può essere trasportato // L’amido si può usare senza bisogno di enzimi // Il glucosio libero sarebbe tossico per i cloroplasti
+S Migliaia di glucosi in una sola molecola contano, per l’osmosi, come una particella sola.
+D L’amilosio e la cellulosa sono entrambi fatti di solo glucosio. Che cosa li rende così diversi?
+= Il modo in cui le unità sono legate
+- Il numero di atomi di carbonio del glucosio // La presenza di azoto solo nella cellulosa // Il fatto che l’amilosio non sia un polimero // La presenza di acidi grassi nella cellulosa
+S Legami α nell’amilosio, β nella cellulosa: nel primo caso la catena si avvolge, nel secondo resta dritta e forma fibre.
+D Olio e burro hanno acidi grassi della stessa lunghezza, ma l’olio è liquido. Perché?
+= I doppi legami cis piegano le catene, che si impacchettano peggio
+- Le molecole dell’olio contengono acqua, che le mantiene liquide anche al fresco // Nell’olio il glicerolo manca e gli acidi grassi sono liberi // L’olio è formato da molecole polari che si respingono fra loro // Nel burro gli acidi grassi sono uniti da legami peptidici
+S Catene piegate si toccano meno, le forze di London sono più deboli e il punto di fusione scende.
+D Un fosfolipide in acqua forma da solo un doppio strato, un trigliceride forma gocce. Che cosa ha in più il fosfolipide?
+= Una testa polare che sta bene nell’acqua
+- Un terzo acido grasso più lungo degli altri // Un anello rigido come quello del colesterolo // Una coda solubile e una testa insolubile // Un legame covalente con le molecole d’acqua
+S È anfipatico: la testa fosfato guarda l’acqua, le due code si nascondono.
+D Un neonato con una grave carenza di vitamina K rischia emorragie. Quale funzione viene meno?
+= La maturazione di alcuni fattori della coagulazione
+- L’assorbimento del calcio nell’intestino e nelle ossa // La sintesi del collagene nelle pareti dei vasi sanguigni // La produzione di globuli rossi nel midollo osseo // Il trasporto dell’ossigeno da parte dell’emoglobina
+S La vitamina K serve al fegato per completare fattori come la protrombina: alla nascita le riserve sono poche.
+D Nello scorbuto le gengive sanguinano e le ferite non guariscono. Quale proteina è fatta male?
+= Il collagene
+- La cheratina // L’emoglobina // L’insulina // L’actina
+S La vitamina C serve a modificare la prolina del collagene: senza, la tripla elica è debole.
+D Perché i capelli tornano lisci o ricci quando si bagnano, ma la permanente resiste ai lavaggi?
+= La permanente cambia i ponti disolfuro, l’acqua solo i legami a idrogeno
+- L’acqua rompe i legami peptidici della cheratina, la permanente ne crea altri più resistenti // La permanente elimina tutta la cheratina e lascia i lipidi del capello // L’acqua scioglie i ponti disolfuro, la permanente li protegge con uno strato // La permanente modifica il DNA delle cellule del capello
+S I ponti disolfuro sono legami covalenti fra cisteine: per spostarli servono reagenti chimici.
+D L’acqua sale nei vasi sottili e forma gocce tonde. Quale legame spiega entrambe le cose?
+= Il legame a idrogeno
+- Il legame ionico // Il legame covalente apolare // Il legame metallico // Il legame peptidico
+S Le molecole d’acqua si attirano fra loro (coesione) e con le pareti polari (adesione).
+D Un acido nucleico contiene uracile e ribosio, ma in alcune zone è a doppia elica. Che cosa può essere?
+= Un RNA ripiegato su se stesso
+- Un DNA appena duplicato // Una proteina con zone a elica // Un DNA danneggiato dai raggi UV // Un errore, l’RNA non si appaia mai
+S Una sola catena di RNA può appaiarsi con se stessa: succede nei tRNA e negli rRNA.
+D Alcuni RNA accelerano reazioni chimiche. Perché questa scoperta conta per l’origine della vita?
+= Una stessa molecola poteva portare informazioni e catalizzare
+- Dimostra che le proteine sono comparse prima di ogni acido nucleico // Prova che il DNA è stato il primo catalizzatore delle cellule // Fa capire che l’RNA è più stabile del DNA per milioni di anni // Esclude che le prime cellule avessero una membrana
+S I ribozimi sostengono l’idea di un «mondo a RNA», prima di DNA e proteine.
+D Un amminoacido viene sostituito con uno molto simile, sulla superficie di un enzima. Che effetto è più probabile?
+= Quasi nessun cambiamento nell’attività
+- La perdita totale dell’attività // Il blocco della sintesi della proteina // La trasformazione dell’enzima in un lipide // Il distacco di tutti gli altri amminoacidi
+S Lontano dal sito attivo, un amminoacido con proprietà simili cambia poco la forma.
+D Molti enzimi digestivi vengono prodotti in forma inattiva. A che cosa serve?
+= A non digerire le cellule che li producono
+- A renderli più veloci una volta attivati // A farli passare attraverso i pori del nucleo // A trasportare con sé il loro substrato // A risparmiare gli amminoacidi essenziali
+S Tripsinogeno e pepsinogeno si attivano solo nell’intestino e nello stomaco.
+D Perché l’emoglobina lega l’ossigeno in modo cooperativo e la mioglobina no?
+= Ha quattro subunità che si influenzano
+- Contiene ferro, che nella mioglobina manca // Ha una catena sola, molto più lunga e flessibile // Si trova nel sangue, dove il pH è più alto // Lega l’ossigeno con un legame irreversibile
+S Quando una subunità lega O₂, le altre lo legano meglio. La mioglobina ha una catena sola.
+D Una dieta senza colesterolo non lo fa sparire dal sangue. Perché?
+= Il fegato lo produce da sé
+- Lo rilasciano le fibre della verdura // Si forma quando il glicogeno si scioglie // Lo producono i batteri della bocca // Non viene mai usato né eliminato dal corpo
+S Il corpo ne fabbrica gran parte: serve per membrane, ormoni steroidei e sali biliari.
+D Le cere ricoprono foglie e piume. Quale proprietà le rende adatte?
+= Sono lunghe catene apolari che respingono l’acqua
+- Sono proteine rigide che assorbono l’acqua in eccesso // Sono zuccheri che formano un gel attorno alle cellule // Sono sali minerali che bloccano i raggi del sole // Sono molecole piccole e volatili che profumano la superficie
+S Un acido grasso lungo unito a un alcol lungo dà una molecola del tutto idrofoba.
+D Si scalda un uovo: l’albume diventa bianco e solido. Quali legami NON si sono rotti?
+= I legami peptidici
+- I legami a idrogeno // Le interazioni idrofobiche // I legami ionici fra catene laterali // Le forze deboli della struttura terziaria
+S La cottura srotola le proteine, che poi si aggrovigliano. La sequenza resta intera.
+V L’acqua è una molecola polare.
+V Il glicogeno è la riserva di glucosio degli animali.
+V Il DNA contiene desossiribosio.
+V Gli steroidi sono lipidi.
+V La struttura primaria è la sequenza degli amminoacidi.
+V Un enzima abbassa l’energia di attivazione.
+V Il saccarosio è formato da glucosio e fruttosio.
+V Le proteine contengono sempre azoto.
+F Gli enzimi si consumano durante la reazione | si ritrovano intatti alla fine.
+F La cellulosa è digerita dagli enzimi umani | ci mancano gli enzimi per i suoi legami β.
+F I trigliceridi sono polimeri di amminoacidi | sono glicerolo e tre acidi grassi.
+F L’RNA contiene timina al posto dell’uracile | è il contrario: l’RNA ha l’uracile.
+F Tutti gli enzimi funzionano meglio a 100 °C | la maggior parte a quella temperatura si denatura.
+F Gli acidi grassi saturi hanno molti doppi legami | saturi vuol dire senza doppi legami C=C.
+F La denaturazione rompe la struttura primaria | cambia la forma, non la sequenza.
+# cellula
+T s | a v | 300 5; 450 5; 1200 20; 900 15; 600 4; 1500 20; 240 6; 350 5
+Q Un ribosoma aggiunge {v} amminoacidi al secondo. Quanto impiega a costruire una proteina di {a} amminoacidi?
+= a / v
+X a * 3 / v // a / v / 3 // a / v * 2
+S Si divide la lunghezza della proteina per la velocità: gli amminoacidi si contano uno a uno, non a tre a tre.
+P Amminoacidi: {a}. // {a} : {v} = {r} s.
+T minuti | d v | 0.6 1; 1.2 2; 3 1; 0.9 0.5; 6 2; 1.8 1; 2.4 0.8; 12 2
+Q Una proteina motrice trasporta una vescicola lungo un microtubulo a {v} μm al secondo. In quanti minuti percorre un tratto di assone di {d} mm?
+= d * 1000 / v / 60
+X d * 1000 / v // d * 100 / v / 60 // d * 1000 * v / 6
+S Prima si portano i millimetri in micrometri, {d * 1000}, poi si passa dai secondi ai minuti.
+P {d} mm = {d * 1000} μm. // {d * 1000} : {v} = {d * 1000 / v} s. // : 60 = {r} minuti.
+T nucleosomi | b | 2000; 50000; 1000; 12000; 400000; 6000; 80000; 30000
+Q Nella cromatina c’è circa un nucleosoma ogni 200 coppie di basi. Quanti nucleosomi ci sono in un tratto di {b} coppie di basi?
+= b / 200
+X b / 100 // b / 20 // b / 400
+S Il DNA si avvolge attorno agli istoni a intervalli regolari: basta dividere la lunghezza per 200.
+P Un nucleosoma ogni 200 coppie. // {b} : 200 = {r}.
+T miliardi | n d | 24 120; 30 120; 18 90; 6 60; 12 30; 0.5 5; 36 120; 2 4
+Q Nel corpo ci sono {n} mila miliardi di cellule di un certo tipo, e ognuna vive {d} giorni. Quanti miliardi se ne devono produrre ogni giorno perché il numero resti costante?
+= n * 1000 / d
+X n * d // n * 1000 / d / 10 // n * 100
+S Ogni giorno ne muore una parte su {d}, e altrettante devono nascere.
+P {n} mila miliardi = {n * 1000} miliardi. // {n * 1000} : {d} = {r} miliardi al giorno.
+T % | n v c | 1000 1 5000; 800 0.5 4000; 200 1 2000; 1500 0.4 3000; 500 0.8 8000; 1200 1 4800; 300 0.5 1500; 600 0.5 2500
+Q Una cellula ha volume {c} μm³ e contiene {n} mitocondri da {v} μm³ ciascuno. Quale percentuale del volume occupano?
+= n * v / c * 100
+X n / c * 100 + 1 // n * v / c * 10 // 100 - n * v / c * 100
+S I mitocondri insieme occupano {n * v} μm³: più lavoro fa una cellula, più ne contiene.
+P Volume dei mitocondri: {n} · {v} = {n * v} μm³. // {n * v} : {c} · 100 = {r}%.
+D Una cellula produce molti ormoni steroidei. Quale organello ti aspetti molto sviluppato?
+= Il reticolo endoplasmatico liscio
+- Il reticolo endoplasmatico ruvido // Il nucleolo, più grande e più denso // Il vacuolo centrale pieno d’acqua // La parete cellulare, molto spessa
+S Gli steroidi sono lipidi, e i lipidi si fabbricano nel reticolo liscio.
+D Le plasmacellule hanno il reticolo ruvido enorme. Che cosa producono in grande quantità?
+= Proteine da mandare fuori
+- Acidi grassi di riserva // Zuccheri per la parete cellulare // DNA da passare alle cellule vicine // Ormoni steroidei da liberare nel sangue
+S Producono anticorpi, che sono proteine da secernere: i ribosomi del reticolo ruvido servono a questo.
+D Le cellule in superficie sulla pelle si rinnovano ogni mese, ma un tatuaggio resta. Perché?
+= Il colore si trova nel derma, sotto lo strato che si sfalda
+- Il colore entra nel DNA e passa a tutte le cellule figlie dell’epidermide // Le cellule tatuate smettono per sempre di morire // L’inchiostro si moltiplica insieme alle cellule // Il colore sta nello strato più esterno, che non cambia mai
+S Lì i granuli di pigmento sono trattenuti da cellule come i macrofagi, che se li passano a vicenda.
+D Una proteina destinata al nucleo perde il suo «segnale di indirizzo». Dove resta?
+= Nel citosol, dove è stata prodotta
+- Nel nucleo, perché entra comunque // Fuori dalla cellula, insieme alle proteine secrete // Dentro i mitocondri, che accolgono tutte le proteine // Nella membrana, attaccata ai fosfolipidi
+S Senza segnale i pori nucleari non la importano, e la proteina resta dove i ribosomi liberi l’hanno fatta.
+D Un virus si attacca a una sola specie di cellula del corpo. Da che cosa dipende?
+= Dai recettori presenti sulla sua superficie
+- Dal numero di cromosomi della cellula, diverso in ogni tessuto // Dalla quantità di mitocondri che la cellula contiene // Dalla distanza fra la cellula e il cuore // Dalla forma del nucleo, che attira il virus
+S Il virus entra solo dove trova la proteina a cui si aggancia. Il DNA è quasi uguale in tutte le cellule.
+D Neuroni e cellule del fegato della stessa persona hanno lo stesso DNA. Perché sono così diversi?
+= Usano geni diversi
+- Hanno perso i geni che non servono // Contengono cromosomi in numero diverso // Leggono il DNA con un codice genetico diverso // Hanno ricevuto geni solo da uno dei genitori
+S È l’espressione genica differenziale: il DNA c’è tutto, ma ogni tipo di cellula ne accende una parte.
+D Una cellula tumorale continua a dividersi anche con il DNA danneggiato. Quale controllo ha perso, di solito?
+= Il punto di controllo prima della fase S
+- La sintesi delle proteine nel reticolo ruvido // Il trasporto dell’ossigeno verso i mitocondri // La capacità di produrre energia dal glucosio // Il passaggio dell’acqua attraverso la membrana
+S Proteine come p53 fermano il ciclo se il DNA è rovinato. Quando mancano, gli errori si accumulano.
+D Quale differenza spiega perché la divisione del citoplasma avviene in modo diverso in piante e animali?
+= La cellula vegetale ha una parete rigida
+- La cellula animale ha più cromosomi // La cellula vegetale è priva di nucleo // La cellula animale non ha citoscheletro // La cellula vegetale non entra mai in mitosi
+S La cellula animale si strozza a metà, quella vegetale costruisce una nuova parete partendo dal centro.
+D Se durante la mitosi due cromatidi non si separano, che cosa ottieni?
+= Una cellula con un cromosoma in più e una con uno in meno
+- Due cellule identiche fra loro ma con metà del DNA della cellula madre // Quattro cellule aploidi, tutte con lo stesso errore // Due cellule normali, perché l’errore si corregge da solo in anafase // Una cellula con due nuclei uguali e completi
+S È la non disgiunzione: entrambi i cromatidi finiscono dalla stessa parte.
+D Le cellule del sangue di un embrione si dividono in fretta, i neuroni adulti quasi mai. In quale fase restano i neuroni?
+= In G₀
+- In S // In metafase // In G₂ // In telofase
+S G₀ è l’uscita dal ciclo: la cellula vive e lavora, ma non si prepara a dividersi.
+D Perché al microscopio elettronico non si possono osservare cellule vive che si muovono?
+= Il campione va messo nel vuoto
+- Gli elettroni sono troppo lenti per vederle // Le cellule vive sono troppo grandi per lo strumento // Il microscopio elettronico ingrandisce troppo poco // Gli elettroni colorano di verde solo le cellule morte
+S Gli elettroni viaggiano nel vuoto, e il campione va fissato e disidratato.
+D Che cosa succede ai lisosomi se si rompono tutti insieme dentro una cellula?
+= Gli enzimi liberati possono danneggiarla
+- La cellula comincia subito a dividersi // I ribosomi smettono di avere bisogno di mRNA // Si formano nuovi mitocondri dai frammenti // La membrana diventa più spessa e impermeabile
+S Contengono enzimi che demoliscono ogni tipo di molecola. A pH neutro lavorano meno, ma in massa fanno danni.
+D In una cellula si blocca l’apparato di Golgi. Quale processo si ferma?
+= Lo smistamento delle proteine da secernere
+- La duplicazione del DNA prima della mitosi // La produzione di ATP nella catena respiratoria // La trascrizione dei geni in RNA messaggero // La glicolisi, che avviene nelle sue cisterne
+S Il Golgi modifica, impacchetta e indirizza le proteine che arrivano dal reticolo.
+D Un muscolo allenato alla resistenza cambia al suo interno. Che cosa aumenta nelle fibre?
+= Il numero di mitocondri
+- Il numero di cromosomi // La quantità di parete cellulare // Il numero di cloroplasti nel citoplasma // La grandezza dei ribosomi, che diventano 70S
+S Più mitocondri vuol dire più ATP prodotto con l’ossigeno, quindi più durata.
+D Un batterio non ha mitocondri, eppure molti respirano con l’ossigeno. Dove avviene la catena respiratoria?
+= Sulla membrana plasmatica
+- Nel nucleoide, accanto al DNA // Dentro i ribosomi 70S // Nella capsula esterna di zuccheri // Nel flagello, mentre si muove
+S La membrana del batterio fa il lavoro che negli eucarioti fa la membrana interna del mitocondrio.
+D Quale osservazione dimostra che una cellula NON è un batterio?
+= Il DNA è chiuso in un nucleo
+- È circondata da una parete // Contiene ribosomi e DNA // Produce ATP dal glucosio // Si muove con un flagello
+S Le altre caratteristiche si trovano anche nei batteri: solo la membrana nucleare è esclusiva degli eucarioti.
+D Perché il nucleolo è molto grande nelle cellule che fabbricano tante proteine?
+= Lì si preparano i ribosomi
+- Lì avviene la traduzione dell’mRNA // Lì si conservano gli amminoacidi liberi // Lì le proteine ricevono gli zuccheri // Lì si trovano i geni di tutte le proteine
+S Nel nucleolo si produce l’rRNA e si montano le subunità dei ribosomi.
+D I macrofagi mangiano batteri interi. Quale parte della cellula rende possibile questo movimento?
+= Il citoscheletro di actina
+- La parete di cellulosa // Il nucleolo che si allunga // La membrana interna dei mitocondri // Il DNA che spinge la membrana verso fuori
+S I filamenti di actina si allungano e fanno avanzare la membrana intorno alla preda.
+D Un tessuto subisce molto attrito, come la pelle. Quali giunzioni tengono unite le sue cellule?
+= I desmosomi
+- Le giunzioni comunicanti // I plasmodesmi // Le sinapsi chimiche // I pori nucleari
+S I desmosomi sono come bottoni automatici, ancorati a filamenti resistenti di cheratina.
+D Nel cuore il battito passa in fretta da una cellula all’altra. Grazie a che cosa?
+= A giunzioni che lasciano passare gli ioni
+- A ormoni che viaggiano nel sangue fra una cellula e l’altra // A flagelli che collegano le cellule vicine del ventricolo // A vescicole piene di DNA scambiate a ogni battito // A una parete comune che trasmette le vibrazioni
+S Le giunzioni comunicanti collegano i citoplasmi: il segnale elettrico corre senza fermarsi.
+D Una cellula staminale si divide e una delle figlie resta staminale. A che cosa serve?
+= A non esaurire la riserva
+- A raddoppiare il numero di cromosomi // A produrre sempre cellule uguali fra loro // A evitare la fase S nella cellula che si specializza // A trasformare il tessuto in un tumore benigno
+S L’altra figlia si specializza: così il tessuto si rinnova per tutta la vita senza finire le scorte.
+D Se si toglie il nucleo a un’ameba, vive ancora qualche giorno e poi muore. Perché non subito?
+= Usa ancora le proteine e gli mRNA già pronti
+- Il nucleo si riforma da solo nel giro di poche ore // Le amebe non hanno bisogno del DNA in nessun momento della loro vita // Il citoplasma contiene una copia completa di tutti i cromosomi // Senza nucleo la cellula entra in mitosi e si salva
+S Finché durano le molecole già fatte la cellula funziona. Poi non può sostituirle.
+V I ribosomi si trovano sia nei procarioti sia negli eucarioti.
+V I mitocondri hanno un loro DNA.
+V Il reticolo ruvido porta ribosomi sulla superficie.
+V La duplicazione del DNA avviene nella fase S.
+V In metafase i cromosomi sono allineati al centro della cellula.
+V I lisosomi contengono enzimi digestivi.
+V Le cellule vegetali hanno anche i mitocondri.
+V La cellula procariote non ha un nucleo delimitato da membrana.
+F I ribosomi sono circondati da una membrana | non hanno membrana, sono fatti di RNA e proteine.
+F La meiosi produce due cellule identiche | ne produce quattro, aploidi e diverse fra loro.
+F Il DNA dei batteri è chiuso nel nucleolo | i batteri non hanno né nucleo né nucleolo.
+F Le cellule animali hanno una parete di cellulosa | hanno solo la membrana plasmatica.
+F L’apparato di Golgi produce la maggior parte dell’ATP | lo fanno i mitocondri.
+F I virus sono cellule molto piccole | non sono cellule: mancano di citoplasma e ribosomi.
+F Nell’interfase la cellula è a riposo | cresce, lavora e duplica il DNA.
+# membrana
+T volte | k | 2; 10; 3; 5; 4; 100; 6; 20
+Q Il tempo di diffusione cresce con il quadrato della distanza. Se una molecola deve percorrere una distanza {k} volte più grande, di quante volte aumenta il tempo?
+= k ** 2
+X k // k * 2 + 1 // k ** 3
+S È il motivo per cui le cellule sono piccole: {k} · {k} = {r}.
+P Tempo ∝ distanza al quadrato. // {k}² = {r}.
+T fL | v o | 90 450; 90 600; 100 200; 80 400; 90 270; 100 250; 96 240; 60 500
+Q Un globulo rosso ha {v} fL di acqua ed è in equilibrio a 300 mOsm/L. Lo si mette in una soluzione di soluti che non entrano, a {o} mOsm/L. Se si sposta solo l’acqua, quanti fL di acqua avrà alla fine?
+= v * 300 / o
+X v * o / 300 // v // v * 150 / o
+S I soluti restano dentro: l’acqua si sposta finché la concentrazione interna diventa {o}.
+P Soluti · costante: {v} · 300 = {v * 300}. // {v * 300} : {o} = {r} fL.
+T milioni di ioni | n i t | 100 10 2; 50 20 1; 200 10 5; 400 5 1; 80 25 3; 1000 10 4; 60 50 2; 500 4 1
+Q Un tratto di membrana ha {n} canali aperti. Ognuno lascia passare {i} milioni di ioni al secondo e resta aperto {t} ms. Quanti milioni di ioni passano in tutto?
+= n * i * t / 1000
+X n * i * t // n * i / 1000 / t * 3 // n * i * t / 100
+S Conta il tempo in secondi: {t} ms sono {t / 1000} s.
+P {n} · {i} = {n * i} milioni al secondo. // {n * i} · {t / 1000} = {r}.
+T molecole di ATP | g | 6; 30; 9; 12; 60; 15; 300; 24
+Q Una cellula dell’intestino fa entrare {g} molecole di glucosio, ciascuna insieme a 2 Na⁺. La pompa sodio-potassio espelle 3 Na⁺ per ogni ATP. Quanti ATP servono per ributtare fuori tutto il sodio entrato?
+= 2 * g / 3
+X g // 2 * g // 6 * g
+S Il trasporto attivo secondario non spende ATP direttamente, ma il conto lo paga la pompa: {2 * g} : 3 = {r}.
+P Na⁺ entrato: 2 · {g} = {2 * g}. // {2 * g} : 3 = {r} ATP.
+T milioni | a | 100; 140; 50; 200; 25; 300; 10; 80
+Q Un fosfolipide occupa circa 0,5 nm² della superficie della membrana. Quanti milioni di fosfolipidi servono per una membrana di {a} μm² (1 μm² = 1 milione di nm²), contando tutti e due gli strati?
+= a * 4
+X a * 2 // a // a / 2
+S Ogni strato ne contiene {a * 2} milioni, e gli strati sono due.
+P Uno strato: {a} : 0,5 = {a * 2} milioni. // Due strati: {r} milioni.
+D Una cellula spende ATP per far entrare una molecola che fuori è già più concentrata. Che cosa c’è di strano?
+= Entrerebbe da sola, seguendo il gradiente
+- Nessuna molecola entra mai con l’ATP // L’ATP serve solo per far uscire i gas // Fuori le molecole non hanno una concentrazione // Il trasporto attivo funziona soltanto verso l’esterno
+S Secondo gradiente bastano la diffusione o una proteina canale: il trasporto attivo serve per andare contro.
+D L’ossigeno passa in fretta attraverso la membrana, il glucosio quasi per niente. Che cosa fa la differenza?
+= L’ossigeno è piccolo e apolare
+- L’ossigeno ha una pompa tutta sua, che consuma ATP a ogni passaggio // Il glucosio è più leggero dell’ossigeno // Il glucosio è insolubile nel sangue // L’ossigeno ha una carica che lo attira
+S Il cuore della membrana è idrofobico: le molecole piccole e apolari lo attraversano senza aiuto.
+D I pesci dei mari freddi hanno membrane con molti acidi grassi insaturi. Che cosa succederebbe senza?
+= Le membrane diventerebbero troppo rigide per funzionare
+- Le membrane si scioglierebbero nell’acqua fredda // Le cellule perderebbero tutto il loro DNA // Le proteine smetterebbero di contenere azoto // Le membrane diventerebbero più fluide del necessario
+S Il freddo irrigidisce le membrane, e le catene piegate degli insaturi le tengono fluide.
+D Il colesterolo si inserisce fra i fosfolipidi delle cellule animali. Quale effetto ha a 37 °C?
+= Limita i movimenti e rende la membrana meno permeabile
+- La trasforma in uno strato singolo // Apre dei pori per gli ioni // Le dà una carica positiva // Attacca la membrana alla parete cellulare
+S A temperature alte frena i fosfolipidi, a temperature basse impedisce che si impacchettino troppo.
+D Si fondono una cellula umana e una di topo, con proteine di membrana di colori diversi. Dopo un’ora i colori sono mescolati. Che cosa dimostra?
+= Le proteine si muovono lungo la membrana
+- Le due cellule hanno lo stesso DNA // Le proteine passano da uno strato all’altro in continuazione // La membrana è una struttura solida e rigida // Le proteine di topo si sono trasformate in umane
+S È la prova del modello a mosaico fluido: lipidi e proteine si spostano di lato.
+D Bere acqua di mare fa venire ancora più sete. Per quale motivo?
+= Per eliminare quel sale serve più acqua di quella bevuta
+- Il sale brucia le cellule della lingua e ne blocca i recettori per sempre // L’acqua di mare non passa mai dallo stomaco all’intestino // Il sale trasforma l’acqua del corpo in vapore // L’acqua salata raffredda troppo il sangue
+S L’acqua di mare è più concentrata dell’urina che i nostri reni sanno produrre.
+D Il paramecio, in acqua dolce, ha un vacuolo che pompa fuori acqua di continuo. Se lo sposti in acqua salata isotonica, il vacuolo:
+= Lavora molto meno
+- Lavora il doppio // Scoppia subito // Pompa acqua verso l’interno // Comincia a espellere DNA
+S In acqua dolce l’acqua entra per osmosi senza sosta. In una soluzione isotonica non c’è un flusso netto.
+D Un veleno blocca i canali del sodio dei nervi. Quale effetto prevedi?
+= Il potenziale d’azione non parte
+- Il potenziale d’azione dura per sempre // Il neurone produce più mielina // Il nervo diventa più veloce // La cellula si riempie di glucosio
+S È quello che fanno la tossina del pesce palla e, in modo reversibile, gli anestetici locali.
+D Un farmaco è una molecola grande e carica. Perché di solito non si prende per agire dentro le cellule?
+= Non riesce ad attraversare il doppio strato lipidico
+- Reagisce sempre con i sali del sudore prima di arrivare // Le molecole cariche evaporano a temperatura corporea // La carica la fa diventare una proteina del sangue // I recettori interni riconoscono soltanto gli ioni piccoli
+S La parte interna della membrana respinge le cariche: serve un trasportatore o l’endocitosi.
+D Il cortisolo agisce dentro la cellula, l’adrenalina sulla superficie. Da che cosa dipende?
+= Il cortisolo è lipofilo e attraversa la membrana
+- L’adrenalina è troppo grande per il sangue // Il cortisolo è una proteina che si taglia da sola // L’adrenalina ha un recettore nel nucleo // Il cortisolo viene prodotto dentro ogni cellula
+S Gli ormoni steroidei trovano il recettore all’interno; quelli idrofili usano un secondo messaggero.
+D Un ormone attiva una cellula senza entrare. Quale sequenza è corretta?
+= Recettore, secondo messaggero, enzimi, risposta
+- Secondo messaggero, ormone, recettore, risposta // Risposta, enzimi, recettore, secondo messaggero // Enzimi, recettore, risposta, secondo messaggero // Recettore, risposta, ormone, secondo messaggero
+S Il recettore passa il messaggio all’interno, e ogni passaggio lo amplifica.
+D L’insulina fa aumentare il glucosio che entra nei muscoli. Come fa, in poco tempo?
+= Porta in superficie trasportatori già pronti
+- Apre buchi nel doppio strato lipidico // Si lega al glucosio e lo accompagna dentro // Trasforma il glucosio in un grasso solubile // Duplica i geni dei trasportatori nel nucleo
+S I GLUT4 aspettano in vescicole: il segnale dell’insulina le fa fondere con la membrana.
+D Che cosa distingue un canale da un trasportatore?
+= Il trasportatore cambia forma a ogni passaggio
+- Il canale consuma sempre ATP // Il trasportatore è fatto di lipidi // Il canale lavora solo contro gradiente // Il trasportatore si trova soltanto nel nucleo
+S Il canale è un varco: quando è aperto passano milioni di ioni al secondo. Il trasportatore è più lento.
+D Gli zuccheri della membrana stanno solo sul lato esterno. A che cosa servono soprattutto?
+= A farsi riconoscere dalle altre cellule
+- A dare energia alla pompa sodio-potassio // A rendere la membrana impermeabile all’acqua // A tenere legato il DNA alla membrana // A sciogliere i grassi che arrivano dal sangue
+S Il glicocalice è come una carta d’identità: i gruppi sanguigni dipendono da questi zuccheri.
+D Il neurotrasmettitore esce dal neurone chiuso in vescicole. Che cosa fa partire questo rilascio?
+= L’ingresso di ioni calcio
+- L’uscita di ossigeno // L’arrivo di acidi grassi // La duplicazione del DNA // La rottura della membrana nucleare
+S Il segnale elettrico apre i canali del Ca²⁺, e il calcio fa fondere le vescicole con la membrana.
+D Le verdure salate per qualche ora perdono acqua e si ammorbidiscono. Che cosa è successo alle cellule?
+= Hanno perso turgore e la membrana si è staccata dalla parete
+- Hanno assorbito acqua fino a scoppiare tutte insieme // Hanno sciolto la parete di cellulosa nel sale // Hanno prodotto acqua con la fotosintesi al buio // Hanno perso il nucleo attraverso i pori della parete
+S È la plasmolisi: l’ambiente esterno è ipertonico e richiama acqua.
+D Una membrana artificiale di soli fosfolipidi lascia passare poca acqua. Quale proteina la rende molto più permeabile?
+= L’acquaporina
+- L’emoglobina // La pompa sodio-potassio // L’ATP sintasi // La clatrina
+S Le acquaporine sono canali per l’acqua: nel rene il loro numero è regolato dall’ADH.
+D Nella membrana di un mitocondrio attivo gli H⁺ sono più concentrati da una parte. A che cosa serve questa differenza?
+= A far girare l’ATP sintasi
+- A sciogliere i grassi della membrana // A far entrare il DNA nel mitocondrio // A trasformare l’ossigeno in glucosio // A tenere lontani gli elettroni dalle proteine
+S Il gradiente è energia messa da parte: tornando indietro gli H⁺ fanno lavorare l’enzima.
+D Si raddoppia l’altezza dei microvilli nell’intestino, a pari numero. Che cosa cambia?
+= Cresce la superficie e quindi l’assorbimento
+- Cresce la quantità di cibo da digerire // Diminuisce il numero di trasportatori presenti // La membrana diventa impermeabile agli zuccheri // Le cellule non hanno più bisogno di sodio
+S Più superficie vuol dire più trasportatori al lavoro nello stesso tempo.
+D Un trasportatore scambia ioni Cl⁻ e HCO₃⁻, uno verso l’interno e uno verso l’esterno. Come si chiama questo tipo di trasporto?
+= Antiporto
+- Simporto // Uniporto // Endocitosi // Osmosi
+S Nell’antiporto le due sostanze vanno in direzioni opposte, nel simporto nella stessa.
+D In laboratorio si estraggono i lipidi dei globuli rossi e si stendono sull’acqua in un solo strato: coprono il doppio della superficie delle cellule. Che cosa se ne ricava?
+= La membrana è un doppio strato
+- La membrana è fatta di sole proteine // I lipidi si sono moltiplicati nell’acqua // Le cellule contenevano due nuclei ciascuna // I globuli rossi hanno il doppio del volume previsto
+S È l’esperimento di Gorter e Grendel: due strati aperti occupano due volte l’area.
+D Un macrofago ingloba un batterio, una cellula intestinale assorbe goccioline di liquido. Come si chiamano, nell’ordine?
+= Fagocitosi e pinocitosi
+- Pinocitosi e fagocitosi // Esocitosi e osmosi // Diffusione ed esocitosi // Osmosi e fagocitosi
+S La fagocitosi prende particelle grandi, la pinocitosi liquido. Tutte e due sono forme di endocitosi.
+V L’osmosi è il movimento dell’acqua attraverso una membrana semipermeabile.
+V La pompa sodio-potassio consuma ATP.
+V La diffusione facilitata non richiede energia.
+V Le code dei fosfolipidi sono idrofobe.
+V In una soluzione ipotonica un globulo rosso può scoppiare.
+V L’anidride carbonica attraversa la membrana senza trasportatori.
+V L’esocitosi porta sostanze fuori dalla cellula.
+V La concentrazione di K⁺ è più alta dentro la cellula che fuori.
+F La pompa sodio-potassio fa entrare sodio | lo fa uscire, e fa entrare potassio.
+F Gli ioni attraversano facilmente il doppio strato lipidico | le cariche hanno bisogno di canali o trasportatori.
+F In una soluzione ipertonica la cellula si gonfia | perde acqua e si restringe.
+F Le proteine di membrana sono tutte immobili | molte si spostano lungo la membrana.
+F Il trasporto attivo segue il gradiente di concentrazione | va contro il gradiente e spende energia.
+F Le teste dei fosfolipidi sono rivolte verso l’interno del doppio strato | verso l’interno ci sono le code.
+F Il glucosio entra in tutte le cellule per semplice diffusione | ha bisogno di trasportatori.
+# metabolismo
+T kcal | v t | 0.25 60; 2 30; 1.5 20; 3 10; 0.3 120; 2.5 40; 1 45; 2 90
+Q Per ogni litro di ossigeno consumato il corpo ricava circa 5 kcal. Quante kcal usa chi consuma {v} L di O₂ al minuto per {t} minuti?
+= v * t * 5
+X v * t // v * t / 5 // v * 5
+S L’ossigeno consumato misura il metabolismo: {v * t} L, a 5 kcal ciascuno.
+P Ossigeno: {v} · {t} = {v * t} L. // {v * t} · 5 = {r} kcal.
+T ATP | n | 1; 5; 10; 3; 20; 8; 15; 50
+Q Nel ciclo di Cori il muscolo ricava 2 ATP da ogni glucosio trasformato in lattato, e il fegato ne spende 6 per rifare il glucosio dal lattato. Il corpo ricicla così {n} molecole di glucosio. Quanti ATP perde in tutto?
+= 4 * n
+X 6 * n // 8 * n // 2 * n
+S È un prestito: il muscolo ha energia subito, il fegato paga di più dopo.
+P Per ogni glucosio: 6 − 2 = 4 ATP. // 4 · {n} = {r} ATP.
+T g | p n | 100 14; 75 12; 50 10; 125 15; 80 14; 60 8; 200 25; 90 14
+Q Una persona mangia {p} g di proteine, che contengono il 16% di azoto, ed elimina {n} g di azoto. Quanto vale il suo bilancio dell’azoto (entrate meno uscite)?
+= p * 0.16 - n
+X p - n // p * 0.16 + n // n - p * 0.16
+S Se il risultato è positivo il corpo costruisce proteine, se è negativo le consuma, se è zero è in pareggio.
+P Azoto mangiato: {p} · 0,16 = {p * 0.16} g. // {p * 0.16} − {n} = {r} g.
+T minuti | g k | 400 10; 300 12; 450 15; 500 10; 350 14; 100 5; 240 8; 390 12
+Q Un’atleta parte con {g} g di glicogeno (4 kcal per grammo) e consuma {k} kcal al minuto, tutte dal glicogeno. Dopo quanti minuti lo finisce?
+= g * 4 / k
+X g / k // g * 9 / k // g * k / 4
+S È il «muro» delle gare lunghe: le scorte di glicogeno sono piccole e a un certo punto finiscono.
+P Energia: {g} · 4 = {g * 4} kcal. // {g * 4} : {k} = {r} minuti.
+T % | a | 30; 32; 36; 2; 28; 20; 4; 35
+Q Bruciare una mole di glucosio libera circa 2870 kJ, e ogni mole di ATP ne conserva 30,5. Se una cellula ricava {a} mol di ATP da una mole di glucosio, quale percentuale dell’energia conserva?
+= a * 30.5 / 2870 * 100
+X 100 - a * 30.5 / 2870 * 100 // a // a * 2 + 1
+S L’energia che non finisce nell’ATP si libera come calore, che tiene caldo il corpo.
+P ATP: {a} · 30,5 = {a * 30.5} kJ. // {a * 30.5} : 2870 · 100 ≈ {r}%.
+D A pari velocità una persona allenata accumula meno lattato di una che non si allena. Che cosa è cambiato nei muscoli?
+= Ci sono più capillari e più mitocondri
+- Ci sono meno mitocondri, e quindi meno scorie // La glicolisi è stata sostituita dalla fotosintesi // Il lattato viene trasformato in ossa // Le fibre non hanno più bisogno di ATP
+S Arriva più ossigeno e il piruvato entra nel ciclo di Krebs invece di diventare lattato.
+D I globuli rossi trasportano ossigeno ma non lo usano. Come producono ATP?
+= Con la glicolisi, che termina in lattato
+- Con il ciclo di Krebs nel citoplasma // Con la fotosintesi, grazie al ferro // Con la demolizione dell’emoglobina // Con la fosforilazione ossidativa, senza mitocondri
+S Non hanno mitocondri: possono solo fermentare il glucosio, e l’ossigeno resta intatto per gli altri.
+D Perché si dimagrisce «respirando»? In quale forma esce la maggior parte del carbonio dei grassi?
+= Come CO₂ nell’aria espirata
+- Come sudore ricco di acidi grassi // Come glucosio nelle urine // Come calore, in cui si trasforma la massa // Come colesterolo nelle feci
+S Gli atomi non spariscono: il carbonio dei grassi ossidati esce dai polmoni, l’idrogeno diventa acqua.
+D In un seme che germoglia la temperatura sale di qualche grado. Da dove viene il calore?
+= Dalla parte di energia della respirazione che non finisce nell’ATP
+- Dalla luce assorbita dalla clorofilla del seme // Dall’attrito dell’acqua che entra nel seme // Dalla sintesi di amido, che libera molta energia // Dalla divisione dei cromosomi durante la mitosi
+S Nessuna trasformazione è perfetta: più della metà dell’energia del glucosio diventa calore.
+D Il lievito in assenza di ossigeno consuma glucosio molto più in fretta. Qual è la ragione?
+= Ricava pochi ATP da ogni molecola
+- Produce più enzimi della respirazione // Trasforma il glucosio in amido di riserva // Ha bisogno di più CO₂ per crescere // Usa il glucosio per fabbricare l’ossigeno che manca
+S Con 2 ATP per glucosio invece di circa 30, per avere la stessa energia deve bruciarne molto di più.
+D A che cosa serve davvero la fermentazione, dal punto di vista della cellula?
+= A rigenerare NAD⁺ per la glicolisi
+- A produrre ossigeno per i mitocondri // A eliminare l’ATP in eccesso // A ottenere altri 30 ATP dal piruvato // A trasformare il lattato in proteine
+S La glicolisi ha bisogno di NAD⁺: senza catena respiratoria solo la fermentazione lo restituisce.
+D Il pane lievita, il vino fermenta: in entrambi i casi lavora il lievito. Che cosa fa gonfiare il pane?
+= L’anidride carbonica
+- L’ossigeno // L’alcol liquido // Il vapore del lattato // L’azoto dell’aria
+S Il lievito produce etanolo e CO₂. In forno l’alcol evapora e le bolle di gas restano nell’impasto.
+D Un farmaco blocca il trasporto del piruvato nei mitocondri. Quale prodotto si accumula nella cellula?
+= Il lattato
+- L’amido // L’ossigeno // L’acetil-CoA // Il citrato
+S Se il piruvato resta nel citosol, viene trasformato in lattato, che rigenera NAD⁺.
+D Perché il ciclo di Krebs si ferma senza ossigeno, anche se l’ossigeno non vi partecipa?
+= Mancano NAD⁺ e FAD, che solo la catena respiratoria rigenera
+- L’ossigeno serve a trasportare il glucosio nella matrice del mitocondrio // Gli enzimi del ciclo si sciolgono quando manca l’ossigeno // Il ciclo produce ossigeno e senza scarto si blocca // Il piruvato diventa troppo grande per entrare
+S L’ossigeno è l’ultimo accettore di elettroni: senza, i trasportatori restano carichi.
+D Chi segue una dieta quasi senza carboidrati mantiene comunque la glicemia. Come?
+= Il fegato fabbrica glucosio da amminoacidi, lattato e glicerolo
+- I globuli rossi trasformano il ferro in glucosio // Gli acidi grassi si trasformano tutti in glucosio nel cervello // Il pancreas libera glucosio invece dell’insulina // I muscoli producono glucosio dalla CO₂ del sangue
+S È la gluconeogenesi. Dagli acidi grassi, invece, non si può ricavare glucosio.
+D Il muscolo ha molto glicogeno, ma non può rilasciare glucosio nel sangue. Che cosa gli manca?
+= L’enzima che toglie il fosfato al glucosio-6-fosfato
+- L’enzima che spezza il glicogeno in unità più piccole // Il collegamento con i vasi sanguigni // Il glucosio, perché il glicogeno muscolare è fatto di grassi // L’insulina, che nel muscolo non arriva mai
+S Il glucosio con il fosfato non attraversa la membrana. Il fegato ha quell’enzima, il muscolo no.
+D Il grasso bruno dei neonati produce calore invece di ATP. In che modo?
+= Gli H⁺ rientrano nel mitocondrio senza passare dall’ATP sintasi
+- I mitocondri bruciano ossigeno senza usare alcun nutriente // Le cellule si dividono così in fretta da scaldarsi per attrito // Il grasso si scioglie e scorre nei vasi sanguigni // La glicolisi avviene al contrario e libera calore
+S Una proteina, la termogenina, apre una scorciatoia: l’energia del gradiente diventa calore.
+D In una pianta al buio e in una alla luce si misura la CO₂ intorno alle foglie. Che cosa ti aspetti?
+= Al buio aumenta, alla luce diminuisce
+- Al buio diminuisce, alla luce aumenta // Aumenta in entrambi i casi // Diminuisce in entrambi i casi // Non cambia, perché le foglie non scambiano gas
+S La pianta respira sempre, ma alla luce la fotosintesi consuma più CO₂ di quanta ne produca la respirazione.
+D Si illumina una pianta con luce solo verde. Che cosa succede alla fotosintesi?
+= Rallenta molto, perché la clorofilla assorbe poco il verde
+- Accelera, perché le foglie sono verdi e assorbono soprattutto quel colore // Resta uguale, perché conta solo la durata della luce // Produce anidride carbonica al posto dell’ossigeno // Avviene solo nelle radici, che non vedono la luce
+S Le foglie appaiono verdi proprio perché riflettono quel colore invece di usarlo.
+D Aumentando la luce, la fotosintesi cresce e poi si stabilizza. Che cosa si può fare per alzarla ancora?
+= Aumentare la CO₂ disponibile
+- Aumentare ancora la luce // Togliere acqua dal terreno // Abbassare la temperatura a 0 °C // Eliminare l’ossigeno dal suolo
+S Quando la curva si appiattisce, il limite non è più la luce ma un altro fattore, spesso la CO₂.
+D Nelle giornate calde alcune piante perdono carbonio perché la RuBisCO lega O₂ invece di CO₂. Come si chiama?
+= Fotorespirazione
+- Fermentazione // Fotofosforilazione // Glicolisi // Traspirazione
+S Con gli stomi chiusi la CO₂ scarseggia. Le piante C₄ evitano il problema concentrandola.
+D Un erbicida blocca il passaggio degli elettroni fra i due fotosistemi. Che cosa manca subito al ciclo di Calvin?
+= ATP e NADPH
+- CO₂ e acqua // Ossigeno e glucosio // Clorofilla e luce // Piruvato e lattato
+S La fase luminosa fornisce energia ed elettroni: senza, la CO₂ non diventa zucchero.
+D L’adrenalina prepara alla fuga. Quale effetto ha sul glicogeno?
+= Ne accelera la demolizione
+- Ne accelera la sintesi // Lo trasforma in proteine // Lo sposta dal fegato al cervello // Non ha effetti, agisce solo sul cuore
+S Fegato e muscoli liberano unità di glucosio, che servono subito come energia.
+D Due persone hanno lo stesso peso, ma una ha più muscolo e meno grasso. Chi consuma di più a riposo?
+= Chi ha più muscolo
+- Chi ha più grasso // Consumano uguale, conta solo il peso // Chi ha i capelli più lunghi // Nessuna delle due, a riposo non si consuma
+S Il tessuto muscolare è più attivo di quello adiposo anche da fermo.
+D Un enzima regolatore della glicolisi viene frenato dall’ATP. Che senso ha?
+= Se l’energia abbonda, è inutile bruciare altro glucosio
+- L’ATP è un veleno che distrugge tutti gli enzimi del citosol // Così la cellula consuma il glucosio il più in fretta possibile // L’ATP prende il posto del glucosio nella reazione successiva // Serve a mandare l’ATP nel sangue verso gli altri organi
+S È un controllo a retroazione sulla fosfofruttochinasi: il prodotto finale regola la via.
+D L’alcol bevuto viene ossidato soprattutto in un organo. Quale, e con quale rischio se è troppo?
+= Il fegato, che accumula grassi
+- Il rene, che smette di filtrare il glucosio // Il polmone, che si riempie di aldeidi // Lo stomaco, che produce bile // Il pancreas, che diventa un muscolo
+S L’ossidazione dell’etanolo riempie la cellula di NADH e spinge verso la sintesi di grassi: fegato grasso.
+V La glicolisi avviene nel citosol.
+V L’ossigeno è l’ultimo accettore di elettroni nella respirazione.
+V Il ciclo di Calvin fissa la CO₂.
+V L’ATP contiene tre gruppi fosfato.
+V La fotosintesi libera ossigeno che viene dall’acqua.
+V Il ciclo di Krebs avviene nella matrice del mitocondrio.
+V L’insulina abbassa la glicemia.
+V Le piante respirano anche di giorno.
+F La fermentazione richiede ossigeno | avviene proprio senza ossigeno.
+F La glicolisi produce più ATP della fosforilazione ossidativa | ne produce solo 2 per glucosio.
+F Il catabolismo costruisce molecole grandi | le demolisce: a costruire è l’anabolismo.
+F Il NADH è la forma ossidata del NAD⁺ | è la forma ridotta, carica di elettroni.
+F Il ciclo di Calvin avviene nei tilacoidi | avviene nello stroma.
+F Il glucagone fa entrare il glucosio nelle cellule | fa aumentare la glicemia liberando glucosio dal fegato.
+F Gli animali fanno la fotosintesi di notte | non hanno cloroplasti.
+D Una persona passa una settimana a letto senza muoversi. Che cosa succede ai suoi muscoli?
+= Si demoliscono proteine e il bilancio dell’azoto diventa negativo
+- Accumulano proteine e il bilancio dell’azoto diventa positivo, perché riposano // Si trasformano in tessuto osseo // Producono più mitocondri del solito // Restano uguali, perché le proteine non si rinnovano mai
+S Le proteine del muscolo si rinnovano di continuo: senza stimolo la demolizione supera la sintesi.
+# genetica
+T minuti | b v o | 4800000 500 2; 3000000 250 2; 1200000 50 20; 6000000 50 50; 2400000 500 2; 600000 50 10; 900000 50 5; 3600000 100 10
+Q Un DNA di {b / 1000000} milioni di coppie di basi viene copiato partendo da {o} origini di replicazione, ognuna con 2 forcelle che avanzano di {v} coppie al secondo. Quanti minuti servono, se le origini partono insieme e sono ben distribuite?
+= b / (2 * o * v) / 60
+X b / (o * v) / 60 // b / (2 * o * v) // b / (4 * o * v) / 60
+S Ogni origine lavora in due direzioni: le forcelle sono {2 * o} e si dividono il lavoro.
+P Coppie al secondo: 2 · {o} · {v} = {2 * o * v}. // {b} : {2 * o * v} = {b / (2 * o * v)} s. // : 60 ≈ {r} minuti.
+T amminoacidi | a c d u | 200 340 260 197; 150 210 300 57; 300 450 150 297; 120 180 240 87; 500 100 400 397; 90 210 300 147; 260 340 600 297; 180 420 330 27
+Q Un gene ha tre esoni di {a}, {c} e {d} nucleotidi. Nell’mRNA maturo {u} nucleotidi non vengono tradotti. Quanti amminoacidi ha la proteina, se l’ultimo codone è quello di stop?
+= (a + c + d - u) // 3 - 1
+X (a + c + d - u) ~ 3 // (a + c + d) ~ 3 // a + c + d - u
+S Si uniscono gli esoni, si tolgono le parti non tradotte, si divide per 3 e si toglie lo stop.
+P Da tradurre: {a + c + d} − {u} = {a + c + d - u}. // {a + c + d - u} : 3 = {(a + c + d - u) ~ 3} codoni. // Meno lo stop: {r}.
+T frammenti | n m | 3 2; 4 3; 2 5; 6 3; 2 2; 5 4; 7 2; 3 6
+Q Un enzima di restrizione taglia un DNA lineare in {n} punti e un plasmide circolare in {m} punti. Quanti frammenti si ottengono in tutto?
+= n + 1 + m
+X n + m // n + m + 2 // n * m + 1
+S Un filo tagliato {n} volte dà {n + 1} pezzi, un anello ne dà tanti quanti sono i tagli.
+P DNA lineare: {n} + 1 = {n + 1}. // Plasmide: {m}. // Totale: {r}.
+T volte | n l g | 6 100 20; 40 150 200; 5 200 50; 300 150 3000; 10 100 25; 8 250 40; 600 100 3000; 2 300 15
+Q Si sequenziano {n} milioni di frammenti di {l} basi da un genoma di {g} milioni di basi. In media, quante volte viene letta ogni base?
+= n * l / g
+X n * g / l // n * l / g / 10 // l / n
+S Si divide il totale delle basi lette per la lunghezza del genoma: più è alto, più gli errori si riconoscono.
+P Basi lette: {n} · {l} = {n * l} milioni. // {n * l} : {g} = {r}.
+T mRNA | k | 3; 2; 4; 5; 9; 6; 7; 8
+Q In un gene {k} degli esoni possono essere tenuti o saltati, ognuno in modo indipendente dagli altri. Quanti mRNA maturi diversi si possono formare al massimo?
+= 2 ** k
+X 2 * k + 1 // k ** 2 + 2 // 2 ** (k + 1)
+S Per ogni esone ci sono due possibilità, e si moltiplicano: è così che pochi geni danno molte proteine.
+P Per ogni esone: dentro o fuori. // 2 elevato a {k} = {r}.
+D Si inserisce nel DNA una base in più all’inizio di un gene, e una viene tolta tre codoni dopo. Che effetto ha?
+= Cambiano solo gli amminoacidi compresi fra le due mutazioni
+- Cambia tutta la proteina, dal primo all’ultimo amminoacido // Non cambia niente, perché la lunghezza del gene è la stessa // La proteina si legge al contrario // Il gene si sposta su un altro cromosoma
+S La seconda mutazione rimette in fase la lettura: il resto della proteina torna normale.
+D Il codice genetico è quasi uguale in tutti gli esseri viventi. Quale conseguenza pratica ha?
+= Un batterio può fabbricare una proteina umana
+- Tutte le specie hanno gli stessi geni // Un batterio può diventare una cellula umana // Gli esseri viventi hanno proteine identiche // Ogni gene funziona in ogni tessuto del corpo
+S Lo stesso codone indica lo stesso amminoacido, quindi il messaggio si può leggere in un altro organismo.
+D Perché l’errore di una DNA polimerasi pesa più di quello di una RNA polimerasi?
+= L’errore nel DNA passa alle cellule figlie
+- L’RNA non contiene informazioni // L’RNA polimerasi non sbaglia mai // Il DNA viene tradotto subito in proteine sbagliate // Il DNA viene prodotto in quantità molto maggiore dell’RNA
+S Un mRNA sbagliato viene presto distrutto, mentre il DNA è la copia che si eredita.
+D Due codoni diversi, CUU e CUC, indicano entrambi la leucina. Come si chiama questa proprietà del codice?
+= Degenerazione, o ridondanza
+- Ambiguità // Universalità // Complementarità // Dominanza incompleta
+S Più codoni per lo stesso amminoacido: alcune mutazioni non cambiano la proteina. Il codice però non è mai ambiguo.
+D I punti in cui comincia la duplicazione del DNA sono spesso ricchi di coppie A−T. Quale vantaggio danno?
+= I due filamenti si aprono con meno energia
+- La polimerasi legge soltanto le basi A e T // Le coppie A−T hanno un legame covalente in più // Le mutazioni non possono colpire A e T // I ribosomi riconoscono meglio quei punti
+S Fra A e T ci sono due legami a idrogeno, fra G e C tre.
+D L’anticodone di un tRNA è 3′-AAG-5′. Quale codone riconosce?
+= 5′-UUC-3′
+- 5′-TTC-3′ // 5′-AAG-3′ // 5′-CUU-3′ // 5′-GAA-3′
+S L’appaiamento è antiparallelo: A con U, G con C.
+D Da un solo mRNA batterico si ottengono spesso proteine diverse che lavorano insieme. Com’è possibile?
+= Porta di seguito i messaggi di più geni
+- Ogni codone viene letto in modo diverso a ogni passaggio del ribosoma // Il ribosoma taglia a caso la proteina finale // Gli introni diventano a loro volta proteine // Il batterio ha un codice genetico più ricco
+S È un mRNA policistronico, tipico degli operoni: con un solo comando si accendono più geni.
+D A un mRNA mancano il cappuccio e la coda di poli-A. Che cosa gli succede?
+= Viene demolito in fretta e tradotto poco
+- Diventa DNA grazie ai ribosomi // Viene tradotto senza mai fermarsi // Resta per anni nel citoplasma // Si trasforma in tRNA perché è più corto
+S Le due estremità proteggono l’mRNA e aiutano il ribosoma a riconoscerlo.
+D Un gene umano messo così com’è in un batterio dà una proteina sbagliata. Per quale ragione?
+= Il batterio non sa togliere gli introni
+- Il batterio non ha ribosomi per leggerlo // Il DNA umano usa altre quattro basi // Il batterio usa uno zucchero diverso nel DNA // Il gene umano si trasforma subito in un lipide
+S Per questo si parte dall’mRNA maturo e lo si ricopia in cDNA con la trascrittasi inversa.
+D Il virus dell’influenza ha RNA, il virus dell’herpes DNA. Quale dei due muta più in fretta, e perché?
+= L’influenza: chi copia l’RNA non corregge gli errori
+- L’herpes: il DNA è più fragile dell’RNA e si rompe a ogni copia // L’influenza: ha molti più geni da copiare // L’herpes: vive in cellule che non si dividono // Nessuno dei due: i virus non mutano
+S Le RNA polimerasi virali non hanno la correzione di bozze delle DNA polimerasi.
+D I raggi UV legano fra loro due timine vicine. Se la cellula non ripara, che cosa rischia?
+= Errori quando il DNA viene copiato
+- La perdita di tutte le membrane // La trasformazione delle timine in uracile nelle proteine // Un aumento della melanina in ogni organo // La fusione di due cromosomi interi
+S La polimerasi incontra il dimero e sbaglia. Chi non può riparare questi danni si ammala facilmente di tumori della pelle.
+D La stessa mutazione avviene in una cellula della pelle e in un ovocita. Quale può passare ai figli?
+= Solo quella dell’ovocita
+- Solo quella della pelle // Entrambe // Nessuna delle due // Quella avvenuta per prima
+S Solo le mutazioni nelle cellule germinali si ereditano. Quelle somatiche restano nella persona.
+D Con l’elettroforesi si separano frammenti di DNA. Perché tutti vanno verso il polo positivo?
+= I gruppi fosfato hanno carica negativa
+- Le basi azotate sono tutte acide // Lo zucchero ha carica positiva // Il gel spinge via le molecole grandi // I frammenti corti perdono la carica
+S Hanno tutti la stessa carica per unità di lunghezza: a separarli è la dimensione, i corti corrono di più.
+D In due campioni della scena di un furto si confrontano sequenze ripetute, non geni. Perché proprio quelle?
+= Variano molto da una persona all’altra
+- Sono identiche in tutti gli esseri umani // Sono le uniche presenti nel sangue // Si trovano solo nel cromosoma Y // Dicono qual è il gruppo sanguigno
+S Il numero delle ripetizioni cambia moltissimo: mettendo insieme più punti si ottiene un profilo quasi unico.
+D CRISPR-Cas9 taglia il DNA in un punto preciso. Che cosa le indica dove?
+= Un RNA guida complementare al bersaglio
+- Un anticorpo contro il gene // La lunghezza del cromosoma // Un ormone prodotto dalla cellula // La temperatura a cui si lavora
+S Si cambia la guida e si cambia il bersaglio: è il motivo per cui è così versatile.
+D Un bambino malato di una malattia genetica non ha mutazioni nel gene, ma la proteina manca. Dove si può cercare?
+= Nelle sequenze che regolano il gene
+- Nei ribosomi, diversi per ogni proteina // Nel codice genetico, diverso in ogni persona // Nei grassi della membrana nucleare // Nei mitocondri dello spermatozoo
+S Una mutazione nel promotore può spegnere un gene sano: la proteina è scritta bene, ma non viene prodotta.
+D Gli istoni sono ricchi di amminoacidi con carica positiva. A che cosa serve?
+= Ad attirare il DNA, che è negativo
+- A respingere l’acqua dal nucleo // A tagliare il DNA in frammenti // A leggere i codoni di inizio // A dare energia per la duplicazione
+S L’attrazione fra cariche opposte tiene avvolto il DNA. Se le cariche vengono coperte, la cromatina si apre.
+D Due gemelli identici con il tempo mostrano differenze nell’attività dei geni. Che cosa è cambiato?
+= Le modifiche epigenetiche, non la sequenza
+- Il numero di cromosomi in ogni cellula // Il codice genetico di uno dei due // Il gruppo sanguigno, che si trasforma con l’età // La sequenza di tutti i loro geni
+S Ambiente e abitudini modificano metilazioni e istoni: i geni sono gli stessi, l’uso no.
+D Un antibiotico blocca la RNA polimerasi dei batteri. Quale molecola smette di essere prodotta per prima?
+= L’RNA messaggero
+- Il DNA cromosomico // Il glucosio // I fosfolipidi // Le proteine già presenti
+S Senza trascrizione non c’è mRNA; le proteine calano dopo, quando gli mRNA già fatti finiscono.
+D Una mutazione trasforma un codone di stop in un codone per un amminoacido. Come sarà la proteina?
+= Più lunga del normale
+- Più corta del normale // Uguale, ma prodotta due volte // Letta nel verso contrario // Priva del primo amminoacido
+S Il ribosoma non si ferma e continua fino allo stop successivo.
+D Da una sola cellula della pelle si può ottenere, in teoria, un animale intero clonato. Che cosa dimostra?
+= Il nucleo conserva tutti i geni
+- Le cellule della pelle sono gameti // La clonazione crea geni nuovi // Il DNA si trova solo nella pelle // L’ovocita non serve allo sviluppo
+S È il caso della pecora Dolly: specializzandosi, la cellula spegne dei geni ma non li perde.
+V Il DNA viene letto dalla polimerasi e copiato in direzione 5′→3′.
+V Il codone di inizio più comune è AUG.
+V La duplicazione del DNA è semiconservativa.
+V Gli introni vengono tolti dall’mRNA prima della traduzione.
+V L’adenina si appaia con la timina nel DNA.
+V Il tRNA porta gli amminoacidi al ribosoma.
+V L’elicasi separa i due filamenti del DNA.
+V La trascrittasi inversa produce DNA a partire da RNA.
+F Ogni codone indica più amminoacidi diversi | ogni codone ne indica uno solo.
+F I due filamenti del DNA corrono nello stesso verso | sono antiparalleli.
+F La traduzione avviene nel nucleo | avviene sui ribosomi, nel citoplasma.
+F I codoni di stop indicano la metionina | non corrispondono a nessun amminoacido.
+F Guanina e citosina sono unite da due legami a idrogeno | sono tre.
+F Tutte le mutazioni sono dannose | molte non hanno effetti e alcune sono utili.
+F Gli esoni sono le parti eliminate con lo splicing | si eliminano gli introni.
+D In una cellula manca la ligasi. Quale fase della duplicazione resta incompleta?
+= L’unione dei frammenti di Okazaki
+- L’apertura della doppia elica // La sintesi degli inneschi di RNA // L’appaiamento delle basi complementari // Il distacco degli istoni dal DNA
+S La ligasi chiude i vuoti fra un frammento e l’altro sul filamento discontinuo.
+# ereditarieta
+T % | n | 2; 3; 10; 4; 5; 6; 7; 8
+Q Due genitori sono portatori sani di una malattia autosomica recessiva. Qual è la probabilità che su {n} figli almeno uno sia malato?
+= (1 - 0.75 ** n) * 100
+X (1 - 0.25 ** n) * 100 // 0.75 ** n * 100 // 0.25 ** n * 100
+S Conviene partire dal contrario: la probabilità che siano tutti sani è 0,75 moltiplicato per sé stesso {n} volte.
+P Tutti sani: 0,75 alla {n} ≈ {round(0.75 ** n, 4)}. // 1 − {round(0.75 ** n, 4)}, in percentuale ≈ {r}%.
+T | a b | 25 25; 30 50; 20 25; 50 50; 10 25; 40 100; 25 60; 15 20
+Q In una popolazione una persona su {a} è portatrice di una malattia recessiva, in un’altra una su {b}. Una coppia ha un partner per ogni popolazione, entrambi sani. La probabilità di avere un figlio malato è 1 su quanto?
+= a * b * 4
+X a * b // a * b * 2 // (a + b) * 4
+S Devono avverarsi tre cose insieme: due portatori e il figlio che riceve entrambi gli alleli.
+P 1/{a} · 1/{b} · 1/4. // {a} · {b} · 4 = {r}.
+T genotipi | n | 3; 4; 5; 2; 6; 8; 10; 7
+Q Un gene autosomico ha {n} alleli diversi nella popolazione. Quanti genotipi diversi sono possibili?
+= n * (n + 1) / 2
+X n ** 2 // n * (n - 1) / 2 // 2 * n + 1
+S Gli omozigoti sono {n}, gli eterozigoti {n * (n - 1) / 2}: l’ordine dei due alleli non conta.
+P Omozigoti: {n}. // Eterozigoti: {n} · {n - 1} : 2 = {n * (n - 1) / 2}. // Totale: {r}.
+T % | p | 80; 60; 90; 70; 40; 50; 30; 95
+Q Una malattia autosomica dominante ha penetranza del {p}%: si ammala solo quella parte di chi ha l’allele. Un genitore eterozigote ha un figlio con un partner senza l’allele. Qual è la probabilità che il figlio si ammali?
+= p / 2
+X p // 100 - p / 2 // p / 4 // (100 - p) / 2
+S Prima deve ricevere l’allele, poi l’allele deve manifestarsi: 0,5 · {p / 100}.
+P Riceve l’allele: 50%. // 0,5 · {p} = {r}%.
+T % | chi q | un_genitore_e_un_figlio 50; nonna_e_nipote 25; fratelli_con_gli_stessi_genitori 50; primi_cugini 12.5; zio_e_nipote 25; fratelli_con_un_solo_genitore_in_comune 25; bisnonna_e_pronipote 12.5; gemelli_non_identici 50
+Q Quale percentuale dei geni ereditati hanno in comune, in media, {chi}?
+= q
+X q / 2 // q * 2 // q * 0.75 // q * 1.5
+S Ogni passaggio da genitore a figlio dimezza la parte in comune; con due antenati condivisi le strade si sommano.
+P Si contano i passaggi che separano le due persone. // Ogni passaggio vale una metà: {r}%.
+D In una famiglia un carattere passa da ogni padre a tutti i figli XY e mai alle figlie XX. Dove si trova il gene?
+= Sul cromosoma Y
+- Sul cromosoma X // Nel DNA dei mitocondri // Su un cromosoma non sessuale // Nel citoplasma dell’ovocita
+S L’Y passa solo da padre a figlio XY. È un’ereditarietà rara, perché l’Y porta pochi geni.
+D Due genitori non hanno una certa malattia genetica, il figlio sì. Escludendo mutazioni nuove, l’allele è:
+= Recessivo, e tutti e due i genitori possono esserne portatori
+- Dominante, e nessuno dei genitori lo ha // Presente solo nel cromosoma Y del padre // Dominante, e solo la madre lo ha // Impossibile da ereditare dai genitori
+S Un allele dominante si vedrebbe in almeno uno dei genitori.
+D Un padre con una malattia recessiva legata all’X può trasmetterla ai figli XY?
+= No, a loro passa il cromosoma Y
+- Sì, a tutti // Sì, a metà di loro // Sì, ma solo al primo // Sì, se la madre non è portatrice
+S L’X del padre va soltanto alle figlie XX, che diventano portatrici.
+D Incrociando una pianta alta con una bassa si ottengono 50 alte e 48 basse. Qual era il genotipo della pianta alta?
+= Eterozigote
+- Omozigote dominante // Omozigote recessivo // Non può essere stabilito // Aploide
+S È il reincrocio: metà e metà vuol dire che la pianta alta produceva due tipi di gameti.
+D Il pelo di alcuni gatti è nero solo su zampe, orecchie e coda. L’enzima del pigmento funziona al freddo. Che cosa dimostra?
+= L’ambiente può influire sul fenotipo
+- Il genotipo cambia con la temperatura // Le zampe hanno geni diversi dal resto del corpo // Il pelo nero è sempre dominante // I gatti ereditano il colore dal cibo
+S I geni sono gli stessi in tutto il corpo, ma l’enzima lavora solo dove la pelle è più fresca.
+D Due topi gialli incrociati danno sempre 2 gialli e 1 grigio, mai 3 a 1. Qual è la spiegazione?
+= Gli omozigoti gialli muoiono prima di nascere
+- Il giallo è un carattere recessivo // I gameti con l’allele grigio non funzionano // I topi grigi hanno il doppio dei figli // Il gene si trova nei mitocondri
+S È un allele letale in omozigosi: il quarto della cucciolata che manca cambia il rapporto.
+D Nel mais due geni collaborano per il colore. Che cosa succede se due piante bianche danno solo figli colorati?
+= Ognuna aveva mutato un gene diverso
+- Una delle due era in realtà colorata // Il bianco è dominante sul colore // Avevano la mutazione nello stesso gene // I figli hanno più cromosomi dei genitori
+S Ogni genitore fornisce la copia sana che manca all’altro: è la complementazione.
+D Quale osservazione fa pensare che due geni siano sullo stesso cromosoma?
+= I figli con le combinazioni dei genitori sono molti più del previsto
+- Tutti e quattro i tipi di figli compaiono nello stesso numero // I due caratteri non compaiono mai nella stessa famiglia // Uno dei due caratteri scompare per sempre dopo una generazione // I figli hanno il doppio dei cromosomi dei genitori
+S Se fossero indipendenti i quattro tipi sarebbero uguali: i geni associati viaggiano insieme.
+D Nel gatto il gene arancione/nero è sull’X. Perché i gatti a tre colori sono quasi tutti femmine?
+= Servono due X con alleli diversi
+- Il cromosoma Y colora il pelo di bianco // I maschi non hanno il gene del colore // I maschi perdono il pelo colorato da adulti // Il colore dipende dagli ormoni femminili
+S I rari maschi a tre colori sono di solito XXY.
+D Una mutazione nel DNA dei mitocondri di un padre può passare ai figli?
+= Di regola no, i mitocondri vengono dall’ovocita
+- Sì, a tutti i figli e a tutte le figlie // Sì, ma soltanto ai figli XY // Sì, a una metà dei figli, come per ogni altro gene // Solo se anche la madre ha la stessa mutazione nel nucleo
+S Lo spermatozoo porta quasi solo il suo nucleo: i mitocondri dell’embrione sono quelli materni.
+D Una persona con sindrome di Klinefelter ha cromosomi XXY. Quanti corpi di Barr ci sono nelle sue cellule?
+= Uno
+- Nessuno // Due // Tre // Dipende dal tessuto
+S Tutte le X tranne una vengono spente: con due X se ne inattiva una.
+D Chi ha una sola X e nessun altro cromosoma sessuale ha la sindrome di:
+= Turner
+- Down // Klinefelter // Edwards // Marfan
+S È l’unica monosomia compatibile con la vita nella nostra specie: cariotipo 45,X.
+D Un bambino ha 46 cromosomi, ma i tratti della sindrome di Down. Come può succedere?
+= Un pezzo del 21 in più è attaccato a un altro cromosoma
+- Ha perso un cromosoma 21 e ne ha guadagnato uno sessuale // Il cromosoma 21 si è trasformato in un X // La sindrome non dipende dai cromosomi // Ha due copie del 21 prese entrambe dal padre
+S È una traslocazione: il numero sembra normale, ma il materiale del 21 è in tre copie.
+D L’altezza umana è distribuita a campana e non in due gruppi. Che cosa indica?
+= Dipende da molti geni e dall’ambiente
+- Dipende da un solo gene con due alleli // È un carattere legato al cromosoma Y // Non è ereditaria in nessuna misura // Dipende solo dall’alimentazione dei nonni
+S I caratteri quantitativi sommano molti piccoli effetti e danno valori intermedi.
+D Lo stesso gene mutato provoca problemi a occhi, cuore e scheletro, come nella sindrome di Marfan. Come si dice?
+= Pleiotropia
+- Epistasi // Codominanza // Poligenia // Penetranza
+S Un gene, molti effetti. Nella poligenia succede il contrario: molti geni, un carattere.
+D Nei cani un gene decide se il pigmento si deposita nel pelo, un altro se è nero o marrone. Il primo può nascondere il secondo. È un caso di:
+= Epistasi
+- Pleiotropia // Allelia multipla // Codominanza // Crossing-over
+S Un gene copre l’effetto di un altro: in F₂ i rapporti cambiano, per esempio 9 : 3 : 4.
+D Perché le malattie recessive rare compaiono più spesso fra i figli di parenti stretti?
+= I genitori possono avere lo stesso allele preso da un antenato comune
+- I parenti stretti hanno un numero di mutazioni nuove più alto degli altri // Fra parenti gli alleli recessivi diventano dominanti // I figli di parenti ricevono un cromosoma in meno // La meiosi non avviene fra persone imparentate
+S Se in famiglia circola un allele raro, la probabilità che entrambi lo portino cresce molto.
+D Una coppia ha già tre figlie XX. Qual è la probabilità che il prossimo figlio abbia cromosomi XX?
+= 50%
+- 25% // 6,25% // 12,5% // 75%
+S Ogni concepimento è indipendente dai precedenti: le nascite passate non contano.
+D L’allele della corea di Huntington è dominante e grave, ma non scompare. Per quale motivo?
+= Si manifesta di solito dopo l’età in cui si fanno figli
+- È più forte degli altri alleli e li elimina // Rende più fertili tutte le persone della famiglia // Si trova solo nei maschi, che lo trasmettono // Muta ogni volta in un allele sano e poi torna indietro
+S La selezione agisce poco su ciò che compare dopo la riproduzione.
+D Un fiore rosso e uno bianco danno figli a macchie rosse e bianche. Un altro incrocio dà figli rosa. Sono, nell’ordine:
+= Codominanza e dominanza incompleta
+- Dominanza incompleta e codominanza // Epistasi e dominanza completa // Poligenia e pleiotropia // Dominanza completa e codominanza
+S Nella codominanza si vedono entrambi i caratteri, nella dominanza incompleta uno intermedio.
+D Due geni sono associati, ma si osservano anche figli ricombinanti. Che cosa li ha prodotti?
+= Il crossing-over in profase I
+- La duplicazione in fase S // La fecondazione di due ovociti // La citodieresi dopo la mitosi // La traduzione dell’mRNA sbagliato
+S I cromosomi omologhi si scambiano pezzi: più i geni sono lontani, più è facile che avvenga in mezzo.
+V Un individuo eterozigote ha due alleli diversi per un gene.
+V Il gruppo AB è un esempio di codominanza.
+V Il daltonismo è più frequente nelle persone XY.
+V Il fenotipo dipende dal genotipo e dall’ambiente.
+V Il genotipo di chi ha il fenotipo recessivo è omozigote.
+V Una persona di gruppo 0 non ha antigeni A e B sui globuli rossi.
+V Nella trisomia 21 ci sono 47 cromosomi.
+V Gli alleli di un gene si separano durante la meiosi.
+F Un allele dominante è sempre il più frequente | dominante non vuol dire comune.
+F Un portatore sano ha due alleli malati | ne ha uno solo.
+F Il sesso cromosomico è determinato dall’ovocita | dipende dallo spermatozoo, che porta X o Y.
+F I geni sullo stesso cromosoma sono sempre indipendenti | se sono vicini tendono a restare insieme.
+F Due genitori di gruppo A non possono avere un figlio di gruppo 0 | possono, se sono entrambi eterozigoti.
+F Il cariotipo umano normale ha 48 cromosomi | ne ha 46.
+F I caratteri acquisiti durante la vita passano nel DNA dei figli | l’abbronzatura o i muscoli allenati non si ereditano.
+# evoluzione
+T | q | 0.5; 0.25; 0.6; 0.2; 0.4; 0.8; 0.1; 0.3
+Q In una popolazione in equilibrio l’allele recessivo a ha frequenza {q}. In una generazione nessun individuo aa si riproduce. La nuova frequenza di a è q : (1 + q). Quanto vale?
+= q / (1 + q)
+X q * (1 - q) // q / (1 - q) // q ** 2
+S L’allele cala ma non sparisce: resta nascosto negli individui Aa, che si riproducono normalmente.
+P 1 + {q} = {1 + q}. // {q} : {1 + q} ≈ {r}.
+T | p q m | 0.8 0.2 10; 0.5 0.9 20; 0.6 0.1 5; 0.3 0.8 10; 0.9 0.4 20; 0.2 0.7 30; 0.4 1 25; 1 0.5 10
+Q In un’isola l’allele A ha frequenza {p}, sulla terraferma {q}. Dopo una migrazione il {m}% della popolazione dell’isola viene dalla terraferma. Qual è la nuova frequenza di A nell’isola?
+= p * (1 - m / 100) + q * m / 100
+X (p + q) / 2 // p * m / 100 + q * (1 - m / 100) // p * (1 - m / 100)
+S È una media pesata: {100 - m} parti su 100 vengono dall’isola, {m} dalla terraferma.
+P Dall’isola: {p} · {(100 - m) / 100} = {p * (100 - m) / 100}. // Dalla terraferma: {q} · {m / 100} = {q * m / 100}. // Somma: {r}.
+T | a b | 8 10; 6 12; 3 4; 9 10; 2 8; 5 20; 7 10; 12 16
+Q In media gli individui di tipo 1 lasciano {b} figli che arrivano all’età adulta, quelli di tipo 2 ne lasciano {a}. Se il tipo 1 ha fitness 1, qual è la fitness del tipo 2?
+= a / b
+X b / a // 1 - a / b + 0.01 // (b - a) / a + 0.02
+S La fitness si misura rispetto a chi lascia più discendenti: {a} : {b} = {r}.
+P Valore più alto: {b}, che vale 1. // {a} : {b} = {r}.
+T % | n | 10; 25; 50; 5; 100; 20; 250; 40
+Q Per deriva genetica una popolazione perde a ogni generazione, in media, una frazione 1/(2N) della sua eterozigosi. Se N = {n} individui, quale percentuale perde a ogni generazione?
+= 100 / (2 * n)
+X 100 / n // 200 / n // 50 / n / 2
+S Più la popolazione è piccola, più in fretta perde varietà genetica.
+P 2N = {2 * n}. // 1 : {2 * n} · 100 = {r}%.
+T milioni di anni | d v | 50 0.02; 120 0.05; 30 0.01; 200 0.1; 80 0.04; 45 0.03; 10 0.02; 150 0.05
+Q In un lago antico i sedimenti si sono depositati a {v} mm all’anno. Un fossile si trova {d} m sotto uno strato di oggi. Da quanti milioni di anni è lì, se il deposito è stato costante?
+= d * 1000 / v / 1000000
+X d / v / 100 // d * v // d * 1000 / v / 100000
+S Più lo strato è profondo, più è antico: {d} m sono {d * 1000} mm.
+P {d} m = {d * 1000} mm. // {d * 1000} : {v} = {round(d * 1000 / v)} anni, cioè {r} milioni.
+D In un’isola gli insetti hanno le ali cortissime. Il vento lì soffia sempre forte. Quale spiegazione è darwiniana?
+= Quelli con ali grandi finivano più spesso in mare, senza lasciare figli
+- Gli insetti hanno smesso di volare e le ali si sono consumate un po’ per volta // Il vento ha provocato proprio la mutazione che serviva // Gli insetti hanno deciso di restare a terra per salvare la specie // Le ali corte erano già nel piano della specie
+S La variazione c’era già: l’ambiente ha favorito chi volava meno.
+D Balene e pipistrelli hanno lo stesso schema di ossa nell’arto anteriore. Come si interpreta?
+= Hanno un antenato comune
+- Vivono nello stesso ambiente // Hanno la stessa dieta // Uno discende dall’altro // È una coincidenza dovuta al caso
+S Sono strutture omologhe: stessa origine, funzioni diverse.
+D Squali, delfini e ittiosauri hanno forme simili ma parentele lontane. Come si chiama il fenomeno?
+= Convergenza evolutiva
+- Radiazione adattativa // Deriva genetica // Coevoluzione // Speciazione simpatrica
+S Lo stesso problema, nuotare veloci, ha selezionato soluzioni simili in gruppi diversi.
+D I fringuelli delle Galápagos hanno becchi molto diversi e un antenato comune recente. Di che cosa sono un esempio?
+= Radiazione adattativa
+- Convergenza evolutiva // Estinzione di massa // Collo di bottiglia // Selezione artificiale
+S Da un solo antenato sono nate molte specie, ognuna adattata a un cibo diverso.
+D Il coccige umano e le ossa del bacino delle balene sono esempi di:
+= Strutture vestigiali
+- Strutture analoghe // Mutazioni recenti // Adattamenti alla corsa // Organi in formazione
+S Sono resti ridotti di parti che negli antenati avevano una funzione importante.
+D Una specie di cavallette viene divisa in due da una nuova strada larga. Dopo moltissime generazioni le due popolazioni non si incrociano più. È una speciazione:
+= Allopatrica
+- Simpatrica // Artificiale // Per poliploidia // Per ibridazione
+S La barriera geografica ferma lo scambio di geni, e le differenze si accumulano separatamente.
+D Una pianta raddoppia per errore i suoi cromosomi e non può più incrociarsi con quelle vicine. Che cosa è successo?
+= Una nuova specie può nascere in una sola generazione
+- La pianta è diventata un animale // La pianta è tornata alla forma del suo antenato // La specie di partenza si estingue subito // La pianta produce solo figli identici alla specie vicina
+S È la speciazione per poliploidia: molto comune nelle piante, come nel frumento.
+D Il mulo nasce da un asino e una cavalla, ma è quasi sempre sterile. Che cosa se ne conclude?
+= Asino e cavallo sono specie diverse
+- Asino e cavallo sono la stessa specie // Il mulo è una nuova specie a tutti gli effetti // Il mulo non ha cromosomi // Asino e cavallo non hanno antenati comuni
+S È un isolamento dopo la fecondazione: i cromosomi non si appaiano bene nella meiosi del mulo.
+D Il becco di certi uccelli diventa più grande negli anni secchi e torna più piccolo in quelli piovosi. Che cosa insegna?
+= Il carattere vantaggioso dipende dall’ambiente del momento
+- L’evoluzione va sempre verso forme più grandi // Gli uccelli modificano il becco esercitandolo sui semi duri // La pioggia ripara le mutazioni del becco // La selezione naturale agisce soltanto negli anni piovosi
+S La selezione non ha una meta: cambia l’ambiente, cambia chi se la cava meglio.
+D Gli individui con becco medio muoiono di più, quelli con becco piccolo o grande di meno. Che tipo di selezione è?
+= Divergente
+- Stabilizzante // Direzionale // Sessuale // Artificiale
+S Si chiama anche dirompente: favorisce i due estremi e può separare la popolazione in due gruppi.
+D Con i decenni le farfalle scure sono diventate più comuni nelle zone industriali, dove i tronchi erano neri di fuliggine. Che tipo di selezione è?
+= Direzionale
+- Stabilizzante // Divergente // Sessuale // Nessuna, è deriva genetica
+S La media si sposta verso un estremo, perché i predatori vedevano meglio le farfalle chiare.
+D Una farfalla innocua assomiglia a una velenosa. Quale vantaggio ne ricava?
+= I predatori che hanno provato l’altra la evitano
+- Può nutrirsi del veleno dell’altra specie // Può accoppiarsi con la specie velenosa // Diventa a sua volta velenosa con il tempo // Attira più predatori e difende il gruppo
+S È il mimetismo batesiano: funziona finché le imitatrici sono meno delle velenose.
+D Fiori lunghi e insetti con la proboscide lunga si sono modificati insieme. Come si chiama?
+= Coevoluzione
+- Deriva genetica // Convergenza // Speciazione // Omologia
+S Ogni specie è parte dell’ambiente dell’altra: un cambiamento da una parte seleziona l’altra.
+D Il DNA umano e quello dello scimpanzé si assomigliano moltissimo. Quale frase è corretta?
+= Hanno un antenato comune vissuto milioni di anni fa
+- Gli esseri umani discendono dagli scimpanzé di oggi // Gli scimpanzé diventeranno umani con il tempo // Le due specie sono in realtà la stessa // La somiglianza è dovuta alla vita negli stessi ambienti
+S Sono due rami partiti dallo stesso punto: nessuno dei due è l’antenato dell’altro.
+D Quale scoperta metterebbe davvero in difficoltà la teoria dell’evoluzione?
+= Un fossile di coniglio in rocce di 500 milioni di anni fa
+- Un batterio resistente a un antibiotico nuovo // Un pesce con pinne simili a zampe // Due specie molto simili in isole vicine // Un animale rimasto quasi uguale per milioni di anni
+S Una teoria scientifica fa previsioni che si possono smentire: un mammifero prima dei pesci sarebbe impossibile da spiegare.
+D Archaeopteryx aveva penne, ma anche denti e una lunga coda ossea. Perché è importante?
+= Mostra caratteri di rettili e uccelli insieme
+- È l’uccello più grande mai vissuto sul pianeta // Dimostra che i mammiferi discendono dagli uccelli // È l’unico fossile che conserva DNA intatto // Prova che gli uccelli sono comparsi prima dei pesci
+S Le forme di transizione documentano i passaggi fra un gruppo e l’altro.
+D In un gruppo di specie, un carattere è presente in tutte perché c’era già in un antenato molto lontano. È utile per capire chi è più vicino a chi?
+= No, servono caratteri nuovi condivisi solo da alcune
+- Sì, i caratteri più antichi sono i più affidabili // Sì, ma soltanto se si tratta di un comportamento // No, perché i caratteri non dicono niente sulle parentele // Sì, se le specie vivono nello stesso continente
+S In cladistica contano i caratteri derivati condivisi: avere le cellule non distingue una rana da un gatto.
+D Il cambiamento di pochi geni che regolano lo sviluppo può modificare molto la forma del corpo. Quali geni sono un esempio?
+= I geni Hox
+- I geni dell’rRNA // I geni dell’emoglobina // I geni del gruppo sanguigno // I geni degli anticorpi
+S Dicono a ogni regione dell’embrione che cosa diventare, e sono simili in moschini e mammiferi.
+D Molte persone adulte digeriscono il latte, soprattutto dove si alleva da millenni. Che cosa mostra?
+= Una pratica culturale può cambiare la selezione
+- Bere latte crea la mutazione che serve // Il latte è digeribile da tutti gli adulti del mondo // La selezione naturale non agisce più sugli esseri umani // Chi beve latte passa l’enzima ai figli con il sangue
+S La persistenza della lattasi era già presente in pochi, e dove c’era latte ha dato un vantaggio.
+D Come sono comparsi i mitocondri, secondo la teoria oggi accettata?
+= Un batterio inglobato è rimasto a vivere nella cellula
+- Il nucleo si è diviso in tanti piccoli pezzi // Una cellula animale ha mangiato un cloroplasto // Un virus ha costruito una membrana doppia // La membrana esterna si è riempita di zuccheri
+S È l’endosimbiosi: DNA circolare e ribosomi di tipo batterico sono le prove principali.
+D Prima dei cianobatteri nell’aria c’era pochissimo ossigeno. Che cosa ha permesso, il suo aumento?
+= La respirazione aerobica e lo strato di ozono
+- La comparsa dell’acqua liquida sul pianeta // La nascita delle prime cellule procariote anaerobie // La fine di ogni forma di fermentazione // La scomparsa dell’anidride carbonica dall’aria
+S Con l’ossigeno si ricava molta più energia, e l’ozono ha reso abitabile la terraferma.
+D Dopo la scomparsa dei grandi dinosauri i mammiferi si sono diversificati in fretta. Per quale motivo?
+= Si sono liberati molti ambienti e risorse
+- I mammiferi sono nati solo dopo quella scomparsa // Le mutazioni sono diventate tutte vantaggiose // I mammiferi hanno ereditato i geni dei dinosauri // Il clima è rimasto identico per tutto il periodo
+S C’erano già da molto tempo, ma piccoli e poco vari. Le nicchie vuote hanno aperto nuove strade.
+D L’essere umano ha ottenuto cavolo, broccoli e cavolfiore dalla stessa pianta selvatica. Con quale processo?
+= Selezione artificiale
+- Speciazione allopatrica // Deriva genetica // Selezione sessuale // Convergenza evolutiva
+S Per generazioni si sono scelti i semi delle piante con foglie, gemme o fiori più grandi.
+V La selezione naturale agisce sul fenotipo.
+V Le mutazioni avvengono a caso rispetto ai bisogni dell’organismo.
+V La deriva genetica pesa di più nelle popolazioni piccole.
+V Gli esseri umani moderni sono comparsi in Africa.
+V Le ali di uccelli e insetti sono strutture analoghe.
+V I fossili più profondi, in strati non disturbati, sono i più antichi.
+V Il flusso genico rende più simili due popolazioni.
+V La riproduzione sessuata aumenta la varietà genetica.
+F L’evoluzione riguarda il singolo individuo durante la vita | riguarda le popolazioni nel corso delle generazioni.
+F Gli esseri umani discendono dagli scimpanzé attuali | hanno con loro un antenato comune.
+F La selezione naturale crea le mutazioni utili | sceglie fra quelle già comparse per caso.
+F Sopravvive sempre chi è più forte | conta lasciare più discendenti, non la forza.
+F Una popolazione in equilibrio di Hardy-Weinberg sta evolvendo | le frequenze degli alleli restano costanti.
+F Tutte le specie si evolvono alla stessa velocità | alcune cambiano in fretta, altre pochissimo.
+F L’evoluzione ha come scopo la specie umana | non ha uno scopo né una direzione fissa.
+# animali
+T ms | d v s | 1 100 2; 0.8 80 3; 1.2 60 3; 1.5 50 2; 0.6 120 4; 2 100 4; 0.5 10 2; 1 25 5
+Q Un segnale nervoso percorre {d} m a {v} m/s e attraversa {s} sinapsi, ognuna con un ritardo di 0,5 ms. Quanti millisecondi impiega?
+= d / v * 1000 + s * 0.5
+X d / v * 1000 // d / v * 1000 + s // d / v * 100 + s * 0.5
+S Al tempo di viaggio si aggiungono le soste alle sinapsi: {round(d / v * 1000, 2)} più {s * 0.5}.
+P Viaggio: {d} : {v} = {round(d / v, 4)} s, cioè {round(d / v * 1000, 2)} ms. // Sinapsi: {s} · 0,5 = {s * 0.5} ms. // Totale: {r} ms.
+T mL | h s | 15 100; 10 100; 14 95; 12 75; 15 80; 8 98; 16 90; 13 60
+Q Un grammo di emoglobina porta al massimo 1,34 mL di O₂. Quanto O₂ legato c’è in 100 mL di sangue con {h} g di emoglobina, satura al {s}%?
+= h * 1.34 * s / 100
+X h * 1.34 + 1 // h * s / 100 // h / 1.34 * s / 100
+S Contano sia la quantità di emoglobina sia quanta è occupata: con poca emoglobina l’ossigeno cala anche se la saturazione è alta.
+P Al massimo: {h} · 1,34 = {h * 1.34} mL. // Per la saturazione: {h * 1.34} · {s / 100} ≈ {r} mL.
+T mmHg | d s | 80 120; 70 115; 90 150; 60 90; 85 130; 95 140; 75 105; 100 160
+Q La pressione media nelle arterie è circa la minima più un terzo della differenza fra massima e minima. Quanto vale se la pressione è {s}/{d} mmHg?
+= d + (s - d) / 3
+X (s + d) / 2 // s - d // d + (s - d) * 2 / 3
+S Non è la media semplice, perché il cuore passa più tempo rilassato (diastole) che contratto.
+P Differenza: {s} − {d} = {s - d}. // Un terzo: ≈ {round((s - d) / 3, 2)}. // {d} + {round((s - d) / 3, 2)} ≈ {r} mmHg.
+T mg | g | 400; 500; 350; 600; 450; 320; 700; 380
+Q I reni filtrano 1,25 dL di plasma al minuto e possono riassorbire al massimo 375 mg di glucosio al minuto. Con una glicemia di {g} mg/dL, quanti mg di glucosio finiscono nelle urine ogni minuto?
+= 1.25 * g - 375
+X 1.25 * g // g - 375 + 1 // 375 - g / 1.25 + 7
+S I trasportatori sono tutti occupati: quello che resta non viene recuperato e si trova nelle urine.
+P Filtrato: 1,25 · {g} = {1.25 * g} mg/min. // {1.25 * g} − 375 = {r} mg/min.
+T % | g v | 70 120; 60 100; 45 150; 84 140; 65 130; 55 110; 30 120; 90 150
+Q A ogni battito un ventricolo pieno contiene {v} mL di sangue e ne spinge fuori {g} mL. Qual è la frazione di eiezione, in percentuale?
+= g / v * 100
+X (v - g) / v * 100 + 1 // v / g * 100 // g / 2
+S È la parte del sangue contenuto che esce davvero: il ventricolo non si svuota mai del tutto.
+P {g} : {v} ≈ {round(g / v, 4)}. // In percentuale: {r}%.
+D Un atleta si allena per settimane in alta montagna. Quale cambiamento aumenta l’ossigeno trasportato?
+= Più globuli rossi nel sangue
+- Più globuli bianchi nella milza // Meno emoglobina in ogni globulo rosso // Un cuore che batte più piano // Meno capillari intorno ai muscoli
+S La scarsità di ossigeno fa produrre eritropoietina al rene, che stimola il midollo osseo.
+D Una persona che respira in fretta per l’ansia può avere formicolii e giramenti di testa. Che cosa cambia nel sangue?
+= Scende la CO₂ e il pH sale
+- Sale la CO₂ e il pH scende // Scende l’ossigeno e il pH scende // Sale il glucosio e il pH non cambia // Scendono sia l’acqua sia i sali minerali del sangue
+S Espirando troppa CO₂ si perde acidità: è un’alcalosi respiratoria.
+D Il sangue che esce dai polmoni torna al cuore. In quale cavità arriva?
+= Atrio sinistro
+- Atrio destro // Ventricolo destro // Ventricolo sinistro // Aorta
+S Le vene polmonari portano sangue ricco di ossigeno all’atrio sinistro.
+D La parete del ventricolo sinistro è molto più spessa di quella del destro. Per quale motivo?
+= Deve spingere il sangue in tutto il corpo
+- Contiene più sangue a ogni battito // Batte più volte al minuto del destro // Riceve il sangue direttamente dalle vene cave // Deve filtrare le sostanze di scarto
+S I due ventricoli muovono lo stesso volume, ma il sinistro lavora contro una pressione molto più alta.
+D Senza cistifellea una persona digerisce peggio i pasti molto grassi. Perché?
+= La bile arriva a gocce e non tutta insieme
+- La bile non viene più prodotta dal fegato // Lo stomaco smette di produrre acido // Mancano le lipasi, che si formano nella cistifellea // Il pancreas non riceve più sangue
+S Il fegato produce bile comunque, ma manca il serbatoio che la libera quando servono i sali biliari.
+D Un farmaco blocca la produzione di acido nello stomaco. Quale digestione ne risente per prima?
+= Quella delle proteine
+- Quella dell’amido // Quella dei grassi // Quella degli acidi nucleici // Quella del lattosio
+S La pepsina si attiva e lavora bene solo a pH molto basso.
+D L’amido comincia a essere digerito in bocca, ma nello stomaco la digestione si ferma. Che cosa la ferma?
+= L’acido, che blocca l’amilasi della saliva
+- La mancanza di acqua nello stomaco // La temperatura più bassa rispetto alla bocca // La bile, che ricopre i granelli di amido // La pepsina, che trasforma l’amido in proteine
+S L’amilasi lavora a pH quasi neutro. La digestione riprende nel tenue con l’amilasi del pancreas.
+D Dopo l’asportazione dell’ultimo tratto dell’intestino tenue serve un’integrazione di vitamina B₁₂. Come mai?
+= È lì che viene assorbita
+- È lì che viene prodotta dalle cellule // Serve a sostituire la bile perduta // La B₁₂ fa ricrescere l’intestino // Senza quel tratto lo stomaco non produce acido
+S La B₁₂ si assorbe nell’ileo, legata al fattore intrinseco dello stomaco. Se manca si ha anemia.
+D Il diabete insipido fa produrre litri di urina molto diluita, senza zucchero. Quale ormone manca o non funziona?
+= L’ADH
+- L’insulina // Il glucagone // La tiroxina // L’adrenalina
+S Senza ADH il dotto collettore non riassorbe acqua. Con l’insulina, invece, l’urina conterrebbe glucosio.
+D Se la pressione cala, il rene libera renina. Quale risultato finale ne deriva?
+= Più sodio e acqua riassorbiti, e pressione che risale
+- Più glucosio nelle urine, e glicemia che scende // Meno globuli rossi, e sangue più fluido // Più acqua eliminata, e vasi più larghi // Meno acido nello stomaco, e digestione più lenta
+S La renina porta all’angiotensina II, che stringe i vasi e fa produrre aldosterone.
+D In una dieta povera di iodio la tiroide si ingrossa. Che cosa la fa crescere?
+= Il TSH, che resta alto
+- Lo iodio, che si accumula nella ghiandola // La tiroxina, prodotta in eccesso // L’insulina, che nutre la ghiandola // Il calcio, che si deposita nel collo
+S Senza iodio non si forma tiroxina, manca il freno sull’ipofisi e il TSH continua a stimolare la tiroide.
+D Il calcio nel sangue scende troppo. Quale ormone aumenta e che cosa fa?
+= Il paratormone, che libera calcio dalle ossa
+- La calcitonina, che libera calcio dai denti // L’insulina, che lo porta nel sangue // Il cortisolo, che lo produce nel fegato // La prolattina, che lo toglie dal latte
+S Agisce anche sul rene e, attraverso la vitamina D, sull’intestino. La calcitonina fa il contrario.
+D In un esame il riflesso del ginocchio è normale, ma la persona non sente la gamba che si muove. Perché è possibile?
+= Il riflesso si chiude nel midollo spinale
+- Il riflesso è controllato dal cuore // Il riflesso avviene senza neuroni // Il ginocchio ha un piccolo cervello suo // Il muscolo si contrae solo per il colpo
+S Il circuito passa dal midollo e torna al muscolo: il cervello viene informato, ma non serve.
+D Il curaro blocca i recettori dell’acetilcolina sui muscoli scheletrici. Qual è il pericolo maggiore?
+= La paralisi dei muscoli respiratori
+- Una fame improvvisa // La perdita della memoria // L’aumento della pressione arteriosa // La contrazione continua di tutti i muscoli
+S Senza il segnale il diaframma non si contrae. Il cuore invece ha un ritmo suo e continua a battere.
+D Quando si passa dalla luce al buio, dopo qualche minuto si vede meglio, ma senza colori. Quali cellule lavorano?
+= I bastoncelli
+- I coni // Le cellule del cristallino // I fotorecettori dell’iride // I neuroni della cornea
+S Sono sensibilissimi alla luce ma non distinguono i colori, e hanno bisogno di tempo per adattarsi.
+D Il girare a lungo su sé stessi dà capogiro anche da fermi. Dove nasce questa sensazione?
+= Nei canali semicircolari
+- Nel timpano // Nella coclea // Nel nervo ottico // Nella tromba di Eustachio
+S Il liquido all’interno continua a muoversi per inerzia e i recettori segnalano una rotazione che è finita.
+D Un muscolo può solo accorciarsi. Come fa allora il braccio a tornare disteso?
+= Un altro muscolo tira dalla parte opposta
+- Il bicipite si allunga spingendo l’osso // L’osso torna indietro da solo come una molla // I tendini si contraggono al posto del muscolo // Il nervo inverte il verso dello stesso muscolo
+S Bicipite e tricipite sono antagonisti: uno si contrae mentre l’altro si rilascia.
+D Il siero contro il veleno di vipera funziona subito, ma non protegge per sempre. Di che immunità si tratta?
+= Passiva
+- Attiva // Innata // Cellulare // Autoimmune
+S Si ricevono anticorpi già pronti: agiscono in fretta, ma il corpo non crea memoria.
+D In chi è allergico al polline, quali cellule liberano l’istamina?
+= I mastociti
+- I globuli rossi // Le piastrine // I neuroni del naso // Le cellule del midollo spinale
+S Le IgE sulla loro superficie riconoscono il polline e fanno partire il rilascio.
+D Dopo un trapianto si danno farmaci che indeboliscono i linfociti T. A che cosa servono?
+= A evitare che l’organo venga attaccato come estraneo
+- A far crescere più in fretta l’organo nuovo // A cambiare il DNA dell’organo donato // A impedire che il sangue coaguli nei vasi // A eliminare il dolore dopo l’intervento
+S I T citotossici riconoscono le proteine MHC diverse. Il prezzo da pagare è un rischio maggiore di infezioni.
+D Il test di gravidanza cerca un ormone nelle urine. Chi lo produce?
+= L’embrione, con i tessuti che formeranno la placenta
+- L’ipofisi della persona che non è incinta // Le ovaie, nei giorni prima dell’ovulazione // La tiroide, in risposta alla nausea // Il liquido amniotico, che passa nel sangue
+S È l’hCG, che mantiene attivo il corpo luteo nelle prime settimane.
+D La pillola contraccettiva combinata contiene estrogeno e progestinico. Qual è il suo effetto principale?
+= Impedisce l’ovulazione
+- Distrugge gli ovociti presenti // Blocca lo sviluppo degli spermatozoi // Rende impermeabile la vagina // Aumenta l’LH fino a esaurirlo
+S I due ormoni frenano ipotalamo e ipofisi: manca il picco di LH e il follicolo non si apre.
+D Il sangue del feto e quello materno non si mescolano, ma l’ossigeno passa. Che cosa aiuta il passaggio?
+= L’emoglobina fetale lega l’ossigeno più saldamente
+- Il feto respira con i polmoni il liquido amniotico // Il cuore materno spinge il sangue dentro il feto // L’emoglobina fetale non contiene ferro // La placenta produce ossigeno con la fotosintesi
+S A pari pressione, l’emoglobina fetale si satura di più e prende l’ossigeno a quella materna.
+D Un animale vive nel deserto e quasi non beve. Quale adattamento del rene ti aspetti?
+= Anse di Henle molto lunghe
+- Glomeruli enormi // Nessun tubulo // Molta urea riversata nel sangue // Un solo rene al posto di due
+S Più è lunga l’ansa, più concentrata può essere l’urina: si perde meno acqua.
+V Le arterie portano il sangue dal cuore agli organi.
+V L’insulina è prodotta dal pancreas.
+V Gli scambi di gas nei polmoni avvengono negli alveoli.
+V Il nefrone è l’unità funzionale del rene.
+V La bile è prodotta dal fegato.
+V Le piastrine partecipano alla coagulazione.
+V La mielina rende più veloce il segnale nervoso.
+V I linfociti B danno origine alle plasmacellule.
+F Tutte le arterie portano sangue ricco di ossigeno | l’arteria polmonare ne porta di povero.
+F La bile contiene enzimi che digeriscono le proteine | contiene sali che disperdono i grassi.
+F Il diaframma si solleva durante l’inspirazione | si contrae e si abbassa.
+F Il glucagone è prodotto dalla tiroide | lo producono le cellule α del pancreas.
+F I globuli rossi umani maturi hanno il nucleo | lo perdono prima di entrare in circolo.
+F L’adrenalina rallenta il battito cardiaco | lo accelera.
+F Gli anticorpi sono prodotti dai globuli rossi | li producono le plasmacellule.
+# piante
+T kg | m | 30; 60; 120; 300; 12; 90; 600; 15
+Q Metà della massa secca di un albero è carbonio. Quanti kg di CO₂ (44 g/mol, con 12 g di carbonio) ha tolto dall’aria un albero cresciuto di {m} kg di massa secca?
+= m * 0.5 * 44 / 12
+X m * 0.5 // m * 44 / 12 // m * 0.5 * 12 / 44
+S Il legno è fatto soprattutto di carbonio preso dall’aria, non dal terreno.
+P Carbonio: {m} · 0,5 = {m * 0.5} kg. // {m * 0.5} · 44 : 12 = {r} kg.
+T | nome d f | la_clorofilla_a 6 10; un_carotene 9.5 10; la_clorofilla_b 3.6 8; una_xantofilla 5.6 8; un_pigmento_rosso 2.4 12; un_carotenoide 10.8 12; un_estratto_verde 3 6; un_pigmento_giallo 7.2 9
+Q In una cromatografia su carta {nome} sale di {d} cm, mentre il solvente sale di {f} cm. Quanto vale il suo Rf?
+= d / f
+X f / d // (f - d) / f + 0.01 // d / (d + f)
+S L’Rf dice quanta strada fa il pigmento rispetto al solvente, ed è sempre minore di 1.
+P Rf = strada del pigmento : strada del solvente. // {d} : {f} ≈ {r}.
+T cromosomi | nome n | del_mais 20; del_riso 24; della_cipolla 16; del_pisello 14; del_pomodoro 24; della_segale 14; del_fagiolo 22; del_girasole 34
+Q Le cellule delle foglie {nome} hanno {n} cromosomi. Quanti ne hanno le cellule dell’endosperma, che è triploide?
+= n * 3 / 2
+X n * 3 // n / 2 // n * 2
+S L’endosperma nasce da due nuclei della pianta madre e da un nucleo dello spermatozoo: tre corredi aploidi.
+P Corredo aploide: {n} : 2 = {n ~ 2}. // {n ~ 2} · 3 = {r}.
+T tonnellate | s m | 15000 40; 10000 50; 12000 45; 20000 30; 8000 250; 25000 24; 9000 300; 16000 35
+Q Un campo di cereali produce {s} semi per metro quadrato e ogni seme pesa {m} mg. Quante tonnellate si raccolgono da un ettaro (10000 m²)?
+= s * m / 100000
+X s * m / 1000000 // s * m / 10000 // s * m / 1000
+S Si passa dai milligrammi per metro quadrato alle tonnellate per ettaro.
+P Per m²: {s} · {m} = {s * m} mg, cioè {s * m / 1000} g. // Per ettaro: {s * m / 1000} · 10000 = {round(s * m * 10)} g. // In tonnellate: {r}.
+T % | a b | 20 1000; 45 1500; 8 400; 60 2000; 12 800; 30 500; 9 600; 50 1000
+Q In un giorno una coltura riceve {b} kJ di luce e ne conserva {a} negli zuccheri che produce. Qual è il rendimento della fotosintesi?
+= a / b * 100
+X b / a // a / b * 1000 // 100 - a / b * 100
+S Gran parte della luce viene riflessa, scalda la foglia o ha un colore che la clorofilla non usa.
+P Energia conservata : energia ricevuta. // {a} : {b} · 100 = {r}%.
+D Si pianta un chiodo nel tronco di un giovane albero a un metro da terra. Dopo vent’anni l’albero è alto il triplo. Dove si trova il chiodo?
+= Ancora a un metro da terra
+- A tre metri da terra // In cima all’albero // Sottoterra, vicino alle radici // A due metri, a metà strada
+S In altezza crescono solo gli apici. Il tronco già formato si allarga, ma non si allunga.
+D Van Helmont coltivò un salice per cinque anni: l’albero prese 74 kg, la terra ne perse pochi grammi. Da dove viene la massa?
+= Dalla CO₂ e dall’acqua
+- Dai minerali del terreno // Dalla luce, trasformata in legno // Dall’azoto dell’aria // Dai batteri che muoiono nel vaso
+S Van Helmont pensò alla sola acqua: oggi sappiamo che il carbonio arriva dall’aria.
+D In autunno le foglie diventano gialle e arancioni. Che cosa succede ai pigmenti?
+= La clorofilla si degrada e si vedono i carotenoidi
+- La clorofilla cambia colore con il freddo // La pianta fabbrica clorofilla gialla per l’inverno // I carotenoidi arrivano dalle radici in ottobre // La foglia si riempie di zuccheri arancioni
+S I carotenoidi c’erano già in estate, coperti dal verde.
+D Un frutto si sviluppa anche senza semi, come nella banana. Quale parte del fiore è diventata frutto?
+= L’ovario
+- Il petalo // Lo stame // Il sepalo // Lo stigma
+S Il frutto è l’ovario maturo. Nelle varietà senza semi si sviluppa senza fecondazione.
+D La fragola porta i «semini» all’esterno. Che cosa sono in realtà?
+= I veri frutti, chiamati acheni
+- Granelli di polline maturi // Gemme pronte a germogliare // Spore, come quelle delle felci // Stomi ingranditi
+S La parte rossa e succosa è il ricettacolo del fiore: per questo è un falso frutto.
+D Molti alberi dei climi freddi perdono le foglie in autunno. Quale problema evitano così?
+= Perdere acqua quando il suolo gelato non ne fornisce
+- Produrre troppo ossigeno durante l’inverno // Assorbire troppa luce nelle giornate corte // Attirare insetti impollinatori fuori stagione // Consumare la CO₂ che serve ad altre piante
+S D’inverno la fotosintesi rende poco e l’acqua è bloccata nel ghiaccio. Prima di cadere, le foglie restituiscono i nutrienti.
+D Le foglie dei cactus sono diventate spine. Dove avviene la fotosintesi?
+= Nel fusto verde
+- Nelle spine // Nelle radici // Nei fiori // Non avviene: il cactus assorbe zuccheri dal suolo
+S Senza foglie larghe si perde meno acqua, e il fusto fa da foglia e da serbatoio.
+D Si toglie la punta di un germoglio e la pianta si riempie di rami laterali. Che cosa è venuto a mancare?
+= L’auxina prodotta dall’apice
+- L’acqua che saliva fino in cima // La clorofilla del germoglio // L’etilene delle foglie vecchie // Il glucosio delle radici
+S L’auxina che scende dall’apice frena le gemme laterali: è la dominanza apicale, e la si sfrutta con la potatura.
+D Alcune piante fioriscono solo quando le notti sono lunghe. Un lampo di luce a metà notte impedisce la fioritura. Che cosa misura la pianta?
+= La durata del buio senza interruzioni
+- La quantità totale di luce del giorno // La temperatura media della notte // La distanza dal Sole // La lunghezza della propria ombra
+S Le piante «a giorno corto» sono in realtà «a notte lunga»: il fitocromo registra il buio.
+D Una pianta in vaso, coricata su un fianco al buio, dopo un giorno ha il fusto rivolto in alto. Come si chiama questa risposta?
+= Gravitropismo
+- Fototropismo // Tigmotropismo // Fotoperiodismo // Nastia
+S Al buio la luce non c’entra: l’auxina si accumula dal lato basso e lo fa allungare di più.
+D Le radici di solito non sono verdi. Come ottengono energia?
+= Respirano gli zuccheri che arrivano dalle foglie
+- Assorbono zuccheri dalla terra // Fanno la fotosintesi senza clorofilla // Ricavano ATP dai sali minerali // Non hanno bisogno di energia
+S Il floema porta il saccarosio alle radici. Hanno bisogno anche di ossigeno: se il terreno è allagato soffrono.
+D Perché una pianta annaffiata troppo può appassire?
+= Alle radici manca l’ossigeno
+- Le radici assorbono troppo zucchero // L’acqua scioglie la clorofilla delle foglie // Le foglie diventano troppo pesanti // Gli stomi si riempiono di terra
+S Senza ossigeno le radici non respirano, muoiono e smettono di assorbire acqua.
+D Si concima molto un vaso e la pianta appassisce, anche se la terra è bagnata. Che cosa è successo?
+= Il terreno è più concentrato delle radici e l’acqua esce
+- I sali hanno chiuso i vasi del fusto // Il concime ha consumato tutta la CO₂ dell’aria // Le radici hanno smesso di avere bisogno di acqua // I sali hanno trasformato l’acqua in ossigeno
+S L’acqua va dove i soluti sono di più: le radici la perdono per osmosi.
+D Una foglia ha gli stomi quasi tutti sulla pagina inferiore. Quale vantaggio offre?
+= Meno evaporazione, perché lì batte meno il sole
+- Più luce per le cellule di guardia // Più acqua piovana raccolta // Più insetti attirati dalla foglia // Più spazio per i fiori sulla pagina superiore
+S Le piante galleggianti, come la ninfea, li hanno invece sulla pagina superiore, a contatto con l’aria.
+D Il polline trasportato dal vento è leggero e prodotto in quantità enormi. Perché ne serve tanto?
+= Pochissimi granuli arrivano sullo stigma giusto
+- Serve a nutrire le api durante l’inverno // Ogni ovulo ha bisogno di migliaia di granuli // Il polline fertilizza anche il terreno // Il vento distrugge il DNA dei granuli
+S Il vento non sceglie: le piante impollinate dagli insetti ne fanno meno, ma spendono in petali e nettare.
+D Un fiore rosso, senza profumo e a tubo lungo. Quale impollinatore ti aspetti?
+= Un colibrì
+- Un pipistrello // Un’ape // Una falena notturna // Il vento
+S Gli uccelli vedono bene il rosso e hanno poco olfatto. Falene e pipistrelli cercano fiori chiari e profumati di notte.
+D Le gimnosperme, come il pino, non hanno una parte tipica delle angiosperme. Quale?
+= Il frutto
+- Il seme // La radice // I vasi conduttori // Il polline
+S Gimnosperma vuol dire «seme nudo»: il seme sta sulle scaglie della pigna, non chiuso in un frutto.
+D In un prato mangiato dalle pecore l’erba ricresce in fretta, un alberello mozzato in cima no. Come mai?
+= L’erba cresce dalla base delle foglie
+- L’erba non ha bisogno di luce // L’alberello non possiede radici // L’erba ha foglie morte che si rigenerano // L’alberello non contiene cellule che si dividono
+S Nelle graminacee i meristemi stanno in basso, al riparo dai denti e dal tosaerba.
+D Contando gli anelli di un tronco se ne trovano alcuni molto stretti. Che cosa raccontano, di solito?
+= Anni difficili, con poca acqua
+- Anni con due estati // Il numero di rami persi // Anni in cui l’albero era senza foglie // La presenza di frutti molto grandi
+S Il cambio produce meno legno quando le condizioni sono cattive: è la base della dendrocronologia.
+D Il legno al centro di un grande tronco è morto, eppure l’albero vive. Come mai?
+= Acqua e zuccheri passano nella parte esterna
+- Il centro si rigenera ogni primavera // Le foglie non hanno bisogno del tronco // L’acqua sale dentro la corteccia morta // Le radici producono da sole gli zuccheri
+S Xilema giovane, cambio e floema stanno sotto la corteccia. Il centro serve da sostegno, e un albero cavo può vivere a lungo.
+D Una felce non ha fiori né semi. Come si diffonde?
+= Con le spore
+- Con il polline // Con i bulbi del fiore // Con i frutti secchi // Con le galle delle foglie
+S Le spore si trovano sotto le foglie, in piccoli gruppi. Per la fecondazione serve ancora un velo d’acqua.
+D Le piante carnivore fanno la fotosintesi come le altre. A che cosa servono allora gli insetti?
+= A procurare azoto e altri minerali
+- A procurare la CO₂ che manca all’aria // A fornire zuccheri di notte // A impollinare i fiori dall’interno // A riscaldare le foglie in inverno
+S Vivono in terreni poverissimi, come le torbiere: dagli insetti ricavano nutrienti, non energia.
+D Da una talea, cioè un rametto messo in acqua, nasce una pianta intera. Come sono i suoi geni?
+= Identici a quelli della pianta di partenza
+- Metà di quelli della pianta di partenza // Mescolati con quelli di altre piante vicine // Del tutto nuovi, perché la pianta è giovane // Il doppio di quelli della pianta di partenza
+S È riproduzione asessuata: molte cellule vegetali possono tornare a dividersi e rifare tutti gli organi.
+V Lo xilema trasporta acqua e sali minerali.
+V Il floema trasporta gli zuccheri prodotti dalle foglie.
+V Gli stomi regolano gli scambi di gas e di acqua.
+V La fotosintesi avviene nei cloroplasti.
+V Il seme contiene un embrione.
+V Le angiosperme hanno fiori.
+V I peli delle radici aumentano la superficie di assorbimento.
+V La parete delle cellule vegetali contiene cellulosa.
+F Le piante assorbono dal terreno gli zuccheri che usano | li producono con la fotosintesi.
+F I funghi sono piante senza clorofilla | sono un regno a parte, eterotrofo e con chitina.
+F Le piante respirano solo di notte | respirano sempre, giorno e notte.
+F Le gimnosperme producono frutti | hanno semi nudi, senza frutto.
+F Tutte le cellule della pianta contengono cloroplasti | quelle delle radici, per esempio, di solito no.
+F Il cambio fa crescere il fusto in altezza | lo fa crescere in larghezza.
+F Il polline contiene l’ovulo | contiene il gametofito maschile.
+# ecologia
+T alberi | k g | 10000 120; 5000 100; 20000 150; 15000 160; 8000 125; 12000 90; 25000 100; 4000 140
+Q Un’auto emette {g} g di CO₂ per chilometro e percorre {k} km in un anno. Un albero adulto ne assorbe circa 20 kg all’anno. Quanti alberi servono per assorbirla tutta?
+= k * g / 1000 / 20
+X k * g / 1000 // k / g // k * g / 1000 / 200
+S L’auto emette {k * g / 1000} kg di CO₂ in un anno, e ogni albero ne toglie 20.
+P {k} · {g} = {k * g} g, cioè {k * g / 1000} kg. // {k * g / 1000} : 20 = {r} alberi.
+T | a b c | 50 30 20; 60 20 20; 40 40 20; 80 10 10; 70 20 10; 50 25 25; 90 5 5; 40 30 30
+Q In un bosco tre specie formano il {a}%, il {b}% e il {c}% degli individui. L’indice di Simpson è 1 meno la somma dei quadrati delle frequenze (in numeri decimali). Quanto vale?
+= 1 - (a / 100) ** 2 - (b / 100) ** 2 - (c / 100) ** 2
+X (a / 100) ** 2 + (b / 100) ** 2 + (c / 100) ** 2 // 1 - a / 100 // a * b * c / 1000000
+S Più è vicino a 1, più la comunità è varia: è la probabilità che due individui presi a caso siano di specie diverse.
+P Quadrati: {(a / 100) ** 2}; {(b / 100) ** 2}; {(c / 100) ** 2}. // 1 − {(a / 100) ** 2 + (b / 100) ** 2 + (c / 100) ** 2} = {r}.
+T L | nome l g | carne_di_manzo 15000 200; riso 2500 80; pollo 4300 150; formaggio 5000 60; patate 290 300; legumi_secchi 4000 100; uova 3300 120; pomodori 214 500
+Q Per produrre 1 kg di {nome} servono in media {l} L d’acqua. Quanta acqua serve per una porzione da {g} g?
+= l * g / 1000
+X l * g / 100 // l / g // l * g / 10000
+S È l’impronta idrica: conta l’acqua usata nei campi e negli allevamenti, non quella contenuta nel cibo.
+P {g} g = {g / 1000} kg. // {l} · {g / 1000} = {r} L.
+T individui | n b d i e | 500 120 90 30 10; 200 40 60 25 5; 1000 150 200 80 30; 350 70 50 10 40; 80 25 15 6 2; 600 90 130 60 20; 1500 300 250 40 90; 240 36 48 30 10
+Q Una popolazione conta {n} individui. In un anno ci sono {b} nascite, {d} morti, {i} arrivi da fuori e {e} partenze. Quanti individui ci sono alla fine?
+= n + b - d + i - e
+X n + b - d // n + b + i // n - b + d - i + e
+S Una popolazione cresce con nascite e arrivi, cala con morti e partenze.
+P Aumenti: {b} + {i} = {b + i}. // Diminuzioni: {d} + {e} = {d + e}. // {n} + {b + i} − {d + e} = {r}.
+T mg/kg | c f k | 0.01 10 3; 0.02 5 2; 0.001 10 4; 0.05 4 3; 0.1 3 2; 0.004 5 4; 0.03 10 2; 0.002 20 2
+Q Una sostanza che non viene eliminata si concentra di {f} volte a ogni passaggio della catena alimentare. Nelle alghe ce ne sono {c} mg/kg. Quanti se ne trovano nell’animale che sta {k} livelli più in alto?
+= c * f ** k
+X c * f * k // c * f // c * f ** (k + 1)
+S A ogni livello il fattore si moltiplica di nuovo: per questo rischiano di più i grandi predatori.
+P {f} moltiplicato per se stesso {k} volte = {f ** k}. // {c} · {f ** k} = {r} mg/kg.
+D Un lago riceve scarichi di acqua calda e pulita. I pesci boccheggiano in superficie. Perché?
+= L’acqua calda contiene meno ossigeno disciolto
+- L’acqua calda uccide tutte le alghe del lago // Il calore trasforma l’ossigeno in anidride carbonica // I pesci in acqua calda smettono di respirare // L’acqua calda diventa più salata
+S La solubilità dei gas scende con la temperatura. È inquinamento termico, anche se l’acqua è limpida.
+D In un’isola vengono eliminati tutti i gatti randagi. I topi si moltiplicano e gli uccelli diminuiscono. Che cosa insegna?
+= Togliere una specie ha effetti a catena
+- I gatti proteggevano gli uccelli di proposito // I topi e gli uccelli sono parenti stretti // Gli uccelli si nutrono soltanto di gatti // Una specie introdotta è sempre utile
+S I gatti tenevano a bada anche i topi, che mangiano uova e nidiacei: prima di intervenire va studiata tutta la rete.
+D Il numero delle lepri sale e scende ogni dieci anni circa, quello delle linci lo segue in ritardo. Come mai il ritardo?
+= I predatori aumentano dopo che è aumentato il cibo
+- Le linci vivono in un altro clima // Le lepri mangiano le linci giovani // Le linci contano male le loro prede // I due cicli non hanno alcun legame fra loro
+S Più prede, più cuccioli di lince sopravvivono; più predatori, meno prede, e il ciclo ricomincia.
+D Il pesce pagliaccio vive fra i tentacoli dell’anemone: lui è protetto, l’anemone viene tenuto pulito. Che relazione è?
+= Mutualismo
+- Commensalismo // Parassitismo // Competizione // Predazione
+S Ne traggono vantaggio entrambi.
+D Una zecca si nutre del sangue di un cervo senza ucciderlo. Perché al parassita conviene non uccidere?
+= Perderebbe cibo e casa
+- Il cervo si vendicherebbe // Il sangue di un animale morto è velenoso // La zecca diventerebbe un predatore vero // Le zecche mangiano solo erba dopo il pasto
+S Il parassita vive finché vive l’ospite. In genere un equilibrio lungo rende di più.
+D Un campo abbandonato si copre prima di erbe, poi di arbusti, infine di alberi. Che cos’è?
+= Una successione secondaria
+- Una successione primaria // Un’eutrofizzazione // Una catena alimentare // Una migrazione stagionale
+S Il suolo c’era già. Quella primaria parte dalla roccia nuda, come su una colata di lava.
+D Perché le catene alimentari hanno raramente più di quattro o cinque livelli?
+= A ogni passaggio resta poca energia
+- I predatori non possono mangiare altri predatori // Le piante producono solo per cinque specie // Gli animali grandi non hanno bisogno di mangiare // Ogni ecosistema contiene al massimo cinque specie
+S Circa il 90% dell’energia si perde a ogni livello, soprattutto come calore.
+D L’energia attraversa un ecosistema, la materia ci gira dentro. Che cosa vuol dire?
+= L’energia si perde come calore, gli atomi vengono riusati
+- L’energia torna al Sole attraverso i decompositori // La materia si crea a ogni nuova nascita // Gli atomi si trasformano tutti in energia // La materia esce dal pianeta con la respirazione
+S Serve sempre nuova luce, mentre carbonio, azoto e fosforo passano da un organismo all’altro.
+D Bruciare legna appena cresciuta e bruciare carbone liberano entrambi CO₂. Dov’è la differenza?
+= Il carbone aggiunge carbonio che era sepolto da milioni di anni
+- Il legno libera un’anidride carbonica diversa, che non scalda // Il carbone non contiene carbonio di origine vegetale // La CO₂ del legno si trasforma subito in ossigeno // Il legno brucia senza bisogno di aria
+S La CO₂ del legno era nell’aria pochi anni fa e può rientrare in un nuovo albero.
+D Il ghiaccio dell’Artico si scioglie e scopre l’acqua scura del mare. Che effetto ha sul riscaldamento?
+= Lo accelera, perché il mare assorbe più luce
+- Lo frena, perché l’acqua riflette più del ghiaccio // Lo ferma, perché l’acqua del ghiaccio è fredda // Non ha effetti, la luce non arriva al polo // Lo inverte, perché aumenta il buio
+S È una retroazione positiva: più caldo, meno ghiaccio, più luce assorbita, ancora più caldo.
+D Che cosa distingue il buco dell’ozono dall’effetto serra?
+= L’ozono riguarda i raggi UV, l’effetto serra il calore
+- Sono due nomi dello stesso fenomeno // L’ozono riguarda le piogge, l’effetto serra i venti // L’effetto serra è solo naturale, il buco dell’ozono non esiste // L’ozono trattiene il calore, l’effetto serra blocca gli UV
+S I CFC hanno assottigliato lo strato di ozono. Il clima si scalda soprattutto per CO₂ e metano.
+D Senza effetto serra naturale la temperatura media della Terra sarebbe circa −18 °C. Che cosa se ne ricava?
+= Il problema è l’aumento dei gas, non la loro presenza
+- L’effetto serra va eliminato del tutto // I gas serra sono comparsi con le fabbriche // La Terra riceve calore soltanto dal suo interno // L’effetto serra raffredda il pianeta
+S I gas serra trattengono parte del calore e rendono abitabile il pianeta. Aumentandoli si cambia l’equilibrio.
+D L’acqua del mare assorbe parte della CO₂ che produciamo. Quale problema causa agli animali con guscio?
+= L’acidità aumenta e il guscio si forma con più fatica
+- Il mare diventa basico e il guscio troppo spesso // La CO₂ copre il guscio di uno strato nero // Il calcio dell’acqua si trasforma in ossigeno // Gli animali respirano meglio e non fanno più il guscio
+S La CO₂ in acqua forma acido carbonico, che riduce gli ioni carbonato disponibili.
+D In un campo si coltiva solo mais per chilometri. Perché un parassita vi si diffonde così in fretta?
+= Trova ovunque piante quasi identiche
+- Il mais è l’unica pianta senza difese // Nei campi grandi non arrivano gli uccelli // I parassiti preferiscono i terreni secchi // Il mais attira i parassiti con le radici
+S Con poca varietà genetica, ciò che colpisce una pianta le colpisce tutte. Rotazione e varietà proteggono.
+D Una specie depone milioni di uova e non le cura. Un’altra ha un piccolo ogni tre anni. In un ambiente stabile e affollato chi è favorita, di solito?
+= La seconda, che investe molto in pochi figli
+- La prima, perché occupa più spazio // Nessuna, perché gli ambienti stabili non hanno cibo // La prima, perché ogni uovo diventa un adulto // Entrambe si estinguono
+S È la strategia K. La strategia r funziona meglio negli ambienti che cambiano spesso.
+D In un grafico la curva di sopravvivenza resta alta fino alla vecchiaia e poi crolla. Quale specie può descrivere?
+= L’elefante
+- L’ostrica // La quercia, che ha tantissime ghiande // Il merluzzo // La zanzara
+S È la curva di tipo I: poca mortalità da giovani, grazie alle cure dei genitori.
+D Un fiume riceve scarichi organici. Subito a valle l’ossigeno cala e poi, dopo chilometri, risale. Chi lo consuma?
+= I batteri che decompongono gli scarichi
+- I pesci, che si radunano vicino allo scarico // Le rocce del fondo, che si ossidano // Le alghe, che lo usano per la fotosintesi // L’acqua, che lo trasforma in idrogeno
+S Finita la sostanza organica i batteri diminuiscono e il fiume si riossigena: è l’autodepurazione.
+D Quale misura protegge meglio una specie a rischio sul lungo periodo?
+= Conservare il suo ambiente
+- Allevarne un solo individuo in uno zoo // Portarla in un altro continente // Eliminare tutti i suoi predatori // Darle da mangiare ogni giorno
+S La perdita di habitat è la causa principale di estinzione: senza ambiente le altre misure durano poco.
+D Due aree protette piccole vengono unite da una striscia di bosco. A che cosa serve?
+= A far incontrare individui delle due popolazioni
+- A impedire che gli animali si spostino // A dividere i predatori dalle prede // A far crescere solo le specie più grandi // A raffreddare il clima della regione
+S I corridoi ecologici mantengono il flusso genico e riducono gli effetti della consanguineità.
+D In una foresta tropicale il suolo è povero, anche se la vegetazione è ricchissima. Dove sono i nutrienti?
+= Nelle piante e negli animali vivi
+- Nell’acqua dei fiumi vicini // Nell’aria, sotto forma di gas // Nelle rocce profonde // Nella luce del sole
+S I resti si decompongono in fretta e le radici li riassorbono subito. Per questo tagliata la foresta il terreno rende poco.
+D I batteri denitrificanti trasformano i nitrati in N₂. Quale effetto hanno su un campo coltivato?
+= Riducono l’azoto disponibile per le piante
+- Aumentano i nitrati nel terreno // Trasformano il fosforo in azoto // Fissano nel suolo l’azoto dell’aria // Permettono alle piante di usare l’N₂
+S Lavorano dove manca ossigeno, come nei terreni allagati. I batteri azotofissatori fanno l’opposto.
+D Il ciclo del fosforo, a differenza di quello del carbonio, è molto lento. Qual è la ragione?
+= Il fosforo non ha una forma gassosa importante
+- Il fosforo è radioattivo // Gli esseri viventi non usano fosforo // Il fosforo si trova solo nei vulcani // Il fosforo viene distrutto dai decompositori
+S Passa dalle rocce al suolo e al mare: per tornare a terra servono tempi geologici.
+D Mangiare più legumi e meno carne riduce il suolo necessario per nutrirci. Perché?
+= Si salta un passaggio della catena alimentare
+- I legumi crescono senza luce // Gli animali non consumano vegetali // I legumi contengono più energia di quella ricevuta dal Sole // La carne si produce senza usare acqua
+S Per un chilo di carne servono molti chili di mangime. Mangiando i vegetali si perde meno energia.
+D Un insetticida uccide anche le api di una zona. Quale effetto indiretto ci si aspetta sui frutteti?
+= Meno frutti, perché mancano gli impollinatori
+- Più frutti, perché i fiori non vengono disturbati // Nessuno, i fiori si impollinano sempre con il vento // Frutti senza buccia // Frutti che maturano d’inverno
+S È un servizio ecosistemico: gran parte delle colture dipende dagli insetti.
+D Alberi vicini sono collegati sottoterra da funghi. Che cosa si scambiano pianta e fungo?
+= Zuccheri in cambio di acqua e sali
+- Ossigeno in cambio di luce // Semi in cambio di spore // Clorofilla in cambio di chitina // Polline in cambio di zuccheri
+S È la micorriza, un mutualismo che riguarda la gran parte delle piante terrestri.
+V I produttori trasformano energia luminosa in energia chimica.
+V I decompositori restituiscono nutrienti al suolo.
+V Il metano è un gas serra.
+V Una popolazione è formata da individui della stessa specie.
+V La capacità portante è il numero di individui che l’ambiente può sostenere.
+V I batteri azotofissatori rendono utilizzabile l’azoto dell’aria.
+V Nel commensalismo una specie ha vantaggio e l’altra è quasi indifferente.
+V La biodiversità comprende anche la varietà genetica dentro una specie.
+F Gli erbivori sono produttori | sono consumatori primari.
+F L’energia viene riciclata negli ecosistemi | attraversa l’ecosistema e si perde come calore.
+F Un biotopo è l’insieme degli esseri viventi | è la parte non vivente: i viventi sono la biocenosi.
+F Nel parassitismo entrambe le specie ci guadagnano | ci guadagna il parassita a spese dell’ospite.
+F I funghi sono produttori | si nutrono di sostanza organica, molti sono decompositori.
+F Le piogge acide dipendono dal vapore acqueo | dipendono da ossidi di zolfo e di azoto.
+F Una popolazione può crescere all’infinito in modo esponenziale | le risorse limitate la frenano.
+# microbi
+T % | a v | 200 10; 150 30; 80 8; 120 6; 250 100; 400 20; 60 15; 500 25
+Q In uno studio si ammalano {a} persone su 10000 fra le non vaccinate e {v} su 10000 fra le vaccinate. Qual è l’efficacia del vaccino?
+= (a - v) / a * 100
+X v / a * 100 + 0.5 // a - v // (a - v) / 100
+S L’efficacia dice di quanto si riduce il rischio rispetto a chi non è vaccinato, non quante persone si ammalano.
+P Casi evitati: {a} − {v} = {a - v}. // {a - v} : {a} · 100 = {r}%.
+T μg/mL | c n | 64 5; 128 4; 32 6; 256 7; 16 3; 100 3; 512 9; 80 5
+Q Si prepara una fila di provette con un antibiotico, dimezzando la concentrazione a ogni passo. La prima ne contiene {c} μg/mL. L’ultima in cui i batteri non crescono è la numero {n}. Qual è la concentrazione minima che li blocca?
+= c / 2 ** (n - 1)
+X c / 2 ** n // c / n // c / 2 ** (n - 2)
+S È la MIC. Dalla prima alla provetta {n} ci sono {n - 1} dimezzamenti.
+P Dimezzamenti: {n} − 1 = {n - 1}. // {c} : {2 ** (n - 1)} = {r} μg/mL.
+T casi | c q n | 10 3 4; 5 2 6; 20 2 3; 1 5 4; 100 1.5 2; 4 3 3; 50 2 5; 8 2.5 2
+Q In un’epidemia ogni persona contagiata ne contagia in media altre {q} e all’inizio i casi sono {c}. Quanti nuovi casi ci sono alla {n}ª generazione di contagi?
+= c * q ** n
+X c * q * n // c * q ** (n - 1) // c + q ** n
+S A ogni generazione i casi si moltiplicano per {q}: la crescita è esponenziale.
+P {q} moltiplicato per se stesso {n} volte = {q ** n}. // {c} · {q ** n} = {r}.
+T % | p s f | 10 90 90; 20 95 90; 5 80 95; 50 90 80; 2 100 98; 40 75 90; 25 80 80; 1 99 99
+Q Fra 10000 persone il {p}% ha un’infezione. Un test riconosce il {s}% delle persone infette e risulta negativo nel {f}% di quelle sane. Se il test è positivo, qual è la probabilità di essere davvero infetti?
+= p * s / (p * s + (100 - p) * (100 - f)) * 100
+X s - 0.5 // p // p * s / (p * s + (100 - p) * (100 - f)) * 50
+S Se l’infezione è rara i falsi positivi pesano molto, anche con un buon test: conta quante persone sono malate davvero.
+P Veri positivi: {p * s}. // Falsi positivi: {(100 - p) * (100 - f)}. // {p * s} : {p * s + (100 - p) * (100 - f)} · 100 ≈ {r}%.
+T virus | b n | 100 2; 50 3; 200 2; 20 3; 10 4; 150 2; 30 3; 500 2
+Q Da ogni batterio infettato escono {b} virus, e ognuno infetta un batterio nuovo. Partendo da un solo virus, quanti ce ne sono dopo {n} cicli?
+= b ** n
+X b * n // b ** (n - 1) + 1 // b ** n * 2
+S A ogni ciclo il numero si moltiplica per {b}, mentre un batterio che si divide raddoppia soltanto.
+P Dopo un ciclo: {b}. // {b} elevato a {n} = {r}.
+D Un antibiotico blocca la sintesi del peptidoglicano. Perché non danneggia le cellule umane?
+= Non hanno la parete batterica
+- Hanno una parete troppo spessa per essere attaccata // Lo distruggono con i ribosomi 80S // Sono più piccole dei batteri // Usano il peptidoglicano solo di notte
+S I farmaci migliori colpiscono qualcosa che il microbo ha e noi no: è la tossicità selettiva.
+D Trovare farmaci contro i funghi è più difficile che contro i batteri. Per quale motivo?
+= I funghi sono eucarioti, come noi
+- I funghi non hanno membrane // I funghi vivono solo nel terreno // I funghi cambiano DNA ogni giorno // I funghi sono virus molto grandi
+S Molti bersagli sono in comune con le nostre cellule. Si punta sull’ergosterolo della loro membrana.
+D Un batterio innocuo messo insieme a batteri letali morti, uccisi col calore, diventa letale. Che cosa ha preso?
+= Il DNA dei batteri morti
+- Le proteine cotte dei batteri morti // L’energia lasciata dal calore // La membrana intera dei batteri morti // Un virus nascosto nel terreno di coltura
+S È l’esperimento di Griffith: la trasformazione. Avery mostrò poi che la molecola era il DNA.
+D Due batteri si collegano con un pilo e uno passa all’altro un gene di resistenza. Come si chiama?
+= Coniugazione
+- Trasduzione // Trasformazione // Scissione // Sporulazione
+S Nella trasduzione il DNA lo porta un virus, nella trasformazione arriva dall’ambiente.
+D Un virus batteriofago inserisce il suo DNA in quello del batterio e resta silenzioso. Che ciclo è?
+= Lisogenico
+- Litico // Cellulare // Di Krebs // Asessuato
+S Il DNA virale si copia insieme a quello del batterio, finché uno stress lo fa tornare al ciclo litico.
+D Il tetano si prende da ferite profonde e sporche, non da graffi superficiali. Perché?
+= Il batterio cresce solo dove manca l’ossigeno
+- Il batterio ha bisogno di molta luce // Il batterio si nutre di metallo arrugginito // Il batterio vive soltanto nelle ossa // Nei graffi il sangue è troppo caldo
+S Clostridium tetani è anaerobio obbligato e le sue spore sono comuni nel terreno.
+D Una scatoletta di conserva è gonfia. Quale rischio c’è, anche se l’odore è normale?
+= Il botulino, che produce una tossina senza ossigeno
+- Il lievito, che ha trasformato il cibo in alcol puro // La muffa, che cresce soltanto nel vuoto // Il virus dell’influenza, che si moltiplica nel cibo // La ruggine, che produce ossigeno
+S I batteri anaerobi liberano gas. La tossina botulinica blocca i nervi ed è pericolosissima: si butta senza assaggiare.
+D Cuocendo bene un cibo i batteri muoiono, ma a volte ci si intossica lo stesso. Come si spiega?
+= Alcune tossine resistono al calore
+- I batteri morti tornano vivi nello stomaco // La cottura crea batteri nuovi // I batteri morti si trasformano in virus // Il calore rende velenose tutte le proteine
+S Succede con lo stafilococco aureo: se il cibo è rimasto fuori dal frigo, la tossina c’è già.
+D Il frigorifero non uccide i batteri. Che cosa fa allora?
+= Ne rallenta la crescita
+- Li trasforma in spore innocue // Ne rompe la parete con il ghiaccio // Toglie loro tutta l’acqua // Li separa dal cibo
+S A 4 °C gli enzimi lavorano piano. Fuori dal frigo la moltiplicazione riparte.
+D La pentola a pressione e l’autoclave sterilizzano meglio dell’acqua bollente. Perché?
+= Il vapore sotto pressione supera i 100 °C
+- La pressione schiaccia i batteri uno a uno // L’acqua evapora e i batteri muoiono di sete // Il metallo libera sostanze antibiotiche // La pressione alta toglie il DNA alle cellule
+S A 121 °C muoiono anche le spore, che sopportano l’acqua bollente.
+D Con la colorazione di Gram i batteri diventano viola o rosa. Da che cosa dipende il viola?
+= Da uno strato spesso di peptidoglicano
+- Dalla presenza di un nucleo // Da una seconda membrana esterna // Dal numero dei flagelli // Dalla quantità di DNA
+S I Gram positivi trattengono il colorante. I Gram negativi hanno uno strato sottile e una membrana in più.
+D I batteri dell’intestino producono vitamina K e aiutano a digerire le fibre. Che rapporto hanno con noi?
+= Mutualistico
+- Parassitario // Di predazione // Di competizione pura // Nessuno, sono solo di passaggio
+S Noi offriamo casa e cibo, loro vitamine e protezione dai batteri dannosi.
+D Dopo una cura con antibiotici ad ampio spettro può comparire una candidosi. Come mai?
+= Sono morti anche i batteri che tenevano a freno il fungo
+- L’antibiotico si è trasformato in un fungo // Il fungo si nutre dell’antibiotico rimasto nel sangue // L’antibiotico ha indebolito tutte le cellule umane // La Candida è un batterio resistente
+S Il microbiota occupa spazio e consuma risorse: quando manca, altri microbi ne approfittano.
+D Un antibiotico non serve contro il raffreddore. Qual è la ragione più precisa?
+= I virus non hanno i bersagli che colpisce
+- I virus sono troppo grandi per l’antibiotico // Il raffreddore è causato da un fungo // Gli antibiotici non arrivano al naso // I virus si nutrono di antibiotici
+S Niente parete, niente ribosomi propri. Usarlo lo stesso favorisce solo i batteri resistenti.
+D Un farmaco assomiglia a un nucleotide ma manca del gancio per il successivo. Come ferma un virus?
+= Blocca l’allungamento del suo acido nucleico
+- Scioglie il capside dall’esterno // Impedisce ai globuli rossi di accoglierlo // Trasforma il virus in un batterio // Aumenta la temperatura del corpo
+S Funzionano così l’aciclovir e alcuni farmaci contro l’HIV, che interrompono la catena.
+D La vaccinazione ha fatto sparire il vaiolo dal mondo. Quale caratteristica del virus ha aiutato?
+= Colpiva solo gli esseri umani
+- Cambiava ogni anno come l’influenza // Viveva a lungo nell’acqua dei fiumi // Infettava quasi tutti gli animali domestici // Non dava alcun sintomo riconoscibile
+S Nessun animale lo conservava, e i malati si riconoscevano bene. L’influenza ha invece molti serbatoi animali.
+D Un vaccino a mRNA entra nelle cellule. Che cosa fa il suo mRNA?
+= Fa produrre per poco tempo una proteina del virus
+- Si inserisce nei cromosomi per tutta la vita // Distrugge il DNA del virus nel sangue // Diventa un anticorpo pronto all’uso // Produce virus interi ma indeboliti
+S Resta nel citoplasma, viene tradotto e poi demolito. La proteina addestra il sistema immunitario.
+D La malaria è causata da Plasmodium e trasmessa dalla zanzara. Che cos’è Plasmodium?
+= Un protozoo
+- Un batterio // Un virus // Un fungo // Un insetto
+S È un eucariote unicellulare: nella persona vive nel fegato e nei globuli rossi.
+D Alcuni archei vivono in sorgenti a più di 80 °C. Che cosa rende utili i loro enzimi?
+= Funzionano a temperature che denaturano gli altri
+- Lavorano soltanto se congelati // Non sono fatti di amminoacidi // Si trasformano in DNA con il calore // Producono ossigeno dal calore
+S Le DNA polimerasi resistenti al calore, come quella di un batterio termofilo, hanno reso pratica la PCR.
+D I batteri di una placca dentale resistono al collutorio molto più di quelli isolati. Che cosa li protegge?
+= La matrice del biofilm
+- Il guscio di calcio di ogni batterio // La saliva, che uccide il collutorio // Un nucleo più resistente // La mancanza di membrana
+S In un biofilm i batteri vivono immersi in una rete di zuccheri: per questo serve spazzolare, non solo sciacquare.
+D Lo yogurt diventa denso e acido. Che cosa hanno fatto i batteri?
+= Hanno trasformato il lattosio in acido lattico
+- Hanno trasformato l’acqua in grasso // Hanno sciolto il calcio del latte // Hanno prodotto alcol dalla caseina // Hanno consumato tutto il grasso del latte
+S L’acido abbassa il pH e fa coagulare le proteine del latte.
+D Nell’Ottocento lavarsi le mani prima di assistere i parti fece crollare la mortalità. Che cosa si interrompeva?
+= La trasmissione dei microbi da una persona all’altra
+- La formazione spontanea dei microbi sulla pelle // La produzione di anticorpi della madre // La crescita dei virus nell’acqua fredda // Il passaggio di sangue al neonato
+S È la storia di Semmelweis: capì l’effetto prima che si conoscessero i germi responsabili.
+D Pasteur fece bollire del brodo in un pallone con il collo curvo. Rimase limpido finché il collo era intero. Che cosa dimostrò?
+= I microbi arrivano dall’aria, non nascono dal brodo
+- Il brodo bollito diventa velenoso per ogni forma di vita // I microbi nascono solo nei recipienti chiusi // L’aria uccide tutti i batteri del brodo // La vita può nascere dal brodo se è abbastanza caldo
+S L’aria entrava, ma la polvere con i microbi si fermava nella curva: cadde l’idea della generazione spontanea.
+D Una persona ha un tampone positivo ma nessun sintomo. Può contagiare?
+= Sì, se il microbo si moltiplica ed esce dal corpo
+- No, senza sintomi non c’è microbo // No, i sintomi sono il microbo stesso // Sì, ma soltanto se ha la febbre // No, perché il tampone lo elimina
+S Sono i portatori asintomatici: contano molto nella diffusione di alcune malattie.
+V I batteri sono organismi procarioti.
+V I virus hanno bisogno di una cellula per moltiplicarsi.
+V Alcuni batteri fanno la fotosintesi.
+V I lieviti sono funghi unicellulari.
+V Un retrovirus usa la trascrittasi inversa.
+V Le spore batteriche resistono a condizioni molto dure.
+V I batteri si riproducono per scissione binaria.
+V Il capside dei virus è fatto di proteine.
+F Tutti i batteri provocano malattie | la grande maggioranza è innocua o utile.
+F Gli antibiotici uccidono i virus | agiscono sui batteri.
+F I virus hanno ribosomi propri | usano quelli della cellula infettata.
+F I funghi fanno la fotosintesi | sono eterotrofi, assorbono sostanze organiche.
+F I batteri hanno un nucleo ben delimitato | il loro DNA sta libero nel citoplasma.
+F Il virus HIV attacca i globuli rossi | attacca soprattutto i linfociti T helper.
+F Un vaccino cura una malattia già in corso | serve a prevenirla, preparando le difese.

@@ -26,6 +26,7 @@ MODULI = [
     'chimica_estesa3',
     'chimica_estesa4',
     'chimica_nuovi',
+    'chimica_testi',
 ]
 
 

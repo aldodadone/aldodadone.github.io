@@ -1,0 +1,1716 @@
+# materia
+T g/mL | m0 m1 v | 40 80 50; 35 114 100; 25 61 40; 60 195 100; 20 48 25; 50 142 100; 30 93 50; 45 70 20
+Q Una boccetta vuota pesa {m0} g. Piena con {v} mL di un liquido pesa {m1} g. Qual è la densità del liquido?
+= (m1 - m0) / v
+X m1 / v // (m1 + m0) / v // v / (m1 - m0)
+S Prima si toglie il peso della boccetta: il liquido pesa {m1 - m0} g, che divisi per {v} mL danno {r} g/mL.
+P {m1} − {m0} = {m1 - m0} g. // {m1 - m0} : {v} = {r} g/mL.
+T g | a b m p | 3 8 6 24; 1 8 4 24; 7 4 14 12; 3 2 9 10; 2 3 10 12; 1 1 8 5; 4 1 20 3; 23 16 46 16
+Q Gli elementi X e Y si combinano nel rapporto in massa {a} : {b}. Si fanno reagire {m} g di X con {p} g di Y. Quanti grammi di composto si formano al massimo?
+= min(m / a, p / b) * (a + b)
+X m + p // max(m / a, p / b) * (a + b) // min(m, p)
+S Bastano per {min(m / a, p / b)} «porzioni» da {a + b} g: l’elemento che finisce prima ferma la reazione.
+P Porzioni di X: {m} : {a} = {m / a}. Porzioni di Y: {p} : {b} = {p / b}. // {min(m / a, p / b)} · {a + b} = {r} g.
+T g | k m | 18 8; 14 12; 9 16; 18 20; 22 6; 12 5; 21 16; 20 9
+Q Nell’oro a {k} carati {k} parti su 24 sono oro puro. Quanto oro puro c’è in un anello da {m} g?
+= m * k / 24
+X m * k / 100 // m * (24 - k) / 24 // m * 24 / k
+S {k} parti su 24 di {m} g sono {r} g; il resto è altro metallo.
+P {k} : 24 = {k / 24}. // {m} · {k / 24} = {r} g.
+T % | u s | 50 40; 80 20; 25 20; 200 150; 60 45; 120 90; 40 6; 150 105
+Q Un campione di terra umida pesa {u} g. Dopo una notte in stufa pesa {s} g. Quale percentuale del campione umido era acqua?
+= (u - s) / u * 100
+X (u - s) / s * 100 // s / u * 100 // u - s
+S L’acqua persa è {u - s} g e si confronta con il peso di partenza, {u} g.
+P {u} − {s} = {u - s} g. // {u - s} : {u} · 100 = {r}%.
+T mm | m a d | 27 100 2.7; 54 400 2.7; 89 200 8.9; 21 50 10.5; 54 100 2.7; 178 100 8.9; 158 400 7.9; 27 50 2.7
+Q Un foglio di metallo di {a} cm² pesa {m} g. La densità è {d} g/cm³. Quanto è spesso?
+= m / d / a * 10
+X m / d / a // m / a * 10 // m * d / a * 10
+S Il volume è {m} : {d} = {m / d} cm³. Diviso per la superficie dà {m / d / a} cm, cioè {r} mm.
+P V = {m} : {d} = {m / d} cm³. // {m / d} : {a} = {m / d / a} cm. // In millimetri: {r}.
+T gocce | d c | 10 4; 25 10; 15 5; 6 2; 30 20; 12 8; 50 25; 9 6
+Q Un farmaco in gocce contiene {c} mg di principio attivo per mL e 20 gocce fanno 1 mL. Quante gocce servono per una dose di {d} mg?
+= d / c * 20
+X d / c // d * c // d / c * 10
+S Servono {d} : {c} = {d / c} mL, e ogni mL vale 20 gocce.
+P {d} : {c} = {d / c} mL. // {d / c} · 20 = {r} gocce.
+T % | m p q w | 100 90 100 60; 200 80 100 50; 50 70 150 90; 300 75 100 95; 40 85 60 65; 80 95 20 45; 150 60 50 80; 120 50 80 75
+Q Si fondono insieme {m} g di una lega con il {p}% di rame e {q} g di una con il {w}% di rame. Quale percentuale di rame ha la lega nuova?
+= (m * p + q * w) / (m + q)
+X (p + w) / 2 // abs(p - w) // (m * w + q * p) / (m + q)
+S Si sommano i grammi di rame delle due leghe, {m * p / 100} e {q * w / 100}, e si divide per la massa totale.
+P Rame: {m * p / 100} + {q * w / 100} = {(m * p + q * w) / 100} g. // Lega: {m + q} g. // {(m * p + q * w) / 100} : {m + q} · 100 = {r}%.
+T L | m s | 7 35; 70 35; 14 35; 3 30; 19 38; 10 40; 5.4 36; 21 35
+Q Un litro di acqua di mare contiene {s} g di sale. Quanti litri bisogna far evaporare per ottenere {m} kg di sale?
+= m * 1000 / s
+X m * s // m / s // m * 100 / s
+S {m} kg sono {m * 1000} g: si divide per i grammi che dà ogni litro.
+P {m} kg = {m * 1000} g. // {m * 1000} : {s} = {r} L.
+T °F | t | 20; 37; 100; 40; 25; -10; 10; 60
+Q La formula è °F = 1,8 · °C + 32. A quanti gradi Fahrenheit corrispondono {t} °C?
+= 1.8 * t + 32
+X 1.8 * t // t + 32 // 1.8 * (t + 32)
+S Prima si moltiplica e poi si somma: 1,8 · {t} = {1.8 * t}, più 32 fa {r}.
+P 1,8 · {t} = {1.8 * t}. // {1.8 * t} + 32 = {r} °F.
+T g | m p q | 200 95 90; 500 80 75; 50 98 50; 400 90 85; 250 60 80; 150 70 60; 1000 92 95; 80 75 90
+Q Un minerale di {m} g contiene il {p}% di un sale. Con la purificazione se ne recupera il {q}%. Quanti grammi di sale si ottengono?
+= m * p * q / 10000
+X m * p / 100 // m * q / 100 // m * (p + q - 100) / 100
+S Le due percentuali si applicano una dopo l’altra: prima il sale presente, poi quello recuperato.
+P Sale presente: {m * p / 100} g. // Recuperato: {m * p / 100} · {q / 100} = {r} g.
+D Due liquidi trasparenti hanno lo stesso colore e lo stesso volume, ma uno pesa di più. Di sicuro sono:
+= Sostanze con densità diversa
+- Lo stesso liquido a pressioni diverse // Due miscele con gli stessi componenti // Sostanze con lo stesso punto di ebollizione // Lo stesso liquido, ma uno è più puro
+S A parità di volume, una massa diversa vuol dire densità diversa. Sul resto non si può dire niente.
+D Una sfera di metallo passa giusta in un anello. Scaldata, non passa più. È cambiato:
+= Il volume, ma non la massa
+- La massa, ma non il volume // Il numero degli atomi di metallo // La massa e il volume insieme // Il tipo di atomi della superficie
+S Gli atomi sono gli stessi ma vibrano di più e stanno più distanti: la densità diminuisce.
+D Una candela brucia dentro un barattolo chiuso su una bilancia. Il peso segnato:
+= Resta uguale, perché niente entra e niente esce
+- Diminuisce, perché la cera si consuma // Aumenta, perché si formano nuovi gas // Diminuisce, perché la fiamma è leggera // Aumenta, perché la cera assorbe calore
+S La cera e l’ossigeno diventano CO₂ e vapore, che restano nel barattolo. La massa totale si conserva.
+D Per ottenere acqua dolce dall’acqua di mare la filtrazione con la carta non basta perché:
+= Gli ioni del sale passano attraverso i pori della carta
+- Il sale si attacca alla carta e poi si scioglie di nuovo // L’acqua di mare è troppo densa per passare dal filtro // Il sale evapora insieme all’acqua durante la filtrazione // La carta reagisce con il sale e si buca subito
+S Nella soluzione gli ioni sono sciolti uno per uno. Serve distillare, oppure una membrana finissima.
+D Quale di queste è una miscela omogenea?
+= L’aria pulita e secca
+- Il latte appena munto // La sabbia bagnata // Il sangue intero // La nebbia del mattino
+S I gas si mescolano del tutto. Il latte e il sangue sembrano uniformi, ma al microscopio si vedono goccioline e cellule.
+D Il ghiaccio secco (CO₂ solida) lasciato sul tavolo sparisce senza bagnarlo perché:
+= Passa direttamente da solido a gas
+- Fonde e il liquido evapora all’istante // Reagisce con l’ossigeno dell’aria // Si scioglie nel legno del tavolo // Diventa acqua, che poi evapora
+S È una sublimazione: a pressione normale la CO₂ non esiste come liquido.
+D In una pentola a pressione il cibo cuoce prima perché l’acqua:
+= Bolle a una temperatura più alta di 100 °C
+- Bolle a una temperatura più bassa di 100 °C // Contiene più calore a parità di temperatura // Evapora tutta e cuoce solo con il vapore // Diventa più densa e trattiene il sale
+S Con più pressione sul liquido, le molecole hanno bisogno di più energia per passare a vapore.
+D Un elemento e un composto hanno in comune che:
+= Hanno una composizione fissa
+- Si possono scomporre con una reazione // Sono formati da un solo tipo di atomi // Si separano con la filtrazione // Sono sempre solidi a temperatura ambiente
+S Sono tutte e due sostanze pure. Solo il composto però si può scomporre in sostanze più semplici.
+D Si versa olio in acqua e si aspetta. L’olio va sopra perché:
+= È meno denso e non si mescola con l’acqua
+- Ha molecole più piccole di quelle dell’acqua // È più viscoso e scorre lentamente // Evapora più in fretta e quindi sale // È più denso ma respinge l’acqua
+S La densità decide chi sta sopra. Che i due liquidi non si mescolino dipende invece dalla polarità.
+D Da quale osservazione si capisce che è avvenuta una reazione chimica?
+= Mescolando due liquidi limpidi si forma un solido giallo
+- Lo zucchero sparisce mescolandolo nell’acqua // La cera si ammorbidisce vicino a una fiamma // Lo specchio si appanna durante la doccia // Il ferro diventa rosso quando si scalda molto e poi torna grigio
+S Il solido è una sostanza nuova, un precipitato. Il ferro rovente emette luce ma raffreddandosi torna com’era.
+D Il vapore che esce da una pentola «si vede» poco sopra l’acqua. Quello che vediamo è:
+= Goccioline di acqua liquida che si è raffreddata
+- Vapore acqueo, che è un gas di colore bianco // Aria calda che sale e spinge via quella fredda intorno // Idrogeno e ossigeno separati dal calore // Sale e calcare trascinati dal calore
+S Il vapore acqueo è invisibile. A contatto con l’aria più fredda condensa in goccioline.
+D Una sostanza ha punto di fusione −39 °C e di ebollizione 357 °C. A 25 °C è:
+= Liquida
+- Solida // Gassosa // Un miscuglio di solido e liquido // Un miscuglio di liquido e gas
+S 25 °C sta fra le due temperature. È il mercurio, l’unico metallo liquido a temperatura ambiente.
+D Due campioni di acqua, uno di fiume e uno ottenuto in laboratorio da idrogeno e ossigeno, dopo la purificazione hanno:
+= Lo stesso rapporto fra le masse di idrogeno e ossigeno
+- Più ossigeno nel campione che viene dal fiume, perché è ossigenato // Punti di ebollizione diversi a pari pressione // Lo stesso volume, qualunque sia la massa // Più idrogeno nel campione fatto in laboratorio
+S È la legge delle proporzioni definite: la composizione non dipende dall’origine.
+D Per separare i globuli rossi dal plasma si usa la centrifuga perché i globuli rossi:
+= Sono più densi del plasma e vanno sul fondo
+- Sono più piccoli delle proteine del plasma // Si sciolgono nel plasma quando gira // Hanno carica elettrica e vengono attratti // Sono più leggeri del plasma e restano in alto
+S Girando in fretta la separazione che farebbe la gravità avviene in pochi minuti.
+D Un fiammifero bruciato non si può «sbruciare» perché:
+= Si sono formate sostanze nuove
+- Il legno ha perso tutto il suo calore // Gli atomi del legno sono stati distrutti // Il fumo pesa meno del legno di partenza // La cenere è legno in uno stato fisico diverso
+S Gli atomi ci sono ancora tutti, ma sono legati in altro modo, in gran parte in CO₂ e vapore acqueo.
+D L’alcol sulla pelle dà una sensazione di freddo perché:
+= Evaporando prende calore dalla pelle
+- È sempre più freddo dell’ambiente // Reagisce con la pelle assorbendo ossigeno // Congela per un istante sulla pelle // Impedisce al sangue di arrivare alla pelle
+S Per passare a vapore le molecole hanno bisogno di energia, e la prendono da quello che toccano.
+D Un cubetto di plastica affonda nell’alcol ma galleggia nell’acqua. La sua densità è:
+= Compresa fra quella dell’alcol e quella dell’acqua
+- Maggiore di quella dell’acqua // Minore di quella dell’alcol // Uguale a quella dell’acqua // Diversa a seconda del liquido in cui il cubetto si trova
+S Affonda in ciò che è meno denso di lui e galleggia su ciò che è più denso.
+D Quando si apre un profumo, dopo un po’ l’odore si sente in tutta la stanza, anche senza correnti d’aria, per:
+= Diffusione
+- Condensazione // Sublimazione // Decantazione // Fusione
+S Le molecole si muovono da sole in tutte le direzioni e si spostano da dove sono tante a dove sono poche.
+D Il punto di ebollizione dell’acqua in cima a una montagna è più basso perché:
+= La pressione dell’aria sul liquido è minore
+- L’acqua di montagna contiene meno sali // L’aria fredda raffredda la pentola // L’aria contiene meno ossigeno per la fiamma // La gravità trattiene meno le molecole
+S L’acqua bolle quando la pressione del suo vapore è uguale a quella dell’aria.
+D Un solido ha particelle ordinate, un liquido no. Quando un solido puro fonde, le particelle:
+= Restano le stesse, ma possono scorrere una sull’altra
+- Si dividono in particelle più piccole // Diventano più grandi e più morbide // Si allontanano fino a non toccarsi più, come in un gas // Perdono massa trasformandola in calore
+S Nel liquido sono ancora vicine. Si allontanano davvero solo quando passano a gas.
+V Una sostanza pura ha una temperatura di fusione precisa.
+V Nei passaggi di stato la massa non cambia.
+V Un composto ha proprietà diverse da quelle degli elementi che lo formano.
+V La densità di un gas diminuisce se si scalda a pressione costante.
+V La distillazione separa le sostanze in base alla temperatura di ebollizione.
+V Una soluzione è una miscela omogenea.
+V Uno stesso volume di sostanze diverse può avere masse diverse.
+F Una miscela ha sempre una composizione fissa. | la composizione di una miscela si può scegliere, quella di un composto no.
+F Un composto si può separare nei suoi elementi filtrandolo. | serve una reazione chimica.
+F Mentre il ghiaccio fonde la sua temperatura sale. | resta a 0 °C finché c’è ghiaccio.
+F La densità di un oggetto raddoppia se se ne prende il doppio. | raddoppiano massa e volume, e il rapporto non cambia.
+F L’evaporazione avviene solo alla temperatura di ebollizione. | dalla superficie un liquido evapora a qualsiasi temperatura.
+F Sciogliere il sale in acqua è una reazione che forma nuovi elementi. | gli elementi restano gli stessi e il sale si recupera facendo evaporare l’acqua.
+F Un elemento è formato da atomi con numeri atomici diversi. | tutti gli atomi di un elemento hanno lo stesso numero atomico.
+F In un recipiente chiuso una combustione fa diminuire la massa totale. | la massa si conserva, anche se parte dei prodotti è gas.
+# atomo
+T  | nome z a q | sodio-23 11 23 1; calcio-40 20 40 2; alluminio-27 13 27 3; magnesio-24 12 24 2; potassio-39 19 39 1; ferro-56 26 56 3; zinco-65 30 65 2; litio-7 3 7 1
+Q Uno ione di {nome} ha numero atomico {z} e carica +{q}. Quante particelle contiene in tutto, fra protoni, neutroni ed elettroni?
+= a + z - q
+X a + z // a + z + q // a - q // a
+S Protoni e neutroni insieme sono {a}; gli elettroni sono {z} − {q} = {z - q}.
+P Nel nucleo: {a}. // Elettroni: {z - q}. // {a} + {z - q} = {r}.
+T u | a p b q c | 24 80 25 10 26; 28 90 29 5 30; 20 90 21 1 22; 16 98 17 1 18; 54 10 56 85 57; 36 5 38 5 40; 50 10 52 80 53; 10 20 11 70 12
+Q Un elemento ha tre isotopi: massa {a} u al {p}%, {b} u al {q}% e {c} u per il resto. Quanto vale la massa atomica media?
+= (a * p + b * q + c * (100 - p - q)) / 100
+X (a + b + c) / 3 // (a * p + b * q) / 100 // (c * p + b * q + a * (100 - p - q)) / 100
+S È una media pesata: ogni massa conta quanto è abbondante. Il terzo isotopo è il {100 - p - q}%.
+P Terzo isotopo: 100 − {p} − {q} = {100 - p - q}%. // Somma pesata: {r} u.
+T eV | l | 620; 310; 248; 496; 400; 155; 124; 775
+Q L’energia di un fotone, in eV, è 1240 diviso la lunghezza d’onda in nm. Quanta energia ha un fotone di {l} nm?
+= 1240 / l
+X l / 1240 // 1240 - l // 2480 / l // 620 / l
+S Più la lunghezza d’onda è corta, più energia ha il fotone: 1240 : {l} = {r} eV.
+P E = 1240 : λ. // 1240 : {l} = {r} eV.
+T giorni | f t | 4 8; 8 6; 16 5; 2 14; 32 3; 8 60; 4 15; 16 2.5
+Q Di un isotopo radioattivo resta 1/{f} della quantità iniziale. Il tempo di dimezzamento è {t} giorni. Quanti giorni sono passati?
+= t * round(log10(f) / log10(2))
+X t * f // t / f if f != 2 else t * 3 // t * (round(log10(f) / log10(2)) + 1) // t * f / 2
+S Per arrivare a 1/{f} bisogna dimezzare {round(log10(f) / log10(2))} volte.
+P Dimezzamenti: {round(log10(f) / log10(2))}. // {round(log10(f) / log10(2))} · {t} = {r} giorni.
+T  | z k j | 92 1 2; 92 3 2; 90 2 0; 88 3 1; 94 2 1; 86 1 0; 90 4 2; 93 2 2
+Q Un nucleo con numero atomico {z} emette {k} particelle α e {j} particelle β⁻. Qual è il numero atomico finale?
+= z - 2 * k + j
+X z - 2 * k - j if j else z - 4 * k // z - 4 * k + j // z - k + j // z + 2 * k - j
+S Ogni α porta via 2 protoni, ogni β⁻ trasforma un neutrone in un protone.
+P Dopo le α: {z} − {2 * k} = {z - 2 * k}. // Dopo le β⁻: {z - 2 * k} + {j} = {r}.
+T  | nome c v | azoto 1s²_2s²_2p³ 3; ossigeno 1s²_2s²_2p⁴ 2; carbonio 1s²_2s²_2p² 2; fosforo [Ne]_3s²_3p³ 3; ferro [Ar]_3d⁶_4s² 4; cloro [Ne]_3s²_3p⁵ 1; manganese [Ar]_3d⁵_4s² 5; cobalto [Ar]_3d⁷_4s² 3
+Q La configurazione dell’atomo di {nome} è {c}. Quanti elettroni spaiati ha nello stato fondamentale?
+= v
+X v + 1 // v + 2 // v + 3 // v - 1
+S Negli orbitali della stessa energia gli elettroni si mettono prima uno per orbitale e poi si accoppiano: ne restano {r} da soli.
+P Si guardano solo gli orbitali non pieni. // Si distribuiscono gli elettroni uno per orbitale, poi in coppia. // Spaiati: {r}.
+T · 10⁻²³ g | nome m | carbonio 12; ossigeno 16; ferro 56; calcio 40; elio 4; argento 108; magnesio 24; zolfo 32
+Q Una mole di {nome} pesa {m} g e contiene 6,02 · 10²³ atomi. Quanto pesa un atomo?
+= m / 6.02
+X m * 6.02 // 6.02 / m // m // m / 60.2
+S Si divide la massa di una mole per il numero di atomi: {m} : 6,02 = {r}, con 10⁻²³.
+P {m} : (6,02 · 10²³). // = {r} · 10⁻²³ g.
+T · 10¹⁴ Hz | l | 600; 500; 400; 300; 750; 250; 1000; 1500
+Q La luce viaggia a 3 · 10⁸ m/s. Quale frequenza ha una radiazione con lunghezza d’onda di {l} nm?
+= 3000 / l
+X l / 300 // l * 3 / 100 // 300 / l // 6000 / l
+S La frequenza è velocità diviso lunghezza d’onda: 3 · 10⁸ : ({l} · 10⁻⁹) = {r} · 10¹⁴ Hz.
+P f = c : λ. // λ = {l} · 10⁻⁹ m. // f = {r} · 10¹⁴ Hz.
+T MBq | a t h | 800 18 6; 400 12 6; 640 6 2; 320 220 110; 960 24 6; 1000 330 110; 480 8 2; 200 24 8
+Q Un tracciante per una scintigrafia ha un’attività di {a} MBq e si dimezza ogni {h} unità di tempo. Quale attività resta dopo {t} unità di tempo?
+= a / 2 ** (t ~ h)
+X a / (t ~ h) if t ~ h != 2 else a / 8 // a - a / 2 ** (t ~ h) // a / 2 ** (t ~ h + 1) // a / 2 ** (t ~ h - 1)
+S Passano {t} : {h} = {t ~ h} dimezzamenti, e ogni volta l’attività diventa la metà.
+P {t} : {h} = {t ~ h}. // {a} : {2 ** (t ~ h)} = {r} MBq.
+T elettroni | nome z q | nitrato_NO₃⁻ 31 -1; solfato_SO₄²⁻ 48 -2; ammonio_NH₄⁺ 11 1; carbonato_CO₃²⁻ 30 -2; idrossido_OH⁻ 9 -1; idronio_H₃O⁺ 11 1; fosfato_PO₄³⁻ 47 -3; cianuro_CN⁻ 13 -1
+Q I nuclei degli atomi che formano lo ione {nome} contengono in tutto {z} protoni. Quanti elettroni ha lo ione?
+= z - q
+X z // z + q // z - 2 * q // 2 * z
+S Senza carica gli elettroni sarebbero {z}, come i protoni. La carica dice quanti se ne aggiungono o se ne tolgono.
+P Protoni: {z}. // Elettroni nello ione: {r}.
+D Il sodio, scaldato in una fiamma, emette sempre luce gialla. Il colore dipende:
+= Dalla distanza in energia fra due livelli degli elettroni
+- Dalla temperatura della fiamma in cui si scalda // Dal numero di neutroni nel suo nucleo // Dalla quantità di sodio messa nella fiamma e dalla sua durata // Dalla reazione del sodio con l’azoto dell’aria
+S L’elettrone salta a un livello più alto e, tornando giù, emette sempre lo stesso salto di energia.
+D Il secondo elettrone del sodio è molto più difficile da togliere del primo perché:
+= Sta in un livello più interno e completo
+- È più pesante del primo elettrone // Il nucleo ha acquistato un protone // Ha una carica negativa più grande // Si trova più lontano dal nucleo
+S Perso il primo, il sodio ha la configurazione del neon, molto stabile.
+D Perché il cloro forma uno ione −1 e non +7, anche se ha 7 elettroni nel livello esterno?
+= Acquistarne uno costa molta meno energia che perderne sette
+- Il suo nucleo non può trattenere più di sette elettroni // Gli elettroni esterni sono respinti dal nucleo e non si staccano // Con sette elettroni in meno avrebbe carica negativa // Il cloro ha già il livello esterno completo
+S Con un solo elettrone in più arriva all’ottetto. Toglierne sette richiederebbe energie enormi.
+D Lo ione Mg²⁺ è molto più piccolo dell’atomo di magnesio perché:
+= Ha perso tutto il livello più esterno
+- Ha perso due protoni dal nucleo // Ha acquistato due elettroni nei livelli interni // I suoi neutroni si sono avvicinati // La sua massa si è ridotta della metà
+S Restano due livelli invece di tre, e lo stesso nucleo attira meno elettroni.
+D Le specie Na⁺, Ne e F⁻ hanno in comune:
+= Il numero di elettroni
+- Il numero di protoni // Il raggio // Il numero di massa // La carica
+S Ne hanno tutte 10. Il raggio invece cambia: più protoni attirano, più la nuvola si stringe.
+D Il potassio reagisce con l’acqua in modo più violento del litio perché il suo elettrone esterno:
+= È più lontano dal nucleo e si stacca più facilmente
+- È più vicino al nucleo e ha più energia // Fa coppia con un altro elettrone esterno // È attirato da un numero minore di protoni // Si trova in un livello già completo
+S Scendendo nel gruppo cresce la distanza dal nucleo e gli elettroni interni lo schermano.
+D Nel corpo un isotopo radioattivo dello iodio si accumula nella tiroide come lo iodio normale perché i due hanno:
+= Gli stessi elettroni, quindi la stessa chimica
+- La stessa massa, quindi lo stesso peso // Gli stessi neutroni, quindi la stessa stabilità // Lo stesso nucleo, quindi la stessa radiazione // La stessa densità, quindi lo stesso percorso
+S Le reazioni dipendono dagli elettroni. Per questo gli isotopi si usano come traccianti.
+D Una radiazione α è pericolosa soprattutto se la sorgente viene ingerita, perché:
+= Fuori la ferma già la pelle, dentro danneggia i tessuti vicini
+- Attraversa facilmente il corpo e arriva agli organi // Diventa radiazione γ quando tocca l’acqua // È fatta di elettroni veloci che bruciano la pelle // Non ha carica elettrica e nessun materiale riesce mai a fermarla
+S Le particelle α sono pesanti e cariche: fanno poca strada ma rilasciano molta energia lungo il percorso.
+D Il modello di Bohr spiega bene lo spettro dell’idrogeno ma non quello degli altri atomi perché:
+= Non tiene conto delle interazioni fra più elettroni
+- Non prevede l’esistenza del nucleo // Considera gli elettroni fermi in un punto dello spazio // Usa la massa sbagliata per il protone // Vale soltanto per gli atomi radioattivi
+S Con un solo elettrone il calcolo torna. Con due o più servono gli orbitali della meccanica quantistica.
+D Dire che un elettrone si trova in un orbitale 2p vuol dire che:
+= C’è una regione in cui è più probabile trovarlo
+- Percorre un’orbita circolare intorno al nucleo // Oscilla fra due punti fissi dell’atomo // Sta fermo a una distanza precisa dal nucleo // Si divide in due metà uguali
+S L’orbitale descrive una probabilità, non una traiettoria.
+D L’elio sta nel gruppo 18 anche se ha solo 2 elettroni perché:
+= Con 2 elettroni il suo unico livello è completo
+- I suoi 2 elettroni si trovano in un orbitale p // Reagisce facilmente con tutti i gas dello stesso gruppo // Ha 8 elettroni quando è allo stato gassoso // Il suo nucleo ha la stessa massa del neon
+S Il primo livello può ospitare solo 2 elettroni: è questo che lo rende un gas nobile.
+D Un elemento ha energia di prima ionizzazione molto bassa ed è un solido lucido. Con l’ossigeno formerà un ossido:
+= Basico, perché è un metallo
+- Acido, perché è un metallo // Acido, perché è un non metallo // Neutro, perché è un gas nobile // Basico, perché è un non metallo
+S Bassa energia di ionizzazione e lucentezza sono tipiche dei metalli, i cui ossidi con l’acqua danno basi.
+D Due elettroni dello stesso atomo non possono avere uguali tutti e quattro i numeri quantici. Quindi in un orbitale:
+= Stanno al massimo due elettroni, con spin opposto
+- Può stare soltanto un elettrone alla volta // Stanno due elettroni con lo stesso spin // Gli elettroni sono tanti quanti i protoni // Stanno fino a otto elettroni in coppie
+S È il principio di Pauli: l’orbitale fissa tre numeri quantici, resta solo lo spin, con due valori.
+D Il carbonio-14 di un reperto diminuisce nel tempo, mentre in un albero vivo resta costante perché l’albero:
+= Ne assorbe di nuovo dall’aria con la CO₂
+- Blocca la radioattività con la corteccia // Lo produce nelle foglie con la luce // Lo trasforma in carbonio-12 e lo elimina // Ha un tempo di dimezzamento più lungo
+S Con la morte lo scambio finisce e da quel momento il decadimento non viene più compensato.
+D Il raggio dell’argon è più piccolo di quello del sodio, anche se ha 7 elettroni in più, perché l’argon:
+= Ha più protoni che attirano lo stesso livello
+- Ha un livello elettronico in meno // Ha una massa atomica minore // Ha gli elettroni esterni più schermati da quelli interni // Ha meno neutroni nel nucleo
+S Lungo il periodo il livello esterno è sempre il terzo, ma la carica del nucleo sale da 11 a 18.
+D In un tubo catodico i raggi si piegano verso il polo positivo. Thomson ne concluse che sono fatti di:
+= Particelle con carica negativa
+- Particelle con carica positiva // Particelle senza carica // Luce di energia molto alta // Atomi interi del gas nel tubo
+S Cariche opposte si attirano: aveva scoperto l’elettrone.
+D L’affinità elettronica dei gas nobili è praticamente nulla perché:
+= Un elettrone in più andrebbe in un livello nuovo e lontano
+- Il loro nucleo ha perso la carica positiva // Hanno già un elettrone in più dei protoni // Sono gas, e una sostanza gassosa non può mai catturare elettroni // Il loro livello esterno ha un solo posto libero
+S Il livello esterno è pieno: l’elettrone aggiunto sarebbe ben poco trattenuto.
+D Per spostare un elettrone dal livello 1 al livello 2 servono 10,2 eV. Un fotone di 9 eV:
+= Non viene assorbito e l’elettrone resta dov’è
+- Lo porta poco sotto il livello 2 // Viene assorbito e poi manca solo 1,2 eV // Strappa l’elettrone dall’atomo // Lo porta al livello 2 più lentamente
+S I livelli sono gradini: o l’energia corrisponde al salto, o il fotone passa oltre.
+D Il rame ha configurazione [Ar] 3d¹⁰ 4s¹ e non 3d⁹ 4s² perché:
+= Un sottolivello d completo è più stabile
+- Il rame ha un protone in meno del previsto // Il 4s può contenere un solo elettrone // Il 3d è sempre pieno in tutti i metalli // Gli elettroni 4s sono più vicini al nucleo
+S La differenza di energia fra 4s e 3d è piccola, e riempire il 3d conviene.
+D Un atomo di un elemento ha 17 protoni, 20 neutroni e 18 elettroni. È:
+= Uno ione negativo del cloro
+- Un atomo neutro di argon // Uno ione positivo del cloro // Un isotopo neutro del cloro // Uno ione negativo dell’argon
+S L’elemento lo decidono i protoni: 17 è il cloro. Un elettrone in più dà la carica −1.
+V Gli isotopi di un elemento hanno lo stesso numero di protoni.
+V L’energia di ionizzazione aumenta da sinistra a destra lungo un periodo.
+V Un catione è più piccolo dell’atomo da cui deriva.
+V La massa di un atomo sta quasi tutta nel nucleo.
+V Un orbitale contiene al massimo due elettroni.
+V Il numero atomico decide di quale elemento si tratta.
+V Gli elementi dello stesso gruppo hanno proprietà chimiche simili.
+F Un elettrone che scende di livello assorbe luce. | scendendo emette luce, la assorbe quando sale.
+F I neutroni hanno carica negativa. | non hanno carica.
+F Il numero di massa conta protoni ed elettroni. | conta protoni e neutroni.
+F Il raggio atomico diminuisce scendendo lungo un gruppo. | aumenta, perché si aggiungono livelli.
+F Nell’emissione α il numero atomico aumenta di 2. | diminuisce di 2, perché escono due protoni.
+F Il fluoro è l’elemento meno elettronegativo. | è il più elettronegativo.
+F Un anione ha più protoni che elettroni. | ha più elettroni che protoni.
+F Dopo due tempi di dimezzamento un isotopo è sparito. | ne resta ancora un quarto.
+# legami
+T  | nome v | ammoniaca_NH₃ 1; acqua_H₂O 2; difluoruro_di_xeno_XeF₂ 3; tricloruro_di_fosforo_PCl₃ 1; tetrafluoruro_di_zolfo_SF₄ 1; trifluoruro_di_cloro_ClF₃ 2; tetrafluoruro_di_xeno_XeF₄ 2; diossido_di_zolfo_SO₂ 1
+Q Quante coppie di elettroni non condivise ha l’atomo centrale nella molecola di {nome}?
+= v
+X v + 1 // v + 2 // v + 3 // v + 4
+S Dagli elettroni esterni dell’atomo centrale si tolgono quelli usati nei legami; quelli che restano si dividono in coppie.
+P Si contano gli elettroni di valenza dell’atomo centrale. // Si tolgono quelli impegnati nei legami. // Ne restano {2 * v}, cioè {r} per coppia.
+T elettroni | nome v q | nitrato_NO₃⁻ 23 -1; solfato_SO₄²⁻ 30 -2; ammonio_NH₄⁺ 9 1; carbonato_CO₃²⁻ 22 -2; fosfato_PO₄³⁻ 29 -3; idronio_H₃O⁺ 9 1; nitrito_NO₂⁻ 17 -1; ipoclorito_ClO⁻ 13 -1
+Q Gli atomi che formano lo ione {nome} hanno in tutto {v} elettroni di valenza. Quanti ne vanno disposti nella formula di Lewis dello ione?
+= v - q
+X v // v + q // v - 2 * q // v - q + 8
+S Una carica negativa vuol dire elettroni in più, una positiva elettroni in meno: {v} diventa {r}.
+P Elettroni degli atomi: {v}. // Corretti per la carica: {r}.
+T  | a b | 8 2; 10 4; 6 0; 8 4; 10 6; 10 5; 8 3; 2 0
+Q In una molecola {a} elettroni di valenza stanno in orbitali di legame e {b} in orbitali di antilegame. Quanto vale l’ordine di legame?
+= (a - b) / 2
+X a - b // (a + b) / 2 // a / 2 if b else 4 // b / 2 if b > 2 else 5
+S Gli elettroni di antilegame indeboliscono il legame: ({a} − {b}) : 2 = {r}.
+P {a} − {b} = {a - b}. // {a - b} : 2 = {r}.
+T  | nome t p | nello_ione_carbonato 4 3; nel_benzene 9 6; nell’ozono 3 2; nello_ione_solfato_(con_due_doppi_legami) 6 4; nello_ione_acetato 3 2; nello_ione_fosfato_(con_un_doppio_legame) 5 4
+Q Per la risonanza {nome} {t} legami si dividono in parti uguali fra {p} posizioni. Qual è l’ordine medio di ogni legame?
+= t / p
+X p / t // t - p // 2 // 1
+S I legami sono tutti uguali fra loro, a metà strada fra semplici e doppi: {t} : {p} = {r}.
+P Legami totali: {t}. // Posizioni: {p}. // {t} : {p} = {r}.
+T  | nome v p | etilene_C₂H₄ 5 1; acetilene_C₂H₂ 3 2; propano_C₃H₈ 10 0; benzene_C₆H₆ 12 3; acido_cianidrico_HCN 2 2; anidride_carbonica_CO₂ 2 2; acido_acetico_CH₃COOH 7 1; etanolo_C₂H₅OH 8 0
+Q Quanti legami σ ci sono in una molecola di {nome}?
+= v
+X v + p if p else v + 2 // v - 1 // v + 1 // v + 3
+S Fra due atomi legati c’è sempre un solo σ. I legami doppi e tripli aggiungono π, qui {p}.
+P Si conta un σ per ogni coppia di atomi legati. // Totale: {r}.
+T kJ/mol | nome k e | acqua 2 463; ammoniaca 3 391; metano 4 413; tetracloruro_di_carbonio 4 339; acido_solfidrico 2 363; trifluoruro_di_azoto 3 283; fosfina 3 322; tetrafluoruro_di_carbonio 4 485
+Q Nella molecola di {nome} ci sono {k} legami uguali, da {e} kJ/mol ciascuno. Quanta energia serve per romperli tutti?
+= k * e
+X e // e / k // (k + 1) * e // (k - 1) * e if k > 2 else 4 * e
+S Rompere un legame costa sempre energia, e i legami sono {k}: {k} · {e} = {r}.
+P Legami da rompere: {k}. // {k} · {e} = {r} kJ/mol.
+T ioni | c a p q | Al³⁺ SO₄²⁻ 3 2; Ca²⁺ PO₄³⁻ 2 3; Na⁺ CO₃²⁻ 1 2; Mg²⁺ Cl⁻ 2 1; K⁺ PO₄³⁻ 1 3; Al³⁺ PO₄³⁻ 3 3; Al³⁺ F⁻ 3 1; Sr²⁺ O²⁻ 2 2
+Q Un sale è formato da ioni {c} e {a}. Quanti ioni ci sono in tutto nella sua formula minima?
+= mcm(p, q) ~ p + mcm(p, q) ~ q
+X p + q if p != q else 6 // p * q if p * q != p + q else 8 // 1 // mcm(p, q) ~ p + mcm(p, q) ~ q + 1
+S Le cariche positive e negative devono essere uguali: {mcm(p, q) ~ p} di {c} e {mcm(p, q) ~ q} di {a}.
+P Carica comune: {mcm(p, q)}. // {mcm(p, q) ~ p} + {mcm(p, q) ~ q} = {r} ioni.
+T g/mol | nome m x | CuSO₄ 160 5; Na₂CO₃ 106 10; CaCl₂ 111 2; MgSO₄ 120 7; FeSO₄ 152 7; CaSO₄ 136 2; Na₂SO₄ 142 10; CoCl₂ 130 6
+Q Il sale {nome} (massa molare {m} g/mol) cristallizza con {x} molecole d’acqua (18 g/mol) per ogni unità. Qual è la massa molare del sale idrato?
+= m + 18 * x
+X m + 18 // m + x // 18 * x // m * x
+S All’unità di sale si aggiungono {x} molecole d’acqua: {m} + {x} · 18 = {r}.
+P Acqua: {x} · 18 = {18 * x} g/mol. // {m} + {18 * x} = {r} g/mol.
+T pm | a b x y | C O 76 66; C H 76 31; C Cl 76 102; N H 71 31; C N 76 71; O H 66 31; C Br 76 120; S H 105 31
+Q Il raggio covalente di {a} è {x} pm e quello di {b} è {y} pm. Quanto è lungo, circa, un legame semplice {a}−{b}?
+= x + y
+X (x + y) / 2 // 2 * x + 2 * y // x - y if x > y else y - x // x * 2
+S La distanza fra i due nuclei è la somma dei raggi: {x} + {y} = {r} pm. Un legame doppio sarebbe più corto.
+P Si sommano i due raggi. // {x} + {y} = {r} pm.
+T  | dove v l k | dell’azoto_nello_ione_NH₄⁺ 5 0 8; dell’ossigeno_nello_ione_H₃O⁺ 6 2 6; del_boro_nello_ione_BF₄⁻ 3 0 8; dell’ossigeno_nello_ione_OH⁻ 6 6 2; del_carbonio_in_CO 4 2 6; dell’ossigeno_in_CO 6 2 6; dell’azoto_in_HNO₃ 5 0 8; dell’azoto_nello_ione_NH₂⁻ 5 4 4
+Q La carica formale è: elettroni di valenza − elettroni non condivisi − metà di quelli nei legami. Quanto vale quella {dove} ({v} di valenza, {l} non condivisi, {k} nei legami)?
+= v - l - k / 2
+X v - l - k // l + k / 2 - v // v - l // 0 - v
+S {v} − {l} − {k / 2} = {r}. Dice quanti elettroni l’atomo ha in più o in meno rispetto a quando è da solo.
+P Metà degli elettroni di legame: {k / 2}. // {v} − {l} − {k / 2} = {r}.
+D L’acqua sale in un tubicino di vetro sottile e il mercurio scende. La differenza dipende:
+= Dalle attrazioni fra il liquido e il vetro
+- Dal peso delle singole molecole dei due liquidi // Dalla temperatura di ebollizione // Dal colore e dalla trasparenza // Dalla quantità di liquido presente
+S L’acqua forma legami a idrogeno con il vetro. Gli atomi di mercurio preferiscono stare fra loro.
+D BF₃ è apolare e NH₃ è polare, anche se tutte e due hanno tre legami polari, perché:
+= In NH₃ la coppia non condivisa rende la molecola non simmetrica
+- In BF₃ i legami sono ionici e in NH₃ covalenti // In NH₃ gli atomi stanno tutti sullo stesso piano // Il boro è più elettronegativo del fluoro // In BF₃ la coppia non condivisa sul boro bilancia i tre atomi di fluoro
+S BF₃ è un triangolo piatto e i tre dipoli si annullano. NH₃ è una piramide e si sommano.
+D Fra butano e 2-metilpropano, con la stessa formula C₄H₁₀, bolle a temperatura più alta il butano perché:
+= La catena lunga offre più superficie di contatto
+- I suoi legami C−C sono più forti // Ha una massa molare maggiore // Forma legami a idrogeno fra le catene // Ha una molecola più polare
+S Fra molecole apolari contano le forze di London, che crescono con la superficie che si tocca.
+D L’ossido di magnesio fonde a 2850 °C, il cloruro di sodio a 801 °C. La differenza si spiega soprattutto con:
+= Ioni di carica doppia, che si attirano di più
+- Atomi più pesanti, che si muovono di meno // Legami covalenti al posto di quelli ionici // Un numero maggiore di ioni in ogni grammo di cristallo // La presenza di ossigeno, che non brucia
+S L’attrazione fra ioni cresce con il prodotto delle cariche: 2 · 2 contro 1 · 1.
+D Una sostanza è dura, fonde sopra 3000 °C e non conduce la corrente né da solida né da fusa. È un solido:
+= Covalente reticolare
+- Ionico // Metallico // Molecolare polare // Molecolare apolare
+S Tutti gli atomi sono uniti da legami covalenti in un’unica rete, come nel diamante.
+D Nel ghiaccio ogni molecola d’acqua può fare al massimo quattro legami a idrogeno: due con i suoi H e due con:
+= Le due coppie non condivise dell’ossigeno
+- I due neutroni in più dell’ossigeno // Gli altri due atomi di idrogeno liberi // I due elettroni persi dall’idrogeno // Le due cariche positive dell’ossigeno
+S Le coppie non condivise attirano gli idrogeni delle molecole vicine.
+D HF è un gas a 25 °C ma bolle a temperatura molto più alta di HCl perché le sue molecole:
+= Si attirano con legami a idrogeno
+- Sono più pesanti di quelle di HCl // Sono unite da legami ionici // Sono più grandi e più deformabili // Si dividono in ioni quando bollono
+S Il fluoro è piccolo e molto elettronegativo. Per massa, HCl dovrebbe bollire più in alto.
+D Un legame fra due atomi con elettronegatività 0,9 e 3,0 è:
+= Prevalentemente ionico
+- Covalente puro // Covalente poco polare // Metallico // A idrogeno
+S La differenza è 2,1, sopra il valore di circa 1,7–1,9 che si usa come confine.
+D Il legame doppio C=C è più forte di quello semplice, ma non il doppio, perché:
+= Il legame π è più debole del σ
+- Il legame σ sparisce quando si forma il π // Il carbonio può fare solo un legame forte // I due atomi si allontanano fra loro // Il secondo legame è di tipo ionico
+S Nel π gli orbitali si sovrappongono di lato, meno bene che nel σ. Per questo si apre più facilmente.
+D Intorno a un doppio legame C=C la molecola non può ruotare liberamente perché:
+= Si romperebbe il legame π
+- I due atomi di carbonio sono troppo pesanti // Gli idrogeni si respingono e la bloccano // Il legame σ è troppo corto per girare // Gli elettroni del nucleo la trattengono
+S Ruotando, gli orbitali p non sono più affiancati. Da qui nascono gli isomeri cis e trans.
+D L’angolo H−O−H dell’acqua è 104,5° e non 109,5° perché:
+= Le coppie non condivise occupano più spazio
+- Gli atomi di idrogeno si attirano fra loro // L’ossigeno ha solo due legami e nessuna coppia // Il legame O−H è più lungo del normale // La molecola è lineare ma vibra continuamente
+S Quattro coppie vanno verso i vertici di un tetraedro, ma quelle libere spingono di più e chiudono l’angolo.
+D Quale coppia di sostanze si mescola bene?
+= Esano e olio di semi
+- Acqua e benzina // Acqua e olio di semi // Etanolo e sabbia // Acqua ed esano
+S Il simile scioglie il simile: esano e olio sono tutti e due apolari.
+D In un metallo solido la corrente passa perché:
+= Alcuni elettroni sono liberi di muoversi in tutto il cristallo
+- Gli ioni positivi scorrono da un estremo all’altro // I nuclei si scambiano protoni con i vicini // Gli atomi si caricano e saltano fra gli strati // I legami covalenti si rompono e si riformano da un atomo all’altro
+S Gli ioni restano al loro posto: è la nuvola di elettroni condivisi che si sposta.
+D La molecola di O₂ è attratta da un magnete. Vuol dire che ha:
+= Elettroni spaiati
+- Una carica positiva // Legami polari // Un legame ionico // Atomi di ferro
+S La formula di Lewis non lo fa vedere: lo spiega la teoria degli orbitali molecolari, con due elettroni spaiati.
+D Il cristallo di NaCl si spezza in modo netto se lo si colpisce perché, spostando uno strato:
+= Ioni con la stessa carica si trovano di fronte
+- Gli elettroni liberi escono dal cristallo // I legami covalenti si allungano e si rompono // Gli ioni diventano atomi neutri // Le molecole di NaCl si separano una a una
+S La repulsione separa i due pezzi. Nei metalli non accade, perché gli elettroni tengono insieme gli strati.
+D Il carbonio forma quattro legami uguali nel metano, anche se ha due elettroni 2s e due 2p, grazie:
+= Agli orbitali ibridi sp³
+- Agli orbitali ibridi sp² // Agli orbitali d vuoti // Alla carica dello ione C⁴⁺ // Alle coppie non condivise
+S Un orbitale s e tre p si combinano in quattro orbitali equivalenti, diretti verso i vertici di un tetraedro.
+D Nella doppia elica del DNA i due filamenti si separano facilmente senza rompersi perché fra loro ci sono:
+= Legami a idrogeno, più deboli dei covalenti
+- Legami covalenti, più deboli degli ionici // Legami ionici fra i gruppi fosfato dei due filamenti // Legami metallici con ioni di magnesio // Nessun legame, solo l’acqua intorno
+S Lungo ogni filamento i legami sono covalenti e reggono. Fra i filamenti bastano enzimi o un po’ di calore.
+D Fra Cl₂, Br₂ e I₂ il primo è un gas, il secondo un liquido e il terzo un solido perché scendendo nel gruppo:
+= Le nuvole elettroniche più grandi si attirano di più
+- I legami dentro le molecole diventano più forti // Le molecole diventano sempre più polari // Compaiono legami a idrogeno fra molecole // Gli atomi perdono elettroni e si caricano
+S Sono le forze di London, più intense quando gli elettroni sono tanti e facili da spostare.
+D L’atomo di fosforo può formare cinque legami (PCl₅), quello di azoto no, perché il fosforo:
+= È più grande e può circondarsi di cinque atomi
+- Ha due elettroni di valenza in più dell’azoto // È più elettronegativo dell’azoto // Forma solo legami ionici con il cloro // Ha un numero di massa più che doppio
+S Dal terzo periodo in giù l’atomo centrale può superare l’ottetto. L’azoto è troppo piccolo.
+D Un sale si scioglie in acqua quando le molecole d’acqua:
+= Circondano gli ioni e compensano l’attrazione del cristallo
+- Trasformano gli ioni in atomi neutri // Formano legami covalenti con tutti gli ioni // Spingono gli ioni con il loro peso finché il cristallo si sbriciola // Si dividono tutte in H⁺ e OH⁻
+S È l’idratazione. Se l’attrazione fra gli ioni è troppo forte, il sale resta quasi tutto solido.
+V Il legame a idrogeno è più debole di un legame covalente.
+V Un legame triplo è più corto di uno semplice fra gli stessi atomi.
+V Una molecola con legami polari può essere apolare.
+V I composti ionici fusi conducono la corrente.
+V Le forze di London esistono fra tutte le molecole.
+V In un legame dativo i due elettroni vengono dallo stesso atomo.
+V La molecola CO₂ è lineare.
+F Il metano ha forma quadrata piana. | è un tetraedro, con angoli di 109,5°.
+F Un legame doppio è formato da due legami σ. | è formato da un σ e da un π.
+F Nel legame ionico gli elettroni sono condivisi in parti uguali. | passano da un atomo all’altro e si formano ioni.
+F Quando l’acqua bolle si rompono i legami O−H. | si rompono solo i legami a idrogeno fra molecole diverse.
+F Le molecole apolari si sciolgono bene in acqua. | si sciolgono meglio in solventi apolari.
+F Il legame fra due atomi uguali è polare. | l’elettronegatività è la stessa e gli elettroni stanno a metà strada.
+F L’idrogeno nelle molecole raggiunge l’ottetto. | gli bastano 2 elettroni.
+F I metalli formano di solito anioni. | tendono a cedere elettroni e a formare cationi.
+# moli
+T % | nome m x | CuSO₄·5H₂O 160 5; CaSO₄·2H₂O 136 2; MgSO₄·7H₂O 120 7; Na₂CO₃·10H₂O 106 10; CaCl₂·2H₂O 111 2; Na₂SO₄·10H₂O 142 10; FeSO₄·7H₂O 152 7; CoCl₂·6H₂O 130 6
+Q Quale percentuale in massa di {nome} è acqua? (sale anidro {m} g/mol, acqua 18 g/mol)
+= 18 * x / (m + 18 * x) * 100
+X 18 * x / m * 100 // 18 / (m + 18) * 100 // m / (m + 18 * x) * 100
+S L’acqua pesa {18 * x} g su {m + 18 * x} g di sale idrato.
+P Acqua: {x} · 18 = {18 * x}. // Totale: {m + 18 * x}. // {18 * x} : {m + 18 * x} · 100 ≈ {r}%.
+T L | m | 12; 6; 48; 3; 36; 2.4; 18; 60
+Q Il magnesio reagisce così: Mg + 2 HCl → MgCl₂ + H₂. Quanti litri di H₂ a 0 °C e 1 atm si ottengono da {m} g di Mg (24 g/mol, volume molare 22,4 L)?
+= m / 24 * 22.4
+X m / 24 * 44.8 // m * 22.4 // m / 24 * 11.2 // m / 24
+S {m} g sono {m / 24} mol di Mg, e ogni mole di Mg libera una mole di H₂.
+P {m} : 24 = {m / 24} mol. // {m / 24} · 22,4 = {r} L.
+T % | a b | 80 50; 90 80; 75 60; 95 40; 70 70; 60 50; 85 80; 90 60
+Q Un farmaco si prepara in due passaggi, con rese del {a}% e del {b}%. Qual è la resa complessiva?
+= a * b / 100
+X (a + b) / 2 // a + b - 100 if a + b > 100 else 5 // min(a, b) // 100 - a * b / 100
+S Il secondo passaggio lavora solo su quello che è rimasto dopo il primo: {a / 100} · {b / 100} = {a * b / 10000}.
+P {a / 100} · {b / 100} = {a * b / 10000}. // In percentuale: {r}%.
+T g/mol | n m | 0.25 11; 0.5 29; 2 92; 0.1 34.2; 0.2 20; 0.05 9; 1.5 90; 0.4 17.6
+Q {n} mol di una sostanza pesano {m} g. Qual è la sua massa molare?
+= m / n
+X m * n // n / m // m // m + n
+S La massa molare è il peso di una sola mole: {m} : {n} = {r}.
+P Massa molare = massa : moli. // {m} : {n} = {r} g/mol.
+T  | c h | 12 4; 24 6; 36 6; 24 4; 6 2; 48 10; 60 12; 18 4
+Q Un idrocarburo contiene {c} g di carbonio (12 g/mol) e {h} g di idrogeno (1 g/mol). Quanti atomi di H ci sono in media per ogni atomo di C?
+= h / (c / 12)
+X c / h // h / c * 100 // c / 12 / h // h
+S Le masse vanno trasformate in moli: {c / 12} mol di C e {h} mol di H.
+P C: {c} : 12 = {c / 12} mol. // H: {h} mol. // {h} : {c / 12} = {r}.
+T g | a x b y m | CO₂ 44 H₂O 18 9; CH₄ 16 O₂ 32 64; NaCl 58.5 NaOH 40 20; glucosio 180 H₂O 18 36; N₂ 28 CO₂ 44 88; CaCO₃ 100 CO₂ 44 22; H₂O 18 NH₃ 17 51; etanolo 46 CH₄ 16 8
+Q Quanti grammi di {a} ({x} g/mol) contengono lo stesso numero di molecole o unità di {m} g di {b} ({y} g/mol)?
+= m / y * x
+X m // m * y / x // m / y // x
+S Stesso numero di unità vuol dire stesse moli: {m} g di {b} sono {m / y} mol.
+P {m} : {y} = {m / y} mol. // {m / y} · {x} = {r} g.
+T mol | k a b | 2 3 10; 3 1 5; 2 0.5 4; 3 2 7; 5 1 6; 2 4 9; 3 0.5 2; 5 2 13
+Q Una reazione consuma {k} mol di B per ogni mole di A. Si mettono insieme {a} mol di A e {b} mol di B. Quante moli di B avanzano?
+= b - k * a
+X b - a // b - a / k // k * a // b
+S {a} mol di A ne consumano {k} · {a} = {k * a} di B. Il resto non reagisce.
+P B consumato: {k * a} mol. // {b} − {k * a} = {r} mol.
+T  | nome x y | CH₄ 1 4; C₃H₈ 3 8; C₅H₁₂ 5 12; C₂H₄ 2 4; C₄H₈ 4 8; C₇H₁₆ 7 16; C₆H₁₂ 6 12; C₁₀H₂₀ 10 20
+Q Si bilancia la combustione completa di una molecola di {nome}. Quante molecole di O₂ servono?
+= x + y / 4
+X x + y / 2 // x // y / 4 if y != 4 else 5 // x * 2 + y / 2
+S Ogni C diventa CO₂ e vuole 1 O₂, ogni quattro H diventano 2 H₂O e ne vogliono un altro.
+P Per il carbonio: {x}. // Per l’idrogeno: {y} : 4 = {y / 4}. // Totale: {r}.
+T mol | g k | 110 20; 88 50; 132 10; 100 44; 120 11; 99 40; 154 20; 66 100
+Q Un’auto emette {g} g di CO₂ per chilometro. Quante moli di CO₂ (44 g/mol) emette in {k} km?
+= g * k / 44
+X g * k // g / 44 // g * 44 / k // k / 44 * 100
+S In {k} km ne emette {g * k} g, che divisi per 44 danno {r} mol.
+P {g} · {k} = {g * k} g. // {g * k} : 44 = {r} mol.
+T % | nome k m | urea_CO(NH₂)₂ 2 60; nitrato_di_ammonio_NH₄NO₃ 2 80; ammoniaca_NH₃ 1 17; nitrato_di_potassio_KNO₃ 1 101; solfato_di_ammonio_(NH₄)₂SO₄ 2 132; glicina_C₂H₅NO₂ 1 75; caffeina_C₈H₁₀N₄O₂ 4 194; nitrato_di_sodio_NaNO₃ 1 85
+Q Quale percentuale in massa di {nome} ({m} g/mol) è azoto (14 g/mol)?
+= 14 * k / m * 100
+X 14 / m * 100 if k > 1 else 28 / m * 100 // k / m * 100 // 100 - 14 * k / m * 100
+S In ogni mole ci sono {14 * k} g di azoto su {m} g.
+P Azoto: {k} · 14 = {14 * k} g. // {14 * k} : {m} · 100 ≈ {r}%.
+D Si pesa 1 mol di ferro e 1 mol di piombo. Il piombo pesa di più perché:
+= I suoi atomi hanno una massa maggiore
+- Contiene un numero maggiore di atomi // I suoi atomi sono più vicini fra loro // Una mole di piombo occupa più spazio // Il piombo è più puro del ferro
+S Una mole è sempre lo stesso numero di atomi. Cambia quanto pesa ciascuno.
+D In una reazione fra gas 1 L di N₂ reagisce con 3 L di H₂. A pari temperatura e pressione questo riflette il rapporto fra:
+= Le moli dei reagenti
+- Le masse dei reagenti // Le densità dei reagenti // Le masse molari dei reagenti // Gli atomi nelle due molecole
+S È il principio di Avogadro: volumi uguali contengono lo stesso numero di molecole.
+D In laboratorio si pesa sempre un po’ meno prodotto del calcolato, ma una volta se ne pesa di più. La causa più probabile è:
+= Il prodotto è ancora umido o impuro
+- Si sono creati atomi durante la reazione // Il reagente limitante era in eccesso // La reazione è andata troppo veloce // La temperatura ha aumentato la massa
+S Oltre il 100% non si va: se il peso è troppo, c’è anche qualcos’altro, di solito il solvente.
+D Due composti hanno la stessa formula minima CH₂O. Vuol dire che hanno per forza uguale:
+= La composizione percentuale in massa
+- La massa molare // Il numero di atomi contenuti in ogni molecola // Il punto di fusione // La formula di struttura
+S Formaldeide, acido acetico e glucosio hanno tutti questa formula minima ma sono molto diversi.
+D Per una reazione A + 2 B → C si hanno 1 mol di A e 1 mol di B. Il reagente limitante è:
+= B, perché ne servirebbero 2 mol
+- A, perché ha il coefficiente più piccolo // Nessuno, perché le moli sono uguali // A, perché si consuma per primo // C, perché non è ancora presente
+S Con 1 mol di B si consuma solo mezza mole di A.
+D 0,5 mol di O₂ e 0,5 mol di O₃ hanno lo stesso numero di:
+= Molecole
+- Atomi // Grammi // Elettroni // Protoni
+S Le molecole sono uguali di numero, ma ogni O₃ ha un atomo in più.
+D Una equazione bilanciata ha sempre uguale, a destra e a sinistra:
+= Il numero di atomi di ogni elemento
+- Il numero totale di molecole // La somma dei coefficienti // Il numero di moli di gas // Il volume delle sostanze
+S In 2 H₂ + O₂ → 2 H₂O le molecole passano da 3 a 2, ma gli atomi sono gli stessi.
+D Un analista trova che un composto è per il 50% zolfo e il 50% ossigeno in massa (S = 32, O = 16). La formula minima è:
+= SO₂
+- SO // SO₃ // S₂O // S₂O₃
+S In 100 g ci sono 50 : 32 ≈ 1,56 mol di S e 50 : 16 ≈ 3,13 mol di O, cioè il doppio.
+D Se si dimezza la massa di un reagente in eccesso, che resta comunque in eccesso, il prodotto:
+= Resta lo stesso
+- Si dimezza // Raddoppia // Si riduce di un quarto // Non si forma
+S La quantità di prodotto la decide il reagente limitante.
+D Il numero di Avogadro collega:
+= Il numero di particelle e la quantità in moli
+- Il volume di un solido e la sua densità a 25 °C // La massa di un elettrone e la sua carica // La pressione di un gas e la sua temperatura // Il numero atomico e il numero di massa
+S È il numero di particelle in una mole: permette di passare da ciò che si pesa a ciò che si conta.
+D Brucia completamente 1 g di ciascuno: quale idrocarburo produce più CO₂?
+= Quello con la percentuale di carbonio più alta
+- Quello con la percentuale di idrogeno più alta // Quello con la massa molare più bassa // Tutti la stessa quantità, perché è sempre 1 g // Quello che brucia a temperatura più alta
+S Ogni atomo di carbonio diventa una molecola di CO₂. A pari massa conta quanto carbonio c’è.
+D Bilancia: Fe₂O₃ + CO → Fe + CO₂. I coefficienti sono:
+= 1, 3, 2, 3
+- 1, 1, 2, 1 // 2, 3, 4, 3 // 1, 2, 2, 2 // 1, 3, 1, 3
+S Fe₂O₃ cede 3 ossigeni, uno a ogni CO: ne servono 3, e si formano 2 Fe.
+D Una compressa effervescente pesa 4 g. Sciolta in 100 g d’acqua, alla fine il bicchiere pesa 103 g invece di 104. Manca:
+= Il gas che si è liberato
+- L’acqua che ha reagito sparendo // Il sale che è diventato energia // Il calore perso nella reazione // La massa delle bolle ancora nell’acqua
+S Si è formata CO₂, che è uscita. In un recipiente chiuso il peso non cambierebbe.
+D Per preparare 0,1 mol di un sale serve conoscere prima di tutto:
+= La sua massa molare
+- La sua densità // Il suo punto di fusione // La sua solubilità // Il volume molare dei gas
+S La bilancia misura grammi: la massa molare trasforma le moli in grammi.
+D Una molecola di vitamina B₁₂ contiene un atomo di cobalto (59 u), che è circa il 4,35% della massa. La massa molare è circa:
+= 1356 g/mol
+- 256 g/mol // 590 g/mol // 59 g/mol // 13 560 g/mol
+S 59 è il 4,35% del totale: 59 : 0,0435 ≈ 1356.
+D In 1 mol di Ca(NO₃)₂ ci sono 6 mol di atomi di ossigeno perché:
+= Il 2 fuori dalla parentesi moltiplica anche l’indice 3
+- Il calcio lega direttamente sei molecole di ossigeno dell’aria // L’azoto ha numero di ossidazione +6 // Ogni ione nitrato ha sei ossigeni // Si sommano 3, 2 e 1 della formula
+S Due ioni nitrato con tre ossigeni ciascuno: 2 · 3 = 6.
+D Un’industria preferisce la reazione in cui quasi tutti gli atomi dei reagenti finiscono nel prodotto utile perché:
+= Produce meno scarti a parità di resa
+- Avviene sempre più in fretta delle altre reazioni // Non ha bisogno di energia // Ha una resa superiore al 100% // Usa soltanto reagenti gassosi
+S È l’idea dell’economia atomica: una resa alta non basta, se per ogni molecola utile se ne butta un’altra.
+D Riscaldando KClO₃ con un catalizzatore si ottengono KCl e O₂. Da 2 mol di KClO₃ si formano:
+= 3 mol di O₂
+- 2 mol di O₂ // 6 mol di O₂ // 1 mol di O₂ // 1,5 mol di O₂
+S Ci sono 6 mol di atomi di ossigeno, che si uniscono a due a due.
+D Un campione di 1 g contiene più atomi se è fatto di:
+= Litio
+- Ferro // Piombo // Rame // Oro
+S Il litio ha gli atomi più leggeri dell’elenco, quindi in un grammo ce ne stanno di più.
+D La reazione 2 CO + O₂ → 2 CO₂ avviene in un recipiente chiuso. Alla fine il numero di molecole:
+= Diminuisce, ma la massa resta uguale
+- Aumenta, ma la massa resta uguale // Resta uguale, come la massa // Diminuisce insieme alla massa // Resta uguale, ma la massa aumenta
+S Da 3 molecole se ne formano 2. Gli atomi sono gli stessi, quindi anche la massa.
+V Una mole di qualsiasi sostanza contiene lo stesso numero di unità.
+V Il reagente limitante decide quanto prodotto si forma.
+V In una reazione la massa totale si conserva.
+V La formula molecolare è un multiplo intero di quella minima.
+V Un catalizzatore non compare fra i prodotti dell’equazione complessiva.
+V La resa percentuale confronta il prodotto ottenuto con quello previsto.
+V In 18 g di acqua ci sono 3 mol di atomi.
+F Una mole di O₂ pesa 16 g. | pesa 32 g, perché la molecola ha due atomi.
+F In una reazione le moli totali si conservano sempre. | si conservano gli atomi, le moli possono cambiare.
+F I coefficienti di un’equazione indicano i grammi. | indicano le molecole, o le moli.
+F 1 g di H₂ e 1 g di O₂ contengono lo stesso numero di molecole. | H₂ è molto più leggero e ne contiene 16 volte di più.
+F Bilanciando si possono cambiare gli indici delle formule. | così cambierebbe la sostanza: si cambiano solo i coefficienti.
+F Il reagente limitante è sempre quello con meno grammi. | contano le moli e i coefficienti.
+F Una mole di gas occupa 22,4 L a qualsiasi temperatura. | vale solo a 0 °C e 1 atm.
+F La massa molare si misura in grammi per litro. | si misura in grammi per mole.
+# gas
+T atm | p | 380; 1520; 190; 570; 608; 1140; 76; 912
+Q Un manometro segna {p} mmHg. Quante atmosfere sono (1 atm = 760 mmHg)?
+= p / 760
+X 760 / p // p / 1000 // p / 100
+S Si divide per i mmHg di un’atmosfera: {p} : 760 = {r}.
+P 1 atm = 760 mmHg. // {p} : 760 = {r} atm.
+T atm | p v q w | 2 3 4 1; 1 5 6 5; 3 2 1 2; 8 1 2 3; 5 4 2 2; 6 2 3 4; 1 2 4 4; 10 1 1 8
+Q Un recipiente da {v} L contiene gas a {p} atm, un altro da {w} L lo stesso gas a {q} atm. Si apre il rubinetto che li collega, a temperatura costante. Qual è la pressione finale?
+= (p * v + q * w) / (v + w)
+X p + q // (p + q) / 2 if v != w else p * q // abs(p - q) // (p * w + q * v) / (v + w)
+S Le quantità di gas si sommano, e il volume totale è {v + w} L: conta di più il recipiente più grande.
+P {p} · {v} + {q} · {w} = {p * v + q * w}. // {p * v + q * w} : {v + w} = {r} atm.
+T mL | v h | 5 10; 2 30; 10 20; 4 15; 1 40; 6 5; 3 20; 8 25
+Q A {h} m di profondità una bolla d’aria ha un volume di {v} mL. La pressione aumenta di 1 atm ogni 10 m e in superficie è 1 atm. Che volume avrà la bolla arrivata in superficie, a pari temperatura?
+= v * (1 + h / 10)
+X v * h / 10 // v / (1 + h / 10) // v + h / 10 // v
+S In profondità la pressione è {1 + h / 10} atm: in superficie è {1 + h / 10} volte minore e il volume {1 + h / 10} volte maggiore.
+P Pressione: 1 + {h} : 10 = {1 + h / 10} atm. // {v} · {1 + h / 10} = {r} mL.
+T mmHg | p v t | 760 24 25; 750 18 20; 740 32 30; 765 13 15; 758 26 27; 745 55 40; 755 9 10; 770 20 22
+Q Un gas raccolto su acqua a {t} °C ha pressione totale {p} mmHg. A quella temperatura il vapore acqueo esercita {v} mmHg. Qual è la pressione del solo gas?
+= p - v
+X p + v // p // v // p - 2 * v
+S Nel recipiente ci sono il gas e il vapore: la pressione totale è la somma delle due.
+P Legge di Dalton: totale = gas + vapore. // {p} − {v} = {r} mmHg.
+T palloncini | v p w | 10 121 3; 5 101 2; 20 61 4; 8 76 5; 50 161 8; 2 151 3; 40 91 6; 12 201 4
+Q Una bombola da {v} L contiene elio a {p} atm. Quanti palloncini da {w} L si possono riempire a 1 atm, se la bombola smette di dare gas quando arriva a 1 atm?
+= v * (p - 1) / w
+X v * p / w // (p - 1) / w * 10 // v * (p - 1) // p - 1
+S Escono solo i litri che la bombola può cedere fino a 1 atm: {v} · {p - 1} = {v * (p - 1)} L.
+P Gas che esce: {v} · ({p} − 1) = {v * (p - 1)} L a 1 atm. // {v * (p - 1)} : {w} = {r}.
+T  | a b | 300 1200; 200 800; 250 1000; 300 2700; 150 600; 400 900; 100 400; 200 450
+Q La temperatura di un gas passa da {a} K a {b} K. Per quante volte si moltiplica la velocità media delle molecole?
+= sqrt(b / a)
+X b / a // (b / a) ** 2 // b / a / 2 if b != 4 * a else 3 // 1
+S L’energia cresce come la temperatura, ma la velocità cresce come la sua radice: √{b / a} = {r}.
+P {b} : {a} = {b / a}. // √{b / a} = {r}.
+T g/L | d a b | 1.2 1 5; 1.8 1 3; 0.18 1 200; 1.25 1 4; 2 1 2.5; 1.4 2 5; 0.7 1 10; 3 2 7
+Q A {a} atm un gas ha densità {d} g/L. Quanto vale la densità a {b} atm, alla stessa temperatura?
+= d * b / a
+X d * a / b // d // d + b // d * b * 2
+S Comprimendo, la stessa massa sta in un volume più piccolo: la densità cresce come la pressione.
+P {b} : {a} = {b / a}. // {d} · {b / a} = {r} g/L.
+T g/mol | a x p b y | N₂ 28 80 O₂ 32; He 4 80 O₂ 32; CH₄ 16 75 CO₂ 44; H₂ 2 60 N₂ 28; N₂ 28 50 CO₂ 44; O₂ 32 25 He 4; N₂ 28 90 Ar 40; H₂ 2 25 CO 28
+Q Una miscela contiene il {p}% in moli di {a} ({x} g/mol) e il resto di {b} ({y} g/mol). Qual è la sua massa molare media?
+= (x * p + y * (100 - p)) / 100
+X (x + y) / 2 if p != 50 else x + y // x + y // (y * p + x * (100 - p)) / 100 // x * p / 100
+S È una media pesata sulle moli: {p / 100} · {x} + {(100 - p) / 100} · {y} = {r}.
+P {a}: {x * p / 100}. // {b}: {y * (100 - p) / 100}. // Somma: {r} g/mol.
+T mol | n p q | 10 5 3; 4 8 2; 6 12 10; 20 100 65; 3 6 4; 50 200 150; 8 10 7.5; 2 5 1
+Q Una bombola con {n} mol di gas perde da una valvola. A temperatura costante la pressione scende da {p} a {q} atm. Quante moli sono uscite?
+= n * (p - q) / p
+X n * q / p // p - q // n * (p - q) // n - (p - q) if n > p - q else n
+S A volume e temperatura fissi, moli e pressione vanno insieme: ne è rimasta la frazione {q / p}.
+P Rimaste: {n} · {q} : {p} = {n * q / p} mol. // Uscite: {n} − {n * q / p} = {r} mol.
+T L | eq a x b y v | N₂_+_3_H₂_→_2_NH₃ H₂ 3 NH₃ 2 10; 2_H₂_+_O₂_→_2_H₂O O₂ 1 H₂O 2 6; CH₄_+_2_O₂_→_CO₂_+_2_H₂O O₂ 2 CO₂ 1 5; 2_CO_+_O₂_→_2_CO₂ O₂ 1 CO₂ 2 8; C₃H₈_+_5_O₂_→_3_CO₂_+_4_H₂O O₂ 5 CO₂ 3 12; 2_SO₂_+_O₂_→_2_SO₃ O₂ 1 SO₃ 2 7; H₂_+_Cl₂_→_2_HCl Cl₂ 1 HCl 2 9; 4_NH₃_+_5_O₂_→_4_NO_+_6_H₂O O₂ 5 NO 4 8
+Q Nella reazione {eq} tutte le sostanze sono gas, alla stessa temperatura e pressione. Quanti litri di {a} servono per ottenere {v} L di {b}?
+= v * x / y
+X v // v * y / x // v * x // v * y
+S Fra gas nelle stesse condizioni i volumi stanno come i coefficienti: {x} di {a} per {y} di {b}.
+P Rapporto: {x} : {y}. // {v} · {x} : {y} = {r} L.
+D Una lattina vuota con un po’ d’acqua viene scaldata, poi capovolta nell’acqua fredda. Si schiaccia perché:
+= Il vapore condensa e dentro la pressione crolla
+- L’acqua fredda la spinge verso il basso // Il metallo caldo diventa morbido come cera // Il vapore si dilata e tira le pareti // L’aria di fuori diventa più pesante
+S Il vapore aveva cacciato l’aria. Quando torna liquido, fuori resta la pressione atmosferica e dentro quasi niente.
+D Una bottiglia di plastica chiusa in cima a una montagna, portata al mare, si accartoccia perché:
+= La pressione esterna è diventata maggiore di quella interna
+- L’aria nella bottiglia è uscita dal tappo durante tutta la discesa // L’aria interna si è trasformata in acqua // La plastica si restringe con il caldo // Le molecole dentro hanno perso massa
+S Dentro c’è ancora l’aria a bassa pressione della montagna.
+D Ammoniaca (17 g/mol) e acido cloridrico (36,5 g/mol) partono dai due capi di un tubo. Il fumo bianco si forma dove si incontrano, cioè:
+= Più vicino al capo dell’acido cloridrico
+- Esattamente a metà del tubo // Più vicino al capo dell’ammoniaca // Al capo da cui parte l’ammoniaca // In tutto il tubo nello stesso istante
+S L’ammoniaca è più leggera, quindi più veloce, e nello stesso tempo fa più strada.
+D Per un gas perfetto si suppone che le molecole:
+= Non si attirino e abbiano volume trascurabile
+- Siano ferme finché il gas non viene scaldato dall’esterno // Si attirino quando la pressione è bassa // Perdano energia a ogni urto con le pareti // Abbiano tutte la stessa velocità
+S Gli urti sono elastici e le velocità sono diverse fra loro: è la media a dipendere dalla temperatura.
+D A quale temperatura la pressione di un gas perfetto diventerebbe zero?
+= 0 K
+- 0 °C // −100 °C // 273 K // 100 K
+S A zero kelvin le molecole non urterebbero più le pareti. I gas veri diventano liquidi prima.
+D Se si gonfia una gomma con altra aria, a volume e temperatura quasi uguali, la pressione sale perché:
+= Aumentano gli urti sulle pareti ogni secondo
+- Le molecole diventano più veloci // Le molecole diventano più pesanti // Aumenta l’attrazione fra molecole // Ogni urto diventa più forte
+S Ci sono più molecole. La velocità media dipende solo dalla temperatura.
+D Una siringa chiusa contiene 20 mL d’aria. Per ridurli a 10 mL a temperatura costante bisogna:
+= Raddoppiare la pressione
+- Dimezzare la pressione // Aggiungere una pressione di 10 atm // Quadruplicare la pressione // Lasciare uguale la pressione
+S A temperatura costante il prodotto fra pressione e volume non cambia.
+D A 0 °C e 1 atm, 1 mol di elio e 1 mol di CO₂ occupano quasi lo stesso volume perché:
+= Le molecole sono piccolissime rispetto allo spazio vuoto
+- Hanno la stessa massa // Contengono lo stesso numero di atomi, anche se di massa diversa // Hanno la stessa velocità // Hanno la stessa densità
+S In un gas il volume è quasi tutto vuoto, e la grandezza delle molecole conta poco.
+D Il volume di un pallone messo in freezer (da 27 °C a −18 °C) diminuisce. La diminuzione è di circa il:
+= 15%
+- 45% // 66% // 5% // 85%
+S Contano i kelvin: 255 : 300 = 0,85, cioè il 15% in meno. Con i gradi Celsius il conto non ha senso.
+D In un’auto parcheggiata l’airbag si gonfia in pochi millesimi di secondo. Il principio è che:
+= Una reazione produce in fretta molto gas da un solido
+- L’aria esterna viene aspirata nel sacco da una piccola pompa // Un liquido si congela e aumenta di volume // Il sacco è già gonfio ma piegato // Un gas viene raffreddato e si dilata
+S Poche decine di grammi di solido diventano decine di litri di azoto.
+D Perché negli aerei la cabina è pressurizzata?
+= A 10 000 m la pressione parziale dell’ossigeno è troppo bassa
+- A 10 000 m l’aria contiene soprattutto anidride carbonica // A 10 000 m la pressione dell’aria è troppo alta // A 10 000 m l’ossigeno diventa liquido // A 10 000 m la percentuale di ossigeno è circa il 5%
+S La percentuale resta il 21%, ma di una pressione totale molto piccola.
+D Un subacqueo che respira aria a 30 m di profondità ha nel sangue più azoto sciolto perché:
+= La pressione parziale dell’azoto è maggiore
+- L’aria compressa contiene più azoto in percentuale // L’azoto si trasforma in un composto solubile // Il freddo blocca l’uscita dell’azoto // I polmoni consumano meno azoto
+S La solubilità di un gas cresce con la sua pressione. Se si risale in fretta, l’azoto forma bolle.
+D Due gas alla stessa temperatura hanno molecole con la stessa:
+= Energia cinetica media
+- Velocità media // Massa // Quantità di moto media // Densità
+S Le molecole più leggere devono quindi essere più veloci.
+D Una stanza ha una finestra aperta. Accendendo il riscaldamento, l’aria nella stanza:
+= Diminuisce in moli, perché una parte esce
+- Aumenta in moli, perché il calore ne crea // Aumenta di pressione fino al doppio // Resta uguale in moli, ma pesa di più // Diventa più densa e si ferma sul pavimento
+S La pressione resta quella esterna e il volume è fisso: se sale T, diminuisce n.
+D L’umidità relativa dell’aria è al 100%. Il sudore:
+= Evapora con difficoltà
+- Evapora più in fretta del solito // Bolle sulla pelle // Diventa più salato // Non si forma più
+S L’aria contiene già tutto il vapore che può tenere a quella temperatura. Per questo il caldo umido pesa di più.
+D Quale grafico è una retta che passa per l’origine, per un gas a volume costante?
+= La pressione in funzione della temperatura in kelvin
+- La pressione in funzione della temperatura in °C // La pressione in funzione del volume // Il volume in funzione della pressione // La densità in funzione della temperatura
+S Con i °C il grafico è ancora una retta, ma incontra l’asse a −273, non nell’origine.
+D Nell’equazione di van der Waals il termine b corregge:
+= Il volume occupato dalle molecole
+- L’attrazione reciproca fra le molecole // La massa delle molecole // La temperatura assoluta // Il numero di moli
+S L’attrazione è corretta dal termine a. Sono le due cose che il gas perfetto trascura.
+D Un gas viene compresso all’improvviso in una siringa isolata. Si scalda perché:
+= Il lavoro compiuto sul gas ne aumenta l’energia
+- Le molecole si strofinano sulle pareti // Il gas assorbe calore dall’aria intorno // Le molecole si rompono liberando calore // Il volume minore contiene meno energia
+S Non c’è scambio di calore: l’energia arriva dalla mano che spinge.
+D Si mescolano 1 L di elio e 1 L di neon, tutti e due a 1 atm, in un recipiente da 1 L. La pressione finale è:
+= 2 atm
+- 1 atm // 0,5 atm // 4 atm // 3 atm
+S Ogni gas si comporta come se fosse da solo: 1 atm più 1 atm.
+D Il mercurio nel barometro resta alto 760 mm. Con l’acqua la colonna sarebbe di circa 10 m perché l’acqua:
+= È molto meno densa del mercurio
+- Evapora più in fretta del mercurio // Aderisce meglio al vetro del tubo // Ha molecole più piccole // È spinta dall’aria con meno forza
+S La colonna deve pesare quanto l’aria: se il liquido è 13,6 volte meno denso, serve una colonna 13,6 volte più alta.
+V La temperatura nelle leggi dei gas va espressa in kelvin.
+V A temperatura costante pressione e volume sono inversamente proporzionali.
+V La pressione di un gas nasce dagli urti delle molecole sulle pareti.
+V A parità di temperatura le molecole più leggere sono più veloci.
+V La pressione totale di una miscela è la somma delle pressioni parziali.
+V Volumi uguali di gas diversi, nelle stesse condizioni, contengono lo stesso numero di molecole.
+V Un gas si allontana dal comportamento ideale quando la pressione è molto alta.
+F Raddoppiando i gradi Celsius raddoppia il volume di un gas. | la proporzione vale solo con i kelvin.
+F Le molecole di un gas a una certa temperatura hanno tutte la stessa velocità. | le velocità sono distribuite intorno a un valore medio.
+F A volume costante, scaldando un gas la pressione diminuisce. | aumenta, perché gli urti sono più forti e frequenti.
+F La densità di un gas non dipende dalla pressione. | cresce con la pressione, perché il volume diminuisce.
+F In quota l’aria contiene una percentuale di ossigeno molto minore. | la percentuale resta circa il 21%, scende la pressione.
+F Lo zero assoluto corrisponde a −100 °C. | corrisponde a circa −273 °C.
+F Un gas più pesante occupa più volume, a parità di moli e di condizioni. | il volume non dipende dal tipo di gas.
+F Un gas perfetto diventa liquido se si comprime abbastanza. | senza attrazioni fra molecole non può diventarlo: succede ai gas reali.
+# soluzioni
+T mL | d p | 25 5; 9 0.9; 50 10; 10 20; 30 5; 4.5 0.9; 100 50; 15 3
+Q Una soluzione glucosata o salina è al {p}% m/v, cioè {p} g ogni 100 mL. Quanti mL servono per dare {d} g di soluto?
+= d / p * 100
+X d * p // d * 100 // p / d * 100 // d / p
+S Ogni 100 mL ci sono {p} g: per {d} g servono {d / p} volte 100 mL.
+P {d} : {p} = {d / p}. // {d / p} · 100 = {r} mL.
+T °C | nome i m | glucosio 1 1; cloruro_di_sodio_(2_ioni) 2 0.5; cloruro_di_calcio_(3_ioni) 3 1; urea 1 2; cloruro_di_potassio_(2_ioni) 2 1.5; saccarosio 1 0.5; solfato_di_sodio_(3_ioni) 3 0.2; cloruro_di_sodio_(2_ioni) 2 2
+Q Una soluzione di {nome} è {m} molale in acqua. Di quanti gradi si abbassa il punto di congelamento (K = 1,86 °C·kg/mol)?
+= 1.86 * i * m
+X 1.86 * m if i > 1 else 1.86 * m / 2 // 1.86 * i // i * m // 1.86 * (i + m)
+S Conta quante particelle ci sono, non quali: {i} per ogni unità sciolta.
+P Particelle: {i} · {m} = {i * m} mol/kg. // 1,86 · {i * m} = {r} °C.
+T atm | c i | 0.1 1; 0.15 2; 0.2 1; 0.05 3; 0.3 1; 0.1 2; 0.02 1; 0.1 3
+Q Una soluzione {c} M libera {i} particelle per ogni unità di soluto. Quanto vale la pressione osmotica a 300 K, dove R · T vale circa 24,6 L·atm/mol?
+= c * i * 24.6
+X c * 24.6 if i > 1 else c * 12.3 // c * i // 24.6 / i // c * i * 246
+S π = molarità delle particelle · R · T = {c * i} · 24,6 = {r}.
+P Particelle: {c} · {i} = {c * i} mol/L. // {c * i} · 24,6 = {r} atm.
+T mOsm/L | nome c i | glucosio 0.3 1; NaCl 0.154 2; CaCl₂ 0.1 3; NaCl 0.1 2; urea 0.25 1; Na₂SO₄ 0.05 3; KCl 0.02 2; MgCl₂ 0.12 3
+Q Una soluzione di {nome} è {c} M. Quante particelle, in milliosmoli per litro, contiene se il soluto si scioglie del tutto (il numero di particelle per unità è {i})?
+= c * i * 1000
+X c * 1000 if i > 1 else c * 2000 // c * i // c / i * 1000 if i > 1 else c * 500 // c * i * 100
+S Ogni unità dà {i} particelle: {c} · {i} = {c * i} osmoli per litro, cioè {r} milliosmoli.
+P {c} · {i} = {c * i} osm/L. // In milliosmoli: {r}.
+T g | a b m | 110 32 200; 60 35 100; 85 45 300; 46 20 500; 170 80 50; 37 34 1000; 64 14 250; 130 88 150
+Q A caldo si sciolgono {a} g di un sale in 100 g d’acqua, a freddo solo {b} g. Si raffredda una soluzione satura fatta con {m} g d’acqua. Quanti grammi di sale cristallizzano?
+= (a - b) * m / 100
+X a - b if m != 100 else a // a * m / 100 // b * m / 100 // (a + b) * m / 100
+S Ogni 100 g d’acqua non riescono più a tenere {a - b} g, e di acqua ce n’è {m} g.
+P {a} − {b} = {a - b} g ogni 100 g d’acqua. // {a - b} · {m} : 100 = {r} g.
+T mL | c v k | 0.5 200 5; 0.1 1000 12; 2 250 10; 1 500 4; 0.2 300 6; 0.05 400 2; 3 100 15; 0.25 800 8
+Q Hai una soluzione {k} M e te ne servono {v} mL a concentrazione {c} M. Quanti mL della soluzione concentrata devi prelevare, prima di aggiungere acqua?
+= c * v / k
+X k * v / c if k * v / c < 9999 else v / k // v - c * v / k // v / k // c * k
+S Le moli prelevate devono essere quelle finali: {c} · {v} = {c * v} mmol.
+P Servono {c} · {v} = {c * v} mmol. // {c * v} : {k} = {r} mL.
+T mg | c v | 40 1.5; 8 2; 120 1; 25 2; 60 0.5; 15 1.8; 90 1.2; 5 3
+Q Un’acqua minerale contiene {c} mg/L di calcio. Quanto calcio assume chi ne beve {v} L al giorno?
+= c * v
+X c / v if v != 1 else c * 2 // c + v // c * v / 10 // c * v * 10
+S Ogni litro ne porta {c} mg: {c} · {v} = {r} mg.
+P {c} mg per ogni litro. // {c} · {v} = {r} mg.
+T mM | k p | 1.3 2; 34 4; 0.6 5; 1.3 0.2; 34 0.5; 0.6 0.8; 1.4 3; 25 0.04
+Q La solubilità di un gas in acqua è {k} mM per ogni atmosfera della sua pressione. Qual è la concentrazione del gas sciolto se la sua pressione parziale è {p} atm?
+= k * p
+X k / p // k // p / k // k + p
+S È la legge di Henry: la concentrazione cresce in proporzione alla pressione parziale.
+P c = k · p. // {k} · {p} = {r} mM.
+T  | v w k | 1 9 3; 1 4 2; 2 8 3; 0.5 4.5 4; 1 1 5; 1 3 3; 5 45 2; 1 9 5
+Q Si prendono {v} mL di una soluzione e si aggiungono {w} mL d’acqua; poi si ripete dalla soluzione ottenuta, {k} diluizioni in tutto. Di quante volte è diminuita la concentrazione?
+= ((v + w) / v) ** k
+X (w / v) ** k if w != v else 16 // (v + w) / v * k // (v + w) / v // ((v + w) / v) ** (k - 1)
+S A ogni passaggio il volume diventa {(v + w) / v} volte più grande, e i fattori si moltiplicano.
+P Ogni diluizione: {(v + w)} : {v} = {(v + w) / v} volte. // {(v + w) / v} moltiplicato per se stesso {k} volte = {r}.
+T mol/L | nome ione c k | Na₂SO₄ Na⁺ 0.2 2; CaCl₂ Cl⁻ 0.15 2; AlCl₃ Cl⁻ 0.1 3; K₃PO₄ K⁺ 0.05 3; MgBr₂ Br⁻ 0.4 2; Na₂CO₃ Na⁺ 0.25 2; Fe(NO₃)₃ NO₃⁻ 0.02 3; Al₂(SO₄)₃ SO₄²⁻ 0.01 3
+Q In una soluzione {c} M di {nome}, tutto dissociato, qual è la concentrazione dello ione {ione}?
+= c * k
+X c // c / k // c * (k + 1) // c * k * 2
+S Ogni unità di {nome} libera {k} ioni {ione}.
+P {k} ioni {ione} per unità. // {c} · {k} = {r} mol/L.
+D Una soluzione satura e calda si raffredda piano, senza scosse né polvere, e resta limpida. Se poi si aggiunge un cristallino, si riempie di solido. Prima com’era?
+= Sovrassatura
+- Diluita // Colloidale // Isotonica // Insatura
+S Conteneva più soluto di quanto ne possa tenere a quella temperatura: bastava un punto d’appoggio per farlo separare.
+D Una carota lasciata in acqua molto salata diventa molle perché:
+= L’acqua esce dalle sue cellule per osmosi
+- Il sale entra e rompe le pareti cellulari // L’acqua entra nelle cellule e le riempie // Il sale scioglie la cellulosa delle pareti // L’acqua salata è più fredda e la congela
+S L’acqua va dove le particelle sciolte sono più concentrate, cioè fuori.
+D Per una flebo si usa una soluzione isotonica con il sangue, così i globuli rossi:
+= Non si gonfiano e non si raggrinziscono
+- Assorbono tutto il sale contenuto nella flebo // Si moltiplicano più rapidamente // Perdono acqua e scorrono meglio // Trasportano più ossigeno del solito
+S Se la concentrazione delle particelle è uguale dentro e fuori, l’acqua che entra è pari a quella che esce.
+D Lo zucchero si scioglie più in fretta in polvere che in zolletta perché:
+= C’è più superficie a contatto con l’acqua
+- La polvere è più solubile della zolletta // La polvere pesa meno della zolletta // La zolletta contiene meno zucchero // La polvere scalda l’acqua sciogliendosi
+S Cambia la velocità, non la quantità massima che si può sciogliere.
+D Un acquario si scalda troppo in estate e i pesci boccheggiano in superficie perché:
+= L’acqua calda tiene sciolto meno ossigeno
+- L’acqua calda contiene troppo ossigeno // Il calore trasforma l’ossigeno in ozono // I sali diventano meno solubili // L’acqua calda è più densa in superficie
+S La solubilità dei gas diminuisce quando sale la temperatura.
+D Aggiungendo sale all’acqua della pasta prima che bolla, la temperatura di ebollizione:
+= Sale di pochissimo
+- Scende di pochissimo // Sale di circa 20 °C // Resta identica // Scende di circa 20 °C
+S È vero che sale, ma con 10 g in un litro meno di 0,2 °C: sul tempo di cottura non cambia niente.
+D Un colloide, come il latte, si distingue da una soluzione vera perché:
+= Un raggio di luce lascia una scia visibile
+- Il soluto si deposita sul fondo in pochi secondi // È sempre di colore bianco // Si può separare con un filtro di carta // Non contiene acqua
+S È l’effetto Tyndall: le particelle sono abbastanza grandi da deviare la luce ma non da cadere sul fondo.
+D Mescolando 50 mL di acqua e 50 mL di etanolo si ottengono circa 96 mL perché:
+= Le molecole si sistemano più vicine fra loro
+- Una parte dell’alcol si trasforma in acqua // Una parte della massa si perde // L’acqua evapora mentre si mescola // Le molecole si rompono e diventano più piccole
+S La massa si conserva, il volume no: i nuovi legami a idrogeno avvicinano le molecole.
+D Due soluzioni della stessa sostanza hanno la stessa molarità ma volumi diversi. Hanno uguale:
+= Il rapporto fra moli e volume
+- Il numero di moli di soluto // La massa di soluto // La quantità di acqua usata come solvente // Il numero di molecole
+S La concentrazione non dice quanta soluzione c’è.
+D Acqua e benzina non si mescolano. Aggiungendo un po’ di sapone e agitando si forma un’emulsione perché il sapone:
+= Ha una parte che sta nell’acqua e una che sta nella benzina
+- Rende l’acqua del tutto apolare // Reagisce con la benzina e la trasforma in una sostanza solubile // Aumenta la densità della benzina // Forma legami ionici fra i due liquidi
+S Le sue molecole circondano le goccioline e impediscono che si riuniscano.
+D Per purificare un sale per cristallizzazione si scioglie a caldo e si lascia raffreddare. Funziona perché:
+= A freddo il sale è meno solubile, le impurità restano sciolte
+- A freddo il sale evapora e lascia le impurità sul fondo // A freddo le impurità diventano tutte insolubili // A caldo il sale reagisce con le impurità e le trasforma in altro sale // A caldo le impurità evaporano tutte
+S Le impurità sono poche: non arrivano mai a saturare la soluzione.
+D Una soluzione di KCl conduce la corrente, una di glucosio no, perché nella prima:
+= Ci sono ioni liberi di muoversi
+- Ci sono elettroni liberi come nei metalli // Le molecole sono più numerose // L’acqua si trasforma in idrogeno // Il soluto è più pesante
+S Il glucosio si scioglie restando in molecole intere e senza carica.
+D Con la stessa molarità, quale soluzione ha la pressione osmotica più alta?
+= Cloruro di calcio
+- Glucosio // Urea // Cloruro di sodio // Etanolo
+S CaCl₂ dà tre particelle per unità, NaCl due, le altre una.
+D Per mantenere liquida l’acqua del radiatore in inverno si aggiunge glicole perché:
+= Le sue molecole ostacolano la formazione del ghiaccio
+- Il glicole produce calore per tutto l’inverno // Il glicole assorbe l’acqua e la fa sparire dal radiatore // Il ghiaccio reagisce con il glicole e brucia // Il glicole rende l’acqua più leggera dell’aria
+S È l’abbassamento crioscopico: più particelle ci sono, più bisogna scendere sotto zero.
+D L’acqua di un fiume, più dolce, arriva in mare. Una membrana semipermeabile fra le due lascia passare solo l’acqua. L’acqua va:
+= Dal fiume verso il mare
+- Dal mare verso il fiume // Solo dove la temperatura è più alta // In nessuna direzione // Dove c’è meno sale
+S Passa verso la soluzione più concentrata. Con una pressione sufficiente si può invertire: è l’osmosi inversa dei dissalatori.
+D Un’etichetta dice «soluzione al 3% m/v». Vuol dire che ci sono:
+= 3 g di soluto in 100 mL di soluzione
+- 3 g di soluto in 100 g di solvente // 3 mL di soluto in 100 mL di solvente // 3 mol di soluto in 100 mL di soluzione // 3 mg di soluto in 100 mL di soluzione
+S m/v è massa su volume della soluzione finita.
+D Una soluzione 1 M di un sale viene versata per metà nel lavandino. Quella che resta è:
+= Ancora 1 M
+- 0,5 M // 2 M // 0,25 M // 1,5 M
+S Si perdono insieme metà del soluto e metà del volume.
+D La vitamina C in eccesso si elimina con l’urina, la vitamina A si accumula nel fegato. La differenza è che la C:
+= È polare e si scioglie in acqua
+- È apolare e si scioglie nei grassi // Ha una massa molare più grande // È un sale e forma ioni con il calcio // Viene distrutta tutta nello stomaco
+S La vitamina C ha molti gruppi –OH; la A ha una lunga catena di carbonio e idrogeno.
+D Agitando una soluzione satura con del sale solido sul fondo, la concentrazione:
+= Non cambia
+- Aumenta finché tutto il sale si scioglie // Diminuisce perché il sale precipita // Raddoppia ogni volta che si agita // Aumenta solo se il recipiente è chiuso
+S È all’equilibrio: tanto sale si scioglie quanto se ne deposita.
+D L’acqua «dura» lascia calcare quando si scalda perché:
+= Il bicarbonato di calcio si trasforma in carbonato insolubile
+- Il calcio evapora e poi torna solido // Il calore attira il calcare dall’aria // L’acqua, quando evapora, si trasforma essa stessa in parte in calcare // Il sodio reagisce con il metallo della pentola
+S Scaldando si libera CO₂ e resta CaCO₃, che non si scioglie.
+V Diluendo una soluzione le moli di soluto non cambiano.
+V La solubilità di quasi tutti i solidi aumenta con la temperatura.
+V La solubilità di un gas aumenta con la sua pressione.
+V Un soluto non volatile abbassa il punto di congelamento del solvente.
+V La molalità si riferisce ai chilogrammi di solvente.
+V Nell’osmosi si sposta il solvente.
+V 1 ppm in acqua corrisponde a circa 1 mg per litro.
+F Una soluzione concentrata è sempre satura. | dipende dalla solubilità: può essere concentrata e scioglierne ancora.
+F Una soluzione 1 M contiene 1 mole di soluto in 1 litro di solvente. | il litro è di soluzione, non di solvente.
+F Il sale da cucina in acqua resta in molecole di NaCl. | si separa in ioni Na⁺ e Cl⁻.
+F Una soluzione ipotonica fa raggrinzire le cellule animali. | le fa gonfiare, perché l’acqua entra.
+F L’olio si scioglie in acqua se si mescola abbastanza a lungo. | si forma al massimo un’emulsione, che poi si separa.
+F Aggiungere solvente fa aumentare la molarità. | la fa diminuire, perché il volume cresce.
+F Tutte le soluzioni sono liquide. | esistono soluzioni gassose, come l’aria, e solide, come le leghe.
+F Raddoppiando soluto e volume la concentrazione raddoppia. | il rapporto resta lo stesso.
+# acidi
+T  | a k l | 2 3 0.30; 3 4 0.48; 5 2 0.70; 4 5 0.60; 2 6 0.30; 8 3 0.90; 5 8 0.70; 3 1 0.48
+Q In una soluzione [H⁺] = {a} · {pot(-k)} mol/L. Sapendo che log {a} ≈ {l}, quanto vale il pH?
+= k - l
+X k + l // k // l // a - l if a != k else k + 1
+S pH = −log[H⁺] = {k} − {l} = {r}: con {a} al posto di 1 la soluzione è un po’ più acida.
+P Il logaritmo del prodotto è la somma dei logaritmi. // pH = {k} − {l} = {r}.
+T  | p | 3; 5; 9; 11; 2; 8; 12; 6
+Q A 25 °C una soluzione ha pH {p}. La concentrazione di OH⁻ è 10ˣ mol/L. Quanto vale x?
+= p - 14
+X 0 - p if p != 7 else 1 // 14 - p // p // p - 7 if p != 7 else 2
+S Il prodotto [H⁺] · [OH⁻] vale 10⁻¹⁴, quindi gli esponenti sommati danno −14.
+P [H⁺] = {pot(-p)}. // −14 + {p} = {r}.
+T mmol | nome k c v | solforico_H₂SO₄ 2 0.1 30; fosforico_H₃PO₄ 3 0.1 20; cloridrico_HCl 1 0.2 45; citrico_(3_H⁺) 3 0.05 40; ossalico_(2_H⁺) 2 0.05 25; fosforico_H₃PO₄ 3 0.2 10; solforico_H₂SO₄ 2 0.5 12; malico_(2_H⁺) 2 0.15 50
+Q Quante millimoli di NaOH servono per neutralizzare del tutto {v} mL di acido {nome} {c} M?
+= k * c * v
+X c * v if k > 1 else c * v * 2 // c * v / k if k > 1 else c * v / 2 // k * v // k * c
+S Ogni molecola di acido può cedere {k} H⁺, e ogni H⁺ vuole un OH⁻.
+P Acido: {c} · {v} = {c * v} mmol. // {c * v} · {k} = {r} mmol.
+T  | a b x | 10 10 2; 20 30 5; 50 50 10; 40 60 20; 8 12 2; 15 15 5; 30 50 10; 6 14 2
+Q Un tampone contiene {a} mmol di acido debole e {b} mmol della sua base coniugata. Si aggiungono {x} mmol di HCl. Quanto vale il nuovo rapporto base/acido?
+= (b - x) / (a + x)
+X b / a // (b + x) / (a - x) // (b - x) / a // b / (a + x)
+S L’acido forte consuma la base e la trasforma nel suo acido: {b - x} contro {a + x}.
+P Base: {b} − {x} = {b - x}. // Acido: {a} + {x} = {a + x}. // {b - x} : {a + x} = {r}.
+T M | v c w | 20 0.1 25; 25 0.2 10; 10 0.1 18; 50 0.05 40; 20 0.5 12; 25 0.1 30; 15 0.2 9; 40 0.1 22
+Q Per titolare {v} mL di un acido che cede un solo H⁺ servono {w} mL di NaOH {c} M. Qual è la concentrazione dell’acido?
+= c * w / v
+X c * v / w // c // c * w // c * w / (v + w)
+S Al punto equivalente le moli sono uguali: {c} · {w} = {c * w} mmol, che stavano in {v} mL.
+P NaOH: {c} · {w} = {c * w} mmol. // {c * w} : {v} = {r} M.
+T mmol | nome m k mm | Mg(OH)₂ 580 2 58; NaHCO₃ 840 1 84; CaCO₃ 500 2 100; Al(OH)₃ 390 3 78; Mg(OH)₂ 290 2 58; CaCO₃ 1200 2 100; NaHCO₃ 420 1 84; Al(OH)₃ 234 3 78
+Q Una pastiglia contro l’acidità contiene {m} mg di {nome} ({mm} g/mol). Ogni unità neutralizza {k} H⁺. Quante millimoli di acido neutralizza la pastiglia?
+= m / mm * k
+X m / mm if k > 1 else m / mm * 2 // m / mm / k if k > 1 else m / mm / 2 // m * k / 100 // mm / m * k * 10
+S {m} mg sono {m / mm} mmol, e ognuna vale {k} H⁺.
+P {m} : {mm} = {m / mm} mmol. // {m / mm} · {k} = {r} mmol.
+T  | nome p | acetico 4.76; formico 3.75; fluoridrico 3.17; lattico 3.86; benzoico 4.2; ipocloroso 7.53; cianidrico 9.21; carbonico_(prima_dissociazione) 6.35
+Q L’acido {nome} ha pKa {p}. Quanto vale il pKb della sua base coniugata a 25 °C?
+= 14 - p
+X p // 7 - p if p < 7 else p - 7 // 14 + p // p / 14
+S Per una coppia coniugata pKa + pKb = 14: più debole è l’acido, più forte è la sua base.
+P pKa + pKb = 14. // 14 − {p} = {r}.
+T % | k p | 4 5; 5 5; 3 1; 4 3; 6 7; 5 7; 8 7; 9 9
+Q Un acido debole ha pKa {k}. Quale percentuale delle sue molecole è ionizzata a pH {p}?
+= 100 / (1 + 10 ** (k - p))
+X 100 - 100 / (1 + 10 ** (k - p)) if k != p else 10 // 10 ** (p - k) if p > k else 25 // 75 // 33
+S Quando pH e pKa sono uguali metà delle molecole è ionizzata. Ogni unità di pH in più o in meno sposta il rapporto di 10 volte.
+P Rapporto fra ionizzate e intere: {pot(p - k)}. // Percentuale ionizzata: {r}%.
+T L | v a b | 1 2 3; 0.5 1 3; 2 3 4; 0.1 1 4; 1 3 5; 0.2 2 4; 5 4 5; 0.05 1 3
+Q Quanta acqua bisogna aggiungere a {v} L di una soluzione di acido forte a pH {a} per portarla a pH {b}?
+= v * (10 ** (b - a) - 1)
+X v * 10 ** (b - a) // v * (b - a) // v // v * 5
+S Il pH sale di {b - a}: il volume finale deve essere {10 ** (b - a)} volte quello iniziale, e una parte c’è già.
+P Volume finale: {v} · {10 ** (b - a)} = {v * 10 ** (b - a)} L. // {v * 10 ** (b - a)} − {v} = {r} L.
+T mmol | p v | 2 0.5; 1 0.2; 3 5; 2 3; 1 1.5; 3 20; 2 0.25; 1 0.05
+Q Quante millimoli di H⁺ ci sono in {v} L di una soluzione a pH {p}?
+= 10 ** (3 - p) * v
+X p * v // 10 ** (3 - p) if v != 1 else 5 // 10 ** (3 - p) / v // 10 ** (2 - p) * v
+S A pH {p} ci sono {10 ** (3 - p)} mmol di H⁺ in ogni litro.
+P [H⁺] = {10 ** (3 - p)} mmol/L. // {10 ** (3 - p)} · {v} = {r} mmol.
+D Un’ape punge iniettando un liquido acido, una vespa uno quasi neutro. Il bicarbonato sulla puntura d’ape dovrebbe agire:
+= Neutralizzando l’acido in superficie
+- Rendendo l’acido ancora più forte // Trasformando il veleno in un sale tossico // Abbassando il pH della pelle // Sciogliendo il pungiglione
+S L’idea è quella di una base che reagisce con un acido. In pratica aiuta poco, perché il veleno è già in profondità.
+D Un acido forte diluito e un acido debole concentrato possono avere lo stesso pH perché il pH dipende:
+= Solo dalla concentrazione di H⁺ libero
+- Solo dalle moli totali di acido // Solo dalla forza dell’acido // Solo dal volume della soluzione // Solo dal numero di H nella formula
+S Forza e concentrazione sono due cose diverse: dicono quanto si dissocia e quanto ce n’è.
+D Le ortensie sono blu in un terreno acido e rosa in uno basico. Per averle più blu conviene:
+= Abbassare il pH del terreno
+- Alzare il pH del terreno // Aggiungere calce al terreno // Portare il pH a 14 // Aggiungere cenere di legna
+S Calce e cenere sono basiche. A pH basso l’alluminio si scioglie e il fiore diventa blu.
+D Secondo Brønsted, nella reazione NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ l’acqua si comporta da:
+= Acido, perché cede un protone
+- Base, perché accetta un protone // Ossidante, perché cede ossigeno // Base, perché forma OH⁻ // Solvente, perché non reagisce
+S Con HCl fa il contrario e accetta il protone: l’acqua è anfotera.
+D La base coniugata di HSO₄⁻ è:
+= SO₄²⁻
+- H₂SO₄ // SO₃ // HSO₃⁻ // OH⁻
+S Si toglie un H⁺: sparisce un idrogeno e la carica scende di uno.
+D Per una titolazione di acido acetico con NaOH l’indicatore migliore cambia colore:
+= Fra pH 8 e pH 10
+- Fra pH 3 e pH 4,5 // Fra pH 4,5 e pH 6 // Fra pH 1 e pH 3 // Fra pH 12 e pH 14
+S Al punto equivalente c’è acetato, che è basico. La fenolftaleina va bene.
+D A metà della titolazione di un acido debole il pH è uguale al pKa perché:
+= Acido e base coniugata hanno la stessa concentrazione
+- L’acido è stato neutralizzato completamente // Le moli di H⁺ e di OH⁻ sono uguali // Il volume è esattamente raddoppiato // La base aggiunta non ha ancora reagito con l’acido debole
+S Nella formula del tampone il rapporto vale 1 e il suo logaritmo è zero.
+D L’acqua di un lago vicino a una zona industriale diventa acida per le piogge. Le rocce calcaree attorno al lago:
+= Attenuano il problema, perché il carbonato neutralizza l’acido
+- Peggiorano il problema, perché il calcare è acido // Non hanno effetto, perché il calcare non reagisce // Attenuano il problema, perché il calcare filtra le nuvole // Peggiorano il problema, perché liberano acido solforico
+S CaCO₃ consuma H⁺ liberando CO₂. I laghi su granito, senza calcare, sono i più colpiti.
+D L’acido solforico si diluisce versando l’acido nell’acqua e non il contrario perché:
+= Si libera molto calore e l’acqua potrebbe schizzare
+- L’acido versato per primo perde la sua forza // L’acqua versata sull’acido evapora senza mescolarsi // Il vetro si scioglie se l’acido arriva dopo // L’acido galleggia e resta tutto in superficie
+S Con tanta acqua il calore si distribuisce. Poca acqua su molto acido può bollire di colpo.
+D Un antiacido a base di bicarbonato fa ruttare perché nella reazione si forma:
+= CO₂
+- O₂ // H₂ // Cl₂ // N₂
+S HCO₃⁻ + H⁺ → H₂O + CO₂.
+D Un amminoacido in acqua a pH 7 ha una carica positiva e una negativa perché:
+= Il gruppo acido ha ceduto H⁺ e quello amminico l’ha preso
+- Il gruppo amminico ha ceduto H⁺ e quello acido l’ha preso // Tutti e due i gruppi hanno ceduto elettroni // Il carbonio centrale si è ionizzato // Si è legato un sale all’amminoacido
+S È lo zwitterione. La carica totale è zero, ma le due estremità sono cariche.
+D Lo stomaco contiene acido cloridrico, ma di solito non danneggia la sua stessa parete. Quale difesa chimica ha?
+= Un muco con bicarbonato, che neutralizza l’acido
+- Un muco con altro acido, che respinge il primo // Uno strato di metallo sottile, che non si corrode // Una pellicola di grasso, che trasforma l’acido in sale // Un gas inerte, che tiene lontano il liquido
+S Vicino alla parete HCO₃⁻ reagisce con H⁺ e il pH sale quasi a 7. Quando questa difesa cede può nascere un’ulcera.
+D In un’acidosi respiratoria il paziente trattiene CO₂. I reni aiutano a compensare:
+= Trattenendo bicarbonato ed eliminando H⁺
+- Eliminando bicarbonato e trattenendo H⁺ // Trasformando la CO₂ del sangue in ossigeno // Producendo acido cloridrico // Bloccando la produzione di urina
+S Così il rapporto fra bicarbonato e CO₂ torna vicino a 20 e il pH risale.
+D Un acido A ha Ka = 10⁻³ e un acido B ha Ka = 10⁻⁵. Con la stessa concentrazione:
+= A è più dissociato e il suo pH è più basso
+- B è più dissociato e il suo pH è più basso // A è più dissociato e il suo pH è più alto // Sono dissociati allo stesso modo // B è più dissociato e il suo pH è più alto
+S Una Ka più grande vuol dire più H⁺ liberati.
+D Due soluzioni a pH 2 e pH 4, stesso volume, si mescolano. Il pH finale è circa:
+= 2,3
+- 3 // 6 // 4 // 1
+S La prima ha 100 volte più H⁺: la seconda quasi solo la diluisce al doppio. Il pH non si calcola con la media.
+D Perché l’acido acetico è più acido dell’etanolo, anche se tutti e due hanno un gruppo O−H?
+= Nell’acetato la carica si distribuisce su due ossigeni
+- L’etanolo non contiene atomi di idrogeno liberi // L’acido acetico ha una massa molare maggiore dell’etanolo // Nell’etanolo l’ossigeno è più elettronegativo // L’acido acetico si scioglie meglio nei grassi
+S La risonanza rende l’anione più stabile, e quindi più facile da formare.
+D Per preparare un tampone a pH 7,2 conviene scegliere un acido debole con pKa vicino a:
+= 7,2
+- 1 // 14 // 3,6 // 10,8
+S Un tampone funziona bene entro circa un’unità di pH dal suo pKa.
+D L’acido fluoridrico è un acido debole, ma le sue ustioni sono molto gravi. Questo mostra che:
+= La forza di un acido non dice quanto è pericoloso
+- In realtà è l’acido più forte che esista // Gli acidi deboli bruciano sempre più di quelli forti // La pelle lo trasforma in un acido forte // La sua concentrazione è sempre altissima
+S «Debole» vuol dire solo poco dissociato. Il fluoruro penetra nei tessuti e lega il calcio.
+D Si aggiunge NaOH solida a un tampone acido acetico/acetato. L’OH⁻ aggiunto viene consumato:
+= Dall’acido acetico
+- Dall’acetato // Dallo ione sodio // Dall’acqua // Dallo ione H⁺ dell’aria
+S La parte acida del tampone neutralizza le basi, quella basica neutralizza gli acidi.
+D Il punto isoelettrico di una proteina è 5. A pH 7 la proteina:
+= Ha carica netta negativa e va verso il polo positivo
+- Ha carica netta positiva e va verso il polo negativo // Non ha carica e resta ferma nel campo // Ha carica netta negativa e va verso il polo negativo // Perde tutti i suoi amminoacidi acidi
+S Sopra il punto isoelettrico i gruppi hanno ceduto più H⁺ e prevalgono le cariche negative.
+V Una soluzione con pH 5 ha più H⁺ di una con pH 6.
+V La base coniugata di un acido forte è debolissima.
+V Un tampone contiene un acido debole e la sua base coniugata.
+V Il pH di una soluzione molto concentrata di acido forte può essere negativo.
+V L’acqua può comportarsi sia da acido sia da base.
+V Un acido debole con pKa più basso è più forte.
+V La somma di pH e pOH a 25 °C vale 14.
+F Un acido debole è un acido poco concentrato. | debole vuol dire poco dissociato, a qualsiasi concentrazione.
+F Se il pH aumenta di 2 la concentrazione di H⁺ si dimezza. | diventa 100 volte più piccola.
+F Al punto equivalente di ogni titolazione il pH è 7. | è 7 solo se acido e base sono tutti e due forti.
+F Un tampone mantiene il pH costante qualunque quantità di acido si aggiunga. | funziona finché non si consuma la base che contiene.
+F L’ammoniaca è una base perché contiene OH⁻ nella formula. | non ne contiene: è una base perché accetta un H⁺.
+F Tutti i sali in acqua danno soluzioni neutre. | dipende dagli ioni: l’acetato di sodio è basico, il cloruro d’ammonio acido.
+F A pH 7 non ci sono ioni H⁺. | ce ne sono 10⁻⁷ mol/L, tanti quanti gli OH⁻.
+F Il succo di limone ha pH maggiore del sapone. | il limone è acido, intorno a 2, il sapone è basico.
+# redox
+T elettroni | a b | 2 3; 5 2; 6 1; 3 1; 6 2; 5 1; 2 1; 3 4
+Q In una semireazione ogni ione cede {a} elettroni, nell’altra ogni ione ne acquista {b}. Quanti elettroni si scambiano nella reazione bilanciata con i coefficienti interi più piccoli?
+= mcm(a, b)
+X a + b if a + b != mcm(a, b) else 1 // a // b // a * b * 2
+S Gli elettroni ceduti devono essere tanti quanti quelli acquistati: serve il minimo comune multiplo di {a} e {b}.
+P Multipli comuni di {a} e {b}. // Il più piccolo è {r}.
+T s | nome m mm z i | argento 2.16 108 1 0.5; rame 3.2 64 2 2; nichel 5.9 59 2 5; cromo 2.6 52 3 3; zinco 6.5 65 2 10; oro 1.97 197 3 0.3; argento 10.8 108 1 2; alluminio 5.4 27 3 6
+Q Quanti secondi servono a una corrente di {i} A per depositare {m} g di {nome} ({mm} g/mol, {z} elettroni per ione, F = 96500 C/mol)?
+= m / mm * z * 96500 / i
+X m / mm * 96500 / i if z > 1 else m / mm * 96500 / i / 2 // m / mm * z * 96500 // m * 96500 / i / z if z > 1 else m * 96500 / i // m / mm * 96500 * i
+S {m} g sono {m / mm} mol di metallo, cioè {m / mm * z} mol di elettroni: la carica divisa per la corrente dà il tempo.
+P Elettroni: {m / mm} · {z} = {m / mm * z} mol. // Carica: {m / mm * z} · 96500 = {m / mm * z * 96500} C. // {m / mm * z * 96500} : {i} = {r} s.
+T mol | q | 193000; 96500; 386000; 19300; 48250; 289500; 9650; 579000
+Q Nell’elettrolisi dell’acqua ogni molecola di H₂ richiede 2 elettroni. Quante moli di H₂ si formano con {q} C (F = 96500 C/mol)?
+= q / 193000
+X q / 96500 // q / 48250 // q / 386000
+S Le moli di elettroni sono {q / 96500}, e ne servono due per ogni H₂.
+P {q} : 96500 = {q / 96500} mol di elettroni. // {q / 96500} : 2 = {r} mol di H₂.
+T V | e n q | 1.1 2 2; 0.8 1 1; 0.46 2 4; 1.56 2 2; 0.3 1 3; 0.62 2 6; 1.2 1 2; 0.9 3 3
+Q Una pila ha E° = {e} V e scambia {n} elettroni. A 25 °C E = E° − (0,059 : n) · log Q. Quanto vale E se Q = {pot(q)}?
+= e - 0.059 / n * q
+X e + 0.059 / n * q // e // e - 0.059 * q if n > 1 else e - 0.059 // 0.059 / n * q
+S Il logaritmo di {pot(q)} è {q}: più prodotti ci sono, più la tensione scende.
+P 0,059 : {n} · {q} = {0.059 / n * q}. // {e} − {0.059 / n * q} = {r} V.
+T V | d a | 1.1 -0.76; 1.56 -0.76; 0.59 -0.25; 0.78 -0.44; 0.46 0.34; 1.05 -0.25; 0.47 -0.13; 2.71 -2.37
+Q Una pila ha forza elettromotrice standard {d} V. L’anodo ha E° = {a} V. Quanto vale il potenziale del catodo?
+= d + a
+X d - a // 0 - d - a // d // a - d
+S La forza elettromotrice è catodo meno anodo, quindi il catodo si trova sommando {d} e {a}: {r}.
+P ΔE = E(catodo) − E(anodo). // La somma di {d} e {a} dà {r} V.
+T h | c i | 3000 150; 5000 500; 2000 80; 4500 900; 220 11; 60000 5000; 2500 100; 1200 400
+Q Una batteria ha una capacità di {c} mAh. Per quante ore alimenta un apparecchio che assorbe {i} mA?
+= c / i
+X c * i // i / c * 1000 // c / i / 24 // c / 1000
+S mAh vuol dire milliampere per ore: {c} : {i} = {r}.
+P Tempo = capacità : corrente. // {c} : {i} = {r} h.
+T mg | v c | 10 0.05; 25 0.02; 8 0.1; 15 0.04; 50 0.005; 12 0.05; 20 0.025; 5 0.1
+Q La vitamina C (176 g/mol) reagisce con lo iodio nel rapporto 1 : 1. Una spremuta consuma {v} mL di iodio {c} M. Quanti mg di vitamina C conteneva?
+= v * c * 176
+X v * c // v * c * 88 // v * c * 254 // c * 176
+S Le millimoli di iodio, {v * c}, sono anche quelle di vitamina C: si moltiplicano per 176.
+P {v} · {c} = {v * c} mmol. // {v * c} · 176 = {r} mg.
+T  | s o | MnO₄⁻_→_Mn²⁺ 4; Cr₂O₇²⁻_→_2_Cr³⁺ 7; NO₃⁻_→_NO 2; MnO₂_→_Mn²⁺ 2; SO₄²⁻_→_SO₂ 2; ClO₄⁻_→_ClO₃⁻ 1
+Q In ambiente acido la semireazione {s} perde {o} atomi di ossigeno, che diventano acqua. Quanti H⁺ servono a sinistra?
+= 2 * o
+X o // 4 * o // o + 1 if o > 1 else 3 // 2 * o + 1
+S Ogni ossigeno diventa una molecola di H₂O e vuole 2 H⁺.
+P Molecole d’acqua: {o}. // {o} · 2 = {r} H⁺.
+T g | a m x z b y w | Ag 10.8 108 1 Cu 64 2; Cu 6.4 64 2 Ag 108 1; Zn 6.5 65 2 Cu 64 2; Ag 21.6 108 1 Ni 59 2; Cu 3.2 64 2 Cr 52 3; Au 19.7 197 3 Ag 108 1; Ni 5.9 59 2 Al 27 3; Ag 5.4 108 1 Zn 65 2
+Q La stessa corrente attraversa due celle in fila. Nella prima si depositano {m} g di {a} ({x} g/mol, {z} elettroni per ione). Quanti grammi di {b} ({y} g/mol, {w} elettroni per ione) si depositano nella seconda?
+= m / x * z / w * y
+X m / x * y if z != w else m / x * y * 2 // m // m / x * z * y if w > 1 else m / x * y / 2 // m / x * w / z * y
+S Nelle due celle passano gli stessi elettroni: {m / x * z} mol.
+P Elettroni: {m} : {x} · {z} = {m / x * z} mol. // Moli di {b}: {m / x * z} : {w} = {m / x * z / w}. // {m / x * z / w} · {y} = {r} g.
+T V | k e | 6 2; 8 1.5; 3 1.2; 4 3.7; 10 1.2; 5 1.5; 13 3.6; 2 3
+Q {k} pile uguali da {e} V sono collegate in serie. Quale tensione danno in tutto?
+= k * e
+X e // e / k // k + e // k * e / 2 if k > 2 else e / 4
+S In serie le tensioni si sommano: {k} · {e} = {r}. In parallelo resterebbe {e} V, ma durerebbero di più.
+P In serie si sommano. // {k} · {e} = {r} V.
+D Una mela tagliata diventa marrone all’aria. È una:
+= Ossidazione da parte dell’ossigeno
+- Riduzione da parte dell’ossigeno // Neutralizzazione fra acidi // Evaporazione dell’acqua della mela // Precipitazione di un sale
+S I fenoli della polpa cedono elettroni all’ossigeno, aiutati da un enzima.
+D Un cucchiaio di rame messo in una soluzione di nitrato d’argento si copre di cristalli lucidi e la soluzione diventa azzurra perché:
+= Il rame passa in soluzione e l’argento si deposita
+- L’argento passa in soluzione e il rame si deposita // Il rame si scioglie come fa lo zucchero // Il nitrato si riduce e diventa rame // L’acqua si scompone sul metallo
+S L’argento ha un potenziale più alto: prende elettroni al rame. Il colore azzurro è quello degli ioni Cu²⁺.
+D L’ossidazione e la riduzione avvengono sempre insieme perché:
+= Gli elettroni ceduti da una specie devono andare a un’altra
+- Ogni reazione deve formare acqua // Le cariche positive si trasformano in negative // L’ossigeno è presente in tutte le reazioni // L’energia liberata da una è sempre uguale a quella assorbita dall’altra
+S Gli elettroni non restano liberi nella soluzione.
+D L’oro si trova in natura come metallo puro, il ferro quasi mai. Il motivo è che l’oro:
+= Ha una bassa tendenza a cedere elettroni
+- È più pesante e resta sul fondo dei fiumi // Reagisce subito con l’ossigeno // Si scioglie nell’acqua di mare // Ha un potenziale di riduzione molto negativo
+S Il suo potenziale di riduzione è molto alto: preferisce restare metallo.
+D In una pila zinco-rame, mentre funziona, l’elettrodo di zinco:
+= Perde massa
+- Aumenta di massa // Resta uguale // Si copre di rame // Diventa il polo positivo
+S Zn → Zn²⁺ + 2 e⁻: il metallo passa in soluzione. È l’anodo, che in una pila è il polo negativo.
+D L’oro si trova in natura come metallo puro, il ferro quasi sempre in minerali rossi. Perché?
+= L’oro cede elettroni con grande difficoltà
+- L’oro cede elettroni con grande facilità, e il ferro no // Il ferro è troppo leggero per restare puro // L’oro reagisce subito con l’acqua dei fiumi // Il ferro si forma soltanto dentro i vulcani
+S L’oro ha un potenziale di riduzione molto alto: l’ossigeno dell’aria non lo ossida.
+D Una scatoletta di latta è ferro coperto di stagno. Se si graffia, il ferro arrugginisce prima perché:
+= Il ferro si ossida più facilmente dello stagno
+- Lo stagno si ossida più facilmente del ferro // Lo stagno assorbe l’acqua dell’aria e la passa al ferro // Il ferro è diventato più puro // Il graffio scalda il metallo
+S Con lo zinco accade il contrario: è lo zinco a sacrificarsi, e protegge il ferro anche se è graffiato.
+D Negli antiossidanti degli alimenti (come la vitamina C) l’azione consiste nel:
+= Ossidarsi al posto dell’alimento
+- Fornire ossigeno all’alimento // Ossidare le sostanze dell’alimento // Alzare il pH dell’alimento // Impedire all’acqua di evaporare
+S Sono buoni riducenti: cedono loro gli elettroni.
+D Durante la ricarica di una batteria la reazione:
+= Va nel verso opposto grazie all’energia fornita
+- Continua nello stesso verso ma più in fretta // Si ferma e gli elettroni si accumulano // Crea nuovi atomi di metallo dal nulla // Produce corrente elettrica senza consumare energia
+S La carica è un’elettrolisi, la scarica è una pila.
+D Quale specie non può comportarsi da riducente?
+= F₂
+- Na // Fe²⁺ // I⁻ // Zn
+S Il fluoro è l’elemento più elettronegativo: può solo acquistare elettroni.
+D La candeggina toglie una macchia colorata perché:
+= Ossida le molecole del colore e ne cambia la struttura
+- Riduce le molecole del colore e le scioglie // Copre il colore con un pigmento bianco che resta sul tessuto // Neutralizza il colore, che è un acido // Fa evaporare le molecole del colore
+S L’ipoclorito prende elettroni e interrompe i doppi legami che assorbono la luce.
+D Il litio si usa nelle batterie leggere perché:
+= Cede facilmente elettroni e ha una massa molto piccola
+- Acquista facilmente elettroni ed è molto denso // Non reagisce con nessuna sostanza // È un isolante e trattiene la carica // Ha un potenziale di riduzione molto alto
+S Pochi grammi forniscono tanti elettroni, con una tensione elevata.
+D In una cella a combustibile a idrogeno l’unico prodotto è:
+= Acqua
+- Anidride carbonica // Ossigeno // Metano // Ammoniaca
+S 2 H₂ + O₂ → 2 H₂O: è la combustione dell’idrogeno, ma gli elettroni passano in un circuito.
+D Per rivestire d’argento una posata con l’elettrolisi, la posata si collega:
+= Al catodo, dove gli ioni argento si riducono
+- All’anodo, dove gli ioni argento si riducono // Al catodo, dove l’argento si ossida // All’anodo, dove la posata si ossida // A nessun elettrodo, basta immergerla
+S Ag⁺ + e⁻ → Ag avviene dove arrivano gli elettroni.
+D Due elettrodi uguali nella stessa soluzione alla stessa concentrazione danno una tensione di 0 V perché:
+= Non c’è differenza nella tendenza a cedere elettroni
+- La soluzione non contiene elettroni liberi // I due metalli si consumano allo stesso modo e si annullano // Manca una sorgente di calore // Il ponte salino assorbe la corrente
+S Serve una differenza: di metallo oppure di concentrazione.
+D Nella reazione 2 H₂O₂ → 2 H₂O + O₂ la stessa sostanza si ossida e si riduce. Si parla di:
+= Dismutazione
+- Neutralizzazione // Combustione // Precipitazione // Idrolisi
+S Un ossigeno passa da −1 a −2 e un altro da −1 a 0.
+D Il monossido di carbonio serve negli altiforni a ottenere ferro dal minerale perché:
+= Toglie ossigeno al minerale e si ossida a CO₂
+- Cede ossigeno al minerale e si riduce a carbonio // Scioglie il minerale come un solvente // Raffredda il ferro fuso // Si combina con il ferro in una lega
+S Il ferro passa da +3 a 0: si riduce. Il carbonio passa da +2 a +4.
+D Nel numero di ossidazione dell’idrogeno c’è un’eccezione: vale −1 quando è legato:
+= A un metallo, come in NaH
+- All’ossigeno, come in H₂O // Al cloro, come in HCl // Al carbonio, come in CH₄ // A un altro idrogeno, come in H₂
+S Il sodio è meno elettronegativo dell’idrogeno, e quindi gli cede l’elettrone.
+D Nell’etilometro il bicromato arancione diventa verde se c’è alcol. Il cromo passa da +6 a +3, quindi:
+= Il cromo si riduce e l’alcol si ossida
+- Il cromo si ossida e l’alcol si riduce // Tutti e due si riducono // Tutti e due si ossidano // Nessuno dei due scambia elettroni
+S Il numero di ossidazione che scende indica acquisto di elettroni.
+D Nella catena respiratoria gli elettroni passano da un trasportatore all’altro in un ordine preciso, cioè verso:
+= Potenziali di riduzione sempre più alti
+- Potenziali di riduzione sempre più bassi // Molecole sempre più grandi // Concentrazioni di protoni sempre più basse // Temperature sempre più alte
+S L’ultimo è l’ossigeno, il più avido di elettroni. A ogni salto si libera energia.
+V Chi si ossida cede elettroni.
+V L’ossidante è la specie che si riduce.
+V In una pila l’ossidazione avviene all’anodo.
+V Il numero di ossidazione di un elemento puro è zero.
+V L’elettrolisi richiede energia elettrica.
+V Nel perossido di idrogeno l’ossigeno ha numero di ossidazione −1.
+V Una pila con forza elettromotrice positiva produce corrente spontaneamente.
+F Il riducente acquista elettroni. | li cede, e così riduce l’altra specie.
+F Nella pila gli elettroni passano da un elettrodo all’altro attraverso il ponte salino. | passano nel filo; nel ponte si muovono gli ioni.
+F La somma dei numeri di ossidazione in uno ione è sempre zero. | è uguale alla carica dello ione.
+F In ogni redox deve esserci ossigeno. | basta uno scambio di elettroni, come in 2 Na + Cl₂ → 2 NaCl.
+F Più il potenziale di riduzione è basso, più una specie è ossidante. | è ossidante se il potenziale è alto.
+F Al catodo di una pila la specie perde elettroni. | al catodo li acquista: avviene la riduzione.
+F Nell’elettrolisi l’anodo è il polo negativo. | nell’elettrolisi l’anodo è collegato al polo positivo.
+F Una reazione acido-base è sempre anche una redox. | si trasferisce un protone, e i numeri di ossidazione di solito non cambiano.
+# equilibrio
+T  | k m | 4 2; 9 0.5; 5 -1; 2 3; 25 0.5; 10 -2; 16 -0.5; 3 2
+Q Una reazione ha K = {k}. Se tutti i suoi coefficienti si moltiplicano per {m} (un segno meno vuol dire che si scrive al contrario), quanto vale la nuova K?
+= k ** m
+X k * abs(m) if k * abs(m) != k ** m else k * 3 // k // 1 / k if m != -1 else k ** 2 // k ** (2 * m) if m not in (0.5, -0.5) else k ** (3 * m)
+S I coefficienti sono esponenti nell’espressione di K, quindi la nuova costante è {k} elevato a {m}.
+P K nuova = K alla {m}. // Risultato: {r}.
+T volte | m n a b | 2 1 2 3; 1 1 3 2; 2 0 4 5; 1 2 2 2; 0 2 7 3; 2 1 3 1; 1 1 5 4; 2 2 2 3
+Q Una reazione ha velocità v = k · [A]ᵐ · [B]ⁿ, con m = {m} e n = {n}. [A] diventa {a} volte più grande e [B] {b} volte più grande. Di quante volte aumenta la velocità?
+= a ** m * b ** n
+X a * b if a * b != a ** m * b ** n else a + b // a * m + b * n // a ** n * b ** m // a ** m + b ** n
+S Ogni concentrazione conta secondo il suo esponente: {a ** m} per A e {b ** n} per B.
+P A: {a ** m}. // B: {b ** n}. // {a ** m} · {b ** n} = {r}.
+T  | f g | 2 4; 3 9; 2 2; 2 8; 3 3; 4 16; 3 27; 5 25
+Q Moltiplicando per {f} la concentrazione di un reagente, la velocità iniziale diventa {g} volte più grande. Qual è l’ordine di reazione rispetto a quel reagente?
+= round(log10(g) / log10(f))
+X g / f if g / f != round(log10(g) / log10(f)) else 5 // g // round(log10(g) / log10(f)) + 1 // 0.5
+S Si cerca l’esponente giusto: {f} elevato a {r} fa {g}.
+P {f} elevato a che cosa fa {g}? // L’esponente è {r}.
+T volte | t | 20; 30; 40; 50; 60; 10; 70; 80
+Q La velocità di una reazione raddoppia ogni 10 °C. Di quante volte aumenta se la temperatura sale di {t} °C?
+= 2 ** (t / 10)
+X t / 10 * 2 if t not in (10, 20) else t / 10 + 2 // t / 10 if t > 10 else 1.5 // 2 ** (t / 10 + 1) // 2 ** (t / 10) + 2
+S I raddoppi sono {t / 10}, uno dopo l’altro, e si moltiplicano fra loro.
+P Raddoppi: {t} : 10 = {t / 10}. // 2 elevato a {t / 10} = {r}.
+T mol | n p | 2 50; 1 20; 4 75; 5 40; 3 10; 0.5 60; 10 25; 8 50
+Q Si mettono in un recipiente {n} mol di PCl₅, che si dissocia per il {p}% secondo PCl₅ ⇌ PCl₃ + Cl₂. Quante moli di gas ci sono in tutto all’equilibrio?
+= n * (1 + p / 100)
+X n // 2 * n // n * p / 100 // n * (1 - p / 100)
+S Ogni molecola che si divide ne lascia due: se ne aggiungono tante quante si sono dissociate.
+P Dissociate: {n} · {p / 100} = {n * p / 100} mol. // {n} + {n * p / 100} = {r} mol.
+T · 10⁻⁹ mol/L | k c | 2 0.1; 8 0.2; 3 0.01; 6 0.1; 4 0.02; 9 0.3; 5 0.5; 7 0.1
+Q Un sale AB ha Ks = {k} · 10⁻¹⁰. Qual è la sua solubilità in una soluzione che contiene già {c} mol/L di ioni B⁻?
+= k / (10 * c)
+X k * c // k / c // k / 100 / c
+S È l’effetto dello ione comune: con tanto B⁻ già presente se ne scioglie molto meno.
+P [A⁺] = Ks : [B⁻]. // {k} · 10⁻¹⁰ : {c} = {r} · 10⁻⁹ mol/L.
+T mol | a b x | 1 1 1; 2 2 3; 1.5 1 1; 3 2 2; 0.5 0.8 0.6; 2 1 1.6; 4 4 6; 1 2 0.4
+Q Si parte da {a} mol di H₂ e {b} mol di I₂. All’equilibrio H₂ + I₂ ⇌ 2 HI ci sono {x} mol di HI. Quante moli di H₂ restano?
+= a - x / 2
+X a - x if a != x else a // a - 2 * x if a > 2 * x else x / 2 if x / 2 != a - x / 2 else a * 2 // a + x / 2 // b - x / 2 if a != b else a / 4
+S Per fare {x} mol di HI se ne consumano la metà di H₂.
+P H₂ consumato: {x} : 2 = {x / 2} mol. // {a} − {x / 2} = {r} mol.
+T mol/(L·s) | a b t | 0.8 0.5 10; 2 1.4 20; 1 0.2 40; 0.5 0.35 5; 3 1 50; 0.6 0.48 6; 1.2 0.7 25; 0.9 0.3 30
+Q La concentrazione di un reagente scende da {a} a {b} mol/L in {t} s. Qual è la velocità media con cui si consuma?
+= (a - b) / t
+X a / t // b / t // (a + b) / t // (a - b) * t
+S È quanto cambia la concentrazione diviso per il tempo: {a - b} : {t} = {r}.
+P {a} − {b} = {a - b} mol/L. // {a - b} : {t} = {r}.
+T mol/(L·s) | eq a x b y v | N₂_+_3_H₂_→_2_NH₃ H₂ 3 NH₃ 2 0.6; 2_N₂O₅_→_4_NO₂_+_O₂ N₂O₅ 2 NO₂ 4 0.02; 2_H₂O₂_→_2_H₂O_+_O₂ H₂O₂ 2 O₂ 1 0.08; N₂_+_3_H₂_→_2_NH₃ N₂ 1 NH₃ 2 0.15; 2_SO₂_+_O₂_→_2_SO₃ O₂ 1 SO₃ 2 0.3; CH₄_+_2_O₂_→_CO₂_+_2_H₂O O₂ 2 CO₂ 1 0.5; 4_NH₃_+_5_O₂_→_4_NO_+_6_H₂O O₂ 5 H₂O 6 0.25; 2_NO_+_O₂_→_2_NO₂ O₂ 1 NO₂ 2 0.04
+Q Nella reazione {eq} il reagente {a} si consuma a {v} mol/(L·s). A che velocità si forma {b}?
+= v * y / x
+X v // v * x / y // v * y if x > 1 else v * 3 // v / x if x > 1 and y > 1 else v * 5
+S Per ogni {x} di {a} si formano {y} di {b}: le velocità stanno nello stesso rapporto.
+P Rapporto: {y} : {x}. // {v} · {y} : {x} = {r}.
+T % | k l | 2 2; 5 15; 1 9; 10 30; 4 1; 3 9; 20 5; 6 54
+Q Un farmaco si lega al suo recettore con Kd = {k} nM. Quale percentuale dei recettori è occupata se il farmaco libero è {l} nM?
+= l / (l + k) * 100
+X k / (l + k) * 100 if k != l else 100 // l / k * 100 if l / k < 1 else 100 // 25 // 90 if l / (l + k) != 0.9 else 60
+S La frazione occupata è [L] : ([L] + Kd) = {l} : {l + k}. Quando [L] = Kd è metà.
+P {l} + {k} = {l + k}. // {l} : {l + k} · 100 = {r}%.
+D All’equilibrio le concentrazioni non cambiano più perché:
+= La reazione diretta e quella inversa vanno alla stessa velocità
+- Tutte e due le reazioni si sono fermate // I reagenti sono finiti // Le concentrazioni di reagenti e prodotti sono diventate uguali fra loro // La temperatura è scesa a zero
+S È un equilibrio dinamico: le molecole continuano a trasformarsi, ma i conti tornano pari.
+D Aumentando la pressione su N₂O₄ ⇌ 2 NO₂ (a sinistra incolore, a destra marrone), dopo un po’ il gas appare più chiaro perché:
+= Si forma più N₂O₄, che ha meno molecole
+- Si forma più NO₂, che occupa meno spazio // Il gas si scalda e perde il colore // Le molecole di NO₂ si spezzano // La costante di equilibrio diventa zero
+S L’equilibrio si sposta dove ci sono meno moli di gas.
+D Una reazione ha K molto più grande di 1. All’equilibrio prevalgono:
+= I prodotti
+- I reagenti // I catalizzatori // Reagenti e prodotti in parti uguali // Gli stati intermedi
+S K non dice niente sul tempo necessario per arrivarci.
+D Un pezzo di legna intero brucia lentamente, la segatura dispersa nell’aria può esplodere. Il motivo è:
+= La superficie a contatto con l’ossigeno
+- La temperatura di accensione più alta // La diversa composizione chimica // La maggiore quantità di energia per grammo // La presenza di un catalizzatore nella segatura
+S A pari massa la polvere ha una superficie enorme, e gli urti con l’ossigeno sono molti di più.
+D Il cibo si conserva in frigorifero perché a bassa temperatura:
+= Meno molecole hanno l’energia per reagire
+- Le molecole del cibo smettono di muoversi // L’energia di attivazione diventa più grande // L’ossigeno diventa liquido // I batteri vengono uccisi quasi tutti
+S L’energia di attivazione resta la stessa: cambia quante molecole la superano. I batteri rallentano, ma restano vivi.
+D In una marmitta catalitica il platino viene usato in uno strato sottilissimo perché:
+= La reazione avviene solo sulla sua superficie
+- Si consuma e va sostituito a ogni viaggio // In grande quantità rallenterebbe la reazione // Deve sciogliersi nei gas di scarico // Deve reagire con il monossido di carbonio
+S È un catalizzatore eterogeneo: gli atomi interni non toccano i gas. E alla fine si ritrova intatto.
+D In un recipiente chiuso con acqua e vapore all’equilibrio si aggiunge altra acqua liquida alla stessa temperatura. La pressione del vapore:
+= Resta uguale
+- Aumenta // Diminuisce // Raddoppia // Va a zero
+S Dipende solo dalla temperatura: la quantità di liquido non entra nella costante.
+D Per la reazione A → B la velocità non cambia anche se si raddoppia [A]. La reazione è di ordine:
+= Zero
+- Primo // Secondo // Terzo // Un mezzo
+S Succede quando un enzima o una superficie sono già saturi: il fegato smaltisce così l’alcol.
+D Il profilo di energia di una reazione mostra due «colline» e una valle in mezzo. La valle corrisponde:
+= A un intermedio
+- A uno stato di transizione // Al catalizzatore // Al prodotto finale // All’energia di attivazione
+S Le cime sono gli stati di transizione, le valli sono specie che esistono davvero, anche se per poco.
+D Si toglie continuamente un prodotto da una reazione in equilibrio. L’effetto è:
+= Si forma altro prodotto finché ci sono reagenti
+- La reazione si ferma quasi subito // La costante di equilibrio aumenta ogni volta // Si riformano i reagenti di partenza // Aumenta l’energia di attivazione
+S È così che si porta a termine una reazione con K piccola, ed è quello che fanno le vie metaboliche.
+D Perché non tutti gli urti fra molecole producono una reazione?
+= Servono energia sufficiente e orientamento giusto
+- Serve che le molecole abbiano la stessa massa // Serve che le molecole siano ferme // Serve che la pressione sia di almeno 1 atm // Serve che ci sia sempre un catalizzatore
+S La maggior parte degli urti è troppo debole, oppure avviene dal lato sbagliato.
+D Una bibita appena aperta perde gas. Se la si richiude, dopo un po’ smette perché:
+= Tanta CO₂ esce dal liquido quanta ne rientra
+- Tutta la CO₂ si è trasformata in acqua e zucchero // La CO₂ è finita // La bibita è diventata satura d’aria // Il tappo assorbe la CO₂
+S Nello spazio chiuso si crea un nuovo equilibrio fra gas e liquido.
+D Una reazione esotermica in equilibrio viene raffreddata. La costante K:
+= Aumenta
+- Diminuisce // Resta uguale // Diventa negativa // Diventa zero
+S Togliendo calore, che qui è come un prodotto, la reazione si sposta a destra. Solo la temperatura cambia K.
+D Le uova sode ad alta quota richiedono più tempo. In termini di velocità di reazione il motivo è che:
+= L’acqua bolle a temperatura più bassa
+- La pressione bassa aumenta l’energia di attivazione // C’è meno ossigeno per la reazione // Le proteine sono più stabili in quota // L’acqua evapora prima di scaldarsi
+S Bastano pochi gradi in meno per rallentare molto la denaturazione delle proteine.
+D Un enzima accelera una reazione di un miliardo di volte. La costante di equilibrio della reazione:
+= Non cambia
+- Aumenta di un miliardo di volte // Diminuisce di un miliardo di volte // Diventa uguale a 1 // Aumenta di poco
+S Accelera anche la reazione inversa: si arriva prima allo stesso punto.
+D Un solido poco solubile, il fluoruro di calcio, si scioglie di più in ambiente acido perché:
+= Lo ione F⁻ lega H⁺ e sparisce dall’equilibrio
+- L’acido reagisce con il calcio metallico // L’acido aumenta il prodotto di solubilità // Lo ione Ca²⁺ lega H⁺ e resta in soluzione // L’acido scalda la soluzione
+S L’equilibrio si sposta verso la dissoluzione per rimpiazzare il fluoruro.
+D In un paziente con avvelenamento da CO si dà ossigeno puro. L’idea è che l’ossigeno:
+= Sposta l’equilibrio e stacca il CO dall’emoglobina
+- Trasforma il CO in zuccheri // Distrugge l’emoglobina legata al CO // Blocca l’ingresso di CO₂ // Rallenta il battito e quindi anche il consumo di CO
+S CO e O₂ si contendono lo stesso posto: molto più ossigeno vuol dire più probabilità di vincere.
+D Per una reazione in fase gassosa con lo stesso numero di moli a destra e a sinistra, dimezzare il volume:
+= Non sposta l’equilibrio
+- Sposta l’equilibrio verso i prodotti // Sposta l’equilibrio verso i reagenti // Raddoppia la costante K // Dimezza la costante K
+S Le concentrazioni raddoppiano tutte e nel rapporto si semplificano.
+D L’ordine di una reazione rispetto a un reagente si trova:
+= Con gli esperimenti
+- Leggendo i coefficienti dell’equazione // Dalla massa molare del reagente // Dal valore di K // Dal segno del ΔH
+S Coincide con il coefficiente solo se la reazione avviene in un unico passaggio.
+D Due reazioni hanno la stessa energia di attivazione ma la prima libera calore e la seconda lo assorbe. A pari condizioni:
+= Il ΔH da solo non dice quale è più veloce
+- La prima è sempre molto più veloce // La seconda non può avvenire // La prima ha per forza K minore di 1 // La seconda è sempre più veloce
+S La velocità dipende dalla barriera da superare, non da quanto più in basso si arriva.
+V All’equilibrio la velocità diretta è uguale a quella inversa.
+V Un catalizzatore abbassa l’energia di attivazione.
+V La costante di equilibrio cambia con la temperatura.
+V Se Q è minore di K la reazione procede verso i prodotti.
+V Lo stadio più lento determina la velocità complessiva.
+V Un aumento di temperatura accelera sia la reazione diretta sia l’inversa.
+V La costante della reazione inversa è il reciproco di quella diretta.
+F Una reazione con K grande è sempre veloce. | K dice quanto prodotto si forma, non in quanto tempo.
+F Un catalizzatore aumenta la quantità di prodotto all’equilibrio. | ci fa arrivare prima, allo stesso punto.
+F All’equilibrio reagenti e prodotti hanno sempre la stessa concentrazione. | restano costanti, ma di solito sono diverse.
+F Aggiungendo un reagente cambia il valore di K. | cambiano le concentrazioni, K resta uguale.
+F I solidi puri compaiono nell’espressione di K. | la loro concentrazione è costante e non si scrive.
+F Lo stato di transizione si può isolare e conservare. | è il punto di massima energia e dura un istante.
+F L’energia di attivazione di una reazione esotermica è zero. | c’è quasi sempre una barriera: la carta non brucia da sola.
+F Aumentare la pressione sposta sempre l’equilibrio verso i prodotti. | va verso la parte con meno moli di gas, se c’è differenza.
+# termochimica
+T K | h s | 40 100; -92 -200; 178 160; 6 22; 30 75; -120 -300; 57 176; 44 118
+Q Una reazione ha ΔH = {h} kJ/mol e ΔS = {s} J/(mol·K). A quale temperatura ΔG diventa zero?
+= h * 1000 / s
+X h * 1000 / s - 273 // abs(s / h) // abs(h / s) // abs(h * s)
+S ΔG = 0 quando ΔH = T · ΔS. Bisogna portare i kJ in J: {h} kJ = {h * 1000} J.
+P {h} kJ = {h * 1000} J. // {h * 1000} : {s} = {r} K.
+T kJ/mol | a k | 14 1; 45 2; 50 3; 20 1; 30.5 2; 80 3; 13.8 1; 100 4
+Q Una reazione del corpo ha ΔG = +{a} kJ/mol. Viene accoppiata all’idrolisi di {k} ATP (−30,5 kJ/mol ciascuno). Quanto vale il ΔG complessivo?
+= a - 30.5 * k
+X a + 30.5 * k // a - 30.5 if k > 1 else a - 61 // 0 - 30.5 * k // 30.5 * k - a
+S I ΔG si sommano: {a} − {30.5 * k} = {r}. Il segno meno dice che insieme sono spontanee.
+P ATP: {k} · (−30,5) = −{30.5 * k}. // {a} − {30.5 * k} = {r} kJ/mol.
+T J/K | nome q t | 1_mol_di_ghiaccio_a_273_K 6 273; 1_mol_di_acqua_che_bolle_a_373_K 40.7 373; 1_mol_di_benzene_a_278_K 9.9 278; 2_mol_di_ghiaccio_a_273_K 12 273; 1_mol_di_piombo_a_600_K 4.8 600; 1_mol_di_etanolo_che_bolle_a_351_K 38.6 351; 1_mol_di_mercurio_a_234_K 2.3 234; 1_mol_di_ferro_a_1811_K 13.8 1811
+Q Nel passaggio di stato di {nome} si assorbono {q} kJ. Quanto aumenta l’entropia della sostanza?
+= q * 1000 / t
+X q / t * 100 // t / q // q * t / 1000 if q * t / 1000 != q * 1000 / t else q // q * 1000 / (t - 273) if t > 280 else q * 10
+S A temperatura costante ΔS = calore : temperatura, con il calore in joule e la temperatura in kelvin.
+P {q} kJ = {q * 1000} J. // {q * 1000} : {t} ≈ {r} J/K.
+T kcal | m t | 500 20; 1000 30; 2000 12; 800 25; 250 40; 1500 10; 3000 15; 400 50
+Q Bruciando uno snack si scaldano {m} g d’acqua di {t} °C. Se tutto il calore va all’acqua, quante chilocalorie ha fornito (1 kcal scalda 1 kg d’acqua di 1 °C)?
+= m * t / 1000
+X m * t // m / t // t if m != 1000 else 60 // m * t / 100
+S Sono {m / 1000} kg d’acqua per {t} °C: {r} kcal.
+P {m} g = {m / 1000} kg. // {m / 1000} · {t} = {r} kcal.
+T kJ/g | c t m | 10 3 1; 8 5 2; 12 2.5 1.5; 5 6 0.75; 10 4.8 1; 9 4 1.2; 6 7 1.4; 20 1.5 0.6
+Q In un calorimetro che assorbe {c} kJ per ogni °C si bruciano {m} g di una sostanza e la temperatura sale di {t} °C. Quanta energia dà ogni grammo?
+= c * t / m
+X c * t if m != 1 else c * t / 2 // c * t * m if m != 1 else c + t // c / t // c * m / t
+S Il calore totale è {c} · {t} = {c * t} kJ, da dividere per i grammi bruciati.
+P {c} · {t} = {c * t} kJ. // {c * t} : {m} = {r} kJ/g.
+T kJ | nome m mm h | metano 8 16 890; propano 88 44 2220; etanolo 23 46 1367; idrogeno 10 2 286; glucosio 90 180 2805; carbonio 6 12 394; butano 29 58 2877; metanolo 64 32 726
+Q La combustione di 1 mol di {nome} ({mm} g/mol) libera {h} kJ. Quanta energia liberano {m} g?
+= m / mm * h
+X h // m * h / 10 // mm / m * h // h / mm
+S {m} g sono {m / mm} mol: {m / mm} · {h} = {r} kJ.
+P {m} : {mm} = {m / mm} mol. // {m / mm} · {h} = {r} kJ.
+T g | q | 240; 600; 1200; 480; 960; 120; 2400; 1800
+Q Il corpo si raffredda facendo evaporare sudore, che assorbe 2,4 kJ per ogni grammo. Quanto sudore deve evaporare per eliminare {q} kJ?
+= q / 2.4
+X q * 2.4 // q / 24 // q / 4.18 // q / 1.2
+S Ogni grammo porta via 2,4 kJ: {q} : 2,4 = {r}.
+P 2,4 kJ per ogni grammo. // {q} : 2,4 = {r} g.
+T kJ | m t | 10 50; 20 100; 5 60; 50 40; 100 80; 2 30; 25 20; 40 75
+Q Una scottatura: {m} g di vapore a 100 °C condensano sulla pelle e l’acqua si raffredda di {t} °C. Quanta energia cedono in tutto (2,26 kJ/g per condensare, 0,0042 kJ/(g·°C) per raffreddarsi)?
+= m * (2.26 + 0.0042 * t)
+X m * 2.26 // m * 0.0042 * t // m * (2.26 - 0.0042 * t) // m * 4.2
+S La maggior parte, {m * 2.26} kJ, viene dalla condensazione: per questo il vapore scotta più dell’acqua bollente.
+P Condensazione: {m} · 2,26 = {m * 2.26} kJ. // Raffreddamento: {m * 0.0042 * t} kJ. // Totale: {r} kJ.
+T kJ/mol | e h | 100 -40; 80 30; 150 -120; 60 25; 200 -10; 75 -75; 120 90; 95 -45
+Q Una reazione ha energia di attivazione {e} kJ/mol e ΔH = {h} kJ/mol. Qual è l’energia di attivazione della reazione inversa?
+= e - h
+X e + h if e + h > 0 else 0 - h // e // 0 - e if e != 75 else 300 // abs(h) if abs(h) != e - h else e * 2
+S La cima è la stessa, cambia il punto di partenza: si sottrae il ΔH, {e} − ({h}) = {r}.
+P Dalla parte dei prodotti la barriera è Ea − ΔH. // {e} − ({h}) = {r} kJ/mol.
+T W | k | 1440; 1800; 2160; 1200; 2400; 2880; 720; 3600
+Q Una persona consuma {k} kcal in 24 ore. A quale potenza media corrisponde (1 kcal = 4184 J, 24 h = 86400 s)?
+= k * 4184 / 86400
+X k / 24 // k * 4184 / 3600 // k / 86.4 // k * 4184 / 864000
+S Si trasformano le kcal in joule e si dividono per i secondi di un giorno: circa {r} W, come qualche lampadina.
+P {k} · 4184 = {k * 4184} J. // {k * 4184} : 86400 ≈ {r} W.
+D Uno scaldamani chimico si attiva facendo cristallizzare un sale. Scalda perché la cristallizzazione:
+= Libera calore quando gli ioni si legano
+- Assorbe calore quando gli ioni si legano // Crea attrito fra i cristalli // Brucia lentamente il sale // Fa evaporare l’acqua del sale
+S Formare legami libera energia. Bollendolo si riscioglie il sale e si può usare di nuovo.
+D La formazione di un legame chimico:
+= Libera sempre energia
+- Assorbe sempre energia // Non scambia energia // Libera energia solo se il legame è doppio // Assorbe energia solo se il legame è ionico
+S Per lo stesso motivo romperlo costa. Il ΔH di una reazione è il bilancio fra le due cose.
+D Una reazione è spontanea. Vuol dire che:
+= Può avvenire senza fornire energia dall’esterno di continuo
+- Avviene sempre in pochi istanti // Libera sempre calore // Non ha energia di attivazione // Aumenta sempre l’ordine del sistema e quello dell’ambiente
+S Spontanea non è sinonimo di veloce: il diamante diventa grafite spontaneamente, ma in tempi infiniti.
+D Il ghiaccio fonde a 20 °C ma non a −10 °C, anche se il ΔH è quasi lo stesso, perché:
+= A 20 °C il termine T·ΔS supera il ΔH
+- A 20 °C il ΔH diventa negativo // A −10 °C l’entropia dell’acqua è negativa // A −10 °C il ghiaccio non assorbe calore // A 20 °C il ghiaccio libera calore
+S A 0 °C i due termini si equivalgono: è la temperatura di fusione.
+D Mettendo la mano su un tavolo di metallo e su uno di legno, nella stessa stanza, il metallo sembra più freddo perché:
+= Porta via il calore dalla mano più in fretta
+- Ha una temperatura più bassa del legno // Produce freddo quando viene toccato // Ha un’entalpia negativa // Assorbe l’umidità della pelle e la fa congelare
+S I due tavoli hanno la stessa temperatura: cambia la velocità con cui passa il calore.
+D Per una reazione che avviene in un recipiente rigido e chiuso il calore scambiato è uguale:
+= Alla variazione di energia interna
+- Alla variazione di entropia // Al lavoro di espansione // Alla temperatura finale // All’energia di attivazione della reazione
+S Se il volume non cambia non c’è lavoro. A pressione costante il calore è invece il ΔH.
+D L’acqua di mare tiene il clima delle coste più mite perché l’acqua:
+= Ha un calore specifico alto
+- Conduce benissimo il calore // Ha una densità bassa // Contiene sale, che produce calore // Riflette tutta la luce del Sole
+S Serve molta energia per scaldarla, e la restituisce lentamente quando fa freddo.
+D Quando un gas si espande nel vuoto senza scambiare calore, l’entropia:
+= Aumenta, perché le molecole hanno più posizioni possibili
+- Diminuisce, perché il gas si raffredda // Resta uguale, perché non c’è calore // Aumenta, perché le molecole si rompono // Diminuisce, perché la pressione cala
+S Il gas non torna mai da solo tutto da una parte: è l’aumento di entropia che dà il verso.
+D Il ΔH di formazione di O₂ gassoso è zero perché:
+= È la forma stabile di un elemento, presa come riferimento
+- La molecola non contiene energia // Il legame doppio non libera calore // È un gas, e l’entalpia si può misurare solo nei solidi e nei liquidi // Si trova già nell’aria
+S Come l’altezza si misura dal livello del mare, così l’entalpia si misura dagli elementi.
+D Un organismo vivente mantiene il suo ordine interno. Questo non viola il secondo principio perché:
+= Aumenta il disordine dell’ambiente intorno
+- Le leggi della fisica non valgono per i viventi // Il suo ΔG è sempre zero // Non scambia né energia né materia // Le sue reazioni sono tutte endotermiche
+S Il corpo libera calore e molecole piccole: l’entropia totale cresce comunque.
+D Una reazione ha ΔH positivo e ΔS negativo. È spontanea:
+= A nessuna temperatura
+- A tutte le temperature // Solo ad alta temperatura // Solo a bassa temperatura // Solo con un catalizzatore
+S Tutti e due i termini rendono ΔG positivo.
+D Fra 1 g di idrogeno e 1 g di benzina, l’idrogeno libera più energia. Però nelle auto è difficile da usare perché:
+= Occupa molto volume ed è difficile da conservare
+- Bruciando produce molta anidride carbonica // Non brucia a contatto con l’ossigeno // Ha un ΔH di combustione positivo // È più pesante della benzina
+S Contano sia l’energia per grammo sia quella per litro.
+D Due reazioni partono dagli stessi reagenti. La prima ha ΔG = −5 e la seconda −50 kJ/mol. Si può dire che la seconda:
+= Ha una costante di equilibrio più grande
+- È dieci volte più veloce // Ha un’energia di attivazione molto minore // Libera dieci volte più calore // Ha un ΔS dieci volte maggiore
+S Il ΔG° è legato a K, non alla velocità.
+D Uscendo dal mare si sente più freddo se c’è vento, perché il vento:
+= Accelera l’evaporazione dell’acqua sulla pelle
+- Porta aria che ha un calore specifico più alto // Trasforma il sale in un isolante // Aumenta il calore specifico dell’acqua // Fa condensare il vapore sulla pelle
+S Il vento porta via l’aria già carica di vapore, e altra acqua può evaporare sottraendo calore.
+D Un cibo «da 100 kcal» indica l’energia:
+= Liberata dalla sua ossidazione completa nel corpo
+- Necessaria per masticarlo e digerirlo // Contenuta nei nuclei dei suoi atomi // Assorbita durante la sua cottura e poi trattenuta // Che diventa tutta movimento
+S Più o meno la metà diventa subito calore, e il resto passa dall’ATP.
+D La fotosintesi ha ΔG positivo ma avviene comunque perché:
+= La luce fornisce l’energia necessaria
+- La clorofilla cambia il segno del ΔG // Avviene solo a temperature molto alte // L’acqua libera energia rompendosi // Il glucosio ha entropia molto alta
+S Non è spontanea: senza luce si ferma. La respirazione è il processo opposto.
+D Sciogliendo una sostanza l’acqua si raffredda, eppure il processo avviene da solo. A spingerlo è:
+= L’aumento di entropia
+- La diminuzione di entropia // Il calore liberato // La forza di gravità // La diminuzione del volume
+S Le particelle, prima ordinate nel cristallo, si disperdono in tutta la soluzione.
+D Una pentola d’acqua già in ebollizione viene messa a fuoco più alto. L’acqua:
+= Bolle più in fretta alla stessa temperatura
+- Bolle a una temperatura più alta // Cuoce il cibo in metà tempo // Smette di evaporare // Aumenta il suo calore specifico
+S L’energia in più fa solo evaporare più acqua. Abbassare la fiamma fa risparmiare gas.
+D Nel calcolo del ΔH con le energie di legame il risultato è spesso solo approssimato perché:
+= Si usano valori medi per ogni tipo di legame
+- Le energie di legame cambiano ogni giorno // Si trascurano sempre i legami doppi // La legge di Hess non vale per i gas // I legami non liberano energia
+S Un C−H del metano non è identico a un C−H dell’etanolo.
+D Il ΔS di una reazione che trasforma 1 mol di solido in 1 mol di solido e 1 mol di gas è di solito:
+= Positivo, per il gas che si forma
+- Negativo, per il gas che si forma // Zero, perché la massa non cambia // Positivo, per il solido che si forma // Negativo, per il calore scambiato
+S I gas hanno un’entropia molto più alta dei solidi: CaCO₃ → CaO + CO₂ è un esempio.
+V Una reazione esotermica cede calore all’ambiente.
+V Rompere un legame richiede energia.
+V L’entalpia è una funzione di stato.
+V Con ΔG negativo una reazione è spontanea.
+V Il passaggio da liquido a gas aumenta l’entropia.
+V All’equilibrio il ΔG di una reazione è zero.
+V L’acqua che condensa cede calore.
+F Tutte le reazioni spontanee sono esotermiche. | alcune assorbono calore ma aumentano molto l’entropia.
+F Un catalizzatore cambia il ΔH della reazione. | cambia solo la barriera, non i livelli di partenza e di arrivo.
+F L’entropia di un sistema non può mai diminuire. | può farlo, se aumenta di più quella dell’ambiente.
+F In una reazione endotermica i prodotti hanno meno energia dei reagenti. | ne hanno di più.
+F ΔG negativo vuol dire reazione veloce. | la velocità dipende dall’energia di attivazione.
+F Il calore passa da solo da un corpo freddo a uno caldo. | va sempre dal caldo al freddo.
+F L’entalpia di combustione del metano è positiva. | è negativa, perché la combustione libera calore.
+F Il calore specifico dell’acqua è molto basso. | è fra i più alti.
+# organica
+T atomi | n k | 18 1; 18 2; 16 0; 18 3; 20 4; 16 1; 20 5; 22 6
+Q Un acido grasso ha {n} atomi di carbonio, un gruppo COOH e {k} doppi legami C=C. Quanti atomi di idrogeno ha in tutto?
+= 2 * n - 2 * k
+X 2 * n + 2 - 2 * k // 2 * n - k if k else 2 * n - 2 // 2 * n + 2 * k if k else 2 * n + 4 // 2 * n - 2 * k - 2 if k else 2 * n + 1
+S Un acido grasso saturo ha CₙH₂ₙO₂. Ogni doppio legame toglie 2 idrogeni.
+P Saturo: 2 · {n} = {2 * n}. // {2 * n} − {2 * k} = {r}.
+T  | nome m p | polietilene 28 56000; polistirene 104 208000; PVC 62.5 125000; polipropilene 42 84000; teflon 100 500000; polietilene 28 14000; PVC 62.5 50000; polistirene 104 52000
+Q Una catena di {nome} pesa {p} u e ogni unità che si ripete pesa {m} u. Quante unità contiene?
+= p / m
+X p / m / 2 // p * m / 1000 // p - m // p / m * 10
+S Si divide la massa della catena per quella di una unità: {p} : {m} = {r}.
+P È il grado di polimerizzazione. // {p} : {m} = {r}.
+T g | v p | 150 12; 330 5; 40 40; 200 14; 500 4; 125 13; 750 10; 100 20
+Q Una bevanda da {v} mL è al {p}% in volume di alcol. Quanti grammi di etanolo contiene (densità 0,8 g/mL)?
+= v * p / 100 * 0.8
+X v * p / 100 // v * p / 80 // v * p * 0.8 // v * 0.8
+S L’etanolo è {v * p / 100} mL, che pesano meno dell’acqua: {v * p / 100} · 0,8 = {r} g.
+P {v} · {p / 100} = {v * p / 100} mL. // {v * p / 100} · 0,8 = {r} g.
+T g | n | 1; 2; 0.5; 5; 0.1; 3; 10; 0.25
+Q Per saponificare un trigliceride servono 3 NaOH (40 g/mol) per molecola. Quanti grammi di NaOH servono per {n} mol di trigliceride?
+= n * 120
+X n * 40 // n * 3 // n * 40 / 3 // n * 80
+S I legami estere da rompere sono tre: {n} · 3 = {3 * n} mol di NaOH.
+P NaOH: {n} · 3 = {3 * n} mol. // {3 * n} · 40 = {r} g.
+T g | m p | 60 100; 30 50; 120 60; 6 80; 90 40; 15 75; 180 65; 24 90
+Q Dall’acido acetico (60 g/mol) si ottiene acetato di etile (88 g/mol), in rapporto 1 : 1. Con una resa del {p}%, quanto se ne ottiene da {m} g di acido?
+= m / 60 * 88 * p / 100
+X m / 60 * 88 if p < 100 else m / 60 * 44 // m * p / 100 if p < 100 else m // m / 88 * 60 * p / 100 // 88 * p / 100 if m != 60 else 176
+S {m} g sono {m / 60} mol. In teoria darebbero {m / 60 * 88} g di estere, da ridurre secondo la resa.
+P {m} : 60 = {m / 60} mol. // {m / 60} · 88 = {m / 60 * 88} g. // Al {p}%: {r} g.
+T  | nome c | mentolo 10; colesterolo_prima_della_perdita_di_3_carboni_(lanosterolo) 30; β-carotene 40; farnesolo 15; retinolo 20; geraniolo 10; squalene 30; licopene 40
+Q Il {nome} ha {c} atomi di carbonio ed è fatto di unità di isoprene, da 5 carboni ciascuna. Quante unità contiene?
+= c / 5
+X c / 10 if c > 10 else 3 // c / 5 + 1 // c - 5 if c > 10 else 4 // c / 5 + 3
+S Terpeni e steroidi si costruiscono mettendo in fila pezzi da 5 carboni: {c} : 5 = {r}.
+P Ogni isoprene ha 5 C. // {c} : 5 = {r}.
+T g | m | 180; 90; 360; 45; 900; 18; 270; 540
+Q Nella fermentazione una mole di glucosio (180 g/mol) dà 2 mol di etanolo (46 g/mol). Quanti grammi di etanolo si ottengono al massimo da {m} g di glucosio?
+= m / 180 * 92
+X m / 180 * 46 // m // m / 180 * 88 // m / 92
+S {m} g di glucosio sono {m / 180} mol e danno {m / 90} mol di etanolo.
+P {m} : 180 = {m / 180} mol. // Etanolo: {m / 90} mol. // {m / 90} · 46 = {r} g.
+T g | k n | 1 0.5; 2 0.1; 3 1; 1 2; 2 0.25; 4 0.5; 3 0.2; 1 0.05
+Q Il bromo si addiziona ai doppi legami, una molecola di Br₂ (160 g/mol) per ciascuno. Quanto bromo consumano {n} mol di una sostanza con {k} doppi legami C=C?
+= n * k * 160
+X n * 160 if k > 1 else n * 80 // n * k * 80 if k > 1 else n * 320 // n * k // k * 160 if n != 1 else 800
+S I doppi legami in tutto sono {n * k} mol, e ognuno prende un Br₂.
+P Doppi legami: {n} · {k} = {n * k} mol. // {n * k} · 160 = {r} g.
+T  | nome v | etilene_CH₂=CH₂ 2; benzene_C₆H₆ 6; propene_CH₃−CH=CH₂ 2; butadiene_CH₂=CH−CH=CH₂ 4; stirene_C₆H₅−CH=CH₂ 8; acetone_CH₃−CO−CH₃ 1; toluene_C₆H₅−CH₃ 6; acido_benzoico_C₆H₅−COOH 7
+Q Quanti atomi di carbonio ibridati sp² ci sono in una molecola di {nome}?
+= v
+X v + 1 // v + 2 // v - 1 // v + 3
+S Sono sp² i carboni con un doppio legame, compresi quelli dell’anello aromatico e del gruppo C=O.
+P Si cercano i carboni con un doppio legame. // Sono {r}.
+T % | e | 90; 50; 98; 20; 60; 80; 10; 96
+Q L’eccesso enantiomerico è la differenza fra le percentuali dei due enantiomeri. Se vale {e}%, qual è la percentuale di quello più abbondante?
+= 50 + e / 2
+X e // 100 - e if e != 50 else 25 // 50 - e / 2 // e / 2
+S Le due percentuali fanno 100 insieme e {e} di differenza: {50 + e / 2} e {50 - e / 2}.
+P Somma 100, differenza {e}. // (100 + {e}) : 2 = {r}%.
+D Un liquido con formula C₃H₆O non reagisce con gli ossidanti blandi. Fra propanale e acetone, è:
+= Acetone, perché i chetoni non si ossidano facilmente
+- Propanale, perché le aldeidi non si ossidano // Acetone, perché contiene un gruppo OH // Propanale, perché è un alcol // Acetone, perché è un acido
+S Le aldeidi hanno un H sul carbonio del C=O e diventano acidi: danno lo specchio d’argento.
+D Il cis-2-butene e il trans-2-butene hanno la stessa formula ma temperature di ebollizione diverse perché:
+= Il cis è un po’ polare, il trans no
+- Il cis ha un legame in più // Il trans ha una massa molare maggiore // Il trans forma legami a idrogeno // Il cis ha meno atomi di idrogeno
+S Nel trans i due dipoli si annullano perché puntano in versi opposti.
+D L’acido butanoico (C₄) si scioglie in acqua, l’acido stearico (C₁₈) no, anche se tutti e due hanno un gruppo COOH, perché nel secondo:
+= Prevale la lunga catena apolare
+- Il gruppo COOH è stato eliminato // La massa molare è troppo piccola // Ci sono doppi legami che respingono l’acqua // Il gruppo COOH è basico
+S Un solo gruppo polare non basta a portare in acqua 17 carboni.
+D Una margarina prodotta indurendo oli vegetali può contenere acidi grassi trans perché durante l’idrogenazione:
+= Alcuni doppi legami si aprono e si richiudono nell’altra forma
+- Gli acidi grassi si uniscono in lunghe catene // Si aggiunge ossigeno ai doppi legami // Il glicerolo diventa un acido // I legami estere si rompono tutti
+S Il catalizzatore fa anche questo. La forma trans è diritta e nel corpo si comporta come un grasso saturo.
+D Un alcol e un acido carbossilico, scaldati con un po’ di acido forte, danno un liquido profumato. Si è formato:
+= Un estere
+- Un etere // Un’ammide // Un chetone // Un sale
+S È l’esterificazione, con perdita di acqua. Molti aromi di frutta sono esteri.
+D Il legame peptidico è rigido e piano perché:
+= La coppia dell’azoto è in parte condivisa con il C=O
+- Contiene un vero triplo legame // L’azoto ha quattro legami singoli // Il carbonio è ibridato sp³ // I gruppi laterali lo bloccano
+S La risonanza dà al legame C−N un parziale carattere di doppio legame, e la rotazione è bloccata.
+D L’aspirina vecchia sa di aceto perché:
+= L’umidità ha idrolizzato il suo gruppo estere
+- L’ossigeno l’ha trasformata in etanolo // Il calore l’ha fatta fondere // I batteri l’hanno fermentata // La luce ha rotto l’anello aromatico
+S Si formano acido salicilico e acido acetico, che è quello dell’aceto.
+D Glucosio e fruttosio hanno la stessa formula C₆H₁₂O₆. Sono:
+= Isomeri con gruppi funzionali diversi
+- La stessa molecola con nomi diversi // Isotopi del carbonio // Enantiomeri // Polimeri dello stesso monomero
+S Il glucosio in catena aperta è un’aldeide, il fruttosio un chetone.
+D Il metano non reagisce con il bromo al buio, l’etilene sì e lo scolora. Serve quindi a riconoscere:
+= I doppi legami C=C
+- I gruppi OH // Gli anelli aromatici // I legami C−H // I gruppi amminici
+S Il bromo si addiziona al doppio legame e il suo colore sparisce.
+D Un farmaco basico viene somministrato come cloridrato (il suo sale con HCl) perché il sale:
+= Si scioglie meglio in acqua
+- Attraversa meglio le membrane grasse // Ha una massa molare minore // È più volatile // Non contiene azoto
+S L’ammina prende un H⁺ e diventa uno ione, che l’acqua circonda facilmente.
+D Fra etano, etanolo e acido acetico la temperatura di ebollizione cresce in questo ordine perché aumentano:
+= I legami a idrogeno fra le molecole
+- I legami covalenti nelle molecole // Gli atomi di carbonio // I doppi legami C=C // Le cariche ioniche
+S L’etano non ne fa, l’etanolo sì, e l’acido acetico forma coppie di molecole legate due volte.
+D Il carbonio può formare milioni di composti diversi soprattutto perché:
+= Forma catene stabili legandosi a se stesso
+- È l’elemento più abbondante dell’universo // Forma con facilità ioni C⁴⁺ // Ha una massa atomica molto piccola // Si lega soltanto all’idrogeno
+S I legami C−C sono forti, e ogni carbonio ne ha quattro a disposizione: catene, rami, anelli.
+D La gomma naturale diventa elastica e resistente con lo zolfo (vulcanizzazione) perché lo zolfo:
+= Forma ponti fra una catena e l’altra
+- Accorcia le catene del polimero // Scioglie le catene fra loro // Trasforma i doppi legami in anelli // Sostituisce tutti gli atomi di carbonio
+S I ponti impediscono alle catene di scivolare via, ma le lasciano allungare.
+D Il fenolo è più acido dell’etanolo perché, perso H⁺, la carica negativa:
+= Si distribuisce sull’anello aromatico
+- Passa all’idrogeno rimasto // Si concentra sull’ossigeno // Viene annullata dall’anello // Sposta gli elettroni nel nucleo
+S Una carica distribuita è più stabile. Nell’etanolo resta tutta sull’ossigeno.
+D Una sostanza non devia il piano della luce polarizzata, ma contiene due enantiomeri. È:
+= Una miscela racemica
+- Un composto senza carboni asimmetrici // Un composto aromatico // Una miscela di isomeri cis e trans // Un solo enantiomero puro
+S I due enantiomeri sono in parti uguali e i loro effetti si annullano.
+D L’etere etilico evapora subito anche a temperatura ambiente, l’acqua molto meno, perché fra le molecole di etere:
+= Non ci sono legami a idrogeno
+- Ci sono legami covalenti deboli // Ci sono solo legami ionici // C’è una repulsione molto forte // Non c’è nessuna attrazione
+S L’ossigeno c’è, ma non è legato a nessun idrogeno. Restano forze più deboli.
+D Nel nome «2-metilbutano» il 2 indica:
+= La posizione del gruppo metile sulla catena
+- Il numero di gruppi metile // Il numero di doppi legami // Il numero di atomi di carbonio // La posizione del doppio legame
+S La catena principale ha 4 carboni e il metile sta sul secondo.
+D La cera d’api è un estere fra un acido grasso e un alcol a catena lunga. È impermeabile perché:
+= È quasi tutta fatta di catene apolari
+- Contiene molti gruppi OH liberi // È formata da ioni // Ha una massa molare piccola // Si scioglie lentamente in acqua
+S L’unico gruppo un po’ polare è l’estere, perso fra decine di carboni.
+D Per scomporre una proteina nei suoi amminoacidi bisogna:
+= Idrolizzare i legami peptidici con acqua e acido o enzimi
+- Ossidare i gruppi laterali con ossigeno // Raffreddarla finché precipita // Scioglierla in acqua a pH 7 // Ridurre i legami peptidici con idrogeno
+S Il calore da solo la denatura, cioè la srotola, ma la catena resta intera.
+D Un composto C₄H₁₀O può essere un alcol o un etere. Per distinguerli si può usare il sodio, che libera H₂ solo:
+= Con l’alcol, che ha un gruppo O−H
+- Con l’etere, che ha un gruppo C−O−C // Con l’etere, che ha un gruppo O−H // Con l’alcol, che ha un gruppo C=O // Con tutti e due, più in fretta con l’etere
+S Il sodio reagisce con l’idrogeno legato all’ossigeno, come fa con l’acqua ma più lentamente.
+V Gli alcani hanno solo legami semplici.
+V Gli isomeri hanno la stessa formula molecolare.
+V Un carbonio asimmetrico è legato a quattro gruppi diversi.
+V Gli acidi grassi insaturi contengono almeno un doppio legame C=C.
+V La condensazione fra un alcol e un acido carbossilico dà un estere e acqua.
+V Le aldeidi hanno il gruppo C=O all’estremità della catena.
+V Il benzene ha sei legami C−C tutti uguali.
+F Gli alcoli sono basici perché contengono un gruppo OH. | il loro OH non si stacca come OH⁻.
+F Gli enantiomeri hanno temperature di fusione diverse. | hanno le stesse proprietà fisiche, tranne il verso in cui deviano la luce polarizzata.
+F Un chetone si ossida facilmente ad acido. | non ha l’idrogeno sul C=O: sono le aldeidi a ossidarsi facilmente.
+F Gli idrocarburi si sciolgono bene in acqua. | sono apolari e non si mescolano con l’acqua.
+F Un’ammina contiene un gruppo COOH. | contiene azoto: COOH è il gruppo degli acidi carbossilici.
+F Più un alcano è lungo, più bassa è la temperatura di ebollizione. | cresce, perché aumentano le forze di London.
+F Gli amminoacidi delle proteine umane sono quasi tutti della serie D. | sono della serie L.
+F Nell’etilene i due carboni sono ibridati sp³. | sono sp², perché c’è un doppio legame.
