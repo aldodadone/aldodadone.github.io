@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612292550';
+const VER='202612301000';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -942,7 +942,9 @@ const M=(()=>{
   let ape=0,da=null,W=0,H=0,D=1,Dm=2,cam={x:470,y:620,k:1},sel={t:'u',i:0},ani=0,vel=null,giu=new Map,mos=0,tick=0,posaT=0,qui=[],cv=null,cx=null;
   let vg=null,rg=null;
   const el=()=>$('#mp'),ids=()=>tuttiIds(),luogo=i=>luogoDi(ids()[i])||{x:470,y:620,it:''},pos=i=>{const l=luogo(i);return[l.x,l.y]};
-  const LIV=[[0,4],[4,8],[8,12],[12,15],[15,18]],KMAX=3.2;
+  const LIV=[[0,4],[4,8],[8,12],[12,15],[15,18]],KMAX=3.2,SB=[310.6,349.8,599.4,916.4],SM=28;
+  /* tutti i luoghi stanno in SB; da lontano, se la vista è più larga del Paese, la carta si centra sul Paese */
+  const assesta=c=>{const k=tieniK(c.k),w=W/2/k,h=H/2/k;let x=c.x,y=c.y;if(k<=1.6&&2*w>SB[2]-SB[0]+2*SM)x=(SB[0]+SB[2])/2;if(k<=1.6&&2*h>SB[3]-SB[1]+2*SM)y=(SB[1]+SB[3])/2;return{x:Math.min(840,Math.max(40,x)),y:Math.min(1100,Math.max(200,y)),k}};
   /* i riquadri: un foglio intero leggero (FX,FY,FW,FH in unità della mappa), poi riquadri medi e di dettaglio; si scaricano solo quando si vedono */
   const FX=40,FY=200,FW=2000,FH=2250;
   const TX={m:[512,new Set("0_0 0_1 1_0 1_1".split(' '))],v:[153.6,new Set("0_2 1_2 1_3 1_4 1_5 1_6 2_2 2_3 2_4 2_5 2_6 3_1 3_2 3_3 3_4 3_5 4_2 4_3 4_4 5_2 5_3".split(' '))]},img=new Map,TS=n=>n?'s':'c';
@@ -995,12 +997,13 @@ const M=(()=>{
     {const o=C.m+'00',f=90*k,b=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=cx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,C.m);g.addColorStop(.12,C.m);g.addColorStop(1,o);cx.fillStyle=g;cx.fillRect(rx,ry,rw,rh)},[X0,Y0]=P2(FX,FY),[X1,Y1]=P2(FX+FW,FY+FH);if(X0>-f)b(X0,0,X0+f,0,X0-2,0,f+2,H);if(X1<W+f)b(X1,0,X1-f,0,X1-f,0,f+2,H);if(Y0>-f)b(0,Y0,0,Y0+f,0,Y0-2,W,f+2);if(Y1<H+f)b(0,Y1,0,Y1-f,0,Y1-f,W,f+2)}
     reticolo(k,n);
     cx.lineCap=cx.lineJoin='round';percorso(k,vg?vg.q:P.v,n);if(vg)vg.e=P2(...lungo(vg,vg.t));
-    /* luoghi */const d=k<.72?Math.max(11,k*24):Math.min(34,22+k*4),oc=[],dentro=(x,y)=>x>-60&&y>-60&&x<W+60&&y<H+60;qui=[];cx.textAlign='center';cx.textBaseline='middle';
+    /* luoghi: da lontano i punti sono più piccoli, perché le città vicine non si coprano */const d=k<.5?Math.max(10,k*34):Math.min(34,12+k*10),oc=[],dentro=(x,y)=>x>-60&&y>-60&&x<W+60&&y<H+60;qui=[];cx.textAlign='center';cx.textBaseline='middle';
     for(let i=0;i<ids().length;i++){const[x,y]=P2(...pos(i));if(!dentro(x,y))continue;const se=sel.i===i,l=se?Math.max(d,20):d;oc.push([x-l/2,y-l/2,l,l,i]);qui.push(['u'+i,x,y]);if(se){cx.fillStyle='#eaa53c';cx.beginPath();cx.arc(x,y,l/2+7,0,7);cx.fill();cx.fillStyle=n?'#0f1b28':'#fff';cx.beginPath();cx.arc(x,y,l/2+3,0,7);cx.fill()}qd(x,y,l,l/2,finita(i)?C.pi:i===P.v?C.fj:C.s);if(k>=.72||se){if(finita(i))icona('ok',x,y,l*.5,C.su);else{cx.font='700 '+Math.min(14,l*.56)+'px Nunito,system-ui';cx.fillStyle=i===P.v?C.su:C.ink;cx.fillText(i+1,x,y+1)}}}
     /* riquadri dei comandi sopra la mappa e tracciato: le scritte non ci finiscono sotto */
     const ov=[[Math.max(0,W/2-130),0,Math.min(W,W/2+130),62],[W-116,0,W,62],[W-64,62,W,222],[W-104,H-182,W,H],W>=900?[W-156,H-56,W-24,H-14]:[10,H-46,116,H-8]];
     ov.forEach(q=>oc.push([q[0],q[1],q[2]-q[0],q[3]-q[1],-2]));
-    for(const o of ROT())for(let j=1;j<o.p.length;j++){const[a,b]=P2(...o.p[j-1]),[e,f]=P2(...o.p[j]),nn=Math.max(1,Math.round(Math.hypot(e-a,f-b)/10));for(let u=0;u<=nn;u++){const px=a+(e-a)*u/nn,py=b+(f-b)*u/nn;if(px>-12&&py>-12&&px<W+12&&py<H+12)oc.push([px-3,py-3,6,6,-1])}}
+    /* il tracciato non occupa i nomi, ma vicino a un luogo le strade si riuniscono: lì il nome può starci, con il suo alone */
+    for(const o of ROT())for(let j=1;j<o.p.length;j++){const[a,b]=P2(...o.p[j-1]),[e,f]=P2(...o.p[j]),nn=Math.max(1,Math.round(Math.hypot(e-a,f-b)/10));for(let u=0;u<=nn;u++){const px=a+(e-a)*u/nn,py=b+(f-b)*u/nn;if(px>-12&&py>-12&&px<W+12&&py<H+12&&!qui.some(q=>Math.hypot(px-q[1],py-q[2])<18*k))oc.push([px-3,py-3,6,6,-1])}}
     /* nomi: prima il luogo scelto e quello in cui si è, poi gli altri; mai sopra il tracciato, i comandi o altre scritte */
     const ord=oc.filter(o=>o[4]>=0).map(o=>o[4]).sort((a,c)=>(c===sel.i)-(a===sel.i)||(c===P.v)-(a===P.v));
     const noOver=(r,q)=>r[0]>=q[0]+q[2]||r[0]+r[2]<=q[0]||r[1]>=q[1]+q[3]||r[1]+r[3]<=q[1];
@@ -1026,7 +1029,7 @@ const M=(()=>{
     for(let i=0;i<3;i++){const u=(t*4+i/3)%1;cx.globalAlpha=(1-u)*.6*vel;cx.fillStyle='#fff';cx.beginPath();cx.arc(-27-u*13,6-u*4,1.500+u*3,0,7);cx.fill()}cx.globalAlpha=1;
     cx.save();cx.translate(0,Math.sin(t*48)*.6);pezzi(COp,4.500);cx.fillStyle='#d6e8f5';cx.fill(CFp);cx.fill(CVp);cx.fillStyle='#fff2c9';cx.beginPath();cx.arc(23.300,2.800,1.500,0,7);cx.fill();cx.restore();
     cx.fillStyle='#fff';for(const a of[-15,14]){cx.beginPath();cx.arc(a,5.600,5.600,0,7);cx.fill()}ruote([-15,14],5.600,4.200,t*30)}
-  function postale(v){const[x,y]=v.e,k0=Math.min(v.a,v.b),a=P2(...pos(k0)),b=P2(...pos(k0+1)),dx=b[0]-a[0],dy=b[1]-a[1],ve=dx<0?-1:1,t=v.t,vel=Math.sin(Math.PI*t),z=innerWidth<700?1.35:1.6,inc=ve>0?Math.atan2(dy,dx):Math.atan2(-dy,-dx);
+  function postale(v){const[x,y]=v.e,k0=Math.min(v.a,v.b),a=P2(...lungo(v,Math.max(0,v.t-.04))),b=P2(...lungo(v,Math.min(1,v.t+.04))),dx=b[0]-a[0],dy=b[1]-a[1],ve=dx<0?-1:1,t=v.t,vel=Math.sin(Math.PI*t),z=innerWidth<700?1.35:1.6,inc=ve>0?Math.atan2(dy,dx):Math.atan2(-dy,-dx);
     cx.save();cx.translate(x,y);cx.rotate(inc);cx.scale(ve*z,z);(MEZ[k0]==='t'?treno:corriera)(t,vel,0);cx.restore()}
   function aereo(v){const t=v.t,al=Math.sin(Math.PI*t),[x,y]=v.e,p=P2(...lungo(v,Math.max(0,t-.01))),q=P2(...lungo(v,Math.min(1,t+.01))),an=Math.atan2(q[1]-p[1],q[0]-p[0]),z=(innerWidth<700?1:1.250)*(.72+.5*al),n=scuro();
     cx.save();cx.fillStyle=n?'#c6d8e6':'#fff';[[.2,54,-26,1],[.44,-66,20,1.250],[.68,58,34,.9],[.86,-50,-22,1.050]].forEach(([u,dx,dy,k])=>{const[a,b]=P2(...lungo(v,u)),X=a+dx-t*26,Y=b+dy;cx.globalAlpha=al*(n?.5:.82);cx.beginPath();for(const[ox,oy,rx,ry]of[[0,0,30,8],[-9,-7,13,10],[9,-9,16,12]]){cx.moveTo(X+(ox+rx)*k,Y+oy*k);cx.ellipse(X+ox*k,Y+oy*k,rx*k,ry*k,0,0,7)}cx.fill()});
@@ -1036,12 +1039,12 @@ const M=(()=>{
   /* i pulsanti veri, invisibili, si posano sui disegni quando la mappa si ferma */
   function pulsanti(){const b=$('#mpt'),ha=new Map([...b.children].map(n=>[n.dataset.mu,n]));for(const[id,x,y]of qui){const i=+id.slice(1);let n=ha.get(String(i));if(!n){n=b.appendChild(document.createElement('button'));n.type='button';n.dataset.mu=i;n.setAttribute('aria-label',`Unità ${i+1}, ${luogo(i).it}, ${TV(i)&&CORSO().unita[ids()[i]]?.titolo||''}`)}n.style.cssText=`transform:translate(${Math.round(x-22)}px,${Math.round(y-22)}px);width:44px`;ha.delete(String(i))}ha.forEach(n=>n.remove());b.classList.remove('mo')}
   const fermati=ms=>{clearTimeout(posaT);$('#mpt').classList.add('mo');posaT=setTimeout(()=>{if(ape)pulsanti()},ms)};
-  function lim(){cam.k=tieniK(cam.k);cam.x=Math.min(840,Math.max(40,cam.x));cam.y=Math.min(1100,Math.max(200,cam.y))}
+  function lim(){cam=assesta(cam)}
   function mostra(){lim();disegna();fermati(90);for(const[z,f]of[['+',cam.k>=KMAX-.01],['-',cam.k<=KMIN()+.005]]){const b=$(`[data-mz="${z}"]`);if(b.getAttribute('aria-disabled')!==String(f))b.setAttribute('aria-disabled',f)}aggiornaLiv()}
   const chiedi=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;if(ape)mostra()})};
   function aggiornaLiv(){$$('.mliv [data-ml]').forEach(b=>{const n=+b.dataset.ml,a=sel.i>=LIV[n][0]&&sel.i<LIV[n][1];b.setAttribute('aria-pressed',a?'true':'false')})}
   /* volo: allarga, si sposta, stringe */
-  function vola(a,ms=900){a={...a,k:tieniK(a.k)};cancelAnimationFrame(ani);vel=null;const z={...cam},t0=performance.now(),dist=Math.hypot(a.x-z.x,a.y-z.y),kk=Math.max(0,Math.log(dist*Math.min(z.k,a.k)/(W*.75))),R=Math.log(a.k/z.k);if(fermo()||ms===0){cam={...a};mostra();return Promise.resolve()}return new Promise(ok=>{const f=t=>{const u=Math.min(1,Math.max(0,t-t0)/ms),q=u<.5?4*u*u*u:1-(-2*u+2)**3/2;const k=z.k*Math.exp(R*q);const s=kk<.05&&Math.abs(R)>.05?(a.k/k)*(k-z.k)/(a.k-z.k):q;cam.k=k*Math.exp(-kk*Math.sin(Math.PI*q));cam.x=z.x+(a.x-z.x)*s;cam.y=z.y+(a.y-z.y)*s;mostra();if(u<1)ani=requestAnimationFrame(f);else{cam={...a};lim();mostra();ok()}};ani=requestAnimationFrame(f)})}
+  function vola(a,ms=900){a=assesta(a);cancelAnimationFrame(ani);vel=null;const z={...cam},t0=performance.now(),dist=Math.hypot(a.x-z.x,a.y-z.y),kk=Math.max(0,Math.log(dist*Math.min(z.k,a.k)/(W*.75))),R=Math.log(a.k/z.k);if(fermo()||ms===0){cam={...a};mostra();return Promise.resolve()}return new Promise(ok=>{const f=t=>{const u=Math.min(1,Math.max(0,t-t0)/ms),q=u<.5?4*u*u*u:1-(-2*u+2)**3/2;const k=z.k*Math.exp(R*q);const s=kk<.05&&Math.abs(R)>.05?(a.k/k)*(k-z.k)/(a.k-z.k):q;cam.k=k*Math.exp(-kk*Math.sin(Math.PI*q));cam.x=z.x+(a.x-z.x)*s;cam.y=z.y+(a.y-z.y)*s;mostra();if(u<1)ani=requestAnimationFrame(f);else{cam={...a};lim();mostra();ok()}};ani=requestAnimationFrame(f)})}
   function misura(){W=innerWidth;H=innerHeight;D=Math.min(Dm,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
   const inq=(p,kx=3,m=70)=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);return{x:(Math.max(...xs)+Math.min(...xs))/2,y:(Math.max(...ys)+Math.min(...ys))/2,k:tieniK(Math.min(kx,(W-2*m)/Math.max(1,w),(H-250)/Math.max(1,h)))}};
   async function apri(o){
@@ -1064,7 +1067,7 @@ const M=(()=>{
     vg=g;history.scrollRestoration='manual';history.pushState({t:1},'');
     tele();await Promise.race([pronti(arco?[A,B,g.c]:[A,B]),new Promise(ok=>setTimeout(ok,500))]);
     m.classList.add('pie');sel={t:'u',i:null};rg=null;$('#rag').hidden=true;
-    const qu=()=>inq(arco?[A,B,lungo(g,.5)]:[A,B],2.3,90);
+    const qu=()=>{if(arco)return inq([A,B,lungo(g,.5)],2.3,90);const q=ROT()[Math.min(a,b)].b;return inq([[q[0],q[1]],[q[2],q[3]]],2.3,90)};
     m.hidden=false;misura();cam={...qu()};document.body.style.overflow='hidden';inerte(1);mostra();
     await new Promise(ok=>{const an=m.animate([{opacity:0},{opacity:1}],{duration:220});an.onfinish=ok;an.oncancel=ok;setTimeout(ok,260)});
     const ds=Math.hypot(B[0]-A[0],B[1]-A[1]),du=arco?1700+Math.min(600,ds*.4):1500;
