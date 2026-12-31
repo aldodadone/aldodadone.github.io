@@ -62,6 +62,8 @@ function esamina(ctx,ta,el,m,foc=true){
   C=ctx;const t=ta.value.trim();if(!t){el.innerHTML='';return}
   if(!/[가-힣]/.test(t)){el.innerHTML='<p class="fr-n" role="status">Scrivi in coreano: se ti manca la tastiera, tocca «Tastiera coreana».</p>';return}
   Z={z:K.controlla(ta.value),ta,el,m,dl:!!el.closest('#dl')};disegna(foc);
+  /* negli strumenti si ricorda il controllo, e se la frase è finita */
+  if(Z.dl){D.c=D.m==='g'?D.k:'l';D.f=!Z.z.err.some(e=>e.liv==='errore')&&(!m||Z.completo);salva()}
 }
 function scrivi(t){const{ta,el,m}=Z,c=C;ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));esamina(c,ta,el,m)}
 /* ---- il pannello negli strumenti ---- */
@@ -73,14 +75,14 @@ function pannello(ctx){
 }
 /* dopo aver messo il pannello nella pagina: se c'era già un controllo, lo ritrova */
 function pronto(){const ta=C.$('#st-tx'),q=D.m==='g'?D.c===D.k:D.c==='l';if(ta&&ta.value.trim()&&q)esamina(C,ta,C.$('#fr-e'),D.m==='g'?M[D.k]:null,false)}
-function scritto(ta){dati();if(D.m==='g')D.g[D.k]=ta.value;else D.t=ta.value;D.c=null;salva();pulisci(C?.$('#fr-e'))}
+function scritto(ta){dati();if(D.m==='g')D.g[D.k]=ta.value;else D.t=ta.value;D.c=null;D.f=false;salva();pulisci(C?.$('#fr-e'))}
 const pulisci=el=>{if(el&&el.firstChild)el.innerHTML=''};
-function cambia(i){dati();D.k=+i;D.c=null;salva()}
+function cambia(i){dati();D.k=+i;D.c=null;D.f=false;salva()}
 function clic(b,ridisegna){
   const k=b.dataset.fr,x=b.dataset.v;
-  if(k==='modo'){D.m=x;D.c=null;salva();ridisegna();C.$(`[data-fr=modo][data-v=${x}]`)?.focus({preventScroll:true});return}
+  if(k==='modo'){D.m=x;D.c=null;D.f=false;salva();ridisegna();C.$(`[data-fr=modo][data-v=${x}]`)?.focus({preventScroll:true});return}
   if(k==='tas'){C.cambiaTastiera();ridisegna();if(C.tastiera())C.$('#st-tx').focus({preventScroll:true});return}
-  if(k==='via'){const ta=C.$('#st-tx');esamina(C,ta,C.$('#fr-e'),D.m==='g'?M[D.k]:null);D.c=D.m==='g'?D.k:'l';salva();return}
+  if(k==='via'){const ta=C.$('#st-tx');esamina(C,ta,C.$('#fr-e'),D.m==='g'?M[D.k]:null);return}
   if(k==='reg'){C.apriRegola(x);return}
   if(!Z||!Z.el.isConnected)return;
   if(k==='par'){const o=Z.z.parti.find(p=>p.i===+x),g=K.glossa(o),s=Z.el.querySelector('.fr-g');Z.el.querySelectorAll('.fr-t [aria-pressed]').forEach(n=>n.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');s.innerHTML=`${ko(o.c)} ${g&&(g.it||g.d)?`<span>${g.l!==o.c?`da <b lang="ko">${E(g.l)}</b>`:''}${g.it?`${g.l!==o.c?', ':''}«${E(g.it)}»`:''}${g.d?`<br>${E(g.d)}`:''}</span>`:'<span>Non è tra le parole che conosco.</span>'}`;return}

@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612311130',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612311300',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -27,6 +27,7 @@ const IC={
  diz:'<path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10M9 8.5h5M9 12h3"/>',
  cultura:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
  esame:'<path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h4"/>',
+ cerca:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>',regole:'<path d="M10 6h10M10 12h10M10 18h6"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>',suoni:'<path d="M4 10.500v3M8 7.500v9M12 4v16M16 7.500v9M20 10.500v3"/>',ricalca:'<path d="M4.500 5.500h9"/><path d="M17 5.500h1.500c0 6-2.200 10-6.500 13.500" stroke-dasharray="2.600 3.600"/><circle cx="13.500" cy="5.500" r="2.600" fill="currentColor"/>',
  offline:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
