@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612310900',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612311130',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -193,6 +193,9 @@ function caricaUnita(id){
 }
 const conStrumenti=()=>window.STRUMENTI?Promise.resolve():caricaScript('strumenti.js?v='+VER);
 const conDizionario=()=>window.DIZIONARIO?Promise.resolve():caricaScript('dati/dizionario.js?v='+VER);
+/* il controllo delle frasi: si scarica quando si scrive */
+const conControllo=()=>window.CONTROLLO?Promise.resolve():conDizionario().then(()=>caricaScript('controllo.js?v='+VER));
+const conFrasi=()=>window.FRASI?Promise.resolve():Promise.all([conControllo(),conStrumenti()]).then(()=>caricaScript('frasi.js?v='+VER));
 /* ---------- corso, luoghi, piccoli conti ---------- */
 const CORSO=()=>window.CORSO||{livelli:[],unita:{}};
 const tuttiIds=()=>{const ids=[];CORSO().livelli.forEach(l=>l.unita.forEach(id=>ids.push(id)));return ids};
@@ -267,7 +270,7 @@ function htmlScritta(u){
     (S.passi?`<ol class="passi">${S.passi.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'')+
     (S.frasi?`<div class="frasi-utili">${S.frasi.map(f=>`<div class="frase"><div class="v-ko"><span class="ko" lang="ko">${esc(f.ko)}</span>${parlaBtn(f.ko)}</div>${romHTML(f.ko)}<p class="it">${esc(f.it)}</p></div>`).join('')}</div>`:'')+
     (S.esempio?`<details class="esempio-testo"><summary>Leggi un esempio</summary><div class="corpo"><p lang="ko" style="font-weight:600;line-height:1.6">${esc(S.esempio.ko)}</p><p class="it">${esc(S.esempio.it)}</p></div></details>`:'')+
-    `<div class="scritto-box"><label for="testo">Il tuo testo</label><textarea id="testo" class="ta" lang="ko" rows="8" spellcheck="false" placeholder="Scrivi qui in coreano…" ${IMP.tastiera?'inputmode="none"':''}>${esc(testo)}</textarea>${tastoBtn()}<p class="salvato" id="salvato-stato" role="status">${testo?'Testo salvato su questo dispositivo.':'Il testo si salva da solo mentre scrivi.'}</p></div>`;
+    `<div class="scritto-box"><label for="testo">Il tuo testo</label><textarea id="testo" class="ta" lang="ko" rows="8" spellcheck="false" placeholder="Scrivi qui in coreano…" ${IMP.tastiera?'inputmode="none"':''}>${esc(testo)}</textarea>${tastoBtn()}<p class="salvato" id="salvato-stato" role="status">${testo?'Testo salvato su questo dispositivo.':'Il testo si salva da solo mentre scrivi.'}</p></div><button type="button" class="b2 fr-ok" data-esamina ${testo.trim()?'':'disabled'}>Controlla il testo</button><div id="fr-s"></div>`;
 }
 /* un passo dell’alfabeto: lettere da ascoltare, spiegazione, parole da leggere */
 function htmlPasso(p){
@@ -379,10 +382,12 @@ function apriExtra(nome,da_,punto){
   avvia({id:'extra:'+nome,mode:'extra',extra:nome,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);mostraPasso(true);
   if(punto)setTimeout(()=>{const n=document.getElementById('cu-'+punto);if(n)$('#co').scrollTop=n.offsetTop-70},60);
 }
+const attrezzi=()=>({$,esc,ic,parla,fermo,dizionario:conDizionario,regole:()=>{const ids=tuttiIds();return ids.flatMap((id,n)=>id==='a0'?[]:CORSO().unita[id].r.map((t,i)=>({id,i,t,n:n+1,u:CORSO().unita[id].titolo,liv:livelloDi(id).id})))},regola:async(id,i)=>{const u=await caricaUnita(id);return regHTML(u.grammatica[i])},
+  controllo:conFrasi,tastiera:()=>!!IMP.tastiera,cambiaTastiera:()=>{IMP.tastiera=!IMP.tastiera;salvaIMP()},apriRegola:async v=>{await strumenti('reg');if(window.STRUMENTI)STRUMENTI.regola(v)}});
 /* il pannello degli strumenti: si apre ovunque, anche nel mezzo di un esercizio */
 async function strumenti(v){
-  try{await conStrumenti();if(v==='diz'||v==='verbi')await conDizionario()}catch(e){mostraAvviso('Gli strumenti non si sono caricati. Controlla la connessione e riprova.');return}
-  STRUMENTI.apri({$,esc,ic,parla,fermo,dizionario:conDizionario,regole:()=>{const ids=tuttiIds();return ids.flatMap((id,n)=>id==='a0'?[]:CORSO().unita[id].r.map((t,i)=>({id,i,t,n:n+1,u:CORSO().unita[id].titolo,liv:livelloDi(id).id})))},regola:async(id,i)=>{const u=await caricaUnita(id);return regHTML(u.grammatica[i])}},v);
+  try{await conStrumenti();if(v==='diz'||v==='verbi')await conDizionario();if(v==='frasi')await conFrasi()}catch(e){mostraAvviso('Gli strumenti non si sono caricati. Controlla la connessione e riprova.');return}
+  STRUMENTI.apri(attrezzi(),v);
 }
 /* ---------- esercizi: disegno del passo ---------- */
 const ISTR={sillaba:'Componi la sillaba',ricalca:'Ricalca la lettera',scelta:'Scegli la risposta giusta',ascolto:'Che cosa hai sentito?',completa:'Completa la frase',abbina:'Abbina le parole',riordina:'Metti in ordine la frase',pronuncia:'Dilla ad alta voce',dettato:'Scrivi quello che senti',correggi:'Trova la parola sbagliata',trasforma:'Trasforma la frase'};
@@ -446,14 +451,22 @@ async function registra(b){
   catch(e){reg=null;mostraAvviso('Il microfono non è disponibile: controlla i permessi del browser.')}
 }
 /* dov’è l’errore, lettera per lettera */
-function spiega(dato,giusto){
+function spiega(dato,giusto,solo){
   const a=[...senzaSpazi(dato)],b=[...senzaSpazi(giusto)],n=a.length,m=b.length;if(!n||!KO_RE.test(dato))return'';
   const D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i&&j?0:i+j));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
   if(D[n][m]>Math.max(2,m*.5))return'';
   let i=n,j=m;const o=[],det=[];while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){const ok=a[i-1]===b[j-1];o.unshift(ok?esc(a[i-1]):`<mark>${esc(a[i-1])}</mark>`);if(!ok)det.unshift(['c',a[i-1],b[j-1]]);i--;j--}else if(i&&D[i][j]===D[i-1][j]+1){o.unshift(`<mark>${esc(a[i-1])}</mark>`);det.unshift(['p',a[i-1]]);i--}else{o.unshift('<mark class="man">·</mark>');det.unshift(['m',b[j-1]]);j--}}
   const k=x=>`<b lang="ko">${esc(x)}</b>`,fr=det.slice(0,2).map(([z,x,y])=>{if(z==='p')return`${k(x)} è di troppo.`;if(z==='m')return`Manca ${k(y||x)}.`;if(!LG.eS(x)||!LG.eS(y))return`Al posto di ${k(x)} ci va ${k(y)}.`;const p=LG.apri(x),q=LG.apri(y),N=['la prima consonante','la vocale','la consonante in fondo'],d=[0,1,2].filter(h=>p[h]!==q[h]);return d.length===1?(d[0]===2&&!q[2]?`In ${k(y)} non c’è consonante in fondo: hai scritto ${k(x)}.`:d[0]===2&&!p[2]?`In ${k(y)} manca in fondo la ${k(q[2])}.`:`In ${k(y)} ${N[d[0]]} è ${k(q[d[0]])}, non ${k(p[d[0]])}.`):`Al posto di ${k(x)} ci va ${k(y)}.`});
-  return`<p class="conf">Hai scritto: <span class="ko" lang="ko">${o.join('')}</span></p><p>${fr.join(' ')}</p>`;
+  return solo?fr.join(' '):`<p class="conf">Hai scritto: <span class="ko" lang="ko">${o.join('')}</span></p><p>${fr.join(' ')}</p>`;
 }
+/* parola per parola: particella, forma del verbo, parola in più o in meno; se il controllo non è pronto, lettera per lettera */
+function perche(dato,giusto,ex){
+  const q=window.CONTROLLO&&CONTROLLO.confronta(dato,giusto);if(!q)return spiega(dato,giusto);
+  let fr=q.fr.map((f,i)=>f||(q.cp[i]?spiega(q.cp[i][0],q.cp[i][1],1):'')).filter(Boolean);
+  if(!fr.length&&ex&&ex.tipo==='completa'){const f=(ex.d||'').replace(/<[^>]+>/g,'').split(':').pop().replace(/\([^)]*\)/g,'');if(f.includes('___')&&!/[a-z]/i.test(f)){const z=CONTROLLO.controlla(f.replace('___',dato),{parziale:true}),e=z.err.find(e=>e.liv==='errore'&&z.parti.some(o=>o.i>=e.i&&o.i<=e.j&&o.c.includes(dato.trim().split(/\s+/)[0])));if(e)fr=[e.p]}}
+  return`<p class="conf">Hai scritto: <span class="ko" lang="ko">${q.pw.map(([w,g])=>g?esc(w):`<mark>${esc(w)}</mark>`).join(' ')}</span></p>${fr.length?`<p>${[...new Set(fr)].slice(0,2).join(' ')}</p>`:''}`;
+}
+const notaSpazi=(t,a)=>{const g=a.find(r=>senzaSpazi(r)===senzaSpazi(t));return g&&window.CONTROLLO&&CONTROLLO.spazi(t,g)?`<p>Occhio agli spazi: <span class="ko" lang="ko">${esc(g)}</span></p>`:''};
 function pronto(ex){
   const x=S.x||{};
   if(ex.tipo==='scelta'||ex.tipo==='ascolto'||ex.tipo==='correggi')return x.o!=null;
@@ -471,11 +484,11 @@ function valuta(it){
   if(ex.tipo==='correggi'){const g=x.o===ex.giusta;return {g,html:g?'':giusta(ex.correzione||ex.frase[ex.giusta])}}
   if(ex.tipo==='completa'||ex.tipo==='trasforma'||ex.tipo==='dettato'){
     const t=x.t||'',g=ex.risposte.some(r=>senzaSpazi(r)===senzaSpazi(t));
-    return {g,html:g?'':(ex.tipo==='trasforma'?`<p>Può andare così: <span class="ko" lang="ko">${esc(ex.risposte[0])}</span></p>`:giusta(ex.risposte[0]))+spiega(t,ex.risposte[0])};
+    return {g,html:g?notaSpazi(t,ex.risposte):(ex.tipo==='trasforma'?`<p>Può andare così: <span class="ko" lang="ko">${esc(ex.risposte[0])}</span></p>`:giusta(ex.risposte[0]))+perche(t,ex.risposte[0],ex)};
   }
   if(ex.tipo==='riordina'){
     const frase=(x.w||[]).map(k=>ex.parole[x.m[k]]).join(' '),z=ES.ordineGiusto(ex.frase,frase),g=z>0;
-    return {g,html:z===2?`<p>Va bene anche così. L’ordine più comune: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`:g?'':`<p>La frase giusta: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`};
+    return {g,html:z===2?`<p>Va bene anche così. L’ordine più comune: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`:g?'':`<p>La frase giusta: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`+perche(frase,ex.frase)};
   }
   if(ex.tipo==='sillaba'){const s=(x.w||[]).reduce((a,k)=>LG.batti(a,ex.lettere[k]),'');return{g:s===ex.bersaglio,html:s===ex.bersaglio?'':giusta(ex.bersaglio)+spiega(s,ex.bersaglio)}}
   if(ex.tipo==='abbina')return {g:!(x.err>0),html:''};
@@ -608,6 +621,7 @@ function mostraPasso(anim){
   $('#rego').hidden=!regoleCorrenti();$('#strO').hidden=S.mode==='prova'||S.mode==='esame'||S.mode==='salto';
   barra();piede();tieni();
   if(anim&&(S.mode==='leggi'||S.mode==='extra'||(it&&it.teoria))){try{$('#dom').focus({preventScroll:true})}catch(e){}}
+  if(it&&it.ex&&/^(completa|trasforma|dettato|riordina)$/.test(it.ex.tipo))conControllo().then(()=>CONTROLLO.prepaPiano()).catch(()=>{});
   if(it&&it.ex&&!S.f&&/^(completa|trasforma|dettato)$/.test(it.ex.tipo)&&(IMP.tastiera||matchMedia('(hover:hover)').matches))setTimeout(()=>{const t=$('#tx');if(t&&S&&!S.f&&S.items[S.i]===it)t.focus({preventScroll:true})},70);
 }
 function htmlContenuto(){
@@ -707,7 +721,7 @@ async function scaricaTutto(btn){
   if(!ferma){ferma=1;return}
   if(!('caches' in window)){msg('Questo browser non permette di salvare i file per l’uso senza connessione.');return}
   ferma=0;bt('Ferma');
-  const L=[...(window.VOCE||'').split(' ').map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'strumenti.js?v='+VER,'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
+  const L=[...(window.VOCE||'').split(' ').map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'strumenti.js?v='+VER,'controllo.js?v='+VER,'frasi.js?v='+VER,'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
   let f=0,e=0;
   try{
     const c=await caches.open('asva-core-voce-'+VOCEV);
@@ -1235,6 +1249,8 @@ document.addEventListener('click',ev=>{
   const d=b.dataset;
   if(d.parla)return;
   if(d.str){strumenti(d.str);return}
+  if(d.fr){FRASI.clic(b,()=>STRUMENTI.ridisegna());return}
+  if('esamina' in d){conFrasi().then(()=>{const x=$('#testo');if(x)FRASI.esamina(attrezzi(),x,$('#fr-s'))}).catch(()=>mostraAvviso('Il controllo non si è caricato. Verifica la connessione e riprova.'));return}
   if(d.st){STRUMENTI.clic(b);return}
   if(d.k!=null&&b.closest('.tas')){STRUMENTI.premi(b,b.closest('#dl')?$('#st-tx'):$('#tx')||$('#testo'));return}
   if('tasti' in d){IMP.tastiera=!IMP.tastiera;salvaIMP();b.setAttribute('aria-pressed',IMP.tastiera);mettiTastiera();if(IMP.tastiera)($('#tx')||$('#testo'))?.focus({preventScroll:true});return}
@@ -1327,7 +1343,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.id==='tx'){if(S&&!S.f){S.x.t=t.value;piede()}return}
-  if(t.id==='testo'){if(S&&S.u){S.x.t=t.value;P.scritti[S.u.id]=t.value;salvaP();const st=$('#salvato-stato');if(st)st.textContent='Testo salvato su questo dispositivo.';piede()}return}
+  if(t.id==='testo'){if(S&&S.u){S.x.t=t.value;P.scritti[S.u.id]=t.value;salvaP();const st=$('#salvato-stato');if(st)st.textContent='Testo salvato su questo dispositivo.';const q=$('[data-esamina]');if(q)q.disabled=!t.value.trim();if($('#fr-s'))$('#fr-s').innerHTML='';piede()}return}
 });
 document.addEventListener('keydown',ev=>{
   if((ev.key==='Enter'||ev.key===' ')&&ev.target&&ev.target.matches&&ev.target.matches('.rr[role=button]')){ev.preventDefault();ev.target.click();return}

@@ -100,10 +100,10 @@ const lettere=t=>[...t].map(c=>{if(!eS(c))return c;const[a,b,d]=apri(c);return a
 /* ---- verbi ---- */
 const REG_B=/(입|잡|좁|씹|뽑|접|집|업|수줍|넓|뵙)다$/,IRR_D=/^(듣|걷|묻|싣|깨닫|알아듣)다$/,IRR_S=/^(짓|낫|붓|잇|긋)다$/,IRR_H=/^(그렇|이렇|저렇|어떻|빨갛|파랗|노랗|하얗|까맣)다$/,U_REG=/(들르|치르|따르)다$/;
 const tipoIrr=v=>/하다$/.test(v)?'하':/르다$/.test(v)&&!U_REG.test(v)?'르':/ㅂ/.test(apri(v.slice(-2,-1))[2])&&apri(v.slice(-2,-1))[2]==='ㅂ'&&!REG_B.test(v)?'ㅂ':IRR_D.test(v)?'ㄷ':IRR_S.test(v)?'ㅅ':IRR_H.test(v)?'ㅎ':apri(v.slice(-2,-1))[2]==='ㄹ'?'ㄹ':(q=>q[1]==='ㅡ'&&!q[2])(apri(v.slice(-2,-1)))?'ㅡ':'';
-function coniuga(v,agg){
+/* le basi di un verbo: s radice, inf forma in -아/어, eu base delle desinenze con (으) */
+function basi(v){
   const s=v.slice(0,-1),r=s.slice(0,-1),c=s.slice(-1),[l,o,t]=apri(c),k=tipoIrr(v),chiara=x=>'ㅏㅗㅑ'.includes(x);
-  if(v==='이다'||v==='아니다')return null;
-  let inf,eu,nu=s; /* inf: base in -아/어; eu: base per -(으)-; */
+  let inf,eu; /* inf: base in -아/어; eu: base per -(으)-; */
   if(k==='하'){inf=r+'해';eu=s}
   else if(k==='ㅂ'){const b=r+chiudi(l,o);inf=b+(/^(돕|곱)다$/.test(v)?'와':'워');eu=b+'우'}
   else if(k==='ㄷ'){const b=r+chiudi(l,o,'ㄹ');inf=b+(chiara(o)?'아':'어');eu=b+'으'}
@@ -113,11 +113,16 @@ function coniuga(v,agg){
   else if(k==='ㅡ'){const p=r&&apri(r.slice(-1));inf=r+chiudi(l,p&&chiara(p[1])?'ㅏ':'ㅓ');eu=s}
   else if(t){inf=s+(chiara(o)?'아':'어');eu=k==='ㄹ'?s:s+'으'}
   else{eu=s;const m={ㅗ:'ㅘ',ㅜ:'ㅝ',ㅣ:'ㅕ',ㅚ:'ㅙ'};inf='ㅏㅐㅓㅔㅕㅖ'.includes(o)?s:m[o]?r+chiudi(l,m[o]):s+'어'}
-  const ult=(x,f)=>{const q=apri(x.slice(-1));return x.slice(0,-1)+chiudi(q[0],q[1],f)},senzaL=k==='ㄹ'?ult(s,''):null;
+  return{s,r,l,o,t,k,inf,eu};
+}
+const ult=(x,f)=>{const q=apri(x.slice(-1));return x.slice(0,-1)+chiudi(q[0],q[1],f)};
+function coniuga(v,agg){
+  if(v==='이다'||v==='아니다')return null;
+  const{s,r,t,k,inf,eu}=basi(v),senzaL=k==='ㄹ'?ult(s,''):null;
   const conF=(f,z='')=>ult(k==='ㄹ'?senzaL:eu,f)+z,ha=/(있|없)다$/.test(v);
   return{irr:k,pres:inf+'요',pass:ult(inf,'ㅆ')+'어요',fut:(k==='ㄹ'?s:ult(eu,'ㄹ'))+' 거예요',form:(k==='ㄹ'?ult(s,'ㅂ'):t?s+'습':ult(s,'ㅂ'))+'니다',onor:(senzaL||eu)+'세요',neg:/하다$/.test(v)&&!agg?r+' 안 해요':'안 '+inf+'요',e:s+'고',se:eu+'면',perche:inf+'서',nome:agg&&!ha?conF('ㄴ'):(senzaL||s)+'는',nomeP:agg||ha?null:conF('ㄴ'),deve:inf+'야 해요',vuole:agg?null:s+'고 싶어요'};
 }
 const hash=t=>{let h=2166136261;const s=String(t||'').replace(/[\s.,!?;:'"“”‘’()·~`]/g,'')+(/\?\s*$/.test(t)?'?':'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
-const LINGUA={L,V,T,apri,chiudi,eS,pronuncia,rom,batti,cancella,lettere,coniuga,tipoIrr,hash,DOPPI,RL,RV,RT};
+const LINGUA={L,V,T,apri,chiudi,eS,pronuncia,rom,batti,cancella,lettere,coniuga,basi,ult,tipoIrr,hash,DOPPI,RL,RV,RT};
 if(typeof window!=='undefined')window.LINGUA=LINGUA;if(typeof module!=='undefined')module.exports=LINGUA;
 })();
