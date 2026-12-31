@@ -1,7 +1,7 @@
 // Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
 // sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
-import { esc } from '../../js/comune.js?v=202612270130';
-import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612270130';
+import { esc } from '../../js/comune.js?v=202612311200';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612311200';
 
 const CHIAVE = 'aldodadone.privata.scelta.v1';
 const form = document.getElementById('scegli-privata');

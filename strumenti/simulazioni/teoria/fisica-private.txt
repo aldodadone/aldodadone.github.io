@@ -1,0 +1,224 @@
+@ cinematica p
+? Un treno frena con decelerazione costante e si ferma in 400 m. A metà di questo spazio la sua velocità, rispetto a quella iniziale v, era:
+= v/√2
+- v/2
+- v/4
+- 3v/4
+- 2v/3
+! Con decelerazione costante v² diminuisce in proporzione allo spazio. A metà strada v² è dimezzato, quindi la velocità è v/√2 ≈ 0,71v: gran parte del rallentamento avviene nella seconda metà.
+
+@ cinematica p
+? Due auto partono insieme dallo stesso punto. A va sempre a 20 m/s, B parte da ferma con accelerazione 2 m/s². Quando B raggiunge A, la velocità di B è:
+= 40 m/s
+- 20 m/s
+- 30 m/s
+- 10 m/s
+- 80 m/s
+! 20t = ½ · 2 · t² dà t = 20 s, quindi B va a 2 · 20 = 40 m/s. Per avere percorso la stessa distanza deve avere la stessa velocità media, cioè una finale doppia.
+
+@ cinematica p
+? Due sassi sono lasciati cadere dallo stesso punto a distanza di un secondo l’uno dall’altro. Senza attrito, la distanza fra loro durante la caduta:
+= Aumenta sempre
+- Resta costante
+- Diminuisce sempre
+- Prima aumenta e poi resta costante
+- È uguale alla distanza dal suolo
+! Il primo è sempre più veloce del secondo di 9,8 m/s, perché ha accelerato per un secondo in più. La differenza di velocità è costante, quindi la distanza cresce.
+
+@ dinamica p
+? Una bilancia a due piatti è in equilibrio con un sasso e un pacco di sale. Portandola sulla Luna:
+= Resta in equilibrio
+- Pende dalla parte del sasso
+- Pende dalla parte del sale
+- Resta in equilibrio solo se si raddoppia la massa del sale
+- Non può funzionare, perché sulla Luna non c’è peso
+! La bilancia confronta due pesi: sulla Luna si riducono nello stesso rapporto. Una bilancia a molla, invece, segnerebbe circa un sesto.
+
+@ dinamica p
+? Una persona spinge un armadio con 150 N e l’armadio si muove a velocità costante. Se spinge con 200 N, a parità di attrito, l’armadio di 50 kg:
+= Accelera a 1 m/s²
+- Accelera a 4 m/s²
+- Si muove a una velocità costante maggiore
+- Accelera a 3 m/s²
+- Accelera a 7 m/s²
+! A velocità costante la spinta è uguale all’attrito: 150 N. Con 200 N resta una forza di 50 N, che su 50 kg dà 1 m/s².
+
+@ dinamica p
+? Se la Terra avesse lo stesso raggio ma massa doppia, che cosa cambierebbe per un oggetto sulla superficie?
+= Il peso raddoppierebbe, la massa resterebbe uguale
+- Il peso e la massa raddoppierebbero
+- Il peso diventerebbe quattro volte più grande
+- La massa raddoppierebbe, il peso resterebbe uguale
+- Il peso si dimezzerebbe
+! La forza di gravità è proporzionale alla massa del pianeta. La massa dell’oggetto è una sua proprietà e non dipende da dove si trova.
+
+@ dinamica p
+? Un uovo cade sul pavimento e si rompe; dalla stessa altezza cade su un cuscino e resta intero. Quale grandezza è diversa nei due urti?
+= La forza media, perché cambia la durata dell’urto
+- La variazione di quantità di moto, che sul cuscino è minore
+- La velocità con cui l’uovo arriva
+- L’energia posseduta dall’uovo prima dell’urto
+- Il peso dell’uovo
+! In entrambi i casi l’uovo si ferma partendo dalla stessa velocità: l’impulso è uguale. Sul cuscino è distribuito in un tempo più lungo, quindi la forza è minore.
+
+@ energia p
+? Due operai portano lo stesso carico al terzo piano. Il primo usa una scala a pioli, il secondo una rampa lunga e poco ripida, senza attrito. Il lavoro contro la gravità:
+= È uguale per entrambi
+- È maggiore per il primo, che fa più forza
+- È maggiore per il secondo, che percorre più strada
+- È minore per chi impiega meno tempo
+- È nullo sulla rampa
+! Il lavoro contro la gravità dipende solo dal dislivello. La rampa riduce la forza e allunga il percorso nello stesso rapporto; il tempo cambia la potenza.
+
+@ energia p
+? Un pendolo parte da fermo a un’altezza h. A quale altezza la sua energia cinetica è il triplo di quella potenziale? (altezza zero nel punto più basso)
+= h/4
+- h/3
+- 3h/4
+- h/2
+- 2h/3
+! L’energia totale è mgh. Se la cinetica è tre volte la potenziale, la potenziale è un quarto del totale: l’altezza è h/4.
+
+@ energia p
+? Una pompa solleva 600 litri d’acqua di 10 m in un minuto. Se il suo rendimento è del 50%, quale potenza assorbe? (g = 10 m/s²)
+= 2000 W
+- 1000 W
+- 500 W
+- 60 000 W
+- 4000 W
+! Lavoro utile: 600 · 10 · 10 = 60 000 J in 60 s, cioè 1000 W. Con rendimento del 50% ne servono 2000.
+
+@ fluidi p
+? Un bicchiere pieno d’acqua fino all’orlo è su una bilancia. Si immerge un dito nell’acqua, senza toccare il vetro, e parte dell’acqua trabocca e cade fuori dalla bilancia. Che cosa segna la bilancia?
+= Lo stesso valore di prima
+- Meno di prima, perché è uscita acqua
+- Più di prima, perché il dito pesa sull’acqua
+- Più di prima, perché l’acqua ha una pressione maggiore
+- Meno di prima, perché il dito è spinto verso l’alto
+! L’acqua spinge il dito verso l’alto con una forza pari al peso dell’acqua spostata, e il dito spinge in basso con la stessa forza. È proprio il peso dell’acqua uscita: tutto si compensa.
+
+@ fluidi p
+? Una sferetta di plastica pesa 2 N e galleggia con un quarto del volume fuori dall’acqua. Che forza serve per tenerla tutta immersa?
+= Circa 0,7 N
+- 0,5 N
+- 2 N
+- 1,5 N
+- Circa 2,7 N
+! Tre quarti del volume danno una spinta di 2 N, quindi tutta immersa la spinta è 2 : 0,75 ≈ 2,7 N. La forza da aggiungere è 2,7 − 2 ≈ 0,7 N.
+
+@ fluidi p
+? Perché una ventosa non rimane attaccata a una parete se si trova nel vuoto?
+= Manca la pressione esterna dell’aria che la preme contro la parete
+- Nel vuoto manca la forza di gravità
+- Nel vuoto la gomma diventa rigida
+- La parete nel vuoto non oppone attrito
+- L’aria rimasta sotto la ventosa la attira più forte
+! La ventosa non «tira»: è l’atmosfera a schiacciarla, perché sotto c’è poca aria. Senza aria fuori non c’è alcuna differenza di pressione.
+
+@ termodinamica p
+? Per portare a 40 °C la stessa massa di due liquidi, partendo da 20 °C, il liquido A richiede il doppio del calore di B. Se si mescolano masse uguali di A a 20 °C e B a 50 °C, la temperatura finale è:
+= 30 °C
+- 35 °C
+- 40 °C
+- 25 °C
+- 45 °C
+! A ha calore specifico doppio, quindi la sua temperatura cambia della metà rispetto a B. I 30 °C di differenza si dividono in 10 per A e 20 per B: si arriva a 30 °C.
+
+@ termodinamica p
+? Una bottiglia di vetro piena d’acqua e ben chiusa si rompe nel congelatore. Quale spiegazione è corretta?
+= Congelando, l’acqua aumenta di volume
+- Congelando, l’acqua diventa più pesante
+- Il vetro si dilata più dell’acqua
+- Il freddo entra nella bottiglia e aumenta la pressione
+- L’aria nella bottiglia diventa liquida
+! Nel ghiaccio le molecole formano una struttura più aperta che nel liquido: la densità scende e il volume cresce di circa il 9%. La massa resta la stessa.
+
+@ termodinamica p
+? In una pentola a pressione l’acqua raggiunge 120 °C. Perché i cibi cuociono prima, e perché l’acqua non bolle a 100 °C?
+= La pressione più alta alza la temperatura di ebollizione
+- La pentola isola meglio e conserva più calore specifico
+- Il vapore abbassa la temperatura di ebollizione
+- L’acqua diventa più densa e conduce meglio
+- Il metallo della pentola trasferisce molecole più calde
+! L’acqua bolle quando la sua tensione di vapore uguaglia la pressione che ha sopra. Con più pressione serve una temperatura maggiore, e a 120 °C le reazioni della cottura sono più rapide.
+
+@ elettricita p
+? Un filo di resistenza R viene tagliato in due parti uguali, che poi si collegano in parallelo. La resistenza ottenuta è:
+= R/4
+- R/2
+- R
+- 2R
+- R/8
+! Ogni metà ha resistenza R/2. Due resistenze uguali in parallelo danno la metà di una: R/4. È come avere un filo lungo la metà e con sezione doppia.
+
+@ elettricita p
+? Due lampadine con scritto «220 V, 100 W» e «220 V, 40 W» vengono collegate in serie alla rete. Quale fa più luce?
+= Quella da 40 W, perché ha resistenza maggiore
+- Quella da 100 W, perché ha potenza maggiore
+- Quella da 100 W, perché riceve più corrente
+- Fanno la stessa luce, perché la corrente è uguale
+- Quella collegata più vicino alla presa
+! A parità di tensione la lampada da 40 W assorbe meno corrente: ha più resistenza. In serie la corrente è la stessa e P = RI²: dissipa di più quella con R maggiore.
+
+@ elettricita p
+? Quattro resistenze da 6 Ω si possono collegare come si vuole. Quale resistenza totale si può ottenere usandole tutte?
+= 6 Ω
+- 1 Ω
+- 5 Ω
+- 30 Ω
+- 48 Ω
+! Due rami in parallelo, ognuno con due resistenze in serie: 12 Ω e 12 Ω danno 6 Ω. Tutte in parallelo si ha 1,5 Ω, il minimo; tutte in serie 24 Ω, il massimo.
+
+@ elettricita p
+? Una sferetta metallica carica di +8 nC tocca una sferetta uguale carica di −2 nC, poi si separano alla stessa distanza di prima. Che cosa diventa la forza fra loro?
+= Repulsiva e più debole di prima
+- Attrattiva e uguale a prima
+- Repulsiva e più forte di prima
+- Attrattiva e più debole di prima
+- Nulla
+! Dopo il contatto ognuna ha (8 − 2) : 2 = +3 nC: si respingono. Il prodotto delle cariche passa in valore assoluto da 16 a 9, quindi la forza è minore.
+
+@ magnetismo p
+? Una bussola è vicina a un filo elettrico. Quando nel filo passa corrente continua l’ago si sposta. Che cosa accade se si inverte la corrente?
+= L’ago si sposta dalla parte opposta
+- L’ago si sposta dalla stessa parte, ma di più
+- L’ago torna a indicare il nord
+- L’ago gira senza fermarsi
+- L’ago perde la magnetizzazione
+! Una corrente crea un campo magnetico intorno al filo, e il verso del campo segue quello della corrente. È l’esperimento di Oersted.
+
+@ onde p
+? In piscina una persona batte le mani sott’acqua e una fuori, alla stessa distanza da chi ascolta sott’acqua. Il suono dell’acqua arriva prima. Quale spiegazione è corretta?
+= Nell’acqua il suono è più veloce, perché il mezzo è molto meno comprimibile dell’aria
+- Nell’acqua il suono ha una frequenza più alta
+- Nell’aria il suono è trasversale e quindi più lento
+- L’acqua è più densa e la densità da sola rende il suono più veloce
+- Nell’aria il suono perde energia e per questo rallenta
+! La velocità del suono dipende dalla rigidità del mezzo oltre che dalla densità. L’acqua si comprime pochissimo: il suono viaggia a circa 1500 m/s contro 340.
+
+@ onde p
+? Una corda vibra a 200 Hz fissata ai due estremi, con tre ventri. Con quale frequenza vibrerebbe con un solo ventre?
+= Circa 67 Hz
+- 600 Hz
+- 200 Hz
+- 100 Hz
+- 400 Hz
+! La vibrazione con tre ventri è la terza armonica: ha frequenza tripla rispetto alla fondamentale. 200 : 3 ≈ 67 Hz.
+
+@ ottica p
+? Un sub guarda dal fondo verso la superficie calma di un lago. Oltre un certo angolo vede riflesso il fondo invece del cielo. Quale condizione è necessaria?
+= Che la luce passi da un mezzo con indice di rifrazione maggiore a uno minore
+- Che la luce passi da un mezzo con indice di rifrazione minore a uno maggiore
+- Che la superficie dell’acqua sia coperta da uno strato d’olio
+- Che la luce sia di un solo colore
+- Che l’acqua assorba completamente la luce del cielo
+! È la riflessione totale: si ha solo andando dal mezzo più rifrangente a quello meno, oltre l’angolo limite. Dall’aria all’acqua non può avvenire.
+
+@ ottica p
+? Per vedersi per intero in uno specchio piano verticale, una persona alta 1,80 m ha bisogno di uno specchio alto almeno:
+= 0,90 m, a qualunque distanza si metta
+- 1,80 m, a qualunque distanza si metta
+- 0,90 m, ma solo se sta lontana
+- 0,45 m, se sta abbastanza lontana
+- 1,80 m, se sta vicina
+! I raggi da testa e piedi si riflettono a metà strada in altezza fra quei punti e gli occhi: basta metà della statura. Allontanandosi, la parte di specchio usata resta la stessa.

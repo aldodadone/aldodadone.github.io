@@ -1,11 +1,11 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc } from '../../js/comune.js?v=202612270130';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612270130';
-import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612270130';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612270130';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612270130';
+import { esc } from '../../js/comune.js?v=202612311200';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612311200';
+import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612311200';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612311200';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311200';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;

@@ -55,6 +55,12 @@
 .frase input:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
 .frase input[aria-invalid]{outline:3px solid var(--terracotta);outline-offset:3px}
 .frase .insieme{white-space:nowrap}
+.apri{margin-block:.22em;font:inherit;font-family:var(--titoli);font-weight:600;line-height:1.3;text-align:left;color:inherit;background:var(--t2);border:0;border-radius:999px;padding:.28em .7em;cursor:pointer;max-width:100%}
+.apri::after{content:"";display:inline-block;width:.34em;height:.34em;margin:0 .1em .18em .6em;border:solid var(--acqua);border-width:0 .11em .11em 0;transform:rotate(45deg)}
+.apri[aria-expanded="true"]::after{margin-bottom:-.02em;transform:rotate(225deg)}
+.apri:hover{background:var(--t1)}
+.apri:focus-visible,.scelta-argomenti summary:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
+.scelta-aperta{border:0;margin:14px 0 0;padding:0;min-width:0}
 .frase .quante-nota{margin-top:14px;font-family:"Inter",sans-serif;font-size:16px;font-weight:600;line-height:1.5;color:var(--tenue)}
 .frase .quante-nota.errore{color:var(--testo);font-weight:800}
 .componi+.materie{margin-top:34px}
@@ -98,10 +104,8 @@
 .testa-materia h1{font-size:clamp(42px,6vw,72px);margin:0 0 16px}
 .testa-materia .lead{max-width:32em;margin:0 0 8px}
 .dati-materia{font-weight:700;color:var(--tenue);font-size:15px;margin:0}
-.filtri{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 8px}
-.filtro{border:0;background:var(--t1);color:inherit;font:inherit;font-weight:800;font-size:15px;border-radius:999px;min-height:42px;padding:6px 18px;cursor:pointer}
-.filtro:hover{background:var(--t2)}
-.filtro[aria-pressed="true"]{background:var(--testo);color:var(--fondo)}
+.livelli{border:0;margin:24px 0 0;padding:0;min-width:0}
+.livelli legend{font-weight:800;font-size:16px;margin-bottom:8px;padding:0}
 .argomenti{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;max-width:780px}
 .argomento{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;border:2px solid var(--linea);border-radius:22px;padding:20px 22px;text-decoration:none;background:var(--fondo)}
 .argomento:hover{border-color:var(--testo)}
@@ -111,7 +115,6 @@
 .argomento .stato.fatto{color:var(--acqua-scuro)}
 .argomento .barra{grid-column:1;height:8px;border-radius:999px;background:var(--linea);overflow:hidden;margin-top:14px;width:100%}
 .argomento .barra span{display:block;height:100%;width:0;border-radius:999px;background:var(--acqua);transition:width .4s ease}
-.argomento .livello{font-size:14px;font-weight:800;color:var(--occhiello);text-transform:uppercase;letter-spacing:.06em}
 .avvia-tutto{margin-top:28px}
 @media (max-width:600px){
   .argomento{grid-template-columns:1fr;gap:8px}
@@ -209,6 +212,12 @@
 .scelta-voce:hover span{background:var(--t2)}
 .scelta-voce input:checked+span{background:var(--testo);color:var(--fondo)}
 .scelta-voce input:focus-visible+span{outline:3px solid var(--acqua);outline-offset:3px}
+.scelta-voce small{margin-left:8px;font-size:14px;font-weight:600;opacity:.8}
+:is(.scelta-aperta,.livelli,#argomenti) .scelta-voce span{min-height:42px;padding:4px 16px;font-size:15px}
+:is(.scelta-aperta,.livelli) .scelta-fila,#argomenti.scelta-fila{gap:8px}
+.scelta-argomenti{margin-top:14px}
+.scelta-argomenti summary{display:list-item;padding-block:8px;font-weight:800;cursor:pointer;border-radius:12px}
+.prepara .scelta-argomenti fieldset{margin-top:8px}
 .quante-altre{margin-top:16px}
 .quante-altre label{display:block;font-weight:700;margin-bottom:6px}
 .quante-altre input{width:130px;font:inherit;font-weight:800;color:inherit;background:var(--fondo);border:2px solid var(--linea);border-radius:14px;padding:11px 16px}
@@ -408,13 +417,12 @@
 [data-vista="compatta"] .riprendi{padding:12px 16px;border-radius:18px;gap:10px}
 [data-vista="compatta"] .riprendi b{font-size:19px}
 [data-vista="compatta"] .riprendi span{font-size:14px;margin-top:0}
-[data-vista="compatta"] .filtri{gap:6px;margin:14px 0 4px}
-[data-vista="compatta"] .filtro{min-height:36px;padding:4px 13px;font-size:14px}
+[data-vista="compatta"] .livelli{margin-top:12px}
 [data-vista="compatta"] .argomenti{gap:8px;margin-top:10px}
 [data-vista="compatta"] .argomento{padding:10px 14px;border-radius:16px;gap:2px 12px}
 [data-vista="compatta"] .argomento b{font-size:18px}
 [data-vista="compatta"] .argomento p{font-size:14.5px;line-height:1.4;margin:0}
-[data-vista="compatta"] :is(.argomento .stato,.argomento .livello){font-size:13px}
+[data-vista="compatta"] .argomento .stato{font-size:13px}
 [data-vista="compatta"] .argomento{grid-template-columns:minmax(0,1fr) auto}
 [data-vista="compatta"] .argomento>*{grid-column:1/-1}
 [data-vista="compatta"] .argomento b{grid-column:1}
@@ -446,8 +454,8 @@
 [data-vista="compatta"] .prepara fieldset{margin-top:12px}
 [data-vista="compatta"] .prepara :is(h2,legend){margin-bottom:6px}
 [data-vista="compatta"] .prepara h2{font-size:26px}
-[data-vista="compatta"] .prepara .scelta-voce span{min-height:38px;padding:4px 14px;font-size:15px}
-[data-vista="compatta"] .prepara .scelta-fila{gap:6px}
+[data-vista="compatta"] :is(.prepara,.scelta-aperta,.livelli) .scelta-voce span{min-height:38px;padding:4px 14px;font-size:15px}
+[data-vista="compatta"] :is(.prepara,.scelta-aperta,.livelli) .scelta-fila{gap:6px}
 [data-vista="compatta"] .avviso{margin-top:10px;padding:10px 14px;line-height:1.45}
 [data-vista="compatta"] .res-testa{padding:16px;border-radius:20px}
 [data-vista="compatta"] .res-testa h2{font-size:26px;margin:0 0 10px}
@@ -546,7 +554,7 @@ header{view-transition-name:testata}
 .quante-altre:not([hidden]),.quante-nota.errore,.avviso.ripresa,#senza-livello:not([hidden]),#blocco-riprendi:not([hidden]){animation:scende .24s ease both}
 .arco{animation:disegna-arco .8s cubic-bezier(.3,.7,.2,1) .15s both}
 .res-barra i,.prova-unita .barra span{transform-origin:left;animation:cresce .6s cubic-bezier(.2,.8,.2,1) .2s both}
-.finisci,.filtro,.scelta-voce span,.prova-griglia button,.punto{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.finisci,.scelta-voce span,.prova-griglia button,.punto{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 /* i dettagli si aprono spingendo giù il resto, invece di saltare */
 @supports (interpolate-size:allow-keywords){
   .feedback details,.res-domande details{interpolate-size:allow-keywords}

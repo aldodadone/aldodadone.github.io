@@ -1,15 +1,15 @@
 // I chip in testata dicono dove sei, uno sopra l'altro dal generale al
 // particolare. Quelli con la freccia aprono una tendina per cambiare materia o
 // argomento senza tornare indietro.
-import './app.js?v=202612270130';
-import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612270130';
+import './app.js?v=202612311200';
+import { leggiProgresso, statoIndice, esc } from './comune.js?v=202612311200';
 
 const riga = document.querySelector('.posizione');
 const radice = riga?.dataset.radice ?? '';
 const materiaQui = document.body.dataset.materia || '';
 const parametri = new URLSearchParams(window.location.search);
 const tuttiQui = parametri.get('tutti') === '1';
-const argomentoQui = parametri.get('a') || '';
+const argomentiQui = (parametri.get('a') || '').split(',');
 
 function voce(href, testo, nota, qui) {
   return `<li><a href="${href}"${qui ? ' aria-current="true"' : ''}><span>${esc(testo)}</span>${nota ? `<small>${esc(nota)}</small>` : ''}</a></li>`;
@@ -53,13 +53,13 @@ function chiudi(tranne) {
   if (perArgomento && materia) {
     const progresso = leggiProgresso();
     const pagina = `${radice}${materia.cartella}/allenamento.html`;
-    const attuale = tuttiQui ? 'Tutti gli argomenti' : materia.argomenti.find((a) => a.id === argomentoQui)?.nome;
+    const attuale = tuttiQui ? 'Tutti gli argomenti' : argomentiQui.length > 1 ? `${argomentiQui.length} argomenti` : materia.argomenti.find((a) => a.id === argomentiQui[0])?.nome;
     if (attuale) perArgomento.textContent = attuale;
     tendina(perArgomento, 'Argomento', [
       voce(`${pagina}?tutti=1`, 'Tutti gli argomenti', '', tuttiQui),
       ...materia.argomenti.map((a) => {
         const s = statoIndice(progresso, materia.id, a.id, a.n);
-        return voce(`${pagina}?a=${encodeURIComponent(a.id)}`, a.nome, s.fatti ? `${s.fatti} di ${s.totale}` : a.livello, a.id === argomentoQui);
+        return voce(`${pagina}?a=${encodeURIComponent(a.id)}`, a.nome, s.fatti ? `${s.fatti} di ${s.totale}` : `${a.n} esercizi`, argomentiQui.includes(a.id));
       })
     ]);
   }

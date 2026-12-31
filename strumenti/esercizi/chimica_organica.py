@@ -16,7 +16,7 @@ COMPOSTI = [
 def aggiungi(b):
     arg = b.argomento(
         'organica',
-        'Chimica organica',
+        'Chimica organica e biomolecole',
         'Triennio',
         'Idrocarburi, gruppi funzionali, nomenclatura, isomeri, reazioni e polimeri.',
     )

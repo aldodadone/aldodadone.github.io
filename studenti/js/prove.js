@@ -1,9 +1,9 @@
 // Domande in stile esame: per ogni materia un gruppo unico, diviso in più file.
 // Quando si aggiunge un file, aggiornare anche il totale.
 export const PROVE = {
-  biologia: { file: ['biologia', 'biologia-2', 'biologia-3', 'biologia-4', 'biologia-schede', 'biologia-ragionamento'], totale: 1202 },
-  chimica: { file: ['chimica', 'chimica-2', 'chimica-3', 'chimica-4', 'chimica-schede', 'chimica-ragionamento'], totale: 1135 },
-  fisica: { file: ['fisica', 'fisica-2', 'fisica-3', 'fisica-4', 'fisica-schede', 'fisica-ragionamento'], totale: 1079 }
+  biologia: { file: ['biologia', 'biologia-2', 'biologia-3', 'biologia-4', 'biologia-schede', 'biologia-ragionamento', 'biologia-teoria'], totale: 1241 },
+  chimica: { file: ['chimica', 'chimica-2', 'chimica-3', 'chimica-4', 'chimica-schede', 'chimica-ragionamento', 'chimica-teoria'], totale: 1182 },
+  fisica: { file: ['fisica', 'fisica-2', 'fisica-3', 'fisica-4', 'fisica-schede', 'fisica-ragionamento', 'fisica-teoria'], totale: 1129 }
 };
 // la prova ufficiale: 31 domande in 50 minuti
 export const DOMANDE_ESAME = 31;

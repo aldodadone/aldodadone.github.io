@@ -1,0 +1,224 @@
+@ materia p
+? Una sostanza bianca viene scaldata: libera un gas e resta un solido con massa minore e proprietà diverse. Quale conclusione è la più sicura?
+= La sostanza di partenza era un composto
+- La sostanza di partenza era un elemento
+- È avvenuto solo un passaggio di stato
+- Il gas liberato è ossigeno
+- La massa totale è diminuita durante la reazione
+! Un elemento non si può scomporre in sostanze più semplici. La massa totale si conserva: quella che manca nel solido è nel gas uscito.
+
+@ materia p
+? Un liquido puro bolle a 78 °C. Un secondo liquido comincia a bollire a 78 °C, ma la temperatura continua a salire durante l’ebollizione. Il secondo è probabilmente:
+= Una miscela
+- Una sostanza pura con massa maggiore
+- Un elemento
+- Lo stesso liquido, scaldato più in fretta
+- Un liquido a pressione minore
+! In una sostanza pura la temperatura resta ferma finché bolle, qualunque sia la fiamma. Se sale, la composizione sta cambiando: evapora di più il componente più volatile.
+
+@ materia p
+? Il ferro e lo zolfo in polvere vengono mescolati, e una calamita separa il ferro. Dopo un forte riscaldamento la calamita non attira più nulla. Perché?
+= Si è formato un composto con proprietà diverse da quelle degli elementi
+- Il ferro è evaporato
+- Lo zolfo ha coperto il ferro e ne blocca il magnetismo
+- Il calore ha trasformato il ferro in un altro elemento
+- Il miscuglio è diventato omogeneo, ma il ferro è rimasto metallico
+! Prima c’è un miscuglio, in cui ogni sostanza mantiene le sue proprietà. Dopo si ha solfuro di ferro, FeS, in cui il ferro è uno ione.
+
+@ atomo p
+? Un atomo neutro X ha 20 protoni. Lo ione X²⁺ ha lo stesso numero di elettroni di:
+= Argon (Z = 18)
+- Calcio (Z = 20)
+- Titanio (Z = 22)
+- Neon (Z = 10)
+- Kripton (Z = 36)
+! X è il calcio. Perdendo due elettroni ne restano 18, come nell’argon: i metalli del gruppo 2 raggiungono così la configurazione del gas nobile che li precede.
+
+@ atomo p
+? Tre atomi: A ha 6 protoni e 8 neutroni, B ha 7 protoni e 7 neutroni, C ha 6 protoni e 6 neutroni. Quale affermazione è corretta?
+= A e C sono isotopi, A e B hanno lo stesso numero di massa
+- A e B sono isotopi, A e C hanno lo stesso numero di massa
+- B e C sono isotopi
+- A, B e C sono tutti isotopi dello stesso elemento
+- A e C hanno proprietà chimiche molto diverse
+! Conta il numero di protoni: A e C sono entrambi carbonio, ¹⁴C e ¹²C. B è ¹⁴N, un altro elemento con la stessa massa di A.
+
+@ legami p
+? Una sostanza sconosciuta è solida, si scioglie in esano ma non in acqua, e fonde a 80 °C. Quale struttura è la più probabile?
+= Molecole apolari tenute insieme da forze deboli
+- Una rete di ioni positivi e negativi
+- Una rete di atomi uniti da legami covalenti
+- Ioni metallici immersi in elettroni liberi
+- Molecole piccole con molti gruppi –OH
+! Fonde a bassa temperatura, quindi le forze fra le particelle sono deboli; si scioglie in un solvente apolare, quindi è apolare. È il caso della naftalina.
+
+@ legami p
+? Quattro sostanze: He, Ar, CH₄ e H₂O. Perché l’acqua, che ha una massa molecolare simile a quella del metano, è l’unica liquida a temperatura ambiente?
+= Fra le sue molecole ci sono legami a idrogeno
+- I suoi legami O–H sono più deboli dei legami C–H
+- Le sue molecole sono le più pesanti
+- È l’unica formata da ioni
+- Le sue molecole hanno la forma più simmetrica
+! Il metano è apolare e le sue molecole si attirano poco. Le molecole d’acqua si legano fra loro con legami a idrogeno: serve più energia per separarle. L’argon pesa di più, ma è un gas.
+
+@ moli p
+? Quale campione contiene il maggior numero di atomi di ossigeno?
+= 1 mol di CO₂
+- 1 mol di H₂O
+- 0,5 mol di O₂
+- 0,25 mol di H₂SO₄
+- 0,25 mol di O₃
+! 1 mol di CO₂ ne contiene 2 mol. Gli altri: 1 mol, 1 mol, 1 mol e 0,75 mol.
+
+@ moli p
+? 10 g di carbonato di calcio (100 g/mol) reagiscono con un eccesso di acido cloridrico: CaCO₃ + 2 HCl → CaCl₂ + CO₂ + H₂O. Quale massa di CO₂ (44 g/mol) si libera?
+= 4,4 g
+- 44 g
+- 2,2 g
+- 8,8 g
+- 10 g
+! 10 : 100 = 0,1 mol di carbonato, che dà 0,1 mol di CO₂: 0,1 · 44 = 4,4 g. Il 2 davanti a HCl non riguarda la CO₂.
+
+@ moli p
+? Nella reazione N₂ + 3 H₂ → 2 NH₃ si parte da 4 mol di N₂ e 6 mol di H₂, e la reazione è completa. Che cosa c’è alla fine?
+= 4 mol di NH₃ e 2 mol di N₂
+- 8 mol di NH₃
+- 4 mol di NH₃ e 2 mol di H₂
+- 6 mol di NH₃ e 1 mol di N₂
+- 10 mol di NH₃
+! 6 mol di H₂ reagiscono con 2 mol di N₂ e danno 4 mol di NH₃. L’idrogeno finisce per primo: è il reagente limitante, anche se all’inizio ce n’era di più.
+
+@ gas p
+? Un gas perfetto è in un recipiente rigido a 27 °C. Per raddoppiarne la pressione bisogna portarlo a:
+= 327 °C
+- 54 °C
+- 600 °C
+- 127 °C
+- 273 °C
+! A volume costante la pressione è proporzionale alla temperatura assoluta. 27 °C sono 300 K: servono 600 K, cioè 327 °C.
+
+@ gas p
+? Un palloncino pieno d’aria viene portato sul fondo di un lago, a 20 m, dove la pressione è circa 3 atm. L’acqua ha la stessa temperatura dell’aria. Il volume del palloncino diventa:
+= Un terzo
+- La metà
+- Tre volte più grande
+- Un ventesimo
+- Uguale, perché la temperatura non cambia
+! In superficie la pressione è 1 atm, e ogni 10 m d’acqua ne aggiungono circa una. A temperatura costante il prodotto pV non cambia: con pressione tripla il volume è un terzo.
+
+@ soluzioni p
+? Una soluzione di sale viene lasciata in un bicchiere aperto per alcuni giorni, senza che si depositi nulla sul fondo. Quale grandezza NON è cambiata?
+= La quantità di sale disciolto
+- La concentrazione del sale
+- Il volume della soluzione
+- La percentuale in massa del sale
+- La massa della soluzione
+! Evapora solo l’acqua. Il sale resta tutto, in un volume minore: la concentrazione e la percentuale aumentano.
+
+@ soluzioni p
+? Sul fondo di un bicchiere d’acqua c’è zucchero che non si scioglie più. Si aggiunge altro zucchero, mescolando a temperatura costante. La concentrazione della soluzione:
+= Resta uguale
+- Aumenta
+- Diminuisce
+- Raddoppia
+- Aumenta solo se si mescola più a lungo
+! La soluzione è già satura: il nuovo zucchero va sul fondo. Per scioglierne di più servono altra acqua o, in questo caso, una temperatura maggiore.
+
+@ equilibrio p
+? Una compressa effervescente si scioglie in 60 s. Quale combinazione la fa sciogliere più in fretta?
+= Compressa in polvere e acqua calda
+- Compressa intera e acqua calda
+- Compressa in polvere e acqua fredda
+- Compressa intera e più acqua fredda
+- Compressa spezzata in due e acqua fredda
+! Sulla velocità agiscono due fattori diversi: la superficie di contatto e la temperatura. La combinazione migliore li ha entrambi.
+
+@ equilibrio p
+? In un recipiente chiuso è in equilibrio la reazione H₂ + I₂ ⇌ 2 HI, tutti gas. Si dimezza il volume. Che cosa succede alle quantità?
+= Non cambiano, perché le moli di gas sono uguali nei due versi
+- Aumenta HI, perché la pressione è salita
+- Aumentano H₂ e I₂, perché le loro molecole sono più piccole di HI
+- La reazione si ferma
+- HI si dimezza insieme al volume
+! La pressione sposta l’equilibrio verso il lato con meno moli di gas. Qui sono due a sinistra e due a destra: le concentrazioni raddoppiano tutte, le quantità restano quelle.
+
+@ acidi p
+? Una soluzione di HCl ha pH 2. Quanti millilitri d’acqua si devono aggiungere a 10 mL per portarla a pH 3?
+= 90 mL
+- 10 mL
+- 100 mL
+- 15 mL
+- 5 mL
+! Un’unità di pH in più significa una concentrazione di H⁺ dieci volte minore. Il volume totale deve diventare 100 mL, quindi se ne aggiungono 90.
+
+@ acidi p
+? Tre soluzioni 0,1 M: HCl, CH₃COOH e NaCl. In quale ordine cresce il pH?
+= HCl, CH₃COOH, NaCl
+- CH₃COOH, HCl, NaCl
+- NaCl, CH₃COOH, HCl
+- HCl, NaCl, CH₃COOH
+- CH₃COOH, NaCl, HCl
+! HCl è un acido forte e si dissocia del tutto: pH 1. L’acido acetico si dissocia poco: pH circa 3. NaCl non reagisce con l’acqua: pH 7.
+
+@ acidi p
+? L’aceto elimina il calcare dal lavello producendo bollicine. Quale spiegazione è corretta?
+= L’acido reagisce con il carbonato e libera anidride carbonica
+- L’acido scioglie il calcare senza trasformarlo e libera aria
+- Il calcare è un acido e neutralizza l’aceto
+- L’aceto bolle a contatto con il calcare
+- Il calcare si ossida e libera ossigeno
+! Il calcare è soprattutto CaCO₃. Con un acido si formano un sale di calcio solubile, acqua e CO₂: è una reazione chimica, non una semplice dissoluzione.
+
+@ redox p
+? In quale di questi composti l’azoto ha il numero di ossidazione più alto?
+= HNO₃
+- NO
+- NH₃
+- N₂O
+- NO₂
+! In HNO₃ è +5: tre ossigeni danno −6, l’idrogeno +1. Negli altri è +2 in NO, −3 in NH₃, +1 in N₂O e +4 in NO₂.
+
+@ redox p
+? Una statuetta di rame è collegata a un pezzo di magnesio e lasciata all’aperto. Dopo mesi il rame è intatto e il magnesio è corroso. Che cosa si può dedurre?
+= Il magnesio cede elettroni più facilmente del rame
+- Il rame cede elettroni al magnesio
+- Il magnesio ha protetto il rame dall’acqua coprendolo
+- Il rame è un riducente più forte del magnesio
+- Il rame non può ossidarsi in nessuna condizione
+! Fra due metalli a contatto si ossida quello più riducente. Lo stesso principio protegge gli scafi delle navi con blocchi di zinco o magnesio.
+
+@ termochimica p
+? Una borsa del ghiaccio istantanea contiene acqua e un sale separati. Rompendo la parete interna si raffredda. Nella dissoluzione del sale:
+= Si assorbe calore dall’ambiente, quindi ΔH è positivo
+- Si cede calore all’ambiente, quindi ΔH è negativo
+- Il sale cede il proprio freddo all’acqua
+- L’energia viene distrutta
+- Non c’è scambio di calore, perché la borsa è chiusa
+! Il freddo non è una sostanza che si trasferisce: la dissoluzione è endotermica e prende calore da ciò che la circonda, compresa la pelle.
+
+@ organica p
+? Quanti isomeri di struttura hanno formula C₅H₁₂?
+= 3
+- 2
+- 4
+- 5
+- 1
+! Sono pentano, 2-metilbutano e 2,2-dimetilpropano. Altri disegni che sembrano diversi sono le stesse molecole viste da un’altra parte.
+
+@ organica p
+? Una sostanza C₂H₄O₂ sciolta in acqua dà pH 3 e reagisce con il bicarbonato liberando un gas. Quale sostanza è?
+= Acido acetico
+- Metanoato di metile
+- Etanolo
+- Etanale
+- Glicole etilenico
+! Il gas è CO₂ e il pH indica un acido: serve un gruppo –COOH. Il metanoato di metile ha la stessa formula, ma è un estere; gli altri hanno formule diverse.
+
+@ organica p
+? Una margarina dice «grassi idrogenati» e una bottiglia dice «olio ricco di polinsaturi». Quale differenza c’è fra le due molecole di grasso?
+= Nell’olio ci sono più doppi legami fra gli atomi di carbonio
+- Nell’olio non c’è glicerolo
+- Nella margarina ci sono più atomi di ossigeno
+- Nella margarina ci sono più doppi legami fra gli atomi di carbonio
+- L’olio è formato da proteine e la margarina da lipidi
+! Idrogenare vuol dire aggiungere H₂ ai doppi legami C=C. Le catene diventano più dritte, si impacchettano meglio e il grasso è solido.

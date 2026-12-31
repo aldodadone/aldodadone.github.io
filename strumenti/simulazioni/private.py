@@ -20,6 +20,7 @@ from pathlib import Path
 
 import figure
 import inglese
+import teoria
 from motore import codice
 from seconda_prova import DATI
 
@@ -193,6 +194,7 @@ if __name__ == '__main__':
         if materia in ('biologia', 'chimica', 'fisica'):
             gruppi['it'] += [*riprese(materia), *simulatore(materia)]
             gruppi['en'] += altre_inglesi(materia)
+        gruppi['it'] += teoria.private(materia)
         if materia == 'logica':
             for lingua, disegnate in con_figure().items():
                 gruppi[lingua] += disegnate

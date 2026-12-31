@@ -1,0 +1,422 @@
+@ atomo 1
+? Un elettrone di un atomo di idrogeno passa dal livello n = 3 al livello n = 1, direttamente oppure fermandosi in n = 2. Che cosa si può dire della luce emessa?
+= Nel secondo caso escono due fotoni, che insieme hanno l’energia di quello unico
+- Nel secondo caso esce un fotone solo, con metà dell’energia
+- Nel secondo caso escono due fotoni, ognuno con l’energia di quello unico
+- Nel primo caso il fotone ha una lunghezza d’onda maggiore di tutti gli altri
+- Nel primo caso non esce alcun fotone, perché si salta un livello
+! L’energia totale dipende solo dai livelli di partenza e di arrivo. Il salto diretto dà il fotone più energetico, cioè quello con la lunghezza d’onda più corta.
+
+@ atomo 1
+? L’energia di prima ionizzazione dell’ossigeno è un po’ minore di quella dell’azoto, anche se l’ossigeno ha un protone in più. Quale spiegazione è corretta?
+= Nell’ossigeno due elettroni 2p stanno nello stesso orbitale e si respingono
+- L’ossigeno ha un raggio atomico molto più grande dell’azoto
+- Nell’ossigeno l’elettrone più esterno si trova nel livello n = 3, più lontano
+- L’azoto ha la configurazione completa di un gas nobile
+- L’ossigeno è meno elettronegativo dell’azoto
+! L’azoto ha 2p³, un elettrone per orbitale. In 2p⁴ due elettroni sono appaiati: la repulsione rende più facile toglierne uno.
+
+@ atomo 1
+? Le specie S²⁻, Cl⁻, K⁺ e Ca²⁺ hanno tutte 18 elettroni. Quale ordine di raggio, dal più piccolo al più grande, è corretto?
+= Ca²⁺ < K⁺ < Cl⁻ < S²⁻
+- S²⁻ < Cl⁻ < K⁺ < Ca²⁺
+- K⁺ < Ca²⁺ < S²⁻ < Cl⁻
+- Cl⁻ < S²⁻ < K⁺ < Ca²⁺
+- Ca²⁺ < K⁺ < S²⁻ < Cl⁻
+! A parità di elettroni decide la carica del nucleo: più protoni attirano più forte la stessa nube. Il calcio ne ha 20, lo zolfo 16.
+
+@ atomo 1
+? Quale insieme di numeri quantici (n, l, m) NON può descrivere un elettrone?
+= 3, 3, 0
+- 3, 2, −2
+- 4, 0, 0
+- 2, 1, 1
+- 4, 3, −1
+! Il numero quantico secondario l va da 0 a n − 1: con n = 3 può valere al massimo 2. Gli altri insiemi rispettano le regole.
+
+@ legami 1
+? BF₃ e NF₃ hanno formule simili, ma solo NF₃ è polare. Perché?
+= In NF₃ un doppietto libero rende la molecola una piramide asimmetrica
+- In BF₃ i legami non sono polari
+- In NF₃ l’azoto è più elettronegativo del fluoro
+- In BF₃ il boro ha un doppietto libero che annulla i dipoli dei tre legami
+- In NF₃ i legami sono ionici
+! BF₃ è trigonale piana e i tre dipoli uguali si annullano. In NF₃ l’azoto ha un doppietto libero: la molecola è piramidale e i dipoli si sommano.
+
+@ legami 1
+? L’etanolo (CH₃CH₂OH) e il dimetiletere (CH₃OCH₃) hanno la stessa formula bruta, ma il primo bolle a 78 °C e il secondo a −24 °C. Quale ragionamento è corretto?
+= Solo l’etanolo ha un H legato a O e può formare legami a idrogeno tra le sue molecole
+- L’etanolo ha una massa molecolare maggiore
+- Nel dimetiletere i legami C–O sono più deboli e si rompono già a bassa temperatura
+- Il dimetiletere è apolare perché contiene due gruppi CH₃ uguali
+- L’etanolo è un composto ionico
+! Bollendo non si rompono i legami covalenti ma le forze fra le molecole. Nel dimetiletere l’ossigeno può accettare un legame a idrogeno, per esempio dall’acqua, ma nessun H è adatto a donarlo.
+
+@ legami 1
+? Quale previsione segue dalla struttura dello ione carbonato, CO₃²⁻, descritta con formule di risonanza?
+= I tre legami C–O hanno la stessa lunghezza, intermedia fra singolo e doppio
+- Un legame C–O è più corto degli altri due
+- Il doppio legame salta di continuo da un ossigeno all’altro, troppo in fretta per vederlo
+- Lo ione esiste in tre forme diverse che si possono separare
+- I tre legami C–O sono tutti lunghi come un legame singolo
+! Le formule di risonanza sono modi di descrivere un’unica struttura reale, in cui gli elettroni sono distribuiti fra tutti e tre i legami.
+
+@ legami 1
+? Un solido fonde a 800 °C, è fragile, non conduce da solido ma conduce da fuso. Un secondo solido fonde a 1700 °C e non conduce mai. Di che tipo sono, nell’ordine?
+= Ionico e covalente reticolare
+- Metallico e ionico
+- Ionico e molecolare
+- Covalente reticolare e ionico
+- Molecolare e metallico
+! Nel primo ci sono ioni, liberi di muoversi solo da fuso, come in NaCl. Nel secondo una rete di legami covalenti senza cariche mobili, come nel quarzo.
+
+@ gas 1
+? Due palloni uguali alla stessa temperatura contengono la stessa massa di H₂ (2 g/mol) e di CH₄ (16 g/mol). Quale rapporto c’è fra la pressione di H₂ e quella di CH₄?
+= 8
+- 1
+- 1/8
+- 4
+- 2√2
+! A parità di volume e temperatura la pressione dipende dalle moli. Con la stessa massa, le moli di H₂ sono 16 : 2 = 8 volte quelle di CH₄.
+
+@ gas 1
+? Un recipiente rigido contiene N₂ a 1 atm. Si aggiunge elio fino a una pressione totale di 3 atm, a temperatura costante. La pressione parziale di N₂:
+= Resta 1 atm
+- Sale a 3 atm
+- Sale a 2 atm
+- Scende a 1/3 di atm
+- Scende a 0,5 atm
+! La pressione parziale dipende dalle moli di quel gas, dal volume e dalla temperatura, che non sono cambiati. A diminuire è la frazione molare, da 1 a 1/3.
+
+@ termochimica 1
+? Il congelamento dell’acqua a −10 °C è spontaneo, anche se l’entropia dell’acqua diminuisce. Come si concilia con il secondo principio?
+= Il calore ceduto fa aumentare di più l’entropia dell’ambiente
+- Il secondo principio non vale per i passaggi di stato
+- L’entropia dell’acqua in realtà aumenta, perché il ghiaccio occupa più spazio
+- Il congelamento assorbe calore e quindi crea ordine
+- A −10 °C l’entropia è sempre uguale a zero
+! Il secondo principio riguarda l’universo, cioè sistema più ambiente. Sotto 0 °C il calore ceduto, diviso per una temperatura bassa, compensa con vantaggio l’ordine del ghiaccio.
+
+@ termochimica 1
+? Il cloruro di ammonio si scioglie spontaneamente in acqua e la soluzione si raffredda. Quale conclusione è corretta?
+= L’aumento di entropia compensa l’assorbimento di calore
+- Il processo è esotermico, perché è spontaneo
+- L’entropia diminuisce, perché la temperatura scende
+- ΔG è positiva, perché il processo assorbe calore
+- Il processo viola il secondo principio della termodinamica
+! La soluzione si raffredda: ΔH > 0. Se avviene da sé ΔG < 0, quindi TΔS deve essere maggiore di ΔH. Spontaneo non vuol dire esotermico.
+
+@ termochimica 1
+? Dalle entalpie: C + O₂ → CO₂, ΔH = −394 kJ; CO + ½ O₂ → CO₂, ΔH = −283 kJ. Quanto vale ΔH per C + ½ O₂ → CO?
+= −111 kJ
+- −677 kJ
+- +111 kJ
+- −394 kJ
+- −55,5 kJ
+! Per la legge di Hess si sottrae la seconda reazione dalla prima: −394 − (−283) = −111 kJ.
+
+@ soluzioni 2
+? A parità di molalità, quale soluzione acquosa congela alla temperatura più bassa, se i sali sono del tutto dissociati?
+= CaCl₂ 0,1 m
+- NaCl 0,1 m
+- Glucosio 0,1 m
+- Urea 0,1 m
+- KNO₃ 0,1 m
+! L’abbassamento crioscopico dipende dal numero di particelle: CaCl₂ ne dà tre, NaCl e KNO₃ due, glucosio e urea una sola.
+
+@ soluzioni 2
+? Una soluzione contiene urea, che attraversa le membrane, alla stessa concentrazione di particelle del plasma (300 mOsm/L), e nient’altro. Un globulo rosso messo in questa soluzione:
+= Si gonfia e scoppia, perché l’urea entra e l’acqua la segue
+- Resta uguale, perché la soluzione è isoosmotica
+- Si raggrinzisce, perché l’urea richiama acqua fuori
+- Si raggrinzisce, perché i suoi ioni escono insieme all’urea
+- Resta uguale, perché l’urea non è un elettrolita
+! Isoosmotica non vuol dire isotonica. L’urea entra e non trattiene l’acqua fuori: dentro restano ioni e proteine che non escono, e l’acqua entra.
+
+@ soluzioni 2
+? Si mescolano 100 mL di NaCl 0,3 M e 200 mL di CaCl₂ 0,3 M. Qual è la concentrazione finale degli ioni Cl⁻, considerando i volumi additivi?
+= 0,5 M
+- 0,3 M
+- 0,6 M
+- 0,45 M
+- 0,9 M
+! Il primo porta 0,03 mol di Cl⁻, il secondo 0,06 · 2 = 0,12 mol. In tutto 0,15 mol in 0,3 L: 0,5 M.
+
+@ soluzioni 2
+? Due soluzioni della stessa sostanza sono separate da una membrana permeabile solo all’acqua. Sulla più concentrata si applica una pressione maggiore della differenza di pressione osmotica. Che cosa succede?
+= L’acqua passa dalla soluzione concentrata a quella diluita
+- L’acqua passa dalla soluzione diluita a quella concentrata, ma più in fretta
+- Il soluto passa nella soluzione diluita
+- Il flusso si ferma e le concentrazioni restano come sono
+- Le due soluzioni raggiungono subito la stessa concentrazione
+! È l’osmosi inversa: la pressione vince la tendenza naturale. Se fosse uguale alla differenza osmotica il flusso si fermerebbe; se è maggiore si inverte.
+
+@ soluzioni 2
+? La solubilità di un gas in acqua è proporzionale alla sua pressione parziale. Un subacqueo respira aria a 4 atm. Risalendo troppo in fretta rischia l’embolia perché:
+= L’azoto sciolto nel sangue, meno solubile a bassa pressione, forma bolle
+- L’ossigeno del sangue reagisce con l’azoto dell’aria
+- L’azoto diventa più solubile quando la pressione scende
+- Il sangue comincia a bollire, perché la pressione esterna è troppo bassa
+- L’anidride carbonica in profondità non viene più prodotta
+! In profondità si scioglie più azoto (legge di Henry). Se la pressione scende piano l’azoto esce con il respiro; se scende in fretta si libera nei tessuti e nel sangue.
+
+@ soluzioni 2
+? Una soluzione di una proteina ha una pressione osmotica molto piccola rispetto a una di NaCl con la stessa concentrazione in g/L. Perché?
+= A parità di massa contiene molte meno particelle
+- Le proteine non si sciolgono davvero in acqua
+- Le proteine sono cariche e respingono l’acqua
+- La pressione osmotica dipende solo dalla carica delle particelle
+- Le proteine evaporano meno del sale
+! Le proprietà colligative contano le particelle, non i grammi. Una proteina di 60 000 g/mol a parità di massa ha circa mille volte meno moli di NaCl, che per di più si dissocia in due ioni.
+
+@ moli 3
+? Un idrocarburo brucia completamente e dà 0,6 mol di CO₂ e 0,8 mol di H₂O. Qual è la sua formula empirica?
+= C₃H₈
+- C₃H₄
+- C₃H₆
+- C₆H₈
+- C₄H₁₀
+! Le moli di C sono 0,6. Quelle di H sono 0,8 · 2 = 1,6. Il rapporto 0,6 : 1,6 è 3 : 8.
+
+@ moli 3
+? Una reazione in due passaggi ha una resa dell’80% nel primo e del 50% nel secondo, sempre in rapporto 1:1. Da 10 mol di reagente, quante moli di prodotto finale si ottengono?
+= 4 mol
+- 6,5 mol
+- 5 mol
+- 3 mol
+- 1,3 mol
+! Le rese si moltiplicano: 10 · 0,8 = 8 mol dopo il primo passaggio, 8 · 0,5 = 4 mol dopo il secondo. La resa totale è il 40%.
+
+@ equilibrio 3
+? Una reazione di primo ordine ha tempo di dimezzamento di 10 minuti. Partendo da una concentrazione doppia, in quanto tempo si dimezza?
+= 10 minuti
+- 20 minuti
+- 5 minuti
+- 40 minuti
+- 14 minuti
+! Nel primo ordine il tempo di dimezzamento è 0,693/k e non dipende dalla concentrazione: con il doppio delle molecole ne reagisce anche il doppio al minuto. Nel secondo ordine sarebbe più breve.
+
+@ equilibrio 3
+? La costante di equilibrio di A ⇌ B vale 4 a 25 °C. Si prepara una miscela con [A] = 0,1 M e [B] = 0,6 M. Che cosa succede?
+= Una parte di B si trasforma in A
+- Una parte di A si trasforma in B
+- Il sistema è già in equilibrio
+- La costante di equilibrio diventa 6
+- Tutto B si trasforma in A
+! Il quoziente di reazione è 0,6 : 0,1 = 6, maggiore di K = 4: c’è troppo prodotto, quindi la reazione procede verso i reagenti finché il rapporto torna 4.
+
+@ equilibrio 3
+? Due reazioni hanno energia di attivazione di 40 e 90 kJ/mol. Scaldando entrambe da 25 °C a 35 °C, quale aumenta di più la propria velocità, in proporzione?
+= Quella da 90 kJ/mol, perché all’inizio poche molecole superano la barriera
+- Quella da 40 kJ/mol, perché la barriera è più facile da superare
+- Aumentano nella stessa proporzione, perché la temperatura è la stessa
+- Quella che libera più calore, qualunque sia la barriera
+- Nessuna delle due, perché la temperatura cambia solo l’equilibrio
+! Secondo Arrhenius k dipende da e^(−Ea/RT): più alta è la barriera, più la velocità è sensibile alla temperatura. La reazione da 40 kJ/mol resta però spesso la più veloce.
+
+@ equilibrio 3
+? Una reazione è molto favorita dal punto di vista termodinamico, ma a temperatura ambiente non si osserva. Quale spiegazione è corretta?
+= L’energia di attivazione è troppo alta
+- La variazione di energia libera è positiva
+- La costante di equilibrio è molto piccola
+- I prodotti hanno più energia dei reagenti
+- La reazione è già arrivata all’equilibrio
+! ΔG dice se una reazione può avvenire, non quanto è veloce. Per esempio il glucosio esposto all’aria non brucia da solo: serve un innesco, o degli enzimi.
+
+@ equilibrio 3
+? In un meccanismo a due stadi il primo è lento: NO₂ + NO₂ → NO₃ + NO. Il secondo è veloce: NO₃ + CO → NO₂ + CO₂. Che effetto ha raddoppiare la concentrazione di CO?
+= Nessuno, perché CO non partecipa allo stadio lento
+- La velocità raddoppia, perché CO è un reagente
+- La velocità quadruplica
+- La velocità si dimezza, perché consuma più NO₃
+- La reazione si ferma, perché NO₂ si riforma
+! La velocità complessiva è quella dello stadio più lento, dove compaiono solo due molecole di NO₂: v = k[NO₂]².
+
+@ acidi 4
+? Il pH di una soluzione 10⁻⁸ M di HCl a 25 °C è:
+= Poco meno di 7
+- 8
+- Esattamente 7
+- 6
+- Poco più di 7
+! Un acido non può rendere basica l’acqua. A queste concentrazioni contano gli H⁺ dell’acqua, circa 10⁻⁷ M: la somma dà un pH di circa 6,98.
+
+@ acidi 4
+? Un tampone contiene quantità uguali di acido debole (pKa = 4,8) e della sua base coniugata. Dopo l’aggiunta di un po’ di acido forte, il rapporto base/acido diventa 1/10. Qual è il pH?
+= 3,8
+- 4,8
+- 5,8
+- 4,7
+- 1
+! pH = pKa + log([base]/[acido]) = 4,8 + log(0,1) = 4,8 − 1 = 3,8. A questo punto il tampone è quasi esaurito.
+
+@ acidi 4
+? Si titolano con NaOH 0,1 M due soluzioni di uguale volume e concentrazione, una di HCl e una di acido acetico. Quale affermazione è corretta?
+= Serve lo stesso volume di NaOH, ma al punto equivalente il pH è diverso
+- Per l’acido acetico serve meno NaOH, perché è poco dissociato
+- Per l’acido acetico serve più NaOH, perché è un acido debole
+- Al punto equivalente entrambe hanno pH 7
+- Al punto equivalente HCl dà un pH basico e l’acido acetico un pH neutro
+! La base reagisce con tutto l’acido, dissociato o no. Alla fine con HCl resta NaCl, neutro; con l’acido acetico resta acetato, che è una base debole: pH sopra 7.
+
+@ acidi 4
+? In una persona pH del sangue 7,25, CO₂ alta e bicarbonato appena sopra la norma. Quale interpretazione è la più coerente?
+= Acidosi respiratoria, con compenso renale appena iniziato
+- Acidosi metabolica, con compenso respiratorio
+- Alcalosi respiratoria
+- Alcalosi metabolica, con compenso respiratorio
+- Equilibrio normale, perché il bicarbonato è quasi nella norma
+! Il pH è basso: acidosi. La CO₂ alta la spiega, quindi l’origine è respiratoria. Il rene compensa trattenendo bicarbonato, ma impiega giorni.
+
+@ acidi 4
+? Un farmaco è un acido debole con pKa 4,4. In quale ambiente attraversa più facilmente le membrane, che lasciano passare le forme senza carica?
+= Nello stomaco, a pH 1,4
+- Nel plasma, a pH 7,4
+- Nell’intestino, a pH 6,4
+- In un ambiente a pH 4,4
+- È indifferente, perché la pKa non cambia
+! A pH molto minore della pKa l’acido è quasi tutto protonato, HA, senza carica: a 1,4 lo è 1000 volte più della forma ionica. A pH 7,4 il rapporto è rovesciato.
+
+@ acidi 4
+? Quale soluzione 0,1 M ha pH maggiore di 7?
+= Na₂CO₃
+- NH₄Cl
+- NaCl
+- KNO₃
+- AlCl₃
+! Lo ione carbonato è la base coniugata di un acido debole e prende H⁺ dall’acqua. NH₄⁺ e Al³⁺ rendono la soluzione acida; gli altri sali sono neutri.
+
+@ redox 4
+? I potenziali standard di riduzione sono: Zn²⁺/Zn −0,76 V, Fe²⁺/Fe −0,44 V, Cu²⁺/Cu +0,34 V. Una lamina di ferro è immersa in una soluzione con Zn²⁺ e Cu²⁺. Che cosa si osserva?
+= Si deposita rame, lo zinco resta in soluzione
+- Si deposita zinco, il rame resta in soluzione
+- Si depositano sia rame sia zinco
+- Non si deposita nulla, perché il ferro è un metallo
+- Il ferro si riduce e la lamina diventa più pesante
+! Il ferro riduce solo gli ioni con potenziale maggiore del suo: Cu²⁺ sì, Zn²⁺ no. Intanto il ferro si ossida a Fe²⁺.
+
+@ redox 4
+? Una pila funziona finché il suo potenziale arriva a zero. In quel momento:
+= Le due semireazioni sono all’equilibrio e ΔG = 0
+- La costante di equilibrio è diventata zero
+- I reagenti si sono esauriti del tutto
+- I potenziali standard dei due elettrodi sono diventati uguali a zero
+- Gli elettroni scorrono nel verso opposto
+! ΔG = −nFE: se E = 0 anche ΔG = 0, cioè l’equilibrio. I reagenti non sono finiti, hanno raggiunto le concentrazioni date da K; i potenziali standard non cambiano.
+
+@ redox 4
+? In MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O, quante moli di elettroni scambia una mole di permanganato?
+= 5
+- 1
+- 7
+- 2
+- 8
+! Il manganese passa da +7 a +2 e prende cinque elettroni, uno da ciascuno dei cinque ioni Fe²⁺. Otto sono gli H⁺, che non cambiano numero di ossidazione.
+
+@ redox 4
+? Nella catena respiratoria gli elettroni passano dal NADH (E°′ = −0,32 V) all’ossigeno (E°′ = +0,82 V). Che cosa indica la grande differenza?
+= Che il passaggio libera molta energia, usata in più tappe
+- Che il passaggio richiede energia sotto forma di ATP
+- Che l’ossigeno cede facilmente elettroni al NADH
+- Che la reazione è veloce anche senza proteine
+- Che il NADH è un ossidante più forte dell’ossigeno
+! ΔG°′ = −nFΔE°′: con ΔE°′ = +1,14 V e due elettroni si liberano circa 220 kJ/mol. I complessi della catena la dividono in tappe, che pompano protoni.
+
+@ organica 5
+? Quale intermedio si forma più facilmente quando HBr si addiziona al propene, e quale prodotto ne segue?
+= Il carbocatione secondario, che dà 2-bromopropano
+- Il carbocatione primario, che dà 1-bromopropano
+- Il carbocatione terziario, che dà 2-bromopropano
+- Il carbanione secondario, che dà 1-bromopropano
+- Il carbocatione secondario, che dà 1,2-dibromopropano
+! H⁺ si lega al carbonio con più idrogeni e lascia la carica su quello centrale, stabilizzato da due gruppi alchilici. Poi Br⁻ attacca lì: è la regola di Markovnikov.
+
+@ organica 5
+? Il benzene reagisce con il bromo per sostituzione e non per addizione, come invece fanno gli alcheni. Perché?
+= L’addizione distruggerebbe la stabilità data dagli elettroni delocalizzati
+- Il benzene non contiene elettroni π
+- Il bromo è troppo grande per avvicinarsi all’anello
+- Nel benzene i legami C–H sono molto più deboli e si rompono prima dei legami C–C
+- Il benzene è un composto saturo
+! Con la sostituzione l’anello torna aromatico; con l’addizione perderebbe la delocalizzazione. Per questo la reazione è più difficile e richiede un catalizzatore.
+
+@ organica 5
+? Quale ordine di acidità, dal più acido al meno acido, è corretto?
+= Acido acetico, fenolo, etanolo
+- Etanolo, fenolo, acido acetico
+- Fenolo, acido acetico, etanolo
+- Acido acetico, etanolo, fenolo
+- Fenolo, etanolo, acido acetico
+! Conta la stabilità della base coniugata. La carica è divisa fra due ossigeni nell’acetato, in parte sull’anello nel fenato, e resta su un solo ossigeno nell’etossido.
+
+@ organica 6
+? Un composto C₃H₆O non si ossida con blandi ossidanti, ma si riduce a un alcol secondario. Quale composto è?
+= Propanone
+- Propanale
+- 2-propen-1-olo
+- Acido propanoico
+- 1-propanolo
+! La riduzione a un alcol secondario indica un chetone. Il propanale si ossiderebbe facilmente ad acido e si ridurrebbe a un alcol primario; gli ultimi due hanno altre formule.
+
+@ organica 6
+? Una molecola ha due carboni stereogenici diversi fra loro. Quanti stereoisomeri può avere, e quante coppie di enantiomeri?
+= 4 stereoisomeri, 2 coppie di enantiomeri
+- 2 stereoisomeri, 1 coppia di enantiomeri
+- 4 stereoisomeri, 4 coppie di enantiomeri
+- 3 stereoisomeri, 1 coppia di enantiomeri
+- 8 stereoisomeri, 4 coppie di enantiomeri
+! Sono 2² = 4: RR, SS, RS, SR. RR e SS sono speculari, e così RS e SR. Se i due carboni avessero gli stessi sostituenti ci sarebbe una forma meso, e sarebbero 3.
+
+@ organica 6
+? Una miscela contiene quantità uguali di due enantiomeri. Quale proprietà la distingue dal solo enantiomero R?
+= Non fa ruotare il piano della luce polarizzata
+- Ha una massa molecolare doppia
+- Ha gruppi funzionali diversi
+- Fa ruotare il piano della luce del doppio
+- Si comporta allo stesso modo con tutti gli enzimi
+! È una miscela racemica: le due rotazioni, uguali e opposte, si annullano. Gli enzimi, che sono chirali, distinguono invece bene i due enantiomeri.
+
+@ organica 6
+? Le ammidi, a differenza delle ammine, sono quasi neutre in acqua. Quale spiegazione è corretta?
+= Il doppietto dell’azoto è delocalizzato verso il gruppo carbonilico
+- Le ammidi non contengono un doppietto libero sull’azoto né sull’ossigeno
+- L’azoto delle ammidi ha già quattro legami
+- Le ammidi non si sciolgono in acqua
+- Il gruppo carbonilico cede H⁺ all’azoto
+! Il doppietto impegnato nella risonanza è poco disponibile a legare H⁺. La stessa risonanza rende rigido e planare il legame peptidico.
+
+@ organica 7
+? Un peptide contiene Lys, Glu e Ala, in quest’ordine dall’estremità amminica. Qual è circa la sua carica a pH 7?
+= 0
+- +1
+- −1
+- +2
+- −2
+! Cariche positive: gruppo amminico terminale e catena della lisina. Negative: carbossile terminale e catena del glutammato. La somma è zero.
+
+@ organica 7
+? Si aggiungono a una proteina urea, che rompe le interazioni deboli, e un riducente dei ponti disolfuro. Togliendo entrambi lentamente la proteina torna attiva. Che cosa dimostra?
+= Che la sequenza degli amminoacidi contiene le informazioni per il ripiegamento
+- Che l’urea rompe i legami peptidici in modo reversibile
+- Che i ponti disolfuro si formano prima che la catena di amminoacidi sia completa
+- Che la struttura primaria viene ricostruita da un enzima
+- Che tutte le proteine denaturate tornano sempre attive
+! È l’esperimento di Anfinsen sulla ribonucleasi: la struttura primaria era rimasta intatta ed è bastata a ritrovare quella terziaria. Non tutte le proteine ci riescono da sole.
+
+@ organica 7
+? Il saccarosio non riduce il reattivo di Fehling, il maltosio sì. Quale differenza lo spiega?
+= Nel saccarosio entrambi i carboni anomerici sono impegnati nel legame
+- Il saccarosio non contiene glucosio
+- Il maltosio è un monosaccaride
+- Nel saccarosio il legame glicosidico è più debole
+- Il maltosio contiene un gruppo carbossilico libero, che cede elettroni al rame
+! Per ridurre serve un carbonio anomerico libero, che possa aprirsi in forma aldeidica. Nel maltosio uno lo è; nel saccarosio glucosio e fruttosio sono uniti proprio da quei carboni.
+
+@ organica 7
+? Un inibitore aumenta la Km di un enzima ma lascia uguale la Vmax. Come si può ridurre il suo effetto?
+= Aumentando la concentrazione del substrato
+- Aumentando la concentrazione dell’inibitore
+- Diminuendo la concentrazione del substrato
+- Non si può, perché la Vmax è fissa
+- Diminuendo la quantità di enzima
+! È un inibitore competitivo: occupa il sito attivo. Con molto substrato le probabilità di trovare il sito libero tornano alte e si raggiunge la stessa Vmax.

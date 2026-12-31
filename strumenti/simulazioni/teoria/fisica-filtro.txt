@@ -1,0 +1,449 @@
+@ misure 1
+? La portata Q di un condotto cilindrico dipende dalla viscosità η (in Pa·s), dal raggio r e dalla caduta di pressione per unità di lunghezza G (in Pa/m). Quale espressione è compatibile con le unità di misura, a meno di un numero?
+= G · r⁴ / η
+- G · r² / η
+- G · r³ / η
+- η · r⁴ / G
+- G · η · r⁴
+! G/η si misura in 1/(m·s). Per ottenere m³/s serve una lunghezza alla quarta: r⁴. È il motivo per cui un piccolo restringimento di un vaso cambia così tanto il flusso.
+
+@ misure 1
+? Il volume di una sfera si ricava dal raggio, misurato con un errore del 2%. Quale errore percentuale ci si aspetta, circa, sul volume?
+= 6%
+- 2%
+- 4%
+- 8%
+- 0,7%
+! Il volume dipende dal cubo del raggio: per errori piccoli l’errore percentuale si moltiplica per l’esponente, 3 · 2% = 6%.
+
+@ misure 1
+? Due vettori hanno lo stesso modulo F e la loro somma ha ancora modulo F. Quale angolo formano fra loro?
+= 120°
+- 60°
+- 90°
+- 45°
+- 150°
+! |a + b|² = F² + F² + 2F² cos α. Perché valga F² serve cos α = −1/2, cioè 120°. Con 60° la somma sarebbe F√3, con 90° sarebbe F√2.
+
+@ cinematica 2
+? Una palla è lanciata in verticale verso l’alto e l’aria oppone resistenza. Rispetto al tempo impiegato a salire, il tempo impiegato a tornare al punto di lancio è:
+= Maggiore, perché in discesa l’accelerazione ha modulo minore
+- Uguale, perché l’altezza percorsa è la stessa nei due versi
+- Minore, perché in discesa la gravità aiuta il moto
+- Minore, perché in salita peso e resistenza si oppongono fra loro
+- Uguale, perché la resistenza dell’aria agisce sia in salita sia in discesa
+! In salita peso e resistenza puntano entrambi verso il basso; in discesa la resistenza punta verso l’alto. L’accelerazione in discesa è minore, quindi lo stesso tratto richiede più tempo.
+
+@ cinematica 2
+? In un grafico velocità-tempo una retta parte da +12 m/s, taglia l’asse dei tempi a t = 4 s e prosegue con la stessa pendenza. A t = 8 s il corpo si trova:
+= Al punto di partenza, con velocità −12 m/s
+- A 48 m dal punto di partenza, con velocità −12 m/s
+- A 24 m dal punto di partenza, fermo
+- Al punto di partenza, fermo
+- A 96 m dal punto di partenza, con velocità +12 m/s
+! Lo spostamento è l’area con il segno: +24 m nei primi 4 s e −24 m nei 4 s successivi. Lo spostamento totale è zero, ma il corpo ha percorso 48 m.
+
+@ cinematica 2
+? Un corpo si muove su una circonferenza e la sua velocità in modulo aumenta. In quale direzione punta l’accelerazione?
+= Verso l’interno della curva, ma inclinata in avanti rispetto al raggio
+- Esattamente verso il centro della circonferenza
+- Lungo la tangente, nel verso del moto
+- Verso l’esterno della curva, inclinata all’indietro
+- Verso l’interno della curva, ma inclinata all’indietro rispetto al raggio
+! Ci sono due componenti: quella centripeta, che cambia la direzione, e quella tangenziale, nel verso del moto, che aumenta il modulo. La somma sta in mezzo.
+
+@ dinamica 2
+? Un blocco di 3 kg e uno di 1 kg sono a contatto su un piano orizzontale senza attrito. Una forza di 20 N spinge quello di 3 kg, che spinge l’altro. Quale forza esercita il blocco di 3 kg su quello di 1 kg?
+= 5 N
+- 20 N
+- 15 N
+- 6,7 N
+- 10 N
+! L’accelerazione comune è 20 : 4 = 5 m/s². Al blocco di 1 kg serve quindi una forza di 5 N: è l’unica che agisce su di lui in orizzontale.
+
+@ dinamica 2
+? Una cassa è appoggiata sul pianale di un camion che accelera in avanti, e resta ferma rispetto al camion. Quale forza accelera la cassa, e in che verso agisce?
+= L’attrito statico, nel verso del moto del camion
+- L’attrito statico, nel verso opposto al moto del camion
+- L’attrito dinamico, nel verso opposto al moto del camion
+- La forza del motore, che si trasmette direttamente alla cassa
+- Nessuna forza: la cassa segue il camion per inerzia
+! Per accelerare la cassa serve una forza in avanti, e l’unica forza orizzontale possibile è l’attrito con il pianale. È statico perché non c’è scorrimento: l’attrito non si oppone sempre al moto, si oppone allo scorrimento.
+
+@ dinamica 2
+? Un ascensore di massa m sale e intanto rallenta con decelerazione di modulo a. Trascurando gli attriti, la tensione del cavo vale:
+= m(g − a)
+- m(g + a)
+- m · g
+- m · a
+- m(a − g)
+! Se sale rallentando, l’accelerazione punta verso il basso: mg − T = ma, quindi T = m(g − a). Conta il verso dell’accelerazione, non quello del moto.
+
+@ dinamica 2
+? Un’automobile percorre una curva piana alla velocità massima che l’attrito permette. Se il raggio della curva è quattro volte più grande, a parità di attrito la velocità massima diventa:
+= 2 volte più grande
+- 4 volte più grande
+- 16 volte più grande
+- Uguale, perché dipende solo dal coefficiente di attrito
+- 2 volte più piccola
+! L’attrito fornisce la forza centripeta: μmg = mv²/r, quindi v = √(μgr). Se r si moltiplica per 4, v raddoppia; la massa non conta.
+
+@ dinamica 2
+? Due palle uguali arrivano a 10 m/s contro un muro. La prima si ferma attaccata al muro, la seconda rimbalza a 8 m/s nel verso opposto. Il rapporto fra l’impulso ricevuto dalla seconda e quello ricevuto dalla prima è:
+= 1,8
+- 0,2
+- 0,8
+- 1
+- 0,36
+! L’impulso è la variazione di quantità di moto: 10m per la prima, (10 + 8)m = 18m per la seconda. Rimbalzare richiede un impulso maggiore che fermarsi.
+
+@ dinamica 2
+? Un’asta omogenea lunga 2 m e pesante 40 N è appoggiata alle due estremità. Un oggetto di 60 N sta a 0,5 m dall’estremità sinistra. Quale forza esercita l’appoggio di sinistra?
+= 65 N
+- 50 N
+- 35 N
+- 45 N
+- 80 N
+! Momenti rispetto all’estremità destra: N · 2 = 60 · 1,5 + 40 · 1 = 130, quindi N = 65 N. L’appoggio di destra regge i restanti 35 N.
+
+@ energia 2
+? Un corpo scivola da fermo lungo un piano inclinato con attrito e arriva in fondo a 6 m/s, partendo da un’altezza di 3 m. Quale frazione dell’energia iniziale è stata dissipata? (g = 10 m/s²)
+= 40%
+- 60%
+- 20%
+- 18%
+- 50%
+! Per ogni chilogrammo l’energia iniziale è gh = 30 J e quella finale ½v² = 18 J. Mancano 12 J su 30, cioè il 40%.
+
+@ energia 2
+? Un’auto viaggia a velocità costante e la resistenza dell’aria, l’unica forza da vincere, cresce con il quadrato della velocità. Se la velocità raddoppia, la potenza del motore deve diventare:
+= 8 volte più grande
+- 2 volte più grande
+- 4 volte più grande
+- 6 volte più grande
+- 16 volte più grande
+! P = F · v. La forza si moltiplica per 4 e la velocità per 2: la potenza per 8. L’energia spesa per ogni chilometro, invece, si moltiplica solo per 4.
+
+@ energia 2
+? Una molla compressa di x lancia una pallina a velocità v su un piano senza attrito. Per lanciare a velocità 2v una pallina di massa doppia, la compressione deve essere:
+= 2√2 · x
+- 2 · x
+- 4 · x
+- √2 · x
+- 8 · x
+! ½kx² = ½mv². L’energia necessaria si moltiplica per 2 · 4 = 8, quindi x si moltiplica per √8 = 2√2.
+
+@ energia 2
+? Una forza sempre perpendicolare alla velocità agisce su un corpo per un certo tempo. Quale conclusione è corretta?
+= L’energia cinetica non cambia, la quantità di moto sì
+- La quantità di moto non cambia, l’energia cinetica sì
+- Non cambiano né l’energia cinetica né la quantità di moto
+- Cambiano sia l’energia cinetica sia il modulo della quantità di moto
+- La velocità non cambia, perché il lavoro è nullo
+! Una forza perpendicolare allo spostamento non compie lavoro: il modulo della velocità resta uguale. Cambia però la direzione, e quindi il vettore quantità di moto.
+
+@ fluidi 3
+? Un cubo di legno galleggia in acqua con metà del volume immerso. Nello stesso recipiente si versa olio, meno denso dell’acqua, fino a coprire il cubo. Che cosa succede alla parte immersa nell’acqua?
+= Diminuisce, perché anche l’olio spinge il cubo verso l’alto
+- Aumenta, perché l’olio pesa sul cubo e lo spinge verso il basso
+- Resta uguale, perché il peso del cubo non cambia
+- Resta uguale, perché l’olio non si mescola con l’acqua
+- Diventa zero, perché il cubo galleggia sull’olio
+! All’equilibrio il peso del cubo è bilanciato dalle spinte dei due liquidi: peso dell’acqua spostata più peso dell’olio spostato. Se una parte viene dall’olio, basta spostare meno acqua.
+
+@ fluidi 3
+? In una barca che galleggia in una piscina c’è una pietra. La pietra viene gettata in acqua e affonda. Il livello dell’acqua nella piscina:
+= Scende, perché sul fondo la pietra sposta meno acqua di quando era a bordo
+- Sale, perché ora la pietra occupa spazio nell’acqua
+- Resta uguale, perché la massa totale non cambia
+- Sale, perché la barca alleggerita sposta più acqua
+- Scende, perché la pietra assorbe acqua
+! A bordo la pietra faceva spostare un volume d’acqua di peso uguale al suo; sul fondo sposta solo il proprio volume, più piccolo perché la pietra è più densa dell’acqua.
+
+@ fluidi 3
+? Un’arteria si divide in 4 rami uguali, ognuno con metà del diametro dell’arteria. La velocità media del sangue in ogni ramo, rispetto all’arteria:
+= È la stessa
+- È il doppio
+- È la metà
+- È quattro volte più grande
+- È quattro volte più piccola
+! Ogni ramo ha un quarto della sezione, e quattro rami insieme hanno la sezione dell’arteria. A parità di portata totale la velocità media non cambia; la resistenza, invece, aumenta.
+
+@ fluidi 3
+? Con la legge di Poiseuille, quale modifica compensa la riduzione del raggio di un vaso a metà, se si vuole mantenere la stessa portata?
+= Una differenza di pressione 16 volte più grande
+- Una differenza di pressione 2 volte più grande
+- Una differenza di pressione 4 volte più grande
+- Una viscosità 16 volte più grande
+- Una lunghezza del vaso 4 volte più piccola
+! La portata è proporzionale a ΔP · r⁴/(η · L). Se r si dimezza, r⁴ diventa 16 volte più piccolo: serve una ΔP 16 volte maggiore, oppure una viscosità o una lunghezza 16 volte minori.
+
+@ fluidi 3
+? In una zona ristretta di un’arteria il numero di Reynolds aumenta, a parità di portata. Perché?
+= La velocità cresce più di quanto diminuisca il diametro
+- Il diametro è minore e il numero di Reynolds è inversamente proporzionale al diametro
+- La viscosità del sangue aumenta dove il vaso è stretto
+- La densità del sangue diminuisce dove la velocità è maggiore
+- La pressione nel restringimento è più alta
+! Re = ρvd/η. A portata costante v è proporzionale a 1/d², quindi Re è proporzionale a 1/d: nel restringimento cresce, il moto può diventare turbolento e produrre un soffio.
+
+@ fluidi 3
+? Due bolle di sapone di raggio diverso sono collegate da un tubicino chiuso da un rubinetto. Aprendo il rubinetto:
+= La bolla piccola si svuota in quella grande
+- La bolla grande si svuota in quella piccola
+- Le due bolle diventano uguali
+- Non succede nulla, perché la tensione superficiale è la stessa
+- Entrambe si restringono con la stessa velocità
+! Per la legge di Laplace la sovrappressione è inversamente proporzionale al raggio: è maggiore nella bolla piccola. È lo stesso motivo per cui, senza tensioattivo, gli alveoli piccoli tenderebbero a chiudersi.
+
+@ fluidi 3
+? Un recipiente pieno d’acqua ha un piccolo foro a 0,8 m sotto la superficie libera. Se il foro fosse a 0,2 m sotto la superficie, la velocità di uscita dell’acqua sarebbe:
+= La metà
+- Un quarto
+- Uguale
+- Il doppio
+- Quattro volte più grande
+! v = √(2gh): la velocità dipende dalla radice della profondità. Con una profondità quattro volte minore la velocità si dimezza.
+
+@ fluidi 3
+? Una sferetta cade in un liquido viscoso e raggiunge una velocità costante. Che cosa vale in quel momento?
+= Il peso è uguale alla somma della spinta di Archimede e della resistenza viscosa
+- La resistenza viscosa è uguale al peso, e la spinta di Archimede è nulla
+- La spinta di Archimede è uguale al peso della sferetta
+- La resistenza viscosa è maggiore del peso, perciò la sferetta non accelera più
+- Tutte le forze sulla sferetta sono nulle
+! A velocità costante la risultante è zero, ma le forze ci sono: il peso verso il basso, la spinta e la resistenza verso l’alto. Su questo si basa la sedimentazione.
+
+@ fluidi 3
+? Un manometro collegato a un vaso dà 100 mmHg al livello del cuore in una persona sdraiata. In piedi, quale pressione media ci si aspetta in un’arteria del piede, 1,3 m sotto il cuore? (sangue ≈ 1,05 g/cm³, mercurio 13,6 g/cm³)
+= Circa 200 mmHg
+- Circa 100 mmHg
+- Circa 113 mmHg
+- Circa 0 mmHg
+- Circa 230 mmHg
+! 1300 mm di sangue corrispondono a 1300 · 1,05 : 13,6 ≈ 100 mm di mercurio. Questa pressione idrostatica si somma ai 100 mmHg del cuore.
+
+@ onde 4
+? Due sorgenti uguali emettono suoni in fase di lunghezza d’onda 0,8 m. Un ascoltatore dista 3,0 m dalla prima e 4,2 m dalla seconda. Che cosa sente?
+= Un suono molto debole, perché le onde arrivano in opposizione di fase
+- Un suono più forte, perché le onde arrivano in fase
+- Un suono di frequenza doppia, perché le sorgenti sono due
+- Un suono che varia lentamente di intensità, cioè dei battimenti
+- Lo stesso suono di una sorgente sola, perché le distanze sono diverse
+! La differenza di cammino è 1,2 m, cioè una lunghezza d’onda e mezza: le onde interferiscono in modo distruttivo. Non si annullano del tutto perché arrivano con ampiezze un po’ diverse.
+
+@ onde 4
+? Il livello di un suono passa da 60 dB a 80 dB. La sua intensità è diventata:
+= 100 volte più grande
+- 20 volte più grande
+- 1,33 volte più grande
+- 10 volte più grande
+- 200 volte più grande
+! La scala dei decibel è logaritmica: ogni 10 dB l’intensità si moltiplica per 10. Venti decibel in più significano 10 · 10 = 100.
+
+@ onde 4
+? Un’ecografia Doppler misura la velocità del sangue. Se il fascio è perpendicolare al vaso, che cosa accade alla misura?
+= Lo spostamento di frequenza è quasi nullo e la velocità non si può ricavare
+- Lo spostamento di frequenza è massimo e la misura è la più precisa
+- La frequenza dell’eco raddoppia
+- L’eco non torna alla sonda, perché il sangue assorbe tutti gli ultrasuoni
+- La velocità misurata è quella delle pareti del vaso
+! L’effetto Doppler dipende dalla componente della velocità lungo il fascio, cioè da cos θ. A 90° il coseno è zero: per questo la sonda si inclina.
+
+@ onde 4
+? Un’onda sonora passa dall’aria a un muscolo, dove la velocità è circa 4,5 volte maggiore. Quale affermazione è corretta?
+= La frequenza resta uguale e la lunghezza d’onda aumenta
+- La frequenza aumenta e la lunghezza d’onda resta uguale
+- La frequenza e la lunghezza d’onda aumentano entrambe
+- La frequenza resta uguale e la lunghezza d’onda diminuisce
+- La frequenza diminuisce e la lunghezza d’onda aumenta
+! La frequenza la decide la sorgente e non cambia passando da un mezzo all’altro. Poiché v = λf, se la velocità cresce cresce la lunghezza d’onda.
+
+@ termodinamica 5
+? Un gas perfetto passa dallo stato A allo stato B seguendo due percorsi diversi. Nel primo assorbe 80 J di calore e compie 30 J di lavoro. Nel secondo compie 10 J di lavoro. Quanto calore assorbe nel secondo?
+= 60 J
+- 80 J
+- 40 J
+- 50 J
+- 100 J
+! L’energia interna dipende solo dagli stati: ΔU = 80 − 30 = 50 J in entrambi i casi. Nel secondo percorso Q = 50 + 10 = 60 J. Calore e lavoro dipendono dal percorso, la loro differenza no.
+
+@ termodinamica 5
+? Un gas perfetto si espande in modo adiabatico e reversibile. Perché la sua temperatura diminuisce?
+= Compie lavoro a spese della propria energia interna
+- Cede calore all’ambiente mentre si espande
+- Le sue molecole si allontanano e si urtano meno spesso
+- Il volume aumenta, e temperatura e volume sono inversamente proporzionali
+- La pressione esterna gli sottrae particelle
+! In un’adiabatica Q = 0, quindi ΔU = −L. Se il gas compie lavoro la sua energia interna, e con essa la temperatura, diminuisce. Il calore non c’entra: non ne viene scambiato.
+
+@ termodinamica 5
+? Un gas perfetto si espande liberamente nel vuoto in un recipiente rigido e isolato, raddoppiando il volume. Quale combinazione è corretta?
+= Temperatura costante, entropia aumentata
+- Temperatura diminuita, entropia costante
+- Temperatura diminuita, entropia aumentata
+- Temperatura costante, entropia costante
+- Temperatura aumentata, entropia diminuita
+! Contro il vuoto il gas non compie lavoro, e il recipiente isolato non scambia calore: ΔU = 0 e T non cambia. Il processo è però spontaneo e irreversibile: l’entropia aumenta.
+
+@ termodinamica 5
+? Una macchina termica ideale lavora fra 600 K e 300 K. Quale modifica aumenta di più il rendimento massimo?
+= Abbassare di 100 K la temperatura della sorgente fredda
+- Alzare di 100 K la temperatura della sorgente calda
+- Alzare di 100 K entrambe le temperature
+- Abbassare di 100 K entrambe le temperature
+- Raddoppiare la quantità di gas nella macchina
+! Il rendimento è 1 − Tf/Tc: all’inizio 50%. Con Tf = 200 K sale al 67%; con Tc = 700 K al 57%; abbassandole entrambe al 60%; alzandole entrambe scende al 43%.
+
+@ termodinamica 5
+? Una sbarra fatta di due pezzi uguali, uno di rame e uno di acciaio, unisce una sorgente a 100 °C e una a 0 °C. Il rame, che conduce molto meglio, è dal lato caldo. A regime, nel punto di giunzione la temperatura è:
+= Più vicina a 100 °C
+- Più vicina a 0 °C
+- Esattamente 50 °C
+- Uguale a 100 °C
+- Impossibile da confrontare senza conoscere la lunghezza totale
+! A regime lo stesso flusso di calore attraversa i due pezzi. Chi conduce meglio ha bisogno di un salto di temperatura minore: nel rame la temperatura scende poco, quasi tutto il salto è nell’acciaio.
+
+@ termodinamica 5
+? Si mescolano 200 g di acqua a 80 °C e 100 g di ghiaccio a 0 °C in un recipiente isolato. Quale temperatura si raggiunge? (calore latente 80 cal/g, calore specifico 1 cal/(g·°C))
+= Circa 27 °C
+- 0 °C, con ghiaccio non sciolto
+- Circa 53 °C
+- 40 °C
+- Circa 13 °C
+! L’acqua può cedere 200 · 80 = 16 000 cal fino a 0 °C. Per fondere il ghiaccio ne bastano 8000. Le 8000 che restano scaldano 300 g di acqua: 8000 : 300 ≈ 27 °C.
+
+@ termodinamica 5
+? A parità di temperatura dell’aria, perché un ambiente molto umido è più pericoloso per chi fa uno sforzo intenso?
+= Il sudore evapora più lentamente e porta via meno calore
+- L’aria umida conduce il calore molto peggio di quella secca
+- Il corpo assorbe l’acqua dell’aria attraverso la pelle
+- L’aria umida ha una temperatura maggiore di quella indicata dal termometro
+- L’umidità impedisce alla pelle di emettere raggi infrarossi
+! Quando l’aria è vicina alla temperatura del corpo, il raffreddamento dipende quasi solo dall’evaporazione. Se l’aria è già ricca di vapore, l’evaporazione netta rallenta.
+
+@ elettricita 6
+? Una sfera metallica cava e isolata riceve una carica positiva. Quale affermazione sul suo interno è corretta, all’equilibrio?
+= Il campo elettrico è nullo e il potenziale è uguale a quello della superficie
+- Il campo elettrico e il potenziale sono entrambi nulli
+- Il potenziale è nullo e il campo elettrico è massimo al centro
+- Il campo elettrico punta verso il centro ed è costante
+- Il campo elettrico è nullo e il potenziale diminuisce verso il centro
+! Se il campo è nullo, spostare una carica all’interno non richiede lavoro: il potenziale è costante, non nullo, e uguale a quello della superficie.
+
+@ elettricita 6
+? Tre lampadine uguali: A è in serie con il gruppo formato da B e C in parallelo. Se C si brucia, che cosa accade alle altre due?
+= A diventa meno luminosa e B più luminosa
+- A e B diventano entrambe più luminose
+- A resta uguale e B diventa più luminosa
+- A diventa più luminosa e B meno luminosa
+- A e B si spengono
+! Con resistenza R ciascuna, la resistenza totale passa da 1,5R a 2R: la corrente in A scende da V/1,5R a V/2R. B prima aveva metà corrente, V/3R, ora l’ha tutta, V/2R.
+
+@ elettricita 6
+? Un condensatore piano carico viene scollegato dalla batteria. Poi le armature si allontanano fino al doppio della distanza. Che cosa succede?
+= La carica resta uguale e la differenza di potenziale raddoppia
+- La carica si dimezza e la differenza di potenziale resta uguale
+- La carica resta uguale e la differenza di potenziale si dimezza
+- La carica e la differenza di potenziale restano uguali
+- La carica raddoppia e il campo elettrico si dimezza
+! Scollegato, il condensatore non può perdere carica. La capacità si dimezza, quindi V = Q/C raddoppia. L’energia in più viene dal lavoro fatto per separare le armature.
+
+@ elettricita 6
+? Due resistenze R e 3R sono in parallelo ai capi di una batteria. Quale quota della potenza totale è dissipata dalla resistenza più piccola?
+= 75%
+- 25%
+- 33%
+- 50%
+- 67%
+! In parallelo la tensione è la stessa e P = V²/R: le potenze stanno come 1 a 1/3, cioè 3 a 1. La resistenza più piccola ne dissipa tre quarti. In serie sarebbe il contrario.
+
+@ elettricita 6
+? La membrana di una cellula a riposo ha una differenza di potenziale di 70 mV e uno spessore di 7 nm. Quanto vale circa il campo elettrico al suo interno?
+= 10⁷ V/m
+- 10⁴ V/m
+- 10⁻² V/m
+- 5 · 10⁻¹⁰ V/m
+- 10¹ V/m
+! E = V/d = 0,07 V : 7·10⁻⁹ m = 10⁷ V/m. La tensione è piccola, ma lo spessore è minimo: il campo è enorme, e basta a far cambiare forma alle proteine canale.
+
+@ elettricita 6
+? Quattro cariche uguali e positive stanno ai vertici di un quadrato. Al centro del quadrato:
+= Il campo elettrico è nullo, il potenziale no
+- Il potenziale è nullo, il campo elettrico no
+- Il campo elettrico e il potenziale sono nulli
+- Il campo elettrico e il potenziale sono diversi da zero
+- Il campo elettrico è nullo solo se la carica al centro è negativa
+! Il campo è un vettore e i contributi si annullano a due a due. Il potenziale è uno scalare: quattro contributi positivi si sommano.
+
+@ magnetismo 6
+? Una particella carica entra in una regione dove un campo elettrico e uno magnetico, perpendicolari fra loro e alla velocità, la lasciano proseguire dritta. Se la carica della particella raddoppia, a parità di velocità, la traiettoria:
+= Resta rettilinea, perché le due forze raddoppiano entrambe
+- Curva verso il campo elettrico, perché la forza elettrica raddoppia
+- Curva per il campo magnetico, perché la forza magnetica raddoppia
+- Diventa una circonferenza di raggio dimezzato
+- Resta rettilinea, ma la particella accelera
+! L’equilibrio è qE = qvB: la carica si semplifica e resta v = E/B. Il dispositivo seleziona la velocità, qualunque siano carica e massa.
+
+@ magnetismo 6
+? Un protone e una particella alfa (massa quadrupla, carica doppia) entrano con la stessa velocità in un campo magnetico perpendicolare. Il raggio della traiettoria della particella alfa, rispetto a quello del protone, è:
+= Il doppio
+- Uguale
+- La metà
+- Il quadruplo
+- Otto volte più grande
+! r = mv/(qB). La massa si moltiplica per 4 e la carica per 2: il raggio raddoppia.
+
+@ magnetismo 6
+? Un magnete cade dentro un tubo verticale di rame, che non è magnetico. Rispetto alla caduta libera, il magnete:
+= Cade più lentamente, frenato dalle correnti indotte nel tubo
+- Cade alla stessa velocità, perché il rame non è attratto dai magneti
+- Cade più velocemente, attirato dalle correnti indotte
+- Resta attaccato alla parete del tubo
+- Cade più lentamente, ma solo se il tubo è collegato a una batteria
+! Il magnete in moto fa variare il flusso attraverso il rame, che è un conduttore: nascono correnti che, per la legge di Lenz, si oppongono alla variazione e quindi al moto.
+
+@ ottica 7
+? Una radiografia usa raggi X di energia tale che l’osso ne trasmette il 25% per ogni centimetro. Quale frazione attraversa 3 cm di osso?
+= Circa l’1,6%
+- Circa l’8,3%
+- 0%
+- Il 25%
+- Il 75%
+! Ogni centimetro lascia passare un quarto di ciò che riceve: 1/4 · 1/4 · 1/4 = 1/64 ≈ 1,6%. L’attenuazione è esponenziale: non si sommano le percentuali assorbite.
+
+@ ottica 7
+? In un esperimento sull’effetto fotoelettrico la luce rossa non estrae elettroni da un metallo, quella blu sì. Che cosa accade usando luce rossa molto più intensa?
+= Non esce alcun elettrone, perché ogni fotone ha ancora troppa poca energia
+- Escono elettroni, perché l’energia totale che arriva è maggiore
+- Escono elettroni, ma solo dopo un certo tempo di accumulo
+- Escono elettroni più lenti di quelli estratti dalla luce blu
+- Escono meno elettroni di quanti ne estrae la luce blu, ma con la stessa energia
+! Un elettrone assorbe un fotone alla volta, e l’energia del fotone dipende dalla frequenza. Aumentare l’intensità dà più fotoni, non fotoni più energetici.
+
+@ ottica 7
+? A una persona è somministrato un radiofarmaco con emivita fisica di 6 ore. Il corpo ne elimina metà ogni 3 ore. Dopo quanto tempo la quantità attiva nel corpo è dimezzata?
+= 2 ore
+- 4,5 ore
+- 3 ore
+- 9 ore
+- 6 ore
+! I due processi agiscono insieme e le velocità si sommano: 1/T = 1/6 + 1/3 = 1/2, quindi T = 2 ore. L’emivita effettiva è sempre minore di entrambe.
+
+@ ottica 7
+? A parità di dose assorbita, perché le particelle alfa emesse dentro il corpo sono più dannose dei raggi gamma?
+= Depositano la loro energia in un tratto brevissimo, con una ionizzazione molto densa
+- Attraversano più tessuti e raggiungono tutti gli organi
+- Viaggiano alla velocità della luce e colpiscono più cellule
+- Sono le uniche radiazioni capaci di ionizzare gli atomi
+- Hanno una carica negativa che attira i nuclei delle cellule
+! Una particella alfa si ferma in poche decine di micrometri e crea molte ionizzazioni vicine, che danneggiano entrambi i filamenti del DNA. Per questo il fattore di peso è 20, contro 1 dei gamma.
+
+@ ottica 7
+? Un oggetto si avvicina a una lente convergente dal doppio della distanza focale fino a poco prima del fuoco. L’immagine reale che si forma:
+= Si allontana dalla lente e diventa sempre più grande
+- Si avvicina alla lente e diventa sempre più piccola
+- Si avvicina alla lente e diventa sempre più grande
+- Resta alla stessa distanza e si capovolge
+- Diventa subito virtuale e dritta
+! A distanza 2f l’immagine sta a 2f ed è grande quanto l’oggetto. Avvicinandosi al fuoco, 1/q = 1/f − 1/p diventa piccolo: q cresce, e con esso l’ingrandimento q/p. È virtuale solo quando l’oggetto supera il fuoco.

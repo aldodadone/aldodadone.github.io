@@ -1,0 +1,350 @@
+@ biomolecole 1
+? In una proteina di membrana un amminoacido con catena apolare, rivolto verso i lipidi, è sostituito da uno carico. Qual è la conseguenza più probabile?
+= La proteina si ripiega o si inserisce male nella membrana
+- La proteina diventa più stabile, perché la carica attira i lipidi
+- Non cambia nulla, perché conta solo il sito attivo
+- La proteina viene tradotta in un tratto più corto
+- La membrana diventa permeabile a tutti gli ioni
+! L’interno del doppio strato è idrofobico: una carica lì è molto sfavorita. La proteina può ripiegarsi male ed essere degradata prima di arrivare alla sua sede.
+
+@ biomolecole 1
+? Un RNA e un DNA della stessa lunghezza sono messi in ambiente basico. Solo l’RNA si spezza rapidamente. Quale gruppo lo spiega?
+= L’ossidrile in 2′ del ribosio
+- L’uracile al posto della timina
+- Il gruppo fosfato
+- L’ossidrile in 3′ del desossiribosio
+- La base azotata legata in 1′
+! In ambiente basico l’ossidrile in 2′ può attaccare il fosfato vicino e tagliare la catena. Al DNA manca: per questo è più adatto a conservare l’informazione.
+
+@ microbi 1
+? Un antibiotico blocca la formazione dei legami crociati del peptidoglicano. Su quali batteri agisce, e perché l’aggiunta di saccarosio al terreno può salvarli?
+= Su quelli in crescita; il saccarosio riduce l’ingresso di acqua per osmosi
+- Su quelli in riposo; il saccarosio fornisce energia per riparare la parete
+- Su quelli in crescita; il saccarosio inattiva l’antibiotico
+- Su quelli senza parete; il saccarosio sostituisce il peptidoglicano
+- Su tutti allo stesso modo; il saccarosio blocca i ribosomi
+! Solo chi sta costruendo la parete ne risente. Senza una parete solida il batterio scoppia per l’acqua che entra: un terreno più concentrato riduce questa spinta.
+
+@ microbi 1
+? Un virus a RNA a polarità negativa porta nella particella una propria RNA polimerasi. Perché gli serve?
+= Il suo genoma non può essere tradotto direttamente e la cellula non sa copiarlo
+- Il suo genoma è già un mRNA e va soltanto moltiplicato
+- Deve trasformare il proprio RNA in DNA, perché nel nucleo entra soltanto il DNA
+- I ribosomi della cellula non leggono l’mRNA dei virus
+- Deve riparare i danni al proprio capside
+! L’RNA negativo è complementare all’mRNA. Le cellule non hanno enzimi che copiano RNA da RNA, quindi il virus deve portarsi il suo fin dall’inizio.
+
+@ genetica 2
+? In una cellula si aggiunge un inibitore delle deacetilasi degli istoni. Quale effetto ci si aspetta su molti geni?
+= Un aumento della trascrizione, perché la cromatina resta più aperta
+- Una diminuzione della trascrizione, perché la cromatina si compatta
+- Una mutazione delle sequenze, perché gli istoni si staccano
+- Nessun effetto, perché gli istoni non toccano il DNA
+- Un blocco della traduzione, perché i ribosomi si acetilano
+! L’acetilazione toglie carica positiva agli istoni e indebolisce il legame con il DNA. Se nessuno rimuove gli acetili, la cromatina resta accessibile.
+
+@ genetica 2
+? Due gemelli monozigoti anziani mostrano più differenze nella metilazione del DNA di due gemelli giovani. Quale interpretazione è la più corretta?
+= L’ambiente e il caso modificano l’epigenoma senza cambiare la sequenza
+- Le sequenze di DNA dei gemelli sono diventate molto diverse con l’età
+- I gemelli non erano davvero monozigoti
+- La metilazione è ereditata solo da uno dei due genitori
+- L’invecchiamento cancella ogni metilazione del DNA
+! I gemelli partono da un DNA quasi identico. Stili di vita, esposizioni ed errori casuali cambiano nel tempo i segni epigenetici, e con essi l’espressione dei geni.
+
+@ genetica 2
+? Il DNA mitocondriale muta più in fretta di quello nucleare. Se una donna porta una mutazione in una parte dei suoi mitocondri, i figli:
+= Possono essere colpiti in modo molto diverso, secondo quanti mitocondri mutati ricevono
+- Sono tutti colpiti con la stessa gravità
+- Sono colpiti solo se anche il padre porta la mutazione
+- Sono colpiti solo se maschi
+- Hanno una probabilità del 50% di ricevere la mutazione, come per un carattere dominante
+! I mitocondri vengono dall’ovocita e si distribuiscono a caso: ogni figlio riceve una proporzione diversa di mitocondri mutati. È l’eteroplasmia.
+
+@ genetica 3
+? Una cellula perde l’attività di correzione delle bozze (3′→5′) della DNA polimerasi. Che cosa aumenta?
+= Gli errori di appaiamento che restano dopo la replicazione
+- La lunghezza dei frammenti di Okazaki
+- Il numero di origini di replicazione
+- La velocità con cui la catena si allunga in direzione 3′→5′
+- La quantità di uracile aggiunta nel DNA
+! La polimerasi sbaglia circa una base su 10⁵ e ne corregge la maggior parte tornando indietro. Senza correzione, più errori passano ai sistemi successivi e diventano mutazioni.
+
+@ genetica 3
+? Un gene ha tre esoni da 90, 100 e 120 basi, tutti codificanti. Per un difetto di splicing il secondo viene saltato. Che cosa succede alla proteina?
+= Cambia la cornice di lettura a partire dalla giunzione
+- Perde 33 amminoacidi, ma il resto resta uguale
+- Perde 100 amminoacidi
+- Resta uguale, perché l’esone saltato non viene tradotto
+- Si allunga, perché l’introne viene tradotto
+! 100 non è multiplo di 3: saltandolo si sfasano tutte le triplette successive e di solito compare presto un codone di stop. Con un esone di 99 basi la cornice sarebbe rimasta.
+
+@ genetica 3
+? In un E. coli mutante il repressore dell’operone lac si lega ancora all’operatore, ma non riconosce più l’induttore (allolattosio). In presenza di solo lattosio, i geni dell’operone:
+= Restano spenti
+- Sono sempre accesi
+- Si accendono più in fretta del normale
+- Si accendono solo se c’è anche glucosio
+- Vengono eliminati dal cromosoma
+! Il repressore resta legato all’operatore, perché l’induttore non può staccarlo. Il batterio non riesce a usare il lattosio. Se invece il repressore non legasse l’operatore, i geni sarebbero sempre accesi.
+
+@ genetica 3
+? Un tRNA mutato ha l’anticodone complementare a UAG, ma porta ancora la tirosina. Quale effetto può avere su un gene con uno stop prematuro UAG?
+= Permette in parte di completare la proteina
+- Accorcia ancora di più la proteina
+- Impedisce l’inizio della traduzione
+- Corregge la mutazione nel DNA
+- Blocca il ribosoma sul codone di inizio
+! È un tRNA soppressore: inserisce una tirosina dove il ribosoma si sarebbe fermato. Il DNA resta mutato, e anche alcuni stop normali vengono superati.
+
+@ genetica 3
+? L’mRNA di una proteina è presente in due tessuti nella stessa quantità, ma la proteina si trova solo in uno. Quale meccanismo può spiegarlo?
+= Un microRNA che blocca la traduzione nell’altro tessuto
+- La metilazione del promotore nell’altro tessuto
+- La perdita del gene nell’altro tessuto
+- L’assenza di RNA polimerasi II nell’altro tessuto
+- Un fattore di trascrizione presente solo nel primo tessuto
+! Se l’mRNA c’è in uguale quantità, gene e trascrizione funzionano. La differenza nasce dopo: traduzione bloccata, oppure degradazione rapida della proteina.
+
+@ genetica 3
+? Si marca il DNA di batteri con ¹⁵N e poi li si fa crescere in ¹⁴N. Dopo due divisioni, secondo il modello semiconservativo, le molecole di DNA sono:
+= Metà ibride e metà leggere
+- Tutte ibride
+- Un quarto pesanti e tre quarti leggere
+- Metà pesanti e metà leggere
+- Tutte leggere
+! Dopo la prima divisione sono tutte ibride. Alla seconda ogni molecola ibrida dà una molecola ibrida e una leggera. È il risultato di Meselson e Stahl.
+
+@ genetica 3
+? Un farmaco inibisce la telomerasi. Perché può frenare un tumore, ma con un certo ritardo?
+= Le cellule tumorali devono dividersi molte volte prima che i telomeri siano troppo corti
+- La telomerasi agisce solo nelle cellule che non si dividono
+- Il farmaco deve prima mutare i geni oncosoppressori
+- I telomeri si accorciano solo quando la cellula è in fase G0
+- La telomerasi serve alla trascrizione, che nelle cellule tumorali è un processo molto lento
+! Senza telomerasi i telomeri si accorciano a ogni divisione. Solo quando diventano critici la cellula si ferma o muore: prima il tumore continua a crescere.
+
+@ ereditarieta 4
+? Una coppia sana ha un figlio con una malattia autosomica recessiva. La loro figlia è sana. Qual è la probabilità che sia portatrice?
+= 2/3
+- 1/2
+- 1/4
+- 3/4
+- 1/3
+! I genitori sono Aa. Sapendo che la figlia non è aa, restano tre combinazioni ugualmente probabili: AA, Aa, aA. Due su tre sono portatrici.
+
+@ ereditarieta 4
+? In una popolazione in equilibrio di Hardy-Weinberg una malattia recessiva colpisce 1 persona su 10 000. Quante sono circa le persone portatrici sane?
+= 1 su 50
+- 1 su 100
+- 1 su 200
+- 1 su 5000
+- 1 su 10 000
+! q² = 1/10 000, quindi q = 1/100 e p ≈ 1. I portatori sono 2pq ≈ 2/100, cioè 1 su 50. Per questo una malattia rara può avere molti portatori.
+
+@ ereditarieta 4
+? In un albero genealogico un carattere compare in ogni generazione. I padri con il carattere lo trasmettono a tutte le figlie e a nessun figlio maschio. Quale ereditarietà è la più probabile?
+= Dominante legata all’X
+- Dominante autosomica
+- Recessiva legata all’X
+- Mitocondriale
+- Legata all’Y
+! Il padre dà l’X solo alle figlie. Se tutte manifestano il carattere, basta una copia: è dominante. Con una malattia mitocondriale il padre non lo trasmetterebbe a nessuno.
+
+@ ereditarieta 4
+? Due geni distano 20 centimorgan. Una persona ha ricevuto AB da un genitore e ab dall’altro. Quale quota dei suoi gameti sarà Ab?
+= 10%
+- 20%
+- 25%
+- 40%
+- 50%
+! 20 cM significa il 20% di gameti ricombinanti, divisi fra i due tipi Ab e aB: 10% ciascuno. AB e ab sono il 40% ciascuno.
+
+@ ereditarieta 4
+? Una malattia dominante ha penetranza dell’80%. Una persona Aa ha un figlio con una persona aa. Qual è la probabilità che il figlio manifesti la malattia?
+= 40%
+- 50%
+- 80%
+- 20%
+- 10%
+! Il figlio riceve A con probabilità 1/2 e, se lo riceve, manifesta la malattia nell’80% dei casi: 0,5 · 0,8 = 0,4.
+
+@ ereditarieta 4
+? In un incrocio fra due eterozigoti AaBb si ottengono 9 fiori colorati ogni 7 bianchi. Quale interazione fra i geni lo spiega?
+= Servono entrambi gli alleli dominanti per avere il colore
+- Basta un solo allele dominante di uno dei due geni per avere il colore
+- I due geni sono associati sullo stesso cromosoma
+- L’allele A è codominante con a
+- Il fenotipo colorato è letale in omozigosi
+! 9 : 7 è il 9 : 3 : 3 : 1 con le ultime tre classi unite. Solo A_B_ è colorato: i due geni controllano due tappe della stessa via. Se ne bastasse uno sarebbe 15 : 1.
+
+@ genetica 4
+? Una mutazione dominante produce una proteina alterata che si unisce a quella normale in un complesso di due unità e lo inattiva. In un eterozigote, quale quota di complessi funziona?
+= 25%
+- 50%
+- 75%
+- 0%
+- 12,5%
+! Le unità normali e alterate sono metà e metà e si uniscono a caso: solo 1/2 · 1/2 = 1/4 dei complessi ha due unità normali. È un effetto dominante negativo.
+
+@ metabolismo 5
+? In vescicole artificiali si inseriscono solo ATP sintasi e una proteina che pompa protoni all’interno quando è illuminata. Alla luce, con ADP e fosfato, si forma ATP. Che cosa dimostra?
+= Che per fare ATP basta un gradiente di protoni, qualunque sia la sua origine
+- Che l’ATP sintasi usa direttamente l’energia della luce
+- Che la catena respiratoria è indispensabile per fare ATP
+- Che l’ATP si forma solo in presenza di ossigeno
+- Che i protoni vengono trasformati in fosfato
+! Non ci sono né respirazione né cloroplasti: l’unico legame fra luce e ATP è il gradiente. È stata una prova decisiva della teoria chemiosmotica.
+
+@ metabolismo 5
+? In una cellula l’ATP sintasi è bloccata da un farmaco. Perché, dopo poco, rallenta anche la catena respiratoria?
+= Il gradiente protonico diventa così alto da ostacolare il pompaggio
+- Il farmaco si lega anche all’ossigeno
+- Manca l’ATP che serve a far passare gli elettroni da un complesso all’altro
+- Il NADH non riesce più a uscire dal mitocondrio
+- I complessi della catena vengono degradati nel lisosoma
+! Trasporto di elettroni e sintesi di ATP sono accoppiati dal gradiente. Se i protoni non rientrano, pomparne altri diventa troppo costoso e il flusso di elettroni si ferma.
+
+@ membrana 5
+? Una cellula ha un simporto che fa entrare glucosio insieme a Na⁺. Si blocca la pompa Na⁺/K⁺. Che cosa accade all’ingresso di glucosio?
+= Diminuisce poco a poco, perché il gradiente di Na⁺ si annulla
+- Si ferma subito, perché il simporto consuma direttamente ATP
+- Aumenta, perché nella cellula resta più ATP
+- Non cambia, perché il simporto non usa ATP
+- Si inverte subito, perché il K⁺ prende il posto del Na⁺
+! Il simporto usa l’energia del gradiente di Na⁺, mantenuto dalla pompa: è trasporto attivo secondario. Finché il gradiente c’è, il glucosio entra ancora.
+
+@ membrana 5
+? Le cellule di un pesce che vive in acque fredde hanno molti acidi grassi insaturi nelle membrane. Quale vantaggio offrono?
+= Mantengono la membrana fluida a bassa temperatura
+- Rendono la membrana più rigida e resistente al ghiaccio
+- Impediscono all’acqua di attraversare la membrana
+- Forniscono più energia rispetto agli acidi grassi saturi
+- Aumentano la temperatura interna della cellula
+! I doppi legami cis piegano le catene, che si impacchettano peggio. Con acidi grassi saturi, al freddo la membrana diventerebbe quasi solida e le proteine non lavorerebbero.
+
+@ cellula 5
+? Una proteina ha sia un segnale per il reticolo endoplasmatico sia un segnale di localizzazione nucleare. Dove si troverà più probabilmente?
+= Lungo la via di secrezione, perché il primo segnale agisce durante la traduzione
+- Nel mitocondrio, perché nessuno dei due segnali viene riconosciuto
+- Metà nel nucleo e metà nel reticolo
+- Nel citosol, perché i due segnali si annullano
+- Nel nucleo, perché le importine lo raggiungono prima che esca dal ribosoma
+! La particella SRP riconosce il segnale appena esce dal ribosoma e porta la proteina nel reticolo. Le importine, che agiscono su proteine complete nel citosol, non la incontrano.
+
+@ cellula 5
+? Una cellula è trattata con un farmaco che stabilizza i microtubuli, impedendo che si accorcino. Quale fase viene bloccata, e perché?
+= La mitosi, perché il fuso non riesce a riorganizzarsi e a separare i cromatidi
+- La fase S, perché i microtubuli servono a copiare il DNA
+- La fase G1, perché la cellula non può crescere
+- La citodieresi soltanto, perché l’anello contrattile è formato da microtubuli
+- Nessuna, perché servono microtubuli stabili e non dinamici
+! Il fuso funziona solo se i microtubuli si allungano e si accorciano di continuo. Sia chi li scioglie, come la colchicina, sia chi li stabilizza, come il taxolo, blocca la mitosi.
+
+@ cellula 5
+? In un esperimento di pulse-chase gli amminoacidi radioattivi compaiono prima nel reticolo ruvido, poi nel Golgi, infine in vescicole. Aggiungendo un farmaco, la radioattività resta nel reticolo. Quale tappa è bloccata?
+= Il passaggio delle vescicole dal reticolo al Golgi
+- La sintesi delle proteine sui ribosomi
+- La fusione delle vescicole con la membrana plasmatica
+- Il trasporto degli mRNA dal nucleo
+- La degradazione delle proteine nei lisosomi
+! Le proteine marcate ci sono, quindi la sintesi funziona, e sono arrivate nel reticolo. Non proseguono: manca il trasporto con le vescicole COPII.
+
+@ cellula 5
+? Un enzima lisosomiale funziona a pH 5 e quasi per nulla a pH 7,2. Quale vantaggio ne ha la cellula?
+= Se un lisosoma si rompe, l’enzima nel citosol fa pochi danni
+- L’enzima può lavorare anche nel nucleo
+- L’enzima può digerire le proteine appena escono dal ribosoma
+- Il lisosoma non ha bisogno di pompe protoniche
+- L’enzima viene secreto più facilmente nel sangue
+! Il pH acido del lisosoma è mantenuto da pompe che usano ATP. Fuori da lì l’enzima è quasi inattivo: è una protezione in più, oltre alla membrana.
+
+@ cellula 5
+? Una malattia altera la dineina. Quali due problemi possono comparire insieme nella stessa persona?
+= Infezioni respiratorie ripetute e spermatozoi poco mobili
+- Anemia e fragilità delle ossa
+- Accumulo di glicogeno e crampi
+- Perdita di adesione fra le cellule della pelle e vesciche
+- Mancata coagulazione e lividi
+! La dineina fa scorrere i microtubuli di ciglia e flagelli. Se manca, le ciglia delle vie aeree non portano via il muco e il flagello degli spermatozoi non batte.
+
+@ cellula 6
+? Un recettore accoppiato a proteine G è attivato dal suo ligando, ma nella cellula c’è un analogo del GTP che non può essere idrolizzato. Che cosa accade al segnale?
+= Resta acceso a lungo, anche quando il ligando si stacca
+- Non si accende, perché serve l’energia del GTP
+- Si accende e si spegne più in fretta del normale
+- Si accende solo se aumenta il ligando
+- Passa a un altro recettore, perché la proteina G si stacca
+! La subunità α si spegne idrolizzando il GTP a GDP. Se non può farlo, resta attiva. È simile a ciò che provoca la tossina del colera.
+
+@ cellula 6
+? Una sola molecola di adrenalina porta alla liberazione di milioni di molecole di glucosio. Quale caratteristica delle vie di segnalazione lo permette?
+= Ogni enzima attivato produce o attiva molte molecole al passaggio successivo
+- L’adrenalina entra nel nucleo e attiva migliaia di geni
+- Il recettore si divide in molte copie dopo il legame
+- L’adrenalina viene trasformata in glucosio
+- Ogni molecola di cAMP si lega al glicogeno e ne stacca da sola tutto il glucosio
+! È l’amplificazione a cascata: un recettore attiva più proteine G, ogni adenilato ciclasi produce molto cAMP, ogni chinasi fosforila molti enzimi.
+
+@ cellula 6
+? Un ormone steroideo e uno peptidico vengono aggiunti a cellule in cui la sintesi di nuove proteine è bloccata. Quale previsione è la più ragionevole?
+= L’effetto dello steroideo scompare quasi del tutto, quello del peptidico resta in parte
+- L’effetto del peptidico scompare quasi del tutto, quello dello steroideo resta uguale
+- Entrambi gli effetti restano uguali
+- Lo steroideo non entra più nella cellula
+- Il peptidico comincia a legarsi a recettori nel nucleo
+! Lo steroideo agisce soprattutto accendendo geni, quindi ha bisogno di nuove proteine. Il peptidico modifica in pochi minuti proteine già presenti, per esempio fosforilandole.
+
+@ cellula 6
+? Una cellula esposta a lungo a un ormone risponde sempre meno, anche se l’ormone è ancora presente. Tolto l’ormone per qualche ora, torna a rispondere. Quale meccanismo è compatibile?
+= I recettori vengono portati dentro la cellula e poi rimessi sulla membrana
+- Il gene del recettore è stato eliminato dal cromosoma
+- L’ormone ha trasformato la cellula in un altro tipo cellulare
+- I recettori sono stati attivati per sempre
+- L’ormone è diventato più piccolo e non si lega più
+! È la desensibilizzazione: i recettori sono fosforilati, legati dall’arrestina e internalizzati. Se la perdita fosse genetica non sarebbe reversibile in poche ore.
+
+@ cellula 7
+? Una cellula ha una mutazione che impedisce la degradazione delle coesine. Che cosa si osserva al microscopio?
+= I cromosomi restano allineati al centro e i cromatidi non si separano
+- I cromosomi non si condensano
+- L’involucro nucleare non si dissolve
+- I cromatidi si separano prima di allinearsi
+- Il DNA si duplica due volte di seguito
+! Le coesine tengono uniti i cromatidi fratelli. All’inizio dell’anafase la separasi le taglia: se non può farlo, la cellula si ferma in metafase.
+
+@ cellula 7
+? Perché di solito serve perdere entrambe le copie di un oncosoppressore, mentre per un oncogene basta una mutazione in una sola copia?
+= La perdita di funzione è coperta dalla copia sana, l’eccesso di funzione no
+- Gli oncosoppressori si trovano tutti sul cromosoma X
+- Gli oncogeni sono presenti in una copia sola nelle cellule sane, gli oncosoppressori in due
+- Le mutazioni degli oncosoppressori sono sempre silenti
+- Gli oncogeni sono geni di virus e non della cellula
+! Una copia sana di RB o p53 produce di solito abbastanza freno. Un oncogene come RAS mutato è invece un acceleratore bloccato: agisce anche accanto alla copia normale.
+
+@ cellula 7
+? Una cellula con 2n = 8 cromosomi ha una non disgiunzione di una coppia di omologhi nella prima divisione meiotica. Quanti cromosomi avranno i quattro gameti?
+= 5, 5, 3, 3
+- 5, 3, 4, 4
+- 4, 4, 4, 4
+- 8, 8, 0, 0
+- 9, 9, 7, 7
+! Nella prima divisione gli omologhi vanno dalla stessa parte: una cellula ha 5 cromosomi, l’altra 3. La seconda divisione li mantiene. Se l’errore fosse nella seconda sarebbero 5, 3, 4, 4.
+
+@ cellula 7
+? Una cellula in fase S viene fusa con una in G1, e il nucleo di quella in G1 comincia subito a replicare il DNA. Se invece si fonde con una in G2, il nucleo in G2 non replica di nuovo. Quale conclusione è corretta?
+= Nel citoplasma della fase S ci sono fattori attivanti, ma il DNA già copiato non risponde
+- La replicazione dipende solo dal nucleo, e il citoplasma della fase S non ha alcun effetto
+- Il nucleo in G2 ha perso le DNA polimerasi
+- Il nucleo in G1 aveva già cominciato a replicare
+- Le cellule in G2 hanno metà del DNA di quelle in G1
+! Le chinasi della fase S nel citoplasma attivano le origini pronte. In G2 le origini sono già state usate e non vengono riabilitate prima della mitosi: ogni tratto si copia una volta sola.
+
+@ cellula 7
+? Un embrione di topo senza una caspasi centrale nasce con le dita unite. Che cosa mostra questo risultato?
+= Che la separazione delle dita richiede la morte programmata di alcune cellule
+- Che le caspasi servono a far moltiplicare le cellule all’estremità delle dita
+- Che le dita si formano per fusione di cinque abbozzi separati
+- Che la necrosi modella gli arti durante lo sviluppo
+- Che le caspasi producono il collagene della pelle
+! Le caspasi eseguono l’apoptosi. Normalmente le cellule fra le dita muoiono in modo ordinato, senza infiammazione; se non muoiono, resta la membrana.

@@ -8,8 +8,9 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612270130';
-import { daRipassare, domandeDa, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612270130';
+} from './comune.js?v=202612311200';
+import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311200';
+import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311200';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -30,7 +31,9 @@ let indice = 0;
 let fase = 'rispondi';
 let corrente = null;
 let tutto = false;
-let materiaNome = 'Esercizi';
+let argomenti = []; // gli argomenti scelti, vuoto se sono tutti
+let livelli = [];
+const fondo = new Map(); // le domande scaricate, livello per livello
 const esiti = new Map();
 const scelte = new Map();
 const saltate = new Set();
@@ -66,7 +69,7 @@ const memoria = () => (RIPASSO ? sessionStorage : localStorage);
 
 function chiaveSessione() {
   if (RIPASSO) return `${CHIAVE_SESSIONE}.ripasso.${materiaRipasso}.${unitaRipasso}`;
-  return `${CHIAVE_SESSIONE}.${MATERIA}.${tutto ? 'tutti' : banca[0]._arg}`;
+  return `${CHIAVE_SESSIONE}.${MATERIA}.${argomenti.length === 1 ? argomenti[0] : 'tutti'}`;
 }
 
 function tempo() {
@@ -100,11 +103,20 @@ function dimenticaSessione() {
   }
 }
 
+// Una sessione può avere domande di livelli che adesso non sono scelti.
+function livelliDellaSessione() {
+  try {
+    return [...new Set((JSON.parse(memoria().getItem(chiaveSessione()))?.ids ?? []).map(livelloDi))];
+  } catch (e) {
+    return [];
+  }
+}
+
 function sessioneInterrotta() {
   try {
     const s = JSON.parse(memoria().getItem(chiaveSessione()) || 'null');
     if (!s || !Array.isArray(s.ids) || !s.ids.length) return null;
-    const perId = new Map(banca.map((e) => [e.id, e]));
+    const perId = new Map((RIPASSO ? banca : [...fondo.values()].flat()).map((e) => [e.id, e]));
     if (!s.ids.every((id) => perId.has(id))) return null;
     const dentro = new Set(s.ids);
     const validi = (coppie) => new Map(coppie.filter(([id]) => dentro.has(id)));
@@ -161,6 +173,34 @@ function riprendi(s) {
   });
 }
 
+// Ogni livello scelto ha lo stesso spazio, anche se ha meno domande, e quelle
+// scritte una per una si alternano a quelle nate da una scheda, che sono molte
+// di più. Due domande sulla stessa scheda (`tema`) arrivano solo se non ce n'è altre.
+function pesca(fra, n) {
+  const file = new Map();
+  for (const e of mescola(fra)) {
+    const fila = `${e._livello}${e.tema || e.serie ? ' scheda' : ''}`;
+    if (!file.has(fila)) file.set(fila, []);
+    file.get(fila).push(e);
+  }
+  const prese = [];
+  const doppie = [];
+  const temi = new Set();
+  let aperte = mescola([...file.values()]);
+  while (prese.length < n && aperte.length) {
+    for (const fila of aperte) {
+      const e = fila.pop();
+      if (e.tema && temi.has(e.tema)) doppie.push(e);
+      else {
+        temi.add(e.tema);
+        prese.push(e);
+      }
+    }
+    aperte = aperte.filter((f) => f.length);
+  }
+  return mescola([...prese, ...doppie].slice(0, n));
+}
+
 // I tre argomenti che vanno peggio, o ancora poco provati. Prima le domande
 // sbagliate, che non superano la metà, poi quelle mai viste, poi le altre.
 function piuUtili(quante) {
@@ -178,7 +218,8 @@ function piuUtili(quante) {
   const scelti = new Set(
     mescola([...conti]).sort((a, b) => quota(a) - quota(b)).slice(0, 3).map(([id]) => id)
   );
-  const gruppo = mescola(banca.filter((e) => scelti.has(e._arg)));
+  const suoi = banca.filter((e) => scelti.has(e._arg));
+  const gruppo = pesca(suoi, suoi.length);
   const n = Math.min(quante, gruppo.length);
   const errori = gruppo.filter((e) => salvati.get(e.id) === false).slice(0, Math.ceil(n / 2));
   const presi = new Set(errori);
@@ -189,24 +230,34 @@ function piuUtili(quante) {
 
 // ---------------------------------------------------------- scelta iniziale
 
+const nomeScelta = () => (tutto ? 'Tutti gli argomenti' : maiuscola(nomeArgomenti(argomenti, dati.argomenti)));
+const maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Scarica i livelli che servono, una volta sola, e rifà l'elenco delle domande.
+async function prepara(altri = []) {
+  await Promise.all([...new Set([...livelli, ...altri])].filter((l) => !fondo.has(l)).map(async (l) => {
+    fondo.set(l, await domandeDiLivello(MATERIA, l, dati.argomenti));
+  }));
+  const prese = new Map();
+  for (const l of livelli) for (const e of fondo.get(l)) if (tutto || argomenti.includes(e._arg)) prese.set(e.id, e);
+  banca = [...prese.values()];
+}
+
+// L'indirizzo e il chip in alto seguono la scelta: chi ricarica la ritrova.
+function scriviScelta() {
+  ricordaLivelli(livelli);
+  const u = new URL(window.location.href);
+  u.search = `?${tutto ? 'tutti=1' : `a=${argomenti.map(encodeURIComponent).join(',')}`}&l=${livelli.join(',')}`;
+  window.history.replaceState(window.history.state, '', u);
+  const chip = document.querySelector('[data-tendina="argomento"]');
+  const nome = chip?.querySelector('.nome') ?? chip;
+  if (nome) nome.textContent = nomeScelta();
+}
+
 function scegli() {
   fase = 'scelta';
   barra.hidden = true;
-  const nome = tutto ? 'Tutti gli argomenti' : banca[0]._argNome;
-
-  const salvati = esitiSalvati(MATERIA, banca);
-  const gruppi = {
-    tutte: banca,
-    nuove: banca.filter((e) => !salvati.has(e.id)),
-    errori: banca.filter((e) => salvati.get(e.id) === false)
-  };
   const interrotta = sessioneInterrotta();
-  const quali = [
-    ['tutte', 'Tutte, mescolate'],
-    ['nuove', 'Solo quelle mai fatte'],
-    ['errori', 'Solo quelle che ho sbagliato']
-  ].filter(([g]) => g === 'tutte' || (gruppi[g].length && gruppi[g].length < banca.length));
-
   const voce = (gruppo, valore, testo, scelta) => `<label class="scelta-voce">
       <input type="radio" name="${gruppo}" value="${valore}"${scelta ? ' checked' : ''}><span>${testo}</span></label>`;
 
@@ -215,9 +266,12 @@ function scegli() {
       ? `<div class="avviso ripresa"><p>Hai una sessione a metà: ${interrotta.esiti.size + interrotta.saltate.length} di ${interrotta.coda.length}.</p>
         <button type="button" class="btn btn-pieno" id="riprendi">Riprendi</button></div>`
       : ''
-  }<form class="esercizio prepara" novalidate>
-    <h2 tabindex="-1">${esc(nome)}</h2>
-    ${salvati.size ? `<p class="prepara-stato">Finora hai fatto ${salvati.size} domande su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.</p>` : ''}
+  }<form class="esercizio prepara" data-memoria="no" novalidate>
+    <h2 tabindex="-1" id="scelta-nome"></h2>
+    <p class="prepara-stato" id="scelta-stato" role="status"></p>
+    <fieldset><legend>Livello</legend><div class="scelta-fila" id="livelli"></div></fieldset>
+    <details class="scelta-argomenti" data-memoria="no"><summary>Cambia argomenti</summary>
+      <fieldset><legend class="solo-lettori">Argomenti</legend><div class="scelta-fila" id="argomenti"></div></fieldset></details>
     <fieldset><legend>Quante domande vuoi fare?</legend>
       <div class="scelta-fila" id="quante"></div>
       <div class="quante-altre" id="quante-altre" hidden>
@@ -226,53 +280,119 @@ function scegli() {
         <p class="risposta-aiuto" id="numero-nota"></p>
       </div>
     </fieldset>
-    ${quali.length > 1 ? `<fieldset><legend>Quali?</legend><div class="scelta-fila">${quali
-      .map(([g, t]) => voce('quali', g, `${t} (${gruppi[g].length})`, g === 'tutte'))
-      .join('')}</div></fieldset>` : ''}
+    <fieldset id="quali-gruppo"><legend>Quali?</legend><div class="scelta-fila" id="quali"></div></fieldset>
     <p class="risposta-aiuto">L’ordine cambia ogni volta. Se una domanda non la sai puoi saltarla.</p>
     <div class="azioni-esercizio"><button type="submit" class="btn btn-pieno">Inizia</button></div>
   </form>`;
 
   const form = palco.querySelector('form');
-  const gruppo = () => gruppi[form.querySelector('input[name="quali"]:checked')?.value ?? 'tutte'];
-  const altre = form.querySelector('#quante-altre');
-  const numero = form.querySelector('#numero');
+  const trova = (id) => form.querySelector(`#${id}`);
+  const altre = trova('quante-altre');
+  const numero = trova('numero');
+  const era = window.Memoria?.leggi('prepara') ?? {};
+  let gruppi = {};
+  const scelto = (nome) => form.querySelector(`input[name="${nome}"]:checked`)?.value;
+  const gruppo = () => gruppi[scelto('quali') ?? 'tutte'];
 
   const disegnaQuante = () => {
     const n = gruppo().length;
-    const prima = form.querySelector('input[name="quante"]:checked')?.value ?? '10';
+    const prima = scelto('quante') ?? era.quante ?? '10';
     const valori = [10, 20, 30].filter((v) => v < n).map((v) => [String(v), String(v)]);
     valori.push(['tutte', `Tutte (${n})`]);
     if (n > 1) valori.push(['altro', 'Scegli tu']);
     const attiva = valori.some(([v]) => v === prima) ? prima : valori[0][0];
-    form.querySelector('#quante').innerHTML = valori.map(([v, t]) => voce('quante', v, t, v === attiva)).join('');
-    form.querySelector('#numero-nota').textContent = `Da 1 a ${n}.`;
+    trova('quante').innerHTML = valori.map(([v, t]) => voce('quante', v, t, v === attiva)).join('');
+    trova('numero-nota').textContent = `Da 1 a ${n}.`;
     altre.hidden = attiva !== 'altro';
   };
-  disegnaQuante();
 
+  const disegnaScelta = () => {
+    const salvati = esitiSalvati(MATERIA, banca);
+    gruppi = {
+      tutte: banca,
+      difficili: banca.filter((e) => e.r),
+      nuove: banca.filter((e) => !salvati.has(e.id)),
+      errori: banca.filter((e) => salvati.get(e.id) === false)
+    };
+    const quali = [
+      ['tutte', 'Tutte, mescolate'],
+      ['difficili', 'Solo teoria e ragionamento'],
+      ['nuove', 'Solo quelle mai fatte'],
+      ['errori', 'Solo quelle che ho sbagliato']
+    ].filter(([g]) => g === 'tutte' || (gruppi[g].length && gruppi[g].length < banca.length));
+    const prima = scelto('quali') ?? era.quali;
+    const attiva = quali.some(([g]) => g === prima) ? prima : 'tutte';
+    trova('quali').innerHTML = quali.map(([g, t]) => voce('quali', g, `${t} (${gruppi[g].length})`, g === attiva)).join('');
+    trova('quali-gruppo').hidden = quali.length < 2;
+    trova('scelta-nome').textContent = nomeScelta();
+    trova('scelta-stato').textContent = salvati.size
+      ? `Finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.`
+      : plurale(banca.length, 'domanda', 'domande');
+    disegnaQuante();
+  };
+
+  // un livello mai aperto va prima scaricato: intanto non si può cominciare
+  let giro = 0;
+  const cambia = async () => {
+    const mio = ++giro;
+    const inizia = form.querySelector('[type="submit"]');
+    inizia.disabled = true;
+    scriviScelta();
+    disegnaArgomenti();
+    try {
+      await prepara();
+    } catch (e) {
+      if (mio === giro) trova('scelta-stato').textContent = 'Queste domande non si caricano. Controlla la connessione, poi togli e rimetti il livello.';
+      return;
+    }
+    if (mio !== giro) return;
+    disegnaScelta();
+    inizia.disabled = false;
+  };
+  const conta = (a) => quanteIn(a, livelli);
+  function disegnaArgomenti() {
+    const qui = document.activeElement?.name === 'arg' ? document.activeElement.value : null;
+    filaDiChip(trova('argomenti'), 'arg', [['tutti', 'Tutti'], ...dati.argomenti.filter((a) => conta(a) || argomenti.includes(a.id)).map((a) => [a.id, a.nome, conta(a)])],
+      tutto ? ['tutti'] : argomenti, (scelti) => {
+        tutto = scelti.includes('tutti');
+        argomenti = tutto ? [] : scelti;
+        cambia();
+      }, { sole: ['tutti'], ritorno: 'tutti' });
+    if (qui) trova('argomenti').querySelector(`[value="${qui}"]`)?.focus({ preventScroll: true });
+  }
+  filaDiChip(trova('livelli'), 'livello', livelliDi(dati.argomenti), livelli, (scelti) => {
+    livelli = scelti;
+    cambia();
+  });
+  disegnaArgomenti();
+  disegnaScelta();
+  form.querySelector('details').open = !!era.aperto;
+
+  const ricorda = () => window.Memoria?.ricorda('prepara', { quante: scelto('quante'), quali: scelto('quali'), aperto: form.querySelector('details').open });
+  form.querySelector('details').addEventListener('toggle', ricorda);
   form.addEventListener('change', (ev) => {
     if (ev.target.name === 'quali') disegnaQuante();
     if (ev.target.name === 'quante') {
       altre.hidden = ev.target.value !== 'altro';
       if (!altre.hidden) numero.focus();
     }
+    ricorda();
   });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const fra = gruppo();
-    const quante = form.querySelector('input[name="quante"]:checked').value;
+    const quante = scelto('quante');
     let n = quante === 'tutte' ? fra.length : Number(quante);
     if (quante === 'altro') {
       n = /^\d+$/.test(numero.value.trim()) ? Number(numero.value) : 0;
       if (n < 1 || n > fra.length) {
         numero.setAttribute('aria-invalid', 'true');
-        form.querySelector('#numero-nota').textContent = `Scrivi un numero da 1 a ${fra.length}.`;
+        trova('numero-nota').textContent = `Scrivi un numero da 1 a ${fra.length}.`;
         numero.focus();
         return;
       }
     }
-    avvia(mescola(fra).slice(0, n));
+    avvia(pesca(fra, n));
   });
   palco.querySelector('#riprendi')?.addEventListener('click', () => riprendi(interrotta));
 
@@ -392,9 +512,7 @@ function mostra() {
 
   const meta = RIPASSO
     ? `${esc(esercizio._materia)} · ${esc(esercizio._argNome)}`
-    : tutto
-    ? `Tutti gli argomenti · ${esc(esercizio._argNome)}`
-    : `${esc(materiaNome)} · ${esc(esercizio._argNome)} · ${esc(esercizio._livello)}`;
+    : `${esc(esercizio._argNome)} · ${esc(esercizio._livello)}`;
 
   palco.innerHTML = `<article class="esercizio"${esercizio.lingua === 'en' ? ' lang="en"' : ''}>
     <p class="et-meta" lang="it">${meta}</p>
@@ -491,7 +609,7 @@ function verifica() {
   if (RIPASSO) registraRipasso(esercizio, corretto);
   else {
     registraEsito(MATERIA, esercizio._arg, esercizio.id, corretto);
-    segnaRipasso([[`a|${MATERIA}|${esercizio._arg}|${esercizio.id}`, corretto]]);
+    segnaRipasso([[esercizio._chiave ?? `a|${MATERIA}|${esercizio._arg}|${esercizio.id}`, corretto]]);
   }
   salvaSessione();
   form.querySelector('#salta').remove();
@@ -643,13 +761,13 @@ function disegnaResoconto() {
     { classe: 'no', segno: '✗', nome: 'Da rivedere', n: sbagliati.length },
     { classe: 'salto', segno: '→', nome: 'Saltate', n: daFare.length }
   ];
-  const nome = RIPASSO ? titoloRipasso : tutto ? 'Tutti gli argomenti' : coda[0]._argNome;
+  const nome = RIPASSO ? titoloRipasso : nomeScelta();
   const salvati = esitiSalvati(MATERIA, banca);
   const continua = RIPASSO ? continuaRipasso() : 'Nuova sessione';
 
   palco.innerHTML = `<div class="resoconto">
     <section class="res-testa" aria-labelledby="t-resoconto">
-      <p class="res-luogo">${RIPASSO ? '' : `${esc(materiaNome)} · `}${esc(nome)}</p>
+      <p class="res-luogo">${RIPASSO ? '' : `${esc(dati.nome)} · `}${esc(nome)}</p>
       <h2 id="t-resoconto" tabindex="-1">Il tuo resoconto</h2>
       <div class="res-corpo">
         <div class="res-anello">${anello(parti, totale)}
@@ -687,7 +805,7 @@ function disegnaResoconto() {
       )
       .join('')}</ul>` : ''}
 
-    <p class="res-progresso">${RIPASSO ? notaRipasso() : `${tutto ? 'In tutta la materia' : 'In questo argomento'} finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.`}</p>
+    <p class="res-progresso">${RIPASSO ? notaRipasso() : `${tutto ? 'In tutta la materia' : argomenti.length > 1 ? 'In questi argomenti' : 'In questo argomento'} finora hai fatto ${plurale(salvati.size, 'domanda', 'domande')} su ${banca.length}, ${Array.from(salvati.values()).filter(Boolean).length} giuste.`}</p>
     <div class="azioni-esercizio">
       <button type="button" class="btn btn-vuoto" id="codice">Copia il risultato</button>
       <a class="btn btn-vuoto" href="index.html">${RIPASSO ? 'Tutti gli esercizi' : 'Torna alla materia'}</a>
@@ -729,7 +847,7 @@ function collegaResoconto(corretti, sbagliati, daFare) {
     });
   });
   document.getElementById('codice').addEventListener('click', async () => {
-    const etichetta = RIPASSO ? 'errori' : tutto ? 'tutti' : coda[0]._arg;
+    const etichetta = RIPASSO ? 'errori' : tutto ? 'tutti' : argomenti.join('+');
     const testo = `${CODICE}-${etichetta}-${corretti}/${coda.length}`;
     const nota = document.getElementById('nota-copia');
     try {
@@ -843,43 +961,39 @@ function finisci() {
     return;
   }
   try {
-    const risposta = await fetch(`../dati/${MATERIA}.json`);
-    if (!risposta.ok) throw new Error('dati non disponibili');
-    dati = await risposta.json();
-    materiaNome = dati.materia?.nome ?? materiaNome;
+    const risposta = await fetch('../dati/indice.json');
+    if (!risposta.ok) throw new Error('indice non disponibile');
+    dati = (await risposta.json()).materie.find((m) => m.id === MATERIA);
   } catch (e) {
     avviso('Gli esercizi non si caricano. Se hai aperto il file direttamente, avvia il sito da un server locale (per esempio <code>python3 -m http.server</code>).');
     return;
   }
 
   const parametri = new URLSearchParams(window.location.search);
+  argomenti = (parametri.get('a') || '').split(',').filter((id) => dati.argomenti.some((a) => a.id === id));
   tutto = parametri.get('tutti') === '1';
-  const argId = parametri.get('a');
-
-  if (tutto) {
-    banca = dati.argomenti.flatMap((a) =>
-      a.esercizi.map((e) => ({ ...e, _arg: a.id, _argNome: a.nome, _livello: a.livello }))
-    );
-  } else if (argId) {
-    const arg = dati.argomenti.find((a) => a.id === argId);
-    if (!arg) {
-      avviso(`L'argomento «${esc(argId)}» non esiste.`);
-      return;
-    }
-    banca = arg.esercizi.map((e) => ({
-      ...e,
-      _arg: arg.id,
-      _argNome: arg.nome,
-      _livello: arg.livello
-    }));
-  } else {
-    avviso('Manca l\'argomento. Scegli un argomento dalla pagina della materia.');
+  if (!tutto && !argomenti.length) {
+    avviso(parametri.get('a') ? `L'argomento «${esc(parametri.get('a'))}» non esiste.` : 'Manca l\'argomento. Scegli un argomento dalla pagina della materia.');
     return;
   }
-
+  if (tutto) argomenti = [];
+  const chiesti = (parametri.get('l') || '').split(',').filter((l) => LIVELLI.some(([x]) => x === l));
+  livelli = fraQuesti(chiesti.length ? chiesti : leggiLivelli(), dati.argomenti);
+  try {
+    await prepara(livelliDellaSessione());
+  } catch (e) {
+    // senza rete restano i livelli già aperti almeno una volta
+    livelli = livelli.filter((l) => fondo.has(l));
+    if (!livelli.length) {
+      avviso('Le domande non si caricano. Controlla la connessione e riprova.');
+      return;
+    }
+    await prepara();
+  }
   if (!banca.length) {
-    avviso('Questo argomento non ha ancora esercizi.');
-    return;
+    // questo argomento non ha domande del livello scelto altrove
+    livelli = fraQuesti([], dati.argomenti);
+    await prepara();
   }
 
   document.getElementById('finisci').addEventListener('click', finisci);
@@ -887,7 +1001,7 @@ function finisci() {
   const quante = parametri.get('n');
   if (/^(\d+|tutte)$/.test(quante || '') && !sessioneInterrotta()) {
     const n = quante === 'tutte' ? banca.length : Math.max(1, Number(quante));
-    avvia(tutto && parametri.get('deboli') === '1' ? piuUtili(n) : mescola(banca).slice(0, n));
+    avvia(tutto && parametri.get('deboli') === '1' ? piuUtili(n) : pesca(banca, n));
     return;
   }
   passaggio('dentro', scegli);

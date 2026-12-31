@@ -9,7 +9,7 @@ def aggiungi(b):
     rng = b.rng
     arg = b.argomento(
         'ottica',
-        'Ottica',
+        'Ottica e radiazioni',
         'Triennio',
         'Riflessione, rifrazione, lenti e specchi, dispersione, velocità della luce.',
     )

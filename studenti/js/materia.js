@@ -1,6 +1,7 @@
-// Pagina della materia: riempie progresso e stati, filtra per livello.
+// Pagina della materia: livello, progresso e stati.
 // Legge solo l'indice: i dati completi si caricano nel player.
-import { leggiProgresso, statoIndice } from './comune.js?v=202612270130';
+import { leggiProgresso } from './comune.js?v=202612311200';
+import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, quanteIn, ricordaLivelli } from './scelte.js?v=202612311200';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 
@@ -17,54 +18,32 @@ const MATERIA = document.body.dataset.materia || 'matematica';
     return;
   }
 
-  // conteggi della materia, così non restano indietro quando la banca cresce
-  const conteggi = document.querySelector('.dati-materia');
-  if (conteggi) {
-    const totale = materia.argomenti.reduce((n, a) => n + a.n, 0);
-    conteggi.textContent = `${totale} esercizi · ${materia.argomenti.length} argomenti`;
+  let livelli = fraQuesti(leggiLivelli(), materia.argomenti);
+  const progresso = leggiProgresso()[MATERIA] ?? {};
+
+  // i conteggi riguardano solo i livelli scelti
+  function disegna() {
+    const totale = materia.argomenti.reduce((n, a) => n + quanteIn(a, livelli), 0);
+    document.querySelector('.dati-materia').textContent = `${totale} esercizi · ${materia.argomenti.length} argomenti`;
+    document.querySelectorAll('.argomento').forEach((riga) => {
+      const arg = materia.argomenti.find((a) => a.id === riga.dataset.arg);
+      if (!arg) return;
+      const quante = quanteIn(arg, livelli);
+      riga.parentElement.hidden = !quante;
+      if (!quante) return;
+      const fatti = Object.entries(progresso[arg.id]?.esiti ?? {}).filter(([id]) => livelli.includes(livelloDi(id)));
+      const corretti = fatti.filter(([, giusto]) => giusto).length;
+      const stato = riga.querySelector('.stato');
+      stato.textContent = !fatti.length ? `${quante} esercizi` : fatti.length >= quante ? `${corretti} su ${quante} · fatto` : `${fatti.length} di ${quante}`;
+      stato.classList.toggle('fatto', fatti.length >= quante);
+      riga.querySelector('.barra span').style.width = `${Math.min(100, Math.round((fatti.length / quante) * 100))}%`;
+    });
   }
 
-  const progresso = leggiProgresso();
-
-  document.querySelectorAll('.argomento').forEach((riga) => {
-    const id = riga.dataset.arg;
-    const arg = materia.argomenti.find((a) => a.id === id);
-    if (!arg) return;
-    const s = statoIndice(progresso, MATERIA, id, arg.n);
-    const stato = riga.querySelector('.stato');
-    const barra = riga.querySelector('.barra span');
-
-    if (stato) {
-      stato.textContent = s.fatti === 0
-        ? `${s.totale} esercizi`
-        : s.fatti === s.totale
-          ? `${s.corretti} su ${s.totale} · fatto`
-          : `${s.fatti} di ${s.totale}`;
-      stato.classList.toggle('fatto', s.fatti === s.totale);
-    }
-    if (barra) barra.style.width = `${Math.round((s.fatti / s.totale) * 100)}%`;
+  filaDiChip(document.getElementById('livelli'), 'livello', livelliDi(materia.argomenti), livelli, (scelti) => {
+    livelli = scelti;
+    ricordaLivelli(livelli);
+    window.passaggio('riordina', disegna, [...document.querySelectorAll('#argomenti li')]);
   });
-
-  // filtri per livello
-  const filtri = Array.from(document.querySelectorAll('.filtro'));
-  const { Memoria } = window;
-  filtri.forEach((filtro) => {
-    filtro.addEventListener('click', () => {
-      const valore = filtro.dataset.filtro;
-      Memoria.ricorda('livello', valore);
-      filtri.forEach((f) => f.setAttribute('aria-pressed', String(f === filtro)));
-      const righe = Array.from(document.querySelectorAll('#argomenti li'));
-      window.passaggio('riordina', () => {
-        let visibili = 0;
-        righe.forEach((li) => {
-          li.hidden = valore !== 'tutti' && li.dataset.livello !== valore;
-          if (!li.hidden) visibili++;
-        });
-        const vuoto = document.getElementById('senza-livello');
-        if (vuoto) vuoto.hidden = visibili > 0;
-      }, righe);
-    });
-  });
-  const era = Memoria.leggi('livello');
-  if (era && era !== 'tutti') filtri.find((f) => f.dataset.filtro === era)?.click();
+  disegna();
 })();

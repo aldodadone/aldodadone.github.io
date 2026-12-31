@@ -6,8 +6,8 @@
 //   a|materia|argomento|id   allenamento
 //   e|materia|unità|id       prova del semestre filtro
 //   p|file|materia|id        test delle università private
-import { esc, leggiProgresso, registraEsito } from './comune.js?v=202612270130';
-import { PROVE } from './prove.js?v=202612270130';
+import { esc, leggiProgresso, registraEsito } from './comune.js?v=202612311200';
+import { PROVE } from './prove.js?v=202612311200';
 
 const CHIAVE = 'aldodadone.ripasso.v1';
 const GIORNO = 24 * 60 * 60 * 1000;
@@ -44,7 +44,7 @@ export function leggiRipasso() {
   for (const [materia, argomenti] of Object.entries(leggiProgresso())) {
     for (const [arg, s] of Object.entries(argomenti || {})) {
       for (const [id, giusto] of Object.entries(s?.esiti || {})) {
-        if (giusto === false) voci[`a|${materia}|${arg}|${id}`] = { passo: 0, quando: 0, il: s.aggiornato || 0 };
+        if (giusto === false) voci[id.includes('|') ? id : `a|${materia}|${arg}|${id}`] = { passo: 0, quando: 0, il: s.aggiornato || 0 };
       }
     }
   }
@@ -122,6 +122,36 @@ function daProva(d, materia, unita) {
   };
 }
 
+function daPrivata(d, breve) {
+  const materia = breve.replace('-en', '');
+  const chiave = `p|${breve}|${materia}|${d.id}`;
+  return {
+    ...d, id: chiave, tipo: 'scelta', domanda: esc(d.domanda), spiegazione: esc(d.spiegazione ?? ''), lingua: breve.endsWith('-en') ? 'en' : 'it',
+    _arg: `p-${materia}`, _argNome: 'Università private', _materia: NOMI[materia], _livello: 'Università private', _chiave: chiave
+  };
+}
+
+// Le domande d'esame di una materia per gli allenamenti, con l'argomento a cui
+// appartengono. Quelle che stanno anche nel semestre filtro hanno la sua chiave.
+export async function domandeDiLivello(materia, livello, argomenti) {
+  const nomi = new Map(argomenti.map((a) => [a.id, a.nome]));
+  const conArgomento = (d, e) => ({ ...e, _arg: d.a, _argNome: nomi.get(d.a) });
+  if (livello === 'base') {
+    const dati = await carica(materia);
+    return dati.argomenti.flatMap((a) => a.esercizi.map((e) => ({ ...e, _arg: a.id, _argNome: nomi.get(a.id), _livello: 'Base' })));
+  }
+  if (livello === 'filtro') {
+    const parti = await Promise.all((PROVE[materia]?.file ?? []).map((f) => carica(`simulazione/${f}`)));
+    return parti.flatMap((p) => p.domande.map((d) => conArgomento(d, daProva(d, materia, []))));
+  }
+  const coda = livello === 'inglese' ? '-en' : '';
+  const file = [materia, ...(materia === 'biologia' ? ['botanica'] : [])].map((f) => f + coda);
+  const parti = await Promise.all(file.map((f) => carica(`private/${f}`)));
+  return parti.flatMap((p, k) => p.domande.map((d) => conArgomento(d, d.u
+    ? { ...daProva({ ...d, tipo: 'scelta', unita: d.u }, materia, []), _livello: 'Università private' }
+    : daPrivata(d, file[k]))));
+}
+
 export async function domandeDiUnita(materia, unita) {
   const parti = await Promise.all(PROVE[materia].file.map((f) => carica(`simulazione/${f}`)));
   return parti.flatMap((p) => p.domande.filter((d) => d.unita === unita).map((d) => daProva(d, materia, parti[0].unita)));
@@ -157,14 +187,7 @@ export async function domandeDa(chiavi) {
       dati.domande.forEach((d) => metti(daProva(d, materia, unita)));
     } else {
       const breve = nome.slice(8);
-      const materia = breve.replace('-en', '');
-      dati.domande.forEach((d) => {
-        const chiave = `p|${breve}|${materia}|${d.id}`;
-        metti({
-          ...d, id: chiave, tipo: 'scelta', domanda: esc(d.domanda), spiegazione: esc(d.spiegazione ?? ''), lingua: breve.endsWith('-en') ? 'en' : 'it',
-          _arg: `p-${materia}`, _argNome: 'Università private', _materia: NOMI[materia], _livello: 'Test di ammissione', _chiave: chiave
-        });
-      });
+      dati.domande.forEach((d) => metti(daPrivata(d, breve)));
     }
   }
   return chiavi.filter((c) => trovate.has(c)).map((c) => trovate.get(c));
@@ -182,6 +205,8 @@ export function registraRipasso(esercizio, giusta) {
   segnaRipasso([[esercizio._chiave, giusta]]);
   const [fonte, materia, arg, id] = esercizio._chiave.split('|');
   if (fonte === 'a') registraEsito(materia, arg, id, giusta);
+  // le domande d'esame hanno un argomento solo nelle materie degli allenamenti
+  else if (esercizio.a) registraEsito(materiaDi(esercizio._chiave).replace('botanica', 'biologia'), esercizio.a, esercizio._chiave, giusta);
 }
 
 export function quandoTorna(ts) {

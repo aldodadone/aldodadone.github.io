@@ -1,0 +1,215 @@
+@ biomolecole p
+? Un liquido biologico diventa viola con il reattivo del biureto, non cambia con lo iodio e diventa rosso mattone scaldato con il reattivo di Fehling. Che cosa contiene?
+= Proteine e zuccheri riducenti, ma non amido
+- Amido e proteine, ma non zuccheri riducenti
+- Solo lipidi e zuccheri
+- Proteine e amido, ma non lipidi
+- Solo zuccheri riducenti
+! Il biureto riconosce i legami peptidici, lo iodio l’amido (blu scuro), Fehling gli zuccheri riducenti. Dei lipidi il test non dice nulla.
+
+@ cellula p
+? Una cellula al microscopio elettronico ha molti mitocondri, molto reticolo liscio e poche vescicole di secrezione. Quale funzione è la più probabile?
+= Produrre ormoni steroidei
+- Produrre anticorpi
+- Trasportare ossigeno
+- Produrre enzimi digestivi
+- Proteggere la pelle con la cheratina
+! Il reticolo liscio produce lipidi, compresi gli steroidi, che escono attraverso la membrana senza vescicole. Anticorpi ed enzimi richiederebbero molto reticolo ruvido.
+
+@ cellula p
+? Una cellula di cipolla in divisione ha già formato la piastra cellulare. Quale differenza rispetto a una cellula animale si sta osservando?
+= Il citoplasma si divide costruendo una nuova parete dal centro verso l’esterno
+- I cromosomi si duplicano dopo la mitosi
+- La membrana si strozza al centro, tirata verso l’interno da un anello di actina
+- I cromatidi non si separano
+- Il nucleo si divide senza che il DNA si duplichi
+! La parete rigida impedisce la strozzatura. Vescicole del Golgi si riuniscono al centro e formano la piastra, da cui nascono membrana e parete.
+
+@ membrana p
+? Tre cubetti di patata uguali sono messi in acqua pura, in soluzione zuccherina molto concentrata e in una con la stessa concentrazione delle cellule. Dopo un’ora le masse sono:
+= Aumentata, diminuita, quasi uguale
+- Diminuita, aumentata, quasi uguale
+- Aumentata, aumentata, quasi uguale
+- Quasi uguale, diminuita, aumentata
+- Diminuita, diminuita, diminuita
+! L’acqua va verso dove i soluti sono più concentrati: entra nel primo caso, esce nel secondo, nel terzo entra ed esce in uguale misura.
+
+@ metabolismo p
+? Un vasetto chiuso contiene una pianta acquatica e una lumaca, tenuti alla luce. Quale previsione è la più ragionevole se il vasetto viene messo al buio per molti giorni?
+= L’ossigeno diminuisce e muoiono entrambe
+- L’ossigeno aumenta, perché la pianta respira
+- Muore solo la pianta, perché la lumaca produce CO₂
+- La lumaca sopravvive, perché le piante al buio producono ossigeno
+- Non cambia nulla, perché i gas sono in equilibrio
+! Al buio la fotosintesi si ferma, ma la respirazione di pianta e lumaca continua. L’ossigeno si consuma e non si rinnova.
+
+@ metabolismo p
+? Un enzima a 37 °C lavora a velocità massima. Portandolo a 5 °C rallenta, a 80 °C si ferma. Riportandolo a 37 °C, che cosa ci si aspetta di solito?
+= Torna attivo dopo i 5 °C, non dopo gli 80 °C
+- Torna attivo in entrambi i casi
+- Non torna attivo in nessun caso
+- Torna attivo dopo gli 80 °C, non dopo i 5 °C
+- Dopo i 5 °C è più veloce di prima
+! Il freddo rallenta il movimento delle molecole ma non cambia la forma dell’enzima. Il calore alto lo denatura, e di solito non si ripiega.
+
+@ genetica p
+? Un tratto di DNA codificante ha la sequenza 5′-ATG TGG TAA-3′. Una mutazione cambia TGG in TGA. Quale effetto ha? (UAA, UAG e UGA sono codoni di stop)
+= La traduzione si ferma dopo il primo amminoacido
+- Viene cambiato un solo amminoacido
+- La traduzione non comincia
+- La proteina si allunga di un amminoacido
+- Nessuno, perché il codice genetico è degenerato
+! Il filamento codificante corrisponde all’mRNA con U al posto di T: UGG (triptofano) diventa UGA, uno stop. È una mutazione non senso.
+
+@ genetica p
+? Per produrre insulina umana, nei batteri si inserisce il gene senza introni. Perché?
+= I batteri non hanno il macchinario per togliere gli introni
+- Gli introni contengono geni pericolosi per i batteri
+- I batteri usano un codice genetico diverso da quello umano
+- Gli introni impediscono al DNA di entrare nel plasmide
+- L’insulina umana è codificata solo dagli introni
+! I procarioti di solito non fanno splicing: tradurrebbero anche gli introni. Si parte quindi dall’mRNA maturo, copiato in DNA dalla trascrittasi inversa.
+
+@ ereditarieta p
+? In una specie il pelo nero (N) domina sul marrone (n) e quello corto (C) sul lungo (c), con geni indipendenti. Incrociando NnCc con nncc, quale quota di figli avrà pelo marrone e lungo?
+= 1/4
+- 1/16
+- 1/2
+- 3/16
+- 9/16
+! Il secondo genitore dà solo nc. Il primo dà nc con probabilità 1/2 · 1/2 = 1/4: è la quota di nncc.
+
+@ ereditarieta p
+? Un bambino è di gruppo AB e la madre biologica è di gruppo A. Quale persona NON può essere l’altro genitore biologico?
+= Una di gruppo 0
+- Una di gruppo B
+- Una di gruppo AB
+- Una di gruppo B, figlia di una persona di gruppo 0
+- Una di gruppo AB, figlia di due persone di gruppo AB
+! L’allele A può venire dalla madre, ma non l’allele B: deve arrivare dall’altro genitore. Una persona di gruppo 0 ha solo alleli 0.
+
+@ evoluzione p
+? In un allevamento si usa sempre lo stesso insetticida. Dopo qualche anno quasi tutti gli insetti sopravvivono. Quale spiegazione è corretta?
+= Alcuni insetti erano già resistenti e hanno lasciato più discendenti
+- Gli insetti si sono abituati e hanno insegnato ai figli a resistere
+- L’insetticida ha provocato in tutti la mutazione utile
+- Gli insetti hanno deciso di cambiare il proprio metabolismo
+- L’insetticida è diventato cibo per gli insetti
+! La selezione agisce su differenze già presenti o nate per caso. L’insetticida non crea la resistenza su richiesta: elimina chi non ce l’ha.
+
+@ evoluzione p
+? Due specie hanno lo stesso numero di ossa nel collo, sette: la giraffa e l’essere umano. Che cosa suggerisce questo fatto?
+= Una discendenza da un antenato comune
+- Un adattamento allo stesso ambiente
+- Che la giraffa discende dall’essere umano
+- Che il numero di vertebre dipende dalla lunghezza del collo
+- Che l’uso del collo ha aggiunto vertebre alla giraffa
+! Quasi tutti i mammiferi hanno sette vertebre cervicali, anche con colli molto diversi. Una struttura comune adattata a usi diversi è un’omologia.
+
+@ animali p
+? In una persona si misura che il sangue di una vena polmonare ha meno ossigeno del normale, mentre il cuore è sano. Dove conviene cercare il problema?
+= Negli alveoli o nella ventilazione dei polmoni
+- Nella valvola fra atrio destro e ventricolo destro
+- Nei capillari dei muscoli
+- Nell’aorta
+- Nei reni
+! Le vene polmonari portano al cuore il sangue appena uscito dai polmoni. Se è povero di ossigeno, lo scambio negli alveoli non ha funzionato bene.
+
+@ animali p
+? Una persona mangia molto sale e beve poco. Quale sequenza descrive la risposta del corpo?
+= Il sangue è più concentrato, aumenta l’ADH, si riassorbe più acqua nei reni
+- Il sangue è più diluito, aumenta l’ADH, si elimina più acqua
+- Il sangue è più concentrato, diminuisce l’ADH, si elimina più acqua con le urine
+- Il sangue è più diluito, diminuisce l’ADH, si riassorbe più acqua
+- Il sangue non cambia, perché il sale resta nell’intestino
+! L’ipotalamo avverte l’aumento di concentrazione, fa rilasciare ADH e dà la sensazione di sete. L’urina diventa poca e concentrata.
+
+@ animali p
+? Si taglia sperimentalmente la radice sensitiva di un nervo spinale, lasciando intatta quella motoria. La zona servita dal nervo:
+= Non sente più, ma può ancora muoversi
+- Si muove ancora e sente ancora
+- Sente ancora, ma non può più muoversi
+- Non sente più e non può muoversi
+- Conserva solo il riflesso spinale
+! I segnali dai recettori entrano dalla radice posteriore, i comandi ai muscoli escono da quella anteriore. Anche il riflesso si perde, perché manca il segnale di ingresso.
+
+@ animali p
+? Nel plasma di una persona l’insulina è alta, ma il glucosio resta alto. Quale ipotesi è la più coerente?
+= Le cellule rispondono poco all’insulina
+- Il pancreas non produce insulina
+- Il fegato non contiene glucosio
+- Il glucagone è del tutto assente
+- La persona è a digiuno da molti giorni
+! L’ormone c’è, ma l’effetto manca: il problema è nella risposta delle cellule, cioè nella resistenza all’insulina, tipica del diabete di tipo 2.
+
+@ animali p
+? Una lesione impedisce alla bile di arrivare all’intestino. Quali vitamine rischiano di essere assorbite male?
+= A, D, E e K
+- C e tutte quelle del gruppo B
+- Solo la vitamina C
+- Solo la vitamina B₁₂
+- Nessuna, perché le vitamine si assorbono nello stomaco
+! La bile emulsiona i grassi, e insieme ai grassi si assorbono le vitamine liposolubili. Per la B₁₂ serve invece il fattore intrinseco dello stomaco.
+
+@ animali p
+? Perché durante una corsa la frequenza del respiro aumenta anche se l’ossigeno nel sangue è quasi normale?
+= Aumenta la CO₂, che rende il sangue più acido e stimola i centri del respiro
+- Aumenta l’azoto, che i muscoli non usano e che va eliminato con il respiro
+- I globuli rossi diminuiscono durante lo sforzo
+- I polmoni si riempiono di acqua
+- Il cuore rallenta e i polmoni lo compensano
+! Il segnale più forte per il respiro non è la mancanza di ossigeno, ma l’aumento di CO₂ e di acidità, avvertito dal tronco encefalico e dai vasi.
+
+@ microbi p
+? Una persona è morsa da un animale sospetto di rabbia. Riceve subito sia anticorpi pronti sia il vaccino. Perché entrambi?
+= Gli anticorpi proteggono subito, il vaccino crea una difesa propria e duratura
+- Gli anticorpi restano per tutta la vita, il vaccino protegge solo nei primi giorni
+- Il vaccino uccide direttamente il virus già presente
+- Gli anticorpi servono a rendere attivo il vaccino
+- Il vaccino evita la reazione allergica agli anticorpi
+! È immunità passiva più immunità attiva. Gli anticorpi donati spariscono in alcune settimane; nel frattempo il corpo impara a produrne di propri.
+
+@ microbi p
+? Una piastra con batteri ha tre dischetti di antibiotico. Intorno ad A c’è un grande alone senza batteri, intorno a B uno piccolo, intorno a C nessuno. Quale conclusione è la più prudente?
+= Questi batteri sono sensibili ad A e resistenti a C
+- C è un antibiotico scaduto e non funziona mai
+- A è l’antibiotico migliore per ogni infezione
+- B uccide i batteri senza bisogno di diffondere
+- I batteri intorno ad A sono diventati resistenti ad A
+! Il test vale per quel ceppo e in quelle condizioni. Che C non funzioni qui non dice nulla su altri batteri; la dimensione dell’alone dipende anche da quanto il farmaco diffonde.
+
+@ piante p
+? Una pianta in vaso ha le foglie flosce anche se la terra è bagnata, perché le radici sono marcite. Quale spiegazione è corretta?
+= Radici danneggiate assorbono poca acqua e le foglie continuano a perderla
+- L’acqua in eccesso sale alle foglie e le rende pesanti
+- Le foglie assorbono acqua dall’aria e la mandano verso le radici danneggiate
+- Gli stomi restano aperti e fanno entrare troppa acqua
+- Il floema porta via l’acqua verso il fiore
+! Il turgore dipende dall’equilibrio fra acqua assorbita e traspirata. Nel terreno sempre bagnato le radici restano senza ossigeno, muoiono e non assorbono più.
+
+@ piante p
+? Una pianta ha foglie carnose e apre gli stomi solo di notte. Quale vantaggio e quale difficoltà ne derivano?
+= Perde meno acqua, ma deve accumulare di notte la CO₂ da usare di giorno
+- Perde meno acqua, e fa la fotosintesi al buio
+- Assorbe più luce, ma perde più acqua
+- Assorbe più CO₂ di giorno, ma deve consumare di notte tutto lo zucchero prodotto
+- Non respira, ma consuma più acqua
+! Di notte l’aria è più fresca e umida: si traspira meno. La CO₂ viene fissata in acidi organici e liberata di giorno, a stomi chiusi, quando la luce fornisce energia.
+
+@ ecologia p
+? In un lago si contano 1000 kg di alghe consumate in fretta da 3000 kg di piccoli crostacei. Com’è possibile che la massa dei consumatori superi quella dei produttori?
+= Le alghe si riproducono così in fretta da sostituire di continuo quelle mangiate
+- I crostacei producono da soli una parte del loro cibo
+- L’energia aumenta a ogni passaggio, quindi i consumatori hanno sempre più massa
+- Le alghe pesano meno perché non contengono acqua
+- I crostacei mangiano le alghe solo una volta all’anno
+! La piramide delle biomasse può essere rovesciata, quella dell’energia no. Conta quanta materia le alghe producono in un anno, non quanta ce n’è in un momento.
+
+@ ecologia p
+? In un’isola si introduce un predatore dei ratti, che mangiavano le uova degli uccelli. Gli uccelli prima aumentano, poi diminuiscono. Quale spiegazione è la più plausibile?
+= Finiti i ratti, il predatore ha cominciato a mangiare gli uccelli
+- Senza i ratti gli uccelli hanno smesso poco a poco di deporre le uova
+- I ratti erano indispensabili per nutrire i pulcini
+- Il predatore è diventato erbivoro
+- Gli uccelli sono diventati predatori dei ratti
+! Togliere un anello della rete alimentare ha effetti a catena. Un predatore introdotto spesso cambia preda: è già successo su molte isole.
