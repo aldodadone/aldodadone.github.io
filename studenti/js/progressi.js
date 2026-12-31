@@ -1,12 +1,12 @@
 // La pagina dei progressi: errori da ripassare, prove, allenamenti e gli
 // strumenti per tenerli al sicuro. Legge solo quello che sta sul dispositivo.
-import { esc, leggiProgresso, statoIndice } from './comune.js?v=202612311700';
-import { cifra, confronto, deboli, disegna, leggiStoria } from './andamento.js?v=202612311700';
-import { daRipassare, NOMI, quandoTorna } from './ripasso.js?v=202612311700';
-import { PRIVATE } from './private.js?v=202612311700';
-import { PROVE } from './prove.js?v=202612311700';
-import { apriFile, salvaFile } from './trasferisci.js?v=202612311700';
-import { installa, quandoCambia, scaricaTutte, senzaRete, siPuoInstallare, tutteScaricate } from './app.js?v=202612311700';
+import { esc, leggiProgresso, statoIndice } from './comune.js?v=202612311800';
+import { cifra, confronto, deboli, disegna, leggiStoria } from './andamento.js?v=202612311800';
+import { daRipassare, NOMI, quandoTorna } from './ripasso.js?v=202612311800';
+import { PRIVATE } from './private.js?v=202612311800';
+import { PROVE } from './prove.js?v=202612311800';
+import { apriFile, salvaFile } from './trasferisci.js?v=202612311800';
+import { installa, quandoCambia, scaricaTutte, senzaRete, siPuoInstallare, tutteScaricate } from './app.js?v=202612311800';
 
 const { passaggio } = window;
 const trova = (id) => document.getElementById(id);

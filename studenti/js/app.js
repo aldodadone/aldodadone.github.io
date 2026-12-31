@@ -1,5 +1,5 @@
 // L'esercitatore come app e senza rete (vedi ../sw.js).
-import { PROVE } from './prove.js?v=202612311700';
+import { PROVE } from './prove.js?v=202612311800';
 
 const qui = (u) => new URL(`../${u}`, import.meta.url).href;
 const COPIA = 'esercizi-dati';
@@ -45,7 +45,8 @@ const PRIVATE = ['logica', 'biologia', 'chimica', 'fisica', 'matematica', 'botan
 const TUTTE = [
   'indice', 'parole', 'matematica', 'fisica', 'chimica', 'biologia',
   ...Object.values(PROVE).flatMap((p) => p.file.map((f) => `simulazione/${f}`)),
-  ...PRIVATE.flatMap((m) => [`private/${m}`, `private/${m}-en`]), 'private/cultura-en', 'private/scientifico-en', 'private/letture'
+  ...PRIVATE.flatMap((m) => [`private/${m}`, `private/${m}-en`]), 'private/cultura-en', 'private/scientifico-en', 'private/letture',
+  ...Array.from({ length: 10 }, (_, k) => `private/letture-humanitas-${k}`)
 ].map((f) => qui(`dati/${f}.json`));
 
 export async function tutteScaricate() {

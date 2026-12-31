@@ -9,12 +9,12 @@ import {
   numeroIt,
   esc,
   conRagionamento
-} from './comune.js?v=202612311700';
+} from './comune.js?v=202612311800';
 import {
   DIFFICOLTA, LIVELLI, filaDiChip, fraQuesti, leggiDifficolta, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn,
   ragionamentoDi, ricordaDifficolta, ricordaLivelli, spiegaDifficolta
-} from './scelte.js?v=202612311700';
-import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311700';
+} from './scelte.js?v=202612311800';
+import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311800';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse

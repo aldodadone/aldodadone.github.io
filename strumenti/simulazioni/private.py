@@ -13,6 +13,8 @@ di scienze in inglese nasce in `inglese.py`.
 A biologia, chimica e fisica si aggiungono quelle della prova finale e del
 «Simulatore Medicina» che stanno al livello delle superiori (`TENUTE`).
 """
+import html
+import csv
 import json
 import random
 import re
@@ -183,6 +185,37 @@ def letture():
     return fuori
 
 
+def brani_humanitas():
+    """La banca di brani di Aldo (Academic Literacy): 100 testi con 5 domande l'uno.
+
+    Metà sono riduzioni di articoli di eLife con licenza CC BY: autori e fonte vanno
+    sempre mostrati. Dieci file da dieci, così ogni prova ne scarica uno solo.
+    """
+    pulisci = lambda t: re.sub(r'_(\w+)_', r'\1', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()
+    brani = []
+    with open(QUI / 'en' / 'brani-humanitas.csv', encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            if r['passageText']:
+                testo, _, piede = r['passageText'].partition('<p style')
+                b = {'lingua': 'en', 'tipo': 'lungo', 'titolo': r['passageTitle'], 'testo': [pulisci(p) for p in re.findall(r'<p>(.*?)</p>', testo, re.S)], 'domande': []}
+                if piede:
+                    b['fonte'] = dict(zip(('testo', 'link', 'url', 'licenza'), re.fullmatch(
+                        r'[^>]*>(Adapted from .+?, eLife \(\d+\)), <a href="([^"]+)">.*?Licence: <a href="([^"]+)">([^<]+)</a>.*', piede, re.S).groups()))
+                brani.append((r['passageId'], b))
+            assert brani[-1][0] == r['passageId'], r['id']
+            brani[-1][1]['domande'].append({
+                'domanda': pulisci(r['stem']), 'opzioni': [pulisci(r[x]) for x in 'ABCDE'],
+                'risposta': 'ABCDE'.index(r['answer']), 'spiegazione': pulisci(r['explanation'])})
+    # i due gruppi, articoli e testi originali, si alternano in ogni file
+    file = [[] for _ in range(10)]
+    for k, (_, b) in enumerate(brani):
+        quale = file[k % 10]
+        quale.append({'id': f'al-{k % 10}-{len(quale)}', **b})
+        for j, d in enumerate(b['domande']):
+            d['id'] = d['chiave'] = f"{quale[-1]['id']}-{j + 1}"
+    return file
+
+
 def scrivi(nome, dati):
     (FUORI / f'{nome}.json').write_text(json.dumps(dati, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
@@ -205,5 +238,8 @@ if __name__ == '__main__':
                 print(materia, lingua, len(domande))
     brani = letture()
     scrivi('letture', {'brani': brani})
+    for k, dieci in enumerate(brani_humanitas()):
+        scrivi(f'letture-humanitas-{k}', {'brani': dieci})
+        brani += dieci
     for b in brani:
         print(b['lingua'], b['tipo'], b['titolo'], len(b['domande']), 'domande', sum(len(p.split()) for p in b['testo']), 'parole')

@@ -1,11 +1,11 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, genere, posti } from '../../js/comune.js?v=202612311700';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612311700';
-import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612311700';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612311700';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311700';
+import { esc, genere, posti } from '../../js/comune.js?v=202612311800';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612311800';
+import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612311800';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612311800';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311800';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;
@@ -84,9 +84,34 @@ function pescaBrani(sezione, lingua, viste, uscite) {
   const adatti = brani
     .filter((b) => b.lingua === lingua && b.tipo === sezione.brano)
     .map((b) => ({ ...b, chiave: b.id }));
-  const perBrano = adatti[0].domande.length;
-  return pesca(adatti, sezione.n / perBrano, viste, uscite).flatMap((b) => b.domande.map((d) => ({ ...d, brano: b })));
+  // un brano con dieci domande o due con cinque: decide il primo che esce
+  const [primo] = pesca(adatti, 1, viste, uscite);
+  const uguali = adatti.filter((b) => b.domande.length === primo.domande.length);
+  const presi = [primo, ...pesca(uguali, sezione.n / primo.domande.length - 1, viste, uscite)];
+  return presi.flatMap((b) => b.domande.map((d) => ({ ...d, brano: b })));
 }
+
+// I brani lunghi di Humanitas sono in dieci file: se ne scarica uno, quello di una
+// prova a metà o quello con più brani mai letti.
+async function braniHumanitas() {
+  let usato = [];
+  try {
+    usato = [localStorage.getItem(CHIAVE), sessionStorage.getItem(CHIAVE_ESITO)].map((x) => x?.match(/"al-(\d)-/)?.[1]).filter(Boolean);
+  } catch (e) {
+    /* navigazione privata: non c'è una prova da riprendere */
+  }
+  if (usato.length) return (await Promise.all([...new Set(usato)].map((k) => carica(`letture-humanitas-${k}`)))).flatMap((x) => x.brani);
+  const viste = [...leggiViste()];
+  const letti = (k) => viste.filter((id) => id.startsWith(`al-${k}-`)).length;
+  const [k] = mescola([...Array(10).keys()]).sort((a, b) => letti(a) - letti(b));
+  // senza rete restano i brani lunghi già scaricati con gli altri
+  return carica(`letture-humanitas-${k}`).then((x) => x.brani, () => []);
+}
+
+// Autori e licenza dei brani ridotti da un articolo; il link solo a prova finita.
+const fonte = ({ fonte: f }, conLink) => (f
+  ? `<p class="parte-dati">${esc(f.testo)}. ${conLink ? `<a href="${esc(f.link)}" rel="noopener">Article</a>, licence <a href="${esc(f.url)}" rel="noopener">${esc(f.licenza)}</a>` : `Licence ${esc(f.licenza)}`}.</p>`
+  : '');
 
 function componiProva() {
   const viste = leggiViste();
@@ -279,7 +304,7 @@ function mostraDomanda() {
     ${
       d.brano
         ? `<details class="brano" data-brano="${d.brano.id}" open><summary>${esc(d.brano.titolo)}</summary>
-        <div class="brano-testo" tabindex="0" role="region" aria-label="${esc(d.brano.titolo)}">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>`
+        <div class="brano-testo" tabindex="0" role="region" aria-label="${esc(d.brano.titolo)}">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}${fonte(d.brano)}</div></details>`
         : ''
     }
     <p class="domanda" id="domanda" tabindex="-1">${esc(d.domanda)}</p>
@@ -547,7 +572,7 @@ function disegnaCorrezione() {
       if (soloErrori && giusta) return '';
       const nuovoBrano = d.brano && d.brano.id !== brano;
       if (d.brano) brano = d.brano.id;
-      return `${nuovoBrano ? `<details class="brano" lang="${d.brano.lingua}"><summary>${esc(d.brano.titolo)}</summary><div class="brano-testo intero">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}
+      return `${nuovoBrano ? `<details class="brano" lang="${d.brano.lingua}"><summary>${esc(d.brano.titolo)}</summary><div class="brano-testo intero">${d.brano.testo.map((t) => `<p>${esc(t)}</p>`).join('')}${fonte(d.brano, true)}</div></details>` : ''}
       <article class="prova-riga${giusta ? '' : ' errata'}">
         <div class="testata"><span>${k + 1}</span><span>${giusta ? 'Corretta' : scelta === undefined ? 'Omessa' : 'Errata'}</span><span>${esc(NOMI[d.materia])}</span></div>
         <div lang="${lingua(d)}">
@@ -620,7 +645,7 @@ document.addEventListener('keydown', (ev) => {
   ];
   try {
     const [letture, ...file] = await Promise.all([sezioni.some((x) => x.brano) ? carica('letture') : { brani: [] }, ...nomi.map(carica)]);
-    brani = letture.brani;
+    brani = [...letture.brani, ...(sezioni.some((x) => x.brano === 'lungo') ? await braniHumanitas() : [])];
     fondi = Object.fromEntries(nomi.map((n, k) => [n, file[k].domande]));
   } catch (e) {
     errore('La prova non si carica', 'Controlla la connessione e riprova.');
