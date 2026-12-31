@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612311300',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612311330',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -27,7 +27,7 @@ const IC={
  diz:'<path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10M9 8.5h5M9 12h3"/>',
  cultura:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
  esame:'<path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3.5L5 20V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h4"/>',
- cerca:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>',regole:'<path d="M10 6h10M10 12h10M10 18h6"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>',suoni:'<path d="M4 10.500v3M8 7.500v9M12 4v16M16 7.500v9M20 10.500v3"/>',ricalca:'<path d="M4.500 5.500h9"/><path d="M17 5.500h1.500c0 6-2.200 10-6.500 13.500" stroke-dasharray="2.600 3.600"/><circle cx="13.500" cy="5.500" r="2.600" fill="currentColor"/>',
+ griglia:'<rect x="4" y="4" width="6.500" height="6.500" rx="2.300"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2.300"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2.300"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2.300"/>',cerca:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>',regole:'<path d="M10 6h10M10 12h10M10 18h6"/><path d="M4.500 6h.01M4.500 12h.01M4.500 18h.01" stroke-width="3"/>',suoni:'<path d="M4 10.500v3M8 7.500v9M12 4v16M16 7.500v9M20 10.500v3"/>',ricalca:'<path d="M4.500 5.500h9"/><path d="M17 5.500h1.500c0 6-2.200 10-6.500 13.500" stroke-dasharray="2.600 3.600"/><circle cx="13.500" cy="5.500" r="2.600" fill="currentColor"/>',
  offline:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
@@ -55,9 +55,9 @@ function migra(q,o){
 }
 /* le tappe di un’unità: parole, racconto, una regola alla volta, lettura, frasi tue, prova */
 function SEZ(id){
-  const r=(window.CORSO.unita[id]||{}).r||[],fine={k:'prova',t:'Prova',g:'stella'};
-  if(id==='a0')return[...r.map((t,i)=>({k:'z'+i,t,g:'ga',br:'passo '+(i+1)})),fine];
-  return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...r.map((t,i)=>({k:'g'+i,t,g:'blocchi',br:'regola '+(i+1)})),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
+  const u=window.CORSO.unita[id]||{},r=u.r||[],l=u.i||[],fine={k:'prova',t:'Prova',g:'stella'};
+  if(id==='a0')return[...r.map((t,i)=>({k:'z'+i,t,g:'ga',l:l[i],br:'passo '+(i+1)})),fine];
+  return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...r.map((t,i)=>({k:'g'+i,t,g:'blocchi',l:l[i],br:'regola '+(i+1)})),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
 }
 const oggi=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 let P=normalizzaP(leggiJSON(CHIAVE_PROG,{})),tSalva=null;
@@ -826,7 +826,7 @@ function via(){
   const l=TV(P.v),n=l.findIndex(t=>!t.ok);
   return `<div class="via" id="via"><svg aria-hidden="true"><path id="v0"/><path id="v1"/><path id="v3"/></svg>`+
     l.map((t,i)=>`<div class="nd ${t.cart!=null?'ca':''} ${t.ok?'ok':i===n?'ora':''} ${XX(i)>0?'sx':'dx'}" style="--x:${XX(i)}px;--r:${(i>>1)+1};--c:${(i>>1)%2?2-i%2:1+i%2}">`+
-      `<button ${t.cart!=null?`data-nota="${t.cart}"`:`data-s="${t.k}"`} aria-label="${esc(t.t)}: ${esc(t.sub)}${t.ok?', completata':''}">${ic(t.ok&&t.cart==null?'ok':t.g)}</button>`+
+      `<button ${t.cart!=null?`data-nota="${t.cart}"`:`data-s="${t.k}"`} aria-label="${esc(t.t)}: ${esc(t.sub)}${t.ok?', completata':t.l?', '+t.l:''}">${t.l&&!t.ok?`<span class="nk n${t.l.length}" lang="ko" aria-hidden="true">${t.l}</span>`:ic(t.ok&&t.cart==null?'ok':t.g)}</button>`+
       `<div class="et" aria-hidden="true"><b>${esc(t.t)}</b><span>${esc(t.sub)}</span></div></div>`).join('')+
     `<span id="seg" aria-hidden="true">${n>=0?minji():''}</span></div>`;
 }
@@ -1110,7 +1110,7 @@ let dopoM=null,poi=null,vista='via',yVia=0;
 const dallaMappa=f=>{if(M.ape){dopoM=f;history.back()}else f()};
 /* ---- le tre sezioni in basso: Ripasso e Mappa ---- */
 /* tre pulsanti tondi: strumenti, ripasso e mappa */
-const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=`<button type="button" data-str="casa" title="Strumenti" aria-label="Strumenti: alfabeto, verbi, regole, dizionario">${ic('ga')}</button>`+b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
+const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=`<button type="button" data-str="casa" title="Strumenti" aria-label="Strumenti: alfabeto, verbi, regole, dizionario">${ic('griglia')}</button>`+b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
 function vistA(v){if(v===vista){barraGiu();return}if(v==='rip')yVia=scrollY;vista=v;$('#casa').hidden=v==='rip';$('#rip').hidden=v!=='rip';casa();scrollTo(0,v==='rip'?0:yVia);if(v==='rip')$('#rip h1').focus({preventScroll:true})}
 const versoRip=()=>{history.pushState({r:1},'');vistA('rip')};
 function vaiTab(k){if(M.volo)return;if(k==='mappa'){M.ape?history.back():entraMappa();return}if(k==='via'||(vista==='rip'&&!M.ape)){history.back();return}if(M.ape){dopoM=versoRip;history.back();return}versoRip()}
@@ -1230,7 +1230,7 @@ function unitaTutte(){
 }
 /* ---------- eventi ---------- */
 M.lega();
-$('#mqui').innerHTML=ic('qui');$('#esci').innerHTML=ic('x');$('#rego').innerHTML=ic('libro');$('#strO').innerHTML=ic('ga');
+$('#mqui').innerHTML=ic('qui');$('#esci').innerHTML=ic('x');$('#rego').innerHTML=ic('libro');$('#strO').innerHTML=ic('griglia');
 
 document.addEventListener('click',ev=>{
   {const k=ev.target.closest('.voce .ko,.esempio .ko,.frase .ko,.rr');if(k&&romVia()){const z=k.closest('.rr,.v-ex,.voce,.esempio,.frase');if(z)z.classList.add('mr')}}
