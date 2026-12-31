@@ -76,3 +76,6 @@
 .sito-menu .menu-pannello::before{display:none}
 .sito-menu .menu-pannello a{border-radius:999px}
 
+
+/* la barra in basso non copre il piè di pagina */
+.sito-piede{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
