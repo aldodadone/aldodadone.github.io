@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612312200',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612312300',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -562,15 +562,17 @@ function fineSalto(){
   delete P.corso[P0.id];dimentica(P0.id);salvaPSubito();
   const r=Object.entries(per).filter(([,f])=>f[0]<f[1]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])||a[0]-b[0]).slice(0,8);
   $('#dom').textContent='';$('.gu').hidden=true;piano();$('#st').className='st en';
-  $('#st').innerHTML=`<div class="fin"><span class="sv">${KKAEBI.intero(pass?'f':'s')}</span><h2 tabindex="-1">${pass?'Prova superata':'Per ora no'}</h2><p>${ok} giusti su ${tot}. ${pass?`Puoi passare ${P0.k?`a «${esc(titoloDi(P0.u[0],P0.k))}»`:`all’unità ${P0.b+1}`}: quello che hai saltato risulta fatto e lo trovi nel ripasso.`:fin?`Fino all’unità ${fin} però sei a posto: puoi ripartire dall’unità ${fin+1}.`:'Riprendi le parti qui sotto e riprova: le domande cambiano ogni volta.'}</p>${r.length?`<ul class="bre prz">${r.map(([u,f])=>`<li>${ic('ripasso')}<p>${P0.k?`<b>${esc(titoloDi(P0.u[0],u))}</b><br>`:`<b>Unità ${+u+1}, ${esc((luogoDi(ids[+u])||{}).it||'')}</b><br>`}${f[1]-f[0]===1?'un errore':(f[1]-f[0])+' errori'}${P0.k?'':', '+esc((CORSO().unita[ids[+u]]||{}).titolo||'')}</p></li>`).join('')}</ul>`:''}</div>`;
+  $('#st').innerHTML=`<div class="fin">${quadro(pass?'f':'s')}<h2 tabindex="-1">${pass?'Prova superata':'Per ora no'}</h2><p>${ok} giusti su ${tot}. ${pass?`Puoi passare ${P0.k?`a «${esc(titoloDi(P0.u[0],P0.k))}»`:`all’unità ${P0.b+1}`}: quello che hai saltato risulta fatto e lo trovi nel ripasso.`:fin?`Fino all’unità ${fin} però sei a posto: puoi ripartire dall’unità ${fin+1}.`:'Riprendi le parti qui sotto e riprova: le domande cambiano ogni volta.'}</p>${r.length?`<ul class="bre prz">${r.map(([u,f])=>`<li>${ic('ripasso')}<p>${P0.k?`<b>${esc(titoloDi(P0.u[0],u))}</b><br>`:`<b>Unità ${+u+1}, ${esc((luogoDi(ids[+u])||{}).it||'')}</b><br>`}${f[1]-f[0]===1?'un errore':(f[1]-f[0])+' errori'}${P0.k?'':', '+esc((CORSO().unita[ids[+u]]||{}).titolo||'')}</p></li>`).join('')}</ul>`:''}</div>`;
   $('#ft').className='ft';
   $('#fi').innerHTML=pass?'<button class="b1" data-fine>Continua</button>':fin?`<div class="due"><button class="b2" data-fine>Resto dov’ero</button><button class="b1" data-parz="${fin}">Vai all’unità ${fin+1}</button></div>`:'<button class="b1" data-fine>Torna all’unità</button>';
   barra();const h=$('#st h2');if(h)h.focus({preventScroll:true});
 }
+/* fine tappa: la città dell'unità e Kkaebi che ne esce */
+const quadro=v=>`<div class="qu"><div class="sce">${SCENE.carta(luogoDi(S.u?S.u.id:tuttiIds()[P.v])||{},scuro())}</div>${KKAEBI.intero(v)}</div>`;
 function fineSchermo(tit,testo,ancora){
   $('#dom').textContent='';$('.gu').hidden=true;piano();
   $('#st').className='st en';
-  $('#st').innerHTML=`<div class="fin"><span class="sv">${KKAEBI.intero(ancora?'s':'f')}</span><h2 tabindex="-1">${esc(tit)}</h2><p>${testo||''}</p></div>`;
+  $('#st').innerHTML=`<div class="fin">${quadro(ancora?'s':'f')}<h2 tabindex="-1">${esc(tit)}</h2><p>${testo||''}</p></div>`;
   const p=/^(tappa|leggi)$/.test(S.mode)&&cartPend<0?pross():null;
   $('#ft').className='ft';$('#fi').innerHTML=ancora?'<div class="due"><button class="b2" data-fine>Torna al sentiero</button><button class="b1" data-poi="prova">Riprova</button></div>':p?`<div class="due"><button class="b2" data-fine>Al sentiero</button><button class="b1" data-poi="${p.k}">Avanti</button></div>`:'<button class="b1" data-fine>Continua</button>';
   const b=$('#fi .b1');if(b)b.focus({preventScroll:true});
@@ -890,7 +892,7 @@ function dipingi(){
   if(f&&window.DISEGNI){
     const W=Math.max(320,innerWidth),lv=(livelloDi(tuttiIds()[P.v])||{id:'A1'}).id,pal=PAL[lv]||PAL.A1;
     f.setAttribute('viewBox',`0 0 ${W} 190`);
-    f.innerHTML=DISEGNI.colline(W,190,scuro()?pal.map(c=>mixHex(c,'#0f1b28',.6)):pal);
+    f.innerHTML=DISEGNI.colline(W,190,scuro()?pal.map(c=>mixHex(c,'#0f1b28',.82)):pal);
   }
 }
 function filo(app){

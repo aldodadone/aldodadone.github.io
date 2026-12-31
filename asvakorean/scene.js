@@ -105,6 +105,6 @@ function componi(l,W,B,O,occ,n,carta){
 /* il livello intero, fino alla fermata */
 const livello=(l,W,B,O,occ,n)=>componi(l,W,B,O,occ,n);
 /* la cartolina: la stessa scena, in piccolo */
-const carta=l=>{const k=di(l)[0],g=/^(neon|metro|caffe)$/.test(k);return`<svg viewBox="0 0 ${g?'480 300':'320 200'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${componi(l,g?480:320,g?300:200,g?k==='caffe'?46:20:92,[],0,1).g}</svg>`};
+const carta=(l,n)=>{const k=di(l)[0],g=/^(neon|metro|caffe)$/.test(k);return`<svg viewBox="0 0 ${g?'480 300':'320 200'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${componi(l,g?480:320,g?300:200,g?k==='caffe'?46:20:92,[],n,1).g}</svg>`};
 return{livello,carta,di,buio:l=>di(l)[0]!=='caffe'&&(di(l)[1]==='notte'||di(l)[0]==='mare')};
 })();

@@ -80,7 +80,7 @@ main{position:relative;padding-bottom:70px}.in1{position:relative;max-width:860p
 .cm{display:flex;align-items:center;gap:8px;margin-top:16px}
 .sco{display:grid;gap:14px;margin-top:8px}.sco>div{display:flex;flex-wrap:wrap;gap:8px;font-size:19px;font-weight:600}.sco button,.sco span{min-height:46px;display:inline-flex;align-items:center;padding:0 12px;border-radius:13px;border:2px solid var(--riga)}.sco .g{background:var(--fj);border-color:var(--fj);color:var(--su)}.sco.col{grid-template-columns:auto auto 1fr;gap:10px 8px}.sco.col>div{display:contents}.sco.col span{border-color:transparent;padding:0 4px;font-size:clamp(15px,4.3vw,19px)}.sco.col .g{padding:0 12px;justify-content:center}
 .reg h3{font-size:22px;margin-bottom:6px}.tb{display:grid;grid-template-columns:auto auto 1fr;gap:8px 10px;margin:18px 0;align-items:center;font-size:clamp(16px,4.4vw,19px);font-weight:600}.tb>div{display:contents}.tb .v{background:var(--fj);color:var(--su);border-radius:12px;padding:8px 12px;text-align:center}.st.en .tb .v{animation:cala .5s var(--mo) both;animation-delay:calc(.15s + var(--d)*.12s)}@keyframes cala{from{opacity:0;transform:translateY(-18px)}}.tb small{grid-column:1/-1;font-weight:400;font-size:14px;color:var(--ten);margin-top:-6px}
-.fin{text-align:center;padding-top:30px}.fin .sv{--w:140px;margin:0 auto 18px}.fin h2{font-size:28px;margin-bottom:8px}.lib li{padding:10px 0;border-top:1.5px solid var(--riga);font-size:16px}
+.fin{text-align:center;padding-top:30px}.fin h2{font-size:28px;margin-bottom:8px}.lib li{padding:10px 0;border-top:1.5px solid var(--riga);font-size:16px}
 /* i racconti nel loro formato */
 .rr{cursor:pointer;border-radius:7px;transition:background .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:2px 1px;margin:0 -1px}.rr:hover{background:light-dark(#1d5c8814,#7dbbe21f)}.rr.on{background:light-dark(#fbdca3,#6b4e1c)}.rr small,.rit{display:block;font:400 15px/1.4 Nunito,system-ui,sans-serif;color:var(--ten);letter-spacing:0;text-transform:none}.rr small{margin:1px 0 5px}.rit{display:inline;font-size:16px}
 .rac h3{font-size:22px;line-height:1.3}.avt{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:16px;color:#fff;background:#1d5c88}.avt.a1{background:#267060}.avt.a2{background:#96501b}.avt.a3{background:#7a4a8a}
@@ -135,9 +135,9 @@ main{position:relative;padding-bottom:70px}.in1{position:relative;max-width:860p
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(600px,100%);max-width:100%;max-height:86vh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto}dialog[open]{animation:sal2 .3s var(--ou)}dialog::backdrop{background:#0b1720a6}dialog>div{padding:22px 22px 28px}dialog .reg+.reg{border-top:1.5px solid var(--riga);margin-top:22px;padding-top:20px}
 /* la sessione porta con sé il segno della direzione scelta */
 #sf{position:absolute;inset:auto 0 0;height:190px;pointer-events:none;display:none}#ov>*:not(#sf){position:relative}
-#sf{display:block}.ft{border:0}.ft:not(.g,.s){background:none}.br{height:26px;border-radius:0;-webkit-mask:var(--cr) 0 0/100% 100%;mask:var(--cr) 0 0/100% 100%}.br i{border-radius:0 13px 13px 0;background:var(--fj)}
+#sf{display:block}.ft{border:0}.ft:not(.g,.s){background:none}.br{height:26px;border-radius:0;-webkit-mask:var(--cr) 0 0/100% 100%;mask:var(--cr) 0 0/100% 100%}.br i{border-radius:0 13px 13px 0;width:calc(100% + 13px);background:var(--fj)}
 .op button,.ab button,.pa button{border-width:1.5px;background:light-dark(#fff,#16283a);box-shadow:0 2px 8px #0e2a4214;border-radius:20px}.op [aria-pressed=true],.ab [aria-pressed=true],.pa [aria-pressed=true]{background:var(--fj3);border-color:var(--fj)}:is(.op,.ab,.pa) .g{background:var(--pi3);border-color:var(--pi)}:is(.op,.ab,.pa) .s{background:var(--ro3);border-color:var(--ro)}.pl{border-radius:50%;box-shadow:0 6px 16px #0e2a4233}
-.sce{display:block;width:100%;max-width:340px;height:200px;margin:0 auto 22px;border-radius:32px}.sce .so{animation:sorge 1.3s var(--ou) both}@keyframes sorge{from{transform:translateY(80px)}}
+.qu{position:relative;max-width:340px;height:200px;margin:56px auto 34px}.qu .sce{width:100%;height:100%;max-width:none;margin:0;border-radius:32px;overflow:hidden}.sce>svg{display:block;width:100%;height:100%}.qu>svg:last-child{position:absolute;left:50%;bottom:-14px;width:auto;height:262px;margin-left:-101px;animation:esce .5s var(--ou) backwards}@keyframes esce{from{transform:translateY(26px);opacity:0}}
 
 
 /* ---- barra, guida e impostazioni, letture con la voce ---- */
@@ -363,7 +363,7 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 .bre svg.i{color:var(--pi);margin-top:1px}
 
 /* riquadro del fine sessione */
-.fin .sv{--w:140px}
+
 
 /* la guida dentro il dialogo */
 .gui .no{font-size:20px}
@@ -463,7 +463,7 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 .ft>#pia{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;gap:14px;padding:12px 20px 0}.ft>#pia:empty{display:none}#pia .pl{width:76px;height:76px}#pia .pl svg{width:34px;height:34px}#pia .parla-lenta{justify-self:start}#pia+#fi{padding-top:14px}
 /* ambientazioni buie: scritte chiare in cima. A fine tappa Kkaebi è intero */
 .notte .te,.notte .te p,.notte .mk{color:#fff}.notte .mk i{color:#ffd27a}.notte .te-l b{color:var(--su);box-shadow:0 0 0 2px #ffffffd9}
-.fin .sv{--w:210px;height:240px}.fin .sv svg{border-radius:0}
+
 /* barre di scorrimento: sottili e tonde, dentro gli angoli dei pannelli */
 :root{--bs:light-dark(#17293a4d,#cfe0ec59)}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--bs) transparent}}

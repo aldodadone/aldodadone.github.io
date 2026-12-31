@@ -1,5 +1,5 @@
 /* asvanorsk., il corso. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
-const VER='202612312200';
+const VER='202612312300';
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fermo=()=>I.movimento==='ridotto'||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const inerte=v=>{$('#casa').inert=$('#rip').inert=!!v};
@@ -263,7 +263,8 @@ function filo(app){const v=$('#via');if(!v||vista==='rip')return;const o=v.getBo
 function dipingi(){const p=$('#pae');if(p&&vista!=='rip'){const r=p.getBoundingClientRect(),W=Math.round(r.width),H=Math.round(r.height);p.setAttribute('viewBox',`0 0 ${W} ${H}`);const ul=$$('#via .nd button').at(-1).getBoundingClientRect(),t=$('#terra').getBoundingClientRect();p.innerHTML=PAE(s.v,W,H,{te:Math.round($('.te p:last-child').getBoundingClientRect().bottom-r.top),yb:Math.round($('#fine').getBoundingClientRect().top-r.top),yt:Math.round(t.top-r.top)-16,px:Math.round(ul.left+ul.width/2-r.left),occ:$$('#via .nd button,#via .et').map(n=>{const b=n.getBoundingClientRect();return[b.left-r.left-4,b.top-r.top-4,b.right-r.left+4,b.bottom-r.top+4]})})}const f=$('#sf');{const W=Math.max(320,innerWidth),c=LUOGHI.terre(s.v,scuro()),r=rnd(77+s.v);f.setAttribute('viewBox',`0 0 ${W} 190`);f.innerHTML=c.map((k,i)=>colle(34+i*38,56,W,190,r,k)).join('')}}
 function casa(k){$('#casa').innerHTML=G();document.documentElement.style.setProperty('--lv',`var(--l${LIVZ.indexOf(livZ(s.v))})`);barraGiu();if(vista==='rip'){ripV();return}dipingi();filo(k&&VV(s.v).includes(k)&&fatta(k));finale()}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',dipingi);new MutationObserver(dipingi).observe(document.documentElement,{attributeFilter:['data-theme']});
-const premio=(v='f')=>`<svg class="sce" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PAE(riP()?s.v:uo,340,200,{base:150,corto:1,k:.72,sole:20})}<svg x="196" y="16" width="128" height="178" viewBox="-20 -4 280 390">${TROLL.figura(v)}</svg></svg>`;
+/* fine tappa: il paesaggio dell'unità e Sven che ne esce */
+const premio=(v='f')=>`<div class="qu"><svg class="sce" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PAE(riP()?s.v:uo,340,200,{base:150,corto:1,k:.72,sole:20})}</svg>${TROLL.intero(v)}</div>`;
 const regHTML=u=>{const D=UNITA[u+1];return D.REGOLE?D.REGOLE.map((_,n)=>reg(n,D)).join(''):D.sum.map(z=>`<div class="reg som"><h3>${z.h}</h3>${z.html}</div>`).join('')};
 const riapri=()=>{$('#dl').setAttribute('aria-label','Le regole dell’unità');$('#dli').innerHTML=regHTML(uu())+'<button class="b1" data-chd style="width:100%;margin-top:24px">Chiudi</button>';$('#dl').showModal()};
 /* ---- mappa: la Norvegia, un luogo per unità ---- */
