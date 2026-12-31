@@ -1,7 +1,7 @@
 """Domande di teoria e ragionamento, le più difficili, scritte una per una.
 
-Stanno in `teoria/{materia}-{filtro,private}.txt`, un blocco per domanda:
-`@ argomento unità` (o `p` per le private), `?` domanda, `=` giusta, `-` sbagliate,
+Stanno in `teoria/{materia}-{filtro,private}.txt` (più `chimica-calcoli` e `matematica-en`), un blocco per domanda:
+`@ argomento unità` (o `p` per le private, `c` per quelle dirette, senza ragionamento), `?` domanda, `=` giusta, `-` sbagliate,
 `!` spiegazione. Quelle del semestre filtro finiscono in
 `studenti/dati/simulazione/{materia}-teoria.json`, le altre le prende `private.py`.
 
@@ -37,12 +37,12 @@ def opzioni(d):
     return voci
 
 
-def private(materia):
-    for d in leggi(f'{materia}-private'):
+def private(materia, coda='private'):
+    for d in leggi(f'{materia}-{coda}'):
         voci = opzioni(d)
         chiave = f"t-{materia[:3]}-{codice(d['domanda'])}"
         yield {'id': chiave, 'chiave': chiave, 'domanda': d['domanda'], 'opzioni': voci, 'risposta': voci.index(d['giusta']),
-               'spiegazione': d['spiegazione'], 'a': d['a'], 'r': 1}
+               'spiegazione': d['spiegazione'], 'a': d['a'], **({'r': 1} if d['unita'] == 'p' else {})}
 
 
 if __name__ == '__main__':
