@@ -182,7 +182,7 @@ def main():
         materia = voce['id']
         banca = leggi(materia)
         if materia == 'matematica':
-            scelti.update({d['id']: d['a'] for d in leggi('private/matematica')['domande'] if 'a' in d})
+            scelti.update({d['id']: d['a'] for nome in ('matematica', 'matematica-en') for d in leggi(f'private/{nome}')['domande'] if 'a' in d})
         else:
             scegli(materia, scelti, banca)
         # l = [base, private, semestre filtro, private in inglese]; le domande che stanno
@@ -210,7 +210,8 @@ def main():
                 d['a'] = 'piante' if nome.startswith('botanica') else scelti[d['id']]
                 if '-r-' in d['id'] or (d['id'].startswith('e-') and not d.get('serie')):
                     d['r'] = 1
-                segna_calcolo(d)
+                if materia != 'matematica':  # lì si calcola sempre: distinguerle le terrebbe fuori dalle prove
+                    segna_calcolo(d)
                 conti[d['a']][livello] += 1
                 if d['id'] in unita:
                     d['u'] = unita[d['id']]

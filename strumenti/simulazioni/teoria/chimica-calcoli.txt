@@ -1,0 +1,593 @@
+@ materia c
+? Un pezzo di metallo di 54 g fa salire l’acqua di un cilindro graduato da 50 mL a 70 mL. Qual è la sua densità?
+= 2,7 g/mL
+- 0,37 g/mL
+- 0,77 g/mL
+- 1,08 g/mL
+- 3,4 g/mL
+! Il volume del metallo è l’acqua spostata: 70 − 50 = 20 mL. 54 : 20 = 2,7 g/mL. Usare 50 o 70 mL significa prendere il volume dell’acqua.
+
+@ materia c
+? L’etanolo ha densità 0,8 g/mL. Quanti millilitri occupano 40 g di etanolo?
+= 50 mL
+- 20 mL
+- 32 mL
+- 48 mL
+- 80 mL
+! Volume = massa : densità = 40 : 0,8 = 50 mL. Moltiplicando si ottiene 32, ma un liquido meno denso dell’acqua occupa più di 40 mL.
+
+@ materia c
+? Bruciano del tutto 24 g di magnesio e si formano 40 g di ossido di magnesio. Quanto ossigeno si è combinato?
+= 16 g
+- 8 g
+- 24 g
+- 32 g
+- 64 g
+! La massa si conserva: 40 − 24 = 16 g. L’ossido pesa più del metallo perché ha preso ossigeno dall’aria.
+
+@ materia c
+? Una miscela contiene 15 g di sale e 60 g di sabbia. Qual è la percentuale in massa del sale?
+= 20%
+- 15%
+- 25%
+- 45%
+- 80%
+! Il totale è 75 g: 15 : 75 = 0,20. Dividere 15 per i 60 g di sabbia dà 25%, ma la percentuale si riferisce a tutta la miscela.
+
+@ atomo c
+? Lo ione ⁵⁶Fe³⁺ ha 26 protoni. Quanti elettroni possiede?
+= 23
+- 26
+- 29
+- 30
+- 53
+! La carica 3+ dice che l’atomo ha perso tre elettroni: 26 − 3 = 23. I neutroni, 30, non c’entrano con la carica.
+
+@ atomo c
+? Quanti neutroni ha il nuclide ¹³¹I, che ha numero atomico 53?
+= 78
+- 53
+- 76
+- 131
+- 184
+! I neutroni sono la differenza fra numero di massa e numero atomico: 131 − 53 = 78.
+
+@ atomo c
+? Uno ione X²⁻ ha 18 elettroni e 18 neutroni. Qual è il suo numero di massa?
+= 34
+- 32
+- 36
+- 38
+- 18
+! La carica 2− dice che ci sono due elettroni in più dei protoni: i protoni sono 16. Il numero di massa è 16 + 18 = 34. Gli elettroni non si contano.
+
+@ atomo c
+? Nell’idrogeno l’energia dell’elettrone è −13,6/n² eV. Quanta energia serve per portarlo da n = 1 a n = 2?
+= 10,2 eV
+- 3,4 eV
+- 6,8 eV
+- 13,6 eV
+- 17 eV
+! Per n = 2 l’energia è −13,6 : 4 = −3,4 eV. La differenza è −3,4 − (−13,6) = 10,2 eV. Con 13,6 eV l’elettrone lascerebbe l’atomo.
+
+@ atomo c
+? In 20 giorni la massa di un isotopo radioattivo scende da 64 mg a 4 mg. Qual è il suo tempo di dimezzamento?
+= 5 giorni
+- 1,25 giorni
+- 4 giorni
+- 10 giorni
+- 16 giorni
+! 64, 32, 16, 8, 4: sono quattro dimezzamenti in 20 giorni, quindi uno ogni 5. Il rapporto fra le masse è 16, ma non è il numero dei dimezzamenti.
+
+@ atomo c
+? Quanti elettroni ha lo ione Fe²⁺ nel sottolivello 3d? (Z = 26)
+= 6
+- 2
+- 4
+- 5
+- 8
+! Il ferro neutro è [Ar] 3d⁶ 4s², e i primi due elettroni che perde sono quelli del 4s. I sei del 3d restano.
+
+@ legami c
+? Quanti elettroni di valenza ci sono in tutto nello ione nitrato, NO₃⁻? (N è nel gruppo 15, O nel 16)
+= 24
+- 18
+- 22
+- 23
+- 32
+! 5 dell’azoto, 3 · 6 = 18 dei tre ossigeni e uno in più per la carica negativa: 24. Dimenticando la carica si ottiene 23.
+
+@ moli c
+? Qual è la massa molare del solfato di alluminio, Al₂(SO₄)₃? (Al = 27, S = 32, O = 16 g/mol)
+= 342 g/mol
+- 150 g/mol
+- 214 g/mol
+- 246 g/mol
+- 450 g/mol
+! 2 · 27 = 54 e tre gruppi solfato da 96: 54 + 288 = 342. Il 3 fuori dalla parentesi moltiplica sia lo zolfo sia l’ossigeno.
+
+@ moli c
+? Quanti grammi pesano 0,25 mol di glucosio, C₆H₁₂O₆? (C = 12, H = 1, O = 16 g/mol)
+= 45 g
+- 7,25 g
+- 18 g
+- 90 g
+- 720 g
+! La massa molare è 72 + 12 + 96 = 180 g/mol, e 0,25 · 180 = 45 g. Dividere invece di moltiplicare dà 720.
+
+@ moli c
+? Quante moli di atomi di ossigeno ci sono in 0,5 mol di acido fosforico, H₃PO₄?
+= 2 mol
+- 0,5 mol
+- 1,5 mol
+- 4 mol
+- 8 mol
+! Ogni molecola ha 4 atomi di ossigeno: 0,5 · 4 = 2 mol. Gli atomi di idrogeno sarebbero invece 1,5 mol.
+
+@ moli c
+? Quante molecole ci sono in 9 g di acqua? (18 g/mol, numero di Avogadro 6 · 10²³ mol⁻¹)
+= 3 · 10²³
+- 6 · 10²³
+- 9 · 10²³
+- 12 · 10²³
+- 54 · 10²³
+! 9 g sono mezza mole: 0,5 · 6 · 10²³ = 3 · 10²³ molecole. Gli atomi sarebbero tre volte tanti.
+
+@ moli c
+? Qual è la percentuale in massa di carbonio nel metano, CH₄? (C = 12, H = 1 g/mol)
+= 75%
+- 20%
+- 25%
+- 80%
+- 92%
+! In 16 g di metano ci sono 12 g di carbonio: 12 : 16 = 75%. Contando gli atomi, uno su cinque, si trova 20%, che però non è una percentuale in massa.
+
+@ moli c
+? Quanti grammi di CO₂ (44 g/mol) si formano bruciando del tutto 8 g di metano (16 g/mol)? CH₄ + 2 O₂ → CO₂ + 2 H₂O
+= 22 g
+- 11 g
+- 16 g
+- 44 g
+- 88 g
+! 8 g sono 0,5 mol e danno 0,5 mol di CO₂: 0,5 · 44 = 22 g. La CO₂ pesa più del metano perché contiene l’ossigeno.
+
+@ moli c
+? Quanti grammi di ossigeno (32 g/mol) servono per bruciare del tutto 4 g di metano (16 g/mol)? CH₄ + 2 O₂ → CO₂ + 2 H₂O
+= 16 g
+- 4 g
+- 8 g
+- 32 g
+- 64 g
+! 4 g di metano sono 0,25 mol e richiedono il doppio di moli di O₂: 0,5 mol, cioè 16 g. Con 8 g si dimentica il coefficiente 2.
+
+@ moli c
+? Nella reazione 2 Al + 3 Cl₂ → 2 AlCl₃ quante moli di cloro servono per far reagire 0,4 mol di alluminio?
+= 0,6 mol
+- 0,27 mol
+- 0,4 mol
+- 0,8 mol
+- 1,2 mol
+! Il rapporto è 3 di cloro ogni 2 di alluminio: 0,4 · 3/2 = 0,6 mol. Rovesciandolo si trova 0,27.
+
+@ moli c
+? Si scaldano 50 g di CaCO₃ (100 g/mol), che si decompone in CaO (56 g/mol) e CO₂. Quanto CaO si forma, se la reazione è completa?
+= 28 g
+- 22 g
+- 25 g
+- 50 g
+- 56 g
+! 50 g sono 0,5 mol e danno 0,5 mol di CaO: 28 g. I 22 g che mancano se ne vanno come CO₂.
+
+@ moli c
+? Una reazione ha una resa del 60%. Se si ottengono 30 g di prodotto, quanti se ne sarebbero ottenuti con una resa del 100%?
+= 50 g
+- 18 g
+- 42 g
+- 48 g
+- 75 g
+! 30 g sono il 60% del massimo: 30 : 0,6 = 50 g. Aggiungere il 60% di 30 dà 48, ma la percentuale si riferisce al valore teorico.
+
+@ moli c
+? Si mescolano 3 mol di H₂ e 2 mol di O₂. Quanta acqua si forma al massimo? 2 H₂ + O₂ → 2 H₂O
+= 3 mol
+- 1 mol
+- 2 mol
+- 4 mol
+- 5 mol
+! Tre moli di idrogeno chiedono solo 1,5 mol di ossigeno, quindi finisce prima l’idrogeno e si formano 3 mol di acqua. Restano 0,5 mol di O₂.
+
+@ moli c
+? Un composto contiene il 40% in massa di zolfo e il 60% di ossigeno. Quanti atomi di ossigeno ci sono per ogni atomo di zolfo? (S = 32, O = 16 g/mol)
+= 3
+- 1
+- 1,5
+- 2
+- 4
+! In 100 g ci sono 40 : 32 = 1,25 mol di zolfo e 60 : 16 = 3,75 mol di ossigeno. Il rapporto è 3: è SO₃. Il rapporto fra le masse, 1,5, non è quello fra gli atomi.
+
+@ moli c
+? Si scaldano 25 g di CuSO₄·5H₂O (250 g/mol) fino a togliere tutta l’acqua. Quanti grammi di acqua (18 g/mol) si perdono?
+= 9 g
+- 1,8 g
+- 5 g
+- 16 g
+- 18 g
+! 25 g sono 0,1 mol di sale e contengono 0,5 mol di acqua: 0,5 · 18 = 9 g. Con 1,8 g si conta una sola molecola di acqua invece di cinque.
+
+@ moli c
+? Bilanciando con i numeri interi più piccoli Fe₂O₃ + CO → Fe + CO₂, qual è il coefficiente di CO?
+= 3
+- 1
+- 2
+- 4
+- 6
+! Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂. I tre atomi di ossigeno dell’ossido passano a tre molecole di CO, uno per ciascuna.
+
+@ gas c
+? Un gas perfetto occupa 10 L a 1 atm. A temperatura costante lo si comprime fino a 2,5 L. Qual è la nuova pressione?
+= 4 atm
+- 0,25 atm
+- 2,5 atm
+- 7,5 atm
+- 25 atm
+! A temperatura costante pV non cambia: 10 · 1 : 2,5 = 4 atm. Il volume diventa un quarto, la pressione quattro volte tanto.
+
+@ gas c
+? In una bombola chiusa un gas è a 27 °C e 3 atm. Si scalda fino a 127 °C. Qual è la nuova pressione?
+= 4 atm
+- 2,25 atm
+- 3,4 atm
+- 6 atm
+- 14,1 atm
+! Si usano i kelvin: da 300 a 400 K la pressione cresce di 4/3, quindi 4 atm. Il rapporto fra i gradi Celsius, 127 : 27, dà un risultato senza senso, 14,1.
+
+@ gas c
+? Quale volume occupano 11 g di CO₂ (44 g/mol) a 0 °C e 1 atm? (volume molare 22,4 L/mol)
+= 5,6 L
+- 2,8 L
+- 11,2 L
+- 22,4 L
+- 89,6 L
+! 11 : 44 = 0,25 mol, e 0,25 · 22,4 = 5,6 L. Il tipo di gas conta solo per passare dai grammi alle moli.
+
+@ gas c
+? Un gas ha densità 1,25 g/L a 0 °C e 1 atm. Qual è circa la sua massa molare? (volume molare 22,4 L/mol)
+= 28 g/mol
+- 17,9 g/mol
+- 22,4 g/mol
+- 32 g/mol
+- 56 g/mol
+! Una mole occupa 22,4 L e ogni litro pesa 1,25 g: 22,4 · 1,25 = 28 g/mol. Può essere azoto, N₂, ma anche CO.
+
+@ gas c
+? Una miscela contiene 3 mol di azoto e 1 mol di ossigeno alla pressione totale di 8 atm. Qual è la pressione parziale dell’ossigeno?
+= 2 atm
+- 1 atm
+- 2,7 atm
+- 4 atm
+- 6 atm
+! L’ossigeno è una mole su quattro, quindi gli spetta un quarto della pressione: 2 atm. Con un terzo, 2,7 atm, si dimentica di contarlo nel totale.
+
+@ gas c
+? Un gas perfetto occupa 2 L a 300 K e 1 atm. Portato a 600 K e 4 atm, quanto volume occupa?
+= 1 L
+- 0,25 L
+- 4 L
+- 8 L
+- 16 L
+! La temperatura raddoppia e raddoppierebbe il volume, la pressione quadruplica e lo dividerebbe per 4: 2 · 2 : 4 = 1 L.
+
+@ gas c
+? Quante moli di gas perfetto ci sono in 8,2 L a 2 atm e 200 K? (R = 0,082 L·atm/(mol·K))
+= 1 mol
+- 0,25 mol
+- 0,5 mol
+- 2 mol
+- 4 mol
+! n = pV/(RT) = 2 · 8,2 : (0,082 · 200) = 16,4 : 16,4 = 1 mol. Dimenticando la pressione viene 0,5.
+
+@ gas c
+? Nella sintesi N₂ + 3 H₂ → 2 NH₃ quanti litri di ammoniaca si ottengono al massimo da 9 L di idrogeno, a pressione e temperatura costanti?
+= 6 L
+- 3 L
+- 4,5 L
+- 9 L
+- 13,5 L
+! Nelle stesse condizioni i volumi dei gas stanno fra loro come le moli: 9 · 2/3 = 6 L. Non serve conoscere il volume molare.
+
+@ soluzioni c
+? Si sciolgono 11,7 g di NaCl (58,5 g/mol) in acqua fino a 400 mL di soluzione. Qual è la molarità?
+= 0,5 M
+- 0,02 M
+- 0,08 M
+- 0,2 M
+- 2 M
+! 11,7 : 58,5 = 0,2 mol, in 0,4 L: 0,5 mol/L. Moltiplicando per 0,4 invece di dividere si trova 0,08.
+
+@ soluzioni c
+? In quale volume di una soluzione 0,4 M ci sono 0,1 mol di soluto?
+= 250 mL
+- 25 mL
+- 40 mL
+- 400 mL
+- 4000 mL
+! Volume = moli : molarità = 0,1 : 0,4 = 0,25 L. Dividendo al contrario si trova 4 L, che conterrebbero 1,6 mol.
+
+@ soluzioni c
+? Quanta acqua bisogna aggiungere a 50 mL di una soluzione 6 M per portarla a 2 M, se i volumi si sommano?
+= 100 mL
+- 17 mL
+- 50 mL
+- 150 mL
+- 300 mL
+! Il volume finale è 50 · 6 : 2 = 150 mL, ma 50 ci sono già: se ne aggiungono 100. La domanda chiede l’acqua, non il volume totale.
+
+@ soluzioni c
+? Quanti millilitri di HCl 12 M servono per preparare 600 mL di HCl 0,5 M?
+= 25 mL
+- 12 mL
+- 50 mL
+- 100 mL
+- 250 mL
+! Le moli non cambiano con la diluizione: 600 · 0,5 : 12 = 25 mL. La soluzione di partenza è 24 volte più concentrata.
+
+@ soluzioni c
+? Si mescolano 100 mL di NaCl 0,2 M e 300 mL di NaCl 0,6 M. Qual è la molarità finale, se i volumi si sommano?
+= 0,5 M
+- 0,2 M
+- 0,3 M
+- 0,4 M
+- 0,8 M
+! 0,02 + 0,18 = 0,20 mol in 0,4 L: 0,5 M. La media semplice, 0,4, vale solo se i due volumi sono uguali.
+
+@ soluzioni c
+? Qual è la concentrazione degli ioni sodio in una soluzione 0,15 M di Na₂SO₄, completamente dissociato?
+= 0,30 M
+- 0,05 M
+- 0,075 M
+- 0,15 M
+- 0,45 M
+! Ogni unità libera due ioni Na⁺ e uno SO₄²⁻: 2 · 0,15 = 0,30 M. Tutti gli ioni insieme fanno 0,45 M.
+
+@ soluzioni c
+? Si sciolgono 20 g di zucchero in 180 g di acqua. Qual è la percentuale in massa della soluzione?
+= 10%
+- 9%
+- 11%
+- 18%
+- 20%
+! La soluzione pesa 20 + 180 = 200 g: 20 : 200 = 10%. Dividendo per la sola acqua viene circa 11%.
+
+@ soluzioni c
+? Quanti grammi di NaCl ci sono in 2 L di soluzione fisiologica allo 0,9% m/v?
+= 18 g
+- 0,45 g
+- 1,8 g
+- 9 g
+- 180 g
+! 0,9% m/v vuol dire 0,9 g ogni 100 mL, cioè 9 g al litro. In 2 L sono 18 g.
+
+@ soluzioni c
+? Qual è la molalità di una soluzione con 9 g di glucosio (180 g/mol) in 250 g di acqua?
+= 0,2 mol/kg
+- 0,0125 mol/kg
+- 0,05 mol/kg
+- 0,8 mol/kg
+- 2 mol/kg
+! 9 : 180 = 0,05 mol, in 0,25 kg di acqua: 0,2 mol/kg. La molalità si riferisce ai chilogrammi di solvente, non ai litri di soluzione.
+
+@ soluzioni c
+? La glicemia è 90 mg/dL. A quanti mmol/L corrisponde? (glucosio 180 g/mol)
+= 5 mmol/L
+- 0,5 mmol/L
+- 2 mmol/L
+- 16,2 mmol/L
+- 50 mmol/L
+! 90 mg/dL sono 900 mg/L, e 900 mg divisi per 180 mg/mmol fanno 5 mmol/L. Dimenticando di passare dal decilitro al litro viene 0,5.
+
+@ soluzioni c
+? Quante osmoli per litro ci sono in una soluzione 0,1 M di CaCl₂, completamente dissociato?
+= 0,3 osmol/L
+- 0,1 osmol/L
+- 0,2 osmol/L
+- 0,4 osmol/L
+- 0,033 osmol/L
+! Ogni unità libera tre particelle, uno ione Ca²⁺ e due Cl⁻: 3 · 0,1 = 0,3. La pressione osmotica dipende dal numero di particelle, non dal loro tipo.
+
+@ acidi c
+? In una soluzione a 25 °C la concentrazione di OH⁻ è 10⁻⁵ M. Qual è il pH?
+= 9
+- 4
+- 5
+- 7
+- 10
+! Il pOH è 5 e la somma con il pH è 14: il pH è 9. Rispondere 5 significa trattare gli OH⁻ come se fossero H⁺.
+
+@ acidi c
+? Il pH di una soluzione passa da 5 a 2. Di quante volte aumenta la concentrazione di H⁺?
+= 1000 volte
+- 2,5 volte
+- 3 volte
+- 30 volte
+- 100 volte
+! Ogni unità di pH vale un fattore 10: tre unità sono 10³ = 1000. La scala è logaritmica, non si fa la differenza né il rapporto.
+
+@ acidi c
+? Qual è il pH di una soluzione 0,005 M di H₂SO₄, considerando completa la perdita di tutti e due gli H⁺?
+= 2
+- 1
+- 2,3
+- 3
+- 5
+! Ogni molecola libera due H⁺: 2 · 0,005 = 0,01 M, quindi pH 2. Con 2,3 se ne conta uno solo.
+
+@ acidi c
+? 20 mL di H₂SO₄ sono neutralizzati del tutto da 40 mL di NaOH 0,1 M. Qual è la concentrazione dell’acido?
+= 0,1 M
+- 0,025 M
+- 0,05 M
+- 0,2 M
+- 0,4 M
+! Servono 4 mmol di OH⁻ e ogni molecola di acido dà due H⁺: 2 mmol di H₂SO₄ in 20 mL, cioè 0,1 M. Dimenticando che è biprotico viene 0,2.
+
+@ acidi c
+? Quanti millilitri di NaOH 0,2 M portano a pH 7 100 mL di una soluzione di HNO₃ che ha pH 1?
+= 50 mL
+- 5 mL
+- 20 mL
+- 100 mL
+- 200 mL
+! Il pH 1 dice che [H⁺] = 0,1 M: in 100 mL ci sono 10 mmol. Per averne altrettante di OH⁻ servono 10 : 0,2 = 50 mL.
+
+@ acidi c
+? Un acido debole 0,1 M è dissociato per l’1%. Qual è il pH della soluzione?
+= 3
+- 1
+- 2
+- 4
+- 5
+! Solo l’1% di 0,1 M libera H⁺: 0,001 M, quindi pH 3. Se fosse un acido forte il pH sarebbe 1.
+
+@ acidi c
+? Un tampone contiene acido acetico 0,1 M (pKa = 4,8) e acetato 1 M. Qual è il suo pH?
+= 5,8
+- 3,8
+- 4,7
+- 4,8
+- 5,3
+! pH = pKa + log(base/acido) = 4,8 + log 10 = 5,8. Prevale la base coniugata, quindi il pH sta sopra il pKa.
+
+@ redox c
+? Qual è il numero di ossidazione medio del carbonio nel glucosio, C₆H₁₂O₆?
+= 0
+- −4
+- −2
+- +2
+- +4
+! Dodici idrogeni danno +12 e sei ossigeni −12: ai carboni resta 0. Bruciando arrivano a +4 nella CO₂, e infatti il glucosio si ossida.
+
+@ redox c
+? Qual è il numero di ossidazione dello zolfo nel tiosolfato di sodio, Na₂S₂O₃, come media dei due atomi?
+= +2
+- −2
+- +1
+- +4
+- +6
+! Due Na danno +2 e tre O danno −6: i due atomi di zolfo devono fare +4 in tutto, cioè +2 a testa in media.
+
+@ redox c
+? Una corrente di 2 A attraversa una soluzione di ioni Cu²⁺. Quanti secondi servono per depositare 0,05 mol di rame? (una mole di elettroni porta 96 500 C)
+= 4825 s
+- 1206 s
+- 2412 s
+- 9650 s
+- 19 300 s
+! Ogni ione prende due elettroni: 0,1 mol, cioè 9650 C. A 2 coulomb al secondo servono 4825 s. Contando un solo elettrone per ione si trova la metà.
+
+@ redox c
+? Quante moli di elettroni servono per depositare 0,5 mol di alluminio da ioni Al³⁺?
+= 1,5 mol
+- 0,17 mol
+- 0,5 mol
+- 1 mol
+- 3 mol
+! Ogni ione Al³⁺ prende tre elettroni: 0,5 · 3 = 1,5 mol.
+
+@ equilibrio c
+? Per H₂ + I₂ ⇌ 2 HI all’equilibrio si misurano [H₂] = 0,1 M, [I₂] = 0,2 M e [HI] = 1 M. Quanto vale Kc?
+= 50
+- 0,02
+- 5
+- 25
+- 100
+! Kc = [HI]²/([H₂][I₂]) = 1 : 0,02 = 50. Capovolgendo prodotti e reagenti viene 0,02, la costante della reazione inversa.
+
+@ equilibrio c
+? Una reazione ha v = k[A]²[B]. Se si raddoppiano sia [A] sia [B], di quante volte cresce la velocità?
+= 8 volte
+- 2 volte
+- 4 volte
+- 6 volte
+- 16 volte
+! [A] conta al quadrato e porta un fattore 4, [B] un fattore 2: in tutto 4 · 2 = 8.
+
+@ equilibrio c
+? Un sale poco solubile AB ha Kps = 1 · 10⁻¹⁰ mol²/L². Qual è la sua solubilità in acqua pura?
+= 10⁻⁵ M
+- 10⁻¹⁰ M
+- 10⁻²⁰ M
+- 2 · 10⁻⁵ M
+- 5 · 10⁻¹¹ M
+! Sciogliendosi dà uguali concentrazioni dei due ioni, quindi Kps = s² e s = √10⁻¹⁰ = 10⁻⁵ M. Dimezzare il Kps non è fare la radice.
+
+@ termochimica c
+? Un combustibile libera 800 kJ per ogni mole bruciata. Quanta energia si ottiene da 4 g, se la massa molare è 16 g/mol?
+= 200 kJ
+- 50 kJ
+- 400 kJ
+- 3200 kJ
+- 12 800 kJ
+! 4 : 16 = 0,25 mol, e 0,25 · 800 = 200 kJ. Moltiplicare per i grammi dà 3200, ma il dato è per mole.
+
+@ termochimica c
+? Per A → B ΔH = −50 kJ/mol e per B → C ΔH = +20 kJ/mol. Quanto vale ΔH per A → C?
+= −30 kJ/mol
+- −70 kJ/mol
+- +20 kJ/mol
+- +30 kJ/mol
+- +70 kJ/mol
+! Per la legge di Hess i valori dei passaggi si sommano con il loro segno: −50 + 20 = −30. Il percorso non conta, contano partenza e arrivo.
+
+@ termochimica c
+? I legami rotti nei reagenti richiedono 900 kJ/mol e quelli formati nei prodotti ne liberano 1100. Quanto vale il ΔH della reazione?
+= −200 kJ/mol
+- −2000 kJ/mol
+- −100 kJ/mol
+- +200 kJ/mol
+- +2000 kJ/mol
+! Rompere costa, formare libera: 900 − 1100 = −200 kJ/mol. I legami nuovi sono più forti di quelli vecchi, quindi la reazione è esotermica.
+
+@ termochimica c
+? Per fondere una mole di ghiaccio a 0 °C (273 K) servono 6 kJ. Quanto vale circa la variazione di entropia dell’acqua?
+= +22 J/(mol·K)
+- −22 J/(mol·K)
+- +0,022 J/(mol·K)
+- +46 J/(mol·K)
+- +1638 J/(mol·K)
+! A temperatura costante ΔS = Q/T = 6000 : 273 ≈ 22 J/(mol·K). È positiva perché nel liquido le molecole sono più libere. La temperatura va in kelvin.
+
+@ termochimica c
+? Quanto calore serve per scaldare 200 g di acqua da 20 °C a 45 °C? (calore specifico 4,2 J/(g·°C))
+= 21 kJ
+- 0,84 kJ
+- 16,8 kJ
+- 37,8 kJ
+- 54,6 kJ
+! Q = m · c · ΔT = 200 · 4,2 · 25 = 21 000 J, cioè 21 kJ. Conta la differenza di temperatura: con 45 al posto di 25 viene 37,8.
+
+@ organica c
+? Quanti atomi di idrogeno ha un alcano a catena aperta con 8 atomi di carbonio?
+= 18
+- 8
+- 14
+- 16
+- 20
+! La formula generale è CₙH₂ₙ₊₂: 2 · 8 + 2 = 18. Con 16 atomi sarebbe un alchene oppure un cicloalcano.
+
+@ organica c
+? Quante moli di H₂ servono per saturare del tutto 0,5 mol di un acido grasso con 3 doppi legami nella catena?
+= 1,5 mol
+- 0,5 mol
+- 1 mol
+- 2 mol
+- 3 mol
+! Ogni doppio legame C=C prende una molecola di H₂: 0,5 · 3 = 1,5 mol. Il gruppo carbossilico in queste condizioni non reagisce.
+
+@ organica c
+? Un peptide è formato da 10 amminoacidi in una catena aperta. Quante molecole di acqua si sono liberate nel formarlo?
+= 9
+- 1
+- 5
+- 10
+- 11
+! Ogni legame peptidico libera una molecola di acqua, e per unire 10 amminoacidi in fila bastano 9 legami.

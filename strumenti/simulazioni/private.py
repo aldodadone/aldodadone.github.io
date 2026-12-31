@@ -227,7 +227,8 @@ if __name__ == '__main__':
         if materia in ('biologia', 'chimica', 'fisica'):
             gruppi['it'] += [*riprese(materia), *simulatore(materia)]
             gruppi['en'] += altre_inglesi(materia)
-        gruppi['it'] += teoria.private(materia)
+        gruppi['it'] += [*teoria.private(materia), *teoria.private(materia, 'calcoli')]
+        gruppi['en'] += teoria.private(materia, 'en')
         if materia == 'logica':
             for lingua, disegnate in con_figure().items():
                 gruppi[lingua] += disegnate
