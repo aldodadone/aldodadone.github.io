@@ -409,7 +409,7 @@ class Banco:
         for a in self.argomenti:
             # le chiavi in ordine stabile, per diff leggibili
             a.esercizi = [
-                {chiave: e[chiave] for chiave in ('id', 'tipo', 'domanda', 'opzioni', 'risposta', 'vera', 'risposte', 'valore', 'unita', 'tolleranza', 'spiegazione', 'passaggi') if chiave in e}
+                {chiave: e[chiave] for chiave in ('id', 'tipo', 'domanda', 'opzioni', 'risposta', 'vera', 'risposte', 'valore', 'unita', 'tolleranza', 'spiegazione', 'passaggi', 'r') if chiave in e}
                 for e in map(rifinisci, a.esercizi)
             ]
         dati = {

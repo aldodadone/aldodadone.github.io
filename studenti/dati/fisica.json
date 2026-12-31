@@ -7842,7 +7842,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La media riduce gli errori casuali, che vanno un po’ su e un po’ giù. Un errore sistematico va sempre dalla stessa parte: bisogna tarare la bilancia.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0422",
@@ -7857,7 +7858,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il primo intervallo va da 9,8 a 10,2 e il secondo da 10,1 a 10,5: fra 10,1 e 10,2 si sovrappongono.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0423",
@@ -7872,7 +7874,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Conta l’errore relativo: 1% per la prima, contro 5%, 5%, 4% e 10%. L’unità di misura non c’entra.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0424",
@@ -7887,7 +7890,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Se il raggio raddoppia la superficie diventa 4 volte più grande e il volume 8: ogni parte interna ha meno membrana a disposizione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0425",
@@ -7902,7 +7906,8 @@
      ],
      "risposta": 3,
      "spiegazione": "k = E/x²: si dividono i joule per i metri al quadrato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0426",
@@ -7917,7 +7922,8 @@
      ],
      "risposta": 1,
      "spiegazione": "a · s si misura in m²/s², come v². Nelle altre i due membri hanno unità diverse.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0427",
@@ -7932,7 +7938,8 @@
      ],
      "risposta": 4,
      "spiegazione": "y = k/x²: con 3x al posto di x il denominatore diventa 9x².",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mis-0428",
@@ -7947,7 +7954,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Per descrivere uno spostamento servono anche direzione e verso; per le altre basta un numero con la sua unità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -15355,7 +15363,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La gravità non smette mai di agire: se l’accelerazione fosse zero la palla resterebbe ferma lassù.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0400",
@@ -15370,7 +15379,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il moto in verticale è lo stesso per tutte e due: la velocità orizzontale non cambia il tempo di caduta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0401",
@@ -15385,7 +15395,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Cambia la direzione della velocità, quindi un’accelerazione c’è: è quella centripeta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0402",
@@ -15400,7 +15411,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Base per altezza vuol dire tempo per velocità, cioè spazio. L’accelerazione è invece la pendenza.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0403",
@@ -15415,7 +15427,8 @@
      ],
      "risposta": 4,
      "spiegazione": "s = v²/(2a): lo spazio dipende dal quadrato della velocità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0404",
@@ -15430,7 +15443,8 @@
      ],
      "risposta": 1,
      "spiegazione": "I segni opposti dicono che l’accelerazione va contro il moto: il modulo della velocità diminuisce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0405",
@@ -15445,7 +15459,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Le velocità si sommano con il loro segno: 20 + 1 e 20 − 1.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "cin-0406",
@@ -15460,7 +15475,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Fanno tutti e due un giro nello stesso tempo, ma il bordo percorre una circonferenza più lunga.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -24445,7 +24461,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Azione e reazione hanno sempre lo stesso modulo. A parità di forza accelera di più chi ha meno massa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0486",
@@ -24460,7 +24477,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La variazione di quantità di moto è la stessa: distribuita su un tempo più lungo richiede una forza più piccola.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0487",
@@ -24475,7 +24493,8 @@
      ],
      "risposta": 0,
      "spiegazione": "A velocità costante l’accelerazione è zero: la spinta della bilancia equilibra esattamente il peso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0488",
@@ -24490,7 +24509,8 @@
      ],
      "risposta": 4,
      "spiegazione": "A 400 km di quota la gravità è ancora circa il 90% di quella a terra. Astronauta e stazione cadono insieme, senza premersi a vicenda.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0489",
@@ -24505,7 +24525,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La cassa è in equilibrio: l’attrito statico si adegua alla spinta fino al suo valore massimo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0490",
@@ -24520,7 +24541,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Velocità costante vuol dire risultante nulla: l’aria spinge verso l’alto quanto la gravità tira verso il basso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0491",
@@ -24535,7 +24557,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il momento è forza per braccio: raddoppiando il braccio basta metà forza.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "din-0492",
@@ -24550,7 +24573,8 @@
      ],
      "risposta": 0,
      "spiegazione": "F = ma: a forza costante corrisponde accelerazione costante, e la velocità continua a cambiare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -32287,7 +32311,8 @@
      ],
      "risposta": 4,
      "spiegazione": "E = p²/(2m), quindi a parità di energia p cresce con la radice della massa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0415",
@@ -32302,7 +32327,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il lavoro contro la gravità dipende solo dal dislivello; la rampa lo distribuisce su più metri.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0416",
@@ -32317,7 +32343,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Senza spostamento non c’è lavoro sulla valigia. I muscoli consumano energia per restare contratti, che diventa calore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0417",
@@ -32332,7 +32359,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La forza cambia la direzione della velocità ma non il suo modulo: l’energia cinetica resta uguale.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0418",
@@ -32347,7 +32375,8 @@
      ],
      "risposta": 4,
      "spiegazione": "L’energia totale si conserva: qui si trasforma in energia termica di freni, gomme e asfalto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0419",
@@ -32362,7 +32391,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Senza attrito conta solo la differenza di altezza. Il tempo di discesa invece può essere diverso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0420",
@@ -32377,7 +32407,8 @@
      ],
      "risposta": 0,
      "spiegazione": "L’energia totale è sempre la stessa; in basso è quasi tutta cinetica.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ene-0421",
@@ -32392,7 +32423,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Una parte dell’energia cinetica deforma e scalda i corpi. La quantità di moto resta uguale se non ci sono forze esterne.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -40923,7 +40955,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La portata si conserva, quindi dove il vaso è stretto il sangue corre di più; per Bernoulli lì la pressione scende.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0458",
@@ -40938,7 +40971,8 @@
      ],
      "risposta": 2,
      "spiegazione": "I capillari sono miliardi e in parallelo: conta la somma delle sezioni. La lentezza lascia tempo agli scambi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0459",
@@ -40953,7 +40987,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il ghiaccio sposta un volume d’acqua che pesa quanto lui: sciogliendosi diventa proprio quel volume.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0460",
@@ -40968,7 +41003,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La spinta deve sempre uguagliare il peso: con acqua più densa basta spostarne un volume minore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0461",
@@ -40983,7 +41019,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La spinta dipende dal volume di liquido spostato, non dal materiale del corpo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0462",
@@ -40998,7 +41035,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Aspirando si abbassa la pressione nella cannuccia: a spingere su il liquido è l’aria intorno al bicchiere.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0463",
@@ -41013,7 +41051,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La pressione è la stessa sui due pistoni. Il volume spostato è uguale, quindi il pistone largo fa poca strada.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "flu-0464",
@@ -41028,7 +41067,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Le molecole si attirano e la superficie si comporta come una pellicola tesa. A parità di volume la sfera ha la superficie più piccola.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -48199,7 +48239,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il calore ceduto dietro è quello tolto davanti più il lavoro del motore: nel complesso la stanza riceve energia.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0379",
@@ -48214,7 +48255,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il corpo sente il calore che perde, non la temperatura dell’oggetto. La ceramica conduce meglio del tessuto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0380",
@@ -48229,7 +48271,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Un grammo di vapore che condensa cede circa 2260 J, prima ancora di raffreddarsi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0381",
@@ -48244,7 +48287,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Per scaldarla o raffreddarla di un grado serve molta energia: il mare accumula e restituisce calore lentamente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0382",
@@ -48259,7 +48303,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Per un gas perfetto l’energia interna dipende solo dalla temperatura: il calore assorbito diventa tutto lavoro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0383",
@@ -48274,7 +48319,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La compressione è così rapida che il calore non fa in tempo a uscire: il lavoro scalda l’aria.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0384",
@@ -48289,7 +48335,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È il secondo principio: vale anche per una macchina ideale senza attriti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0385",
@@ -48304,7 +48351,8 @@
      ],
      "risposta": 3,
      "spiegazione": "A decidere il passaggio di calore è solo la differenza di temperatura, non la quantità di energia contenuta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -56728,7 +56776,8 @@
      ],
      "risposta": 3,
      "spiegazione": "In parallelo ognuna ha la tensione piena della sorgente, qualunque cosa succeda alle altre.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0456",
@@ -56743,7 +56792,8 @@
      ],
      "risposta": 4,
      "spiegazione": "In serie la resistenza è 4 volte quella in parallelo, quindi la potenza totale è un quarto. La corrente è la stessa in tutte e due.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0457",
@@ -56758,7 +56808,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La corrente passa se c’è una differenza di potenziale. Se toccasse anche un altro cavo o il palo sarebbe diverso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0458",
@@ -56773,7 +56824,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il campo indica la forza su una carica positiva: su una negativa la forza è opposta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0459",
@@ -56788,7 +56840,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Se ci fosse un campo le cariche si muoverebbero ancora. È il motivo per cui un’auto protegge dai fulmini.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0460",
@@ -56803,7 +56856,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La perdita nei cavi è RI²: con una tensione 10 volte più alta la corrente è un decimo e la perdita un centesimo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0461",
@@ -56818,7 +56872,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La carica non può andare via; siccome V = Q/C, se C cresce V scende.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ele-0462",
@@ -56833,7 +56888,8 @@
      ],
      "risposta": 2,
      "spiegazione": "P = V²/R: raddoppia anche la corrente, quindi i due effetti si moltiplicano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -66046,7 +66102,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La forza di Lorentz è sempre perpendicolare alla velocità: cambia la direzione, non il modulo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0491",
@@ -66061,7 +66118,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il segno della carica decide il verso; il raggio è mv/(qB) e la massa dell’elettrone è circa 1800 volte minore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0492",
@@ -66076,7 +66134,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il flusso cambia nel rame e nascono correnti che, per la legge di Lenz, si oppongono al movimento.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0493",
@@ -66091,7 +66150,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il campo c’è, ma per indurre corrente nel secondario deve cambiare nel tempo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0494",
@@ -66106,7 +66166,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Ognuno sta nel campo dell’altro e la forza è diretta verso l’altro filo. Con versi opposti si respingono.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0495",
@@ -66121,7 +66182,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Conta quanto in fretta cambia il flusso, non quanto è grande.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0496",
@@ -66136,7 +66198,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il campo è di 1,5-3 T, decine di migliaia di volte quello terrestre: un oggetto può diventare un proiettile.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mag-0497",
@@ -66151,7 +66214,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il ferro si magnetizza e rinforza il campo anche di centinaia di volte. Il rame non ha questo effetto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -74076,7 +74140,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La frequenza è decisa dalla sorgente. Cambia la velocità e con lei la lunghezza d’onda.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0424",
@@ -74091,7 +74156,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La diffrazione si nota quando la lunghezza d’onda è simile all’ostacolo: decimetri per la voce, meno di un millesimo di millimetro per la luce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0425",
@@ -74106,7 +74172,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La cresta di una incontra il ventre dell’altra: è interferenza distruttiva.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0426",
@@ -74121,7 +74188,8 @@
      ],
      "risposta": 4,
      "spiegazione": "T = 2π√(L/g): se g diminuisce il pendolo oscilla più lentamente. La massa non conta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0427",
@@ -74136,7 +74204,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È la risonanza: a ogni oscillazione il suono aggiunge un po’ di energia al momento giusto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0428",
@@ -74151,7 +74220,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Fra aria e tessuti la differenza è così grande che il suono non passerebbe. Il gel ha proprietà simili ai tessuti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0429",
@@ -74166,7 +74236,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Il suono è più intenso ma la nota è la stessa: quella dipende da lunghezza, tensione e massa della corda.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ond-0430",
@@ -74181,7 +74252,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con più tensione le onde viaggiano più veloci e la frequenza sale. Allungare, appesantire o allentare la rende più grave.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   },
@@ -81372,7 +81444,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La diffusione è molto più forte per le lunghezze d’onda corte. Al tramonto, dopo tanta aria, resta soprattutto il rosso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0385",
@@ -81387,7 +81460,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Un oggetto rosso riflette solo la luce rossa e assorbe il resto: se arriva solo verde non torna quasi nulla.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0386",
@@ -81402,7 +81476,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Ogni punto della lente contribuisce a tutta l’immagine: coprendone metà passa solo meno luce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0387",
@@ -81417,7 +81492,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La riflessione totale avviene solo passando da un mezzo più rifrangente a uno meno, con un angolo oltre quello limite.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0388",
@@ -81432,7 +81508,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Più vicino del fuoco i raggi escono divergenti: si vede un’immagine virtuale, diritta e ingrandita.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0389",
@@ -81447,7 +81524,8 @@
      ],
      "risposta": 4,
      "spiegazione": "L’occhio fa convergere troppo i raggi: la lente divergente li apre un poco e sposta l’immagine indietro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0390",
@@ -81462,7 +81540,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Più intensità vuol dire più fotoni, non fotoni più energetici: l’energia di ciascuno dipende dalla frequenza.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ott-0391",
@@ -81477,7 +81556,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’energia cresce con la frequenza: radio, microonde, visibile, ultravioletto, raggi X.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     }
    ]
   }

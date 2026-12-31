@@ -1,9 +1,9 @@
 // Scelta rapida: che cosa fare, di quale materia, a che livello, su quali argomenti e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612311500';
-import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, nomeArgomenti, nomeLivelli, quanteIn, ricordaLivelli } from './scelte.js?v=202612311500';
-import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612311500';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612311500';
+import { esc } from './comune.js?v=202612311600';
+import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, nomeArgomenti, nomeLivelli, quanteIn, ricordaLivelli } from './scelte.js?v=202612311600';
+import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612311600';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612311600';
 
 const CHIAVE = 'aldodadone.scelta.v2';
 const COSA = [

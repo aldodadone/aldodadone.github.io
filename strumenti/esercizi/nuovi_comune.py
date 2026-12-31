@@ -33,7 +33,10 @@ def strumenti(b, gia_dette=()):
         for domanda, giusta, sbagliate, spiega in voci:
             if len({giusta, *sbagliate}) != 5:
                 raise ValueError(f'{arg}: servono cinque opzioni diverse: {domanda[:60]}')
+            prima = len(a.esercizi)
             a._consegna(domanda, [giusta, *sbagliate], giusta, spiega, [], giusta)
+            for e in a.esercizi[prima:]:
+                e['r'] = 2  # ragionamento, ma più semplice di quello d'esame (1)
 
     return serie, quiz
 

@@ -7635,7 +7635,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Per smentire «tutti» basta un solo caso contrario, non serve che lo siano tutti.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-558",
@@ -7649,7 +7650,8 @@
           ],
           "risposta": 2,
           "spiegazione": "«Nessuno» si smentisce trovandone almeno uno.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-559",
@@ -7663,7 +7665,8 @@
           ],
           "risposta": 2,
           "spiegazione": "La strada può bagnarsi anche in altri modi; invece se fosse piovuto sarebbe bagnata per forza.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-560",
@@ -7677,7 +7680,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Lo sconto si calcola sul prezzo già aumentato: 1,1 · 0,9 = 0,99.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-561",
@@ -7691,7 +7695,8 @@
           ],
           "risposta": 3,
           "spiegazione": "√5 non è il quadrato di nessuna frazione; gli altri si scrivono tutti come frazione.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-562",
@@ -7705,7 +7710,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Pari più dispari fa sempre dispari; gli altri risultati sono tutti divisibili per 2.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-563",
@@ -7719,7 +7725,8 @@
           ],
           "risposta": 3,
           "spiegazione": "A tutte manca un solo pezzo per arrivare a 1, e a 7/8 manca il pezzo più piccolo, 1/8.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-564",
@@ -7733,7 +7740,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Per un numero fra 0 e 1 il quadrato rimpicciolisce, la radice ingrandisce ma resta sotto 1, il reciproco supera 1.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-565",
@@ -7747,7 +7755,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Manca il doppio prodotto 2ab: con a = b = 1 si avrebbe 4 = 2.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-566",
@@ -7761,7 +7770,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Se la parte comune è tutto A, ogni elemento di A sta anche in B.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-567",
@@ -7775,7 +7785,8 @@
           ],
           "risposta": 0,
           "spiegazione": "1 + 3 + 2 = 6 è multiplo di 3 e 32 è multiplo di 4.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-568",
@@ -7789,7 +7800,8 @@
           ],
           "risposta": 2,
           "spiegazione": "L’area dipende dal quadrato del lato: 2² = 4.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-569",
@@ -7803,7 +7815,8 @@
           ],
           "risposta": 0,
           "spiegazione": "La somma cresce di 5 per ogni valore, e dividendo per il loro numero resta 5.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "ins-570",
@@ -7817,7 +7830,8 @@
           ],
           "risposta": 2,
           "spiegazione": "La media usa la grandezza di tutti i valori, la mediana solo la loro posizione.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     },
@@ -13241,7 +13255,8 @@
           ],
           "risposta": 0,
           "spiegazione": "(x − 2)(x + 5) = x² + 3x − 10: la somma delle soluzioni, −3, cambia segno davanti a x.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-406",
@@ -13255,7 +13270,8 @@
           ],
           "risposta": 1,
           "spiegazione": "La somma è 7 e il prodotto 12: x² − 7x + 12 = 0.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-407",
@@ -13269,7 +13285,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Per dividere per x bisogna supporre x ≠ 0: conviene scrivere x(x − 5) = 0.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-408",
@@ -13283,7 +13300,8 @@
           ],
           "risposta": 2,
           "spiegazione": "La radice quadrata reale non è mai negativa; elevando al quadrato si crea la falsa soluzione 9.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-409",
@@ -13297,7 +13315,8 @@
           ],
           "risposta": 3,
           "spiegazione": "La seconda equazione è il doppio della prima: dice la stessa cosa.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-410",
@@ -13311,7 +13330,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Se x + y fa 4, il doppio fa 8 e non 9: le due rette sono parallele.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-411",
@@ -13325,7 +13345,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Un quadrato non è mai negativo e, sommando 4, il risultato è sempre positivo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-412",
@@ -13339,7 +13360,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Dividendo per un numero negativo il verso si inverte.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-413",
@@ -13353,7 +13375,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Le soluzioni reali sono i punti in cui la parabola incontra l’asse x: qui non ce ne sono.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-414",
@@ -13367,7 +13390,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Si divide per 3b: a/b = 2/3.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-415",
@@ -13381,7 +13405,8 @@
           ],
           "risposta": 2,
           "spiegazione": "1/f = (p + q)/pq, e rovesciando la frazione si trova f.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "equ-416",
@@ -13395,7 +13420,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Se la seconda costa 100 la prima costa 120: 20 su 120 è circa il 16,7%.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     },
@@ -19156,7 +19182,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Cambia segno l’ordinata di ogni punto e l’ascissa resta la stessa.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-435",
@@ -19170,7 +19197,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Il valore che stava in x ora sta in −x: destra e sinistra si scambiano.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-436",
@@ -19184,7 +19212,8 @@
           ],
           "risposta": 3,
           "spiegazione": "L’esponenziale supera qualunque potenza, anche se all’inizio può essere più piccolo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-437",
@@ -19198,7 +19227,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Se cresce sempre, a valori diversi di x corrispondono valori diversi di y.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-438",
@@ -19212,7 +19242,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Nell’inversa x e y si scambiano i ruoli.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-439",
@@ -19226,7 +19257,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Ricavando y si ottiene y = 3x + 2,5: stesso coefficiente angolare, 3.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-440",
@@ -19240,7 +19272,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Una funzione pari dà lo stesso valore a x e a −x.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-441",
@@ -19254,7 +19287,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Una funzione dispari cambia segno insieme a x.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-442",
@@ -19268,7 +19302,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Ogni anno si moltiplica per 1,05: l’aumento cresce insieme alla quantità.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-443",
@@ -19282,7 +19317,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Il seno è lo stesso per 30° e per il suo supplementare, 180° − 30°.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-444",
@@ -19296,7 +19332,8 @@
           ],
           "risposta": 0,
           "spiegazione": "sin² x + cos² x = 1, quindi sin² x = 1.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-445",
@@ -19310,7 +19347,8 @@
           ],
           "risposta": 0,
           "spiegazione": "3² + (−4)² = 25 = 5².",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "fun-446",
@@ -19324,7 +19362,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Dividendo 1 per numeri sempre più grandi si ottengono numeri sempre più piccoli ma positivi.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     },
@@ -24102,7 +24141,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Se la pendenza è sempre zero il valore non cambia mai, ma può essere qualunque numero.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-366",
@@ -24116,7 +24156,8 @@
           ],
           "risposta": 3,
           "spiegazione": "La funzione cresce sia prima sia dopo lo zero: la derivata si annulla ma non cambia segno.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-367",
@@ -24130,7 +24171,8 @@
           ],
           "risposta": 2,
           "spiegazione": "A sinistra la pendenza è −1 e a destra 1: nel punto c’è uno spigolo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-368",
@@ -24144,7 +24186,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Una derivata positiva dice che f cresce, non che f è positiva.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-369",
@@ -24158,7 +24201,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Regola del prodotto: derivata del primo per il secondo, più il primo per la derivata del secondo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-370",
@@ -24172,7 +24216,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Si deriva il quadrato e poi si moltiplica per la derivata del seno.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-371",
@@ -24186,7 +24231,8 @@
           ],
           "risposta": 0,
           "spiegazione": "L’esponenziale resta uguale e si moltiplica per la derivata dell’esponente.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-372",
@@ -24200,7 +24246,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Derivata dell’argomento diviso l’argomento.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-373",
@@ -24214,7 +24261,8 @@
           ],
           "risposta": 2,
           "spiegazione": "L’accelerazione è la derivata della velocità, e la derivata di una costante è zero.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-374",
@@ -24228,7 +24276,8 @@
           ],
           "risposta": 3,
           "spiegazione": "La concavità è verso l’alto; la funzione può comunque scendere, come x² per x < 0.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-375",
@@ -24242,7 +24291,8 @@
           ],
           "risposta": 2,
           "spiegazione": "La differenza ha derivata nulla, quindi non cambia lungo l’intervallo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "der-376",
@@ -24256,7 +24306,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Dice di quanto cresce il costo producendo un’unità in più.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     },
@@ -29012,7 +29063,8 @@
           ],
           "risposta": 3,
           "spiegazione": "L’esponenziale cresce più in fretta di qualunque potenza.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-349",
@@ -29026,7 +29078,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Il logaritmo cresce molto più lentamente di x.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-350",
@@ -29040,7 +29093,8 @@
           ],
           "risposta": 3,
           "spiegazione": "(1 + a/x)ˣ tende a eᵃ, qui con a = 2.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-351",
@@ -29054,7 +29108,8 @@
           ],
           "risposta": 3,
           "spiegazione": "(1 + a/x)ˣ tende a eᵃ, qui con a = −1.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-352",
@@ -29068,7 +29123,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Da destra vale 1 e da sinistra −1: i due limiti sono diversi.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-353",
@@ -29082,7 +29138,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Il seno continua a oscillare fra −1 e 1 senza avvicinarsi a un valore.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-354",
@@ -29096,7 +29153,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Il numeratore resta fra −1 e 1 mentre il denominatore cresce senza limite.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-355",
@@ -29110,7 +29168,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Il denominatore è un quadrato: si avvicina a 0 restando positivo da tutte e due le parti.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-356",
@@ -29124,7 +29183,8 @@
           ],
           "risposta": 1,
           "spiegazione": "1/x − 1/x² = (x − 1)/x²: il numeratore tende a −1, il denominatore a 0 restando positivo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-357",
@@ -29138,7 +29198,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Due infiniti che si sottraggono possono dare qualunque risultato; gli altri casi sono già decisi.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-358",
@@ -29152,7 +29213,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Per passare da un valore negativo a uno positivo deve attraversare lo zero, ma può farlo anche più volte.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-359",
@@ -29166,7 +29228,8 @@
           ],
           "risposta": 0,
           "spiegazione": "Il limite descrive i valori vicini al punto, non quello nel punto.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "lim-360",
@@ -29180,7 +29243,8 @@
           ],
           "risposta": 2,
           "spiegazione": "L’asintoto descrive il comportamento lontano; il grafico può anche attraversarlo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     },
@@ -33277,7 +33341,8 @@
           ],
           "risposta": 1,
           "spiegazione": "2x è la derivata di x²: si riconosce la derivata di una funzione composta.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-311",
@@ -33291,7 +33356,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Per parti: x · eˣ meno l’integrale di eˣ. Derivando eˣ(x − 1) si torna a x · eˣ.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-312",
@@ -33305,7 +33371,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Derivando x ln x − x si ottiene ln x + 1 − 1.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-313",
@@ -33319,7 +33386,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Al numeratore c’è la derivata del denominatore: il risultato è un logaritmo.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-314",
@@ -33333,7 +33401,8 @@
           ],
           "risposta": 2,
           "spiegazione": "La derivata di arctan x è proprio 1/(1 + x²).",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-315",
@@ -33347,7 +33416,8 @@
           ],
           "risposta": 2,
           "spiegazione": "Aggiungendo una costante la derivata non cambia.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-316",
@@ -33361,7 +33431,8 @@
           ],
           "risposta": 3,
           "spiegazione": "F(a) − F(b) è l’opposto di F(b) − F(a).",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-317",
@@ -33375,7 +33446,8 @@
           ],
           "risposta": 3,
           "spiegazione": "Le due regioni hanno la stessa area ma segni opposti; l’area vera è 4.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-318",
@@ -33389,7 +33461,8 @@
           ],
           "risposta": 3,
           "spiegazione": "In ogni punto l’altezza della regione è la differenza fra la funzione sopra e quella sotto.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-319",
@@ -33403,7 +33476,8 @@
           ],
           "risposta": 1,
           "spiegazione": "Una primitiva di cos t è sin t, e sin 0 = 0.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         },
         {
           "id": "int-320",
@@ -33417,7 +33491,8 @@
           ],
           "risposta": 2,
           "spiegazione": "In ogni istante esce portata per tempo: l’integrale somma tutti questi contributi.",
-          "passaggi": []
+          "passaggi": [],
+          "r": 2
         }
       ]
     }

@@ -186,3 +186,18 @@ export function dataBreve(ts) {
     return '';
   }
 }
+
+// Almeno 4 domande su 10 sono di teoria e ragionamento, in allenamenti e prove:
+// `r` vale 1 per quelle a livello d'esame, 2 per quelle più semplici, che entrano
+// quando le prime non bastano.
+export const quotaRagionamento = (n) => Math.ceil(n * 0.4);
+
+// Le prime `n` di una fila già in ordine, con la quota di ragionamento garantita.
+export function conRagionamento(fila, n) {
+  const prese = new Set(fila.filter((d) => d.r).sort((a, b) => a.r - b.r).slice(0, quotaRagionamento(n)));
+  for (const d of fila) {
+    if (prese.size >= n) break;
+    prese.add(d);
+  }
+  return [...prese];
+}

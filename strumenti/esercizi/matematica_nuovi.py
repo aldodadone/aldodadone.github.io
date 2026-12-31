@@ -73,7 +73,10 @@ def aggiungi(m):
 
     def quiz(arg, voci):
         for domanda, giusta, sbagliate, spiega in voci:
+            prima = len(argomenti[arg].esercizi)
             argomenti[arg].scelta(domanda, [giusta, *sbagliate], giusta, spiega, [])
+            for e in argomenti[arg].esercizi[prima:]:
+                e['r'] = 2  # ragionamento, ma più semplice di quello d'esame (1)
 
     # ================================================================ insiemi
     A = 'insiemi'

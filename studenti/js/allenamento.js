@@ -7,10 +7,11 @@ import {
   verificaNumero,
   verificaTesto,
   numeroIt,
-  esc
-} from './comune.js?v=202612311500';
-import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311500';
-import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311500';
+  esc,
+  conRagionamento
+} from './comune.js?v=202612311600';
+import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311600';
+import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311600';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -176,7 +177,7 @@ function riprendi(s) {
 // Ogni livello scelto ha lo stesso spazio, anche se ha meno domande, e quelle
 // scritte una per una si alternano a quelle nate da una scheda, che sono molte
 // di più. Due domande sulla stessa scheda (`tema`) arrivano solo se non ce n'è altre.
-function pesca(fra, n) {
+function alterna(fra) {
   const file = new Map();
   for (const e of mescola(fra)) {
     const fila = `${e._livello}${e.tema || e.serie ? ' scheda' : ''}`;
@@ -187,7 +188,7 @@ function pesca(fra, n) {
   const doppie = [];
   const temi = new Set();
   let aperte = mescola([...file.values()]);
-  while (prese.length < n && aperte.length) {
+  while (aperte.length) {
     for (const fila of aperte) {
       const e = fila.pop();
       if (e.tema && temi.has(e.tema)) doppie.push(e);
@@ -198,7 +199,11 @@ function pesca(fra, n) {
     }
     aperte = aperte.filter((f) => f.length);
   }
-  return mescola([...prese, ...doppie].slice(0, n));
+  return [...prese, ...doppie];
+}
+
+function pesca(fra, n) {
+  return mescola(conRagionamento(alterna(fra), n));
 }
 
 // I tre argomenti che vanno peggio, o ancora poco provati. Prima le domande
@@ -219,13 +224,13 @@ function piuUtili(quante) {
     mescola([...conti]).sort((a, b) => quota(a) - quota(b)).slice(0, 3).map(([id]) => id)
   );
   const suoi = banca.filter((e) => scelti.has(e._arg));
-  const gruppo = pesca(suoi, suoi.length);
+  const gruppo = alterna(suoi);
   const n = Math.min(quante, gruppo.length);
   const errori = gruppo.filter((e) => salvati.get(e.id) === false).slice(0, Math.ceil(n / 2));
   const presi = new Set(errori);
   const nuove = gruppo.filter((e) => !salvati.has(e.id));
   const altre = gruppo.filter((e) => salvati.has(e.id) && !presi.has(e));
-  return mescola([...errori, ...nuove, ...altre].slice(0, n));
+  return mescola(conRagionamento([...errori, ...nuove, ...altre], n));
 }
 
 // ---------------------------------------------------------- scelta iniziale
@@ -310,13 +315,11 @@ function scegli() {
     const salvati = esitiSalvati(MATERIA, banca);
     gruppi = {
       tutte: banca,
-      difficili: banca.filter((e) => e.r),
       nuove: banca.filter((e) => !salvati.has(e.id)),
       errori: banca.filter((e) => salvati.get(e.id) === false)
     };
     const quali = [
       ['tutte', 'Tutte, mescolate'],
-      ['difficili', 'Solo teoria e ragionamento'],
       ['nuove', 'Solo quelle mai fatte'],
       ['errori', 'Solo quelle che ho sbagliato']
     ].filter(([g]) => g === 'tutte' || (gruppi[g].length && gruppi[g].length < banca.length));

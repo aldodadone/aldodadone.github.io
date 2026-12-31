@@ -7561,7 +7561,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Una sostanza pura fonde a una temperatura fissa. Un intervallo largo segnala più componenti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0404",
@@ -7576,7 +7577,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Finché c’è liquido l’energia serve a vincere le attrazioni fra molecole, non a farle muovere più in fretta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0405",
@@ -7591,7 +7593,8 @@
      ],
      "risposta": 1,
      "spiegazione": "In CO₂ ci sono il doppio degli atomi di ossigeno per ogni carbonio: rapporti fra numeri interi piccoli.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0406",
@@ -7606,7 +7609,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La massa totale si conserva: quella in più è l’ossigeno, che prima era nell’aria.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0407",
@@ -7621,7 +7625,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Scaldando, evapora prima quello che bolle a 65 °C. Gli altri metodi non separano una soluzione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0408",
@@ -7636,7 +7641,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Cuocendo, le proteine cambiano struttura in modo che non torna indietro. Negli altri casi le molecole restano le stesse.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0409",
@@ -7651,7 +7657,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il solvente trascina con sé le sostanze che ci stanno meglio; quelle trattenute dalla carta restano in basso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0410",
@@ -7666,7 +7673,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Nel ghiaccio i legami a idrogeno tengono le molecole in una rete larga e piena di vuoti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0411",
@@ -9116,7 +9124,8 @@
      ],
      "risposta": 4,
      "spiegazione": "A parità di volume, una massa diversa vuol dire densità diversa. Sul resto non si può dire niente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0492",
@@ -9131,7 +9140,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Gli atomi sono gli stessi ma vibrano di più e stanno più distanti: la densità diminuisce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0493",
@@ -9146,7 +9156,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La cera e l’ossigeno diventano CO₂ e vapore, che restano nel barattolo. La massa totale si conserva.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0494",
@@ -9161,7 +9172,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Nella soluzione gli ioni sono sciolti uno per uno. Serve distillare, oppure una membrana finissima.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0495",
@@ -9176,7 +9188,8 @@
      ],
      "risposta": 3,
      "spiegazione": "I gas si mescolano del tutto. Il latte e il sangue sembrano uniformi, ma al microscopio si vedono goccioline e cellule.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0496",
@@ -9191,7 +9204,8 @@
      ],
      "risposta": 2,
      "spiegazione": "È una sublimazione: a pressione normale la CO₂ non esiste come liquido.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0497",
@@ -9206,7 +9220,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Con più pressione sul liquido, le molecole hanno bisogno di più energia per passare a vapore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0498",
@@ -9221,7 +9236,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Sono tutte e due sostanze pure. Solo il composto però si può scomporre in sostanze più semplici.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0499",
@@ -9236,7 +9252,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La densità decide chi sta sopra. Che i due liquidi non si mescolino dipende invece dalla polarità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0500",
@@ -9251,7 +9268,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Il solido è una sostanza nuova, un precipitato. Il ferro rovente emette luce ma raffreddandosi torna com’era.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0501",
@@ -9266,7 +9284,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il vapore acqueo è invisibile. A contatto con l’aria più fredda condensa in goccioline.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0502",
@@ -9281,7 +9300,8 @@
      ],
      "risposta": 0,
      "spiegazione": "25 °C sta fra le due temperature. È il mercurio, l’unico metallo liquido a temperatura ambiente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0503",
@@ -9296,7 +9316,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È la legge delle proporzioni definite: la composizione non dipende dall’origine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0504",
@@ -9311,7 +9332,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Girando in fretta la separazione che farebbe la gravità avviene in pochi minuti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0505",
@@ -9326,7 +9348,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Gli atomi ci sono ancora tutti, ma sono legati in altro modo, in gran parte in CO₂ e vapore acqueo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0506",
@@ -9341,7 +9364,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Per passare a vapore le molecole hanno bisogno di energia, e la prendono da quello che toccano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0507",
@@ -9356,7 +9380,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Affonda in ciò che è meno denso di lui e galleggia su ciò che è più denso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0508",
@@ -9371,7 +9396,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Le molecole si muovono da sole in tutte le direzioni e si spostano da dove sono tante a dove sono poche.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0509",
@@ -9386,7 +9412,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’acqua bolle quando la pressione del suo vapore è uguale a quella dell’aria.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0510",
@@ -9401,7 +9428,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Nel liquido sono ancora vicine. Si allontanano davvero solo quando passano a gas.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mat-0511",
@@ -16501,7 +16529,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Cl⁻ ha tre livelli occupati e un elettrone in più di Cl, che si respinge con gli altri. K⁺ ha gli stessi elettroni di Cl⁻ ma più protoni; Na⁺ e Mg²⁺ hanno solo due livelli.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0375",
@@ -16516,7 +16545,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il salto fra la terza e la quarta dice che il quarto elettrone sta in un livello interno. È l’alluminio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0376",
@@ -16531,7 +16561,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Gli elettroni si aggiungono allo stesso livello mentre più protoni li attirano verso il nucleo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0377",
@@ -16546,7 +16577,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Quasi tutte passavano, quindi l’atomo è quasi vuoto. Solo un centro piccolo e pesante può respingerne qualcuna.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0378",
@@ -16561,7 +16593,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La chimica dipende dagli elettroni di valenza. Per questo il carbonio-14 entra negli organismi come il carbonio-12.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0379",
@@ -16576,7 +16609,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Prima di mettere elettroni nel 2p si riempie il 2s: quella scritta descrive uno stato eccitato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0380",
@@ -16591,7 +16625,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Gli elettroni occupano prima orbitali diversi della stessa energia, con spin paralleli. Pauli dice invece che nello stesso orbitale ne stanno due con spin opposti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0381",
@@ -16606,7 +16641,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Un neutrone diventa protone ed emette un elettrone: così il carbonio-14 diventa azoto-14.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0382",
@@ -18069,7 +18105,8 @@
      ],
      "risposta": 4,
      "spiegazione": "L’elettrone salta a un livello più alto e, tornando giù, emette sempre lo stesso salto di energia.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0463",
@@ -18084,7 +18121,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Perso il primo, il sodio ha la configurazione del neon, molto stabile.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0464",
@@ -18099,7 +18137,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con un solo elettrone in più arriva all’ottetto. Toglierne sette richiederebbe energie enormi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0465",
@@ -18114,7 +18153,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Restano due livelli invece di tre, e lo stesso nucleo attira meno elettroni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0466",
@@ -18129,7 +18169,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Ne hanno tutte 10. Il raggio invece cambia: più protoni attirano, più la nuvola si stringe.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0467",
@@ -18144,7 +18185,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Scendendo nel gruppo cresce la distanza dal nucleo e gli elettroni interni lo schermano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0468",
@@ -18159,7 +18201,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Le reazioni dipendono dagli elettroni. Per questo gli isotopi si usano come traccianti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0469",
@@ -18174,7 +18217,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Le particelle α sono pesanti e cariche: fanno poca strada ma rilasciano molta energia lungo il percorso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0470",
@@ -18189,7 +18233,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Con un solo elettrone il calcolo torna. Con due o più servono gli orbitali della meccanica quantistica.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0471",
@@ -18204,7 +18249,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’orbitale descrive una probabilità, non una traiettoria.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0472",
@@ -18219,7 +18265,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il primo livello può ospitare solo 2 elettroni: è questo che lo rende un gas nobile.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0473",
@@ -18234,7 +18281,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Bassa energia di ionizzazione e lucentezza sono tipiche dei metalli, i cui ossidi con l’acqua danno basi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0474",
@@ -18249,7 +18297,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È il principio di Pauli: l’orbitale fissa tre numeri quantici, resta solo lo spin, con due valori.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0475",
@@ -18264,7 +18313,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Con la morte lo scambio finisce e da quel momento il decadimento non viene più compensato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0476",
@@ -18279,7 +18329,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Lungo il periodo il livello esterno è sempre il terzo, ma la carica del nucleo sale da 11 a 18.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0477",
@@ -18294,7 +18345,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Cariche opposte si attirano: aveva scoperto l’elettrone.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0478",
@@ -18309,7 +18361,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il livello esterno è pieno: l’elettrone aggiunto sarebbe ben poco trattenuto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0479",
@@ -18324,7 +18377,8 @@
      ],
      "risposta": 2,
      "spiegazione": "I livelli sono gradini: o l’energia corrisponde al salto, o il fotone passa oltre.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0480",
@@ -18339,7 +18393,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La differenza di energia fra 4s e 3d è piccola, e riempire il 3d conviene.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0481",
@@ -18354,7 +18409,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’elemento lo decidono i protoni: 17 è il cloro. Un elettrone in più dà la carica −1.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ato-0482",
@@ -24353,7 +24409,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Per far bollire una sostanza si separano le molecole fra loro, non gli atomi dentro la molecola.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0312",
@@ -24368,7 +24425,8 @@
      ],
      "risposta": 4,
      "spiegazione": "I due dipoli sono uguali e puntano in versi opposti. Nell’acqua, piegata, invece si sommano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0313",
@@ -24383,7 +24441,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Nel solido gli ioni ci sono già ma sono bloccati nel reticolo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0314",
@@ -24398,7 +24457,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Ogni carbonio lega tre vicini nello strato; il quarto elettrone è in comune e fra gli strati le forze sono deboli.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0315",
@@ -24413,7 +24473,8 @@
      ],
      "risposta": 4,
      "spiegazione": "In un cristallo ionico, invece, lo scorrimento avvicina cariche uguali e il cristallo si spezza.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0316",
@@ -24428,7 +24489,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Serve un idrogeno legato a N, O o F: nel fluorometano gli idrogeni sono legati al carbonio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0317",
@@ -24443,7 +24505,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Più coppie condivise avvicinano di più i nuclei. Per questo l’azoto dell’aria reagisce così poco.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0318",
@@ -24458,7 +24521,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Una sostanza si scioglie bene in un solvente con forze simili alle sue.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0319",
@@ -24473,7 +24537,8 @@
      ],
      "risposta": 4,
      "spiegazione": "H⁺ non ha elettroni: usa la coppia libera dell’azoto. Una volta formati, i quattro legami sono uguali.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0320",
@@ -25762,7 +25827,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’acqua forma legami a idrogeno con il vetro. Gli atomi di mercurio preferiscono stare fra loro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0393",
@@ -25777,7 +25843,8 @@
      ],
      "risposta": 4,
      "spiegazione": "BF₃ è un triangolo piatto e i tre dipoli si annullano. NH₃ è una piramide e si sommano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0394",
@@ -25792,7 +25859,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Fra molecole apolari contano le forze di London, che crescono con la superficie che si tocca.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0395",
@@ -25807,7 +25875,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’attrazione fra ioni cresce con il prodotto delle cariche: 2 · 2 contro 1 · 1.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0396",
@@ -25822,7 +25891,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Tutti gli atomi sono uniti da legami covalenti in un’unica rete, come nel diamante.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0397",
@@ -25837,7 +25907,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Le coppie non condivise attirano gli idrogeni delle molecole vicine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0398",
@@ -25852,7 +25923,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il fluoro è piccolo e molto elettronegativo. Per massa, HCl dovrebbe bollire più in alto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0399",
@@ -25867,7 +25939,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La differenza è 2,1, sopra il valore di circa 1,7–1,9 che si usa come confine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0400",
@@ -25882,7 +25955,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Nel π gli orbitali si sovrappongono di lato, meno bene che nel σ. Per questo si apre più facilmente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0401",
@@ -25897,7 +25971,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Ruotando, gli orbitali p non sono più affiancati. Da qui nascono gli isomeri cis e trans.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0402",
@@ -25912,7 +25987,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Quattro coppie vanno verso i vertici di un tetraedro, ma quelle libere spingono di più e chiudono l’angolo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0403",
@@ -25927,7 +26003,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Il simile scioglie il simile: esano e olio sono tutti e due apolari.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0404",
@@ -25942,7 +26019,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Gli ioni restano al loro posto: è la nuvola di elettroni condivisi che si sposta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0405",
@@ -25957,7 +26035,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La formula di Lewis non lo fa vedere: lo spiega la teoria degli orbitali molecolari, con due elettroni spaiati.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0406",
@@ -25972,7 +26051,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La repulsione separa i due pezzi. Nei metalli non accade, perché gli elettroni tengono insieme gli strati.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0407",
@@ -25987,7 +26067,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Un orbitale s e tre p si combinano in quattro orbitali equivalenti, diretti verso i vertici di un tetraedro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0408",
@@ -26002,7 +26083,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Lungo ogni filamento i legami sono covalenti e reggono. Fra i filamenti bastano enzimi o un po’ di calore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0409",
@@ -26017,7 +26099,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Sono le forze di London, più intense quando gli elettroni sono tanti e facili da spostare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0410",
@@ -26032,7 +26115,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Dal terzo periodo in giù l’atomo centrale può superare l’ottetto. L’azoto è troppo piccolo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0411",
@@ -26047,7 +26131,8 @@
      ],
      "risposta": 2,
      "spiegazione": "È l’idratazione. Se l’attrazione fra gli ioni è troppo forte, il sale resta quasi tutto solido.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "leg-0412",
@@ -33995,7 +34080,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Una mole di CH₄ contiene 5 moli di atomi; le altre ne hanno 2, 1, 2 e 3.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0411",
@@ -34010,7 +34096,8 @@
      ],
      "risposta": 4,
      "spiegazione": "A parità di massa ha più molecole il gas con la massa molare più piccola: 2 g/mol, contro 4 dell’elio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0412",
@@ -34025,7 +34112,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Gli atomi si conservano sempre: se manca prodotto, sono finiti da un’altra parte.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0413",
@@ -34040,7 +34128,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La reazione si ferma quando finisce il limitante. Un catalizzatore la accelera ma non aumenta la quantità finale.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0414",
@@ -34055,7 +34144,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Servono 3 CO₂ e 4 H₂O: gli atomi di ossigeno sono 6 + 4 = 10, cioè 5 molecole di O₂.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0415",
@@ -34070,7 +34160,8 @@
      ],
      "risposta": 3,
      "spiegazione": "H₂O₂ è acqua ossigenata, un’altra sostanza. Si possono cambiare solo i numeri davanti alle formule.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0416",
@@ -34085,7 +34176,8 @@
      ],
      "risposta": 2,
      "spiegazione": "500 mg : 180 mg/mmol ≈ 2,8 mmol.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0417",
@@ -34100,7 +34192,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Una mole contiene sempre 6,022 · 10²³ particelle. Massa e atomi dipendono da quale molecola è.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0418",
@@ -35584,7 +35677,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Una mole è sempre lo stesso numero di atomi. Cambia quanto pesa ciascuno.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0499",
@@ -35599,7 +35693,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È il principio di Avogadro: volumi uguali contengono lo stesso numero di molecole.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0500",
@@ -35614,7 +35709,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Oltre il 100% non si va: se il peso è troppo, c’è anche qualcos’altro, di solito il solvente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0501",
@@ -35629,7 +35725,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Formaldeide, acido acetico e glucosio hanno tutti questa formula minima ma sono molto diversi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0502",
@@ -35644,7 +35741,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con 1 mol di B si consuma solo mezza mole di A.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0503",
@@ -35659,7 +35757,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Le molecole sono uguali di numero, ma ogni O₃ ha un atomo in più.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0504",
@@ -35674,7 +35773,8 @@
      ],
      "risposta": 3,
      "spiegazione": "In 2 H₂ + O₂ → 2 H₂O le molecole passano da 3 a 2, ma gli atomi sono gli stessi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0505",
@@ -35689,7 +35789,8 @@
      ],
      "risposta": 2,
      "spiegazione": "In 100 g ci sono 50 : 32 ≈ 1,56 mol di S e 50 : 16 ≈ 3,13 mol di O, cioè il doppio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0506",
@@ -35704,7 +35805,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La quantità di prodotto la decide il reagente limitante.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0507",
@@ -35719,7 +35821,8 @@
      ],
      "risposta": 4,
      "spiegazione": "È il numero di particelle in una mole: permette di passare da ciò che si pesa a ciò che si conta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0508",
@@ -35734,7 +35837,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Ogni atomo di carbonio diventa una molecola di CO₂. A pari massa conta quanto carbonio c’è.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0509",
@@ -35749,7 +35853,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Fe₂O₃ cede 3 ossigeni, uno a ogni CO: ne servono 3, e si formano 2 Fe.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0510",
@@ -35764,7 +35869,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Si è formata CO₂, che è uscita. In un recipiente chiuso il peso non cambierebbe.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0511",
@@ -35779,7 +35885,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La bilancia misura grammi: la massa molare trasforma le moli in grammi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0512",
@@ -35794,7 +35901,8 @@
      ],
      "risposta": 2,
      "spiegazione": "59 è il 4,35% del totale: 59 : 0,0435 ≈ 1356.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0513",
@@ -35809,7 +35917,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Due ioni nitrato con tre ossigeni ciascuno: 2 · 3 = 6.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0514",
@@ -35824,7 +35933,8 @@
      ],
      "risposta": 3,
      "spiegazione": "È l’idea dell’economia atomica: una resa alta non basta, se per ogni molecola utile se ne butta un’altra.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0515",
@@ -35839,7 +35949,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Ci sono 6 mol di atomi di ossigeno, che si uniscono a due a due.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0516",
@@ -35854,7 +35965,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il litio ha gli atomi più leggeri dell’elenco, quindi in un grammo ce ne stanno di più.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0517",
@@ -35869,7 +35981,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Da 3 molecole se ne formano 2. Gli atomi sono gli stessi, quindi anche la massa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "mol-0518",
@@ -42519,7 +42632,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È il principio di Avogadro: a parità di volume, temperatura e pressione conta solo il numero di molecole. N₂ ha però due atomi per molecola.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0346",
@@ -42534,7 +42648,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La temperatura misura l’energia cinetica media: con meno massa serve più velocità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0347",
@@ -42549,7 +42664,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con le molecole vicine e lente contano il loro volume e le loro attrazioni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0348",
@@ -42564,7 +42680,8 @@
      ],
      "risposta": 3,
      "spiegazione": "pV è costante: a metà pressione il volume raddoppia. Per questo si risale sempre espirando.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0349",
@@ -42579,7 +42696,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’ossigeno resta circa il 21%, ma la sua pressione parziale scende con quella totale.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0350",
@@ -42594,7 +42712,8 @@
      ],
      "risposta": 4,
      "spiegazione": "p = nRT/V: i due raddoppi si moltiplicano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0351",
@@ -42609,7 +42728,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Conta la temperatura assoluta: 313 : 293 ≈ 1,07. Raddoppiare i gradi Celsius non raddoppia i kelvin.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0352",
@@ -42624,7 +42744,8 @@
      ],
      "risposta": 0,
      "spiegazione": "A parità di volume e moli l’elio pesa 4 g/mol contro circa 29 dell’aria: la spinta di Archimede supera il peso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0353",
@@ -44066,7 +44187,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Il vapore aveva cacciato l’aria. Quando torna liquido, fuori resta la pressione atmosferica e dentro quasi niente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0434",
@@ -44081,7 +44203,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Dentro c’è ancora l’aria a bassa pressione della montagna.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0435",
@@ -44096,7 +44219,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’ammoniaca è più leggera, quindi più veloce, e nello stesso tempo fa più strada.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0436",
@@ -44111,7 +44235,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Gli urti sono elastici e le velocità sono diverse fra loro: è la media a dipendere dalla temperatura.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0437",
@@ -44126,7 +44251,8 @@
      ],
      "risposta": 3,
      "spiegazione": "A zero kelvin le molecole non urterebbero più le pareti. I gas veri diventano liquidi prima.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0438",
@@ -44141,7 +44267,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Ci sono più molecole. La velocità media dipende solo dalla temperatura.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0439",
@@ -44156,7 +44283,8 @@
      ],
      "risposta": 4,
      "spiegazione": "A temperatura costante il prodotto fra pressione e volume non cambia.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0440",
@@ -44171,7 +44299,8 @@
      ],
      "risposta": 0,
      "spiegazione": "In un gas il volume è quasi tutto vuoto, e la grandezza delle molecole conta poco.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0441",
@@ -44186,7 +44315,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Contano i kelvin: 255 : 300 = 0,85, cioè il 15% in meno. Con i gradi Celsius il conto non ha senso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0442",
@@ -44201,7 +44331,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Poche decine di grammi di solido diventano decine di litri di azoto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0443",
@@ -44216,7 +44347,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La percentuale resta il 21%, ma di una pressione totale molto piccola.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0444",
@@ -44231,7 +44363,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La solubilità di un gas cresce con la sua pressione. Se si risale in fretta, l’azoto forma bolle.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0445",
@@ -44246,7 +44379,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Le molecole più leggere devono quindi essere più veloci.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0446",
@@ -44261,7 +44395,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La pressione resta quella esterna e il volume è fisso: se sale T, diminuisce n.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0447",
@@ -44276,7 +44411,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’aria contiene già tutto il vapore che può tenere a quella temperatura. Per questo il caldo umido pesa di più.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0448",
@@ -44291,7 +44427,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Con i °C il grafico è ancora una retta, ma incontra l’asse a −273, non nell’origine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0449",
@@ -44306,7 +44443,8 @@
      ],
      "risposta": 4,
      "spiegazione": "L’attrazione è corretta dal termine a. Sono le due cose che il gas perfetto trascura.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0450",
@@ -44321,7 +44459,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Non c’è scambio di calore: l’energia arriva dalla mano che spinge.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0451",
@@ -44336,7 +44475,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Ogni gas si comporta come se fosse da solo: 1 atm più 1 atm.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0452",
@@ -44351,7 +44491,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La colonna deve pesare quanto l’aria: se il liquido è 13,6 volte meno denso, serve una colonna 13,6 volte più alta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "gas-0453",
@@ -51332,7 +51473,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Fuori ci sono meno particelle disciolte che dentro: l’acqua entra per osmosi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0364",
@@ -51347,7 +51489,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Conta il numero di particelle: CaCl₂ ne dà 3, NaCl e KBr 2, le molecole di glucosio e urea restano intere.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0365",
@@ -51362,7 +51505,8 @@
      ],
      "risposta": 1,
      "spiegazione": "A caldo la CO₂ resta meno volentieri in soluzione e appena cala la pressione esce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0366",
@@ -51377,7 +51521,8 @@
      ],
      "risposta": 1,
      "spiegazione": "A freddo ne starebbe sciolto di meno, ma senza un punto di partenza i cristalli possono non formarsi subito.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0367",
@@ -51392,7 +51537,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Lo zucchero non evapora: le stesse moli stanno in metà volume.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0368",
@@ -51407,7 +51553,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Le particelle di sale disturbano la formazione dei cristalli: l’acqua salata resta liquida sotto 0 °C.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0369",
@@ -51422,7 +51569,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Scaldando, il volume si dilata ma la massa resta la stessa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0370",
@@ -51437,7 +51585,8 @@
      ],
      "risposta": 2,
      "spiegazione": "È diffusione: per questo il liquido di dialisi non contiene le sostanze da togliere dal sangue.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0371",
@@ -52881,7 +53030,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Conteneva più soluto di quanto ne possa tenere a quella temperatura: bastava un punto d’appoggio per farlo separare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0452",
@@ -52896,7 +53046,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’acqua va dove le particelle sciolte sono più concentrate, cioè fuori.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0453",
@@ -52911,7 +53062,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Se la concentrazione delle particelle è uguale dentro e fuori, l’acqua che entra è pari a quella che esce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0454",
@@ -52926,7 +53078,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Cambia la velocità, non la quantità massima che si può sciogliere.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0455",
@@ -52941,7 +53094,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La solubilità dei gas diminuisce quando sale la temperatura.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0456",
@@ -52956,7 +53110,8 @@
      ],
      "risposta": 2,
      "spiegazione": "È vero che sale, ma con 10 g in un litro meno di 0,2 °C: sul tempo di cottura non cambia niente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0457",
@@ -52971,7 +53126,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È l’effetto Tyndall: le particelle sono abbastanza grandi da deviare la luce ma non da cadere sul fondo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0458",
@@ -52986,7 +53142,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La massa si conserva, il volume no: i nuovi legami a idrogeno avvicinano le molecole.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0459",
@@ -53001,7 +53158,8 @@
      ],
      "risposta": 3,
      "spiegazione": "La concentrazione non dice quanta soluzione c’è.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0460",
@@ -53016,7 +53174,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Le sue molecole circondano le goccioline e impediscono che si riuniscano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0461",
@@ -53031,7 +53190,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Le impurità sono poche: non arrivano mai a saturare la soluzione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0462",
@@ -53046,7 +53206,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il glucosio si scioglie restando in molecole intere e senza carica.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0463",
@@ -53061,7 +53222,8 @@
      ],
      "risposta": 3,
      "spiegazione": "CaCl₂ dà tre particelle per unità, NaCl due, le altre una.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0464",
@@ -53076,7 +53238,8 @@
      ],
      "risposta": 3,
      "spiegazione": "È l’abbassamento crioscopico: più particelle ci sono, più bisogna scendere sotto zero.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0465",
@@ -53091,7 +53254,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Passa verso la soluzione più concentrata. Con una pressione sufficiente si può invertire: è l’osmosi inversa dei dissalatori.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0466",
@@ -53106,7 +53270,8 @@
      ],
      "risposta": 2,
      "spiegazione": "m/v è massa su volume della soluzione finita.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0467",
@@ -53121,7 +53286,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Si perdono insieme metà del soluto e metà del volume.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0468",
@@ -53136,7 +53302,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La vitamina C ha molti gruppi –OH; la A ha una lunga catena di carbonio e idrogeno.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0469",
@@ -53151,7 +53318,8 @@
      ],
      "risposta": 3,
      "spiegazione": "È all’equilibrio: tanto sale si scioglie quanto se ne deposita.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0470",
@@ -53166,7 +53334,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Scaldando si libera CO₂ e resta CaCO₃, che non si scioglie.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "sol-0471",
@@ -59193,7 +59362,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La base finisce per reagire con tutte le moli di acido, anche con quelle non ancora dissociate.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0322",
@@ -59208,7 +59378,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Gli H⁺ si trasformano in acido debole, che resta in gran parte non dissociato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0323",
@@ -59223,7 +59394,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Un acido non può rendere basica l’acqua: a questa diluizione contano gli H⁺ dell’acqua stessa, 10⁻⁷ M.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0324",
@@ -59238,7 +59410,8 @@
      ],
      "risposta": 0,
      "spiegazione": "CO₂ + H₂O ⇌ H⁺ + HCO₃⁻: togliendo CO₂ l’equilibrio torna a sinistra e consuma H⁺.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0325",
@@ -59253,7 +59426,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Lo ione acetato è la base coniugata di un acido debole e strappa H⁺ all’acqua.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0326",
@@ -59268,7 +59442,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il pH è uguale al pKa a metà della titolazione, non alla fine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0327",
@@ -59283,7 +59458,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con molti H⁺ intorno l’acido resta intero e neutro; le molecole neutre passano meglio fra i lipidi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0328",
@@ -59298,7 +59474,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Cedere H⁺ vuol dire rompere il legame: quello con il fluoro è il più difficile da spezzare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0329",
@@ -59313,7 +59490,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Kw aumenta con la temperatura: crescono allo stesso modo H⁺ e OH⁻. Il 7 vale solo a 25 °C.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0330",
@@ -60759,7 +60937,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’idea è quella di una base che reagisce con un acido. In pratica aiuta poco, perché il veleno è già in profondità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0411",
@@ -60774,7 +60953,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Forza e concentrazione sono due cose diverse: dicono quanto si dissocia e quanto ce n’è.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0412",
@@ -60789,7 +60969,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Calce e cenere sono basiche. A pH basso l’alluminio si scioglie e il fiore diventa blu.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0413",
@@ -60804,7 +60985,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Con HCl fa il contrario e accetta il protone: l’acqua è anfotera.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0414",
@@ -60819,7 +61001,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Si toglie un H⁺: sparisce un idrogeno e la carica scende di uno.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0415",
@@ -60834,7 +61017,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Al punto equivalente c’è acetato, che è basico. La fenolftaleina va bene.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0416",
@@ -60849,7 +61033,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Nella formula del tampone il rapporto vale 1 e il suo logaritmo è zero.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0417",
@@ -60864,7 +61049,8 @@
      ],
      "risposta": 4,
      "spiegazione": "CaCO₃ consuma H⁺ liberando CO₂. I laghi su granito, senza calcare, sono i più colpiti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0418",
@@ -60879,7 +61065,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Con tanta acqua il calore si distribuisce. Poca acqua su molto acido può bollire di colpo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0419",
@@ -60894,7 +61081,8 @@
      ],
      "risposta": 0,
      "spiegazione": "HCO₃⁻ + H⁺ → H₂O + CO₂.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0420",
@@ -60909,7 +61097,8 @@
      ],
      "risposta": 4,
      "spiegazione": "È lo zwitterione. La carica totale è zero, ma le due estremità sono cariche.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0421",
@@ -60924,7 +61113,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Vicino alla parete HCO₃⁻ reagisce con H⁺ e il pH sale quasi a 7. Quando questa difesa cede può nascere un’ulcera.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0422",
@@ -60939,7 +61129,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Così il rapporto fra bicarbonato e CO₂ torna vicino a 20 e il pH risale.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0423",
@@ -60954,7 +61145,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Una Ka più grande vuol dire più H⁺ liberati.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0424",
@@ -60969,7 +61161,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La prima ha 100 volte più H⁺: la seconda quasi solo la diluisce al doppio. Il pH non si calcola con la media.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0425",
@@ -60984,7 +61177,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La risonanza rende l’anione più stabile, e quindi più facile da formare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0426",
@@ -60999,7 +61193,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Un tampone funziona bene entro circa un’unità di pH dal suo pKa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0427",
@@ -61014,7 +61209,8 @@
      ],
      "risposta": 0,
      "spiegazione": "«Debole» vuol dire solo poco dissociato. Il fluoruro penetra nei tessuti e lega il calcio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0428",
@@ -61029,7 +61225,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La parte acida del tampone neutralizza le basi, quella basica neutralizza gli acidi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0429",
@@ -61044,7 +61241,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Sopra il punto isoelettrico i gruppi hanno ceduto più H⁺ e prevalgono le cariche negative.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "aci-0430",
@@ -67522,7 +67720,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Zn²⁺/Zn vale −0,76 V: lo zinco cede elettroni a H⁺. L’argento, +0,80 V, non lo fa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0335",
@@ -67537,7 +67736,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Lo zinco ha un potenziale più basso: cede lui gli elettroni e si consuma. Basta sostituirlo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0336",
@@ -67552,7 +67752,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Gli elettroni passano nel filo; nel ponte si muovono gli ioni, altrimenti si accumulerebbe carica e la pila si fermerebbe.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0337",
@@ -67567,7 +67768,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È una neutralizzazione: si scambiano ioni, non elettroni. L’acqua ossigenata invece ossida e riduce sé stessa.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0338",
@@ -67582,7 +67784,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il carbonio passa in media da 0 a +4 e l’ossigeno molecolare da 0 a −2.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0339",
@@ -67597,7 +67800,8 @@
      ],
      "risposta": 3,
      "spiegazione": "ΔE° è fisso; è ΔE a scendere man mano che i reagenti si consumano, fino a zero.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0340",
@@ -67612,7 +67816,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’ossidazione avviene sempre all’anodo. Cambia il verso dell’energia: qui si spende corrente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0341",
@@ -67627,7 +67832,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il fluoro ha sempre −1: due atomi fanno −2 e l’ossigeno deve compensare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0342",
@@ -69052,7 +69258,8 @@
      ],
      "risposta": 2,
      "spiegazione": "I fenoli della polpa cedono elettroni all’ossigeno, aiutati da un enzima.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0421",
@@ -69067,7 +69274,8 @@
      ],
      "risposta": 0,
      "spiegazione": "L’argento ha un potenziale più alto: prende elettroni al rame. Il colore azzurro è quello degli ioni Cu²⁺.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0422",
@@ -69082,7 +69290,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Gli elettroni non restano liberi nella soluzione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0423",
@@ -69097,7 +69306,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il suo potenziale di riduzione è molto alto: preferisce restare metallo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0424",
@@ -69112,7 +69322,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Zn → Zn²⁺ + 2 e⁻: il metallo passa in soluzione. È l’anodo, che in una pila è il polo negativo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0425",
@@ -69127,7 +69338,8 @@
      ],
      "risposta": 3,
      "spiegazione": "L’oro ha un potenziale di riduzione molto alto: l’ossigeno dell’aria non lo ossida.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0426",
@@ -69142,7 +69354,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Con lo zinco accade il contrario: è lo zinco a sacrificarsi, e protegge il ferro anche se è graffiato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0427",
@@ -69157,7 +69370,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Sono buoni riducenti: cedono loro gli elettroni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0428",
@@ -69172,7 +69386,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La carica è un’elettrolisi, la scarica è una pila.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0429",
@@ -69187,7 +69402,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il fluoro è l’elemento più elettronegativo: può solo acquistare elettroni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0430",
@@ -69202,7 +69418,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’ipoclorito prende elettroni e interrompe i doppi legami che assorbono la luce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0431",
@@ -69217,7 +69434,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Pochi grammi forniscono tanti elettroni, con una tensione elevata.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0432",
@@ -69232,7 +69450,8 @@
      ],
      "risposta": 0,
      "spiegazione": "2 H₂ + O₂ → 2 H₂O: è la combustione dell’idrogeno, ma gli elettroni passano in un circuito.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0433",
@@ -69247,7 +69466,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Ag⁺ + e⁻ → Ag avviene dove arrivano gli elettroni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0434",
@@ -69262,7 +69482,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Serve una differenza: di metallo oppure di concentrazione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0435",
@@ -69277,7 +69498,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Un ossigeno passa da −1 a −2 e un altro da −1 a 0.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0436",
@@ -69292,7 +69514,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il ferro passa da +3 a 0: si riduce. Il carbonio passa da +2 a +4.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0437",
@@ -69307,7 +69530,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il sodio è meno elettronegativo dell’idrogeno, e quindi gli cede l’elettrone.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0438",
@@ -69322,7 +69546,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il numero di ossidazione che scende indica acquisto di elettroni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0439",
@@ -69337,7 +69562,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’ultimo è l’ossigeno, il più avido di elettroni. A ogni salto si libera energia.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "red-0440",
@@ -75845,7 +76071,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Abbassa la stessa barriera nei due versi. L’equilibrio si raggiunge prima ma è lo stesso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0340",
@@ -75860,7 +76087,8 @@
      ],
      "risposta": 2,
      "spiegazione": "A destra ci sono meno moli di gas e si libera calore. In fabbrica si scalda comunque, perché a freddo sarebbe troppo lenta.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0341",
@@ -75875,7 +76103,8 @@
      ],
      "risposta": 2,
      "spiegazione": "K dice dove si arriva, non in quanto tempo. È il caso di idrogeno e ossigeno senza scintilla.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0342",
@@ -75890,7 +76119,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Q diventa minore di K, quindi si formano prodotti finché i due valori tornano uguali.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0343",
@@ -75905,7 +76135,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Lo smalto è idrossiapatite, poco solubile: togliendo gli ioni prodotti l’equilibrio si sposta verso la dissoluzione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0344",
@@ -75920,7 +76151,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È l’effetto dello ione in comune: il prodotto [Ag⁺][Cl⁻] deve restare uguale a Kps.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0345",
@@ -75935,7 +76167,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Gli urti aumentano solo di qualche punto percentuale; cresce molto la parte di quelli abbastanza energici.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0346",
@@ -75950,7 +76183,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È come un imbuto: passa quello che lascia passare il punto più stretto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0347",
@@ -75965,7 +76199,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Hb + O₂ ⇌ HbO₂: tanto ossigeno nei polmoni spinge a destra, poco nei tessuti riporta a sinistra.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0348",
@@ -77393,7 +77628,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È un equilibrio dinamico: le molecole continuano a trasformarsi, ma i conti tornano pari.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0429",
@@ -77408,7 +77644,8 @@
      ],
      "risposta": 4,
      "spiegazione": "L’equilibrio si sposta dove ci sono meno moli di gas.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0430",
@@ -77423,7 +77660,8 @@
      ],
      "risposta": 3,
      "spiegazione": "K non dice niente sul tempo necessario per arrivarci.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0431",
@@ -77438,7 +77676,8 @@
      ],
      "risposta": 2,
      "spiegazione": "A pari massa la polvere ha una superficie enorme, e gli urti con l’ossigeno sono molti di più.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0432",
@@ -77453,7 +77692,8 @@
      ],
      "risposta": 0,
      "spiegazione": "L’energia di attivazione resta la stessa: cambia quante molecole la superano. I batteri rallentano, ma restano vivi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0433",
@@ -77468,7 +77708,8 @@
      ],
      "risposta": 3,
      "spiegazione": "È un catalizzatore eterogeneo: gli atomi interni non toccano i gas. E alla fine si ritrova intatto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0434",
@@ -77483,7 +77724,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Dipende solo dalla temperatura: la quantità di liquido non entra nella costante.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0435",
@@ -77498,7 +77740,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Succede quando un enzima o una superficie sono già saturi: il fegato smaltisce così l’alcol.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0436",
@@ -77513,7 +77756,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Le cime sono gli stati di transizione, le valli sono specie che esistono davvero, anche se per poco.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0437",
@@ -77528,7 +77772,8 @@
      ],
      "risposta": 4,
      "spiegazione": "È così che si porta a termine una reazione con K piccola, ed è quello che fanno le vie metaboliche.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0438",
@@ -77543,7 +77788,8 @@
      ],
      "risposta": 2,
      "spiegazione": "La maggior parte degli urti è troppo debole, oppure avviene dal lato sbagliato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0439",
@@ -77558,7 +77804,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Nello spazio chiuso si crea un nuovo equilibrio fra gas e liquido.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0440",
@@ -77573,7 +77820,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Togliendo calore, che qui è come un prodotto, la reazione si sposta a destra. Solo la temperatura cambia K.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0441",
@@ -77588,7 +77836,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Bastano pochi gradi in meno per rallentare molto la denaturazione delle proteine.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0442",
@@ -77603,7 +77852,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Accelera anche la reazione inversa: si arriva prima allo stesso punto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0443",
@@ -77618,7 +77868,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’equilibrio si sposta verso la dissoluzione per rimpiazzare il fluoruro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0444",
@@ -77633,7 +77884,8 @@
      ],
      "risposta": 3,
      "spiegazione": "CO e O₂ si contendono lo stesso posto: molto più ossigeno vuol dire più probabilità di vincere.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0445",
@@ -77648,7 +77900,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Le concentrazioni raddoppiano tutte e nel rapporto si semplificano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0446",
@@ -77663,7 +77916,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Coincide con il coefficiente solo se la reazione avviene in un unico passaggio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0447",
@@ -77678,7 +77932,8 @@
      ],
      "risposta": 1,
      "spiegazione": "La velocità dipende dalla barriera da superare, non da quanto più in basso si arriva.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "equ-0448",
@@ -84105,7 +84360,8 @@
      ],
      "risposta": 3,
      "spiegazione": "ΔH è positivo, ma il sale disciolto è molto più disordinato: TΔS supera ΔH.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0330",
@@ -84120,7 +84376,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Dal gas al liquido le molecole hanno meno libertà di movimento: il disordine cala.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0331",
@@ -84135,7 +84392,8 @@
      ],
      "risposta": 0,
      "spiegazione": "ΔG = ΔH − TΔS: scaldando, il termine −TΔS diventa sempre più positivo e alla fine prevale.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0332",
@@ -84150,7 +84408,8 @@
      ],
      "risposta": 0,
      "spiegazione": "È una funzione di stato: su questo si basa la legge di Hess.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0333",
@@ -84165,7 +84424,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Rompere un legame costa. L’energia viene dai nuovi legami e dalla minore repulsione fra i gruppi fosfato.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0334",
@@ -84180,7 +84440,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Cambia la velocità, non l’energia dei reagenti e dei prodotti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0335",
@@ -84195,7 +84456,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Conta la somma dei ΔG: di solito l’energia arriva dall’idrolisi dell’ATP.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0336",
@@ -84210,7 +84472,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Gli zuccheri contengono già molto ossigeno: è come se fossero in parte già bruciati.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0337",
@@ -85708,7 +85971,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Formare legami libera energia. Bollendolo si riscioglie il sale e si può usare di nuovo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0418",
@@ -85723,7 +85987,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Per lo stesso motivo romperlo costa. Il ΔH di una reazione è il bilancio fra le due cose.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0419",
@@ -85738,7 +86003,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Spontanea non è sinonimo di veloce: il diamante diventa grafite spontaneamente, ma in tempi infiniti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0420",
@@ -85753,7 +86019,8 @@
      ],
      "risposta": 4,
      "spiegazione": "A 0 °C i due termini si equivalgono: è la temperatura di fusione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0421",
@@ -85768,7 +86035,8 @@
      ],
      "risposta": 1,
      "spiegazione": "I due tavoli hanno la stessa temperatura: cambia la velocità con cui passa il calore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0422",
@@ -85783,7 +86051,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Se il volume non cambia non c’è lavoro. A pressione costante il calore è invece il ΔH.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0423",
@@ -85798,7 +86067,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Serve molta energia per scaldarla, e la restituisce lentamente quando fa freddo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0424",
@@ -85813,7 +86083,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il gas non torna mai da solo tutto da una parte: è l’aumento di entropia che dà il verso.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0425",
@@ -85828,7 +86099,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Come l’altezza si misura dal livello del mare, così l’entalpia si misura dagli elementi.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0426",
@@ -85843,7 +86115,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il corpo libera calore e molecole piccole: l’entropia totale cresce comunque.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0427",
@@ -85858,7 +86131,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Tutti e due i termini rendono ΔG positivo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0428",
@@ -85873,7 +86147,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Contano sia l’energia per grammo sia quella per litro.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0429",
@@ -85888,7 +86163,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Il ΔG° è legato a K, non alla velocità.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0430",
@@ -85903,7 +86179,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il vento porta via l’aria già carica di vapore, e altra acqua può evaporare sottraendo calore.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0431",
@@ -85918,7 +86195,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Più o meno la metà diventa subito calore, e il resto passa dall’ATP.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0432",
@@ -85933,7 +86211,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Non è spontanea: senza luce si ferma. La respirazione è il processo opposto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0433",
@@ -85948,7 +86227,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Le particelle, prima ordinate nel cristallo, si disperdono in tutta la soluzione.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0434",
@@ -85963,7 +86243,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’energia in più fa solo evaporare più acqua. Abbassare la fiamma fa risparmiare gas.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0435",
@@ -85978,7 +86259,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Un C−H del metano non è identico a un C−H dell’etanolo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0436",
@@ -85993,7 +86275,8 @@
      ],
      "risposta": 1,
      "spiegazione": "I gas hanno un’entropia molto più alta dei solidi: CaCO₃ → CaO + CO₂ è un esempio.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "ter-0437",
@@ -92055,7 +92338,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Sono isomeri: stessi atomi, gruppi diversi. Solo l’alcol ha un idrogeno legato all’ossigeno.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0313",
@@ -92070,7 +92354,8 @@
      ],
      "risposta": 0,
      "spiegazione": "I sei elettroni π sono distribuiti su tutto l’anello; con la sostituzione restano al loro posto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0314",
@@ -92085,7 +92370,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Le molecole circondano la goccia di grasso formando micelle, che l’acqua porta via.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0315",
@@ -92100,7 +92386,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Le catene piegate stanno meno vicine e si attirano di meno: fondono a temperature più basse.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0316",
@@ -92115,7 +92402,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Come una mano destra in un guanto sinistro: le proprietà fisiche sono uguali, l’incastro no.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0317",
@@ -92130,7 +92418,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È quello che succede all’etanolo nel fegato: acetaldeide e poi acido acetico. I chetoni vengono dagli alcoli secondari.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0318",
@@ -92145,7 +92434,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Nell’acido lattico il carbonio centrale lega quattro gruppi diversi: CH₃, H, OH e COOH.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0319",
@@ -92160,7 +92450,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È la saponificazione: con i trigliceridi si ottengono glicerolo e sapone.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0320",
@@ -92175,7 +92466,8 @@
      ],
      "risposta": 2,
      "spiegazione": "È lo stesso meccanismo dell’ammoniaca. Molti farmaci sono ammine salificate per renderli solubili.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0321",
@@ -93616,7 +93908,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Le aldeidi hanno un H sul carbonio del C=O e diventano acidi: danno lo specchio d’argento.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0402",
@@ -93631,7 +93924,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Nel trans i due dipoli si annullano perché puntano in versi opposti.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0403",
@@ -93646,7 +93940,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Un solo gruppo polare non basta a portare in acqua 17 carboni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0404",
@@ -93661,7 +93956,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Il catalizzatore fa anche questo. La forma trans è diritta e nel corpo si comporta come un grasso saturo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0405",
@@ -93676,7 +93972,8 @@
      ],
      "risposta": 1,
      "spiegazione": "È l’esterificazione, con perdita di acqua. Molti aromi di frutta sono esteri.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0406",
@@ -93691,7 +93988,8 @@
      ],
      "risposta": 4,
      "spiegazione": "La risonanza dà al legame C−N un parziale carattere di doppio legame, e la rotazione è bloccata.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0407",
@@ -93706,7 +94004,8 @@
      ],
      "risposta": 2,
      "spiegazione": "Si formano acido salicilico e acido acetico, che è quello dell’aceto.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0408",
@@ -93721,7 +94020,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il glucosio in catena aperta è un’aldeide, il fruttosio un chetone.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0409",
@@ -93736,7 +94036,8 @@
      ],
      "risposta": 4,
      "spiegazione": "Il bromo si addiziona al doppio legame e il suo colore sparisce.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0410",
@@ -93751,7 +94052,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’ammina prende un H⁺ e diventa uno ione, che l’acqua circonda facilmente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0411",
@@ -93766,7 +94068,8 @@
      ],
      "risposta": 1,
      "spiegazione": "L’etano non ne fa, l’etanolo sì, e l’acido acetico forma coppie di molecole legate due volte.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0412",
@@ -93781,7 +94084,8 @@
      ],
      "risposta": 3,
      "spiegazione": "I legami C−C sono forti, e ogni carbonio ne ha quattro a disposizione: catene, rami, anelli.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0413",
@@ -93796,7 +94100,8 @@
      ],
      "risposta": 0,
      "spiegazione": "I ponti impediscono alle catene di scivolare via, ma le lasciano allungare.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0414",
@@ -93811,7 +94116,8 @@
      ],
      "risposta": 0,
      "spiegazione": "Una carica distribuita è più stabile. Nell’etanolo resta tutta sull’ossigeno.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0415",
@@ -93826,7 +94132,8 @@
      ],
      "risposta": 4,
      "spiegazione": "I due enantiomeri sono in parti uguali e i loro effetti si annullano.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0416",
@@ -93841,7 +94148,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’ossigeno c’è, ma non è legato a nessun idrogeno. Restano forze più deboli.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0417",
@@ -93856,7 +94164,8 @@
      ],
      "risposta": 0,
      "spiegazione": "La catena principale ha 4 carboni e il metile sta sul secondo.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0418",
@@ -93871,7 +94180,8 @@
      ],
      "risposta": 2,
      "spiegazione": "L’unico gruppo un po’ polare è l’estere, perso fra decine di carboni.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0419",
@@ -93886,7 +94196,8 @@
      ],
      "risposta": 3,
      "spiegazione": "Il calore da solo la denatura, cioè la srotola, ma la catena resta intera.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0420",
@@ -93901,7 +94212,8 @@
      ],
      "risposta": 1,
      "spiegazione": "Il sodio reagisce con l’idrogeno legato all’ossigeno, come fa con l’acqua ma più lentamente.",
-     "passaggi": []
+     "passaggi": [],
+     "r": 2
     },
     {
      "id": "org-0421",
