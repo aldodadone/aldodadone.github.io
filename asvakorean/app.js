@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612312300',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612312400',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -58,10 +58,12 @@ const ultimaDi=id=>(window.CORSO.livelli.find(l=>l.unita.at(-1)===id)||{}).id;
 function SEZ(id){
   const l=sezU(id),lv=ultimaDi(id);return lv?[...l,{k:'livello',t:'Prova di livello '+lv,g:'esame'}]:l;
 }
+/* un gruppo di parole, una regola, un gruppo di parole… */
+const intreccia=(a,b)=>{const o=[];for(let i=0;i<Math.max(a.length,b.length);i++)o.push(...[a[i],b[i]].filter(Boolean));return o};
 function sezU(id){
   const u=window.CORSO.unita[id]||{},r=u.r||[],l=u.i||[],fine={k:'prova',t:'Prova',g:'stella'};
   if(id==='a0')return[...r.map((t,i)=>({k:'z'+i,t,g:'ga',l:l[i],br:'passo '+(i+1)})),fine];
-  return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...r.map((t,i)=>({k:'g'+i,t,g:'blocchi',l:l[i],br:'regola '+(i+1)})),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
+  return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...intreccia((u.p||[]).map((p,i)=>({k:'p'+i,t:p[0],g:'parole',l:p[1]})),r.map((t,i)=>({k:'g'+i,t,g:'blocchi',l:l[i],br:'regola '+(i+1)}))),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
 }
 const oggi=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 let P=normalizzaP(leggiJSON(CHIAVE_PROG,{})),tSalva=null;
@@ -255,9 +257,9 @@ function htmlLez(u){
     (l.note||[]).map(n=>`<div class="nota-cul"><b>${esc(n.titolo)}</b>${n.testo}</div>`).join('');
 }
 function htmlGram(u,i){return avvisoVoceHTML()+`<div class="strumenti-voce">${romBtn()}</div>`+regHTML(u.grammatica[i])}
-function htmlVoc(u){
+function htmlVoc(l){
   return `<p class="intro">Tocca una parola per vedere come si pronuncia, il pulsante per sentirla.</p>`+avvisoVoceHTML()+`<div class="strumenti-voce">${romBtn()}</div>`+
-    '<ul class="voci">'+u.vocabolario.map(v=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(v.ko)}</span>${prnHTML(v.ko)}${romHTML(v.ko)}${parlaBtn(v.ko)}</div><p class="v-it">${esc(v.it)}</p>`+
+    '<ul class="voci">'+l.map(v=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(v.ko)}</span>${prnHTML(v.ko)}${romHTML(v.ko)}${parlaBtn(v.ko)}</div><p class="v-it">${esc(v.it)}</p>`+
         (v.exKo?`<div class="v-ex"><span class="ko" lang="ko">${esc(v.exKo)}</span>${romHTML(v.exKo)}<p class="it">${esc(v.exIt||'')}</p>${v.exExtra?`<p class="it">${v.exExtra}</p>`:''}<div class="strumenti-voce">${parlaBtn(v.exKo,'Ascolta la frase')}${parlaLenta(v.exKo)}</div></div>`:'')+
         (v.notaLessico?`<p class="nota">${esc(v.notaLessico)}</p>`:'')+'</li>').join('')+'</ul>';
 }
@@ -308,7 +310,7 @@ function preparaContenuto(){
   if(!S||!S.u)return;
   if(S.sez==='scritta')S.x.t=P.scritti[S.u.id]||'';
   if(S.sez==='lett'){
-    const u=S.u,diz={};(u.lettura.glossario||[]).concat(u.vocabolario||[]).forEach(v=>{if(v&&v.ko&&!diz[v.ko])diz[v.ko]=v});
+    const u=S.u,diz={};(u.lettura.glossario||[]).concat(u.vocabolario||[],...(u.lessico||[]).map(g=>g.parole)).forEach(v=>{if(v&&v.ko&&!diz[v.ko])diz[v.ko]=v});
     window.__glossa=diz;
   }
 }
@@ -320,7 +322,7 @@ async function apriSezione(k,da_){
   if(!u||S)return;
   if(k==='scritta'){avvia({id:id+':'+k,mode:'leggi',sez:k,u,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);preparaContenuto();mostraPasso(true);return}
   if(k==='prova'){apriProvaUnita(id,u,da_);return}
-  const t=k==='voc'?'v':k==='lez'?'l':k==='lett'?'t':k[0]==='z'?k:+k.slice(1);
+  const t=k==='voc'?'v':k==='lez'?'l':k==='lett'?'t':/^[zp]/.test(k)?k:+k.slice(1);
   apriEsercizi({id:id+':'+k,mode:'tappa',sez:k,u,items:[{teoria:1},...alterna(voci1(u).filter(z=>z.ex.t===t))],da:da_});
 }
 /* gli esercizi di un’unità, con la regola a cui appartengono */
@@ -602,6 +604,7 @@ function titoloSez(){
   const u=S.u;if(!u)return '';const k=S.sez;
   if(k==='lez')return u.lezione.titolo||'Racconto';
   if(k==='voc')return 'Parole dell’unità';
+  if(/^p\d/.test(k))return u.lessico[+k.slice(1)].titolo;
   if(k==='lett')return u.lettura.titolo;
   if(k==='scritta')return 'Frasi tue';
   if(k&&k[0]==='z')return u.passi[+k.slice(1)].titolo;
@@ -636,7 +639,8 @@ function mostraPasso(anim){
 function htmlContenuto(){
   const u=S.u,k=S.sez;
   if(k==='lez')return htmlLez(u);
-  if(k==='voc')return htmlVoc(u);
+  if(k==='voc')return htmlVoc(u.vocabolario);
+  if(/^p\d/.test(k))return htmlVoc(u.lessico[+k.slice(1)].parole);
   if(k==='lett')return htmlLett(u);
   if(k==='scritta')return htmlScritta(u);
   if(k[0]==='z')return htmlPasso(u.passi[+k.slice(1)]);
@@ -753,7 +757,7 @@ const daSaltare=b=>{const o=[];for(let u=base();u<b;u++)if(!finita(u))o.push(u);
 const provaU=b=>{const u=daSaltare(b),d=u.length;return{id:`J:${u[0]}-${b}`,u,b,n:Math.min(60,Math.round(6+2.34*d)),soglia:Math.round(d<13?75+10*(d-1)/11:Math.min(90,85+(d-12)*.3)),scr:Math.min(.75,.35+.035*d)}};
 /* dentro l’unità: tappe prima di k ancora da fare; le domande vengono solo da lì */
 const tappaDi=t=>typeof t==='number'?'g'+t:({v:'voc',l:'lez',t:'lett'})[t]||t;
-const provaT=k=>{const u=P.v,id=tuttiIds()[u],V=SEZ(id),l=V.slice(0,V.findIndex(s=>s.k===k)).filter(s=>!P.sez[id+':'+s.k]).map(s=>s.k),t=l.filter(z=>/^(voc|lez|lett|[gz]\d+)$/.test(z)),d=t.length;return{id:`J:${u}:${k}`,u:[u],k,l,t,n:Math.min(20,6+d),soglia:Math.min(85,74+d),scr:Math.min(.65,.35+.03*d)}};
+const provaT=k=>{const u=P.v,id=tuttiIds()[u],V=SEZ(id),l=V.slice(0,V.findIndex(s=>s.k===k)).filter(s=>!P.sez[id+':'+s.k]).map(s=>s.k),t=l.filter(z=>/^(voc|lez|lett|[gzp]\d+)$/.test(z)),d=t.length;return{id:`J:${u}:${k}`,u:[u],k,l,t,n:Math.min(20,6+d),soglia:Math.min(85,74+d),scr:Math.min(.65,.35+.03*d)}};
 const titoloDi=(u,k)=>(SEZ(tuttiIds()[u]).find(s=>s.k===k)||{}).t||'';
 function chiediSalto(k){
   if(k==='RIP'||P.sez[tuttiIds()[P.v]+':'+k]||lasciata(tuttiIds()[P.v],k))return 0;
@@ -798,7 +802,7 @@ function parziale(b){if(!S||!S.prova)return;segnaSaltate(S.prova.u.filter(u=>u<b
 const chiaveUnita=k=>String(k).split(':')[0];
 const chiaviUnita=u=>{const ids=tuttiIds(),id=ids[u];return Object.keys(P.rip).filter(k=>k.indexOf(id+':')===0)};
 const unitaRipasso=()=>{const ids=tuttiIds();return [...new Set(Object.keys(P.rip).map(chiaveUnita))].map(id=>ids.indexOf(id)).filter(u=>u>=0).sort((a,b)=>a-b)};
-const TIPI={tutto:['Tutto'],parole:['Parole',e=>e.t==='v'],regole:['Regole',e=>typeof e.t==='number'],ascolto:['Ascolto',e=>/^(ascolto|dettato)$/.test(e.tipo)]},tipoRip=()=>{const t=window.Memoria?.leggi('ripasso');return TIPI[t]?t:'tutto'};
+const TIPI={tutto:['Tutto'],parole:['Parole',e=>/^(v|p\d)$/.test(e.t)],regole:['Regole',e=>typeof e.t==='number'],ascolto:['Ascolto',e=>/^(ascolto|dettato)$/.test(e.tipo)]},tipoRip=()=>{const t=window.Memoria?.leggi('ripasso');return TIPI[t]?t:'tutto'};
 const lungaRip=(nu,nt)=>Math.min(30,Math.round(8+nu*1.5+nt/8));
 function ripV(){
   if(vista!=='rip')return;
@@ -831,6 +835,7 @@ async function apriLibero(q0,da_){
 function sezSub(id,s){
   const m=CORSO().unita[id]||{},k=s.k;
   if(k==='voc')return m.v+' parole';
+  if(/^p\d/.test(k))return m.p[+k.slice(1)][2]+' parole';
   if(k==='lez')return 'Ascolta e capisci';
   if(k==='lett')return 'Un testo intero';
   if(k==='scritta')return 'Scrivi in coreano';
@@ -1229,7 +1234,7 @@ function guida(ap){
 <ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso trovi Strumenti, Ripasso e Mappa. Negli Strumenti ci sono anche letture, cultura ed esami; dizionario e regole si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Se una parte la sai già, puoi saltarla con una prova: tocca una città più avanti sulla mappa, o una tappa più avanti sul sentiero.</li><li>In fondo a ogni livello c’è una prova su tutto quello che hai imparato.</li></ul>
 <p class="t">Un corso a distanza porta lontano nella lettura e nelle regole. Per parlare con scioltezza servono anche le persone.</p>
 <h3>Voce</h3>${scelta('velocita','Velocità',[['0.75','Lenta'],['0.9','Calma'],['1','Normale'],['1.15','Svelta']])}${interr('autoAudio','Ascolta la risposta dopo ogni esercizio','Kkaebi legge la frase giusta appena rispondi.')}
-<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 27 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
+<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 29 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
 <h3>Lettura</h3>${scelta('tema','Tema',[['auto','Come il sito'],['light','Chiaro'],['dark','Scuro']])}${scelta('testo','Testo nelle lezioni',[['90','Piccolo'],['100','Normale'],['115','Grande'],['130','Più grande']])}${scelta('romanizzazione','Romanizzazione',[['auto','Solo all’inizio'],['true','Sempre'],['false','Mai']])}${interr('leggibile','Carattere ad alta leggibilità','Lettere più distinte fra loro e più spazio fra le parole.')}${interr('interlinea','Righe più distanziate','Più aria nei testi lunghi.')}${interr('contrasto','Contrasto più alto','Testi secondari e bordi più scuri.')}${interr('traduzioni','Italiano subito visibile','Nelle lezioni e nelle letture la traduzione compare senza chiederla.')}
 <h3>Movimento</h3>${scelta('movimento','Animazioni',[['true','Come il sistema'],['false','Ridotte']])}
 <h3>I tuoi progressi</h3><p>Restano solo su questo dispositivo, nel browser: niente account, niente invii. Se cancelli i dati del browser o cambi dispositivo, si riparte da capo.</p>

@@ -6,7 +6,10 @@ const unici=a=>[...new Set(a)],parole=t=>t.split(/\s+/).filter(Boolean),pul=t=>t
 const frasi=(p)=>{const a=p.ko.split(/(?<=[.?!”])\s+/),b=p.it.split(/(?<=[.?!»])\s+/);return a.length===b.length?a.map((k,i)=>({ko:k,it:b[i]})):[{ko:p.ko,it:p.it}]};
 /* tre risposte sbagliate, di lunghezza simile a quella giusta */
 const altre=(giusta,l,r,n=3)=>mesc(unici(l).filter(x=>x&&x!==giusta),r).sort((a,b)=>Math.abs(a.length-giusta.length)-Math.abs(b.length-giusta.length)).slice(0,n);
-const asc=(ko,it,l,r,t)=>({tipo:'ascolto',audio:ko,d:'Che cosa vuol dire?',opzioni:[it,...altre(it,l,r)],giusta:0,spiegazione:`<b>${ko}</b> = ${it}`,t});
+/* che cosa vuol dire la frase e a che cosa servono le sue particelle; quelle ambigue (이, 은, 도…) non si toccano */
+const PA=[['을','oggetto'],['를','oggetto'],['에서','luogo'],['에게','a chi'],['한테','a chi'],['부터','inizio'],['까지','fine']],DICE={oggetto:'segna l’oggetto, cioè la cosa su cui si agisce',luogo:'segna il luogo in cui si fa qualcosa',['a chi']:'dice a chi è rivolta l’azione',inizio:'dice da quando o da dove',fine:'dice fino a quando o fino a dove'},SOLE=/^(가을|마을|노을|서을|아까지)$/;
+const perche=(ko,it)=>{let n='';for(const w of parole(ko)){const x=w.replace(/[.,?!]/g,''),p=!SOLE.test(x)&&PA.find(([k])=>x.length>k.length&&x.endsWith(k));if(p){n=` In ${x}, <b>${p[0]}</b> ${DICE[p[1]]}.`;break}}return`<b>${ko}</b> = ${it}${n&&!/[.?!»…]$/.test(it)?'.':''}${n}`};
+const asc=(ko,it,l,r,t)=>({tipo:'ascolto',audio:ko,d:'Che cosa vuol dire?',opzioni:[it,...altre(it,l,r)],giusta:0,spiegazione:perche(ko,it),t});
 function unita(u){
   if(u.pronta)return u;u.pronta=1;
   if(u.passi){u.esercizi=[];u.passi.forEach((p,i)=>u.esercizi.push(...passo(p,i)));return u}
@@ -23,30 +26,49 @@ function unita(u){
   /* racconto */
   const L=u.lezione.battute,li=L.map(b=>b.it),k1=Math.floor(r()*(L.length-1)),chi=unici(L.map(b=>b.chi)),lunga=mesc(L.map((b,i)=>i).filter(i=>i!==k1&&L[i].ko.length>7),r);
   agg.push(asc(L[k1].ko,L[k1].it,li,r,'l'));
-  if(lunga[0]!=null)agg.push({tipo:'scelta',d:`Che cosa vuol dire <b>${L[lunga[0]].ko}</b>?`,opzioni:[L[lunga[0]].it,...altre(L[lunga[0]].it,li,r)],giusta:0,spiegazione:'',t:'l'});
+  if(lunga[0]!=null)agg.push({tipo:'scelta',d:`Che cosa vuol dire <b>${L[lunga[0]].ko}</b>?`,opzioni:[L[lunga[0]].it,...altre(L[lunga[0]].it,li,r)],giusta:0,spiegazione:perche(L[lunga[0]].ko,L[lunga[0]].it),t:'l'});
   if(chi.length>1&&L.length>3){const i=lunga[1]??0;agg.push({tipo:'scelta',d:`Chi lo dice? <b>${L[i].ko}</b>`,opzioni:[L[i].chi,...chi.filter(c=>c!==L[i].chi)],giusta:0,spiegazione:`«${L[i].it}»`,t:'l'})}
   /* lettura */
   const F=u.lettura.paragrafi.flatMap(frasi),fi=F.map(f=>f.it),fm=mesc(F.filter(f=>f.ko.length>8),r);
   if(fm[0])agg.push({tipo:'scelta',d:'Quale di queste cose si legge nel testo?',opzioni:[fm[0].it,...altre(fm[0].it,li.concat(its).filter(x=>!fi.includes(x)),r)],giusta:0,spiegazione:`<b>${fm[0].ko}</b>`,t:'t'});
-  if(fm[1])agg.push({tipo:'scelta',d:`Che cosa vuol dire <b>${fm[1].ko}</b>?`,opzioni:[fm[1].it,...altre(fm[1].it,fi,r)],giusta:0,spiegazione:'',t:'t'});
+  if(fm[1])agg.push({tipo:'scelta',d:`Che cosa vuol dire <b>${fm[1].ko}</b>?`,opzioni:[fm[1].it,...altre(fm[1].it,fi,r)],giusta:0,spiegazione:perche(fm[1].ko,fm[1].it),t:'t'});
   const gl=distinte(u.lettura.glossario.map(g=>({...g,c:g.it.split(/[;,]/)[0].trim()}))).slice(0,6);if(gl.length>3)agg.push({...cop(gl.slice(0,5)),d:'Abbina le parole del testo al loro significato.',t:'t'});
   /* regole */
   u.grammatica.forEach((g,gi)=>{
     const mano=G.filter(e=>e.t===gi).length,E=mesc(g.esempi,r),q=Math.max(4,7-mano),fatti=[],TIPI=[
       e=>asc(e.ko,e.it,its,r,gi),
-      e=>{const p=parole(e.ko);return p.length>2&&p.length<8&&!/[.?!] /.test(e.ko)?{tipo:'riordina',d:`Componi la frase: «${pul(e.it)}»`,parole:mesc(p,r),frase:e.ko,spiegazione:'',t:gi}:null},
+      e=>{const p=parole(e.ko);return p.length>2&&p.length<8&&!/[.?!] /.test(e.ko)?{tipo:'riordina',d:`Componi la frase: «${pul(e.it)}»`,parole:mesc(p,r),frase:e.ko,spiegazione:perche(e.ko,e.it),t:gi}:null},
       e=>{const p=parole(e.ko),w=p.at(-1);return p.length>1&&pul(w).length>1?{tipo:'completa',d:`<b>${p.slice(0,-1).join(' ')} ___</b> («${pul(e.it)}»)`,risposte:[pul(w)],parole:[pul(w),...altre(pul(w),fin.map(pul),r)],spiegazione:`<b>${e.ko}</b>`,t:gi}:null},
-      e=>({tipo:'scelta',d:`«${pul(e.it)}»: come si dice?`,opzioni:[e.ko,...altre(e.ko,kos.filter(k=>tutti.find(x=>x.ko===k).it!==e.it),r)],giusta:0,spiegazione:'',t:gi})];
+      e=>({tipo:'scelta',d:`«${pul(e.it)}»: come si dice?`,opzioni:[e.ko,...altre(e.ko,kos.filter(k=>tutti.find(x=>x.ko===k).it!==e.it),r)],giusta:0,spiegazione:perche(e.ko,e.it),t:gi})];
     for(let i=0;fatti.length<q&&i<E.length*4;i++){const x=TIPI[(i+Math.floor(i/E.length))%4](E[i%E.length]);if(x&&!(x.opzioni&&x.opzioni.length<3))fatti.push(x)}
     agg.push(...fatti);
   });
+  /* in fondo, così le chiavi del ripasso già salvate restano valide: per ogni regola una frase da scrivere e una da dire */
+  const usate=new Set(G.filter(e=>/^(dettato|pronuncia)$/.test(e.tipo)).map(e=>e.audio||e.frase));
+  u.grammatica.forEach((g,gi)=>{const l=g.esempi.filter(e=>!usate.has(e.ko)&&e.ko.length<22&&parole(e.ko).length>1&&!/[~…()/]/.test(e.ko)).sort((a,b)=>a.ko.length-b.ko.length);if(l[0])agg.push(det(l[0].ko,l[0].it,gi));const d=l.at(-1);if(d&&d!==l[0])agg.push(dire(d.ko,d.it,gi))});
+  (u.lessico||[]).forEach((g,i)=>agg.push(...tema(g.parole,'p'+i,u.id)));
   u.esercizi=G.concat(agg);return u;
+}
+const det=(ko,it,t)=>({tipo:'dettato',d:'Ascolta e scrivi.',audio:ko,risposte:[ko],spiegazione:perche(ko,it),t}),dire=(ko,it,t)=>({tipo:'pronuncia',frase:ko,it,t});
+/* un gruppo di parole: riconoscerle, usarle nella loro frase, scriverle e dirle */
+function tema(W,t,id){
+  const r=caso(id+t),V=W.map(v=>({...v,c:v.it.replace(/ \([^)]*\)/g,'')})),m=mesc(V,r),sig=V.map(v=>v.c),fr=V.map(v=>v.exIt),o=[],cop=l=>({tipo:'abbina',d:'Abbina ogni parola al suo significato.',coppie:l.map(v=>[v.ko,v.c]),spiegazione:'',t});
+  o.push(cop(m.slice(0,5)));
+  m.slice(5,8).forEach(v=>o.push(asc(v.ko,v.c,sig,r,t)));
+  m.slice(0,2).forEach(v=>o.push({tipo:'scelta',d:`Come si dice «${v.c}»?`,opzioni:[v.ko,...altre(v.ko,V.map(x=>x.ko),r)],giusta:0,spiegazione:`<b>${v.ko}</b> = ${v.c}`,t}));
+  o.push(cop(m.slice(-5)));
+  m.filter(v=>v.exKo.includes(v.ko)).slice(0,4).forEach(v=>o.push({tipo:'completa',d:`<b>${v.exKo.replace(v.ko,'___')}</b> («${pul(v.exIt)}»)`,risposte:[v.ko],parole:mesc([v.ko,...altre(v.ko,V.map(x=>x.ko),r)],r),spiegazione:perche(v.exKo,v.exIt),t}));
+  m.slice(3,5).forEach(v=>o.push(asc(v.exKo,v.exIt,fr,r,t)));
+  const l=m.find(v=>parole(v.exKo).length>2);if(l)o.push({tipo:'riordina',d:`Componi la frase: «${pul(l.exIt)}»`,parole:mesc(parole(l.exKo),r),frase:l.exKo,spiegazione:perche(l.exKo,l.exIt),t});
+  m.slice(8,10).forEach(v=>o.push(det(v.ko,v.c,t)));
+  const f=m.at(-1);o.push(dire(f.exKo,f.exIt,t));
+  return o;
 }
 /* unità zero */
 const LG=window.LINGUA;
 function passo(p,i){
   const r=caso('a0'+i),o=[],Q=p.lettere.map(l=>l[0]),voc=c=>LG.V.includes(c),prova=c=>voc(c)?LG.chiudi('ㅇ',c):LG.chiudi(c,'ㅏ'),t='z'+i;
-  p.gruppi.forEach((g,j)=>{if(j<3)o.push({tipo:'ascolto',audio:g[j%g.length],d:'Quale sillaba senti?',opzioni:[g[j%g.length],...g.filter((_,k)=>k!==j%g.length)],giusta:0,spiegazione:'',t})});
+  p.gruppi.forEach((g,j)=>{if(j<3)o.push({tipo:'ascolto',audio:g[j%g.length],d:'Quale sillaba senti?',opzioni:[g[j%g.length],...g.filter((_,k)=>k!==j%g.length)],giusta:0,spiegazione:`Era <b>${g[j%g.length]}</b>, «${LG.rom(g[j%g.length])}».`,t})});
   if(Q.length){
     mesc(Q,r).slice(0,2).forEach(c=>o.push({tipo:'ricalca',lettera:c,t}));
     const s=p.gruppi.flat().filter(x=>Q.some(c=>LG.lettere(x)[0].includes(c)));
