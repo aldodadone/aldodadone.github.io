@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612312400',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612312500',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -1234,7 +1234,7 @@ function guida(ap){
 <ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso trovi Strumenti, Ripasso e Mappa. Negli Strumenti ci sono anche letture, cultura ed esami; dizionario e regole si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Se una parte la sai già, puoi saltarla con una prova: tocca una città più avanti sulla mappa, o una tappa più avanti sul sentiero.</li><li>In fondo a ogni livello c’è una prova su tutto quello che hai imparato.</li></ul>
 <p class="t">Un corso a distanza porta lontano nella lettura e nelle regole. Per parlare con scioltezza servono anche le persone.</p>
 <h3>Voce</h3>${scelta('velocita','Velocità',[['0.75','Lenta'],['0.9','Calma'],['1','Normale'],['1.15','Svelta']])}${interr('autoAudio','Ascolta la risposta dopo ogni esercizio','Kkaebi legge la frase giusta appena rispondi.')}
-<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 29 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
+<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 41 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
 <h3>Lettura</h3>${scelta('tema','Tema',[['auto','Come il sito'],['light','Chiaro'],['dark','Scuro']])}${scelta('testo','Testo nelle lezioni',[['90','Piccolo'],['100','Normale'],['115','Grande'],['130','Più grande']])}${scelta('romanizzazione','Romanizzazione',[['auto','Solo all’inizio'],['true','Sempre'],['false','Mai']])}${interr('leggibile','Carattere ad alta leggibilità','Lettere più distinte fra loro e più spazio fra le parole.')}${interr('interlinea','Righe più distanziate','Più aria nei testi lunghi.')}${interr('contrasto','Contrasto più alto','Testi secondari e bordi più scuri.')}${interr('traduzioni','Italiano subito visibile','Nelle lezioni e nelle letture la traduzione compare senza chiederla.')}
 <h3>Movimento</h3>${scelta('movimento','Animazioni',[['true','Come il sistema'],['false','Ridotte']])}
 <h3>I tuoi progressi</h3><p>Restano solo su questo dispositivo, nel browser: niente account, niente invii. Se cancelli i dati del browser o cambi dispositivo, si riparte da capo.</p>
