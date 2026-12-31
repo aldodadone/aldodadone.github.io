@@ -1,102 +1,7 @@
 /* asvakorean., illustrazioni dei luoghi e timbri, disegnati in SVG. © 2026 Aldo Dadone, CC BY-NC-SA 4.0 */
 window.DISEGNI = (function () {
   'use strict';
-  var CIELI = {
-    giorno: ['#8fc6e4', '#eef6f9', '#f7d98f'],
-    alba: ['#f3bd9f', '#fbead4', '#f6d27a'],
-    oro: ['#f3d59c', '#fbf0d6', '#f3bf5f'],
-    verde: ['#b3d9cf', '#f2f1de', '#f6dc9a'],
-    rosa: ['#cbc1e2', '#f8dcd6', '#f7d7a8'],
-    mare: ['#8fc6e4', '#e8f4f7', '#f7d98f'],
-    grigio: ['#b4c3cd', '#e6ecee', '#f0e3c0'],
-    sera: ['#7f93bb', '#efcdb5', '#f6c27c']
-  };
-  /* per scena: monte lontano, monte vicino, acqua, dettaglio */
-  var TERRA = {
-    citta: ['#a3bac9', '#7190a4', '#3d6b84', '#f4f7f9'],
-    hanok: ['#c4b6a1', '#93806b', '#9aa7a0', '#4b433c'],
-    monti: ['#adc5d2', '#6a8da1', '#6fa0b8', '#3f6b57'],
-    mare: ['#a6c4d1', '#7197a8', '#2f7fa6', '#ffffff'],
-    porto: ['#a6c4d1', '#7197a8', '#2f7fa6', '#dfe9ef'],
-    lago: ['#adc6ba', '#668d7e', '#4f8fa8', '#3f6b57'],
-    isola: ['#abc3b3', '#5c8d78', '#2f86a8', '#f4f1e6']
-  };
   function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function rettangoli(x0, y0, n, passo, w, h, fill) {
-    var s = '';
-    for (var i = 0; i < n; i++) s += '<rect x="' + (x0 + i * passo) + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="' + fill + '"/>';
-    return s;
-  }
-  function pino(x, y, h, col) {
-    var l = h * 0.42;
-    return '<path d="M' + x + ' ' + (y - h) + ' L' + (x + l) + ' ' + (y - h * 0.42) + ' L' + (x - l) + ' ' + (y - h * 0.42) + 'Z" fill="' + col + '"/>' +
-      '<path d="M' + x + ' ' + (y - h * 0.72) + ' L' + (x + l * 1.25) + ' ' + (y - h * 0.1) + ' L' + (x - l * 1.25) + ' ' + (y - h * 0.1) + 'Z" fill="' + col + '"/>' +
-      '<rect x="' + (x - 1.5) + '" y="' + (y - 6) + '" width="3" height="7" fill="#5b4636"/>';
-  }
-  function ondata(x, y) { return '<path d="M' + x + ' ' + y + ' q6 -5 12 0 t12 0" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>'; }
-  function paesaggio(l) {
-    var ci = CIELI[l.cielo] || CIELI.giorno, te = TERRA[l.scena] || TERRA.citta, s = l.scena, g = [];
-    g.push('<rect width="320" height="200" fill="' + ci[0] + '"/>');
-    g.push('<rect y="76" width="320" height="124" fill="' + ci[1] + '"/>');
-    g.push('<circle cx="' + (s === 'citta' || s === 'porto' ? 256 : 84) + '" cy="54" r="19" fill="' + ci[2] + '"/>');
-    g.push('<g fill="#ffffff" opacity=".55"><rect x="30" y="38" width="46" height="9" rx="4.5"/><rect x="44" y="29" width="26" height="9" rx="4.5"/><rect x="184" y="56" width="38" height="8" rx="4"/><rect x="196" y="49" width="20" height="8" rx="4"/></g>');
-    if (s === 'mare' || s === 'porto' || s === 'isola') {
-      g.push('<path d="M224 70 q6 -6 12 0 M240 76 q5 -5 10 0" fill="none" stroke="' + ci[0] + '" stroke-width="1.6" stroke-linecap="round"/>');
-    }
-    /* montagne lontane, tranne dove c'è solo mare */
-    if (s === 'citta') {
-      g.push('<path d="M0 150 L50 108 L96 142 L150 100 L204 140 L250 112 L320 134 L320 200 L0 200Z" fill="' + te[0] + '"/>');
-      var ed = [[14, 68], [48, 86], [86, 58], [116, 104], [160, 74], [192, 92], [230, 62], [262, 80], [294, 56]];
-      var toni = [te[1], '#8aa7b8', '#5f8096', te[0]];
-      ed.forEach(function (b, i) {
-        var y = 188 - b[1], fill = toni[i % toni.length];
-        g.push('<rect x="' + b[0] + '" y="' + y + '" width="30" height="' + b[1] + '" fill="' + fill + '"/>');
-        for (var r = 0; r < Math.floor(b[1] / 14) - 1; r++) {
-          g.push('<rect x="' + (b[0] + 5) + '" y="' + (y + 7 + r * 14) + '" width="6" height="7" fill="' + te[3] + '" opacity=".75"/><rect x="' + (b[0] + 18) + '" y="' + (y + 7 + r * 14) + '" width="6" height="7" fill="' + te[3] + '" opacity=".75"/>');
-        }
-      });
-      g.push('<rect x="116" y="60" width="3" height="24" fill="#5f8096"/><rect y="188" width="320" height="12" fill="' + te[2] + '"/>');
-    } else if (s === 'hanok') {
-      g.push('<path d="M0 146 L56 104 L104 136 L160 98 L220 134 L272 110 L320 130 L320 200 L0 200Z" fill="' + te[0] + '"/>');
-      g.push('<rect y="176" width="320" height="24" fill="#b9c3a8"/>');
-      g.push('<g><rect x="52" y="140" width="104" height="38" fill="#f3ead8"/><path d="M40 142 Q104 102 168 142 L156 149 L52 149Z" fill="' + te[3] + '"/><rect x="84" y="150" width="14" height="28" fill="#b9986f"/><rect x="112" y="150" width="14" height="28" fill="#b9986f"/><rect x="66" y="154" width="20" height="14" fill="#d9c7a6"/><rect x="124" y="154" width="20" height="14" fill="#d9c7a6"/></g>');
-      g.push('<g><rect x="190" y="152" width="84" height="26" fill="#f3ead8"/><path d="M180 154 Q232 124 284 154 L274 160 L190 160Z" fill="' + te[3] + '"/><rect x="214" y="160" width="11" height="18" fill="#b9986f"/><rect x="240" y="160" width="11" height="18" fill="#b9986f"/></g>');
-      g.push('<rect x="0" y="174" width="46" height="14" fill="#d8cdb8"/><rect x="284" y="170" width="36" height="18" fill="#d8cdb8"/>');
-      g.push('<circle cx="300" cy="148" r="20" fill="' + te[1] + '"/><rect x="298" y="164" width="4" height="16" fill="#5b4636"/>');
-    } else if (s === 'monti') {
-      g.push('<path d="M0 140 L46 86 L92 128 L140 74 L190 124 L238 92 L284 126 L320 100 L320 200 L0 200Z" fill="' + te[0] + '"/>');
-      g.push('<path d="M0 158 L58 118 L104 150 L162 112 L214 148 L268 122 L320 150 L320 200 L0 200Z" fill="' + te[1] + '"/>');
-      g.push('<path d="M0 182 Q80 160 150 180 T320 176 L320 200 L0 200Z" fill="#8fb59b"/>');
-      g.push(pino(36, 188, 46, te[3]) + pino(62, 192, 34, te[3]) + pino(94, 190, 28, te[3]) + pino(252, 190, 38, te[3]) + pino(280, 192, 30, te[3]) + pino(300, 190, 24, te[3]));
-    } else if (s === 'mare') {
-      g.push('<path d="M0 128 L60 116 L120 126 L190 114 L250 126 L320 118 L320 132 L0 132Z" fill="' + te[0] + '" opacity=".8"/>');
-      g.push('<rect y="130" width="320" height="70" fill="' + te[2] + '"/>');
-      g.push('<g fill="' + ci[2] + '" opacity=".55"><rect x="66" y="138" width="36" height="3" rx="1.5"/><rect x="58" y="146" width="52" height="3" rx="1.5"/><rect x="70" y="154" width="28" height="3" rx="1.5"/></g>');
-      g.push(ondata(20, 172) + ondata(120, 186) + ondata(240, 170) + ondata(270, 190));
-      g.push('<rect x="212" y="116" width="2.5" height="34" fill="#4b5a66"/><path d="M214 118 L244 146 L214 146Z" fill="#ffffff"/><path d="M211 122 L186 146 L211 146Z" fill="#f4f1e6"/><path d="M182 148 L248 148 L236 164 L196 164Z" fill="#3f5364"/>');
-    } else if (s === 'porto') {
-      g.push('<path d="M0 126 L70 118 L140 126 L210 118 L280 126 L320 122 L320 134 L0 134Z" fill="' + te[0] + '" opacity=".8"/>');
-      g.push('<rect y="132" width="320" height="68" fill="' + te[2] + '"/>');
-      g.push(ondata(16, 178) + ondata(250, 186) + ondata(120, 190));
-      g.push('<g stroke="' + te[3] + '" stroke-width="3" fill="none" stroke-linecap="round"><path d="M292 196 L292 84 L252 52"/><path d="M292 92 L312 92"/><path d="M270 67 L270 96"/></g><rect x="264" y="96" width="12" height="10" fill="' + te[3] + '"/>');
-      g.push('<path d="M132 154 L264 154 L254 174 L142 174Z" fill="#33485a"/><rect x="146" y="138" width="26" height="14" fill="#d9694f"/><rect x="174" y="138" width="26" height="14" fill="#e3b04b"/><rect x="202" y="140" width="22" height="12" fill="#6b9c7a"/><rect x="226" y="134" width="22" height="18" fill="#dfe9ef"/><rect x="240" y="112" width="4" height="22" fill="#33485a"/><rect x="248" y="118" width="12" height="14" fill="#dfe9ef"/>');
-    } else if (s === 'lago') {
-      g.push('<path d="M0 140 L50 92 L98 130 L146 78 L196 126 L240 98 L286 130 L320 106 L320 200 L0 200Z" fill="' + te[0] + '"/>');
-      g.push('<path d="M0 156 L64 126 L120 150 L180 122 L236 148 L286 128 L320 146 L320 200 L0 200Z" fill="' + te[1] + '"/>');
-      g.push('<rect y="152" width="320" height="48" fill="' + te[2] + '"/>');
-      g.push('<path d="M0 200 L0 170 Q60 158 130 176 L150 200Z" fill="#8fb59b"/><path d="M320 200 L320 172 Q262 160 196 178 L180 200Z" fill="#8fb59b"/>');
-      g.push(ondata(120, 170) + ondata(180, 184) + ondata(70, 190));
-      g.push(pino(28, 182, 40, te[3]) + pino(52, 190, 30, te[3]) + pino(288, 186, 38, te[3]));
-      g.push('<path d="M132 180 q26 10 52 0 q-8 8 -26 8 q-18 0 -26 -8z" fill="#8a6a4d"/>');
-    } else { /* isola */
-      g.push('<rect y="128" width="320" height="72" fill="' + te[2] + '"/>');
-      g.push('<path d="M56 148 Q150 52 244 148Z" fill="' + te[1] + '"/><path d="M124 86 Q150 70 176 86 Q150 78 124 86Z" fill="' + te[3] + '"/>');
-      g.push('<path d="M232 150 Q276 108 312 150Z" fill="' + te[0] + '"/>');
-      g.push(ondata(22, 166) + ondata(120, 176) + ondata(230, 168) + ondata(60, 188) + ondata(180, 190));
-    }
-    if (s !== 'citta') g.push('<path d="M30 66 q5 -5 10 0 M46 70 q4 -4 8 0" fill="none" stroke="' + (l.cielo === 'sera' ? '#f4e9df' : '#ffffff') + '" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>');
-    return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + g.join('') + '</svg>';
-  }
   function timbro(luogo, n) {
     return '<svg class="timbro" viewBox="0 0 88 88" aria-hidden="true" focusable="false">' +
       '<circle cx="44" cy="44" r="40" fill="none" stroke="currentColor" stroke-width="3"/>' +
@@ -128,39 +33,13 @@ window.DISEGNI = (function () {
     return g;
   }
   function sfondo(l, W, H, o, n) {
-    var ci0 = CIELI[l.cielo] || CIELI.giorno, ci = n ? ci0.map(function (c, i) { return mix(c, '#0f1b28', .62 - i * .05); }) : ci0;
-    var cos = /mare|porto|isola/.test(l.scena);
-    var pal0 = cos ? ['#e9e4d6', '#d8dac6', '#bccbb3', '#9fb8a2', '#82a192'] : ['#d7e8c4', '#b9d8ab', '#9bc594', '#7dac87', '#6a9c7c'];
-    var pal = n ? pal0.map(function (c, i) { return mix(c, '#0f1b28', .56 + i * .03); }) : pal0;
     var acq = n ? ['#254c70', '#16334b', '#132a40'] : ['#7fb4d2', '#4a86ab', '#3c769c'];
-    var b = o.yb || H * .6, yt = o.yt || H - 60, occ = o.occ || [], r = rnd((l.x || 0) * 31 + (l.y || 0) * 17 + 7);
-    var px = o.px == null ? W / 2 : o.px, L = 62, gy = b + 48, wl = b + L;
-    var g = [], i, k;
+    var b = o.yb, yt = o.yt, occ = o.occ || [], r = rnd((l.x || 1) * 31 + (l.y || 1) * 17 + 7);
+    var px = o.px, L = 62, gy = b + 48, wl = b + L;
+    var g = [], i, k, s = SCENE.livello(l, W, b + 14, o.or, occ.concat([[px - 16, 0, px + 16, b + 60]], /hanok|tempio|ciliegi|te|neve/.test(SCENE.di(l)[0]) ? [[0, b - 34, W, b + 80]] : []), n), sc = s.sc;
+    var pal = [0, 0, 0].concat(sc.riva.slice(0, 2)).map(function (c) { return c && n ? mix(c, '#0f1b28', .5) : c; });
     var tocca = function (r) { return occ.some(function (q) { return !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]); }); };
-    g.push('<defs><linearGradient id="cielo" x2="0" y2="1"><stop stop-color="' + ci[0] + '"/><stop offset=".46" stop-color="' + ci[1] + '"/><stop offset="1" stop-color="' + ci[1] + '"/></linearGradient><linearGradient id="mare" x2="0" y2="1"><stop stop-color="' + acq[2] + '"/><stop offset=".22" stop-color="' + acq[0] + '"/><stop offset="1" stop-color="' + acq[1] + '"/></linearGradient></defs>');
-    g.push('<rect width="' + W + '" height="' + H + '" fill="url(#cielo)"/>');
-    var sox = r0(W * (/sera|alba|oro/.test(l.cielo || '') ? .2 : .82)), soy = r0(Math.min(b * .32, 128));
-    g.push('<circle cx="' + sox + '" cy="' + soy + '" r="44" fill="' + ci[2] + '" opacity=".16"/><circle cx="' + sox + '" cy="' + soy + '" r="24" fill="' + ci[2] + '"/>');
-    var cl = '';
-    for (i = 0; i < 5; i++) {
-      var cx = r0(W * (.09 + i * .21) + (r() - .5) * 24), cy = r0(Math.min(b * .3, 120) * (.22 + r() * .9)), cw = r0(42 + r() * 34), ch = 11;
-      cl += '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="' + ch / 2 + '"/><rect x="' + r0(cx + cw * .22) + '" y="' + r0(cy - 8) + '" width="' + r0(cw * .5) + '" height="' + ch + '" rx="' + ch / 2 + '"/><rect x="' + r0(cx + cw * .52) + '" y="' + r0(cy + 4) + '" width="' + r0(cw * .36) + '" height="' + (ch - 2) + '" rx="' + (ch - 2) / 2 + '"/>';
-    }
-    g.push('<g fill="#fff" opacity="' + (n ? .14 : .55) + '">' + cl + '</g>');
-    g.push(collina(b * .44, 46, W, wl, r, pal[0]));
-    g.push(collina(b * .62, 52, W, wl, r, pal[1]));
-    g.push(collina(b * .8, 44, W, wl, r, pal[2]));
-    /* pini sulle colline, lontani dalle scritte e dalla riva */
-    var albero = n ? '#2c5a49' : '#4d7f62', num = Math.max(5, Math.round(W / 92)), tp = '', fatti = [];
-    for (i = 0; i < num; i++) {
-      var x = 26 + r() * (W - 52), y = b * (.66 + r() * .24);
-      if (y > b - 34 || tocca([x - 26, y - 62, x + 26, y + 4])) continue;
-      if (fatti.some(function (q) { return Math.abs(q[0] - x) < 30 && Math.abs(q[1] - y) < 24; })) continue;
-      fatti.push([x, y]);
-      tp += pino(r0(x), r0(y), r0(26 + r() * 24), albero);
-    }
-    g.push(tp);
-    if (!/citta/.test(l.scena)) g.push('<path d="M30 68 q5 -5 10 0 q5 -5 10 0 M58 58 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="' + (l.cielo === 'sera' ? '#f4e9df' : '#ffffff') + '" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/>');
+    g.push('<defs><linearGradient id="mare" x2="0" y2="1"><stop stop-color="' + acq[2] + '"/><stop offset=".22" stop-color="' + acq[0] + '"/><stop offset="1" stop-color="' + acq[1] + '"/></linearGradient></defs>' + s.g);
     /* terraferma: prato e riva */
     g.push(collina(b + 5, 12, W, wl, r, pal[3]));
     g.push(collina(b + 11, 12, W, wl, r, pal[4]));
@@ -177,7 +56,7 @@ window.DISEGNI = (function () {
     if (!casaOk(hx)) { var hx2 = posto(dxT, hw2); if (casaOk(hx2)) { hx = hx2; tx = posto(!dxT, TW); } }
     if (hx < 0 || !casaOk(hx)) hx = -1;
     if (tx < 0) tx = Math.round(Math.max(14, Math.min(W - 128, dxT ? W * .68 : W * .12)));
-    g.push(hanok(hx >= 0 ? hx : Math.round(Math.max(10, Math.min(W - 10 - hw2, dxT ? 12 : W - 12 - hw2))), r0(b + 42), hk, n));
+    if (/hanok|tempio|ciliegi|te|neve/.test(s.k)) g.push(hanok(hx >= 0 ? hx : Math.round(Math.max(10, Math.min(W - 10 - hw2, dxT ? 12 : W - 12 - hw2))), r0(b + 42), hk, n));
     /* dove passa il treno: massicciata, traversine e rotaia. Altrove, la strada */
     var fer = o.m !== 'c' && o.m !== 'a';
     if (!fer) {
@@ -202,7 +81,7 @@ window.DISEGNI = (function () {
     /* l'ultima onda, del colore della pagina */
     var bo = collina(yt, 30, W, H + 20, rnd(12 + (l.x || 0)), 'var(--bg)');
     g.push('<g transform="translate(0 -6)" opacity=".4">' + bo + '</g>' + bo);
-    return '<svg id="pae" viewBox="0 0 ' + r0(W) + ' ' + r0(H) + '" aria-hidden="true">' + g.join('') + '</svg>';
+    return g.join('');
   }
   /* casa coreana: muri chiari, tetto di tegole con le punte in su, porta di legno e luci calde */
   function hanok(x, y, k, n) {
@@ -219,5 +98,5 @@ window.DISEGNI = (function () {
       '<rect x="34" y="-3" width="24" height="4" rx="1" fill="' + teg2 + '" opacity=".7"/>' +
       '</g>';
   }
-  return { paesaggio: paesaggio, timbro: timbro, sfondo: sfondo, colline: colline };
+  return { paesaggio: SCENE.carta, timbro: timbro, sfondo: sfondo, colline: colline };
 })();
