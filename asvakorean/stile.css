@@ -135,7 +135,7 @@ main{position:relative;padding-bottom:70px}.in1{position:relative;max-width:860p
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(600px,100%);max-width:100%;max-height:86vh;margin:auto auto 0;border-radius:26px 26px 0 0;overflow:auto}dialog[open]{animation:sal2 .3s var(--ou)}dialog::backdrop{background:#0b1720a6}dialog>div{padding:22px 22px 28px}dialog .reg+.reg{border-top:1.5px solid var(--riga);margin-top:22px;padding-top:20px}
 /* la sessione porta con sé il segno della direzione scelta */
 #sf{position:absolute;inset:auto 0 0;height:190px;pointer-events:none;display:none}#ov>*:not(#sf){position:relative}
-#sf{display:block}.ft{border:0}.ft:not(.g,.s){background:none}.br{height:26px;border-radius:0;-webkit-mask:var(--cr) 0 0/100% 100%;mask:var(--cr) 0 0/100% 100%}.br i{border-radius:0;background:var(--fj)}
+#sf{display:block}.ft{border:0}.ft:not(.g,.s){background:none}.br{height:26px;border-radius:0;-webkit-mask:var(--cr) 0 0/100% 100%;mask:var(--cr) 0 0/100% 100%}.br i{border-radius:0 13px 13px 0;background:var(--fj)}
 .op button,.ab button,.pa button{border-width:1.5px;background:light-dark(#fff,#16283a);box-shadow:0 2px 8px #0e2a4214;border-radius:20px}.op [aria-pressed=true],.ab [aria-pressed=true],.pa [aria-pressed=true]{background:var(--fj3);border-color:var(--fj)}:is(.op,.ab,.pa) .g{background:var(--pi3);border-color:var(--pi)}:is(.op,.ab,.pa) .s{background:var(--ro3);border-color:var(--ro)}.pl{border-radius:50%;box-shadow:0 6px 16px #0e2a4233}
 .sce{display:block;width:100%;max-width:340px;height:200px;margin:0 auto 22px;border-radius:32px}.sce .so{animation:sorge 1.3s var(--ou) both}@keyframes sorge{from{transform:translateY(80px)}}
 
@@ -464,3 +464,10 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 /* ambientazioni buie: scritte chiare in cima. A fine tappa Kkaebi è intero */
 .notte .te,.notte .te p,.notte .mk{color:#fff}.notte .mk i{color:#ffd27a}.notte .te-l b{color:var(--su);box-shadow:0 0 0 2px #ffffffd9}
 .fin .sv{--w:210px;height:240px}.fin .sv svg{border-radius:0}
+/* barre di scorrimento: sottili e tonde, dentro gli angoli dei pannelli */
+:root{--bs:light-dark(#17293a4d,#cfe0ec59)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--bs) transparent}}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:none}::-webkit-scrollbar-thumb{background:var(--bs) content-box;border:2px solid transparent;border-radius:9px}
+html::-webkit-scrollbar-track{background:var(--velo)}dialog::-webkit-scrollbar-track{margin:26px 0 10px}
+@media(hover:hover){::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-thumb{border-width:3px}}
+.st-lv{margin:20px 0 2px;font-weight:700;color:var(--ten)}.st-g.c .ico{background:color-mix(in srgb,var(--fj) 15%,transparent);color:var(--fj)}

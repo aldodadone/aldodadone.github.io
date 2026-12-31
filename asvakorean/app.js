@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612311900',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612312200',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -54,7 +54,11 @@ function migra(q,o){
   return Object.assign(o,{sez:s,v:o.v===0&&!o.cartoline.a0?0:Math.max(0,v),da:null,es:{},rip:{},err:{},corso:{},esami:{},sal:{},prove:{}});
 }
 /* le tappe di un’unità: parole, racconto, una regola alla volta, lettura, frasi tue, prova */
+const ultimaDi=id=>(window.CORSO.livelli.find(l=>l.unita.at(-1)===id)||{}).id;
 function SEZ(id){
+  const l=sezU(id),lv=ultimaDi(id);return lv?[...l,{k:'livello',t:'Prova di livello '+lv,g:'esame'}]:l;
+}
+function sezU(id){
   const u=window.CORSO.unita[id]||{},r=u.r||[],l=u.i||[],fine={k:'prova',t:'Prova',g:'stella'};
   if(id==='a0')return[...r.map((t,i)=>({k:'z'+i,t,g:'ga',l:l[i],br:'passo '+(i+1)})),fine];
   return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...r.map((t,i)=>({k:'g'+i,t,g:'blocchi',l:l[i],br:'regola '+(i+1)})),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
@@ -75,7 +79,7 @@ const dovuti=()=>{const o=oggi();return Object.keys(P.rip).filter(k=>P.rip[k]&&P
 const contaErrori=()=>Object.keys(P.err).length;
 
 /* ---------- impostazioni ---------- */
-const IMP0={tema:'auto',velocita:1,romanizzazione:'auto',tastiera:false,testo:100,leggibile:false,interlinea:false,contrasto:false,movimento:true,autoAudio:true,traduzioni:true};
+const IMP0={tema:'auto',velocita:1,romanizzazione:'auto',tastiera:false,testo:100,leggibile:false,interlinea:false,contrasto:false,movimento:true,autoAudio:true,traduzioni:false};
 let IMP={...IMP0,...leggiJSON(CHIAVE_IMP,{})};if(IMP.romanizzazione===true)IMP.romanizzazione='auto';if(IMP.romanizzazione===false)IMP.romanizzazione='false';
 /* la romanizzazione accompagna l’alfabeto e le prime due unità, poi compare toccando la parola */
 let romSi=null;const romVia=()=>romSi!=null?!romSi:IMP.romanizzazione==='false'||(IMP.romanizzazione==='auto'&&P.v>2);
@@ -296,7 +300,7 @@ function avvia(s,da_){
   const ov=$('#ov');ov.hidden=false;document.body.style.overflow='hidden';inerte(1);
   clearTimeout(tm);fermaSeq();
   $('#sv').className='sv';$('#sv').innerHTML=KKAEBI.volto();$('.gu').hidden=true;$('#dom').textContent='';$('#st').className='st';$('#st').innerHTML='<p class="carica">Carico…</p>';
-  $('#ft').className='ft';$('#fi').innerHTML='';piano();$('#rego').hidden=true;{const q=$('#bar');q.style.transition='none';q.style.transform='scaleX(.03)';q.getBoundingClientRect();q.style.transition=''}
+  $('#ft').className='ft';$('#fi').innerHTML='';piano();$('#rego').hidden=true;{const q=$('#bar');q.style.transition='none';q.style.transform='translateX(-95%)';q.getBoundingClientRect();q.style.transition=''}
   if(ora_.s)sostituisci({s:1});else spingi({s:1});
   if(da_&&da_.isConnected&&!fermo()){const b=da_.getBoundingClientRect();if(b.width){const X=b.left+b.width/2,Y=b.top+b.height/2,R=Math.hypot(Math.max(X,innerWidth-X),Math.max(Y,innerHeight-Y));ov.animate([{clipPath:`circle(${Math.min(b.width,b.height)/2}px at ${X}px ${Y}px)`},{clipPath:`circle(${R}px at ${X}px ${Y}px)`}],{duration:440,easing:'cubic-bezier(.3,.7,.2,1)'})}}
 }
@@ -311,6 +315,7 @@ function preparaContenuto(){
 async function apriSezione(k,da_){
   if(k==='RIP'){apriRipasso('oggi',da_);return}
   const id=tuttiIds()[P.v];let u;romSi=null;
+  if(k==='livello'){apriEsame(ultimaDi(id),da_);return}
   try{u=await caricaUnita(id);if(id==='a0')await conStrumenti()}catch(e){mostraAvviso('Non riesco a caricare questa tappa. Controlla la connessione e riprova.');return}
   if(!u||S)return;
   if(k==='scritta'){avvia({id:id+':'+k,mode:'leggi',sez:k,u,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);preparaContenuto();mostraPasso(true);return}
@@ -353,7 +358,7 @@ function risolviItems(chiavi){
   });
 }
 async function apriRipasso(modo,da_){
-  const chiavi=modo==='errori'?Object.keys(P.err).slice(0,40):dovuti().sort((a,b)=>P.rip[a].d-P.rip[b].d).slice(0,24);
+  const chiavi=modo==='errori'?Object.keys(P.err).slice(0,40):dovuti().sort((a,b)=>P.rip[a].d-P.rip[b].d).slice(0,20);
   if(!chiavi.length){mostraAvviso(modo==='errori'?'Nessun errore da rivedere.':'Nessun ripasso in programma per oggi.');return}
   try{
     const items=await risolviItems(chiavi);
@@ -529,15 +534,16 @@ function fine(){
   const u=S.u,tot=S.tot,ok=S.ok,pc=tot?ok/tot:1,su=pc>=.7;dimentica(S.id);
   if(S.mode==='tappa'&&u)P.sez[u.id+':'+S.sez]=true;
   if(S.mode==='prova'&&u){P.prove[u.id]={punti:ok,tot};P.sal['pv:'+u.id]=(P.sal['pv:'+u.id]||0)+1;if(su)P.sez[u.id+':prova']=true}
-  if(S.mode==='esame'&&S.scope){P.esami[S.scope]={punti:ok,tot};P.sal['es:'+S.scope]=(P.sal['es:'+S.scope]||0)+1}
+  if(S.mode==='esame'&&S.scope){const ul=CORSO().livelli.find(l=>l.id===S.scope).unita.at(-1);P.sez[ul+':livello']=true;P.esami[S.scope]={punti:ok,tot};P.sal['es:'+S.scope]=(P.sal['es:'+S.scope]||0)+1}
   let cart=-1;
-  if(u&&controllaCartolina(u.id))cart=P.v;
+  const uc=u?u.id:S.mode==='esame'?CORSO().livelli.find(l=>l.id===S.scope)?.unita.at(-1):null;
+  if(uc&&controllaCartolina(uc))cart=tuttiIds().indexOf(uc);
   salvaPSubito();fermaSeq();if(cart>=0)cartPend=cart;
   let tit,testo;const n=Math.round(pc*100);
   if(S.mode==='prova'||S.mode==='esame'){const c=S.mode==='esame'?'Prova di livello '+S.scope:'Prova';tit=su?c+' superata':'Ancora un po’';testo=`${ok} giusti su ${tot}: ${n}%. ${su?'':'Si passa con il 70%. Gli errori sono nel ripasso e, se riprovi, le domande cambiano.'}`}
   else if(S.mode==='esempio'){tit='Esempi finiti';testo=`${ok} giusti su ${tot}. Sono esercizi originali del corso, non prove ufficiali.`}
   else if(S.mode==='ripasso'){tit=S.id==='ERR'?'Errori ripassati':'Ripasso finito';testo=`${ok} giusti su ${tot}. Le risposte giuste tornano più tardi; quelle sbagliate tornano domani.`}
-  else{tit=pc===1?'Tutto giusto!':su?'Tappa fatta':'Tappa fatta, da ripassare';testo=`${ok} giusti su ${tot}.${pc<1?' Quello che hai sbagliato torna nel ripasso.':''}`}
+  else{tit=pc===1?'Tutto giusto!':'Tappa finita';testo=`${ok} giusti su ${tot}.${pc<1?' Quello che hai sbagliato torna nel ripasso.':''}`}
   fineSchermo(tit,esc(testo),S.mode==='prova'&&!su);
 }
 const dimentica=id=>{try{const q=leggiJSON(CHIAVE_QUI,{});delete q[id];localStorage.setItem(CHIAVE_QUI,JSON.stringify(q))}catch(e){}};
@@ -550,12 +556,13 @@ function fineSalto(){
   const P0=S.prova,tot=S.tot,ok=S.ok,pc=tot?ok/tot:0,pass=pc>=P0.soglia/100,ids=tuttiIds();
   const per={};S.items.forEach(it=>{if(it.uji==null)return;const f=per[it.uji]??=[0,0];f[1]++;if(S.esiti[it.chiave])f[0]++});
   let fin=0;
-  if(pass){segnaSaltate(P0.u);poi=()=>vaiA(P0.b,1)}
-  else{let g=0,t=0;P0.u.slice(0,-1).forEach((u,i)=>{const f=per[u]||[0,0];if(f[1]<1)return;g+=f[0];t+=f[1];if(t>=6&&g/t*100>=P0.soglia)fin=P0.u[i+1]});if(fin>0)segnaSaltate(P0.u.filter(u=>u<fin))}
+  if(pass&&P0.k){const id=ids[P0.u[0]];P0.l.forEach(k=>{P.sez[id+':'+k]=true});poi=()=>apriSezione(P0.k)}
+  else if(pass){segnaSaltate(P0.u);poi=()=>vaiA(P0.b,1)}
+  else if(!P0.k){let g=0,t=0;P0.u.slice(0,-1).forEach((u,i)=>{const f=per[u]||[0,0];if(f[1]<1)return;g+=f[0];t+=f[1];if(t>=6&&g/t*100>=P0.soglia)fin=P0.u[i+1]});if(fin>0)segnaSaltate(P0.u.filter(u=>u<fin))}
   delete P.corso[P0.id];dimentica(P0.id);salvaPSubito();
   const r=Object.entries(per).filter(([,f])=>f[0]<f[1]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])||a[0]-b[0]).slice(0,8);
   $('#dom').textContent='';$('.gu').hidden=true;piano();$('#st').className='st en';
-  $('#st').innerHTML=`<div class="fin"><span class="sv">${KKAEBI.intero(pass?'f':'s')}</span><h2 tabindex="-1">${pass?'Prova superata':'Per ora no'}</h2><p>${ok} giusti su ${tot}. ${pass?`Puoi passare all’unità ${P0.b+1}: quello che hai saltato risulta fatto e lo trovi nel ripasso.`:fin?`Fino all’unità ${fin} però sei a posto: puoi ripartire dall’unità ${fin+1}.`:'Riprendi le parti qui sotto e riprova: le domande cambiano ogni volta.'}</p>${r.length?`<ul class="bre prz">${r.map(([u,f])=>`<li>${ic('ripasso')}<p><b>Unità ${+u+1}, ${esc((luogoDi(ids[+u])||{}).it||'')}</b><br>${f[1]-f[0]===1?'un errore':(f[1]-f[0])+' errori'}, ${esc((CORSO().unita[ids[+u]]||{}).titolo||'')}</p></li>`).join('')}</ul>`:''}</div>`;
+  $('#st').innerHTML=`<div class="fin"><span class="sv">${KKAEBI.intero(pass?'f':'s')}</span><h2 tabindex="-1">${pass?'Prova superata':'Per ora no'}</h2><p>${ok} giusti su ${tot}. ${pass?`Puoi passare ${P0.k?`a «${esc(titoloDi(P0.u[0],P0.k))}»`:`all’unità ${P0.b+1}`}: quello che hai saltato risulta fatto e lo trovi nel ripasso.`:fin?`Fino all’unità ${fin} però sei a posto: puoi ripartire dall’unità ${fin+1}.`:'Riprendi le parti qui sotto e riprova: le domande cambiano ogni volta.'}</p>${r.length?`<ul class="bre prz">${r.map(([u,f])=>`<li>${ic('ripasso')}<p>${P0.k?`<b>${esc(titoloDi(P0.u[0],u))}</b><br>`:`<b>Unità ${+u+1}, ${esc((luogoDi(ids[+u])||{}).it||'')}</b><br>`}${f[1]-f[0]===1?'un errore':(f[1]-f[0])+' errori'}${P0.k?'':', '+esc((CORSO().unita[ids[+u]]||{}).titolo||'')}</p></li>`).join('')}</ul>`:''}</div>`;
   $('#ft').className='ft';
   $('#fi').innerHTML=pass?'<button class="b1" data-fine>Continua</button>':fin?`<div class="due"><button class="b2" data-fine>Resto dov’ero</button><button class="b1" data-parz="${fin}">Vai all’unità ${fin+1}</button></div>`:'<button class="b1" data-fine>Torna all’unità</button>';
   barra();const h=$('#st h2');if(h)h.focus({preventScroll:true});
@@ -578,15 +585,15 @@ function fineContenuto(){
   if(S.sez==='scritta')P.scritti[u.id]=S.x.t||'';
   const nuova=controllaCartolina(u.id);
   salvaP();fermaSeq();if(nuova)cartPend=P.v;
-  fineSchermo(S.sez==='scritta'?'Scritto!':'Tappa fatta','Il tuo testo resta qui: puoi rileggerlo e cambiarlo quando vuoi.');
+  fineSchermo(S.sez==='scritta'?'Scritto!':'Tappa finita','Il tuo testo resta qui: puoi rileggerlo e cambiarlo quando vuoi.');
 }
 /* ---------- disegno del passo ---------- */
 function barra(){
   if(!S||$('#ov').hidden)return;
   let f=1;
   if(S.mode==='leggi'||S.mode==='extra'||S.fine)f=1;
-  else f=Math.max(.03,Math.min(1,S.i/Math.max(1,S.items.length)));
-  $('#bar').style.transform=`scaleX(${f})`;
+  else f=Math.max(.05,Math.min(1,S.i/Math.max(1,S.items.length)));
+  $('#bar').style.transform=`translateX(${(f-1)*100}%)`;
   $('.br').setAttribute('aria-valuenow',Math.round(f*100));
 }
 function titoloSez(){
@@ -742,11 +749,22 @@ const finita=i=>!!P.cartoline[tuttiIds()[i]];
 const base=()=>P.da!=null&&P.da>=0&&P.da<tuttiIds().length?P.da:P.v;
 const daSaltare=b=>{const o=[];for(let u=base();u<b;u++)if(!finita(u))o.push(u);return o};
 const provaU=b=>{const u=daSaltare(b),d=u.length;return{id:`J:${u[0]}-${b}`,u,b,n:Math.min(60,Math.round(6+2.34*d)),soglia:Math.round(d<13?75+10*(d-1)/11:Math.min(90,85+(d-12)*.3)),scr:Math.min(.75,.35+.035*d)}};
+/* dentro l’unità: tappe prima di k ancora da fare; le domande vengono solo da lì */
+const tappaDi=t=>typeof t==='number'?'g'+t:({v:'voc',l:'lez',t:'lett'})[t]||t;
+const provaT=k=>{const u=P.v,id=tuttiIds()[u],V=SEZ(id),l=V.slice(0,V.findIndex(s=>s.k===k)).filter(s=>!P.sez[id+':'+s.k]).map(s=>s.k),t=l.filter(z=>/^(voc|lez|lett|[gz]\d+)$/.test(z)),d=t.length;return{id:`J:${u}:${k}`,u:[u],k,l,t,n:Math.min(20,6+d),soglia:Math.min(85,74+d),scr:Math.min(.65,.35+.03*d)}};
+const titoloDi=(u,k)=>(SEZ(tuttiIds()[u]).find(s=>s.k===k)||{}).t||'';
+function chiediSalto(k){
+  if(k==='RIP'||P.sez[tuttiIds()[P.v]+':'+k]||lasciata(tuttiIds()[P.v],k))return 0;
+  const T=provaT(k),n=T.l.length;if(!T.t.length)return 0;
+  $('#dli').innerHTML=`<h2 tabindex="-1" style="font-size:24px;margin-bottom:8px">${n===1?'Prima c’è una tappa':`Prima ci sono ${n} tappe`}</h2><p>Puoi aprire «${esc(titoloDi(P.v,k))}» lo stesso. Se quello che viene prima lo sai già, fai la prova e risulta fatto: ${dimmi(T)}</p><div class="sbo"><button class="b2" data-apl="${k}">Aprila</button><button class="b1" data-jt="${k}">${P.corso[T.id]?'Riprendi la prova':'Fai la prova'}</button></div><button class="b2" data-chd style="width:100%;margin-top:10px;border-color:transparent">Non ora</button>`;
+  $('#dl').setAttribute('aria-label','Saltare delle tappe');$('#dl').showModal();$('#dl').scrollTop=0;return 1;
+}
 const dimmi=T=>`${T.n} domande, si passa con ${/^8/.test(T.soglia)?'l’':'il '}${T.soglia}%.`;
 const fascia=()=>{const d=P.da;if(d==null||d===P.v)return'';const p=P.v>d&&daSaltare(P.v).length?provaU(P.v):0;return `<div class="occh"><p>Stai dando un’occhiata. Eri all’unità ${d+1}.</p><div><button type="button" data-apu="${d}">Torna alla ${d+1}</button>${p?`<button type="button" data-jb="${P.v}">${P.corso[p.id]?'Riprendi la prova':'Fai la prova'}</button>`:''}</div></div>`};
 const DAPROVA=/^(scelta|ascolto|completa|abbina|riordina|dettato|correggi|trasforma)$/,ATTIVI=/^(completa|riordina|trasforma|dettato)$/;
-function componiProva(us,n,scr,giro){
-  const gr=us.map(u=>{const un=window.UNITA&&UNITA[tuttiIds()[u]];return un?un.esercizi.map((ex,k)=>({u,k,att:ATTIVI.test(ex.tipo),tipo:ex.tipo})).filter(z=>DAPROVA.test(z.tipo)):[]}).filter(g=>g.length);
+function componiProva(us,n,scr,giro,tappe){
+  const di=(u,k0)=>{const un=window.UNITA&&UNITA[tuttiIds()[u]];return un?un.esercizi.map((ex,k)=>({u,k,att:ATTIVI.test(ex.tipo),tipo:ex.tipo,t:tappaDi(ex.t)})).filter(z=>DAPROVA.test(z.tipo)&&(!k0||z.t===k0)):[]};
+  const gr=(tappe?tappe.map(k=>di(us[0],k)):us.map(u=>di(u))).filter(g=>g.length);
   if(!gr.length)return [];
   const o=[],resti=[],q=Math.floor(n/gr.length),r=n-q*gr.length;let conto=0,att=0,ult=[];
   gr.forEach((g,i)=>{
@@ -767,9 +785,9 @@ async function apriProva(T,da_){
   const c=P.corso[T.id]&&P.corso[T.id].z?P.corso[T.id]:null,T0=c?c.p:T,ids=tuttiIds();
   let unita;try{unita=await Promise.all(T0.u.map(u=>caricaUnita(ids[u])))}catch(e){mostraAvviso('Non riesco a caricare gli esercizi. Controlla la connessione e riprova.');return}
   let z=c?c.z:null;
-  if(!z){const giro=P.sal[T0.id]||0;P.sal[T0.id]=giro+1;z=componiProva(T0.u,T0.n,T0.scr,giro);if(!z.length){mostraAvviso('Non ci sono esercizi per questa prova.');return}P.corso[T0.id]={z,p:T0};salvaPSubito()}
+  if(!z){const giro=P.sal[T0.id]||0;P.sal[T0.id]=giro+1;z=componiProva(T0.u,T0.n,T0.scr,giro,T0.t);if(!z.length){mostraAvviso('Non ci sono esercizi per questa prova.');return}P.corso[T0.id]={z,p:T0};salvaPSubito()}
   const per=new Map();T0.u.forEach((u,i)=>per.set(u,unita[i]));
-  const items=[];z.forEach(([u,k])=>{const un=per.get(u),ex=un&&un.esercizi[k];if(ex)items.push({ex,chiave:ids[u]+':e'+k,regole:typeof ex.t==='number'?[un.grammatica[ex.t]]:null,uji:u})});
+  const items=[];z.forEach(([u,k])=>{const un=per.get(u),ex=un&&un.esercizi[k];if(ex)items.push({ex,chiave:ids[u]+':e'+k,regole:typeof ex.t==='number'?[un.grammatica[ex.t]]:null,uji:T0.k?tappaDi(ex.t):u})});
   if(!items.length){delete P.corso[T0.id];salvaPSubito();mostraAvviso('Non ci sono esercizi per questa prova.');return}
   apriEsercizi({id:T0.id,mode:'salto',prova:T0,items,da:da_});
 }
@@ -778,26 +796,32 @@ function parziale(b){if(!S||!S.prova)return;segnaSaltate(S.prova.u.filter(u=>u<b
 const chiaveUnita=k=>String(k).split(':')[0];
 const chiaviUnita=u=>{const ids=tuttiIds(),id=ids[u];return Object.keys(P.rip).filter(k=>k.indexOf(id+':')===0)};
 const unitaRipasso=()=>{const ids=tuttiIds();return [...new Set(Object.keys(P.rip).map(chiaveUnita))].map(id=>ids.indexOf(id)).filter(u=>u>=0).sort((a,b)=>a-b)};
+const TIPI={tutto:['Tutto'],parole:['Parole',e=>e.t==='v'],regole:['Regole',e=>typeof e.t==='number'],ascolto:['Ascolto',e=>/^(ascolto|dettato)$/.test(e.tipo)]},tipoRip=()=>{const t=window.Memoria?.leggi('ripasso');return TIPI[t]?t:'tutto'};
 const lungaRip=(nu,nt)=>Math.min(30,Math.round(8+nu*1.5+nt/8));
 function ripV(){
   if(vista!=='rip')return;
   document.title='Ripasso · asvakorean.';
-  const ids=tuttiIds(),un=unitaRipasso(),nt=Object.keys(P.rip).length,fin=ids.filter((_,u)=>finita(u)).length,og=dovuti().length,n=Math.min(lungaRip(un.length,nt),Math.max(0,nt));
+  const ids=tuttiIds(),un=unitaRipasso(),nt=Object.keys(P.rip).length,fin=ids.filter((_,u)=>finita(u)).length,og=dovuti().length,n=Math.min(lungaRip(un.length,nt),Math.max(0,nt)),err=contaErrori(),q0=leggiJSON(CHIAVE_QUI,{}).RIL,c=q0?.l?q0.l.length-q0.i:0;
   const riga=(a,b)=>`<b>${a}</b><span>${b}</span>`;
   $('#rip').innerHTML=`<div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><h1 tabindex="-1">Ripasso</h1>${!un.length?'<p class="t">Qui ritrovi quello che hai già imparato. Finisci la prima tappa e il ripasso comincia da lì.</p><button class="b1" type="button" data-tab="via" style="margin-top:20px">Torna all’unità</button>':`
 <div class="ctr"><p>${riga(fin,fin===1?'unità finita':'unità finite')}</p><p>${riga(nt,nt===1?'esercizio da ripassare':'esercizi da ripassare')}</p></div>
-<section class="rq"><h2>Per oggi</h2>${og?`<p>${og===1?'Un esercizio torna':og+' esercizi tornano'} adesso, prima che ${og===1?'si dimentichi':'si dimentichino'}.</p><button class="b1" type="button" data-s="RIP">Ripassa${og>24?' i primi 24':''}</button>`:'<p>Non c’è niente in scadenza. Quello che impari torna qui dopo qualche giorno.</p>'}</section>
-${n?`<section class="rq"><h2>Ripasso libero</h2><button class="${og?'b2':'b1'}" type="button" data-ril="">${n} esercizi da ${un.length===1?'un’unità':un.length+' unità'}</button><p class="p t">Più strada fai, più il ripasso si allunga, fino a 30.</p></section>`:''}
+<section class="rq"><h2>Per oggi</h2>${og?`<p>${og===1?'Un esercizio torna':og+' esercizi tornano'} adesso, prima che ${og===1?'si dimentichi':'si dimentichino'}.</p><button class="b1" type="button" data-s="RIP">Ripassa${og>20?' i primi 20':''}</button>`:'<p>Non c’è niente in scadenza. Quello che impari torna qui dopo qualche giorno.</p>'}</section>
+${err?`<section class="rq"><h2>I tuoi errori</h2><p>${err===1?'C’è un esercizio che non ti è riuscito':`Ci sono ${err} esercizi che non ti sono riusciti`}.</p><button class="b2" type="button" data-extra="errori">Riprendi gli errori</button></section>`:''}
+${n?`<section class="rq"><h2>Ripasso libero</h2>${c?`<p>Ne avevi uno a metà: ${c===1?'manca un esercizio':'mancano '+c+' esercizi'}.</p><button class="b1" type="button" data-ril="riprendi">Riprendi</button><p style="margin-top:18px">Oppure ricomincia.</p>`:''}<fieldset class="sce2"><legend>Che cosa vuoi ripassare?</legend>${Object.entries(TIPI).map(([k,v])=>`<button type="button" data-rt="${k}" aria-pressed="${k===tipoRip()}">${v[0]}</button>`).join('')}</fieldset><button class="${og||c?'b2':'b1'}" type="button" data-ril="">${n} esercizi da ${un.length===1?'un’unità':un.length+' unità'}</button><p class="p t">Più strada fai, più il ripasso si allunga, fino a 30.</p></section>`:''}
 ${un.length?`<section class="rq"><h2>Una sola unità</h2><ul>${un.map(u=>{const k=chiaviUnita(u),id=ids[u],m=CORSO().unita[id]||{},f=finita(u);return `<li><button class="al ${f?'ok':''}" type="button" data-ril="${u}"><span class="n">${f?ic('ok'):u+1}</span><span>${esc(m.titolo||id)}<small>Unità ${u+1}, ${f?(P.saltate[id]?'superata con la prova':'finita'):`${k.length} ${k.length===1?'esercizio':'esercizi'} da ripassare`}</small></span>${ic('av')}</button></li>`}).join('')}</ul></section>`:''}`}<p id="avr" class="p t" role="status"></p></div>`;
 }
 async function apriLibero(q0,da_){
+  if(q0==='riprendi'){await riapri({s:'RIL'});return}
   let un=unitaRipasso();
   if(q0!==''&&q0!=null)un=un.filter(u=>u===+q0);
   const chiavi=un.flatMap(u=>chiaviUnita(u));
   if(!chiavi.length){mostraAvviso('Prima fai qualche esercizio: poi qui trovi il ripasso.');return}
-  const giro=(P.sal.ril=(P.sal.ril||0)+1),tot=chiavi.length,n=Math.min(lungaRip(un.length,tot),tot),scelte=mescola(chiavi,giro*13+7).slice(0,n);
+  const giro=(P.sal.ril=(P.sal.ril||0)+1),tot=chiavi.length,n=Math.min(lungaRip(un.length,tot),tot),f=TIPI[tipoRip()][1];
+  /* per tipo si guardano al massimo otto unità alla volta, così si scarica poco */
+  let scelte=mescola(chiavi,giro*13+7);if(f){const us=[...new Set(scelte.map(chiaveUnita))].slice(0,8);scelte=scelte.filter(k=>us.includes(chiaveUnita(k)))}else scelte=scelte.slice(0,n);
   try{
-    const items=await risolviItems(scelte);
+    let items=await risolviItems(scelte);
+    if(f&&items.length){items=items.filter(z=>f(z.ex)).slice(0,n);if(!items.length){mostraAvviso('Di questo tipo non hai ancora esercizi: prova con Tutto.');return}}
     if(!items.length){mostraAvviso('Gli esercizi di questo ripasso non si sono caricati. Riprova tra poco.');return}
     apriEsercizi({id:'RIL',mode:'ripasso',items,da:da_});
   }catch(e){mostraAvviso('Il ripasso non si è caricato. Riprova tra poco.')}
@@ -808,10 +832,11 @@ function sezSub(id,s){
   if(k==='lez')return 'Ascolta e capisci';
   if(k==='lett')return 'Un testo intero';
   if(k==='scritta')return 'Scrivi in coreano';
+  if(k==='livello'){const p=P.esami[ultimaDi(id)];return p?'Ultimo esito '+p.punti+'/'+p.tot:'Venti domande'}
   if(k==='prova'){const p=P.prove[id];return p?'Ultimo esito '+p.punti+'/'+p.tot:'Si passa con il 70%'}
   return s.br?s.br[0].toUpperCase()+s.br.slice(1):'';
 }
-const lasciata=(id,k)=>!!leggiJSON(CHIAVE_QUI,{})[id+':'+k];
+const lasciata=(id,k)=>!!leggiJSON(CHIAVE_QUI,{})[k==='livello'?'esame:'+ultimaDi(id):id+':'+k];
 function TV(i){
   const id=tuttiIds()[i],l=luogoDi(id)||{},L=SEZ(id).map(s=>({...s,sub:lasciata(id,s.k)?'Lasciata a metà':sezSub(id,s),ok:!!P.sez[id+':'+s.k]}));
   L.push({k:'',t:'Cartolina',g:finita(i)?'cart':'chiuso',sub:l.it||'',ok:finita(i),cart:i});
@@ -1196,20 +1221,19 @@ function raggiClic(k){
 const scelta=(n,t,l)=>`<fieldset class="sce2"><legend>${t}</legend>${l.map(([v,e])=>`<button type="button" data-imp="${n}" data-v="${v}" aria-pressed="${String(IMP[n])===String(v)}">${e}</button>`).join('')}</fieldset>`;
 const interr=(n,t,d)=>`<button type="button" class="int2" data-imp="${n}" role="switch" aria-checked="${!!IMP[n]}"><span><b>${t}</b><small>${d}</small></span><i aria-hidden="true"></i></button>`;
 function guida(ap){
-  const y=$('#dl').scrollTop,err=contaErrori();
+  const y=$('#dl').scrollTop;
   $('#dli').innerHTML=`<div class="gui"><h2 tabindex="-1">Come funziona</h2>
 <p>Il corso è un viaggio in Corea del Sud: ${tuttiIds().length} città, dall’alfabeto al C1. In ogni unità trovi parole, un racconto, una regola alla volta con la sua pratica, una lettura, uno spazio per le tue frasi e una prova.</p>
-<ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso a destra ci sono tre pulsanti: Strumenti, Ripasso e Mappa. Gli strumenti si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Puoi saltare le unità con una prova più lunga. Le trovi toccando una città sulla mappa.</li></ul>
+<ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso trovi Strumenti, Ripasso e Mappa. Negli Strumenti ci sono anche letture, cultura ed esami; dizionario e regole si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Se una parte la sai già, puoi saltarla con una prova: tocca una città più avanti sulla mappa, o una tappa più avanti sul sentiero.</li><li>In fondo a ogni livello c’è una prova su tutto quello che hai imparato.</li></ul>
 <p class="t">Un corso a distanza porta lontano nella lettura e nelle regole. Per parlare con scioltezza servono anche le persone.</p>
 <h3>Voce</h3>${scelta('velocita','Velocità',[['0.75','Lenta'],['0.9','Calma'],['1','Normale'],['1.15','Svelta']])}${interr('autoAudio','Ascolta la risposta dopo ogni esercizio','Kkaebi legge la frase giusta appena rispondi.')}
-<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 35 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
+<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 27 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
 <h3>Lettura</h3>${scelta('tema','Tema',[['auto','Come il sito'],['light','Chiaro'],['dark','Scuro']])}${scelta('testo','Testo nelle lezioni',[['90','Piccolo'],['100','Normale'],['115','Grande'],['130','Più grande']])}${scelta('romanizzazione','Romanizzazione',[['auto','Solo all’inizio'],['true','Sempre'],['false','Mai']])}${interr('leggibile','Carattere ad alta leggibilità','Lettere più distinte fra loro e più spazio fra le parole.')}${interr('interlinea','Righe più distanziate','Più aria nei testi lunghi.')}${interr('contrasto','Contrasto più alto','Testi secondari e bordi più scuri.')}${interr('traduzioni','Italiano subito visibile','Nelle lezioni e nelle letture la traduzione compare senza chiederla.')}
 <h3>Movimento</h3>${scelta('movimento','Animazioni',[['true','Come il sistema'],['false','Ridotte']])}
-<h3>Altri contenuti</h3><div class="sbo" style="flex-wrap:wrap"><button type="button" class="b2" data-extra="dizionario">${ic('diz')}Dizionario</button><button type="button" class="b2" data-extra="esami">${ic('esame')}Esami e TOPIK</button><button type="button" class="b2" data-extra="letture">${ic('libro')}Letture</button><button type="button" class="b2" data-extra="cultura">${ic('cultura')}Cultura</button>${err?`<button type="button" class="b2" data-extra="errori">${ic('ripasso')}Ripassa gli errori (${err})</button>`:''}</div>
 <h3>I tuoi progressi</h3><p>Restano solo su questo dispositivo, nel browser: niente account, niente invii. Se cancelli i dati del browser o cambi dispositivo, si riparte da capo.</p>
 <details><summary>Spostarli su un altro dispositivo</summary><p>Copia questo codice, incollalo nello stesso riquadro sull’altro dispositivo e premi Carica.</p><textarea id="codice" class="in" rows="3" aria-label="Codice dei progressi" spellcheck="false">${esc(JSON.stringify({asvakorean:1,...P}))}</textarea><div class="sbo"><button class="b2" data-imp="copia">Copia</button><button class="b2" data-imp="carica">Carica</button></div></details>
 <button class="b2 peri" data-imp="azzera">Ricomincia il corso da capo</button><p class="p" id="impm" role="status"></p>
-<h3>Crediti</h3><p class="p">© 2026 <a href="/">Aldo Dadone</a>. Testi, esercizi, illustrazioni e audio hanno licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Creative Commons BY-NC-SA 4.0</a>: puoi usarli e adattarli per studiare e insegnare citando l’autore, senza scopo commerciale e con la stessa licenza. Il codice non ha una licenza aperta.</p><p class="p">Voce sintetica generata con Piper (voce ko_KR-kss-medium). Coreano standard di Seoul, romanizzazione secondo la Revised Romanization. Caratteri Nunito e Atkinson Hyperlegible, SIL Open Font License; per il coreano si usano i caratteri di sistema.</p>
+<h3>Crediti</h3><p class="p">© 2026 <a href="/">Aldo Dadone</a>. Testi, esercizi, illustrazioni e audio hanno licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Creative Commons BY-NC-SA 4.0</a>: puoi usarli e adattarli per studiare e insegnare citando l’autore, senza scopo commerciale e con la stessa licenza. Il codice non ha una licenza aperta.</p><p class="p">Voce sintetica generata con Piper (voce ko_KR-kss-medium). Coreano standard di Seul, romanizzazione riveduta. La mappa usa i dati Natural Earth, pubblico dominio, e le quote di pvlib. Caratteri Nunito e Atkinson Hyperlegible, SIL Open Font License; per il coreano si usano i caratteri di sistema.</p>
 <button class="b1" data-chd style="width:100%;margin-top:22px">Fatto</button></div>`;
   $('#dl').setAttribute('aria-label','Guida e impostazioni');
   if(!$('#dl').open)$('#dl').showModal();
@@ -1241,7 +1265,6 @@ async function impClic(b){
 function unitaTutte(){
   const ids=tuttiIds(),c=CORSO();
   $('#dli').innerHTML=c.livelli.map(l=>`<h2 class="el-l" style="--lv:var(--l${c.livelli.indexOf(l)})">Livello ${esc(l.id)} · ${esc(l.titolo||'')}</h2>`+l.unita.map(id=>{const i=ids.indexOf(id),m=c.unita[id]||{};return `<button class="al ${finita(i)?'ok':i===P.v?'qui':''}" data-elu="${i}"><span class="n">${finita(i)?ic('ok'):i+1}</span><span>${esc(m.titolo||id)}<small>${esc((luogoDi(id)||{}).it||'')}${i===P.v?', sei qui':''}</small></span></button>`}).join('')).join('')+
-    '<div class="sbo"><button type="button" class="b2" data-extra="dizionario">Dizionario</button><button type="button" class="b2" data-extra="esami">Esami</button></div><div class="sbo"><button type="button" class="b2" data-extra="letture">Letture</button><button type="button" class="b2" data-extra="cultura">Cultura</button></div>'+
     '<button class="b1" data-chd style="width:100%;margin-top:18px">Chiudi</button>';
   $('#dl').setAttribute('aria-label','Elenco delle unità');
   if(!$('#dl').open)$('#dl').showModal();
@@ -1284,6 +1307,7 @@ document.addEventListener('click',ev=>{
   if('toggleIt' in d){IMP.traduzioni=IMP.traduzioni===false;salvaIMP();applica();return}
   if(d.tab){vaiTab(d.tab);return}
   if(d.rg){raggiClic(d.rg);return}
+  if(d.rt){window.Memoria?.ricorda('ripasso',d.rt);ripV();$(`[data-rt="${d.rt}"]`)?.focus({preventScroll:true});return}
   if('ril' in d){apriLibero(d.ril===''?'':d.ril,b);return}
   if(d.jb!=null){dallaMappa(()=>apriProva(provaU(+d.jb),b));return}
   if(d.apu!=null){vaiA(+d.apu);return}
@@ -1314,7 +1338,10 @@ document.addEventListener('click',ev=>{
   if('passa2' in d){passa(1);return}
   if('chc' in d){if($('#cd').open)$('#cd').close();return}
   if('ripasso' in d){apriRipasso('oggi',b);return}
-  if(d.s!=null&&$('#ov').hidden){apriSezione(d.s,b);return}
+  if(d.apl){$('#dl').close();apriSezione(d.apl,$(`.nd [data-s="${d.apl}"]`));return}
+  if(d.jt){$('#dl').close();apriProva(provaT(d.jt),$(`.nd [data-s="${d.jt}"]`));return}
+  if(d.s!=null&&$('#ov').hidden){if(!chiediSalto(d.s))apriSezione(d.s,b);return}
+  if(b.id==='esci'&&chiede()){chiediUscita();return}
   if(b.id==='esci'||'fine' in d){esciOv();return}
   if('escisi' in d){$('#dl').close();esciOv();return}
   if(b.id==='rego'){riapriRegole();return}
@@ -1384,8 +1411,8 @@ document.addEventListener('keydown',ev=>{
     else if(!ev.shiftKey&&(i===f.length-1||i<0)){ev.preventDefault();f[0].focus()}
   }
 });
-/* dentro un esercizio Indietro chiede prima di uscire; a tappa finita e nelle letture no */
-const chiede=()=>S&&!S.fine&&S.mode!=='extra';
+/* a tappa cominciata Indietro, Esc e la X chiedono prima di uscire; se non si è fatto niente, o a tappa finita, no */
+const chiede=()=>S&&!S.fine&&S.mode!=='extra'&&(S.i>0||!!(S.f||S.x.t||S.x.o!=null||S.x.w?.length||S.x.ok?.length));
 addEventListener('popstate',ev=>{
   const prima=ora_,s=history.state||{m:1,n:0},torna=()=>{ora_=s;spingi(prima)};
   ora_=s;

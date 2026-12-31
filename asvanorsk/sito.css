@@ -59,7 +59,7 @@
 .sito-piede a:hover{color:var(--sito-testo);box-shadow:inset 0 0 0 1.5px var(--sito-tenue);text-decoration:none}
 
 /* il collegamento «Vai al contenuto» si vede solo con la tastiera, come sul sito */
-.salta{position:absolute;left:-9999px;top:0;z-index:70;background:var(--sito-senape);color:var(--sito-testo);padding:12px 20px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
+.salta{position:absolute;left:-9999px;top:0;z-index:70;background:var(--sito-senape);color:#17293a;padding:12px 20px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
 .salta:focus{left:0}
 
 @media (max-width:600px){
@@ -67,7 +67,7 @@
   .sito-piede{padding:24px 0 30px}
   .sito-piede .dentro{padding-inline:20px}
 }
-@media (prefers-reduced-motion:reduce){.sito-menu summary{transition:none}}
+@media (prefers-reduced-motion:reduce){.sito-menu summary{transition:none}.sito-menu .menu-pannello{animation:none}}
 
 /* stesso stile leggero del sito: pillola, nessuna ombra netta */
 .sito-menu summary{border:2px solid var(--sito-testo);border-radius:999px;box-shadow:none;padding:8px 20px;transition:background-color .2s ease,color .2s ease}
