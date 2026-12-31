@@ -454,3 +454,10 @@ details.esempio-testo .corpo{padding-bottom:12px;font-size:16px;line-height:1.55
 .st-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:16px 6px}.st-v1{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;transition:transform .14s}.st-v1:active,.st-b:active{transform:scale(.96)}.st-g.v .ico{background:var(--pi3);color:var(--pi)}.st-g.a .ico{background:var(--am3);color:light-dark(#7a4a08,#f3c477)}#dli #st-tt h3{margin:22px 2px 12px;font-size:16px;font-weight:600;color:var(--ten)}
 /* le lettere della tappa al posto dell'icona */
 .nk{font:700 31px/1 var(--kf);letter-spacing:-.05em;white-space:nowrap}.nk.n2{font-size:25px}.nk.n3{font-size:19px}@media(min-width:900px){.nk{font-size:37px}.nk.n2{font-size:30px}.nk.n3{font-size:23px}}
+/* ---- colori dei livelli ---- */
+:root{--l0:light-dark(#1f7a4d,#6fcf97);--l1:light-dark(#1d6fa5,#7dbbe2);--l2:light-dark(#7a4fb5,#b99ae8);--l3:light-dark(#b83c66,#f08cab);--l4:light-dark(#a94f0e,#f0a052)}
+.mliv{gap:4px;padding:4px;max-width:270px}.mtop .mliv button{height:44px;border-radius:18px;color:var(--lv);background:color-mix(in srgb,var(--lv) 9%,transparent);box-shadow:none}.mtop .mliv [aria-pressed=true]{background:var(--lv);color:var(--su)}
+.te-l b{display:inline-block;margin-right:8px;padding:2px 11px;border-radius:99px;background:var(--lv);color:var(--su);font-size:15px}.el-l{font-size:22px;margin:18px 0 4px;color:var(--lv)}
+#v1{stroke:var(--lv)}.nd.ora button{background:var(--lv)}
+/* ---- ascoltare: in basso, al centro ---- */
+.ft>#pia{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;gap:14px;padding:12px 20px 0}.ft>#pia:empty{display:none}#pia .pl{width:76px;height:76px}#pia .pl svg{width:34px;height:34px}#pia .parla-lenta{justify-self:start}#pia+#fi{padding-top:14px}

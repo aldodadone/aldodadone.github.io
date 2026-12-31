@@ -112,5 +112,5 @@ async function clic(b){
   mostra(k,b.dataset.q?'q':v);if(k==='suoni')C.parla(st.t);else C.$('#dli h2')?.focus({preventScroll:true});
 }
 function apri(ctx,v){C=ctx;if(!v||v==='casa')st.q='';mostra(v||'casa');const d=C.$('#dl');d.setAttribute('aria-label','Strumenti');if(!d.open)d.showModal();if(!d.dataset.st){d.dataset.st=1;d.addEventListener('input',e=>{if(e.target.id==='st-q'){if(st.v==='casa')cercaTutto();if(st.v==='diz')risultati();if(st.v==='reg')regole()}if(e.target.id==='st-tx'&&st.v==='frasi')window.FRASI.scritto(e.target)});d.addEventListener('change',e=>{if('frm'in e.target.dataset){window.FRASI.cambia(e.target.value);mostra('frasi');return}if('stc'in e.target.dataset){mostra('suoni',e.target.value);C.parla(st.t)}});d.addEventListener('submit',e=>{if(e.target.dataset.stf){e.preventDefault();mostra('verbi',C.$('#st-q').value.trim())}})}}
-return{regola,ridisegna:()=>{const y=C.$('#dl').scrollTop;mostra(st.v);C.$('#dl').scrollTop=y},B,GR,NOTE,NOMI,COPPIE,SENSO,suono,ricalco,apri,clic,tastiera,premi,cerca};
+return{dove:()=>st.v==='apri'?'reg':st.v,regola,ridisegna:()=>{const y=C.$('#dl').scrollTop;mostra(st.v);C.$('#dl').scrollTop=y},B,GR,NOTE,NOMI,COPPIE,SENSO,suono,ricalco,apri,clic,tastiera,premi,cerca};
 })();
