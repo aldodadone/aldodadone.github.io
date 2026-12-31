@@ -1,7 +1,7 @@
 // Pagina dei test delle università private: si sceglie l'ateneo e il corso, e
 // sotto compare com'è fatto quel test. Ricorda l'ultima scelta sul dispositivo.
-import { esc } from '../../js/comune.js?v=202612311600';
-import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612311600';
+import { esc } from '../../js/comune.js?v=202612311700';
+import { NOMI, PRIVATE, massimoDi, minutiDi, numero, quanteDi, quanteIn, valori } from '../../js/private.js?v=202612311700';
 
 const CHIAVE = 'aldodadone.privata.scelta.v1';
 const form = document.getElementById('scegli-privata');
@@ -41,6 +41,7 @@ function disegna() {
   if (t.soglia !== null) chip.push(`Soglia ${numero(t.soglia)}`);
   scheda.innerHTML = `<ul class="etichette">${chip.map((c) => `<li>${c}</li>`).join('')}</ul>
     ${t.parti.map((p, k) => parte(p, k, t)).join('')}
+    <p class="parte-dati"><b>Com’è.</b> ${esc(t.stile.testo)}</p>
     ${t.nota ? `<p class="parte-dati">${esc(t.nota)}</p>` : ''}
     <p class="parte-dati">Struttura del bando ${esc(t.bando)}. Prima di iscriverti controlla sempre quello ufficiale.</p>
     ${t.prove ? ufficiali(t.prove) : ''}`;

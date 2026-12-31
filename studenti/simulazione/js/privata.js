@@ -1,11 +1,11 @@
 // Simulazione dei test di Medicina delle università private: sezioni, parti con
 // un tempo proprio, brani da leggere e punteggi diversi per ogni ateneo.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, quotaRagionamento } from '../../js/comune.js?v=202612311600';
-import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612311600';
-import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612311600';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612311600';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311600';
+import { esc, genere, posti } from '../../js/comune.js?v=202612311700';
+import { NOMI, PRIVATE, massimoDi, numero, quanteDi, valori } from '../../js/private.js?v=202612311700';
+import { confronto, disegna, leggiStoria, ricordaProva } from '../../js/andamento.js?v=202612311700';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612311700';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311700';
 
 // i cambi di vista passano da js/passaggi.js, caricato nell'<head>
 const { passaggio } = window;
@@ -53,20 +53,28 @@ function scriviViste(viste) {
 // quelle scritte una a una: `serie` segna le domande nate da una scheda o da un
 // calcolo. Due con la stessa chiave non escono insieme. Se le nuove non bastano il
 // giro ricomincia, a parte per quelle di ragionamento e per le altre.
-function pesca(gruppo, n, viste, uscite) {
+function pesca(gruppo, n, viste, uscite, parti) {
   const libere = mescola(gruppo).filter((d) => !uscite.has(d.chiave));
-  const nuove = libere.filter((d) => !viste.has(d.id));
-  const aMano = nuove.filter((d) => !d.serie).slice(0, Math.ceil(n / 2));
   const prese = [];
-  const prendi = (fila, fino) => fila.forEach((d) => {
-    if (prese.length >= fino || uscite.has(d.chiave)) return;
-    prese.push(d);
-    uscite.add(d.chiave);
-  });
-  prendi([...nuove, ...libere].filter((d) => d.r), quotaRagionamento(n));
-  prendi([...aMano, ...nuove, ...libere], n);
-  for (const r of [true, false]) {
-    if (prese.some((d) => !!d.r === r && viste.has(d.id))) gruppo.forEach((d) => !!d.r === r && viste.delete(d.id));
+  const prendi = (fila, quante) => {
+    const fino = Math.min(n, prese.length + quante);
+    const nuove = fila.filter((d) => !viste.has(d.id));
+    const aMano = nuove.filter((d) => !d.serie).slice(0, Math.ceil(quante / 2));
+    for (const d of [...aMano, ...nuove, ...fila]) {
+      if (prese.length >= fino) return;
+      if (uscite.has(d.chiave)) continue;
+      prese.push(d);
+      uscite.add(d.chiave);
+    }
+  };
+  if (parti) {
+    const { r, c } = posti(n, parti);
+    [['r', r], ['c', c], ['m', n - r - c]].forEach(([g, quante]) => prendi(libere.filter((d) => genere(d) === g), quante));
+  }
+  prendi(libere, n - prese.length);
+  // finite quelle mai viste di un genere, il giro ricomincia
+  for (const g of ['r', 'c', 'm']) {
+    if (prese.some((d) => genere(d) === g && viste.has(d.id))) gruppo.forEach((d) => genere(d) === g && viste.delete(d.id));
   }
   prese.forEach((d) => viste.add(d.id));
   return prese;
@@ -91,9 +99,9 @@ function componiProva() {
       const prese = sezione.brano
         ? pescaBrani(sezione, inglesi ? 'en' : altra, viste, uscite)
         : mescola([
-            ...pesca(fondi[nomeFile(sezione.materia, altra)], sezione.n - inglesi - piante, viste, uscite),
+            ...pesca(fondi[nomeFile(sezione.materia, altra)], sezione.n - inglesi - piante, viste, uscite, test.stile.parti[sezione.materia]),
             ...(piante ? pesca(fondi[nomeFile('botanica', altra)], piante, viste, uscite) : []),
-            ...(inglesi ? pesca(fondi[nomeFile(sezione.materia, 'en')], inglesi, viste, uscite) : [])
+            ...(inglesi ? pesca(fondi[nomeFile(sezione.materia, 'en')], inglesi, viste, uscite, test.stile.parti[sezione.materia]) : [])
           ]);
       return prese.map((d) => ({ ...d, parte: p, materia: sezione.materia }));
     })

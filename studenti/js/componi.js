@@ -1,9 +1,11 @@
 // Scelta rapida: che cosa fare, di quale materia, a che livello, su quali argomenti e con
 // quante domande. Ricorda l'ultima scelta su questo dispositivo.
-import { esc } from './comune.js?v=202612311600';
-import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, nomeArgomenti, nomeLivelli, quanteIn, ricordaLivelli } from './scelte.js?v=202612311600';
-import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612311600';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612311600';
+import { esc } from './comune.js?v=202612311700';
+import {
+  filaDiChip, fraQuesti, leggiDifficolta, leggiLivelli, livelliDi, nomeArgomenti, nomeLivelli, quanteIn, ricordaDifficolta, ricordaLivelli, spiegaDifficolta
+} from './scelte.js?v=202612311700';
+import { daRipassare, materieDaRipassare, quandoTorna } from './ripasso.js?v=202612311700';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from './prove.js?v=202612311700';
 
 const CHIAVE = 'aldodadone.scelta.v2';
 const COSA = [
@@ -17,8 +19,8 @@ function riempi(campo, voci, valore) {
 }
 
 export function componi(form, materie) {
-  const { cosa, materia, quante } = form.elements;
-  const parteAllenamento = form.querySelector('[data-allenamento]');
+  const { cosa, difficolta, materia, quante } = form.elements;
+  const parteAllenamento = form.querySelectorAll('[data-allenamento]');
   const bottoni = [...form.querySelectorAll('.apri')];
   const riquadro = (b) => form.querySelector(`#${b.getAttribute('aria-controls')}`);
   const bottone = (nome) => bottoni.find((b) => b.dataset.apre === nome);
@@ -69,7 +71,8 @@ export function componi(form, materie) {
         : `Per oggi hai finito: ${chiavi.length === 1 ? 'la prossima torna' : 'le prossime tornano'} da ${quandoTorna(prossima)}. Puoi comunque anticiparle.`;
       return;
     }
-    nota.textContent = !tetto ? 'Qui non ci sono domande di questo livello: aggiungi un livello o un argomento.' : `Puoi scegliere da 1 a ${tetto} domande.${
+    const spiega = cosa.value === 'allenamento' ? `${spiegaDifficolta(difficolta.value)} ` : '';
+    nota.textContent = !tetto ? 'Qui non ci sono domande di questo livello: aggiungi un livello o un argomento.' : `${spiega}Puoi scegliere da 1 a ${tetto} domande.${
       cosa.value === 'prova' ? ` ${n ? `Avrai ${minutiPer(n)} ${minutiPer(n) === 1 ? 'minuto' : 'minuti'}: a` : 'A'}ll’esame sono ${DOMANDE_ESAME} in ${minutiPer(DOMANDE_ESAME)}.` : ''
     }`;
   };
@@ -95,8 +98,9 @@ export function componi(form, materie) {
       }), { sole: ['tutti', 'deboli'], ritorno: 'tutti' });
   };
   const aggiornaScelte = () => {
-    parteAllenamento.hidden = cosa.value !== 'allenamento';
-    if (parteAllenamento.hidden) {
+    const allenamento = cosa.value === 'allenamento';
+    parteAllenamento.forEach((x) => { x.hidden = !allenamento; });
+    if (!allenamento) {
       apri(null);
       scriviNota();
       return;
@@ -120,6 +124,8 @@ export function componi(form, materie) {
   };
 
   riempi(cosa, errori.length ? [...COSA, ['ripasso', 'un ripasso degli errori']] : COSA, ricordo.cosa);
+  // accanto a «un allenamento»
+  riempi(difficolta, [['facile', 'facile'], ['media', 'medio'], ['difficile', 'difficile']], leggiDifficolta());
   aggiornaMaterie(ricordo.materia);
   quante.value = proponi();
   aggiornaScelte();
@@ -134,6 +140,10 @@ export function componi(form, materie) {
     aggiornaMaterie(cosa.value === 'ripasso' ? 'tutte' : materia.value);
     quante.value = proponi();
     aggiornaScelte();
+  }));
+  difficolta.addEventListener('change', () => riordina(() => {
+    ricordaDifficolta(difficolta.value);
+    scriviNota();
   }));
   materia.addEventListener('change', () => riordina(() => {
     if (cosa.value === 'ripasso') quante.value = proponi();
@@ -181,7 +191,7 @@ export function componi(form, materie) {
     const cartella = materie.find((m) => m.id === materia.value).cartella;
     const interi = { tutti: 'tutti=1', deboli: 'tutti=1&deboli=1' };
     const dove = interi[scelti()[0]] ?? `a=${scelti().map(encodeURIComponent).join(',')}`;
-    window.location.href = `${cartella}/allenamento.html?${dove}&l=${fraQuesti(livelli, argomentiDi()).join(',')}&n=${n}`;
+    window.location.href = `${cartella}/allenamento.html?${dove}&l=${fraQuesti(livelli, argomentiDi()).join(',')}&d=${difficolta.value}&n=${n}`;
   });
   form.hidden = false;
 }

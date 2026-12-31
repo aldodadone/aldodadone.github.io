@@ -1,11 +1,11 @@
 // Prova finale del semestre filtro: come all'esame 31 domande in 50 minuti, o
 // quante se ne vogliono con il tempo in proporzione. +1 / 0 / −0,1.
 // Tutto resta sul dispositivo: nessun invio, nessun account.
-import { esc, quotaRagionamento, verificaTesto } from '../../js/comune.js?v=202612311600';
-import { cifra, confronto, disegna, leggiStoria, ricordaProva, deboli } from '../../js/andamento.js?v=202612311600';
-import { segnaRipasso } from '../../js/ripasso.js?v=202612311600';
-import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612311600';
-import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311600';
+import { esc, genere, posti, verificaTesto } from '../../js/comune.js?v=202612311700';
+import { cifra, confronto, disegna, leggiStoria, ricordaProva, deboli } from '../../js/andamento.js?v=202612311700';
+import { segnaRipasso } from '../../js/ripasso.js?v=202612311700';
+import { DOMANDE_ESAME, PROVE, leggiQuante, minutiPer } from '../../js/prove.js?v=202612311700';
+import { LETTERE, UN_GIORNO, mescola, orologio, plurale } from './aiuti.js?v=202612311700';
 
 const SOGLIA = 18;
 const PENALITA = 0.1;
@@ -159,23 +159,34 @@ function pescaDomande() {
   const passo = [...pesi.values()].reduce((n, p) => n + p, 0) / quante;
   let segno = Math.random() * passo;
   let fine = 0;
-  let posti = [];
+  const caselleScelte = [];
   for (const [chiave, domande] of mescola([...caselle])) {
-    // quelle di ragionamento oltre la quota restano per le prove successive
-    caselle.set(chiave, [...alterna(domande.filter((d) => !d.r), viste), ...alterna(domande.filter((d) => d.r), viste)]);
+    caselle.set(chiave, alterna(domande, viste));
     fine += pesi.get(chiave);
-    for (; segno < fine; segno += passo) posti.push(chiave);
+    for (; segno < fine; segno += passo) caselleScelte.push(chiave);
   }
-  // la quota si riempie dalle domande a scelta: a completamento quelle di ragionamento sono poche
-  let ragionate = quotaRagionamento(quante);
-  posti = mescola(posti).slice(0, quante);
-  const aScelta = (chiave) => chiave.endsWith('.scelta');
-  for (const chiave of [...posti.filter(aScelta), ...posti.filter((c) => !aScelta(c))]) {
-    const libere = caselle.get(chiave).filter((d) => !uscito(d));
-    const d = (ragionate > 0 && libere.find((x) => x.r)) || libere[0];
-    if (!d) continue;
-    if (d.r) ragionate -= 1;
-    prendi(d);
+  // ragionamento, calcoli e memoria nella stessa misura delle prove vere. Il
+  // ragionamento va prima di tutto nelle domande a scelta: a completamento ce n'è poco
+  const mancano = posti(quante, PROVE[prova.id].parti);
+  mancano.m = quante - mancano.r - mancano.c;
+  let libere = mescola(caselleScelte).slice(0, quante).sort((x, y) => y.endsWith('.scelta') - x.endsWith('.scelta'));
+  for (const g of ['r', 'c', 'm']) {
+    const avanzano = [];
+    for (const chiave of libere) {
+      const d = mancano[g] > 0 && caselle.get(chiave).find((x) => genere(x) === g && !uscito(x));
+      if (!d) {
+        avanzano.push(chiave);
+        continue;
+      }
+      mancano[g] -= 1;
+      prendi(d);
+    }
+    libere = mescola(avanzano);
+  }
+  // un genere può mancare in una casella: conta di più il tipo di domanda
+  for (const chiave of libere) {
+    const d = caselle.get(chiave).find((x) => !uscito(x));
+    if (d) prendi(d);
   }
   // se una casella non basta si completa con le altre, prima i temi non ancora usciti
   const resto = mescola([...caselle.values()].flat());

@@ -163,6 +163,18 @@ def scegli(materia, scelti, banca):
             scelti[d['id']] = note(d) or in_inglese(testo(d))
 
 
+NUMERO = re.compile(r'^[−-]?\d[\d.,]*(?:\s*[·×]\s*10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*[^\s\d]{1,8}(?:[/·\s][^\s\d]{1,6}){0,2})?$')
+DA_CONTARE = re.compile(r'\d|volte|moltiplica|probabilità|numero di ossidazione')
+
+
+def segna_calcolo(d):
+    """c: 1 se la risposta è un numero che si ricava dai dati e la domanda non è di ragionamento."""
+    d.pop('c', None)
+    giusta = str(d['opzioni'][d['risposta']] if 'opzioni' in d else (d.get('risposte') or [d.get('risposta')])[0])
+    if not d.get('r') and NUMERO.match(giusta.strip()) and DA_CONTARE.search(d['domanda']):
+        d['c'] = 1
+
+
 def main():
     scelti = json.loads(SCELTI.read_text(encoding='utf-8')) if SCELTI.exists() else {}
     indice = leggi('indice')
@@ -185,6 +197,7 @@ def main():
                 d['a'] = scelti[d['id']]
                 if '-r-' in d['id']:
                     d['r'] = 1  # ragionamento, scritte una per una
+                segna_calcolo(d)
                 unita[d['id']] = d['unita']
                 conti[d['a']][2] += 1
             scrivi(f'simulazione/{materia}{coda}', dati)
@@ -197,6 +210,7 @@ def main():
                 d['a'] = 'piante' if nome.startswith('botanica') else scelti[d['id']]
                 if '-r-' in d['id'] or (d['id'].startswith('e-') and not d.get('serie')):
                     d['r'] = 1
+                segna_calcolo(d)
                 conti[d['a']][livello] += 1
                 if d['id'] in unita:
                     d['u'] = unita[d['id']]
@@ -207,6 +221,11 @@ def main():
             a['l'] = [base, private, filtro, inglese_, comuni]
             a['n'] = base + private + filtro + inglese_ - comuni
             print(materia, a['id'], a['l'], a['n'])
+    for nome in ('logica', 'logica-en'):
+        dati = leggi(f'private/{nome}')
+        for d in dati['domande']:
+            segna_calcolo(d)
+        scrivi(f'private/{nome}', dati)
     scrivi('indice', indice)
     SCELTI.write_text(json.dumps(dict(sorted(scelti.items())), ensure_ascii=False, indent=0), encoding='utf-8')
 

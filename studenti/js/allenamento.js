@@ -9,9 +9,12 @@ import {
   numeroIt,
   esc,
   conRagionamento
-} from './comune.js?v=202612311600';
-import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311600';
-import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311600';
+} from './comune.js?v=202612311700';
+import {
+  DIFFICOLTA, LIVELLI, filaDiChip, fraQuesti, leggiDifficolta, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn,
+  ragionamentoDi, ricordaDifficolta, ricordaLivelli, spiegaDifficolta
+} from './scelte.js?v=202612311700';
+import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311700';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse
@@ -34,6 +37,7 @@ let corrente = null;
 let tutto = false;
 let argomenti = []; // gli argomenti scelti, vuoto se sono tutti
 let livelli = [];
+let difficolta = 'media';
 const fondo = new Map(); // le domande scaricate, livello per livello
 const esiti = new Map();
 const scelte = new Map();
@@ -203,7 +207,7 @@ function alterna(fra) {
 }
 
 function pesca(fra, n) {
-  return mescola(conRagionamento(alterna(fra), n));
+  return mescola(conRagionamento(alterna(fra), n, ragionamentoDi(difficolta)));
 }
 
 // I tre argomenti che vanno peggio, o ancora poco provati. Prima le domande
@@ -230,7 +234,7 @@ function piuUtili(quante) {
   const presi = new Set(errori);
   const nuove = gruppo.filter((e) => !salvati.has(e.id));
   const altre = gruppo.filter((e) => salvati.has(e.id) && !presi.has(e));
-  return mescola(conRagionamento([...errori, ...nuove, ...altre], n));
+  return mescola(conRagionamento([...errori, ...nuove, ...altre], n, ragionamentoDi(difficolta)));
 }
 
 // ---------------------------------------------------------- scelta iniziale
@@ -251,8 +255,9 @@ async function prepara(altri = []) {
 // L'indirizzo e il chip in alto seguono la scelta: chi ricarica la ritrova.
 function scriviScelta() {
   ricordaLivelli(livelli);
+  ricordaDifficolta(difficolta);
   const u = new URL(window.location.href);
-  u.search = `?${tutto ? 'tutti=1' : `a=${argomenti.map(encodeURIComponent).join(',')}`}&l=${livelli.join(',')}`;
+  u.search = `?${tutto ? 'tutti=1' : `a=${argomenti.map(encodeURIComponent).join(',')}`}&l=${livelli.join(',')}&d=${difficolta}`;
   window.history.replaceState(window.history.state, '', u);
   const chip = document.querySelector('[data-tendina="argomento"]');
   const nome = chip?.querySelector('.nome') ?? chip;
@@ -285,6 +290,10 @@ function scegli() {
         <p class="risposta-aiuto" id="numero-nota"></p>
       </div>
     </fieldset>
+    <fieldset><legend>Difficoltà</legend>
+      <div class="scelta-fila">${DIFFICOLTA.map(([d, nome]) => voce('difficolta', d, nome, d === difficolta)).join('')}</div>
+      <p class="risposta-aiuto" id="difficolta-nota" role="status"></p>
+    </fieldset>
     <fieldset id="quali-gruppo"><legend>Quali?</legend><div class="scelta-fila" id="quali"></div></fieldset>
     <p class="risposta-aiuto">L’ordine cambia ogni volta. Se una domanda non la sai puoi saltarla.</p>
     <div class="azioni-esercizio"><button type="submit" class="btn btn-pieno">Inizia</button></div>
@@ -309,6 +318,20 @@ function scegli() {
     trova('quante').innerHTML = valori.map(([v, t]) => voce('quante', v, t, v === attiva)).join('');
     trova('numero-nota').textContent = `Da 1 a ${n}.`;
     altre.hidden = attiva !== 'altro';
+    scriviDifficolta();
+  };
+
+  // si dice subito quando la difficoltà non può cambiare la sessione, o non del tutto
+  const scriviDifficolta = () => {
+    const fra = gruppo();
+    const n = scelto('quante') === 'altro' ? Number(numero.value) || 1 : Number(scelto('quante')) || fra.length;
+    const ragionate = fra.filter((e) => e.r).length;
+    let testo = spiegaDifficolta(difficolta);
+    if (n >= fra.length) testo = 'Se le fai tutte la difficoltà non cambia: ci sono già dentro sia le facili sia le difficili.';
+    else if (ragionate < Math.round(n * ragionamentoDi(difficolta))) {
+      testo += ragionate ? ` Fra quelle che hai scelto ${ragionate === 1 ? 'ce n’è una' : `ce ne sono ${ragionate}`}: le altre saranno dirette.` : ' Fra quelle che hai scelto però non ce ne sono: saranno tutte dirette.';
+    }
+    trova('difficolta-nota').textContent = testo;
   };
 
   const disegnaScelta = () => {
@@ -379,6 +402,11 @@ function scegli() {
       altre.hidden = ev.target.value !== 'altro';
       if (!altre.hidden) numero.focus();
     }
+    if (ev.target.name === 'difficolta') {
+      difficolta = ev.target.value;
+      scriviScelta();
+    }
+    scriviDifficolta();
     ricorda();
   });
   form.addEventListener('submit', (ev) => {
@@ -981,6 +1009,7 @@ function finisci() {
   }
   if (tutto) argomenti = [];
   const chiesti = (parametri.get('l') || '').split(',').filter((l) => LIVELLI.some(([x]) => x === l));
+  difficolta = leggiDifficolta(parametri.get('d'));
   livelli = fraQuesti(chiesti.length ? chiesti : leggiLivelli(), dati.argomenti);
   try {
     await prepara(livelliDellaSessione());

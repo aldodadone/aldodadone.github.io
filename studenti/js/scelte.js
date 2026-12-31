@@ -1,6 +1,6 @@
 // Livello e argomenti si scelgono insieme, anche più di uno. Il livello scelto
 // resta su questo dispositivo e vale in tutte le pagine degli allenamenti.
-import { esc } from './comune.js?v=202612311600';
+import { esc } from './comune.js?v=202612311700';
 
 const CHIAVE = 'aldodadone.livelli.v1';
 // nell'ordine in cui l'indice conta le domande di ogni argomento
@@ -51,6 +51,34 @@ export function livelloDi(id) {
   if (id.startsWith('e|')) return 'filtro';
   if (id.startsWith('p|')) return id.split('|')[1].endsWith('-en') ? 'inglese' : 'private';
   return 'base';
+}
+
+// La difficoltà di un allenamento è la parte di domande di ragionamento.
+const CHIAVE_DIFFICOLTA = 'aldodadone.difficolta.v1';
+export const DIFFICOLTA = [
+  ['facile', 'Facile', 0.1, 'Definizioni e calcoli diretti: 1 domanda su 10 è di ragionamento.'],
+  ['media', 'Media', 0.4, 'Un po’ di tutto: 4 domande su 10 sono di ragionamento.'],
+  ['difficile', 'Difficile', 0.8, 'Casi, esperimenti e confronti: 8 domande su 10 sono di ragionamento.']
+];
+const difficoltaDi = (id) => DIFFICOLTA.find(([d]) => d === id) ?? DIFFICOLTA[1];
+export const ragionamentoDi = (id) => difficoltaDi(id)[2];
+export const spiegaDifficolta = (id) => difficoltaDi(id)[3];
+
+export function leggiDifficolta(chiesta) {
+  if (DIFFICOLTA.some(([d]) => d === chiesta)) return chiesta;
+  try {
+    return difficoltaDi(localStorage.getItem(CHIAVE_DIFFICOLTA))[0];
+  } catch (e) {
+    return 'media';
+  }
+}
+
+export function ricordaDifficolta(id) {
+  try {
+    localStorage.setItem(CHIAVE_DIFFICOLTA, id);
+  } catch (e) {
+    /* navigazione privata: la scelta vale solo adesso */
+  }
 }
 
 export function nomeLivelli(livelli, argomenti) {

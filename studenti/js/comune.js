@@ -187,17 +187,21 @@ export function dataBreve(ts) {
   }
 }
 
-// Almeno 4 domande su 10 sono di teoria e ragionamento, in allenamenti e prove:
-// `r` vale 1 per quelle a livello d'esame, 2 per quelle più semplici, che entrano
-// quando le prime non bastano.
-export const quotaRagionamento = (n) => Math.ceil(n * 0.4);
+// Di che genere è una domanda: di ragionamento, con un calcolo o a memoria.
+export const genere = (d) => (d.r ? 'r' : d.c ? 'c' : 'm');
 
-// Le prime `n` di una fila già in ordine, con la quota di ragionamento garantita.
-export function conRagionamento(fila, n) {
-  const prese = new Set(fila.filter((d) => d.r).sort((a, b) => a.r - b.r).slice(0, quotaRagionamento(n)));
-  for (const d of fila) {
-    if (prese.size >= n) break;
-    prese.add(d);
-  }
-  return [...prese];
+// Quante domande di ragionamento e quante con un calcolo su n, date le due parti.
+export function posti(n, [ragionamento, calcolo = 0]) {
+  const r = Math.round(n * ragionamento);
+  return { r, c: Math.min(n - r, Math.round(n * calcolo)) };
+}
+
+// Le prime n della fila, con la parte di ragionamento voluta. Il ragionamento più
+// semplice (r: 2) viene prima negli allenamenti facili, dopo negli altri. Se un
+// genere non basta si completa con l'altro.
+export function conRagionamento(fila, n, parte) {
+  const verso = parte < 0.25 ? -1 : 1;
+  const ragionate = fila.filter((d) => d.r).sort((a, b) => verso * (a.r - b.r));
+  const { r } = posti(n, [parte]);
+  return [...ragionate.slice(0, r), ...fila.filter((d) => !d.r).slice(0, n - Math.min(r, ragionate.length)), ...ragionate.slice(r)].slice(0, n);
 }
