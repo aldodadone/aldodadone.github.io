@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612311800',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202612311900',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -675,7 +675,7 @@ function chiudiOv(){
   tieni();if(reg)reg.stop();if(sess.x&&sess.x.u)URL.revokeObjectURL(sess.x.u);romSi=null;applica();
   if($('#cd').open)$('#cd').close();if($('#dl').open)$('#dl').close();
   S=null;
-  const ritorno=()=>R?($('#rip h1')||$('#rip .al')):((sess&&sess.sez?$(`.nd [data-s="${sess.sez}"]`):null)||$('.giu .b1')||$('.nd.ora button'));
+  const ritorno=()=>R?($('#rip h1')||$('#rip .al')):((sess&&sess.sez?$(`.nd [data-s="${sess.sez}"]`):null)||$('#tab .b1')||$('.nd.ora button'));
   const fine=()=>{
     ov.hidden=true;
     if(M.ape){document.body.style.overflow='hidden';inerte(1)}else{document.body.style.overflow='';inerte(0)}
@@ -835,13 +835,14 @@ function dopoRiva(){
   const l=luogoDi(idn)||{},m=CORSO().unita[idn]||{};
   return `<div id="acqua"></div><div id="terra"><button id="pros" data-oltre aria-label="Unità ${v+2}, ${esc(m.titolo||'')}, sulla mappa">${v+2}</button><p class="t">Prossima fermata, ${esc(l.it||'')}</p><h2>${esc(m.titolo||idn)}</h2><p>${esc(m.sottotitolo||'')}</p><button class="${f?'b1':'b2'}" data-passa style="width:100%;margin-top:20px">Passa alla prossima</button></div>`;
 }
-const vai=()=>{const p=pross();return `<div class="giu">${p?`<button class="b1" data-s="${p.k}" data-cta>${esc(cta(p))}</button>`:P.v<tuttiIds().length-1?'<button class="b1" data-passa>Passa alla prossima</button>':''}</div>`};
+/* il pulsante principale, nella barra in basso: si vede «Comincia» o «Riprendi», chi ascolta sente anche la tappa */
+const vai=()=>{const p=pross();return p?`<button type="button" class="b1" data-s="${p.k}" data-cta aria-label="${esc(cta(p))}">${cta(p).split(':')[0]}</button>`:P.v<tuttiIds().length-1?'<button type="button" class="b1" data-passa>Passa alla prossima</button>':''};
 const logo='<span class="mk"><i>a</i>sva<i>k</i>orean.</span>';
 const PAL={A1:['#dcebf5','#cfe2ef','#bcd6e8','#a8c8de','#95b9d2'],A2:['#ddf0ea','#c8e6dc','#b0d8cb','#98c8b8','#82b8a6'],B1:['#fdf0d8','#f7e3bd','#eed3a0','#e2c184','#d4b06d'],B2:['#e7e0f5','#d9cff0','#c9bce6','#b8a8db','#a691cf'],C1:['#fae5e3','#f3d2cf','#e9bfbb','#dfaba6','#d3948e']};
 const mixHex=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 let oss=null,unitaVista='';
 function finale(){
-  const g=$('.giu');if(oss){oss.disconnect();oss=null}
+  const g=$('#tab');if(oss){oss.disconnect();oss=null}g.classList.remove('via1');
   const a=$('#acqua');if(!g||!a||vista==='rip'||!('IntersectionObserver' in window))return;
   oss=new IntersectionObserver(([v])=>g.classList.toggle('via1',v.isIntersecting),{rootMargin:'0px 0px -150px'});
   oss.observe(a);
@@ -894,7 +895,7 @@ function casa(k){
   const ids=tuttiIds(),v=Math.min(P.v,ids.length-1);P.v=v;
   const id=ids[v],u=(window.UNITA&&UNITA[id])||CORSO().unita[id]||{},l=luogoDi(id)||{};
   unitaVista=(window.UNITA&&UNITA[id])?id:'';
-  $('#casa').innerHTML=`<div class="fio f-riva${SCENE.buio(l)?' notte':''}"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p class="te-l"><b>${livelloDi(id).id}</b>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${' · '+esc(LG.rom(u.titoloKo||''))}</p></div>${fascia()}${via()}</div>${vai()}</div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
+  $('#casa').innerHTML=`<div class="fio f-riva${SCENE.buio(l)?' notte':''}"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p class="te-l"><b>${livelloDi(id).id}</b>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${' · '+esc(LG.rom(u.titoloKo||''))}</p></div>${fascia()}${via()}</div></div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
   $('#casa').style.setProperty('--lv',`var(--l${Math.max(0,CORSO().livelli.findIndex(x=>x.unita.includes(id)))})`);
   document.title=(u.titolo||'Coreano')+' · asvakorean.';
   barraGiu();
@@ -991,7 +992,7 @@ const M=(()=>{
       if(o.t==='p'){cx.fillStyle=c;cx.strokeStyle=al;cx.lineWidth=2.5;cx.beginPath();cx.moveTo(x-6,y+4);cx.lineTo(x,y-6);cx.lineTo(x+6,y+4);cx.closePath();cx.stroke();cx.fill()}
       if(o.t!=='m'&&o.t!=='s'){cx.strokeStyle=al;cx.globalAlpha=.8;cx.lineWidth=3;cx.strokeText(tx,l,y);cx.globalAlpha=1}cx.fillStyle=c;cx.globalAlpha=o.t==='m'?.8:1;cx.fillText(tx,l,y);cx.globalAlpha=1}cx.letterSpacing='0px';scalaKm(k,n)}
   /* la scala, come in fondo a ogni carta: una unità della mappa vale 0,924 km */
-  function scalaKm(k,n){const km=[10,20,50,100,200].filter(v=>v/.924*k<=96).pop()||10,l=km/.924*k,x=innerWidth>=900?W-150:16,y=H-22,c=n?'#dbe8f0':'#17293a';cx.lineCap='butt';for(const[a,w]of[[n?'#101c26':'#fff',5],[c,2]]){cx.strokeStyle=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y-5);cx.lineTo(x,y);cx.lineTo(x+l,y);cx.lineTo(x+l,y-5);cx.stroke()}cx.font='700 12px Nunito,system-ui';cx.textAlign='center';cx.textBaseline='alphabetic';cx.lineWidth=3;cx.strokeStyle=n?'#101c26':'#fff';cx.strokeText(km+' km',x+l/2,y-6);cx.fillStyle=c;cx.fillText(km+' km',x+l/2,y-6)}
+  function scalaKm(k,n){const km=[10,20,50,100,200].filter(v=>v/.924*k<=96).pop()||10,l=km/.924*k,x=16,y=H-22,c=n?'#dbe8f0':'#17293a';cx.lineCap='butt';for(const[a,w]of[[n?'#101c26':'#fff',5],[c,2]]){cx.strokeStyle=a;cx.lineWidth=w;cx.beginPath();cx.moveTo(x,y-5);cx.lineTo(x,y);cx.lineTo(x+l,y);cx.lineTo(x+l,y-5);cx.stroke()}cx.font='700 12px Nunito,system-ui';cx.textAlign='center';cx.textBaseline='alphabetic';cx.lineWidth=3;cx.strokeStyle=n?'#101c26':'#fff';cx.strokeText(km+' km',x+l/2,y-6);cx.fillStyle=c;cx.fillText(km+' km',x+l/2,y-6)}
   function disegna(){const n=scuro(),t=TS(n),k=cam.k,q=k*D,C=n?{m:'#17384f',s:'#22384c',ink:'#eaf2f7',fj:'#7dbbe2',su:'#0f1a23',pi:'#6fc8b2'}:{m:'#bfdfec',s:'#fff',ink:'#17293a',fj:'#1d5c88',su:'#fff',pi:'#267060'};
     cx.setTransform(D,0,0,D,0,0);const z=pezzo(`m${t}-0`),k0=cam.k,fx=cam.x-W/2/k0,fy=cam.y-H/2/k0;if(!z||fx<FX||fy<FY||fx+W/k0>FX+FW||fy+H/k0>FY+FH){cx.fillStyle=C.m;cx.fillRect(0,0,W,H)}
     if(q<=.7)foglio(z,fx,fy,W/k0,H/k0);else{const v=q>2.2&&strato('v',t);if(v&&v[1]&&v[0].every(o=>o[0]))v[0].forEach(o=>posa(z,o));else{strato('m',t)[0].forEach(o=>posa(z,o));if(v)strato('v',t,1)[0].forEach(o=>posa(z,o))}}
@@ -1126,8 +1127,8 @@ function chiediUscita(){
 let poi=null,vista='via',yVia=0;
 const dallaMappa=f=>{if(M.ape){versoLivello();history.scrollRestoration='manual';raggiVia(1);M.chiudi();f()}else f()};
 /* ---- le tre sezioni in basso: Ripasso e Mappa ---- */
-/* tre pulsanti tondi: strumenti, ripasso e mappa */
-const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=`<button type="button" data-str="casa" title="Strumenti" aria-label="Strumenti: alfabeto, verbi, regole, dizionario">${ic('griglia')}</button>`+b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
+/* la barra in basso: comincia, strumenti, ripasso e mappa */
+const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=(m||r?'':vai())+`<button type="button" data-str="casa" title="Strumenti" aria-label="Strumenti: alfabeto, verbi, regole, dizionario">${ic('griglia')}</button>`+b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
 function vistA(v){if(v===vista){barraGiu();return}if(v==='rip')yVia=scrollY;vista=v;$('#casa').hidden=v==='rip';$('#rip').hidden=v!=='rip';casa();scrollTo(0,v==='rip'?0:yVia);if(v==='rip')$('#rip h1').focus({preventScroll:true})}
 const versoRip=()=>{if(M.ape){if(ora_.g)sostituisci({r:1});else spingi({r:1});raggiVia(1);M.chiudi()}else spingi({r:1});vistA('rip')};
 function vaiTab(k){if(M.volo)return;if(k==='mappa'){if(M.ape){versoLivello();esceMappa()}else versoMappa();return}if(k==='via'||(vista==='rip'&&!M.ape)){history.back();return}versoRip()}
