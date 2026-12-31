@@ -1,6 +1,6 @@
 // Livello e argomenti si scelgono insieme, anche più di uno. Il livello scelto
 // resta su questo dispositivo e vale in tutte le pagine degli allenamenti.
-import { esc } from './comune.js?v=202612311200';
+import { esc } from './comune.js?v=202612311500';
 
 const CHIAVE = 'aldodadone.livelli.v1';
 // nell'ordine in cui l'indice conta le domande di ogni argomento

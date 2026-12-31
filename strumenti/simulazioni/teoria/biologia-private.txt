@@ -213,3 +213,273 @@
 - Il predatore è diventato erbivoro
 - Gli uccelli sono diventati predatori dei ratti
 ! Togliere un anello della rete alimentare ha effetti a catena. Un predatore introdotto spesso cambia preda: è già successo su molte isole.
+
+@ biomolecole p
+? Si mettono in acqua un pezzo di carne cruda e uno cotto. Solo dal primo escono enzimi ancora attivi. Che cosa è successo con la cottura?
+= Le proteine hanno perso la forma, ma non la sequenza
+- Le proteine si sono divise in singoli amminoacidi
+- Le proteine si sono trasformate in zuccheri
+- Le proteine hanno cambiato ordine degli amminoacidi
+- Le proteine sono evaporate insieme all’acqua
+! Il calore rompe i legami deboli che tengono la struttura tridimensionale. Il legame peptidico resiste: sono gli enzimi della digestione a romperlo.
+
+@ biomolecole p
+? Perché il corpo conserva l’energia di riserva soprattutto come grasso e non come glicogeno?
+= A parità di energia il grasso pesa molto meno
+- Il grasso si demolisce più in fretta del glicogeno
+- Il grasso si scioglie nel sangue senza bisogno di trasporto
+- Il glicogeno non può essere trasformato in energia
+- Il grasso può essere usato anche in assenza di ossigeno
+! Il grasso dà più del doppio dell’energia per grammo e non trattiene acqua, mentre il glicogeno ne lega parecchia. Il glicogeno però è più rapido da usare.
+
+@ cellula p
+? Una cellula ha parete, ribosomi e DNA circolare, ma non ha nucleo. Quale altra struttura può avere?
+= Un flagello
+- Un mitocondrio
+- Un cloroplasto
+- Un apparato di Golgi
+- Un reticolo endoplasmatico
+! È un procariote: niente organuli avvolti da membrana. I batteri che fanno fotosintesi la svolgono su membrane, non dentro cloroplasti.
+
+@ cellula p
+? I globuli rossi umani maturi non hanno nucleo né mitocondri. Quale conseguenza ne deriva?
+= Vivono circa 120 giorni e non possono rinnovare le proteine
+- Consumano gran parte dell’ossigeno che trasportano
+- Si dividono molto più in fretta di tutte le altre cellule del sangue
+- Producono emoglobina nuova per tutta la loro vita
+- Non hanno bisogno di energia e quindi non usano glucosio
+! Senza DNA non si producono nuovi mRNA. L’energia viene dalla sola glicolisi, e così l’ossigeno arriva intatto ai tessuti.
+
+@ cellula p
+? Si toglie il nucleo a un’ameba. Vive ancora per qualche giorno, si muove, ma non cresce e non si divide. Se si inserisce un nuovo nucleo, riprende. Quale conclusione è corretta?
+= Il nucleo serve a rinnovare la cellula, non a ogni singola azione
+- Il nucleo produce direttamente l’energia per il movimento
+- Il citoplasma può costruire da solo un nuovo nucleo quando gli serve
+- Il nucleo serve soltanto durante la divisione cellulare
+- La cellula vive di riserve di DNA sparse nel citoplasma
+! Proteine e mRNA già presenti bastano per un po’. Quando si consumano, senza DNA nessuno li può sostituire.
+
+@ membrana p
+? Per conservare le acciughe si coprono di sale. Perché i batteri non le rovinano?
+= Perdono acqua per osmosi e non riescono a crescere
+- Assorbono acqua per osmosi fino a scoppiare
+- Vengono sciolti dal cloro contenuto nel sale
+- Muoiono di freddo, perché il sale abbassa la temperatura
+- Non trovano più proteine, che il sale trasforma in minerali
+! Fuori la concentrazione è molto più alta che dentro. Lo stesso principio conserva la marmellata, con lo zucchero.
+
+@ membrana p
+? Un macrofago ingloba un batterio, mentre una cellula del pancreas libera enzimi. Che cosa hanno in comune i due processi?
+= Usano vescicole di membrana e consumano energia
+- Fanno passare le sostanze attraverso canali proteici
+- Avvengono senza energia, seguendo il gradiente
+- Riguardano solo molecole più piccole del glucosio
+- Portano entrambi sostanze dentro la cellula
+! Endocitosi ed esocitosi spostano materiali troppo grandi per i trasportatori. Una porta dentro, l’altra fuori.
+
+@ metabolismo p
+? Il lievito in un impasto chiuso produce CO₂ e alcol. Se l’impasto è mescolato all’aria, il lievito cresce di più e fa meno alcol. Perché?
+= Con l’ossigeno respira e ricava più energia dallo zucchero
+- Con l’ossigeno fermenta di più e consuma l’alcol prodotto
+- L’ossigeno è tossico per il lievito e blocca la fermentazione
+- L’ossigeno si trasforma in zucchero e nutre il lievito
+- Con l’aria l’alcol evapora e il lievito non lo sente
+! La respirazione rende circa 15 volte più ATP della fermentazione per ogni glucosio. Lo stesso zucchero basta per far crescere molte più cellule.
+
+@ metabolismo p
+? Si illumina una pianta con luce verde, rossa e blu, della stessa intensità. Con la verde produce meno ossigeno. Perché?
+= La clorofilla riflette gran parte della luce verde
+- La luce verde non contiene energia
+- La luce verde fa chiudere tutti gli stomi
+- La luce verde distrugge la clorofilla
+- La luce verde viene assorbita dall’acqua del terreno
+! Per usare una luce bisogna assorbirla. Le foglie ci sembrano verdi proprio perché rimandano indietro quella parte.
+
+@ genetica p
+? In un virus si trovano 30% di adenina, 20% di timina, 28% di citosina e 22% di guanina. Che cosa si può dedurre sul suo materiale genetico?
+= È un DNA a filamento singolo
+- È un DNA a doppio filamento
+- È un RNA a filamento singolo
+- È un RNA a doppio filamento
+- È una miscela di DNA e proteine
+! C’è timina, quindi è DNA. Se fosse a doppio filamento, A sarebbe uguale a T e C uguale a G.
+
+@ genetica p
+? Un batterio modificato con un gene umano produce la proteina umana giusta. Quale fatto generale lo rende possibile?
+= Il codice genetico è quasi lo stesso in tutti i viventi
+- I batteri hanno gli stessi geni degli esseri umani
+- I ribosomi umani entrano nel batterio insieme al gene inserito
+- Le proteine si copiano da sole in qualunque cellula
+- Il gene umano si trasforma in un gene batterico
+! La stessa tripletta indica lo stesso amminoacido in un batterio e in una persona. È anche una prova dell’origine comune dei viventi.
+
+@ genetica p
+? Una mutazione avviene in una cellula della pelle di una persona adulta. I figli che avrà:
+= Non la erediteranno, perché non riguarda i gameti
+- La erediteranno sempre, perché è nel DNA
+- La erediteranno con probabilità del 50%
+- La erediteranno solo se è dominante
+- La erediteranno solo se la persona è di sesso femminile
+! Passano ai figli solo le mutazioni presenti nelle cellule che danno origine ai gameti. Quelle somatiche riguardano la persona, e a volte causano tumori.
+
+@ ereditarieta p
+? Da due fiori rosa nascono piante con fiori rossi, rosa e bianchi in rapporto 1:2:1. Se si incrociano una rossa e una bianca, i figli saranno:
+= Tutti rosa
+- Tutti rossi
+- Metà rossi e metà bianchi
+- Rossi, rosa e bianchi in rapporto 1:2:1
+- Tre quarti rossi e un quarto bianchi
+! È dominanza incompleta: il rosa è l’eterozigote. Rosso e bianco sono omozigoti, quindi ogni figlio riceve un allele di ciascun tipo.
+
+@ ereditarieta p
+? Il daltonismo è recessivo e legato all’X. Una donna che vede bene i colori, con padre daltonico, ha un figlio maschio con un uomo che vede bene. La probabilità che il figlio sia daltonico è:
+= 1/2
+- 1/4
+- 1
+- 0
+- 3/4
+! Il padre daltonico ha trasmesso alla donna l’unico suo X, quindi lei è portatrice. Si sa già che il figlio è maschio: dipende solo da quale X materno riceve.
+
+@ evoluzione p
+? Ali di pipistrello e ali di farfalla servono entrambe a volare. Che cosa indicano sull’evoluzione dei due animali?
+= Una soluzione simile nata in modo indipendente
+- Un antenato comune recente che sapeva volare
+- Un passaggio di geni fra insetti e mammiferi
+- Una trasformazione degli insetti in mammiferi
+- Una mutazione avvenuta nello stesso momento nelle due specie
+! Sono strutture analoghe: stessa funzione, origine diversa. L’ala del pipistrello è invece omologa alla mano umana, con le stesse ossa.
+
+@ evoluzione p
+? Pochi uccelli arrivano per caso su un’isola lontana. Dopo molte generazioni un colore raro sul continente è diventato comune sull’isola, senza dare vantaggi. Quale spiegazione è la più semplice?
+= Era per caso frequente fra i pochi fondatori
+- È comparso perché l’isola ne aveva bisogno
+- È stato imparato dagli altri uccelli dell’isola
+- È stato favorito dalla selezione naturale
+- È un errore di osservazione, perché le specie non cambiano
+! È l’effetto del fondatore, un caso di deriva genetica: nei gruppi piccoli conta molto il caso. Se il colore non dà vantaggi, la selezione non c’entra.
+
+@ animali p
+? Una valvola del cuore non si chiude bene e parte del sangue torna dal ventricolo sinistro all’atrio sinistro. Quale organo ne risente per primo?
+= Il polmone, dove il sangue ristagna
+- Il fegato, dove il sangue ristagna
+- Le gambe, che si gonfiano subito
+- Il cervello, che riceve troppo sangue
+- Il rene, che riceve sangue senza ossigeno
+! L’atrio sinistro riceve il sangue dai polmoni. Se la sua pressione aumenta, il sangue fa fatica a lasciare i polmoni e compare affanno. Gambe e fegato dipendono dalla parte destra.
+
+@ animali p
+? Nell’urina di una persona sana non ci sono né proteine né glucosio, ma nel liquido filtrato dai glomeruli il glucosio c’è. Che cosa si deduce?
+= Le proteine non vengono filtrate, il glucosio viene riassorbito
+- Le proteine vengono riassorbite, il glucosio non viene filtrato
+- Il rene trasforma il glucosio in proteine
+- Il glucosio viene distrutto dalla vescica
+- Entrambi vengono filtrati e poi eliminati con le feci
+! Il glomerulo trattiene le molecole grandi. I tubuli recuperano tutto il glucosio, finché nel sangue non è troppo: oltre un certo limite passa nell’urina.
+
+@ animali p
+? Dopo aver mangiato pasta la glicemia sale e poi torna normale. In una persona senza insulina resta alta. Perché le sue cellule muscolari «hanno fame» lo stesso?
+= Il glucosio è nel sangue ma non riesce a entrare
+- Il glucosio viene tutto consumato dai globuli rossi
+- Il glucosio si trasforma in insulina nel sangue
+- Il glucosio non viene assorbito dall’intestino
+- Il glucosio entra, ma si trasforma subito in acqua
+! L’insulina porta sulla membrana dei muscoli i trasportatori del glucosio. Senza, il corpo demolisce grassi e proteine come se fosse a digiuno.
+
+@ animali p
+? Toccando qualcosa che scotta la mano si ritira prima ancora di sentire dolore. Quale percorso lo spiega?
+= Il segnale passa dal midollo spinale senza aspettare il cervello
+- Il muscolo sente il calore e si contrae da solo
+- Il cervello prevede il dolore prima del contatto
+- Il segnale arriva al cuore, che manda più sangue ai muscoli del braccio
+- La pelle manda un ormone direttamente al muscolo
+! È un arco riflesso: neurone sensitivo, midollo, neurone motorio. Il messaggio va anche al cervello, ma arriva un attimo dopo.
+
+@ animali p
+? In un muscolo che si contrae le bande chiare diventano più strette, mentre quelle scure restano uguali. Che cosa mostra?
+= I filamenti scorrono gli uni sugli altri senza accorciarsi
+- I filamenti di miosina si accorciano come una molla
+- I filamenti di actina si sciolgono nel citoplasma
+- Le cellule del muscolo si fondono fra loro
+- Le cellule del muscolo perdono acqua e si restringono
+! La banda scura corrisponde alla lunghezza della miosina, che non cambia. Si stringono le zone con sola actina, perché aumenta la sovrapposizione.
+
+@ animali p
+? In alta quota una persona produce in poche settimane più globuli rossi. Quale organo percepisce la mancanza di ossigeno e manda il segnale?
+= Il rene, con l’eritropoietina
+- Il polmone, con l’emoglobina
+- Il fegato, con la bile
+- La milza, con l’insulina
+- Il cuore, con l’adrenalina
+! L’eritropoietina agisce sul midollo osseo. È anche il motivo per cui chi ha una grave malattia dei reni spesso è anemico.
+
+@ animali p
+? In un’ustione estesa il pericolo più immediato non è il dolore, ma:
+= La perdita di liquidi attraverso la pelle danneggiata
+- La mancanza di vitamina D, che la pelle non produce più
+- La crescita troppo rapida di nuova pelle
+- L’aumento dei peli nella zona ustionata
+- La perdita del colore della pelle
+! La pelle è una barriera: impedisce all’acqua di uscire e ai microbi di entrare. Per questo si reintegrano subito i liquidi e si previene l’infezione.
+
+@ microbi p
+? Una persona con l’influenza chiede un antibiotico. Perché non serve?
+= I virus non hanno le strutture che gli antibiotici colpiscono
+- I virus sono troppo grandi per essere raggiunti dal farmaco
+- L’antibiotico agisce solo prima del contagio, come un vaccino
+- L’antibiotico agisce sui virus solo se è preso per via orale
+- I virus si nutrono dell’antibiotico e si moltiplicano di più
+! Parete e ribosomi batterici sono i bersagli tipici, e i virus non li hanno. Usare antibiotici senza motivo, in più, seleziona batteri resistenti.
+
+@ microbi p
+? Al secondo contatto con lo stesso virus gli anticorpi salgono prima e più in alto. Con un virus molto diverso, invece, la risposta è lenta come la prima volta. Perché?
+= Le cellule della memoria riconoscono solo antigeni già incontrati
+- Gli anticorpi del primo contatto restano tutti nel sangue per sempre
+- Il corpo può produrre un solo tipo di anticorpo per volta
+- Il secondo virus distrugge le cellule della memoria del primo
+- I globuli rossi conservano una copia di ogni virus
+! La memoria è specifica. È anche il motivo per cui il vaccino contro l’influenza va aggiornato: il virus cambia i suoi antigeni.
+
+@ piante p
+? Si incide un cuore sul tronco di un albero a 1,5 m da terra. L’albero cresce di 20 cm in altezza ogni anno. Dopo 10 anni il cuore sarà:
+= A 1,5 m da terra, un po’ più largo
+- A 3,5 m da terra, della stessa forma
+- A 3,5 m da terra, molto allungato
+- A 2,5 m da terra, un po’ più largo
+- Sotto terra, perché le radici lo trascinano
+! Le piante si allungano solo agli apici, dove ci sono i meristemi. Il tronco già formato cresce solo in larghezza.
+
+@ piante p
+? Una piantina in una scatola con un solo foro cresce piegandosi verso la luce. Quale meccanismo lo spiega?
+= L’auxina si accumula sul lato in ombra, che si allunga di più
+- L’auxina si accumula sul lato illuminato, che si allunga di più
+- Il lato in ombra perde acqua e si accorcia
+- La luce attira i cloroplasti, che trascinano il fusto
+- Il lato illuminato fa più fotosintesi e pesa di più
+! Se un lato cresce più dell’altro, il fusto si curva verso il lato più corto, cioè verso la luce. È il fototropismo.
+
+@ piante p
+? Un fiore è piccolo, verde, senza profumo né nettare, e produce tantissimo polline leggero. Come viene impollinato, con ogni probabilità?
+= Dal vento
+- Dalle api
+- Dagli uccelli
+- Dai pipistrelli
+- Dalle farfalle notturne
+! Colori, profumo e nettare servono ad attirare animali e costano energia. Affidandosi al vento servono invece molti granuli, perché la maggior parte va persa.
+
+@ ecologia p
+? In una catena alimentare l’erba contiene 10 000 unità di energia. Se a ogni passaggio ne arriva il 10%, quanta ne riceve un falco che mangia serpenti che mangiano topi che mangiano erba?
+= 10
+- 1
+- 100
+- 1000
+- 30
+! Topi 1000, serpenti 100, falco 10. Il resto va in calore, movimento e parti non mangiate: per questo i grandi predatori sono pochi e le catene sono corte.
+
+@ ecologia p
+? Un pesticida che non si degrada si trova in piccole tracce nell’acqua di un lago. In quale organismo la concentrazione sarà più alta?
+= Nell’airone che mangia i pesci grandi
+- Nelle alghe che assorbono l’acqua
+- Nei piccoli crostacei che mangiano le alghe
+- Nei pesci piccoli che mangiano i crostacei
+- Nei batteri che vivono sul fondo del lago
+! A ogni passaggio chi mangia accumula il pesticida di molte prede, perché non lo elimina: è la biomagnificazione. L’energia lungo la catena diminuisce, le sostanze persistenti aumentano.

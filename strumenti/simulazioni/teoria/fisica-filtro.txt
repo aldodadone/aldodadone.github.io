@@ -447,3 +447,426 @@
 - Resta alla stessa distanza e si capovolge
 - Diventa subito virtuale e dritta
 ! A distanza 2f l’immagine sta a 2f ed è grande quanto l’oggetto. Avvicinandosi al fuoco, 1/q = 1/f − 1/p diventa piccolo: q cresce, e con esso l’ingrandimento q/p. È virtuale solo quando l’oggetto supera il fuoco.
+
+@ misure 1
+? Il battito di una persona viene ricavato contando le pulsazioni con un errore possibile di ±1. Come si riduce l’errore percentuale sulla frequenza, senza cambiare metodo?
+= Contando per un tempo più lungo
+- Contando per un tempo più breve, così ci si distrae meno
+- Contando per 10 secondi e moltiplicando per 6
+- Esprimendo il risultato in hertz invece che in battiti al minuto
+- Scrivendo il risultato con più cifre decimali
+! L’errore resta di un battito, ma diventa una parte più piccola di un conteggio grande. Su 10 secondi un battito in più diventa 6 battiti al minuto di errore.
+
+@ misure 1
+? Un animale viene ingrandito mantenendo le proporzioni, in modo che ogni lunghezza raddoppi. Lo sforzo sulle ossa delle zampe (peso diviso sezione dell’osso):
+= Raddoppia
+- Resta uguale, perché l’osso è cresciuto in proporzione
+- Diventa quattro volte più grande
+- Diventa otto volte più grande
+- Si dimezza, perché l’osso è più robusto
+! Il peso cresce come il volume, cioè 8 volte, la sezione come una superficie, cioè 4 volte. Il rapporto è 2: per questo gli animali grandi hanno zampe più tozze in proporzione.
+
+@ misure 1
+? Due forze di 3 N e 5 N agiscono sullo stesso punto, con un angolo che si può scegliere. Quale di questi valori NON può essere il modulo della risultante?
+= 1 N
+- 2 N
+- 4 N
+- 6 N
+- 8 N
+! La risultante sta fra la differenza dei moduli (2 N, versi opposti) e la loro somma (8 N, stesso verso). Tutti i valori intermedi si ottengono cambiando l’angolo.
+
+@ cinematica 2
+? Da un aereo che vola in orizzontale a velocità costante cade un pacco. Trascurando l’aria, chi è sull’aereo vede il pacco:
+= Sempre esattamente sotto l’aereo, sempre più in basso
+- Restare indietro, sempre di più
+- Restare indietro all’inizio e poi recuperare
+- Precedere l’aereo, perché cadendo acquista velocità
+- Descrivere una parabola che si allontana all’indietro
+! Il pacco conserva la velocità orizzontale dell’aereo, perché nessuna forza agisce in orizzontale. Chi è a terra vede una parabola, chi è a bordo una caduta verticale.
+
+@ cinematica 2
+? Un proiettile è lanciato dal suolo con un angolo di 30° sull’orizzontale e arriva a una certa distanza. Con la stessa velocità iniziale, quale altro angolo sull’orizzontale lo fa arrivare allo stesso punto, senza attrito?
+= 60°
+- 45°
+- 75°
+- 90°
+- Nessun altro angolo
+! La gittata dipende da sen 2α, e sen 60° è uguale a sen 120°: angoli complementari danno la stessa gittata. Con 60° però il proiettile sale di più e resta in volo più a lungo.
+
+@ cinematica 2
+? Durante un moto l’accelerazione di un corpo diminuisce, ma resta positiva, e la velocità iniziale è positiva. La velocità:
+= Aumenta sempre più lentamente
+- Diminuisce, perché diminuisce l’accelerazione
+- Resta costante, perché i due effetti si compensano
+- Aumenta sempre più in fretta
+- Diminuisce e poi cambia verso
+! Finché l’accelerazione è positiva la velocità cresce. Se l’accelerazione cala, ogni secondo aggiunge meno velocità del precedente: è quello che succede a un’auto vicino alla sua velocità massima.
+
+@ cinematica 2
+? In una centrifuga da laboratorio il fondo della provetta è a 10 cm dall’asse e il punto a metà provetta a 5 cm. L’accelerazione centripeta al fondo, rispetto a quella a metà, è:
+= Il doppio
+- Uguale, perché la velocità angolare è la stessa
+- La metà
+- Il quadruplo
+- Un quarto
+! Con la stessa velocità angolare a = ω²r cresce in proporzione al raggio. La formula v²/r inganna, perché anche v raddoppia.
+
+@ dinamica 2
+? Una gru solleva un carico con un cavo. Il carico parte da fermo, accelera, sale a velocità costante e infine rallenta. In quale fase il cavo rischia di più di spezzarsi?
+= All’inizio, mentre il carico accelera
+- A metà, mentre il carico sale a velocità costante
+- Alla fine, mentre il carico rallenta
+- In tutte allo stesso modo, perché il peso non cambia
+- Quando il carico è fermo in alto, lontano da terra
+! La tensione è m(g + a) in accelerazione, mg a velocità costante, m(g − a) mentre rallenta. Per questo le gru partono dolcemente.
+
+@ dinamica 2
+? Un blocco fermo su un piano inclinato comincia a scivolare quando l’angolo raggiunge 35°. Se si mette un secondo blocco uguale sopra il primo, l’angolo a cui il tutto comincia a scivolare:
+= Resta di 35°
+- Diventa minore, perché il peso verso il basso è doppio
+- Diventa maggiore, perché l’attrito è doppio
+- Diventa la metà
+- Diventa 90°, perché i blocchi sono troppo pesanti per muoversi
+! Raddoppiano sia la componente del peso lungo il piano sia l’attrito massimo. La condizione tan α = μ non contiene la massa.
+
+@ dinamica 2
+? Un corpo rigido è fermo sotto l’azione di tre sole forze non parallele. Quale condizione devono rispettare le loro rette d’azione?
+= Passare tutte per uno stesso punto
+- Essere perpendicolari fra loro a due a due
+- Passare tutte per il baricentro del corpo
+- Formare fra loro angoli uguali di 120°
+- Avere tutte la stessa distanza dal baricentro
+! Rispetto al punto in cui si incontrano due rette, quelle due forze non hanno momento. Perché il momento totale sia zero, anche la terza deve passare di lì.
+
+@ dinamica 2
+? In un braccio piegato a 90° il bicipite tira l’avambraccio verso l’alto con 160 N e nella mano c’è un peso di 20 N. La forza che l’omero esercita sull’avambraccio al gomito è:
+= 140 N verso il basso
+- 140 N verso l’alto
+- 180 N verso il basso
+- 20 N verso l’alto
+- Zero, perché il gomito è il punto di rotazione
+! La somma delle forze deve essere zero: 160 N in su, 20 N in giù, quindi mancano 140 N in giù. Il gomito non fa momento, ma la forza c’è: le articolazioni sopportano carichi molto maggiori del peso retto.
+
+@ dinamica 2
+? Due pattinatori fermi, uno di 50 kg e uno di 75 kg, si spingono e si allontanano senza attrito. Quale grandezza ha lo stesso modulo per entrambi?
+= La quantità di moto
+- La velocità
+- L’energia cinetica
+- L’accelerazione durante la spinta
+- La distanza percorsa dopo 5 secondi
+! Le due forze sono uguali e opposte e durano lo stesso tempo: gli impulsi hanno lo stesso modulo. Chi è più leggero va più veloce e ha più energia cinetica.
+
+@ dinamica 2
+? Un satellite viene spostato su un’orbita circolare più alta. Rispetto a prima, la sua velocità e il suo periodo sono:
+= Velocità minore, periodo maggiore
+- Velocità maggiore, periodo maggiore
+- Velocità maggiore, periodo minore
+- Velocità minore, periodo minore
+- Velocità uguale, periodo maggiore
+! La gravità fa da forza centripeta: v² = GM/r, quindi più lontano si va più piano. Il giro è anche più lungo, e il periodo cresce per tutti e due i motivi.
+
+@ dinamica 2
+? In una stazione spaziale in orbita a 400 km di quota gli astronauti galleggiano. La gravità terrestre a quella quota è:
+= Poco più piccola che a terra: stazione e astronauti cadono insieme
+- Nulla, perché fuori dall’atmosfera la gravità non agisce
+- Nulla, perché è annullata esattamente dalla forza centrifuga della Terra
+- Circa un sesto di quella a terra, come sulla Luna
+- Uguale a quella della Luna, che si trova alla stessa distanza
+! A 400 km la distanza dal centro della Terra passa da circa 6400 a 6800 km: g scende solo di un decimo. Manca l’appoggio, non la gravità: tutto è in caduta libera insieme.
+
+@ energia 2
+? Un’auto e un camion di massa quadrupla hanno la stessa energia cinetica. Se frenano con la stessa forza, quale si ferma in meno spazio?
+= Si fermano nello stesso spazio
+- L’auto, perché ha massa minore
+- Il camion, perché va più piano
+- L’auto, perché la sua decelerazione è maggiore
+- Il camion, perché ha più attrito
+! Il lavoro della frenata, F · s, deve essere uguale all’energia cinetica: stessa energia e stessa forza danno lo stesso spazio. Il tempo invece è diverso: il camion impiega il doppio.
+
+@ energia 2
+? Una palla cade da 1 m e rimbalza fino a 64 cm. Se a ogni rimbalzo perde la stessa frazione di energia, dopo quale rimbalzo non supera più i 30 cm?
+= Il terzo
+- Il secondo
+- Il quarto
+- Il quinto
+- Il decimo
+! A ogni rimbalzo resta il 64% dell’energia, e quindi dell’altezza: 64 cm, 41 cm, 26 cm. La perdita è in proporzione, non in centimetri fissi.
+
+@ energia 2
+? Un’atleta corre in salita a velocità costante. Il lavoro totale di tutte le forze che agiscono sul suo corpo è:
+= Zero, perché l’energia cinetica non cambia
+- Positivo, perché si affatica
+- Positivo, perché guadagna quota
+- Negativo, perché la gravità si oppone al moto
+- Uguale alla variazione di energia potenziale
+! Per il teorema dell’energia cinetica il lavoro totale è la variazione di ½mv². L’energia dei muscoli compensa il lavoro negativo della gravità e finisce in energia potenziale e calore.
+
+@ energia 2
+? Un urto fra due carrelli viene ripreso con una videocamera. Quale osservazione basta, da sola, per dire che NON è elastico?
+= L’energia cinetica totale dopo l’urto è minore
+- La quantità di moto totale è la stessa prima e dopo
+- Uno dei due carrelli dopo l’urto è fermo
+- I due carrelli si allontanano in versi opposti
+- Le velocità dei due carrelli sono cambiate
+! La quantità di moto si conserva in tutti gli urti senza forze esterne. Un carrello può fermarsi anche in un urto elastico, se ha la stessa massa dell’altro.
+
+@ fluidi 3
+? Un ago sottile e uno di raggio doppio, della stessa lunghezza, sono montati su due siringhe uguali. Per far uscire la stessa portata, la pressione necessaria con l’ago sottile è:
+= 16 volte maggiore
+- 2 volte maggiore
+- 4 volte maggiore
+- 8 volte maggiore
+- Uguale, perché la siringa è la stessa
+! Per la legge di Poiseuille, a parità di portata la caduta di pressione è proporzionale a 1/r⁴. Dimezzare il raggio la moltiplica per 2⁴ = 16.
+
+@ fluidi 3
+? Un vaso con una dilatazione (aneurisma) ha una sezione più larga del normale. Trascurando la viscosità, nel tratto dilatato la pressione del sangue:
+= È un po’ maggiore, perché il sangue rallenta
+- È un po’ minore, perché c’è più spazio
+- È uguale, perché la portata è la stessa
+- È minore, perché il sangue accelera
+- Diventa zero nel punto più largo
+! La portata è costante, quindi in una sezione più larga la velocità cala e, per Bernoulli, la pressione sale. In più, a parità di pressione, la tensione della parete cresce con il raggio: il cedimento tende ad aggravarsi.
+
+@ fluidi 3
+? La parete dei capillari è sottilissima, eppure regge una pressione di circa 25 mmHg senza rompersi. Quale legge lo spiega?
+= Laplace: a parità di pressione, la tensione è minore se il raggio è piccolo
+- Pascal: nei vasi piccoli la pressione non si trasmette alle pareti
+- Archimede: i capillari sono sostenuti dal liquido che li circonda
+- Stevino: nei capillari la colonna di sangue è troppo bassa per pesare
+- Bernoulli: nei capillari il sangue è così veloce da non premere
+! Per un cilindro la tensione della parete è T = p · r. L’aorta ha un raggio migliaia di volte più grande e per questo ha bisogno di una parete spessa.
+
+@ fluidi 3
+? Un pallone pieno di elio è legato con un filo al pavimento di un’auto chiusa. L’auto accelera in avanti. Il pallone, rispetto all’auto:
+= Si inclina in avanti
+- Si inclina all’indietro
+- Resta perfettamente verticale
+- Scende verso il pavimento
+- Si inclina di lato
+! L’aria, più densa, si ammassa verso il fondo dell’auto e lì la pressione è maggiore. La differenza spinge in avanti il pallone, come la spinta di Archimede lo porta in alto.
+
+@ fluidi 3
+? Il sangue scorre in un’arteria in regime laminare. Dove la velocità è maggiore, e che cosa accade vicino alla parete?
+= Al centro; vicino alla parete il sangue è quasi fermo
+- Vicino alla parete; al centro il sangue è quasi fermo
+- È uguale in tutta la sezione, anche a contatto con la parete
+- Al centro; vicino alla parete il sangue scorre all’indietro
+- Cambia di continuo in ogni punto, in modo disordinato
+! Per la viscosità lo strato a contatto con la parete non si muove e trattiene quello vicino. Il profilo è una parabola, con il massimo sull’asse.
+
+@ fluidi 3
+? Un tubo di vetro sottile immerso in acqua fa salire il liquido di 4 cm. Con un tubo di raggio doppio, dello stesso vetro, l’acqua salirebbe di:
+= 2 cm
+- 1 cm
+- 4 cm
+- 8 cm
+- 16 cm
+! La forza dovuta alla tensione superficiale cresce con il contorno, cioè con r, il peso della colonna con r². L’altezza è quindi inversamente proporzionale al raggio.
+
+@ fluidi 3
+? Nei neonati prematuri manca il surfattante, che abbassa la tensione superficiale negli alveoli. Quale conseguenza è la più diretta?
+= Serve più pressione per gonfiare gli alveoli, e i più piccoli tendono a chiudersi
+- Gli alveoli si gonfiano troppo facilmente e i più piccoli tendono a scoppiare
+- L’aria che entra negli alveoli diventa più viscosa e scorre più lentamente
+- L’ossigeno non può più sciogliersi nel sangue a nessuna pressione
+- La pressione dell’aria fuori dal corpo aumenta e schiaccia i polmoni
+! Per un alveolo sferico p = 2τ/r: con τ alta la pressione necessaria cresce, soprattutto dove il raggio è piccolo.
+
+@ onde 4
+? Un’ambulanza si avvicina a velocità costante, passa accanto a una persona ferma e si allontana. Il tono della sirena sentito dalla persona:
+= Resta più alto del reale, poi diventa più basso del reale
+- Sale sempre di più mentre si avvicina, poi scende piano
+- Resta uguale, cambia solo il volume
+- È più basso del reale, poi diventa più alto
+- Coincide con quello reale finché l’ambulanza non si ferma
+! L’effetto Doppler dipende dalla velocità, non dalla distanza. A velocità costante la frequenza resta fissa finché l’ambulanza è lontana su una linea quasi diretta e cambia al passaggio: cresce solo il volume.
+
+@ onde 4
+? In ecografia, per vedere dettagli più piccoli si aumenta la frequenza degli ultrasuoni. Quale svantaggio ne deriva?
+= Le onde sono assorbite di più e arrivano meno in profondità
+- Le onde viaggiano più lentamente e l’esame dura di più
+- La lunghezza d’onda aumenta e l’immagine si sfoca
+- Le onde diventano ionizzanti e danneggiano i tessuti
+- Le onde non vengono più riflesse dai tessuti
+! A velocità fissata una frequenza più alta significa lunghezza d’onda più corta, quindi più dettaglio. Ma l’assorbimento cresce: per gli organi profondi si usano frequenze più basse.
+
+@ onde 4
+? Prima di un’ecografia si mette del gel fra la sonda e la pelle. Senza gel resterebbe un sottile strato d’aria. Che cosa succederebbe?
+= Quasi tutto il suono verrebbe riflesso dall’aria
+- Il suono attraverserebbe l’aria senza cambiare, ma scalderebbe la pelle
+- Il suono accelererebbe nell’aria e arriverebbe troppo in profondità
+- La frequenza del suono diventerebbe udibile
+- Il suono verrebbe polarizzato dall’aria
+! La riflessione è forte dove l’impedenza acustica dei due mezzi è molto diversa, e quella dell’aria è migliaia di volte minore di quella dei tessuti. Il gel ha un’impedenza simile alla pelle.
+
+@ onde 4
+? Un pendolo semplice oscilla sulla Terra con periodo di 2 s. Quale modifica porta il periodo a 4 s?
+= Rendere il filo quattro volte più lungo
+- Rendere il filo due volte più lungo
+- Raddoppiare la massa
+- Quadruplicare la massa
+- Raddoppiare l’ampiezza, se è piccola
+! Il periodo è 2π√(l/g): per raddoppiarlo la lunghezza deve diventare 4 volte maggiore. Massa e ampiezza, per piccole oscillazioni, non contano.
+
+@ termodinamica 5
+? Un gas perfetto riceve calore ma la sua temperatura non cambia. Come è possibile?
+= Il gas si espande e trasforma in lavoro tutto il calore ricevuto
+- Il gas è in un recipiente rigido, dove il volume non può cambiare
+- Il gas viene compresso mentre riceve il calore
+- Non è possibile: chi riceve calore si scalda sempre
+- Il gas aumenta la propria energia interna senza scaldarsi
+! In un gas perfetto l’energia interna dipende solo dalla temperatura. Se questa è costante ΔU = 0 e quindi Q = L: è l’espansione isoterma.
+
+@ termodinamica 5
+? Una pompa di calore consuma 1 kWh di energia elettrica e porta in casa 3 kWh di calore. Il primo principio è rispettato?
+= Sì, perché 2 kWh sono presi dall’aria esterna
+- Sì, perché il calore vale un terzo dell’energia elettrica
+- No, perché l’energia prodotta supera quella consumata
+- No, a meno che la casa non sia perfettamente isolata
+- Sì, perché l’energia elettrica si moltiplica nel compressore
+! La pompa sposta calore, non lo crea: 1 + 2 = 3. Anche il secondo principio è salvo, perché per portare calore dal freddo al caldo serve lavoro.
+
+@ termodinamica 5
+? Per un gas perfetto, scaldare di 1 K a pressione costante richiede più calore che a volume costante. Dove finisce la differenza?
+= Nel lavoro che il gas compie espandendosi
+- Nell’energia cinetica in più delle molecole
+- Nell’energia dei legami dentro le molecole
+- Nella pressione, che aumenta con la temperatura
+- Nel calore disperso dalle pareti del recipiente
+! L’aumento di energia interna è lo stesso, perché dipende solo dalla temperatura. A pressione costante il gas si espande: in più serve R per ogni mole e ogni kelvin (Cp − Cv = R).
+
+@ termodinamica 5
+? Un corpo nero passa da 300 K a 600 K. Come cambiano la potenza che irraggia e la lunghezza d’onda alla quale irraggia di più?
+= Potenza 16 volte maggiore, lunghezza d’onda dimezzata
+- Potenza 2 volte maggiore, lunghezza d’onda dimezzata
+- Potenza 16 volte maggiore, lunghezza d’onda raddoppiata
+- Potenza 4 volte maggiore, lunghezza d’onda uguale
+- Potenza 8 volte maggiore, lunghezza d’onda raddoppiata
+! La potenza va come T⁴ (Stefan-Boltzmann) e la lunghezza d’onda del massimo come 1/T (Wien). È il principio della termografia: piccole differenze di temperatura della pelle si vedono bene.
+
+@ termodinamica 5
+? Un recipiente contiene elio e uno argon, alla stessa temperatura. Gli atomi di argon hanno massa 10 volte maggiore. Quale affermazione è corretta?
+= L’energia cinetica media è la stessa, ma l’elio è in media più veloce
+- La velocità media è la stessa, ma l’argon ha più energia cinetica
+- L’argon ha più energia cinetica e anche velocità maggiore
+- L’elio ha più energia cinetica, perché i suoi atomi sono più veloci
+- Non si può dire nulla senza conoscere la pressione
+! La temperatura fissa l’energia cinetica media, (3/2)kT, uguale per tutti i gas perfetti monoatomici. A parità di energia chi ha meno massa è più veloce, qui di circa √10 volte.
+
+@ elettricita 6
+? In un circuito con una batteria ideale e una resistenza si aggiunge una seconda resistenza in parallelo alla prima. La corrente nella prima resistenza:
+= Non cambia, mentre quella erogata dalla batteria aumenta
+- Diminuisce, perché la corrente si divide in due
+- Aumenta, perché la resistenza totale diminuisce
+- Si dimezza, e quella erogata dalla batteria resta uguale
+- Diventa zero, perché passa tutta dalla seconda
+! Ai capi della prima c’è ancora la tensione della batteria, quindi la sua corrente è la stessa. La seconda ne richiede altra, e la batteria ne eroga di più. Per questo in casa troppi apparecchi insieme sovraccaricano la linea.
+
+@ elettricita 6
+? Una batteria reale da 12 V ha resistenza interna di 1 Ω ed è collegata a una resistenza di 5 Ω. Quale tensione si misura ai morsetti mentre passa corrente?
+= 10 V
+- 12 V
+- 2 V
+- 6 V
+- 11 V
+! La corrente è 12/(5 + 1) = 2 A, e dentro la batteria si perdono 2 V. A circuito aperto si leggerebbero 12 V: per questo una batteria vecchia sembra buona finché non le si chiede corrente.
+
+@ elettricita 6
+? Due condensatori uguali sono carichi alla stessa tensione e collegati in parallelo con le armature dello stesso segno insieme. Che cosa accade a carica ed energia totali quando si chiude il collegamento?
+= Restano uguali entrambe, perché non passa corrente
+- La carica raddoppia e l’energia resta uguale
+- La carica resta uguale e l’energia si dimezza
+- La carica si annulla e l’energia diventa calore
+- La carica si dimezza e l’energia raddoppia
+! Senza differenza di potenziale fra i punti collegati le cariche non si muovono. Se uno dei due fosse scarico, invece, passerebbe corrente e metà dell’energia si perderebbe.
+
+@ elettricita 6
+? Un elettrone si trova fermo fra due armature, una positiva a destra e una negativa a sinistra, e viene lasciato libero. Che cosa accade?
+= Si muove verso destra e la sua energia potenziale diminuisce
+- Si muove verso destra e la sua energia potenziale aumenta
+- Si muove verso sinistra, nel verso del campo elettrico
+- Si muove verso sinistra e la sua energia potenziale diminuisce
+- Resta fermo, perché il campo fra le armature è uniforme
+! La carica è negativa: la forza è opposta al campo, quindi verso l’armatura positiva. Va verso un potenziale più alto, ma per una carica negativa questo significa meno energia potenziale.
+
+@ elettricita 6
+? Una carica positiva si sposta da A a B seguendo due strade diverse in un campo elettrostatico. Lungo la strada più lunga il lavoro del campo è:
+= Uguale a quello lungo la strada più corta
+- Maggiore, perché la forza agisce più a lungo
+- Minore, perché la forza media è più debole
+- Nullo, perché le cariche seguono le linee del campo
+- Di segno opposto a quello lungo la strada più corta
+! La forza elettrostatica è conservativa: il lavoro dipende solo da q e dalla differenza di potenziale fra A e B. È per questo che il potenziale ha senso.
+
+@ magnetismo 6
+? Un trasformatore ha 1000 spire al primario e 50 al secondario, ed è alimentato con 220 V in corrente continua. Quale tensione stabile si misura al secondario?
+= Zero
+- 11 V
+- 220 V
+- 4400 V
+- 5,5 V
+! Per indurre una tensione serve un flusso magnetico che cambia. Con la corrente continua il flusso è costante: solo all’accensione e allo spegnimento c’è un breve impulso. In alternata sarebbero 11 V.
+
+@ magnetismo 6
+? Due fili paralleli percorsi da corrente nello stesso verso si attraggono con forza F. Se in entrambi si raddoppia la corrente e si dimezza la distanza, la forza diventa:
+= 8F, ancora attrattiva
+- 4F, ancora attrattiva
+- 8F, ma repulsiva
+- 16F, ancora attrattiva
+- 2F, ma repulsiva
+! La forza per unità di lunghezza è proporzionale a I₁I₂/d: 2 · 2 · 2 = 8. Il verso cambia solo se si inverte una delle due correnti.
+
+@ magnetismo 6
+? Un protone è fermo in un campo magnetico uniforme e costante. Che cosa gli accade?
+= Resta fermo
+- Si muove lungo le linee del campo, accelerando
+- Comincia a girare su una circonferenza
+- Si muove in senso opposto alle linee del campo
+- Descrive un’elica attorno alle linee del campo
+! La forza di Lorentz è proporzionale alla velocità: su una carica ferma è nulla. Un campo magnetico costante può deviare una carica in moto, ma non può metterla in movimento né cambiarne l’energia.
+
+@ ottica 7
+? Un pesce e una persona si guardano, uno sott’acqua e l’altra fuori, lungo una direzione obliqua. Il raggio che va dall’uno all’altra:
+= Percorre la stessa linea spezzata nei due versi
+- È una linea retta solo se guarda il pesce
+- Segue due strade diverse, a seconda di chi guarda
+- È rettilineo in entrambi i versi, cambia solo la velocità
+- Esiste solo dall’acqua all’aria, per la riflessione totale
+! Il cammino della luce è reversibile: la legge di Snell vale allo stesso modo nei due versi. Se uno vede l’altra, vale anche il contrario.
+
+@ ottica 7
+? Una persona ipermetrope e una miope si scambiano gli occhiali. Si vuole accendere un foglietto concentrando i raggi del Sole: quali occhiali servono?
+= Quelli per l’ipermetropia, che fanno convergere i raggi
+- Quelli per la miopia, che fanno convergere i raggi
+- Quelli per la miopia, che fanno divergere i raggi
+- Entrambi, purché siano abbastanza spessi
+- Nessuno dei due, perché le lenti assorbono il calore
+! L’ipermetropia si corregge con lenti convergenti, che portano i raggi paralleli in un punto, il fuoco. In un romanzo famoso il fuoco si accende con gli occhiali di un ragazzo miope: è un errore di fisica.
+
+@ ottica 7
+? Un carbonio-14 decade β⁻ e un uranio-238 decade α. Quale coppia di nuclei si ottiene?
+= Azoto-14 e torio-234
+- Boro-14 e torio-234
+- Azoto-14 e uranio-234
+- Carbonio-13 e torio-234
+- Azoto-13 e plutonio-238
+! Nel β⁻ un neutrone diventa protone: il numero di massa resta 14 e Z passa da 6 a 7. Nell’α se ne vanno 2 protoni e 2 neutroni: 238 − 4 = 234 e Z passa da 92 a 90.
+
+@ ottica 7
+? Un campione radioattivo ha un’attività di 800 Bq. Dopo 6 ore è di 100 Bq. Quale sarà dopo altre 2 ore?
+= 50 Bq
+- 0 Bq
+- 67 Bq
+- 25 Bq
+- 75 Bq
+! Da 800 a 100 l’attività si è dimezzata 3 volte in 6 ore: l’emivita è 2 ore. Dopo altre 2 ore si dimezza ancora. Non scende mai di una quantità fissa ogni ora.
+
+@ ottica 7
+? Per ridurre la dose ricevuta da una piccola sorgente gamma, chi lavora può raddoppiare la distanza oppure dimezzare il tempo di esposizione. Che cosa conviene, trascurando l’aria?
+= Raddoppiare la distanza: la dose scende a un quarto
+- Dimezzare il tempo: la dose scende a un quarto
+- È indifferente: in entrambi i casi la dose si dimezza
+- Raddoppiare la distanza: la dose scende a un ottavo
+- Nessuna delle due: contro i raggi gamma serve solo uno schermo
+! L’intensità di una sorgente piccola cala con il quadrato della distanza, mentre la dose è proporzionale al tempo. Distanza, tempo e schermi si usano insieme.

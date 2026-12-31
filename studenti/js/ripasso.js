@@ -6,8 +6,8 @@
 //   a|materia|argomento|id   allenamento
 //   e|materia|unità|id       prova del semestre filtro
 //   p|file|materia|id        test delle università private
-import { esc, leggiProgresso, registraEsito } from './comune.js?v=202612311200';
-import { PROVE } from './prove.js?v=202612311200';
+import { esc, leggiProgresso, registraEsito } from './comune.js?v=202612311500';
+import { PROVE } from './prove.js?v=202612311500';
 
 const CHIAVE = 'aldodadone.ripasso.v1';
 const GIORNO = 24 * 60 * 60 * 1000;

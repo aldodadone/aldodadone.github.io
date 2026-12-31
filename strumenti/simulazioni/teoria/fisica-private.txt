@@ -222,3 +222,228 @@
 - 0,45 m, se sta abbastanza lontana
 - 1,80 m, se sta vicina
 ! I raggi da testa e piedi si riflettono a metà strada in altezza fra quei punti e gli occhi: basta metà della statura. Allontanandosi, la parte di specchio usata resta la stessa.
+
+@ misure p
+? Quale stima è la più vicina al numero di battiti del cuore in una vita di 80 anni?
+= 3 miliardi
+- 30 milioni
+- 300 milioni
+- 30 miliardi
+- 300 miliardi
+! Circa 70 battiti al minuto per 525 000 minuti l’anno danno 37 milioni di battiti l’anno. Per 80 anni sono circa 3 miliardi: basta tenere d’occhio le potenze di 10.
+
+@ misure p
+? Una forza costante è applicata a un corpo. Quale combinazione di unità è equivalente al newton?
+= J/m
+- J · m
+- W/s
+- Pa · m
+- kg · m/s
+! Il lavoro è forza per spostamento, quindi la forza è un’energia divisa per una lunghezza. Pa · m darebbe N/m e kg · m/s è una quantità di moto.
+
+@ cinematica p
+? Un nuotatore attraversa un fiume puntando sempre perpendicolarmente alla riva. Se la corrente raddoppia, il tempo per arrivare all’altra riva:
+= Non cambia, ma arriva più a valle
+- Raddoppia, perché il percorso è più lungo
+- Si dimezza, perché la velocità totale è maggiore
+- Aumenta un po’, perché la corrente lo rallenta
+- Non cambia, e arriva nello stesso punto di prima
+! I due moti sono indipendenti: la traversata dipende solo dalla velocità perpendicolare alla riva. La corrente decide di quanto si viene trascinati.
+
+@ cinematica p
+? Un ciclista percorre un giro di pista di 400 m in 40 s e torna al punto di partenza. La sua velocità vettoriale media sul giro è:
+= Zero
+- 10 m/s
+- 20 m/s
+- 36 km/h, nella direzione finale
+- 5 m/s
+! La velocità vettoriale media è lo spostamento diviso il tempo, e lo spostamento è nullo. I 10 m/s sono la velocità scalare media, che usa la strada percorsa.
+
+@ cinematica p
+? Una palla lanciata in alto torna in mano dopo 4 s. Senza aria e con g = 10 m/s², quale altezza ha raggiunto sopra la mano?
+= 20 m
+- 40 m
+- 80 m
+- 10 m
+- 160 m
+! Salita e discesa durano 2 s l’una. Dalla discesa: ½ · 10 · 2² = 20 m. Usare 4 s invece di 2 è l’errore più comune.
+
+@ dinamica p
+? Un autobus frena di colpo e chi è in piedi si sbilancia in avanti. Vista dalla strada, qual è la spiegazione?
+= Il corpo tende a mantenere la velocità che aveva
+- Una forza in avanti spinge il corpo nella frenata
+- Il pavimento spinge i piedi in avanti con più forza
+- L’autobus attira verso di sé i corpi che trasporta
+- Il peso del corpo diventa minore durante la frenata
+! È l’inerzia. L’attrito frena i piedi insieme all’autobus, il resto del corpo continua in avanti: nessuno lo spinge.
+
+@ dinamica p
+? Un ascensore scende e sta aumentando la sua velocità. Una bilancia sotto i piedi di chi è dentro segna:
+= Meno del peso reale
+- Più del peso reale
+- Esattamente il peso reale
+- Zero
+- Prima di più, poi di meno
+! L’accelerazione è verso il basso, quindi la spinta della bilancia è minore del peso: N = m(g − a). Segnerebbe zero solo in caduta libera.
+
+@ dinamica p
+? Una scatola è ferma sul pavimento. Si spinge in orizzontale con 30 N e la scatola non si muove. L’attrito massimo possibile è 50 N. La forza di attrito in quel momento è:
+= 30 N
+- 50 N
+- 20 N
+- 80 N
+- Zero, perché la scatola non si muove
+! L’attrito statico si adatta alla spinta: se la scatola è ferma, le forze si equilibrano. 50 N è il valore oltre il quale si mette in movimento.
+
+@ dinamica p
+? Per aprire una porta pesante conviene spingere lontano dai cardini. Se si spinge a metà della porta invece che sul bordo, a parità di effetto la forza deve essere:
+= Doppia
+- Uguale
+- La metà
+- Quadrupla
+- Tripla
+! Conta il momento, cioè forza per braccio. Con metà del braccio serve il doppio della forza.
+
+@ energia p
+? Un sasso cade da fermo da 20 m e un altro uguale da 80 m. La velocità con cui il secondo arriva a terra, senza attrito, è:
+= Il doppio dell’altra
+- Il quadruplo dell’altra
+- Uguale all’altra
+- Otto volte l’altra
+- Una volta e mezza l’altra
+! Dall’energia mgh = ½mv² la velocità cresce con la radice dell’altezza: √4 = 2. L’energia all’arrivo invece è quadrupla.
+
+@ energia p
+? Una lampadina LED da 10 W fa la stessa luce di una vecchia da 60 W. Tenendola accesa 5 ore al giorno, quanta energia si risparmia in 30 giorni?
+= 7,5 kWh
+- 75 kWh
+- 1,5 kWh
+- 9 kWh
+- 0,75 kWh
+! La differenza è 50 W. In 150 ore: 50 · 150 = 7500 Wh, cioè 7,5 kWh. Sono i kWh, cioè l’energia, che si pagano in bolletta.
+
+@ energia p
+? Un carrello delle montagne russe parte da fermo da 30 m. Senza motore e con attrito, quale altezza può avere la collina successiva?
+= Meno di 30 m
+- Esattamente 30 m, se la discesa è ripida
+- Fino a 60 m, se il carrello è pesante
+- Qualunque altezza, se prende abbastanza velocità
+- Più di 30 m, se la valle è molto profonda
+! L’energia iniziale è solo mgh, e una parte diventa calore per l’attrito. La profondità della valle dà velocità, ma è energia che si deve restituire risalendo.
+
+@ fluidi p
+? Tre recipienti di forma diversa hanno la stessa superficie di fondo e contengono acqua fino alla stessa altezza. Il primo si allarga verso l’alto, il secondo è cilindrico, il terzo si restringe. La pressione sul fondo è:
+= Uguale nei tre
+- Maggiore nel primo, che contiene più acqua
+- Maggiore nel terzo, dove l’acqua è più compressa
+- Maggiore nel cilindro, dove l’acqua pesa tutta sul fondo
+- Uguale solo se i recipienti sono dello stesso materiale
+! La pressione dipende da densità, g e profondità, non dalla quantità di liquido. Nel primo recipiente l’acqua in più è sostenuta dalle pareti inclinate.
+
+@ fluidi p
+? Un uovo affonda in acqua dolce e galleggia in acqua molto salata. Versando piano acqua dolce sopra quella salata, senza mescolare, l’uovo:
+= Si ferma al confine fra i due strati
+- Affonda fino al fondo del bicchiere
+- Galleggia sulla superficie dell’acqua dolce
+- Sale e scende di continuo fra i due strati
+- Resta metà fuori dalla superficie, all’aria
+! La sua densità è fra quelle delle due acque: scende in quella dolce e non riesce a entrare tutto in quella salata.
+
+@ fluidi p
+? Si beve da una cannuccia. Quale forza fa salire la bibita?
+= La pressione dell’aria sulla superficie della bibita
+- L’attrazione della bocca sul liquido
+- Il vuoto, che risucchia il liquido
+- La tensione superficiale nella cannuccia
+- La spinta di Archimede sulla cannuccia
+! Aspirando si abbassa la pressione nella cannuccia, e la pressione atmosferica, che resta maggiore, spinge su il liquido. Sulla Luna, all’aperto, una cannuccia non funzionerebbe.
+
+@ termodinamica p
+? Un cucchiaio caldo è immerso in acqua fredda in un recipiente isolato. Alla fine, quale grandezza è uguale per cucchiaio e acqua?
+= La temperatura
+- L’energia interna
+- La variazione di temperatura, in modulo
+- Il calore specifico
+- La quantità di calore contenuta
+! All’equilibrio si pareggia la temperatura. Il calore ceduto è uguale a quello ricevuto, ma la variazione di temperatura dipende da massa e calore specifico.
+
+@ termodinamica p
+? Uscendo dal mare con il vento si sente più freddo che senza vento. Il motivo principale è che il vento:
+= Accelera l’evaporazione, che toglie calore alla pelle
+- Ha sempre una temperatura minore dell’aria ferma
+- Fa condensare il vapore sulla pelle bagnata
+- Impedisce al corpo di produrre calore
+- Aumenta la conducibilità termica della pelle
+! Per evaporare l’acqua assorbe calore, in gran parte dalla pelle. Il vento porta via l’aria già umida, e altra acqua può evaporare.
+
+@ termodinamica p
+? Un anello di metallo viene scaldato. Il foro al centro:
+= Si allarga, come se fosse fatto dello stesso metallo
+- Si restringe, perché il metallo si espande verso l’interno
+- Resta uguale, perché il foro è vuoto
+- Si restringe all’inizio e poi torna come prima
+- Si allarga solo se l’anello è molto sottile
+! Tutte le lunghezze crescono nella stessa proporzione, anche quella del bordo interno. Per questo si scalda il coperchio di un barattolo che non si apre.
+
+@ elettricita p
+? Strofinando un palloncino sui capelli, il palloncino si carica negativamente. I capelli:
+= Diventano positivi, perché hanno perso elettroni
+- Diventano positivi, perché hanno ricevuto protoni
+- Diventano negativi anche loro, per contatto
+- Restano neutri, perché la carica si crea sul palloncino
+- Diventano negativi, perché hanno perso protoni
+! Si spostano solo elettroni, e la carica totale si conserva. I capelli, tutti positivi, si respingono e si alzano.
+
+@ elettricita p
+? Una casa ha un limite di 3 kW. Sono accesi un forno da 2 kW e un phon da 1,2 kW, e la corrente salta. Quale apparecchio si può accendere insieme al forno senza superare il limite?
+= Un ferro da stiro da 900 W
+- Un bollitore da 2000 W
+- Una stufetta da 1500 W
+- Un secondo forno da 1100 W
+- Un condizionatore da 1,3 kW
+! In parallelo le potenze si sommano. Restano 3000 − 2000 = 1000 W, quindi va bene solo ciò che ne chiede meno.
+
+@ magnetismo p
+? Due barrette di ferro sembrano uguali, ma solo una è una calamita. Senza altri strumenti, come si riconosce?
+= Con una punta si tocca il centro dell’altra: solo la calamita la attira
+- Si avvicinano le punte: se si attirano, sono tutte e due calamite
+- Si pesano in mano: la calamita è sempre più pesante
+- Si scaldano fra le mani: la calamita si scalda di meno
+- Si avvicinano i centri: se si respingono, nessuna è una calamita
+! Vicino al centro una calamita attira pochissimo, alle estremità molto. Se la punta di A attira il centro di B, la calamita è A. L’attrazione fra le punte invece non basta: c’è in tutti e due i casi.
+
+@ onde p
+? Si vede un lampo e il tuono arriva dopo 6 secondi. Dopo cinque minuti, fra un altro lampo e il tuono passano 3 secondi. Il temporale (suono a 340 m/s):
+= Si è avvicinato da circa 2 km a circa 1 km
+- Si è allontanato da circa 1 km a circa 2 km
+- Si è avvicinato da circa 6 km a circa 3 km
+- Si è avvicinato da circa 20 km a circa 10 km
+- È rimasto fermo, è cambiata la velocità del suono
+! La luce arriva quasi subito, quindi la distanza è 340 m per ogni secondo: 6 s danno 2040 m, 3 s danno 1020 m.
+
+@ onde p
+? Una persona stona cantando troppo grave rispetto a una nota di riferimento. Per correggersi deve:
+= Aumentare la frequenza della voce
+- Aumentare l’ampiezza della voce
+- Aumentare la velocità del suono
+- Aumentare la lunghezza d’onda
+- Diminuire la frequenza della voce
+! Il tono dipende dalla frequenza, il volume dall’ampiezza. A velocità fissata, frequenza più alta vuol dire lunghezza d’onda più corta.
+
+@ ottica p
+? Una maglietta appare rossa alla luce bianca. Illuminata solo con luce blu, in una stanza buia, appare:
+= Quasi nera
+- Rossa
+- Blu
+- Viola
+- Bianca
+! La maglietta riflette il rosso e assorbe il resto. Se arriva solo blu, lo assorbe e non riflette quasi nulla. Il viola nasce mescolando luci, qui il rosso non c’è.
+
+@ ottica p
+? Di notte, da una stanza illuminata, il vetro della finestra sembra uno specchio. Di giorno no. Quale spiegazione è corretta?
+= Il vetro riflette sempre un po’, ma di giorno la luce esterna copre il riflesso
+- Il vetro riflette solo di notte, quando la temperatura esterna è più bassa
+- Il vetro lascia passare la luce solo dall’esterno verso l’interno
+- Di notte si forma la riflessione totale sulla faccia interna del vetro
+- Di notte la luce della lampada è più veloce e non riesce ad attraversare il vetro
+! Circa l’8% della luce viene riflesso in ogni momento. Si vede bene solo se dall’altra parte arriva poca luce: per questo chi è fuori, al buio, vede benissimo dentro.

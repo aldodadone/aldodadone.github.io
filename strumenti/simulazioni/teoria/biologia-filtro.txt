@@ -348,3 +348,381 @@
 - Che la necrosi modella gli arti durante lo sviluppo
 - Che le caspasi producono il collagene della pelle
 ! Le caspasi eseguono l’apoptosi. Normalmente le cellule fra le dita muoiono in modo ordinato, senza infiammazione; se non muoiono, resta la membrana.
+
+@ biomolecole 1
+? L’emoglobina passa da deossigenata a ossigenata lungo una curva a S, la mioglobina lungo un’iperbole. Quale vantaggio dà la curva a S?
+= Libera molto ossigeno per un piccolo calo di pressione nei tessuti
+- Lega l’ossigeno in modo così forte da non perderlo mai
+- Trasporta più ossigeno perché ogni eme ne lega quattro
+- Rende la quantità di ossigeno legata indipendente dalla pressione
+- Permette di legare l’ossigeno solo quando manca nei polmoni
+! La cooperazione fra le quattro subunità rende ripida la parte centrale della curva, proprio fra le pressioni dei tessuti e dei polmoni. La mioglobina, invece, cede ossigeno solo quando ce n’è pochissimo.
+
+@ biomolecole 1
+? L’emoglobina del feto lega il 2,3-BPG meno di quella adulta. Quale conseguenza ha?
+= Ha più affinità per l’ossigeno e lo riceve dal sangue materno
+- Ha meno affinità per l’ossigeno e lo cede di continuo al sangue materno
+- Non può legare l’anidride carbonica prodotta dal feto
+- Trasporta l’ossigeno solo dopo la nascita
+- Lega il ferro in modo irreversibile e lo sottrae alla madre
+! Il 2,3-BPG stabilizza la forma deossigenata e riduce l’affinità. Legandolo meno, l’emoglobina fetale ha la curva spostata a sinistra.
+
+@ biomolecole 1
+? Nell’anemia falciforme un glutammato è sostituito da una valina sulla superficie dell’emoglobina. Perché le molecole si aggregano in fibre?
+= La valina è apolare e si inserisce in una tasca di una molecola vicina
+- La valina è carica e attira gli ioni ferro delle altre molecole
+- La valina interrompe la catena, e i frammenti si incollano fra loro
+- La valina forma ponti disolfuro con le molecole vicine
+- La valina impedisce alla proteina di legare l’eme
+! Un gruppo apolare esposto all’acqua tende a nascondersi. La tasca è accessibile soprattutto nella forma senza ossigeno: per questo la falcizzazione avviene dove l’ossigeno scarseggia.
+
+@ biomolecole 1
+? Una sequenza proteica ha un tratto di 20 amminoacidi quasi tutti apolari, preceduto e seguito da tratti polari. Quale ipotesi è la più ragionevole?
+= Il tratto attraversa una membrana come α-elica
+- Il tratto è il sito attivo dell’enzima
+- Il tratto si trova sulla superficie, a contatto con l’acqua
+- Il tratto lega il DNA nel solco maggiore
+- Il tratto viene tradotto senza bisogno di tRNA
+! Un’α-elica di circa 20 residui è lunga quanto lo strato apolare della membrana, 3 nm. I programmi che cercano le proteine di membrana usano proprio questo criterio.
+
+@ biomolecole 1
+? Una proteina è tagliata a metà da una proteasi, ma continua a funzionare finché non si aggiunge un riducente. Quale struttura teneva insieme i due pezzi?
+= Un ponte disolfuro fra due cisteine
+- Un legame peptidico rimasto integro
+- Un legame glicosidico fra due zuccheri
+- Un legame fosfodiestere fra due serine
+- Un ponte di ioni sodio fra due lisine
+! Il riducente rompe i legami S–S e non tocca quelli peptidici. L’insulina è fatta così: due catene, nate da una sola, unite da ponti disolfuro.
+
+@ microbi 1
+? Alcuni batteri acquistano la resistenza a un antibiotico in poche ore, senza nuove mutazioni, stando vicini a batteri di un’altra specie. Quale meccanismo è il più probabile?
+= Il passaggio di un plasmide per coniugazione
+- La fusione delle due specie in una sola
+- La selezione di mutazioni comparse per effetto dell’antibiotico
+- La produzione di spore che contengono anticorpi
+- La meiosi, che mescola i geni delle due specie
+! Il trasferimento orizzontale fa passare geni anche fra specie diverse. Un solo plasmide può portare resistenze a più antibiotici insieme.
+
+@ microbi 1
+? Un retrovirus è trattato con un farmaco che blocca l’integrasi. Quale passaggio avviene ancora, e quale si ferma?
+= Il DNA virale si forma, ma non entra nel genoma della cellula
+- L’RNA virale entra nel genoma, ma non diventa DNA
+- Il DNA virale entra nel nucleo, ma viene tradotto senza passare per l’RNA
+- Il DNA virale non si forma, ma l’RNA viene replicato
+- Il DNA virale entra nel genoma, ma non viene trascritto
+! La trascrittasi inversa lavora prima dell’integrasi. Bloccare tappe diverse con più farmaci insieme rende molto più difficile la comparsa di virus resistenti.
+
+@ microbi 1
+? Un antibiotico blocca i ribosomi 70S e non gli 80S. Perché può comunque dare qualche effetto indesiderato sulle nostre cellule?
+= I nostri mitocondri hanno ribosomi simili a quelli batterici
+- I nostri ribosomi 80S diventano 70S quando la cellula si divide
+- Il nucleo contiene ribosomi 70S che producono gli istoni
+- I ribosomi 70S si trovano sul reticolo endoplasmatico ruvido
+- Il farmaco si trasforma in un inibitore degli 80S nel nucleo
+! I mitocondri derivano da batteri entrati in simbiosi e ne conservano DNA circolare e ribosomi. È anche una delle prove di questa origine.
+
+@ genetica 2
+? L’eucromatina e l’eterocromatina di una cellula vengono trattate con poca DNasi, un enzima che taglia il DNA. Quale si degrada per prima?
+= L’eucromatina, perché è meno compatta e più accessibile
+- L’eterocromatina, perché contiene più istoni da tagliare
+- L’eterocromatina, perché è trascritta più spesso
+- L’eucromatina, perché non contiene nucleosomi
+- Nessuna delle due, perché gli istoni bloccano sempre l’enzima
+! L’enzima arriva dove la cromatina è aperta: gli stessi punti in cui arrivano i fattori di trascrizione. Per questo la sensibilità alla DNasi è una mappa dei geni attivi.
+
+@ genetica 2
+? Il genoma umano ha circa 20 000 geni codificanti, ma le proteine diverse sono molte di più. Quale spiegazione è la principale?
+= Splicing alternativo e modifiche dopo la traduzione
+- Ogni gene viene letto in entrambi i versi e in sei modi
+- I ribosomi scelgono a caso gli amminoacidi da inserire
+- Ogni cellula possiede una parte diversa dei geni
+- Le proteine si mescolano fra loro e formano nuovi geni
+! Uno stesso trascritto può combinare gli esoni in più modi, e una stessa proteina può essere tagliata, fosforilata o glicosilata. Il numero di geni non misura la complessità.
+
+@ genetica 2
+? Una gatta tricolore ha macchie arancioni e nere. Il gene del colore è sul cromosoma X. Che cosa mostrano le macchie?
+= Gruppi di cellule in cui è spento un X diverso
+- Zone in cui è avvenuta una mutazione recente del gene
+- Zone in cui i due X si sono scambiati dei pezzi
+- Cellule con un solo cromosoma X e cellule che ne hanno tre
+- La codominanza dei due alleli in ogni singola cellula
+! In ogni cellula di una femmina uno dei due X si inattiva a caso all’inizio dello sviluppo, e le cellule figlie mantengono la scelta. In ogni cellula si esprime un solo allele.
+
+@ genetica 3
+? In una bolla di replicazione si blocca la DNA ligasi. Che cosa si accumula?
+= Frammenti corti sul filamento in ritardo
+- Frammenti corti soltanto sul filamento guida
+- Primer di RNA che non vengono più sintetizzati
+- DNA a filamento singolo non ancora aperto dall’elicasi
+- Molecole di DNA con tre filamenti
+! La ligasi chiude gli spazi fra i frammenti di Okazaki. Il filamento guida è quasi continuo e ne risente molto meno.
+
+@ genetica 3
+? Due mutazioni in una sequenza codificante: la prima inserisce 1 base, la seconda ne toglie 1 poco più avanti. L’effetto complessivo può essere lieve. Perché?
+= La cornice di lettura è sbagliata solo nel tratto fra le due
+- La seconda mutazione ripristina esattamente la sequenza originale
+- Il ribosoma riconosce le mutazioni doppie e le ignora
+- Le due mutazioni si trovano su cromosomi diversi
+- Il codice genetico cambia dopo la prima mutazione
+! Dopo la seconda mutazione le triplette tornano quelle giuste. Con esperimenti così si dimostrò che il codice si legge a gruppi di tre, senza virgole.
+
+@ genetica 3
+? In un sistema senza cellule si aggiunge un mRNA artificiale fatto solo di UC ripetuti (UCUCUC…). Quale polipeptide si ottiene?
+= Una catena in cui due amminoacidi si alternano
+- Una catena fatta di un solo amminoacido
+- Una catena in cui tre amminoacidi si ripetono
+- Tre catene diverse, ognuna di un solo amminoacido
+- Nessuna catena, perché il codice non si può leggere
+! Letto a tre a tre, in qualunque cornice dà UCU, CUC, UCU, CUC: serina e leucina alternate. Con un codice a due lettere si avrebbe un solo amminoacido: esperimenti così hanno decifrato il codice.
+
+@ genetica 3
+? Una cellula umana riceve un mRNA senza cappuccio al 5′ e senza coda di poli-A, ma con la sequenza codificante intatta. Quale risultato ci si aspetta?
+= Poca proteina: l’mRNA è letto male e degradato in fretta
+- Molta proteina: il ribosoma arriva prima al codone di inizio
+- Una proteina normale nella quantità, ma con amminoacidi in più
+- Nessun effetto, perché cappuccio e coda servono solo nel nucleo
+- Una proteina più corta, perché manca il codone di stop
+! Il cappuccio aiuta il ribosoma ad agganciarsi, e insieme alla coda protegge dalle esonucleasi. I vaccini a mRNA contengono sia l’uno sia l’altra.
+
+@ genetica 3
+? In un batterio cresciuto con glucosio e lattosio insieme, l’operone lac è quasi spento finché c’è glucosio. Quale segnale manca?
+= Il cAMP, che con la proteina CAP favorisce la trascrizione
+- L’allolattosio, che non si forma mai in presenza di glucosio
+- Il repressore, che viene distrutto dal glucosio
+- La RNA polimerasi, che il glucosio consuma
+- Il gene lacZ, che viene eliminato dal cromosoma
+! Servono due condizioni: lattosio presente (repressore staccato) e glucosio scarso (cAMP alto). Così il batterio usa prima lo zucchero più conveniente.
+
+@ genetica 3
+? La luce ultravioletta crea legami fra due timine vicine. Le persone con xeroderma pigmentoso si ammalano molto facilmente di tumori della pelle. Quale difetto hanno?
+= Non riescono a tagliare via e sostituire il tratto danneggiato
+- Producono DNA polimerasi che inseriscono solo timine
+- Assorbono più luce ultravioletta perché hanno più DNA
+- Non riescono a unire i due filamenti dopo la replicazione
+- Hanno telomeri che si accorciano di colpo a ogni esposizione al sole
+! È un difetto della riparazione per escissione di nucleotidi. Il danno avviene in ogni persona che prende il sole, ma di solito viene corretto.
+
+@ genetica 3
+? Con una PCR si parte da 10 molecole di DNA. Dopo 20 cicli ideali, quante copie circa si ottengono?
+= 10 milioni
+- 200
+- 400
+- 1 milione
+- 100 milioni
+! Ogni ciclo raddoppia: 10 · 2²⁰, e 2²⁰ è circa un milione. Se si partisse da 5 molecole basterebbe un ciclo in più per arrivare allo stesso punto.
+
+@ ereditarieta 4
+? Una donna portatrice di emofilia (legata all’X, recessiva) ha figli con un uomo sano. La coppia ha già un figlio maschio malato. Qual è la probabilità che il prossimo figlio, di qualunque sesso, sia malato?
+= 1/4
+- 1/2
+- 1/8
+- 0
+- 3/4
+! Metà delle volte passa l’X con l’allele, e metà delle volte nasce un maschio: 1/2 · 1/2. Il figlio già nato non cambia nulla, perché ogni concepimento è indipendente.
+
+@ ereditarieta 4
+? Una persona di gruppo sanguigno 0 ha due genitori di gruppo A e B. Un test mostra però che possiede un allele A funzionante. Come è possibile?
+= Le manca un altro gene, che produce la base su cui agisce l’enzima A
+- L’allele A è recessivo rispetto all’allele 0 ricevuto dall’altro genitore
+- I suoi globuli rossi hanno perso l’allele A maturando
+- Il suo plasma contiene anticorpi che trasformano A in 0
+- L’allele A si esprime solo nelle persone di sesso maschile
+! È il fenotipo Bombay: senza l’antigene H l’enzima codificato da A non ha nulla da modificare. Un gene ne nasconde un altro: è epistasi, e può confondere un’analisi di parentela.
+
+@ ereditarieta 4
+? In una famiglia la madre ha una malattia mitocondriale, il padre è sano. In un’altra è il padre ad averla, e la madre è sana. Chi può ereditarla?
+= Figli e figlie della prima famiglia, nessuno della seconda
+- Solo le figlie della prima famiglia e solo i figli della seconda
+- Metà dei figli in entrambe le famiglie
+- Solo i figli maschi della prima famiglia
+- Tutte le figlie della seconda famiglia, nessun maschio
+! I mitocondri arrivano dalla cellula uovo, quelli dello spermatozoo sono eliminati. La gravità può variare, perché ogni figlio riceve una quota diversa di mitocondri mutati.
+
+@ ereditarieta 4
+? Per una malattia la concordanza fra gemelli monozigoti è del 50%, fra dizigoti del 10%. Che cosa si può concludere?
+= Contano sia i geni sia l’ambiente
+- Contano solo i geni, perché 50 è maggiore di 10
+- Conta solo l’ambiente, perché 50 non è 100
+- È una malattia autosomica dominante a penetranza completa
+- È una malattia causata da un solo gene mitocondriale
+! Se bastassero i geni i monozigoti sarebbero concordi al 100%. Se contasse solo l’ambiente comune, monozigoti e dizigoti avrebbero valori simili.
+
+@ ereditarieta 4
+? Una coppia ha perso più gravidanze. Uno dei due ha una traslocazione bilanciata, ma sta bene. Perché le gravidanze sono a rischio?
+= I suoi gameti possono avere pezzi di cromosoma in più o in meno
+- Le sue cellule hanno tutte un cromosoma intero in più
+- La traslocazione rende dominanti tutti i suoi alleli recessivi
+- I suoi gameti sono sempre privi dei cromosomi sessuali
+- La traslocazione distrugge i geni anche nelle cellule dell’altra persona
+! Chi la porta ha tutto il materiale genetico, solo disposto in altro modo. In meiosi i cromosomi scambiati si separano in combinazioni diverse, e alcune sono sbilanciate.
+
+@ ereditarieta 4
+? Una malattia dominante compare a età sempre più bassa di generazione in generazione. Quale tipo di mutazione lo spiega?
+= La ripetizione di una tripletta che si allunga passando ai figli
+- Una delezione che si accorcia passando ai figli
+- La perdita di un cromosoma intero a ogni generazione
+- Una mutazione puntiforme che cambia posizione a ogni generazione successiva
+- Una traslocazione bilanciata che resta sempre uguale
+! È l’anticipazione, tipica per esempio della malattia di Huntington e della distrofia miotonica: più lunga è la ripetizione, prima compaiono i sintomi.
+
+@ membrana 5
+? Un farmaco entra nelle cellule tanto più in fretta quanto più è concentrato fuori, senza mai rallentare. Un altro raggiunge una velocità massima. Che cosa suggerisce il confronto?
+= Il primo diffonde nella membrana, il secondo usa un trasportatore
+- Il primo usa un trasportatore, il secondo diffonde nella membrana
+- Entrambi usano la pompa Na⁺/K⁺, ma in versi opposti
+- Il primo entra per fagocitosi, il secondo per osmosi
+- Il primo è carico, il secondo è un gas
+! I trasportatori sono in numero limitato e si saturano, come gli enzimi. La diffusione semplice cresce in proporzione alla differenza di concentrazione.
+
+@ membrana 5
+? Il potenziale di riposo di una cellula è −70 mV. Se la membrana diventasse permeabile solo al K⁺, più concentrato dentro, il potenziale:
+= Diventerebbe più negativo, vicino a −90 mV
+- Diventerebbe positivo, vicino a +60 mV
+- Diventerebbe zero, perché il K⁺ si pareggia
+- Resterebbe a −70 mV, perché il K⁺ non è una carica
+- Oscillerebbe fra valori positivi e negativi
+! Il K⁺ esce finché la negatività interna non lo trattiene: è il potenziale di equilibrio del K⁺. A riposo il valore è un po’ meno negativo perché entra anche un poco di Na⁺.
+
+@ membrana 5
+? Metà delle proteine di membrana di una cellula è marcata in verde. Si spegne con un laser il colore in un piccolo punto, e dopo un minuto il verde ritorna. Che cosa dimostra?
+= Le proteine si spostano lateralmente nella membrana
+- Le proteine passano continuamente da un lato all’altro della membrana
+- La cellula sintetizza nuove proteine in pochi secondi
+- Il laser ha danneggiato solo i lipidi della membrana
+- Le proteine sono fissate tutte al citoscheletro
+! È l’esperimento detto FRAP: dal contorno arrivano proteine ancora colorate. Se fossero ancorate, il punto resterebbe scuro.
+
+@ metabolismo 5
+? Un muscolo che lavora senza ossigeno trasforma il piruvato in lattato. A che cosa serve questo passaggio, visto che non produce ATP?
+= A rigenerare il NAD⁺, senza il quale la glicolisi si ferma
+- A liberare CO₂ e far entrare ossigeno nella cellula
+- A trasformare l’ADP rimasto in nuovo glucosio
+- A eliminare i protoni che la catena respiratoria continua a produrre
+- A produrre acetil-CoA per il ciclo di Krebs
+! La glicolisi consuma NAD⁺ in uno dei suoi passaggi. Con l’ossigeno lo rigenera la catena respiratoria, senza ossigeno lo fa la fermentazione.
+
+@ metabolismo 5
+? L’enzima fosfofruttochinasi è inibito dall’ATP e attivato dall’AMP. Quale logica segue questa regolazione?
+= La glicolisi accelera quando l’energia scarseggia
+- La glicolisi accelera quando l’ATP è abbondante
+- La glicolisi resta costante qualunque sia l’energia disponibile
+- La glicolisi si blocca appena la cellula consuma ATP
+- La glicolisi parte solo quando il glucosio è finito
+! È un controllo a retroazione: il prodotto finale frena la via che lo produce. L’AMP è il segnale più sensibile che le riserve stanno finendo.
+
+@ metabolismo 5
+? Una persona a digiuno da più giorni usa corpi chetonici. Da quale molecola derivano, e perché il ciclo di Krebs non la consuma tutta?
+= Dall’acetil-CoA, perché l’ossalacetato va a formare glucosio
+- Dal lattato, perché manca l’ossigeno nei mitocondri
+- Dal glicogeno, perché il fegato non può demolirlo
+- Dal colesterolo, perché a digiuno le membrane si rinnovano meno in fretta
+- Dall’urea, perché i reni non riescono a eliminarla
+! A digiuno il fegato usa l’ossalacetato per la gluconeogenesi. L’acetil-CoA che arriva dai grassi si accumula e diventa corpi chetonici, che il cervello può usare.
+
+@ cellula 5
+? Una cellula che produce molte proteine di secrezione viene confrontata con una che produce molte proteine per il citosol. Quale differenza ci si aspetta?
+= La prima ha più ribosomi legati al reticolo, la seconda più ribosomi liberi
+- La prima ha più ribosomi 70S, la seconda più ribosomi 80S
+- La prima ha più mitocondri, la seconda è priva di mitocondri
+- La prima ha più ribosomi dentro il nucleo, la seconda più ribosomi nel Golgi
+- La prima ha ribosomi più grandi, la seconda più piccoli
+! I ribosomi sono gli stessi: a decidere è la sequenza segnale della proteina nascente, che li porta sul reticolo. Le plasmacellule ne sono piene.
+
+@ cellula 5
+? In alcune cellule gli enzimi destinati ai lisosomi vengono invece rilasciati fuori. Gli enzimi sono normali, ma manca loro uno zucchero modificato. Quale passaggio è difettoso?
+= L’aggiunta del mannosio-6-fosfato nel Golgi
+- La traduzione dell’mRNA sui ribosomi liberi
+- L’ingresso delle proteine nel nucleo attraverso i pori
+- La fusione dei lisosomi con i mitocondri
+- L’attacco dell’ubiquitina nel citosol
+! Il mannosio-6-fosfato è l’indirizzo del lisosoma. Senza, gli enzimi seguono la strada predefinita, la secrezione: è la malattia a cellule I.
+
+@ cellula 5
+? L’amatossina di un fungo blocca la RNA polimerasi II. Perché i primi danni gravi compaiono nel fegato dopo molte ore e non subito?
+= Le proteine già presenti bastano finché non si consumano
+- Il fegato non possiede RNA polimerasi II e deve prima produrla
+- La tossina blocca prima la digestione e solo dopo la trascrizione
+- L’mRNA viene prodotto comunque dai ribosomi per alcune ore
+- La tossina si attiva soltanto quando la cellula si divide
+! Fermare la trascrizione impedisce di rinnovare mRNA e proteine, ma quelli già fatti funzionano ancora per un po’. Il fegato soffre di più perché assorbe la tossina e ha un ricambio proteico molto attivo.
+
+@ cellula 6
+? Il colera produce una tossina che mantiene attiva una proteina Gs nelle cellule intestinali. Perché ne segue una diarrea abbondante?
+= Il cAMP resta alto, esce Cl⁻ e l’acqua lo segue
+- Il cAMP crolla, e l’acqua non viene più assorbita
+- La pompa Na⁺/K⁺ si inverte e porta fuori glucosio
+- La tossina scioglie la membrana e la cellula si svuota
+- Il Ca²⁺ blocca i movimenti dell’intestino
+! Il cAMP apre un canale per il Cl⁻. Il trasporto accoppiato di Na⁺ e glucosio però funziona ancora: per questo bere acqua con sale e zucchero salva la vita.
+
+@ cellula 6
+? Il recettore per un fattore di crescita è una tirosin-chinasi che deve formare coppie. Una cellula produce, insieme a quello normale, molti recettori privi della parte interna. Che cosa accade?
+= Il segnale si riduce molto, perché quasi tutte le coppie sono difettose
+- Il segnale raddoppia, perché ci sono più recettori all’esterno
+- Il segnale non cambia, perché il recettore normale c’è ancora
+- Il segnale diventa permanente, perché manca proprio la parte che serve a spegnerlo
+- Il segnale passa al nucleo senza bisogno del ligando
+! Nella coppia ogni recettore deve fosforilare l’altro. I recettori tronchi legano il ligando ma sprecano quelli buoni: è un effetto dominante negativo.
+
+@ cellula 6
+? Il Viagra (sildenafil) blocca l’enzima che demolisce il cGMP. Senza ossido di azoto, però, ha poco effetto. Perché?
+= Rallenta la demolizione, ma non fa produrre cGMP
+- Produce cGMP solo quando l’ossido di azoto manca
+- Trasforma l’ossido di azoto in cGMP nei vasi
+- Si lega allo stesso recettore dell’ossido di azoto e lo attiva
+- Agisce solo sui vasi che non rispondono al cGMP
+! L’ossido di azoto attiva la guanilato ciclasi, che produce cGMP e rilassa i vasi. Il farmaco conserva un segnale già partito: per questo è pericoloso insieme ai nitrati, che lo aumentano.
+
+@ cellula 6
+? Il Ca²⁺ è un ottimo segnale nelle cellule. Quale condizione lo rende possibile?
+= Nel citosol a riposo ce n’è pochissimo, e piccole entrate si notano
+- Nel citosol a riposo ce n’è moltissimo, e piccole uscite si notano
+- È l’unico ione che attraversa la membrana senza canali
+- Viene sintetizzato dalla cellula quando arriva un ormone
+- Si trasforma in cAMP appena entra nel citosol
+! Il citosol ne contiene circa 10 000 volte meno dell’esterno, grazie a pompe che consumano ATP. Aprire pochi canali cambia di molto la concentrazione.
+
+@ cellula 7
+? Un tumore ha una mutazione che rende Ras incapace di idrolizzare il GTP. Bloccare il recettore del fattore di crescita, che sta prima di Ras:
+= Serve a poco, perché Ras è acceso anche senza il recettore
+- È molto efficace, perché Ras dipende sempre dal recettore
+- Fa morire le cellule, perché Ras consuma tutto il GTP
+- Rende Ras di nuovo capace di idrolizzare il GTP
+- Serve solo se la cellula ha perso anche il DNA mitocondriale
+! In una via a tappe bloccare un passaggio a monte non ferma un guasto a valle. Per questo prima di alcune terapie si cerca se Ras è mutato.
+
+@ cellula 7
+? Due cromosomi omologhi non si scambiano nemmeno un pezzo durante la profase I. Quale rischio aumenta di più?
+= Che finiscano nella stessa cellula, perché nulla li tiene appaiati
+- Che si duplichino una seconda volta prima della divisione
+- Che i cromatidi fratelli si separino già durante la prima divisione meiotica
+- Che i centromeri si perdano e il DNA venga degradato
+- Che il gamete contenga il DNA di una sola generazione
+! I chiasmi, oltre a mescolare gli alleli, tengono unita la coppia finché si allinea sul fuso. Senza, la separazione diventa casuale e aumentano le aneuploidie.
+
+@ cellula 7
+? Una donna di 40 anni ha più probabilità di una di 25 di avere un figlio con trisomia 21. Quale spiegazione riguarda gli ovociti?
+= Restano fermi in meiosi I per decenni e le coesine si deteriorano
+- Continuano a dividersi per mitosi e accumulano copie del cromosoma 21
+- Vengono prodotti di nuovo ogni mese con sempre più errori
+- Perdono la membrana e assorbono cromosomi da altre cellule
+- Completano la meiosi alla nascita e poi replicano il DNA
+! Gli ovociti cominciano la meiosi prima della nascita e la riprendono all’ovulazione. Più è lunga l’attesa, più è facile che gli omologhi si separino male.
+
+@ cellula 7
+? Quante molecole di DNA contiene ogni cromosoma umano in G1, in G2 e in anafase della mitosi, contando come cromosoma ogni struttura con il proprio centromero?
+= 1, 2, 1
+- 1, 2, 2
+- 2, 2, 1
+- 1, 1, 2
+- 2, 4, 2
+! La fase S raddoppia il DNA: in G2 ogni cromosoma ha due cromatidi, cioè due molecole. In anafase i cromatidi si separano e ognuno conta come cromosoma.
+
+@ cellula 7
+? Nella necrosi la cellula si gonfia e si rompe, nell’apoptosi si divide in frammenti avvolti da membrana. Quale conseguenza ha la differenza?
+= Solo la necrosi libera il contenuto e provoca infiammazione
+- Solo l’apoptosi libera il contenuto e provoca infiammazione
+- Solo nella necrosi il DNA viene tagliato in modo ordinato
+- Entrambe provocano febbre, ma l’apoptosi più a lungo
+- Solo l’apoptosi avviene quando la cellula è danneggiata da un trauma
+! Nell’apoptosi i fagociti riconoscono i frammenti e li eliminano in silenzio. Ogni giorno miliardi di nostre cellule muoiono così senza che ce ne accorgiamo.

@@ -1,7 +1,7 @@
 // Pagina della materia: livello, progresso e stati.
 // Legge solo l'indice: i dati completi si caricano nel player.
-import { leggiProgresso } from './comune.js?v=202612311200';
-import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, quanteIn, ricordaLivelli } from './scelte.js?v=202612311200';
+import { leggiProgresso } from './comune.js?v=202612311500';
+import { filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, quanteIn, ricordaLivelli } from './scelte.js?v=202612311500';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 

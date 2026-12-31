@@ -222,3 +222,228 @@
 - Nella margarina ci sono più doppi legami fra gli atomi di carbonio
 - L’olio è formato da proteine e la margarina da lipidi
 ! Idrogenare vuol dire aggiungere H₂ ai doppi legami C=C. Le catene diventano più dritte, si impacchettano meglio e il grasso è solido.
+
+@ materia p
+? Un miscuglio contiene sabbia, sale e limatura di ferro. Quale ordine di operazioni li separa tutti e tre?
+= Calamita, acqua, filtrazione, evaporazione
+- Acqua, evaporazione, calamita, filtrazione
+- Filtrazione, calamita, evaporazione, acqua
+- Evaporazione, filtrazione, acqua, calamita
+- Calamita, filtrazione, evaporazione, acqua
+! Il ferro si toglie a secco. Poi l’acqua scioglie solo il sale, il filtro trattiene la sabbia e l’evaporazione restituisce il sale.
+
+@ materia p
+? Un cubetto di ghiaccio galleggia in un bicchiere d’acqua. Quale spiegazione, a livello di molecole, è corretta?
+= Nel ghiaccio i legami a idrogeno tengono le molecole più distanziate
+- Nel ghiaccio le molecole d’acqua sono più leggere
+- Nel ghiaccio le molecole contengono bolle d’aria al posto dell’ossigeno
+- Nel ghiaccio i legami covalenti O–H si allungano molto
+- Nel ghiaccio le molecole si muovono di più che nel liquido
+! La struttura ordinata del ghiaccio ha spazi vuoti: densità 0,92 g/mL contro 1. Le molecole sono le stesse, cambia come si dispongono.
+
+@ materia p
+? Si pesa una candela, poi la si accende sotto una campana di vetro chiusa finché si spegne. Pesando tutto il sistema, campana compresa, la massa è:
+= Uguale a prima
+- Minore, perché la cera si è consumata
+- Maggiore, perché si è aggiunto ossigeno alla cera
+- Minore, perché parte della massa è diventata luce e calore
+- Maggiore, perché il fumo pesa più dell’aria
+! Nel sistema chiuso i gas prodotti restano dentro: è la legge di Lavoisier. All’aperto la candela sembra perdere massa solo perché CO₂ e vapore se ne vanno.
+
+@ atomo p
+? Un elemento sta nel terzo periodo e forma un ossido di formula X₂O₃. Quale elemento è?
+= Alluminio
+- Sodio
+- Magnesio
+- Boro
+- Silicio
+! Con O²⁻ la formula X₂O₃ richiede X³⁺: tre elettroni di valenza. Il boro ha la stessa valenza, ma è nel secondo periodo.
+
+@ atomo p
+? Un elemento X è un gas formato da molecole X₂ e con il sodio dà un sale NaX. Un elemento Y, nello stesso periodo, con il cloro dà YCl₂. Quale formula avrà il composto fra Y e X?
+= YX₂
+- YX
+- Y₂X
+- Y₂X₃
+- YX₄
+! X prende un elettrone (NaX), come il cloro. Y ne cede due (YCl₂), quindi ne servono due di X. Gli elementi si possono riconoscere dal comportamento, senza sapere il nome.
+
+@ atomo p
+? Lanciando particelle α contro una lamina d’oro, quasi tutte passano e pochissime tornano indietro. Quale conclusione segue?
+= L’atomo è quasi vuoto, con un nucleo piccolissimo e positivo
+- L’atomo è una sfera piena, con carica positiva distribuita
+- Gli elettroni sono pesanti e respingono le particelle α
+- Il nucleo è negativo e attira le particelle α
+- L’oro è un gas a livello microscopico
+! È l’esperimento di Rutherford. Solo una carica positiva concentrata in poco spazio può respingere all’indietro particelle così veloci.
+
+@ legami p
+? Quale proprietà dei metalli si spiega con il fatto che gli elettroni di valenza sono liberi di muoversi in tutto il solido?
+= Si possono piegare senza spezzarsi
+- Si sciolgono facilmente in acqua
+- Hanno tutti punti di fusione bassi
+- Sono trasparenti alla luce
+- Hanno molecole con forma ben definita
+! Gli strati di ioni scorrono e gli elettroni continuano a tenerli insieme. In un sale, invece, lo scorrimento mette vicini ioni dello stesso segno e il cristallo si rompe.
+
+@ legami p
+? L’olio non si mescola con l’acqua. Se si aggiunge sapone e si agita si forma un’emulsione. Che cosa fanno le molecole di sapone?
+= Mettono la coda nell’olio e la testa carica verso l’acqua
+- Rompono le molecole di olio in pezzi solubili
+- Trasformano l’acqua in un solvente apolare
+- Legano olio e acqua con legami covalenti
+- Riscaldano il miscuglio finché le due fasi diventano una sola
+! Le goccioline di olio restano tali, ma rivestite da teste cariche che si respingono e non le lasciano riunire. Nell’intestino la bile fa un lavoro simile.
+
+@ legami p
+? In quale coppia i due composti hanno lo stesso tipo di legame prevalente?
+= KCl e MgO
+- NaCl e HCl
+- CO₂ e CaO
+- H₂O e Na₂O
+- NH₃ e LiF
+! Metallo con non metallo dà di solito un legame ionico: KCl e MgO. In ognuna delle altre coppie c’è un composto covalente e uno ionico.
+
+@ moli p
+? 1 mol di ciascuna di queste sostanze viene bruciata completamente. Quale produce più acqua?
+= C₂H₆
+- CH₄
+- H₂
+- C₂H₄
+- C₂H₂
+! L’acqua dipende dagli atomi di idrogeno: una molecola ogni due. C₂H₆ ne dà 3, CH₄ e C₂H₄ ne danno 2, H₂ e C₂H₂ una.
+
+@ moli p
+? 4 g di idrogeno (H₂, 2 g/mol) reagiscono con 16 g di ossigeno (O₂, 32 g/mol) formando acqua (18 g/mol). Quanti grammi di acqua si ottengono?
+= 18 g
+- 20 g
+- 36 g
+- 9 g
+- 16 g
+! Ci sono 2 mol di H₂ e 0,5 mol di O₂. La reazione 2 H₂ + O₂ → 2 H₂O si ferma quando finisce l’ossigeno: 1 mol d’acqua. Avanzano 2 g di idrogeno, e la massa totale resta 20 g.
+
+@ moli p
+? Si brucia del magnesio in un crogiolo aperto e la massa aumenta. Si scalda del carbonato di calcio nello stesso crogiolo e la massa diminuisce. La legge di conservazione della massa:
+= Vale in entrambi i casi, contando anche i gas
+- Vale solo per il magnesio, che assorbe ossigeno
+- Vale solo per il carbonato, che perde CO₂
+- Non vale, perché le reazioni con il calore fanno eccezione
+- Non vale, perché nei recipienti aperti la massa non esiste
+! Il magnesio prende ossigeno dall’aria, il carbonato lascia andare CO₂. In un recipiente chiuso la bilancia non si muoverebbe in nessuno dei due casi.
+
+@ gas p
+? Una bomboletta spray vuota porta la scritta «non gettare nel fuoco». Quale motivo è corretto?
+= Il gas rimasto, scaldato a volume fisso, aumenta di pressione
+- Il gas rimasto, scaldato, diminuisce di volume e fa implodere la bomboletta
+- Il metallo, scaldato, diventa un gas infiammabile
+- Il gas rimasto aumenta il numero delle sue molecole con il calore
+- Il gas rimasto diventa liquido e pesa di più
+! «Vuota» significa alla pressione dell’ambiente, non senza gas. Triplicando la temperatura assoluta triplica anche la pressione.
+
+@ gas p
+? Due palloncini uguali, uno in frigorifero e uno al sole, contengono la stessa quantità d’aria. Quale affermazione è corretta?
+= Quello al sole ha densità minore
+- Quello al sole ha massa maggiore
+- Quello in frigo contiene meno molecole
+- Quello in frigo ha densità minore
+- Quello al sole contiene molecole più grandi
+! Il volume cresce con la temperatura, la massa no: la densità cala. È il principio della mongolfiera. Le molecole restano uguali, sono solo più veloci e distanti.
+
+@ soluzioni p
+? Si vogliono 500 mL di soluzione di NaOH 0,2 M (40 g/mol). Quale procedura è corretta?
+= Sciogliere 4 g in poca acqua e portare a 500 mL
+- Sciogliere 4 g in 500 mL esatti di acqua
+- Sciogliere 8 g in poca acqua e portare a 500 mL
+- Sciogliere 0,2 g in poca acqua e portare a 500 mL
+- Sciogliere 40 g in 500 mL esatti di acqua
+! Servono 0,1 mol, cioè 4 g. La molarità si riferisce al volume della soluzione, non a quello dell’acqua usata: per questo si porta a volume alla fine.
+
+@ soluzioni p
+? Una bibita gassata aperta si sgasa più in fretta al sole che in frigorifero. Quale regola generale illustra?
+= I gas sono meno solubili nei liquidi caldi
+- I gas sono più solubili nei liquidi caldi
+- I liquidi caldi hanno una densità maggiore
+- La CO₂ diventa un acido più forte con il calore
+- I gas si trasformano in liquidi con il calore
+! È il contrario di quello che accade a molti solidi. Vale anche per l’ossigeno: d’estate i fiumi caldi ne contengono meno, e i pesci ne risentono.
+
+@ equilibrio p
+? Una mela tagliata si scurisce. Se si bagna con succo di limone resta chiara più a lungo. Quale spiegazione è la più probabile?
+= L’acidità e la vitamina C ostacolano la reazione con l’ossigeno
+- Il succo di limone porta altro ossigeno alla polpa
+- Il succo di limone colora la mela di bianco
+- L’acqua del limone scioglie il pigmento scuro e lo porta via dalla polpa
+- Il limone aumenta la temperatura e blocca la reazione
+! L’imbrunimento è un’ossidazione guidata da un enzima. Il pH acido rallenta l’enzima e la vitamina C si ossida al posto delle altre sostanze.
+
+@ equilibrio p
+? In un grafico della concentrazione di un prodotto nel tempo la curva sale ripida e poi diventa orizzontale. Se si aggiunge un catalizzatore, la nuova curva:
+= Sale più ripida e arriva alla stessa altezza
+- Sale più ripida e arriva più in alto
+- Sale uguale e arriva più in alto
+- Sale più lentamente e arriva alla stessa altezza
+- Resta uguale, perché il catalizzatore non si consuma
+! Il catalizzatore cambia la velocità, non la quantità finale di prodotto. L’altezza dipende dai reagenti e dall’equilibrio.
+
+@ acidi p
+? Una soluzione incolora conduce bene la corrente, non cambia con il bicarbonato e ha pH 7. Quale sostanza può essere sciolta?
+= Cloruro di potassio
+- Acido cloridrico
+- Zucchero
+- Idrossido di sodio
+- Ammoniaca
+! Conduce, quindi ci sono molti ioni: lo zucchero è escluso. A pH 7 non è né un acido né una base. Restano i sali di acido forte e base forte.
+
+@ acidi p
+? Per una puntura d’insetto acida si consiglia a volte il bicarbonato e non la soda caustica. Perché?
+= Il bicarbonato è una base debole e non danneggia la pelle
+- Il bicarbonato è un acido più forte e agisce prima
+- La soda caustica è neutra e non avrebbe effetto
+- Il bicarbonato è l’unica base che reagisce con gli acidi
+- La soda caustica rende la pelle ancora più acida
+! Tutte e due neutralizzano un acido, ma la soda caustica è fortemente basica e ustiona. «Neutralizzare» va fatto con la sostanza giusta e nella giusta quantità.
+
+@ redox p
+? Un chiodo di ferro è immerso in una soluzione azzurra di CuSO₄. Dopo un’ora è ricoperto di rosso e la soluzione è più chiara. Che cosa è successo?
+= Il ferro ha ceduto elettroni agli ioni rame
+- Il rame ha ceduto elettroni al ferro
+- Il ferro si è trasformato in rame
+- Lo ione solfato ha colorato il chiodo di rosso
+- Il ferro si è arrugginito, consumando il solfato
+! Fe + Cu²⁺ → Fe²⁺ + Cu. Gli ioni Cu²⁺, responsabili del colore, diventano rame metallico sul chiodo. Il contrario, rame in FeSO₄, non avviene.
+
+@ redox p
+? Quale trasformazione è una riduzione per la sostanza di partenza?
+= O₂ → H₂O
+- Fe → Fe²⁺
+- CO → CO₂
+- CH₄ → CO₂
+- Cl⁻ → Cl₂
+! L’ossigeno passa da 0 a −2: acquista elettroni. Nelle altre il numero di ossidazione sale. È la reazione che nelle cellule chiude la respirazione.
+
+@ termochimica p
+? Quale osservazione dimostra che una reazione può essere esotermica e avere comunque bisogno di energia per partire?
+= Il gas della cucina brucia solo dopo una scintilla
+- Il ghiaccio si scioglie se resta fuori dal freezer
+- L’acqua bolle finché il fornello resta acceso
+- Lo zucchero si scioglie più in fretta nel tè caldo
+- Il bucato asciuga più in fretta quando c’è vento
+! La scintilla fornisce l’energia di attivazione. Poi il calore liberato basta a far reagire le altre molecole, e la fiamma si mantiene da sola. Gli altri esempi sono fenomeni fisici che assorbono calore, o quasi.
+
+@ organica p
+? Quale molecola può formare, da sola, un polimero di addizione?
+= CH₂=CHCl
+- CH₃–CH₃
+- CH₃–CH₂OH
+- CH₃–COOH
+- CH₃–CH₂Cl
+! Serve un doppio legame che si apra per unire le molecole in catena. Da CH₂=CHCl si ottiene il PVC.
+
+@ organica p
+? Un composto con formula C₂H₆O reagisce con il sodio metallico liberando idrogeno. L’altro isomero con la stessa formula non reagisce. Il primo è:
+= L’etanolo, perché ha un gruppo –OH
+- Il dimetiletere, perché ha l’ossigeno al centro
+- L’acetaldeide, perché ha un gruppo –CHO
+- L’acido acetico, perché ha un gruppo –COOH
+- L’etano, perché ha sei atomi di idrogeno
+! Il sodio sostituisce l’idrogeno legato all’ossigeno. Nel dimetiletere tutti gli idrogeni sono legati al carbonio. Le altre molecole hanno formule diverse.

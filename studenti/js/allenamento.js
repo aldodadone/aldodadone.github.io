@@ -8,9 +8,9 @@ import {
   verificaTesto,
   numeroIt,
   esc
-} from './comune.js?v=202612311200';
-import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311200';
-import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311200';
+} from './comune.js?v=202612311500';
+import { LIVELLI, filaDiChip, fraQuesti, leggiLivelli, livelliDi, livelloDi, nomeArgomenti, quanteIn, ricordaLivelli } from './scelte.js?v=202612311500';
+import { daRipassare, domandeDa, domandeDiLivello, domandeDiUnita, NOMI, quandoTorna, registraRipasso, segnaRipasso, togliDalRipasso } from './ripasso.js?v=202612311500';
 
 const MATERIA = document.body.dataset.materia || 'matematica';
 // la pagina del ripasso mette insieme domande di materie e prove diverse

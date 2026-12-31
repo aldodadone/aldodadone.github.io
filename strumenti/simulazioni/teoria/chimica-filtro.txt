@@ -420,3 +420,417 @@
 - Non si può, perché la Vmax è fissa
 - Diminuendo la quantità di enzima
 ! È un inibitore competitivo: occupa il sito attivo. Con molto substrato le probabilità di trovare il sito libero tornano alte e si raggiunge la stessa Vmax.
+
+@ atomo 1
+? Lo zirconio e l’afnio sono nello stesso gruppo, ma hanno raggi quasi uguali, anche se l’afnio ha un guscio in più. Quale spiegazione è corretta?
+= Gli elettroni 4f schermano male i protoni aggiunti fra i due
+- Gli elettroni 4f stanno fuori dal guscio di valenza e lo comprimono
+- L’afnio ha meno protoni di quanto indichi la sua posizione
+- I raggi dei metalli sono uguali in tutti i gruppi della tavola
+- L’afnio perde un guscio quando forma un solido metallico
+! È la contrazione dei lantanidi: 14 protoni in più, schermati poco, attirano di più gli elettroni esterni e annullano l’effetto del nuovo guscio.
+
+@ atomo 1
+? Perché l’orbitale 4s si riempie prima del 3d, ma il ferro, quando diventa Fe²⁺, perde proprio gli elettroni 4s?
+= Con il 3d occupato gli elettroni 4s sono i più esterni e i meno trattenuti
+- Gli elettroni 3d non possono mai essere persi da un atomo
+- Gli elettroni 4s sono più vicini al nucleo di quelli 3d
+- Diventando ione il ferro cambia numero atomico e quindi configurazione
+- Gli elettroni 4s sono spaiati, mentre quelli 3d sono tutti accoppiati
+! L’ordine di riempimento vale per gli atomi neutri, costruiti un elemento alla volta. Quando il 3d è occupato scende di energia sotto il 4s: Fe²⁺ è [Ar]3d⁶.
+
+@ atomo 1
+? Il cloro ha affinità elettronica alta e il neon quasi nulla. Quale spiegazione è corretta?
+= Nel cloro l’elettrone completa un guscio, nel neon dovrebbe iniziarne uno nuovo
+- Il cloro ha più protoni, quindi attira gli elettroni da qualunque distanza
+- Il neon è un gas, e i gas non possono formare ioni
+- Il cloro ha un raggio minore di quello del neon
+- Il neon ha già una carica negativa che respinge altri elettroni
+! Nel neon l’elettrone in più andrebbe nel 3s, schermato dai gusci pieni. Nel cloro entra nel 3p, dove sente una carica nucleare efficace alta.
+
+@ atomo 1
+? Un campione di rame naturale contiene ⁶³Cu e ⁶⁵Cu, e la massa atomica media è 63,5. Quale quota è di ⁶³Cu, circa?
+= 75%
+- 50%
+- 25%
+- 63%
+- 90%
+! La media è 63 + 2x, dove x è la quota di ⁶⁵Cu: x = 0,25. La media è più vicina all’isotopo più abbondante.
+
+@ legami 1
+? Nello ione ammonio, NH₄⁺, uno dei quattro legami N–H si è formato con due elettroni dell’azoto. Come si distingue dagli altri tre?
+= In nessun modo: i quattro legami sono identici
+- È più lungo, perché è un legame dativo
+- È più debole e si rompe sempre per primo
+- È l’unico polare, perché porta la carica positiva
+- È più corto, perché l’azoto ha dato due elettroni
+! Il modo in cui un legame si forma non ne lascia traccia. Lo ione è un tetraedro regolare e la carica è distribuita su tutta la struttura.
+
+@ legami 1
+? L’angolo H–X–H vale 109,5° in CH₄, 107° in NH₃ e 104,5° in H₂O. Che cosa spiega l’andamento?
+= Le coppie solitarie occupano più spazio di quelle di legame
+- L’elettronegatività di X diminuisce dal carbonio all’ossigeno
+- Il numero di legami con l’idrogeno aumenta dal carbonio all’ossigeno
+- L’ibridazione passa da sp³ a sp² e poi a sp
+- Le molecole più polari si schiacciano a causa del solvente
+! Nelle tre molecole ci sono quattro coppie attorno all’atomo centrale. Le solitarie, attratte da un solo nucleo, sono più larghe e stringono l’angolo fra i legami.
+
+@ legami 1
+? L’HF bolle a 20 °C, l’HCl a −85 °C e l’HI a −35 °C. Quale spiegazione rende conto di tutti e tre i valori?
+= HF ha legami a idrogeno; da HCl a HI crescono le forze di London
+- HF ha il legame covalente più debole; da HCl a HI cresce la polarità
+- Il punto di ebollizione cala sempre al crescere della massa molecolare
+- HF è uno ione in soluzione; HCl e HI sono molecole apolari
+- HCl ha legami a idrogeno più forti di quelli di HF e di HI
+! Fra HCl e HI la polarità diminuisce, eppure il punto di ebollizione sale: vincono le forze di London, maggiori con più elettroni. HF fa eccezione per i legami a idrogeno.
+
+@ legami 1
+? In quale di queste molecole il carbonio ha ibridazione sp?
+= CO₂
+- CH₂O
+- CO₃²⁻
+- C₂H₄
+- CCl₄
+! Nella CO₂ il carbonio è legato a due soli atomi, senza coppie solitarie: due direzioni opposte, 180°. In CH₂O, CO₃²⁻ e C₂H₄ gli atomi legati sono tre (sp²), in CCl₄ quattro (sp³).
+
+@ legami 1
+? L’O₂ liquido viene attratto da una calamita, l’N₂ liquido no. Che cosa dimostra questa osservazione?
+= Che nell’O₂ ci sono elettroni spaiati, non previsti dalla formula di Lewis
+- Che l’O₂ è una molecola polare, mentre l’N₂ è apolare
+- Che l’O₂ contiene tracce di ferro sciolte nel liquido
+- Che il legame triplo dell’N₂ è più debole di quello doppio dell’O₂
+- Che l’O₂ liquido è formato da ioni che si muovono nel campo
+! La teoria degli orbitali molecolari mette due elettroni spaiati negli orbitali π*. La formula O=O, con tutte le coppie accoppiate, non può spiegarlo: ogni modello ha un limite.
+
+@ gas 1
+? Un recipiente contiene acqua liquida in equilibrio con il suo vapore a 25 °C. A temperatura costante si raddoppia il volume e resta ancora un po’ di liquido. All’equilibrio la pressione del vapore:
+= È la stessa di prima
+- È la metà di prima
+- È il doppio di prima
+- È un quarto di prima
+- È zero, perché il vapore condensa tutto
+! La tensione di vapore dipende solo dalla temperatura. Altra acqua evapora fino a riportare la pressione al valore di prima. La legge di Boyle varrebbe se non ci fosse liquido.
+
+@ gas 1
+? Un pallone di gomma pieno di elio si sgonfia in un giorno, uno uguale pieno d’aria resta gonfio più a lungo. Quale previsione segue dalla stessa spiegazione, a parità di temperatura?
+= Con l’idrogeno si sgonfierebbe ancora più in fretta
+- Con l’idrogeno resterebbe gonfio più a lungo che con l’aria
+- Con la CO₂ si sgonfierebbe alla stessa velocità dell’elio
+- Con l’elio più freddo si sgonfierebbe ancora più in fretta
+- Con qualunque gas il tempo sarebbe uguale a parità di volume
+! A parità di temperatura le molecole più leggere sono più veloci e passano prima attraverso i pori: per la legge di Graham la velocità va come 1/√M.
+
+@ gas 1
+? Una reazione produce gas in una siringa con il pistone libero di muoversi. A 25 °C e 1 atm si raccolgono 240 mL di gas umido, e la tensione di vapore dell’acqua è 0,03 atm. La pressione del gas prodotto è:
+= 0,97 atm
+- 1,00 atm
+- 1,03 atm
+- 0,03 atm
+- 0,76 atm
+! La pressione totale è la somma delle pressioni parziali (Dalton). Trascurare il vapore farebbe sovrastimare le moli prodotte del 3%.
+
+@ termochimica 1
+? Per quale di questi processi l’entropia del sistema diminuisce?
+= N₂ + 3 H₂ → 2 NH₃, tutti gas
+- CaCO₃ solido → CaO solido + CO₂ gas
+- H₂O liquida → H₂O gas
+- NaCl solido → Na⁺ e Cl⁻ in acqua
+- 2 H₂O₂ liquida → 2 H₂O liquida + O₂ gas
+! Da 4 moli di gas se ne formano 2: meno particelle libere, meno modi di disporsi. Contare le moli di gas è il modo più rapido per prevedere il segno di ΔS.
+
+@ termochimica 1
+? L’ATP libera energia quando viene idrolizzato, anche se per rompere un legame serve sempre energia. Come si spiega?
+= I legami che si formano nei prodotti liberano più energia di quella spesa
+- Il legame fosfato è un’eccezione, e si rompe liberando energia
+- L’energia viene fornita dall’enzima, che si consuma un po’ a ogni reazione
+- L’acqua non partecipa alla reazione e quindi non va contata
+- L’energia era immagazzinata nel ribosio e passa al fosfato
+! L’energia sta nella differenza fra reagenti e prodotti, non «dentro» un legame. ADP e fosfato sono più stabili: meno repulsione fra cariche, più risonanza, più legami con l’acqua.
+
+@ termochimica 1
+? Una reazione ha ΔG° positivo, ma in una cellula procede verso i prodotti. Quale condizione lo rende possibile?
+= I prodotti vengono consumati subito e la loro concentrazione resta bassa
+- Un enzima abbassa il ΔG° della reazione fino a renderlo negativo
+- La cellula lavora a temperatura costante, dove il ΔG° non ha significato
+- Il ΔG° positivo indica solo una reazione lenta, non una sfavorita
+- I reagenti vengono tenuti a una concentrazione vicina allo zero
+! Conta ΔG = ΔG° + RT ln Q. Se i prodotti sono pochi, Q è molto piccolo e il logaritmo negativo. Gli enzimi cambiano la velocità, non il ΔG.
+
+@ termochimica 1
+? Si sciolgono in 100 g d’acqua, in due bicchieri uguali, 0,1 mol di NaOH e 0,2 mol di NaOH. La seconda soluzione si scalda circa:
+= Il doppio della prima
+- Quanto la prima, perché la sostanza è la stessa
+- Il quadruplo della prima
+- La metà della prima
+- Quanto la prima, ma per un tempo doppio
+! L’entalpia di dissoluzione è per mole: il doppio delle moli libera il doppio del calore nella stessa massa d’acqua, o quasi. Il calore è una grandezza estensiva.
+
+@ soluzioni 2
+? Lo ione Ba²⁺ è molto velenoso, eppure prima di alcune radiografie si beve una sospensione di solfato di bario. Perché il solfato di bario non è pericoloso?
+= È così poco solubile che quasi nessuno ione passa in soluzione
+- Lo ione Ba²⁺ viene neutralizzato dai raggi X
+- Il solfato trasforma il bario in un altro elemento
+- L’acido dello stomaco lo scioglie subito e lo trasforma in un sale innocuo
+- Il bario è velenoso solo se viene respirato
+! Il Kps è circa 10⁻¹⁰. Il carbonato di bario, invece, si scioglierebbe nell’acido dello stomaco e sarebbe pericolosissimo.
+
+@ soluzioni 2
+? A una soluzione satura di AgCl, con un po’ di solido sul fondo, si aggiunge NaCl. Che cosa accade?
+= Precipita altro AgCl, e la concentrazione di Ag⁺ diminuisce
+- Si scioglie altro AgCl, perché aumentano gli ioni in soluzione
+- Precipita altro AgCl, e il prodotto di solubilità diminuisce
+- Non cambia nulla, perché NaCl non contiene argento
+- Si scioglie altro AgCl, e la concentrazione di Ag⁺ aumenta
+! È l’effetto dello ione comune: il prodotto [Ag⁺][Cl⁻] deve restare uguale al Kps. Se sale il cloruro, l’argento deve scendere.
+
+@ soluzioni 2
+? Una soluzione contiene 5,8 g di NaCl (58 g/mol) in 100 g d’acqua. La sua molalità e la concentrazione totale di particelle per kg d’acqua sono:
+= 1 mol/kg la prima, 2 mol/kg la seconda
+- 1 mol/kg tutte e due
+- 0,1 mol/kg la prima, 0,2 mol/kg la seconda
+- 2 mol/kg la prima, 1 mol/kg la seconda
+- 0,58 mol/kg la prima, 1,16 mol/kg la seconda
+! 0,1 mol in 0,1 kg d’acqua fanno 1 mol/kg. Ogni unità di sale libera due ioni, e per le proprietà colligative contano le particelle.
+
+@ soluzioni 2
+? Perché per sciogliere il ghiaccio sulle strade il sale funziona a −5 °C ma quasi per nulla a −30 °C?
+= Il sale abbassa il punto di congelamento solo fino a un certo limite
+- A −30 °C il sale non è più un composto ionico
+- Il sale scioglie il ghiaccio liberando calore, e a −30 °C non ne ha più
+- A −30 °C il ghiaccio non contiene più molecole d’acqua libere di reagire col sale
+- Il sale aumenta il punto di congelamento, ma solo vicino a zero
+! L’abbassamento dipende dalla concentrazione, e questa non può superare la saturazione. Per NaCl il limite è circa −21 °C; con CaCl₂, tre ioni e più solubile, si scende molto di più.
+
+@ soluzioni 2
+? La soluzione fisiologica è NaCl allo 0,9%, quella di glucosio isotonica è al 5%. Perché le percentuali sono così diverse, se la pressione osmotica è quasi uguale?
+= Il glucosio ha massa molare maggiore e non si divide in ioni
+- Il glucosio è meno solubile e in parte resta sul fondo
+- Il glucosio passa liberamente attraverso ogni membrana
+- Il sale evapora più lentamente e quindi ne basta meno
+- Il glucosio si divide in più particelle, ma ognuna più piccola degli ioni
+! Conta il numero di particelle: 9 g/L di NaCl fanno 0,15 mol, cioè 0,30 di ioni; 50 g/L di glucosio fanno 0,28 mol. Osmolarità quasi uguale, massa molto diversa.
+
+@ moli 3
+? Un ossido di ferro contiene il 70% in massa di ferro (56 g/mol) e il 30% di ossigeno (16 g/mol). Qual è la formula?
+= Fe₂O₃
+- FeO
+- Fe₃O₄
+- FeO₂
+- Fe₃O₂
+! In 100 g: 70/56 = 1,25 mol di Fe e 30/16 = 1,875 mol di O. Il rapporto è 1 : 1,5, cioè 2 : 3.
+
+@ moli 3
+? Una miscela di 10 g contiene CaCO₃ (100 g/mol) e sabbia. Con un eccesso di acido libera 0,06 mol di CO₂. Quale percentuale in massa è CaCO₃?
+= 60%
+- 6%
+- 40%
+- 30%
+- 94%
+! Ogni mole di carbonato dà una mole di CO₂: 0,06 mol sono 6 g su 10. La sabbia non reagisce: misurare un prodotto permette di risalire alla composizione.
+
+@ moli 3
+? 0,1 mol di un alcano e 0,1 mol di un alchene con lo stesso numero n di atomi di carbonio vengono bruciate del tutto. Quale differenza si misura?
+= L’alcano dà 0,1 mol di acqua in più
+- L’alcano dà 0,1 mol di CO₂ in più
+- L’alchene dà 0,1 mol di acqua in più
+- L’alchene dà 0,1 mol di CO₂ in più
+- Nessuna, perché gli atomi di carbonio sono uguali
+! L’alcano è CₙH₂ₙ₊₂ e l’alchene CₙH₂ₙ: due atomi di idrogeno in più danno una molecola d’acqua in più. La CO₂ è la stessa.
+
+@ equilibrio 3
+? Per la reazione esotermica N₂ + 3 H₂ ⇌ 2 NH₃ l’industria usa circa 450 °C, anche se a freddo la resa sarebbe maggiore. Perché?
+= A freddo l’equilibrio si raggiungerebbe troppo lentamente
+- A caldo la costante di equilibrio è più grande
+- A freddo il catalizzatore sposterebbe l’equilibrio verso i reagenti
+- A caldo l’ammoniaca è un solido e si separa meglio
+- A freddo la reazione diventa endotermica
+! È un compromesso fra resa e velocità. L’alta pressione sposta l’equilibrio verso l’ammoniaca, il catalizzatore permette di non salire ancora di più con la temperatura.
+
+@ equilibrio 3
+? La costante di equilibrio di una reazione vale 10 a 25 °C e 2 a 60 °C. Che cosa si può concludere?
+= La reazione diretta è esotermica
+- La reazione diretta è endotermica
+- La reazione diretta a 60 °C è più lenta
+- Si è aggiunto un catalizzatore
+- La reazione a 60 °C non raggiunge l’equilibrio
+! Scaldando, l’equilibrio si sposta nel verso che assorbe calore. Qui si sposta verso i reagenti, quindi è la reazione inversa ad assorbirlo. Sulla velocità la K non dice nulla.
+
+@ equilibrio 3
+? In un equilibrio fra gas in un recipiente rigido si aggiunge elio, che non reagisce. Le quantità di reagenti e prodotti:
+= Non cambiano, perché le pressioni parziali restano uguali
+- Si spostano verso il lato con meno moli di gas
+- Si spostano verso il lato con più moli di gas
+- Si spostano verso i prodotti, perché la pressione totale aumenta
+- Diminuiscono tutte, perché l’elio occupa parte del volume
+! La pressione totale sale, ma le concentrazioni delle specie che reagiscono sono le stesse. Il principio di Le Châtelier va applicato a ciò che entra nella K.
+
+@ equilibrio 3
+? Raddoppiando la concentrazione di A la velocità iniziale raddoppia; raddoppiando quella di B quadruplica. Raddoppiando entrambe la velocità diventa:
+= 8 volte maggiore
+- 4 volte maggiore
+- 6 volte maggiore
+- 16 volte maggiore
+- 2 volte maggiore
+! La reazione è di ordine 1 in A e 2 in B: v = k[A][B]². Gli effetti si moltiplicano, 2 · 4 = 8, non si sommano.
+
+@ equilibrio 3
+? Un enzima rende una reazione un milione di volte più veloce. La reazione inversa, nelle stesse condizioni:
+= Diventa anch’essa un milione di volte più veloce
+- Resta alla stessa velocità di prima
+- Diventa un milione di volte più lenta
+- Si blocca, perché l’enzima è specifico per un solo verso
+- Accelera, ma solo se è esotermica
+! Abbassando lo stato di transizione si riduce la barriera nei due versi della stessa quantità. Per questo un catalizzatore non sposta l’equilibrio, lo fa solo raggiungere prima.
+
+@ acidi 4
+? Si diluisce 10 volte una soluzione di acido acetico 0,1 M. Il pH aumenta:
+= Di circa mezza unità
+- Di un’unità esatta
+- Di dieci unità
+- Di circa due unità
+- Per nulla, perché è un tampone
+! Per un acido debole [H⁺] ≈ √(Ka · C): se C cala di 10, [H⁺] cala di √10. Diluendo, una parte maggiore dell’acido si dissocia e in parte compensa.
+
+@ acidi 4
+? Il sangue ha pH 7,4 e la coppia CO₂/HCO₃⁻ ha pKa 6,1. Perché è un buon tampone, anche se il pH è lontano dal pKa?
+= I polmoni e i reni regolano di continuo le due specie
+- Il rapporto fra le due specie è comunque vicino a 1
+- Il pKa nel sangue sale a 7,4 grazie all’emoglobina
+- La CO₂ è una base forte e neutralizza ogni acido
+- Il bicarbonato è presente in tracce e quindi non si consuma
+! Il rapporto HCO₃⁻/CO₂ è circa 20:1, sfavorevole in un recipiente chiuso. Ma il corpo è un sistema aperto: la CO₂ in eccesso si elimina respirando.
+
+@ acidi 4
+? Una persona iperventila per ansia e le formicolano le mani. Che cosa succede al suo sangue?
+= La CO₂ diminuisce e il pH sale
+- La CO₂ aumenta e il pH scende
+- La CO₂ diminuisce e il pH scende
+- L’O₂ aumenta e il pH scende
+- Il bicarbonato raddoppia e il pH non cambia
+! Eliminando CO₂ l’equilibrio CO₂ + H₂O ⇌ H⁺ + HCO₃⁻ si sposta a sinistra e consuma H⁺: è un’alcalosi respiratoria. Respirare più lentamente la corregge.
+
+@ acidi 4
+? Si mescolano volumi uguali di NaOH 0,1 M e di acido acetico 0,2 M. La soluzione finale è:
+= Un tampone, con acido e base coniugata in parti uguali
+- Neutra, con solo acetato di sodio
+- Basica, con solo acetato di sodio
+- Basica, con un eccesso di NaOH
+- Fortemente acida, con acido acetico tutto dissociato
+! La base neutralizza metà dell’acido: restano quantità uguali di CH₃COOH e CH₃COO⁻. Il pH è uguale al pKa, circa 4,8: un tampone si può fare anche così.
+
+@ acidi 4
+? Serve un tampone a pH 9,2. Sono disponibili tre acidi deboli con pKa 4,8, 7,2 e 9,3. Quale scelta è la migliore, e perché?
+= pKa 9,3, perché acido e base coniugata saranno in quantità simili
+- pKa 9,3, perché un acido più debole non si dissocia mai
+- pKa 4,8, perché un acido più forte neutralizza meglio le basi aggiunte
+- pKa 7,2, perché è il più vicino alla neutralità
+- Uno qualunque, perché il pH si regola con la quantità d’acqua
+! Un tampone lavora bene entro circa un’unità di pH dal pKa: lì ha riserve sia per gli acidi sia per le basi aggiunte.
+
+@ redox 4
+? Nella reazione 2 H₂O₂ → 2 H₂O + O₂ l’ossigeno dell’acqua ossigenata:
+= In parte si ossida e in parte si riduce
+- Si ossida soltanto
+- Si riduce soltanto
+- Non cambia numero di ossidazione
+- Si ossida del tutto, mentre si riduce l’idrogeno
+! Nell’H₂O₂ l’ossigeno ha numero −1; diventa −2 nell’acqua e 0 nell’O₂. È una dismutazione, che nelle cellule è accelerata dalla catalasi.
+
+@ redox 4
+? In una pila Zn/Cu si aumenta molto la concentrazione di Zn²⁺, lasciando uguale quella di Cu²⁺. Il potenziale della pila:
+= Diminuisce, perché aumenta un prodotto
+- Aumenta, perché ci sono più ioni
+- Resta uguale, perché dipende solo dai metalli
+- Aumenta, perché lo zinco si ossida più in fretta
+- Diventa subito zero
+! La reazione è Zn + Cu²⁺ → Zn²⁺ + Cu. Con l’equazione di Nernst, se cresce il rapporto [Zn²⁺]/[Cu²⁺] il potenziale scende. I valori standard valgono solo a 1 M.
+
+@ redox 4
+? Nell’elettrolisi dell’acqua si raccolgono due gas. Al polo negativo il volume è doppio. Quale gas è, e quale reazione avviene?
+= Idrogeno, per riduzione
+- Ossigeno, per ossidazione
+- Idrogeno, per ossidazione
+- Ossigeno, per riduzione
+- Vapore d’acqua, per riscaldamento
+! Il polo negativo fornisce elettroni, che riducono l’acqua (o H⁺) a H₂. Da 2 H₂O si formano 2 H₂ e 1 O₂: da qui il volume doppio.
+
+@ redox 4
+? L’alcol etilico nel fegato diventa acetaldeide e poi acido acetico. In questi due passaggi il NAD⁺:
+= Si riduce a NADH in entrambi
+- Si ossida a NADH in entrambi
+- Si riduce nel primo e si ossida nel secondo
+- Agisce da acido e cede protoni all’alcol
+- Non cambia, perché è un catalizzatore
+! Alcol → aldeide → acido sono due ossidazioni del carbonio: qualcosa deve ridursi, ed è il NAD⁺. L’eccesso di NADH spiega diversi effetti dell’alcol sul metabolismo.
+
+@ organica 5
+? Il 2-metilpropano e il butano hanno la stessa formula, ma il primo bolle circa 11 °C più in basso. Perché?
+= È più compatto, quindi le molecole si toccano su una superficie minore
+- Ha legami C–C più deboli, che quindi si rompono a una temperatura più bassa
+- Ha una massa molecolare minore, a causa della ramificazione
+- È più polare, quindi le sue molecole si respingono
+- Forma legami a idrogeno dentro la stessa molecola
+! Bollire significa separare molecole, non rompere legami covalenti. Le forze di London crescono con la superficie di contatto, minore nelle molecole ramificate.
+
+@ organica 5
+? Il cis-2-butene e il trans-2-butene non si trasformano l’uno nell’altro a temperatura ambiente. Le conformazioni del butano invece sì. Quale differenza lo spiega?
+= Ruotare il doppio legame richiede di rompere il legame π
+- Il butano ha legami σ, che non esistono negli alcheni
+- Gli alcheni sono più pesanti e si muovono più lentamente
+- Nel butano gli atomi di carbonio sono carichi e si respingono
+- Il doppio legame è più lungo e blocca gli altri atomi
+! Attorno a un legame σ la rotazione costa poco. Il legame π nasce dalla sovrapposizione laterale degli orbitali p, che la rotazione distrugge: servono circa 260 kJ/mol.
+
+@ organica 6
+? Il glucosio in acqua è quasi tutto in forma ciclica, eppure dà le reazioni delle aldeidi. Come si spiega?
+= La poca forma aperta reagisce e si riforma di continuo dall’anello
+- L’anello contiene un gruppo aldeidico libero, legato all’ossigeno del ciclo
+- Le reazioni delle aldeidi avvengono solo sugli ossidrili
+- Il glucosio si divide in due molecole più piccole con un’aldeide
+- La forma ciclica si scioglie, e quella aperta resta sul fondo
+! Fra le forme c’è un equilibrio: consumando quella aperta, altra ne nasce dall’anello, finché tutto ha reagito. È Le Châtelier applicato alla chimica organica.
+
+@ organica 6
+? Un estere scaldato con NaOH dà un sale e un alcol, e la reazione arriva fino in fondo. Con un acido diluito invece si ferma a un equilibrio. Perché?
+= Lo ione carbossilato non reagisce con l’alcol per tornare indietro
+- NaOH è un catalizzatore più veloce dell’acido e non si consuma
+- NaOH aumenta la temperatura fino a far evaporare l’estere
+- L’acido distrugge l’alcol appena si forma
+- Con NaOH la reazione è una riduzione, con l’acido un’ossidazione
+! Nella saponificazione la base trasforma l’acido nel suo sale, stabile e poco reattivo: l’ultimo passaggio è irreversibile. La base si consuma, quindi non è un catalizzatore.
+
+@ organica 6
+? Un farmaco ha un solo carbonio stereogenico, e un enantiomero è attivo mentre l’altro no. Quale motivo lo spiega?
+= Il recettore è chirale e distingue le due forme
+- I due enantiomeri hanno masse molecolari diverse
+- L’enantiomero inattivo non si scioglie in acqua
+- I due enantiomeri hanno gruppi funzionali diversi
+- L’enantiomero attivo ha un punto di fusione più basso
+! Due enantiomeri hanno le stesse proprietà in un ambiente non chirale. Un recettore proteico, fatto di L-amminoacidi, è come un guanto: calza una mano sola.
+
+@ organica 7
+? A pH uguale al punto isoelettrico una proteina è meno solubile e tende a precipitare. Perché?
+= La carica netta è zero, e le molecole si respingono meno
+- La proteina perde tutte le cariche e diventa un idrocarburo
+- I legami peptidici si idrolizzano e la catena si accorcia
+- La proteina si denatura sempre al punto isoelettrico
+- Gli amminoacidi polari diventano apolari e cambiano struttura
+! Le cariche positive e negative ci sono ancora, ma si bilanciano. Senza una carica netta le molecole si avvicinano e si aggregano: succede alla caseina quando il latte diventa acido.
+
+@ organica 7
+? Un trigliceride contiene solo acido stearico, un altro solo acido linoleico; tutti e due hanno 18 atomi di carbonio per catena. Il primo è solido a 25 °C, il secondo liquido. Perché?
+= I doppi legami cis piegano le catene, che si impacchettano peggio
+- I doppi legami rendono le catene polari, e queste si respingono
+- I doppi legami accorciano le catene fino a dimezzarle
+- I doppi legami sono più deboli e si rompono a 25 °C
+- I doppi legami formano ponti a idrogeno con il glicerolo
+! Catene dritte stanno vicine e hanno forti interazioni di London. Con i doppi legami trans, quasi dritti, il punto di fusione risale: succede nei grassi idrogenati in parte.
+
+@ organica 7
+? Un tripeptide è trattato con un reagente che marca l’amminoacido N-terminale: risulta Gly. Un enzima che stacca solo l’amminoacido C-terminale libera Ser. Il terzo è Phe. Qual è la sequenza, scritta nel verso usuale?
+= Gly-Phe-Ser
+- Ser-Phe-Gly
+- Gly-Ser-Phe
+- Phe-Gly-Ser
+- Ser-Gly-Phe
+! Le sequenze si scrivono dall’estremità N alla C. Con le due estremità note, il terzo amminoacido sta per forza in mezzo.
