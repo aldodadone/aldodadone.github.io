@@ -7,7 +7,7 @@ window.CULTURA = {
       paragrafi: [
         'L’Hangul nacque nel 1443 per volere del re Sejong e fu promulgato nel 1446 con il nome di <b>훈민정음</b> (hunminjeongeum). L’idea era semplice e rivoluzionaria: dare a tutti un modo di scrivere la propria lingua facile da imparare, invece dei caratteri cinesi.',
         'La forma delle lettere non è casuale. Secondo la spiegazione tradizionale le vocali rappresentano cielo (ㆍ), terra (ㅡ) e persona (ㅣ), mentre le consonanti disegnano la posizione della lingua, delle labbra e della gola quando si pronuncia il suono.',
-        'Il <b>한글날</b> (Hangeul Day), il 9 ottobre, è festa nazionale. Per chi studia il coreano è anche un incoraggiamento: in pochi giorni si possono leggere le prime parole, mentre l’inglese richiede più tempo per la lettura.'
+        'Il <b>한글날</b> (Hangeul Day), il 9 ottobre, è festa nazionale. Per chi studia il coreano è anche un incoraggiamento: in pochi giorni si leggono le prime parole.'
       ],
       parole: [{ ko: '한글', rom: 'hangeul', it: 'l’alfabeto coreano' }, { ko: '한글날', rom: 'Hangeulnal', it: 'giornata dell’Hangul (9 ottobre)' }, { ko: '훈민정음', rom: 'Hunminjeongeum', it: 'i suoni giusti per istruire il popolo' }]
     },
@@ -36,14 +36,14 @@ window.CULTURA = {
       paragrafi: [
         'Le due feste più sentite sono il <b>설날</b> (Seollal, Capodanno lunare, tra gennaio e febbraio) e il <b>추석</b> (Chuseok, festa del raccolto, a settembre o ottobre). A Seollal si fa il <b>세배</b>, l’inchino di buon augurio agli anziani di famiglia, e si mangia il <b>떡국</b> (zuppa di tortini di riso); a Chuseok si preparano i <b>송편</b> (dolcetti di riso a forma di mezzaluna) e si visitano le tombe di famiglia.',
         'Tra le feste nazionali ci sono anche il 15 agosto (<b>광복절</b>, liberazione dal dominio coloniale giapponese nel 1945), il 3 ottobre (<b>개천절</b>, fondazione dello stato) e il 9 ottobre (<b>한글날</b>).',
-        'Sui compleanni si mangia la zuppa di alghe (<b>미역국</b>) e si chiedono auguri. Nel modo tradizionale l’età si conta con il <b>세는나이</b>, in cui si ha un anno già alla nascita e si cresce tutti insieme a Capodanno lunare; dal giugno 2023 la legge usa l’età internazionale, ma il conteggio tradizionale resta nell’uso quotidiano. Per questo può capitare di sentire due età diverse per la stessa persona.'
+        'Sui compleanni si mangia la zuppa di alghe (<b>미역국</b>) e si chiedono auguri. Nel modo tradizionale l’età si conta con il <b>세는나이</b>, in cui si ha un anno già alla nascita e si cresce tutti insieme il primo gennaio; dal giugno 2023 la legge usa l’età internazionale, ma il conteggio tradizionale resta nell’uso quotidiano. Per questo può capitare di sentire due età diverse per la stessa persona.'
       ],
       parole: [{ ko: '설날', rom: 'Seollal', it: 'Capodanno lunare' }, { ko: '추석', rom: 'Chuseok', it: 'festa del raccolto' }, { ko: '떡국', rom: 'tteokguk', it: 'zuppa di tortini di riso' }, { ko: '생일 축하해요', rom: 'saengil chukhahaeyo', it: 'buon compleanno' }]
     },
     {
       id: 'scuola', occhiello: 'Educazione', titolo: 'Scuola, università e esami', ko: '수능 · 학원',
       paragrafi: [
-        'Il sistema scolastico coreano è molto competitivo. L’esame di fine liceo, il <b>대학수학능력시험</b> (in breve <b>수능</b>, suneung), si tiene a novembre ed è decisivo per entrare nelle università più ambite. In quel giorno le lezioni cominciano più tardi, i trasporti pubblici rallentano vicino ai centri d’esame e molte famiglie aspettano con ansia i risultati.',
+        'Il sistema scolastico coreano è molto competitivo. L’esame di fine liceo, il <b>대학수학능력시험</b> (in breve <b>수능</b>, suneung), si tiene a novembre ed è decisivo per entrare nelle università più ambite. In quel giorno molti uffici aprono un’ora più tardi, metro e autobus aumentano le corse e, durante l’ascolto di inglese, gli aerei non decollano e non atterrano.',
         'Dopo la scuola molti studenti frequentano gli <b>학원</b> (hagwon), corsi privati pomeridiani e serali, soprattutto di lingue e matematica. Anche l’inglese ha un peso enorme: per questo, per chi studia coreano come lingua straniera, l’esame di riferimento è il <b>TOPIK</b> (한국어능력시험), gestito dal National Institute for International Education. Trovi una sua presentazione nella sezione <a href="#/esame">Esami</a>.',
         'Negli ultimi anni si parla molto di benessere degli studenti e di cambiamento del sistema di ammissione: è un tema aperto, oggetto di dibattito pubblico.'
       ],

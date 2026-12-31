@@ -1,14 +1,14 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612301000';
+const VER='202612310900',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
-const CHIAVE_PROG='asvakorean-progresso',CHIAVE_IMP='asvakorean-impostazioni',CHIAVE_QUI='asvakorean-qui';
+const CHIAVE_PROG='asvakorean-progresso',CHIAVE_IMP='asvakorean-impostazioni',CHIAVE_QUI='asvakorean-tappe';
 const fermo=()=>IMP.movimento===false||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const inerte=v=>{$('#casa').inert=!!v;const r=$('#rip');if(r)r.inert=!!v};
 const IC={
- x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',av:'<path d="M9.5 6l6 6-6 6"/>',ind:'<path d="M14.5 6l-6 6 6 6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',ga:'<path d="M4 5.500h8c0 6-2.500 9.500-8 12.500M17 3.500v17M17 11.500h4"/>',tasti:'<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M13.500 10h.01M17 10h.01M8 14h8"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',av:'<path d="M9.5 6l6 6-6 6"/>',ind:'<path d="M14.5 6l-6 6 6 6"/>',
  ruota:'<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',
  libro:'<path d="M12 7c-2-1.6-5-2-8-1.5v12c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-12c-3-.5-6-.1-8 1.5zM12 7v12"/>',
  mappa:'<path d="M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20"/>',
@@ -31,22 +31,39 @@ const IC={
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
 const langAttr=s=>KO_RE.test(String(s))?' lang="ko"':'';
-const romHTML=s=>s?`<span class="rom" lang="ko-Latn">${esc(s)}</span>`:'';
-const clipAttr=c=>(c&&haClip(c))?` data-clip="${esc(c)}"`:'';
-const parlaBtn=(t,eti,clip)=>`<button type="button" class="parla" data-parla="${esc(t)}"${clipAttr(clip)} aria-label="Ascolta: ${esc(t)}">${ic('audio')}${eti?`<span>${esc(eti)}</span>`:''}</button>`;
+const romHTML=ko=>KO_RE.test(ko||'')?`<span class="rom" lang="ko-Latn">${esc(LG.rom(ko))}</span>`:'';
+/* come si legge, quando è diverso da come si scrive */
+const prnHTML=ko=>{const k=String(ko||'').replace(/[?.!]/g,''),p=LG.pronuncia(k);return p!==k?`<span class="prn" lang="ko" title="Si legge così">[${esc(p)}]</span>`:''};
+const clipAttr=()=>'';
+const parlaBtn=(t,eti,clip)=>`<button type="button" class="parla" data-parla="${esc(t)}"${clipAttr(clip)} aria-label="Ascolta: ${eti&&eti!=='Ascolta'&&!t.includes(eti)?esc(eti)+', ':''}${esc(t)}">${ic('audio')}${eti?`<span>${esc(eti)}</span>`:''}</button>`;
 const parlaLenta=(t,clip)=>`<button type="button" class="parla parla-lenta" data-parla="${esc(t)}"${clipAttr(clip)} data-lenta aria-label="Ascolta lentamente: ${esc(t)}">Lentamente</button>`;
 const avvisoVoceHTML=()=>'<p class="avviso-voce" hidden></p>';
 
 /* ---------- memoria ---------- */
 function leggiJSON(chiave,base){try{const v=JSON.parse(localStorage.getItem(chiave)||'null');return (v&&typeof v==='object')?v:base}catch(e){return base}}
 const CHIAVI_P=['sez','es','prove','esami','scritti','rip','err','cartoline','saltate','corso','sal'];
-function normalizzaP(o){const q=(o&&typeof o==='object')?o:{},out={v:Math.max(0,parseInt(q.v,10)||0)};CHIAVI_P.forEach(k=>{out[k]=(q[k]&&typeof q[k]==='object')?q[k]:{}});out.da=(typeof q.da==='number'&&isFinite(q.da)&&q.da>=0)?Math.floor(q.da):null;return out}
+function normalizzaP(o){const q=(o&&typeof o==='object')?o:{},out={v:Math.max(0,parseInt(q.v,10)||0)};CHIAVI_P.forEach(k=>{out[k]=(q[k]&&typeof q[k]==='object')?q[k]:{}});out.da=(typeof q.da==='number'&&isFinite(q.da)&&q.da>=0)?Math.floor(q.da):null;out.ver=2;return q.ver===2?out:migra(q,out)}
+/* dal corso di prima (18 unità, tappe diverse) al nuovo: resta fatto quello che era fatto */
+function migra(q,o){
+  const c=window.CORSO,V=c.vecchie,ids=c.livelli.flatMap(l=>l.unita),s={},vs=o.sez,tutte=id=>{SEZ(id).forEach(x=>{s[id+':'+x.k]=true})};
+  if(!Object.keys(vs).length&&!Object.keys(o.cartoline).length)return Object.assign(o,{v:0,da:null});
+  const H=['h1','h2','h3'].every(h=>vs['hangul:'+h+':testo']&&vs['hangul:'+h+':esercizi']);if(H||V.some(id=>o.cartoline[id])){tutte('a0');o.cartoline.a0=oggi()}
+  V.forEach(id=>{if(o.cartoline[id]){tutte(id);return}['voc','lez','lett','scritta'].forEach(k=>{if(vs[id+':'+k])s[id+':'+k]=true});if(vs[id+':gram']&&vs[id+':esercizi'])SEZ(id).forEach(x=>{if(/^g/.test(x.k))s[id+':'+x.k]=true});const p=o.prove[id];if(p&&p.punti/p.tot>=.7)s[id+':prova']=true});
+  const v=ids.indexOf(V[Math.min(o.v,V.length-1)]);
+  return Object.assign(o,{sez:s,v:o.v===0&&!o.cartoline.a0?0:Math.max(0,v),da:null,es:{},rip:{},err:{},corso:{},esami:{},sal:{},prove:{}});
+}
+/* le tappe di un’unità: parole, racconto, una regola alla volta, lettura, frasi tue, prova */
+function SEZ(id){
+  const r=(window.CORSO.unita[id]||{}).r||[],fine={k:'prova',t:'Prova',g:'stella'};
+  if(id==='a0')return[...r.map((t,i)=>({k:'z'+i,t,g:'ga',br:'passo '+(i+1)})),fine];
+  return[{k:'voc',t:'Parole',g:'parole'},{k:'lez',t:'Racconto',g:'bocca'},...r.map((t,i)=>({k:'g'+i,t,g:'blocchi',br:'regola '+(i+1)})),{k:'lett',t:'Lettura',g:'occhio'},{k:'scritta',t:'Frasi tue',g:'penna'},fine];
+}
+const oggi=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 let P=normalizzaP(leggiJSON(CHIAVE_PROG,{})),tSalva=null;
 function salvaP(){clearTimeout(tSalva);tSalva=setTimeout(()=>{try{localStorage.setItem(CHIAVE_PROG,JSON.stringify(P))}catch(e){}},120)}
 function salvaPSubito(){clearTimeout(tSalva);try{localStorage.setItem(CHIAVE_PROG,JSON.stringify(P))}catch(e){}}
 
 const INTERVALLI=[2,5,12,30,75];
-const oggi=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 function pianifica(chiave,ok){
   const o=oggi(),cur=P.rip[chiave];
   if(ok){const g=cur?Math.min((cur.g||0)+1,INTERVALLI.length-1):0;P.rip[chiave]={g,d:o+INTERVALLI[g]};delete P.err[chiave]}
@@ -57,8 +74,10 @@ const dovuti=()=>{const o=oggi();return Object.keys(P.rip).filter(k=>P.rip[k]&&P
 const contaErrori=()=>Object.keys(P.err).length;
 
 /* ---------- impostazioni ---------- */
-const IMP0={tema:'auto',velocita:1,romanizzazione:true,testo:100,leggibile:false,interlinea:false,contrasto:false,movimento:true,autoAudio:true,traduzioni:true};
-let IMP={...IMP0,...leggiJSON(CHIAVE_IMP,{})};
+const IMP0={tema:'auto',velocita:1,romanizzazione:'auto',tastiera:false,testo:100,leggibile:false,interlinea:false,contrasto:false,movimento:true,autoAudio:true,traduzioni:true};
+let IMP={...IMP0,...leggiJSON(CHIAVE_IMP,{})};if(IMP.romanizzazione===true)IMP.romanizzazione='auto';if(IMP.romanizzazione===false)IMP.romanizzazione='false';
+/* la romanizzazione accompagna l’alfabeto e le prime due unità, poi compare toccando la parola */
+let romSi=null;const romVia=()=>romSi!=null?!romSi:IMP.romanizzazione==='false'||(IMP.romanizzazione==='auto'&&P.v>2);
 const salvaIMP=()=>{try{localStorage.setItem(CHIAVE_IMP,JSON.stringify(IMP))}catch(e){}};
 const scuro=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 function temaEffettivo(){if(IMP.tema==='chiaro'||IMP.tema==='light')return 'light';if(IMP.tema==='scuro'||IMP.tema==='dark')return 'dark';let g=null;try{g=localStorage.getItem('aldodadone.tema')}catch(e){};return g==='scuro'||g==='dark'?'dark':g==='chiaro'||g==='light'?'light':null}
@@ -68,7 +87,7 @@ function applica(){
   const t=temaEffettivo(),h=document.documentElement;
   if(t){if(h.dataset.theme!==t)h.dataset.theme=t}else if(h.dataset.theme)delete h.dataset.theme;
   h.style.setProperty('--zoom',(IMP.testo||100)/100);
-  h.classList.toggle('senza-rom',IMP.romanizzazione===false);
+  h.classList.toggle('senza-rom',romVia());$$('[data-rom]').forEach(b=>{b.textContent=romVia()?'Mostra la pronuncia':'Nascondi la pronuncia'});
   h.classList.toggle('senza-it',IMP.traduzioni===false);
   h.classList.toggle('leggibile',!!IMP.leggibile);
   h.classList.toggle('interlinea',!!IMP.interlinea);
@@ -84,6 +103,7 @@ function sincronizzaImp(){
     else if(typeof cur==='boolean')b.setAttribute('aria-checked',cur?'true':'false');
   });
 }
+const romBtn=()=>`<button type="button" class="b2 imp-it" data-rom>${romVia()?'Mostra la pronuncia':'Nascondi la pronuncia'}</button>`;
 const itToggleBtn=()=>`<button type="button" class="b2 imp-it" data-toggle-it>${IMP.traduzioni===false?'Mostra l’italiano':'Nascondi l’italiano'}</button>`;
 
 /* ---------- voce: MP3 registrati, altrimenti voce del browser (ko-KR) ---------- */
@@ -107,15 +127,9 @@ function mostraAvviso(testo){
   if(!v){v=document.createElement('div');v.id='avviso-toast';v.className='avviso-toast';v.setAttribute('role','status');document.body.appendChild(v)}
   v.textContent=testo;v.hidden=false;clearTimeout(mostraAvviso.t);mostraAvviso.t=setTimeout(()=>{v.hidden=true},5200);
 }
-const haClip=id=>!!(id&&window.VOCE&&window.VOCE.indexOf(id)!==-1);
-const clipURL=id=>'voce/'+id+'.mp3?v='+VER;
-function clipDiChiave(chiave){
-  const p=String(chiave||'').split(':');
-  if(!p[0])return '';
-  if(p[0]==='hangul')return 'h-'+p[1]+'-e'+String(p[2]||'').replace(/^e/,'');
-  if(CORSO().unita&&CORSO().unita[p[0]])return 'u-'+p[0]+'-e'+String(p[1]||'').replace(/^e/,'');
-  return '';
-}
+let voceSet=null;
+const clip=x=>{voceSet??=new Set((window.VOCE||'').split(' '));const h=LG.hash(x);return voceSet.has(h)?h:''};
+const clipURL=id=>'voce/'+id+'.mp3?v='+VOCEV;
 function fermaAudio(){if(!audioEl)return;audioEl.onended=null;audioEl.onerror=null;try{audioEl.pause();audioEl.currentTime=0}catch(e){}audioEl.removeAttribute('src')}
 function suonaClip(id,lenta,fine){
   const a=audioEl||(audioEl=new Audio());let finito=false;
@@ -132,8 +146,8 @@ function fermaSeq(){
   $$('.f-rad,.f-pod').forEach(n=>n.classList.remove('suona','viv'));
   $$('[data-sequenza][aria-pressed="true"]').forEach(b=>{b.setAttribute('aria-pressed','false');b.innerHTML=ic('audio')+(b.classList.contains('mano')?'':`<span>${esc(b.dataset.eti||'Ascolta tutto')}</span>`)});
 }
-function parla(testo,lenta,clip){
-  if(clip&&haClip(clip)){fermaSeq();suonaClip(clip,lenta);return}
+function parla(testo,lenta){
+  const cl=clip(testo);if(cl){fermaSeq();suonaClip(cl,lenta);return}
   if(!('speechSynthesis' in window)){mostraAvviso('Questo browser non può leggere il testo ad alta voce. Gli audio MP3 del corso funzionano lo stesso.');return}
   fermaSeq();if(!voceKo)caricaVoci();
   try{speechSynthesis.cancel()}catch(e){}
@@ -141,7 +155,7 @@ function parla(testo,lenta,clip){
   try{speechSynthesis.speak(u)}catch(e){mostraAvviso('La voce non parte su questo dispositivo.')}
   if(voci.length>0&&!voceKo&&!avvisoVisto){avvisoVisto=true;mostraAvviso('Nessuna voce coreana (ko-KR) trovata: il testo può essere letto male. Vedi la Guida.')}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-parla]');if(b)parla(b.dataset.parla,b.hasAttribute('data-lenta'),b.getAttribute('data-clip'))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-parla]');if(b)parla(b.dataset.parla,b.hasAttribute('data-lenta'))});
 function leggiSequenza(nodi,btn){
   if(!nodi.length)return;
   fermaSeq();const mio=seqN;if(!voceKo&&'speechSynthesis' in window)caricaVoci();
@@ -150,11 +164,11 @@ function leggiSequenza(nodi,btn){
   function passo(){
     if(mio!==seqN)return;
     if(i>=nodi.length){fermaSeq();return}
-    const n=nodi[i++],testo=n.getAttribute('data-ko')||n.textContent,clip=n.getAttribute('data-clip');
+    const n=nodi[i++],testo=n.getAttribute('data-ko')||n.textContent,cl=clip(testo);
     n.classList.add('in-ascolto');
     try{n.scrollIntoView({block:'center',behavior:fermo()?'auto':'smooth'})}catch(e){}
     const dopo=ok=>{if(mio!==seqN)return;n.classList.remove('in-ascolto');if(ok===false){fermaSeq();return}passo()};
-    if(clip&&haClip(clip)){suonaClip(clip,false,dopo);return}
+    if(cl){suonaClip(cl,false,dopo);return}
     if(!('speechSynthesis' in window)){dopo(false);return}
     const u=new SpeechSynthesisUtterance(testo);u.lang='ko-KR';if(voceKo)u.voice=voceKo;u.rate=IMP.velocita||1;
     u.onend=()=>dopo(true);u.onerror=()=>dopo(true);
@@ -175,20 +189,20 @@ function caricaScript(src){
 function caricaUnita(id){
   window.UNITA=window.UNITA||{};
   if(window.UNITA[id])return Promise.resolve(window.UNITA[id]);
-  return caricaScript('unita/'+id+'.js?v='+VER).then(()=>window.UNITA[id]);
+  return caricaScript('unita/'+id+'.js?v='+VER).then(()=>ES.unita(window.UNITA[id]));
 }
+const conStrumenti=()=>window.STRUMENTI?Promise.resolve():caricaScript('strumenti.js?v='+VER);
+const conDizionario=()=>window.DIZIONARIO?Promise.resolve():caricaScript('dati/dizionario.js?v='+VER);
 /* ---------- corso, luoghi, piccoli conti ---------- */
 const CORSO=()=>window.CORSO||{livelli:[],unita:{}};
 const tuttiIds=()=>{const ids=[];CORSO().livelli.forEach(l=>l.unita.forEach(id=>ids.push(id)));return ids};
 const livelloDi=id=>{let r=null;CORSO().livelli.forEach(l=>{if(l.unita.indexOf(id)!==-1)r=l});return r};
-const SEZIONI=[['lez','Lezione','bocca'],['gram','Regole','blocchi'],['voc','Parole','parole'],['lett','Lettura','occhio'],['scritta','Scrittura','penna'],['esercizi','Pratica','barca'],['prova','Prova','stella']];
-const ID_SEZ=SEZIONI.map(s=>s[0]);
-const contaSezioni=id=>{let n=0;ID_SEZ.forEach(s=>{if(P.sez[id+':'+s])n++});return n};
+const tuttoFatto=id=>SEZ(id).every(s=>P.sez[id+':'+s.k]);
 const LUOGHI=()=>window.LUOGHI||{elenco:{},intro:'',nota:''};
 const luogoDi=id=>LUOGHI().elenco[id]||null;
 function dataBreve(g){const d=new Date(g*86400000),m=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];return d.getUTCDate()+' '+m[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function controllaCartolina(id){
-  if(!luogoDi(id)||P.cartoline[id]||contaSezioni(id)<ID_SEZ.length)return false;
+  if(!luogoDi(id)||P.cartoline[id]||!tuttoFatto(id))return false;
   P.cartoline[id]=oggi();salvaP();return true;
 }
 const seme=str=>{let h=2166136261;str=String(str);for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
@@ -204,7 +218,7 @@ function regHTML(r,senzaEsempi){
       r.tabella.righe.map(riga=>`<tr>${riga.map((c,i)=>(i===0?'<th scope="row"':'<td')+langAttr(c)+'>'+esc(c)+(i===0?'</th>':'</td>')).join('')}</tr>`).join('')+'</tbody></table></div>';
   }
   if(!senzaEsempi&&r.esempi&&r.esempi.length){
-    h+='<div class="esempi">'+r.esempi.map(e=>`<div class="esempio"><div class="riga"><div><p class="ko" lang="ko">${esc(e.ko)}</p>${romHTML(e.rom)}<p class="it">${esc(e.it)}</p>${e.nota?`<p class="nota">${esc(e.nota)}</p>`:''}</div>${parlaBtn(e.ko)}</div></div>`).join('')+'</div>';
+    h+='<div class="esempi">'+r.esempi.map(e=>`<div class="esempio"><div class="riga"><div><p class="ko" lang="ko">${esc(e.ko)}</p>${romHTML(e.ko)}<p class="it">${esc(e.it)}</p>${e.nota?`<p class="nota">${esc(e.nota)}</p>`:''}</div>${parlaBtn(e.ko)}</div></div>`).join('')+'</div>';
   }
   return h+'</article>';
 }
@@ -219,7 +233,7 @@ function cercaGlossa(tok){
 }
 function formatoHTML(u,l,tipo,F){
   const rows=tipo==='lez'
-    ?l.battute.map((b,i)=>['u-'+u.id+'-lez-'+i,b.ko,b.it,b.chi||'',b.rom||''])
+    ?l.battute.map((b,i)=>['u-'+u.id+'-lez-'+i,b.ko,b.it,b.chi||'',LG.rom(b.ko)])
     :l.paragrafi.map((p,i)=>['u-'+u.id+'-lett-'+i,p.ko,p.it]);
   const paesaggio=id=>{const L=luogoDi(id||u.id);return L&&window.DISEGNI?DISEGNI.paesaggio(L).replace('<svg ','<svg class="ftg" '):''};
   const f=F||{f:'dialogo',m:{}};
@@ -228,21 +242,16 @@ function formatoHTML(u,l,tipo,F){
 function htmlLez(u){
   const l=u.lezione;
   return (l.intro?`<p class="intro">${l.intro}</p>`:'')+avvisoVoceHTML()+
-    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza="#st .rr[data-ko]" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
+    `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza="#st .rr[data-ko]" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}${romBtn()}</div>`+
     formatoHTML(u,l,'lez',l.formato)+
     (l.note||[]).map(n=>`<div class="nota-cul"><b>${esc(n.titolo)}</b>${n.testo}</div>`).join('');
 }
-function htmlGram(u){
-  return avvisoVoceHTML()+u.grammatica.map(r=>regHTML(r)).join('');
-}
+function htmlGram(u,i){return avvisoVoceHTML()+`<div class="strumenti-voce">${romBtn()}</div>`+regHTML(u.grammatica[i])}
 function htmlVoc(u){
-  return `<p class="intro">${u.vocabolario.length} parole con romanizzazione, traduzione ed esempio. Tocca il pulsante per sentire la pronuncia.</p>`+avvisoVoceHTML()+
-    '<ul class="voci">'+u.vocabolario.map((v,i)=>{
-      const clW='u-'+u.id+'-vw-'+i,clS='u-'+u.id+'-vs-'+i;
-      return `<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(v.ko)}</span>${romHTML(v.rom)}${parlaBtn(v.ko,null,clW)}</div><p class="v-it">${esc(v.it)}</p>`+
-        (v.exKo?`<div class="v-ex"><span class="ko" lang="ko">${esc(v.exKo)}</span>${romHTML(v.exRom||'')}<p class="it">${esc(v.exIt||'')}</p>${v.exExtra?`<p class="it">${v.exExtra}</p>`:''}<div class="strumenti-voce">${parlaBtn(v.exKo,'Ascolta la frase',clS)}${parlaLenta(v.exKo,clS)}</div></div>`:'')+
-        (v.notaLessico?`<p class="nota">${esc(v.notaLessico)}</p>`:'')+'</li>';
-    }).join('')+'</ul>';
+  return `<p class="intro">Tocca una parola per vedere come si pronuncia, il pulsante per sentirla.</p>`+avvisoVoceHTML()+`<div class="strumenti-voce">${romBtn()}</div>`+
+    '<ul class="voci">'+u.vocabolario.map(v=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(v.ko)}</span>${prnHTML(v.ko)}${romHTML(v.ko)}${parlaBtn(v.ko)}</div><p class="v-it">${esc(v.it)}</p>`+
+        (v.exKo?`<div class="v-ex"><span class="ko" lang="ko">${esc(v.exKo)}</span>${romHTML(v.exKo)}<p class="it">${esc(v.exIt||'')}</p>${v.exExtra?`<p class="it">${v.exExtra}</p>`:''}<div class="strumenti-voce">${parlaBtn(v.exKo,'Ascolta la frase')}${parlaLenta(v.exKo)}</div></div>`:'')+
+        (v.notaLessico?`<p class="nota">${esc(v.notaLessico)}</p>`:'')+'</li>').join('')+'</ul>';
 }
 function htmlLett(u){
   const L=u.lettura;
@@ -250,29 +259,29 @@ function htmlLett(u){
     `<div class="strumenti-voce"><button type="button" class="b1" data-sequenza="#st .rr[data-ko]" data-eti="Ascolta tutto" aria-pressed="false">${ic('audio')}<span>Ascolta tutto</span></button>${itToggleBtn()}</div>`+
     '<p class="glossa-esito" id="glossa-esito" role="status" aria-live="polite">Tocca una parola coreana del testo per vederne il significato.</p>'+
     formatoHTML(u,L,'lett',L.formato)+
-    '<div class="glossario"><h3>Glossario</h3><ul class="voci">'+L.glossario.map(g=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(g.ko)}</span>${romHTML(g.rom)}${parlaBtn(g.ko)}</div><p class="v-it">${esc(g.it)}</p></li>`).join('')+'</ul></div>';
+    '<div class="glossario"><h3>Glossario</h3><ul class="voci">'+L.glossario.map(g=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(g.ko)}</span>${prnHTML(g.ko)}${romHTML(g.ko)}${parlaBtn(g.ko)}</div><p class="v-it">${esc(g.it)}</p></li>`).join('')+'</ul></div>';
 }
 function htmlScritta(u){
   const S=u.scrittura,testo=P.scritti[u.id]||'';
   return avvisoVoceHTML()+`<p class="consegna">${esc(S.consegna)}</p>`+
     (S.passi?`<ol class="passi">${S.passi.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'')+
-    (S.frasi?`<div class="frasi-utili">${S.frasi.map(f=>`<div class="frase"><div class="v-ko"><span class="ko" lang="ko">${esc(f.ko)}</span>${parlaBtn(f.ko)}</div>${romHTML(f.rom)}<p class="it">${esc(f.it)}</p></div>`).join('')}</div>`:'')+
+    (S.frasi?`<div class="frasi-utili">${S.frasi.map(f=>`<div class="frase"><div class="v-ko"><span class="ko" lang="ko">${esc(f.ko)}</span>${parlaBtn(f.ko)}</div>${romHTML(f.ko)}<p class="it">${esc(f.it)}</p></div>`).join('')}</div>`:'')+
     (S.esempio?`<details class="esempio-testo"><summary>Leggi un esempio</summary><div class="corpo"><p lang="ko" style="font-weight:600;line-height:1.6">${esc(S.esempio.ko)}</p><p class="it">${esc(S.esempio.it)}</p></div></details>`:'')+
-    `<div class="scritto-box"><label for="testo">Il tuo testo</label><textarea id="testo" class="ta" lang="ko" rows="8" spellcheck="false" placeholder="Scrivi qui in coreano…">${esc(testo)}</textarea><p class="salvato" id="salvato-stato" role="status">${testo?'Testo salvato su questo dispositivo.':'Il testo si salva da solo mentre scrivi.'}</p></div>`;
+    `<div class="scritto-box"><label for="testo">Il tuo testo</label><textarea id="testo" class="ta" lang="ko" rows="8" spellcheck="false" placeholder="Scrivi qui in coreano…" ${IMP.tastiera?'inputmode="none"':''}>${esc(testo)}</textarea>${tastoBtn()}<p class="salvato" id="salvato-stato" role="status">${testo?'Testo salvato su questo dispositivo.':'Il testo si salva da solo mentre scrivi.'}</p></div>`;
 }
-function htmlHangul(h){
-  let hp=0;
-  return avvisoVoceHTML()+h.parti.map(p=>{
-    let s=`<section class="parte"><h2>${esc(p.titolo)}</h2><div class="corpo">${p.testo.map(t=>`<p>${t}</p>`).join('')}</div>`;
-    if(p.tabella){
-      s+=`<div class="tvs"><table class="tv"><thead><tr>${p.tabella.cap.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>`+
-        p.tabella.righe.map(r=>`<tr>${r.map((c,i)=>(i===0?'<th scope="row"':'<td')+(KO_RE.test(c)?' lang="ko"':'')+'>'+esc(c)+(i===0?'</th>':'</td>')).join('')}</tr>`).join('')+'</tbody></table></div>';
-    }
-    if(p.parole&&p.parole.length){
-      s+='<div class="esempi">'+p.parole.map(w=>`<div class="esempio"><div class="riga"><div><p class="ko" lang="ko">${esc(w.ko)}</p>${romHTML(w.rom)}<p class="it">${esc(w.it)}</p></div>${parlaBtn(w.ko,null,'h-'+h.id+'-w'+(hp++))}</div></div>`).join('')+'</div>';
-    }
-    return s+'</section>';
-  }).join('');
+/* un passo dell’alfabeto: lettere da ascoltare, spiegazione, parole da leggere */
+function htmlPasso(p){
+  const tab=p.tabella;
+  return avvisoVoceHTML()+`<div class="parte"><div class="corpo">${p.testo.map(x=>`<p>${x}</p>`).join('')}</div>`+
+    (p.lettere.length?`<div class="griglia-suoni">${p.lettere.map(([c,d])=>{const s=LG.V.includes(c)?LG.chiudi('ㅇ',c):LG.chiudi(c,'ㅏ');return `<button type="button" class="suono" data-parla="${s}" aria-label="Ascolta ${c} ${esc(d)}"><span class="ko" lang="ko">${c}</span> <small>${esc(d)}</small></button>`}).join('')}</div>`:'')+
+    (tab?`<div class="tvs"><table class="tv"><thead><tr>${tab.cap.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${tab.righe.map(r=>`<tr>${r.map((c,i)=>`<${i?'td':'th scope="row"'}${langAttr(c)}>${esc(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</tbody></table></div>`:'')+
+    `</div><h3 class="th">Prova a leggere</h3><ul class="voci">${p.parole.map(w=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(w.ko)}</span>${prnHTML(w.ko)}${romHTML(w.ko)}${parlaBtn(w.ko)}</div><p class="v-it">${esc(w.it)}</p></li>`).join('')}</ul>`;
+}
+/* tastiera sullo schermo */
+const tastoBtn=()=>`<button type="button" class="tab-t" data-tasti aria-pressed="${!!IMP.tastiera}">${ic('tasti')}<span>Tastiera coreana</span></button>`;
+async function mettiTastiera(){
+  const c=$('#tx')||$('#testo');$('.tas')?.closest('#st')&&$('#st .tas').remove();if(!c||c.disabled)return;
+  if(IMP.tastiera){c.setAttribute('inputmode','none');await conStrumenti().catch(()=>{});const b=$('#st [data-tasti]');if(window.STRUMENTI&&b&&!$('#st .tas'))b.insertAdjacentHTML('afterend',STRUMENTI.tastiera())}else c.removeAttribute('inputmode');
 }
 
 /* Minji, la mascotte: guida il viaggio in Corea */
@@ -283,82 +292,66 @@ function minji(){
 }
 /* ---------- sessione ---------- */
 let S=null,dopo=null,cartPend=-1,tm=0;
-const regoleCorrenti=()=>{if(!S)return null;const it=S.items[S.i];if(it&&it.regole&&it.regole.length)return it.regole;if(S.u&&S.u.grammatica&&S.u.grammatica.length)return S.u.grammatica;return null};
+const regoleCorrenti=()=>{if(!S)return null;const it=S.items[S.i];if(!it||it.teoria)return null;if(it.regole&&it.regole.length)return it.regole;return null};
 function avvia(s,da_){
   S=s;S.da=da_||null;
   const ov=$('#ov');ov.hidden=false;document.body.style.overflow='hidden';inerte(1);
   clearTimeout(tm);fermaSeq();
   $('#sv').innerHTML=minji();$('.gu').hidden=true;$('#dom').textContent='';$('#st').className='st';$('#st').innerHTML='<p class="carica">Carico…</p>';
-  $('#ft').className='ft';$('#fi').innerHTML='';$('#rego').hidden=true;$('#bar').style.transform='scaleX(.03)';
+  $('#ft').className='ft';$('#fi').innerHTML='';$('#rego').hidden=true;{const q=$('#bar');q.style.transition='none';q.style.transform='scaleX(.03)';q.getBoundingClientRect();q.style.transition=''}
   history.pushState({s:1},'');
   if(da_&&da_.isConnected&&!fermo()){const b=da_.getBoundingClientRect();if(b.width){const X=b.left+b.width/2,Y=b.top+b.height/2,R=Math.hypot(Math.max(X,innerWidth-X),Math.max(Y,innerHeight-Y));ov.animate([{clipPath:`circle(${Math.min(b.width,b.height)/2}px at ${X}px ${Y}px)`},{clipPath:`circle(${R}px at ${X}px ${Y}px)`}],{duration:440,easing:'cubic-bezier(.3,.7,.2,1)'})}}
 }
 function preparaContenuto(){
-  if(!S||S.mode!=='leggi'||!S.u)return;
+  if(!S||!S.u)return;
   if(S.sez==='scritta')S.x.t=P.scritti[S.u.id]||'';
   if(S.sez==='lett'){
     const u=S.u,diz={};(u.lettura.glossario||[]).concat(u.vocabolario||[]).forEach(v=>{if(v&&v.ko&&!diz[v.ko])diz[v.ko]=v});
     window.__glossa=diz;
   }
 }
-function apriSezione(k,da_){
+async function apriSezione(k,da_){
   if(k==='RIP'){apriRipasso('oggi',da_);return}
-  if(k.indexOf('h:')===0){apriHangul(k.slice(2),da_);return}
-  const id=tuttiIds()[P.v],sez=k;
-  if(sez==='lez'||sez==='gram'||sez==='voc'||sez==='lett'||sez==='scritta'){
-    avvia({id:id+':'+sez,mode:'leggi',sez,u:null,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);
-    caricaUnita(id).then(u=>{if(!S||S.mode!=='leggi'||S.u)return;S.u=u;preparaContenuto();mostraPasso(true)}).catch(()=>{if(S&&S.mode==='leggi')$('#st').innerHTML='<p class="intro">Non riesco a caricare questa tappa. Controlla la connessione e riprova.</p>'});
-  } else if(sez==='esercizi'||sez==='prova'){
-    apriDaUnita(id,sez,da_);
-  }
+  const id=tuttiIds()[P.v];let u;romSi=null;
+  try{u=await caricaUnita(id);if(id==='a0')await conStrumenti()}catch(e){mostraAvviso('Non riesco a caricare questa tappa. Controlla la connessione e riprova.');return}
+  if(!u||S)return;
+  if(k==='scritta'){avvia({id:id+':'+k,mode:'leggi',sez:k,u,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);preparaContenuto();mostraPasso(true);return}
+  if(k==='prova'){apriProvaUnita(id,u,da_);return}
+  const t=k==='voc'?'v':k==='lez'?'l':k==='lett'?'t':k[0]==='z'?k:+k.slice(1);
+  apriEsercizi({id:id+':'+k,mode:'tappa',sez:k,u,items:[{teoria:1},...alterna(voci1(u).filter(z=>z.ex.t===t))],da:da_});
 }
-async function apriDaUnita(id,sez,da_){
-  let u;try{u=await caricaUnita(id)}catch(e){mostraAvviso('Non riesco a caricare questa tappa. Controlla la connessione e riprova.');return}
-  if(!u)return;
-  if(sez==='esercizi'){
-    const items=u.esercizi.map((ex,i)=>({ex,chiave:u.id+':e'+i}));
-    apriEsercizi({id:u.id+':esercizi',mode:'esercizi',u,items,da:da_});
-  } else {
-    const tutti=u.esercizi.map((ex,i)=>({ex,i})),scelti=mescola(tutti,seme(u.id+':prova')).slice(0,Math.min(6,tutti.length));
-    const items=scelti.map(o=>({ex:o.ex,chiave:u.id+':e'+o.i}));
-    apriEsercizi({id:u.id+':prova',mode:'prova',u,items,da:da_});
-  }
-}
-function apriHangul(hid,da_){
-  const H=window.HANGUL,h=H&&H.lezioni.find(x=>x.id===hid);if(!h)return;
-  const items=[{teoria:1,h},...h.esercizi.map((ex,i)=>({ex,chiave:'hangul:'+hid+':e'+i}))];
-  apriEsercizi({id:'hangul:'+hid+':esercizi',mode:'hangul',h,items,tot:items.length,da:da_});
+/* gli esercizi di un’unità, con la regola a cui appartengono */
+const voci1=u=>u.esercizi.map((ex,i)=>({ex,chiave:u.id+':e'+i,regole:typeof ex.t==='number'?[u.grammatica[ex.t]]:null}));
+/* prima si riconosce, poi si costruisce, poi si scrive; mai due uguali di fila, se si può */
+const PESO={ascolto:0,ricalca:0,scelta:1,abbina:1,sillaba:1,correggi:2,riordina:2,completa:3,dettato:4,trasforma:4,pronuncia:4};
+function alterna(l){const r=l.slice().sort((a,b)=>PESO[a.ex.tipo]-PESO[b.ex.tipo]),o=[];while(r.length){const p=o.length?o.at(-1).ex.tipo:'';let i=r.findIndex(z=>z.ex.tipo!==p);if(i<0||i>5)i=0;o.push(r.splice(i,1)[0])}return o}
+/* la prova pesca da tutte le regole dell’unità e un po’ da quella prima; ogni volta cambia */
+const NOPROVA=/^(pronuncia|ricalca)$/;
+function pesca(l,n,giro){const g=new Map;mescola(l.filter(z=>!NOPROVA.test(z.ex.tipo)),giro).forEach(z=>{const k=String(z.ex.t);if(!g.has(k))g.set(k,[]);g.get(k).push(z)});const o=[],q=[...g.values()];while(o.length<n&&q.some(x=>x.length))q.forEach(x=>{if(x.length&&o.length<n)o.push(x.pop())});return o}
+async function apriProvaUnita(id,u,da_){
+  const ids=tuttiIds(),i=ids.indexOf(id),k='pv:'+id,giro=(P.sal[k]||0)*31+seme(id)%997;let prima=[];
+  if(i>0){const q=await caricaUnita(ids[i-1]).catch(()=>null);if(q)prima=pesca(voci1(q),2,giro)}
+  if(S)return;
+  apriEsercizi({id:id+':prova',mode:'prova',sez:'prova',u,items:alterna([...pesca(voci1(u),10,giro),...prima]),da:da_});
 }
 function apriEsercizi(conf){
-  const items=conf.items.map(z=>Object.assign({},z,{regole:z.regole||(conf.u&&conf.u.grammatica)||null}));
-  const s={id:conf.id,mode:conf.mode,scope:conf.scope||null,u:conf.u||null,h:conf.h||null,sez:conf.sez||null,prova:conf.prova||null,items,tot:conf.tot||items.length,i:0,ok:0,esiti:{},x:{},f:0,r:null,fine:0};
-  if(/^(esercizi|prova|hangul|salto)$/.test(s.mode)){
-    try{
-      const q=JSON.parse(sessionStorage.getItem(CHIAVE_QUI)||'null');
-      if(q&&q.id===s.id&&q.mode===s.mode&&q.i>=0&&q.i<items.length){
-        (q.rit||[]).forEach(ch=>{const b=items.find(z=>z.chiave===ch);if(b)s.items.push({...b,ritentativo:true})});
-        if(q.i<s.items.length){s.i=q.i;s.ok=q.ok||0;s.esiti=q.esiti||{};s.x=q.x||{};s.f=q.f||0;s.r=q.r||null}
-      }
-    }catch(e){}
+  const s={id:conf.id,mode:conf.mode,scope:conf.scope||null,u:conf.u||null,sez:conf.sez||null,prova:conf.prova||null,items:conf.items.slice(),tot:conf.items.filter(z=>z.ex).length,i:0,ok:0,esiti:{},x:{},f:0,r:null,fine:0,seme:Math.floor(Math.random()*1e6)};
+  const q=leggiJSON(CHIAVE_QUI,{})[s.id];
+  if(q&&TIENI.test(s.mode)&&Array.isArray(q.l)){
+    const d=new Map(conf.items.filter(z=>z.chiave).map(z=>[z.chiave,z]));if(s.u)voci1(s.u).forEach(z=>d.has(z.chiave)||d.set(z.chiave,z));
+    tuttiIds().forEach(id=>{const u=window.UNITA[id];if(u&&u.pronta&&q.l.some(([k])=>k.startsWith(id+':')))voci1(u).forEach(z=>d.has(z.chiave)||d.set(z.chiave,z))});
+    const l=q.l.map(([k,r])=>k==='T'?{teoria:1}:d.has(k)?{...d.get(k),...(r?{ritentativo:true}:{})}:null);
+    if(l.every(Boolean)&&q.i<l.length){s.items=l;s.tot=l.filter(z=>z.ex&&!z.ritentativo).length;s.i=q.i;s.ok=q.ok||0;s.esiti=q.esiti||{};s.x=q.x||{};s.f=q.f||0;s.r=q.r||null;s.seme=q.seme||0}
   }
-  avvia(s,conf.da);mostraPasso(true);
+  avvia(s,conf.da);preparaContenuto();mostraPasso(true);
 }
-function chiaveEsercizio(chiave){const p=String(chiave).split(':'),n=parseInt(String(p[p.length-1]||'').replace(/^e/,''),10);return p[0]==='hangul'?{hangul:p[1],n}:{unita:p[0],n}}
+const TIENI=/^(tappa|prova|salto|esame)$/;
+function chiaveEsercizio(chiave){const p=String(chiave).split(':');return{unita:p[0],n:parseInt(String(p[1]||'').replace(/^e/,''),10)}}
 function risolviItems(chiavi){
-  const H=window.HANGUL||{lezioni:[]},bisogni={},items=[];
-  chiavi.forEach(k=>{const r=chiaveEsercizio(k);if(r.unita)bisogni[r.unita]=true});
-  const ids=Object.keys(bisogni);
-  return Promise.all(ids.map(id=>caricaUnita(id).catch(()=>null))).then(unita=>{
-    const perId={};ids.forEach((id,j)=>{perId[id]=unita[j]});
-    const visti={};
-    chiavi.forEach(k=>{
-      if(visti[k])return;visti[k]=true;
-      const r=chiaveEsercizio(k);let ex=null,regole=null;
-      if(r.hangul){const h=H.lezioni.find(x=>x.id===r.hangul);if(h)ex=h.esercizi[r.n]}
-      else{const u=perId[r.unita];if(u){ex=u.esercizi[r.n];regole=u.grammatica}}
-      if(ex)items.push({ex,chiave:k,regole});
-    });
-    return items;
+  const ids=[...new Set(chiavi.map(k=>chiaveEsercizio(k).unita))].filter(id=>CORSO().unita[id]);
+  return Promise.all(ids.map(id=>caricaUnita(id).catch(()=>null))).then(l=>{
+    const d=new Map;l.forEach(u=>{if(u)voci1(u).forEach(z=>d.set(z.chiave,z))});
+    return [...new Set(chiavi)].map(k=>d.get(k)).filter(Boolean);
   });
 }
 async function apriRipasso(modo,da_){
@@ -371,10 +364,9 @@ async function apriRipasso(modo,da_){
   }catch(e){mostraAvviso('Il ripasso non si è caricato. Riprova tra poco.')}
 }
 async function apriEsame(lv,da_){
-  const l=CORSO().livelli.find(x=>x.id===lv);if(!l||!l.unita.length)return;
+  const l=CORSO().livelli.find(x=>x.id===lv);if(!l||!l.unita.length||S&&S.mode!=='extra')return;
   let unita;try{unita=await Promise.all(l.unita.map(id=>caricaUnita(id)))}catch(e){mostraAvviso('Non riesco a caricare le unità del livello. Riprova.');return}
-  const tutti=[];unita.forEach(u=>{if(!u||!u.esercizi)return;u.esercizi.forEach((ex,j)=>tutti.push({ex,chiave:u.id+':e'+j,regole:u.grammatica}))});
-  const scelti=mescola(tutti,seme('esame:'+lv)).slice(0,Math.min(10,tutti.length));
+  const ke='es:'+lv,giro=(P.sal[ke]||0)*17+5,scelti=mescola(unita.filter(Boolean).flatMap((u,i)=>pesca(voci1(u),Math.ceil(20/l.unita.length)+1,giro+i)),giro).slice(0,20);
   if(!scelti.length){mostraAvviso('Nessun esercizio disponibile.');return}
   apriEsercizi({id:'esame:'+lv,mode:'esame',scope:lv,items:scelti,da:da_});
 }
@@ -382,50 +374,42 @@ function apriTopik(da_){
   const E=window.ESAME;if(!E||!E.esempi)return;
   apriEsercizi({id:'topik',mode:'esempio',items:E.esempi.map((ex,i)=>({ex,chiave:'topik:e'+i})),da:da_});
 }
-function apriExtra(nome,da_){
-  avvia({id:'extra:'+nome,mode:'extra',extra:nome,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);
-  if(nome==='dizionario'&&!window.DIZIONARIO){
-    caricaScript('dati/dizionario.js?v='+VER).then(()=>{if(S&&S.extra==='dizionario')mostraPasso(false)})
-      .catch(()=>{const el=$('#ris-diz');if(el)el.innerHTML='<li class="voce"><p class="it">Il file del dizionario non si è caricato. Riprova tra poco.</p></li>'});
-  } else mostraPasso(true);
+function apriExtra(nome,da_,punto){
+  if(nome==='dizionario'){strumenti('diz');return}
+  avvia({id:'extra:'+nome,mode:'extra',extra:nome,items:[{}],tot:1,i:0,x:{},ok:0,esiti:{},f:0,r:null,fine:0},da_);mostraPasso(true);
+  if(punto)setTimeout(()=>{const n=document.getElementById('cu-'+punto);if(n)$('#co').scrollTop=n.offsetTop-70},60);
+}
+/* il pannello degli strumenti: si apre ovunque, anche nel mezzo di un esercizio */
+async function strumenti(v){
+  try{await conStrumenti();if(v==='diz'||v==='verbi')await conDizionario()}catch(e){mostraAvviso('Gli strumenti non si sono caricati. Controlla la connessione e riprova.');return}
+  STRUMENTI.apri({$,esc,ic,parla,fermo,dizionario:conDizionario,regole:()=>{const ids=tuttiIds();return ids.flatMap((id,n)=>id==='a0'?[]:CORSO().unita[id].r.map((t,i)=>({id,i,t,n:n+1,u:CORSO().unita[id].titolo,liv:livelloDi(id).id})))},regola:async(id,i)=>{const u=await caricaUnita(id);return regHTML(u.grammatica[i])}},v);
 }
 /* ---------- esercizi: disegno del passo ---------- */
-const ISTR={scelta:'Scegli la risposta giusta',ascolto:'Che cosa hai sentito?',completa:'Completa la frase',abbina:'Abbina le parole',riordina:'Metti in ordine la frase',pronuncia:'Dilla ad alta voce',dettato:'Scrivi quello che senti',correggi:'Trova la parola sbagliata',trasforma:'Trasforma la frase'};
+const ISTR={sillaba:'Componi la sillaba',ricalca:'Ricalca la lettera',scelta:'Scegli la risposta giusta',ascolto:'Che cosa hai sentito?',completa:'Completa la frase',abbina:'Abbina le parole',riordina:'Metti in ordine la frase',pronuncia:'Dilla ad alta voce',dettato:'Scrivi quello che senti',correggi:'Trova la parola sbagliata',trasforma:'Trasforma la frase'};
 const istruzione=ex=>ISTR[ex.tipo]||'Esercizio';
-function testoAudio(ex){
-  ex=ex||{};let t='';
-  if(ex.tipo==='ascolto'||ex.tipo==='dettato')return ex.audio||'';
-  if(ex.tipo==='abbina')return '';
-  if(ex.tipo==='scelta')t=ex.opzioni[ex.giusta]||'';
-  else if(ex.tipo==='completa'||ex.tipo==='trasforma')t=ex.risposte[0]||'';
-  else if(ex.tipo==='riordina')t=ex.parole.join(' ');
-  else if(ex.tipo==='correggi')t=ex.correzione||ex.frase.join(' ');
-  else if(ex.tipo==='pronuncia')t=ex.frase||'';
-  if(t&&!HANGUL.test(t))t=ex.audio||'';
-  return t;
-}
-const grande=(ex,cl)=>{const t=testoAudio(ex);return `<div class="ascolto-box"><button type="button" class="pl" data-parla="${esc(t)}"${clipAttr(cl)} aria-label="Ascolta">${ic('audio')}</button><p>Tocca per risentire. Puoi ascoltare tutte le volte che vuoi.</p>${cl&&haClip(cl)?`<button type="button" class="parla parla-lenta" data-parla="${esc(t)}"${clipAttr(cl)} data-lenta>Lentamente</button>`:''}</div>`};
+const testoAudio=ex=>ES.voce(ex||{})||'';
+const grande=ex=>{const t=testoAudio(ex);return `<div class="ascolto-box"><button type="button" class="pl" data-parla="${esc(t)}" aria-label="Ascolta">${ic('audio')}</button><p>Tocca per risentire. Puoi ascoltare tutte le volte che vuoi.</p>${clip(t)?`<button type="button" class="parla parla-lenta" data-parla="${esc(t)}" data-lenta>Lentamente</button>`:''}</div>`};
 function htmlEsercizio(it){
-  const ex=it.ex,clE=clipDiChiave(it.chiave),f=S.f,r=S.r||{},x=S.x,dis=f?'disabled':'';
+  const ex=it.ex,f=S.f,r=S.r||{},x=S.x,dis=f?'disabled':'';
   const cls=(ok,scelto)=>f?(ok?'g':scelto?'s':''):'';
   if(ex.tipo==='scelta'||ex.tipo==='ascolto'){
-    let h=ex.tipo==='ascolto'?grande(ex,clE):'';
-    h+=`<p class="no">${ex.d||''}</p><div class="op" role="group" aria-label="Scegli una risposta">`+ex.opzioni.map((o,i)=>`<button type="button" data-o="${i}"${langAttr(o)} aria-pressed="${x.o===i&&!f}" ${dis} class="${cls(i===ex.giusta,i===x.o)}">${esc(o)}</button>`).join('')+'</div>';
+    let h=ex.tipo==='ascolto'?grande(ex):'';const ord=mescola(ex.opzioni.map((_,i)=>i),seme(it.chiave)+S.seme+S.i*7);
+    h+=`<p class="no">${ex.d||''}</p><div class="op" role="group" aria-label="Scegli una risposta">`+ord.map(i=>[ex.opzioni[i],i]).map(([o,i])=>`<button type="button" data-o="${i}"${langAttr(o)} aria-pressed="${x.o===i&&!f}" ${dis} class="${cls(i===ex.giusta,i===x.o)}">${esc(o)}</button>`).join('')+'</div>';
     return h;
   }
   if(ex.tipo==='completa'||ex.tipo==='trasforma'||ex.tipo==='dettato'){
     const dettato=ex.tipo==='dettato',trasforma=ex.tipo==='trasforma';
     let h='';
-    if(dettato)h+=grande(ex,clE);
-    else if(trasforma)h+=`<div class="trasforma-box"><p class="frase-da" lang="ko">${esc(ex.da)}</p>${ex.rom?romHTML(ex.rom):''}${ex.istruzione?`<p class="istr" style="margin-top:8px">${esc(ex.istruzione)}</p>`:''}</div>`;
+    if(dettato)h+=grande(ex);
+    else if(trasforma)h+=`<div class="trasforma-box"><p class="frase-da" lang="ko">${esc(ex.da)}</p>${ex.istruzione?`<p class="istr" style="margin-top:8px">${esc(ex.istruzione)}</p>`:''}</div>`;
     if(ex.d)h+=`<p class="no">${ex.d}</p>`;
     const lab=dettato?'Scrivi la frase che senti':trasforma?'Scrivi la frase trasformata':'Scrivi la parola o la parte che manca';
     const val=esc(x.t||'');
     const campo=(trasforma||dettato)
       ?`<textarea id="tx" class="in ta ${f?(r.g?'g':'s'):''}" rows="2" lang="ko" aria-label="${lab}" autocapitalize="off" autocomplete="off" spellcheck="false" ${dis}>${val}</textarea>`
       :`<input id="tx" class="in" type="text" lang="ko" aria-label="${lab}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${val}" ${dis}>`;
-    h+=`<div class="risposta"><label class="salta" for="tx">${lab}</label>${campo}</div>`;
-    if(ex.parole&&ex.parole.length&&!f)h+='<p class="istr" style="margin-top:12px">Parole tra cui scegliere: tocca una parola per inserirla, oppure scrivi direttamente.</p><div class="banco">'+ex.parole.map((w,i)=>`<button type="button" data-w="${i}" lang="ko">${esc(w)}</button>`).join('')+'</div>';
+    h+=`<div class="risposta"><label class="salta" for="tx">${lab}</label>${campo}${f?'':tastoBtn()}</div>`;
+    if(ex.parole&&ex.parole.length&&!f)h+='<p class="istr" style="margin-top:12px">Parole tra cui scegliere: tocca una parola per inserirla, oppure scrivi direttamente.</p><div class="banco">'+mescola(ex.parole.map((w,i)=>[w,i]),seme(it.chiave)+S.seme).map(([w,i])=>`<button type="button" data-w="${i}" lang="ko">${esc(w)}</button>`).join('')+'</div>';
     return h;
   }
   if(ex.tipo==='abbina'){
@@ -440,13 +424,35 @@ function htmlEsercizio(it){
     const banco=x.m.map((_,k)=>x.w.includes(k)?`<button type="button" class="vu" tabindex="-1" aria-hidden="true">${esc(tok(k))}</button>`:`<button type="button" data-t="${k}" data-f="t${k}" lang="ko" ${dis}>${esc(tok(k))}</button>`).join('');
     return `<p class="no">${ex.d||'Riordina le parole per formare una frase.'}</p><p class="istr">Tocca le parole qui sotto, nell’ordine giusto. Tocca una parola nella frase per toglierla.</p><div class="pa rs" lang="ko" role="group" aria-label="La tua frase">${messe||'<span class="fi">La frase comparirà qui.</span>'}</div><div class="pa" lang="ko">${banco}</div>`;
   }
+  if(ex.tipo==='sillaba'){
+    x.w??=[];const s=x.w.reduce((a,k)=>LG.batti(a,ex.lettere[k]),'');
+    return grande(ex)+`<div class="sil ${f?(r.g?'g':'s'):''}" lang="ko" role="status" aria-label="La tua sillaba">${s||'<span aria-hidden="true">?</span>'}</div><div class="banco sil-b">${ex.lettere.map((c,k)=>`<button type="button" data-j="${k}" lang="ko" ${dis||x.w.includes(k)?'disabled':''}>${c}</button>`).join('')}<button type="button" class="can" data-jv ${f||!x.w.length?'disabled':''} aria-label="Togli l’ultima lettera">${ic('ind')}</button></div>`;
+  }
+  if(ex.tipo==='ricalca')return `<div class="ascolto-box"><button type="button" class="pl" data-parla="${testoAudio(ex)}" aria-label="Ascolta">${ic('audio')}</button><p>Parti dal numero 1 e segui la linea con il dito.</p></div><div id="ricalco"></div>`;
   if(ex.tipo==='correggi'){
     return `<p class="no">${ex.d||'Trova la parola sbagliata nella frase.'}</p><p class="istr">Tocca la parola che non va.</p><div class="pa correggi-frase" role="group" aria-label="Parole della frase">`+ex.frase.map((w,i)=>`<button type="button" data-c="${i}" lang="ko" aria-pressed="${x.o===i&&!f}" ${dis} class="${f?(i===ex.giusta?'g':i===x.o?'s':''):''}">${esc(w)}</button>`).join('')+'</div>';
   }
   if(ex.tipo==='pronuncia'){
-    return `<div class="pronuncia-frase"><p class="ko" lang="ko">${esc(ex.frase)}</p>${romHTML(ex.rom)}<p class="it">${esc(ex.it)}</p><div class="strumenti-voce"><button type="button" class="b1" data-parla="${esc(ex.frase)}"${clipAttr(clE)}>${ic('audio')}Ascolta</button>${parlaLenta(ex.frase,clE)}</div></div>${ex.nota?`<p class="istr" style="margin-top:12px">${ex.nota}</p>`:''}<p class="istr" style="margin-top:12px">Ripeti ad alta voce seguendo l’audio. Quando hai finito, premila: l’hanno già detta.</p>`;
+    return `<div class="pronuncia-frase"><p class="ko" lang="ko">${esc(ex.frase)}</p>${prnHTML(ex.frase)}${romHTML(ex.frase)}<p class="it">${esc(ex.it)}</p><div class="strumenti-voce"><button type="button" class="b1" data-parla="${esc(ex.frase)}">${ic('audio')}Ascolta</button>${parlaLenta(ex.frase)}</div></div>${regHTMLVoce()}${ex.nota?`<p class="istr" style="margin-top:12px">${ex.nota}</p>`:''}<p class="istr" style="margin-top:12px">Ripeti ad alta voce insieme all’audio, più di una volta.</p>`;
   }
   return '<p class="intro">Tipo di esercizio non riconosciuto.</p>';
+}
+/* registrarsi e riascoltarsi: la voce resta qui e si cancella uscendo */
+let reg=null;
+const regHTMLVoce=()=>navigator.mediaDevices&&window.MediaRecorder?`<div class="reg-v"><button type="button" class="b2" data-reg>${S.x.u?'Registrami di nuovo':'Registrami'}</button>${S.x.u?`<button type="button" class="b2" data-regs>Riascoltati</button>`:''}<p class="p t">La registrazione resta su questo dispositivo e si cancella quando esci.</p></div>`:'';
+async function registra(b){
+  if(reg){reg.stop();return}
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),m=reg=new MediaRecorder(s),p=[],mio=S,q=S.i;fermaSeq();b.textContent='Ferma';b.classList.add('su');m.ondataavailable=e=>p.push(e.data);m.onstop=()=>{reg=null;s.getTracks().forEach(z=>z.stop());if(S!==mio||S.i!==q)return;if(S.x.u)URL.revokeObjectURL(S.x.u);S.x.u=URL.createObjectURL(new Blob(p,{type:m.mimeType}));mostraPasso(false)};m.start();setTimeout(()=>{if(reg===m)m.stop()},15000)}
+  catch(e){reg=null;mostraAvviso('Il microfono non è disponibile: controlla i permessi del browser.')}
+}
+/* dov’è l’errore, lettera per lettera */
+function spiega(dato,giusto){
+  const a=[...senzaSpazi(dato)],b=[...senzaSpazi(giusto)],n=a.length,m=b.length;if(!n||!KO_RE.test(dato))return'';
+  const D=Array.from({length:n+1},(_,i)=>Array.from({length:m+1},(_,j)=>i&&j?0:i+j));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(D[n][m]>Math.max(2,m*.5))return'';
+  let i=n,j=m;const o=[],det=[];while(i||j){if(i&&j&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){const ok=a[i-1]===b[j-1];o.unshift(ok?esc(a[i-1]):`<mark>${esc(a[i-1])}</mark>`);if(!ok)det.unshift(['c',a[i-1],b[j-1]]);i--;j--}else if(i&&D[i][j]===D[i-1][j]+1){o.unshift(`<mark>${esc(a[i-1])}</mark>`);det.unshift(['p',a[i-1]]);i--}else{o.unshift('<mark class="man">·</mark>');det.unshift(['m',b[j-1]]);j--}}
+  const k=x=>`<b lang="ko">${esc(x)}</b>`,fr=det.slice(0,2).map(([z,x,y])=>{if(z==='p')return`${k(x)} è di troppo.`;if(z==='m')return`Manca ${k(y||x)}.`;if(!LG.eS(x)||!LG.eS(y))return`Al posto di ${k(x)} ci va ${k(y)}.`;const p=LG.apri(x),q=LG.apri(y),N=['la prima consonante','la vocale','la consonante in fondo'],d=[0,1,2].filter(h=>p[h]!==q[h]);return d.length===1?(d[0]===2&&!q[2]?`In ${k(y)} non c’è consonante in fondo: hai scritto ${k(x)}.`:d[0]===2&&!p[2]?`In ${k(y)} manca in fondo la ${k(q[2])}.`:`In ${k(y)} ${N[d[0]]} è ${k(q[d[0]])}, non ${k(p[d[0]])}.`):`Al posto di ${k(x)} ci va ${k(y)}.`});
+  return`<p class="conf">Hai scritto: <span class="ko" lang="ko">${o.join('')}</span></p><p>${fr.join(' ')}</p>`;
 }
 function pronto(ex){
   const x=S.x||{};
@@ -454,6 +460,8 @@ function pronto(ex){
   if(ex.tipo==='completa'||ex.tipo==='trasforma'||ex.tipo==='dettato')return !!String(x.t||'').trim();
   if(ex.tipo==='riordina')return (x.w||[]).length===ex.parole.length;
   if(ex.tipo==='pronuncia')return true;
+  if(ex.tipo==='sillaba')return (x.w||[]).length>1;
+  if(ex.tipo==='ricalca')return !!x.fatto;
   return false;
 }
 function valuta(it){
@@ -463,12 +471,13 @@ function valuta(it){
   if(ex.tipo==='correggi'){const g=x.o===ex.giusta;return {g,html:g?'':giusta(ex.correzione||ex.frase[ex.giusta])}}
   if(ex.tipo==='completa'||ex.tipo==='trasforma'||ex.tipo==='dettato'){
     const t=x.t||'',g=ex.risposte.some(r=>senzaSpazi(r)===senzaSpazi(t));
-    return {g,html:g?'':(ex.tipo==='trasforma'?`<p>Può andare così: <span class="ko" lang="ko">${esc(ex.risposte[0])}</span></p>`:giusta(ex.risposte[0]))};
+    return {g,html:g?'':(ex.tipo==='trasforma'?`<p>Può andare così: <span class="ko" lang="ko">${esc(ex.risposte[0])}</span></p>`:giusta(ex.risposte[0]))+spiega(t,ex.risposte[0])};
   }
   if(ex.tipo==='riordina'){
-    const frase=(x.w||[]).map(k=>ex.parole[x.m[k]]).join(' '),g=norm(frase)===norm(ex.frase);
-    return {g,html:g?'':`<p>La frase giusta: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`};
+    const frase=(x.w||[]).map(k=>ex.parole[x.m[k]]).join(' '),z=ES.ordineGiusto(ex.frase,frase),g=z>0;
+    return {g,html:z===2?`<p>Va bene anche così. L’ordine più comune: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`:g?'':`<p>La frase giusta: <span class="ko" lang="ko">${esc(ex.frase)}</span></p>`};
   }
+  if(ex.tipo==='sillaba'){const s=(x.w||[]).reduce((a,k)=>LG.batti(a,ex.lettere[k]),'');return{g:s===ex.bersaglio,html:s===ex.bersaglio?'':giusta(ex.bersaglio)+spiega(s,ex.bersaglio)}}
   if(ex.tipo==='abbina')return {g:!(x.err>0),html:''};
   return {g:1,html:''};
 }
@@ -482,23 +491,22 @@ function controlla(){
 function verifica(r){
   if(!S||S.f)return;
   const it=S.items[S.i],ex=it.ex||{},ch=it.chiave;
-  S.f=1;S.r=r;S.esiti[ch]=!!r.g;if(r.g)S.ok++;
-  if(ch){P.es[ch]=!!r.g;if(S.mode==='salto'){if(!r.g)pianifica(ch,false)}else if(/^(esercizi|prova|hangul|ripasso)$/.test(S.mode))pianifica(ch,!!r.g)}
-  if(/^(esercizi|hangul)$/.test(S.mode)&&!r.g&&!it.ritentativo)S.items.push({ex:it.ex,chiave:ch,regole:it.regole,ritentativo:true});
+  S.f=1;S.r=r;if(!it.ritentativo){S.esiti[ch]=!!r.g;if(r.g)S.ok++}
+  if(ch){P.es[ch]=!!r.g;if(S.mode==='salto'){if(!r.g)pianifica(ch,false)}else if(/^(tappa|prova|ripasso|esame)$/.test(S.mode)&&ex.tipo!=='ricalca'&&!it.ritentativo)pianifica(ch,!!r.g)}
+  if(S.mode==='tappa'&&!r.g&&!it.ritentativo)S.items.push({ex:it.ex,chiave:ch,regole:it.regole,ritentativo:true});
   salvaP();
   const v=$('#sv');v.classList.remove('fe','no');void v.offsetWidth;v.classList.add(r.g?'fe':'no');
   mostraPasso(false);
   if(IMP.autoAudio!==false){
-    const mio=S,tk=testoAudio(ex),cl=clipDiChiave(ch);
-    setTimeout(()=>{if(S!==mio||!S.f||S.items[S.i]!==it)return;if(cl&&haClip(cl))suonaClip(cl,false);else if(tk)parla(tk)},430);
+    const mio=S,tk=testoAudio(ex);
+    setTimeout(()=>{if(S!==mio||!S.f||S.items[S.i]!==it)return;if(tk)parla(tk)},430);
   }
   const b=$('#fi [data-av]');if(b)b.focus({preventScroll:true});
 }
 function avanti(ripeti){
   if(!S)return;
   const z=S.items[S.i];
-  if(z&&z.teoria){P.sez['hangul:'+S.h.id+':testo']=true;salvaP()}
-  else if(ripeti)S.items.push({ex:z.ex,chiave:z.chiave,regole:z.regole,ritentativo:true});
+  if(reg)reg.stop();if(ripeti)S.items.push({ex:z.ex,chiave:z.chiave,regole:z.regole,ritentativo:true});
   S.i++;S.f=0;S.r=null;S.x={};fermaSeq();
   if(S.i>=S.items.length){fine();return}
   mostraPasso(true);
@@ -507,27 +515,25 @@ function fine(){
   if(!S||S.fine)return;
   S.fine=1;
   if(S.mode==='salto'){fineSalto();return}
-  const u=S.u,tot=S.mode==='hangul'?Math.max(0,S.tot-1):S.tot,ok=S.ok,pc=tot?ok/tot:0;
-  if(S.mode==='esercizi'&&u)P.sez[u.id+':esercizi']=true;
-  if(S.mode==='prova'&&u){P.prove[u.id]={punti:ok,tot};P.sez[u.id+':prova']=true}
-  if(S.mode==='hangul'&&S.h)P.sez['hangul:'+S.h.id+':esercizi']=true;
-  if(S.mode==='esame'&&S.scope)P.esami[S.scope]={punti:ok,tot};
+  const u=S.u,tot=S.tot,ok=S.ok,pc=tot?ok/tot:1,su=pc>=.7;dimentica(S.id);
+  if(S.mode==='tappa'&&u)P.sez[u.id+':'+S.sez]=true;
+  if(S.mode==='prova'&&u){P.prove[u.id]={punti:ok,tot};P.sal['pv:'+u.id]=(P.sal['pv:'+u.id]||0)+1;if(su)P.sez[u.id+':prova']=true}
+  if(S.mode==='esame'&&S.scope){P.esami[S.scope]={punti:ok,tot};P.sal['es:'+S.scope]=(P.sal['es:'+S.scope]||0)+1}
   let cart=-1;
   if(u&&controllaCartolina(u.id))cart=P.v;
-  salvaP();fermaSeq();if(cart>=0)cartPend=cart;
-  let tit,testo;
-  if(S.mode==='prova'){tit='Prova '+(u?u.titolo:'')+': '+Math.round(pc*100)+'%';testo=`${ok} giusti su ${tot}. ${pc>=0.7?'Prova superata (soglia 70%).':'Sotto la soglia del 70%: ripassa e riprova.'}`}
-  else if(S.mode==='esame'){tit='Prova di livello '+S.scope+': '+Math.round(pc*100)+'%';testo=`${ok} giusti su ${tot}. ${pc>=0.7?'Prova superata (soglia 70%).':'Sotto la soglia del 70%: ripassa e riprova.'}`}
+  salvaPSubito();fermaSeq();if(cart>=0)cartPend=cart;
+  let tit,testo;const n=Math.round(pc*100);
+  if(S.mode==='prova'||S.mode==='esame'){const c=S.mode==='esame'?'Prova di livello '+S.scope:'Prova';tit=su?c+' superata':'Ancora un po’';testo=`${ok} giusti su ${tot}: ${n}%. ${su?'':'Si passa con il 70%. Gli errori sono nel ripasso e, se riprovi, le domande cambiano.'}`}
   else if(S.mode==='esempio'){tit='Esempi finiti';testo=`${ok} giusti su ${tot}. Sono esercizi originali del corso, non prove ufficiali.`}
   else if(S.mode==='ripasso'){tit=S.id==='ERR'?'Errori ripassati':'Ripasso finito';testo=`${ok} giusti su ${tot}. Le risposte giuste tornano più tardi; quelle sbagliate tornano domani.`}
-  else if(S.mode==='hangul'){tit='Alfabeto: lezione finita';testo=`${ok} giusti su ${tot}. Ora sai leggere le prime sillabe.`}
-  else{tit=pc===1?'Perfetto!':pc>=0.7?'Ben fatto!':'Continua a esercitarti';testo=`${ok} giusti su ${tot}. Gli esercizi sbagliati tornano alla fine e nel ripasso.`}
-  fineSchermo(tit,esc(testo));
+  else{tit=pc===1?'Tutto giusto!':su?'Tappa fatta':'Tappa fatta, da ripassare';testo=`${ok} giusti su ${tot}.${pc<1?' Quello che hai sbagliato torna nel ripasso.':''}`}
+  fineSchermo(tit,esc(testo),S.mode==='prova'&&!su);
 }
+const dimentica=id=>{try{const q=leggiJSON(CHIAVE_QUI,{});delete q[id];localStorage.setItem(CHIAVE_QUI,JSON.stringify(q))}catch(e){}};
 /* chi supera la prova trova fatte le unità saltate; gli errori passano al ripasso */
 function segnaSaltate(us){
   const ids=tuttiIds();
-  us.forEach(u=>{const id=ids[u];if(!id||finita(u))return;ID_SEZ.forEach(k=>{P.sez[id+':'+k]=true});if(u===0)((window.HANGUL&&window.HANGUL.lezioni)||[]).forEach(h=>{P.sez['hangul:'+h.id+':testo']=true;P.sez['hangul:'+h.id+':esercizi']=true});P.saltate[id]=1;if(!P.cartoline[id])P.cartoline[id]=oggi()});
+  us.forEach(u=>{const id=ids[u];if(!id||finita(u))return;SEZ(id).forEach(s=>{P.sez[id+':'+s.k]=true});P.saltate[id]=1;if(!P.cartoline[id])P.cartoline[id]=oggi()});
 }
 function fineSalto(){
   const P0=S.prova,tot=S.tot,ok=S.ok,pc=tot?ok/tot:0,pass=pc>=P0.soglia/100,ids=tuttiIds();
@@ -535,7 +541,7 @@ function fineSalto(){
   let fin=0;
   if(pass){segnaSaltate(P0.u);poi=()=>vaiA(P0.b,1)}
   else{let g=0,t=0;P0.u.slice(0,-1).forEach((u,i)=>{const f=per[u]||[0,0];if(f[1]<1)return;g+=f[0];t+=f[1];if(t>=6&&g/t*100>=P0.soglia)fin=P0.u[i+1]});if(fin>0)segnaSaltate(P0.u.filter(u=>u<fin))}
-  delete P.corso[P0.id];salvaPSubito();
+  delete P.corso[P0.id];dimentica(P0.id);salvaPSubito();
   const r=Object.entries(per).filter(([,f])=>f[0]<f[1]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])||a[0]-b[0]).slice(0,8);
   $('#dom').textContent='';$('.gu').hidden=true;$('#st').className='st en';
   $('#st').innerHTML=`<div class="fin">${minji()}<h2 tabindex="-1">${pass?'Prova superata':'Per ora no'}</h2><p>${ok} giusti su ${tot}. ${pass?`Puoi passare all’unità ${P0.b+1}: quello che hai saltato risulta fatto e lo trovi nel ripasso.`:fin?`Fino all’unità ${fin} però sei a posto: puoi ripartire dall’unità ${fin+1}.`:'Riprendi le parti qui sotto e riprova: le domande cambiano ogni volta.'}</p>${r.length?`<ul class="bre prz">${r.map(([u,f])=>`<li>${ic('ripasso')}<p><b>Unità ${+u+1}, ${esc((luogoDi(ids[+u])||{}).it||'')}</b><br>${f[1]-f[0]===1?'un errore':(f[1]-f[0])+' errori'}, ${esc((CORSO().unita[ids[+u]]||{}).titolo||'')}</p></li>`).join('')}</ul>`:''}</div>`;
@@ -543,13 +549,14 @@ function fineSalto(){
   $('#fi').innerHTML=pass?'<button class="b1" data-fine>Continua</button>':fin?`<div class="due"><button class="b2" data-fine>Resto dov’ero</button><button class="b1" data-parz="${fin}">Vai all’unità ${fin+1}</button></div>`:'<button class="b1" data-fine>Torna all’unità</button>';
   barra();const h=$('#st h2');if(h)h.focus({preventScroll:true});
 }
-function fineSchermo(tit,testo){
+function fineSchermo(tit,testo,ancora){
   $('#dom').textContent='';$('.gu').hidden=true;
   $('#st').className='st en';
   $('#st').innerHTML=`<div class="fin"><span class="sv">${minji()}</span><h2 tabindex="-1">${esc(tit)}</h2><p>${testo||''}</p></div>`;
-  $('#ft').className='ft';$('#fi').innerHTML='<button class="b1" data-fine>Continua</button>';
-  const b=$('#fi button');if(b)b.focus({preventScroll:true});
-  tieni();barra();
+  const p=/^(tappa|leggi)$/.test(S.mode)&&cartPend<0?pross():null;
+  $('#ft').className='ft';$('#fi').innerHTML=ancora?'<div class="due"><button class="b2" data-fine>Torna al sentiero</button><button class="b1" data-poi="prova">Riprova</button></div>':p?`<div class="due"><button class="b2" data-fine>Al sentiero</button><button class="b1" data-poi="${p.k}">Avanti</button></div>`:'<button class="b1" data-fine>Continua</button>';
+  const b=$('#fi .b1');if(b)b.focus({preventScroll:true});
+  barra();
 }
 function fineContenuto(){
   if(!S||S.mode!=='leggi'||!S.u)return;
@@ -560,26 +567,26 @@ function fineContenuto(){
   if(S.sez==='scritta')P.scritti[u.id]=S.x.t||'';
   const nuova=controllaCartolina(u.id);
   salvaP();fermaSeq();if(nuova)cartPend=P.v;
-  const l=luogoDi(u.id);
-  fineSchermo(S.sez==='scritta'?'Scritto!':'Tappa fatta',esc('Tappa completata: '+(l?l.it:u.titolo)+'. Le prossime tappe sono sul sentiero.'));
+  fineSchermo(S.sez==='scritta'?'Scritto!':'Tappa fatta','Il tuo testo resta qui: puoi rileggerlo e cambiarlo quando vuoi.');
 }
 /* ---------- disegno del passo ---------- */
 function barra(){
   if(!S||$('#ov').hidden)return;
   let f=1;
   if(S.mode==='leggi'||S.mode==='extra'||S.fine)f=1;
-  else f=S.tot?Math.max(.03,Math.min(1,S.i/S.tot)):.03;
+  else f=Math.max(.03,Math.min(1,S.i/Math.max(1,S.items.length)));
   $('#bar').style.transform=`scaleX(${f})`;
   $('.br').setAttribute('aria-valuenow',Math.round(f*100));
 }
 function titoloSez(){
-  const u=S.u;if(!u)return '';
-  if(S.sez==='lez')return u.lezione.titolo||'Lezione';
-  if(S.sez==='gram')return 'Grammatica: '+u.titolo;
-  if(S.sez==='voc')return 'Parole dell’unità';
-  if(S.sez==='lett')return u.lettura.titolo;
-  if(S.sez==='scritta')return 'Scriviamo in coreano';
-  return '';
+  const u=S.u;if(!u)return '';const k=S.sez;
+  if(k==='lez')return u.lezione.titolo||'Racconto';
+  if(k==='voc')return 'Parole dell’unità';
+  if(k==='lett')return u.lettura.titolo;
+  if(k==='scritta')return 'Frasi tue';
+  if(k&&k[0]==='z')return u.passi[+k.slice(1)].titolo;
+  if(k&&k[0]==='g')return 'Regola '+(+k.slice(1)+1);
+  return u.titolo;
 }
 const EXTRA_TIT={dizionario:'Dizionario coreano–italiano',esami:'Esami e prove di livello',letture:'Leggere in coreano',cultura:'Cultura coreana'};
 function mostraPasso(anim){
@@ -589,27 +596,28 @@ function mostraPasso(anim){
     if(!S.u)return;
     gu.hidden=false;$('#dom').textContent=titoloSez();st.innerHTML=htmlContenuto();aggiornaAvvisiVoce();
   } else if(S.mode==='extra'){
-    gu.hidden=true;$('#dom').textContent=EXTRA_TIT[S.extra]||'Approfondimenti';st.innerHTML=htmlExtra();collegaExtra();aggiornaAvvisiVoce();
+    gu.hidden=true;$('#dom').textContent=EXTRA_TIT[S.extra]||'Approfondimenti';st.innerHTML=htmlExtra();aggiornaAvvisiVoce();
   } else if(it&&it.teoria){
-    gu.hidden=false;$('#dom').textContent=S.h.titolo;st.innerHTML=htmlHangul(S.h);
+    gu.hidden=false;$('#dom').textContent=titoloSez();st.innerHTML=htmlContenuto();aggiornaAvvisiVoce();
   } else if(it&&it.ex){
     gu.hidden=false;$('#dom').textContent=istruzione(it.ex);st.innerHTML='<div class="gioco">'+htmlEsercizio(it)+'</div>';
   } else {gu.hidden=true;st.innerHTML=''}
   if(anim&&!fermo()){st.classList.add('en');$('#dom').classList.remove('en');void $('#dom').offsetWidth;$('#dom').classList.add('en')}
   $('#co').scrollTop=0;
-  $('#rego').hidden=!regoleCorrenti();
+  mettiTastiera();if(it&&it.ex&&it.ex.tipo==='ricalca'&&!S.f){const mio=S,q=S.i;conStrumenti().then(()=>{const el=$('#ricalco');if(S===mio&&S.i===q&&el&&!el.firstChild)STRUMENTI.ricalco(el,it.ex.lettera,()=>{if(S===mio&&S.i===q){S.x.fatto=1;piede()}},fermo())}).catch(()=>{S.x.fatto=1;piede()})}
+  $('#rego').hidden=!regoleCorrenti();$('#strO').hidden=S.mode==='prova'||S.mode==='esame'||S.mode==='salto';
   barra();piede();tieni();
   if(anim&&(S.mode==='leggi'||S.mode==='extra'||(it&&it.teoria))){try{$('#dom').focus({preventScroll:true})}catch(e){}}
-  if(it&&it.ex&&!S.f&&/^(completa|trasforma|dettato)$/.test(it.ex.tipo))setTimeout(()=>{const t=$('#tx');if(t&&S&&!S.f&&S.items[S.i]===it)t.focus({preventScroll:true})},70);
+  if(it&&it.ex&&!S.f&&/^(completa|trasforma|dettato)$/.test(it.ex.tipo)&&(IMP.tastiera||matchMedia('(hover:hover)').matches))setTimeout(()=>{const t=$('#tx');if(t&&S&&!S.f&&S.items[S.i]===it)t.focus({preventScroll:true})},70);
 }
 function htmlContenuto(){
-  const u=S.u;
-  if(S.sez==='lez')return htmlLez(u);
-  if(S.sez==='gram')return htmlGram(u);
-  if(S.sez==='voc')return htmlVoc(u);
-  if(S.sez==='lett')return htmlLett(u);
-  if(S.sez==='scritta')return htmlScritta(u);
-  return '';
+  const u=S.u,k=S.sez;
+  if(k==='lez')return htmlLez(u);
+  if(k==='voc')return htmlVoc(u);
+  if(k==='lett')return htmlLett(u);
+  if(k==='scritta')return htmlScritta(u);
+  if(k[0]==='z')return htmlPasso(u.passi[+k.slice(1)]);
+  return htmlGram(u,+k.slice(1));
 }
 function piede(){
   tieni();if(!S)return;
@@ -623,7 +631,7 @@ function piede(){
     fi.innerHTML=`<button class="b1" data-av ${ok?'':'disabled'}>${scr?(ok?'Ho finito':'Scrivi almeno una frase'):'Continua'}</button>`;
     return;
   }
-  if(it&&it.teoria){f.className='ft';fi.innerHTML='<button class="b1" data-av>Continua</button>';return}
+  if(it&&it.teoria){f.className='ft';fi.innerHTML='<button class="b1" data-av>Ora prova tu</button>';return}
   const ex=it.ex;
   if(S.f){
     const r=S.r||{g:0};
@@ -637,33 +645,33 @@ function piede(){
     fi.innerHTML=S.x.s?'<div class="due"><button class="b2" data-rip>Ancora no</button><button class="b1" data-det>L’ho pronunciata</button></div>':'<button class="b1" data-sen>Fammi sentire</button>';
     return;
   }
+  if(ex.tipo==='ricalca'){fi.innerHTML=S.x.fatto?'<button class="b1" data-det>Avanti</button>':'<button class="b2" data-salta style="width:100%">Salta</button>';return}
   if(ex.tipo==='abbina'){fi.innerHTML='<p class="p t" style="text-align:center;min-height:50px;display:grid;place-items:center">Tocca una parola, poi il suo significato</p>';return}
   fi.innerHTML=`<button class="b1" data-ctr ${pronto(ex)?'':'disabled'}>Controlla</button>`;
 }
 function tieni(){
-  try{
-    if(!S||$('#ov').hidden||!/^(esercizi|prova|hangul|salto)$/.test(S.mode)||S.fine){sessionStorage.removeItem(CHIAVE_QUI);return}
-    sessionStorage.setItem(CHIAVE_QUI,JSON.stringify({id:S.id,mode:S.mode,i:S.i,ok:S.ok,esiti:S.esiti,x:S.x,f:S.f,r:S.r,rit:S.items.filter(z=>z.ritentativo).map(z=>z.chiave)}));
-  }catch(e){}
+  if(!S||$('#ov').hidden||!TIENI.test(S.mode)||S.fine||(!S.i&&!S.f))return;
+  try{const q=leggiJSON(CHIAVE_QUI,{}),{u,...x}=S.x||{};q[S.id]={l:S.items.map(z=>z.teoria?['T']:[z.chiave,z.ritentativo?1:0]),i:S.i,ok:S.ok,esiti:S.esiti,x,f:S.f,r:S.r,seme:S.seme,t:Date.now()};
+    Object.keys(q).sort((a,b)=>q[b].t-q[a].t).slice(12).forEach(k=>delete q[k]);localStorage.setItem(CHIAVE_QUI,JSON.stringify(q))}catch(e){}
 }
 function chiudiOv(){
   if(!S)return;
   const sess=S,cart=cartPend,ov=$('#ov'),R=vista==='rip';
   cartPend=-1;clearTimeout(tm);fermaSeq();
-  try{sessionStorage.removeItem(CHIAVE_QUI)}catch(e){}
+  tieni();if(reg)reg.stop();if(sess.x&&sess.x.u)URL.revokeObjectURL(sess.x.u);romSi=null;applica();
   if($('#cd').open)$('#cd').close();if($('#dl').open)$('#dl').close();
   S=null;
-  const ritorno=()=>R?($('#rip h1')||$('#rip .al')):((sess&&sess.mode==='leggi'&&sess.sez?$(`.nd [data-s="${sess.sez}"]`):null)||$('.giu .b1')||$('.nd.ora button'));
+  const ritorno=()=>R?($('#rip h1')||$('#rip .al')):((sess&&sess.sez?$(`.nd [data-s="${sess.sez}"]`):null)||$('.giu .b1')||$('.nd.ora button'));
   const fine=()=>{
     ov.hidden=true;
     if(M.ape){document.body.style.overflow='hidden';inerte(1)}else{document.body.style.overflow='';inerte(0)}
-    casa();
+    casa(1);portaOra(sess&&sess.fine);
     if(poi){const g=poi;poi=null;g();return}
     if(cart>=0){setTimeout(()=>nota(cart,1),60);return}
     const q=ritorno();
     if(q){try{q.focus({preventScroll:true})}catch(e){}}
   };
-  if(!R&&!fermo()){const n=ritorno();if(n&&n.isConnected&&n.getBoundingClientRect().width){const b=n.getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height/2,an=ov.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${X}px ${Y}px)`},{clipPath:`circle(0px at ${X}px ${Y}px)`}],{duration:380,easing:'cubic-bezier(.5,0,.3,1)'});an.onfinish=fine;an.oncancel=fine;return}}
+  if(!R&&!poi&&!fermo()){const n=ritorno();if(n&&n.isConnected&&n.getBoundingClientRect().width){const b=n.getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height/2,an=ov.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${X}px ${Y}px)`},{clipPath:`circle(0px at ${X}px ${Y}px)`}],{duration:380,easing:'cubic-bezier(.5,0,.3,1)'});an.onfinish=fine;an.oncancel=fine;return}}
   fine();
 }
 function riapriRegole(){
@@ -676,40 +684,22 @@ function riapriRegole(){
 /* ---------- contenuti extra (a tutto schermo, come le tappe) ---------- */
 function htmlExtra(){
   const n=S.extra;
-  if(n==='dizionario'){
-    return `<p class="intro">Le parole del corso, con romanizzazione (Revised Romanization), traduzione ed esempio. Cerca in coreano, in lettere latine o in italiano.</p><form class="filtri" id="f-diz" data-memoria="no" role="search"><label for="q-diz" class="salta">Cerca una parola</label><input id="q-diz" type="search" placeholder="예: 학생, hanguk, grazie…" autocomplete="off" spellcheck="false"><label for="lv-diz" class="salta">Livello</label><select id="lv-diz"><option value="">Tutti i livelli</option><option value="Hangul">Hangul</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option></select></form><p class="conta" id="conta-diz" role="status"></p><ul class="voci" id="ris-diz"></ul><p class="nota-pronta">Il dizionario raccoglie il lessico del corso (unità e alfabeto). Non è un dizionario completo della lingua coreana.</p>`;
-  }
   if(n==='esami'){
     const E=window.ESAME||{intro:'',topik:[],esempiIntro:'',esempi:[]},c=CORSO();
-    return `<p class="intro">${esc(E.intro)}</p><section class="blocco"><h2>Il TOPIK in breve</h2>${(E.topik||[]).map(b=>`<div class="scheda-c" style="margin-top:12px"><h2>${esc(b.titolo)}</h2>${b.righe.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}</div>`).join('')}<div class="avviso-box"><b>Da sapere</b>Il corso non è affiliato al TOPIK e non rilascia certificati. Date, quote e iscrizioni cambiano da paese a paese: controlla il sito ufficiale <a href="https://www.topik.go.kr/" rel="noopener">topik.go.kr</a>.</div></section><section class="blocco"><h2>Le prove di livello del corso</h2><p class="intro">Ogni prova pesca fino a 10 esercizi dalle unità pronte del livello. È superata con almeno il 70% di risposte giuste. I risultati si salvano sul dispositivo.</p><div class="esami-grilla">${c.livelli.map(l=>{const es=P.esami[l.id],pr=l.unita.length;return `<div class="esame-c"><h3>Prova di livello ${esc(l.id)}</h3><p>${esc(l.titolo)} · ${pr} ${pr===1?'unità pronta':'unità pronte'}</p>${es?`<span class="esito-es">Ultimo esito: ${es.punti}/${es.tot}</span>`:''}<button type="button" class="b2" data-esame="${esc(l.id)}">Inizia la prova di livello</button></div>`}).join('')}</div></section><section class="blocco"><h2>Esempi di prove TOPIK</h2><p class="intro">${esc(E.esempiIntro)}</p><div class="sbo"><button type="button" class="b1" data-topik>Fai gli esempi TOPIK</button></div></section>`;
+    return `<p class="intro">${esc(E.intro)}</p><section class="blocco"><h2>Il TOPIK in breve</h2>${(E.topik||[]).map(b=>`<div class="scheda-c" style="margin-top:12px"><h2>${esc(b.titolo)}</h2>${b.righe.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join('')}</div>`).join('')}<div class="avviso-box"><b>Da sapere</b>Il corso non è affiliato al TOPIK e non rilascia certificati. Date, quote e iscrizioni cambiano da paese a paese: controlla il sito ufficiale <a href="https://www.topik.go.kr/" rel="noopener">topik.go.kr</a>.</div></section><section class="blocco"><h2>Le prove di livello del corso</h2><p class="intro">Ogni prova pesca 20 esercizi da tutte le unità del livello, e ogni volta cambia. È superata con almeno il 70% di risposte giuste. I risultati si salvano sul dispositivo.</p><div class="esami-grilla">${c.livelli.map(l=>{const es=P.esami[l.id],pr=l.unita.length;return `<div class="esame-c"><h3>Prova di livello ${esc(l.id)}</h3><p>${esc(l.titolo)} · ${pr} ${pr===1?'unità':'unità'}</p>${es?`<span class="esito-es">Ultimo esito: ${es.punti}/${es.tot}</span>`:''}<button type="button" class="b2" data-esame="${esc(l.id)}">Inizia la prova di livello</button></div>`}).join('')}</div></section><section class="blocco"><h2>Esempi di prove TOPIK</h2><p class="intro">${esc(E.esempiIntro)}</p><div class="sbo"><button type="button" class="b1" data-topik>Fai gli esempi TOPIK</button></div></section>`;
   }
   if(n==='letture'){
     const L=window.LETTURE||{intro:'',testi:[]};
     return `<p class="intro">${esc(L.intro)}</p>`+L.testi.map(t=>{
       let pk=0;const fatta=!!P.sez['lettura:'+t.id];
-      return `<article class="scheda-c" id="${esc(t.id)}"><p class="occhiello">${esc(t.autoreIt)} · ${esc(t.anno)}</p><h2><span lang="ko" class="ko-t">${esc(t.titolo)}</span><span>${esc(t.titoloIt)}</span></h2><p class="it">${esc(t.autore)}, <i>${esc(t.titolo)}</i> (${esc(t.anno)})</p><div class="poesia" id="poesia-${esc(t.id)}">${t.strofe.map(s=>'<div class="strofa">'+s.ko.map(riga=>`<p class="verso" lang="ko" data-ko="${esc(riga)}"${clipAttr('poesia-'+t.id+'-'+(pk++))}>${esc(riga)}</p>`).join('')+'</div>').join('')}</div><div class="strumenti-voce"><button type="button" class="parla" data-sequenza="#poesia-${esc(t.id)} .verso" data-eti="Ascolta la poesia" aria-pressed="false">${ic('audio')}<span>Ascolta la poesia</span></button></div><h3 style="font-size:18px;margin-top:18px">Traduzione italiana</h3>${t.strofe.map(s=>'<div class="versi-it">'+s.it.map(r=>`<p class="verso-it">${esc(r)}</p>`).join('')+'</div>').join('')}${t.note&&t.note.length?`<h3 style="font-size:18px;margin-top:18px">Note linguistiche e culturali</h3><ul class="note-l">${t.note.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t.parole&&t.parole.length?`<h3 style="font-size:18px;margin-top:18px">Parole chiave</h3><div class="parole-c">${t.parole.map(w=>`<span class="parola-c"><span lang="ko">${esc(w.ko)}</span><span class="rom">${esc(w.rom)}</span> · ${esc(w.it)}</span>`).join('')}</div>`:''}<p class="licenza"><b>Fonte e licenza.</b> ${t.licenza}</p><div class="sbo"><button type="button" class="b2" data-segna="lettura:${esc(t.id)}" aria-pressed="${fatta?'true':'false'}">${fatta?ic('ok')+'Testo letto':'Segna come letto'}</button></div></article>`;
+      return `<article class="scheda-c" id="${esc(t.id)}"><p class="occhiello">${esc(t.autoreIt)} · ${esc(t.anno)}</p><h2><span lang="ko" class="ko-t">${esc(t.titolo)}</span><span>${esc(t.titoloIt)}</span></h2><p class="it">${esc(t.autore)}, <i>${esc(t.titolo)}</i> (${esc(t.anno)})</p><div class="poesia" id="poesia-${esc(t.id)}">${t.strofe.map(s=>'<div class="strofa">'+s.ko.map(riga=>`<p class="verso" lang="ko" data-ko="${esc(riga)}"${clipAttr('poesia-'+t.id+'-'+(pk++))}>${esc(riga)}</p>`).join('')+'</div>').join('')}</div><div class="strumenti-voce"><button type="button" class="parla" data-sequenza="#poesia-${esc(t.id)} .verso" data-eti="Ascolta la poesia" aria-pressed="false">${ic('audio')}<span>Ascolta la poesia</span></button></div><h3 style="font-size:18px;margin-top:18px">Traduzione italiana</h3>${t.strofe.map(s=>'<div class="versi-it">'+s.it.map(r=>`<p class="verso-it">${esc(r)}</p>`).join('')+'</div>').join('')}${t.note&&t.note.length?`<h3 style="font-size:18px;margin-top:18px">Note linguistiche e culturali</h3><ul class="note-l">${t.note.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${t.parole&&t.parole.length?`<h3 style="font-size:18px;margin-top:18px">Parole chiave</h3><div class="parole-c">${t.parole.map(w=>`<span class="parola-c"><span lang="ko">${esc(w.ko)}</span><span class="rom">${esc(LG.rom(w.ko))}</span> · ${esc(w.it)}</span>`).join('')}</div>`:''}<p class="licenza"><b>Fonte e licenza.</b> ${t.licenza}</p><div class="sbo"><button type="button" class="b2" data-segna="lettura:${esc(t.id)}" aria-pressed="${fatta?'true':'false'}">${fatta?ic('ok')+'Testo letto':'Segna come letto'}</button></div></article>`;
     }).join('');
   }
   if(n==='cultura'){
     const C=window.CULTURA||{intro:'',schede:[]};
-    return `<p class="intro">${esc(C.intro)}</p>`+C.schede.map(s=>`<article class="scheda-c"><p class="occhiello">${esc(s.occhiello)}</p><h2><span>${esc(s.titolo)}</span>${s.ko?`<span lang="ko" class="ko-t">${esc(s.ko)}</span>`:''}</h2>${s.paragrafi.map(p=>`<p>${p}</p>`).join('')}${s.parole&&s.parole.length?`<div class="parole-c">${s.parole.map(w=>`<span class="parola-c"><span lang="ko">${esc(w.ko)}</span><span class="rom">${esc(w.rom)}</span> ${esc(w.it)}${parlaBtn(w.ko)}</span>`).join('')}</div>`:''}</article>`).join('');
+    return `<p class="intro">${esc(C.intro)}</p>`+C.schede.map(s=>`<article class="scheda-c" id="cu-${esc(s.id)}"><p class="occhiello">${esc(s.occhiello)}</p><h2><span>${esc(s.titolo)}</span>${s.ko?`<span lang="ko" class="ko-t">${esc(s.ko)}</span>`:''}</h2>${s.paragrafi.map(p=>`<p>${p}</p>`).join('')}${s.parole&&s.parole.length?`<div class="parole-c">${s.parole.map(w=>`<span class="parola-c"><span lang="ko">${esc(w.ko)}</span><span class="rom">${esc(LG.rom(w.ko))}</span> ${esc(w.it)}${parlaBtn(w.ko)}</span>`).join('')}</div>`:''}</article>`).join('');
   }
   return '';
-}
-function collegaExtra(){
-  if(!S||S.extra!=='dizionario')return;
-  const q=$('#q-diz'),lv=$('#lv-diz');if(!q||!lv)return;
-  const Mem=window.Memoria;q.value=Mem?(Mem.leggi('diz-q')||''):'';lv.value=Mem?(Mem.leggi('diz-lv')||''):'';
-  if(!window.DIZIONARIO){$('#conta-diz').textContent='';$('#ris-diz').innerHTML='<li class="voce"><p class="it">Carico il dizionario…</p></li>';return}
-  dizFiltra();
-}
-function dizFiltra(){
-  const q=$('#q-diz'),lv=$('#lv-diz'),D=window.DIZIONARIO||[],Mem=window.Memoria;if(!q||!lv)return;
-  const testo=q.value.trim().toLowerCase(),livello=lv.value;
-  if(Mem){Mem.ricorda('diz-q',q.value);Mem.ricorda('diz-lv',livello)}
-  const res=D.filter(v=>{if(livello&&v.liv!==livello)return false;if(!testo)return true;return (v.ko+' '+v.rom+' '+v.it).toLowerCase().indexOf(testo)!==-1});
-  $('#conta-diz').textContent=res.length===0?'Nessuna parola trovata.':res.length+(res.length===1?' parola trovata':' parole trovate');
-  $('#ris-diz').innerHTML=res.slice(0,200).map(v=>`<li class="voce"><div class="v-ko"><span class="ko" lang="ko">${esc(v.ko)}</span>${romHTML(v.rom)}${parlaBtn(v.ko)}<span class="etichetta">${esc(v.liv)}</span></div><p class="v-it">${esc(v.it)}</p>${v.exKo?`<div class="v-ex"><span class="ko" lang="ko">${esc(v.exKo)}</span><p class="it">${esc(v.exIt||'')}</p></div>`:''}</li>`).join('')+(res.length>200?'<li class="voce"><p class="it">Mostro le prime 200 parole: scrivi qualcosa per restringere la ricerca.</p></li>':'');
 }
 let ferma=0;
 async function scaricaTutto(btn){
@@ -717,10 +707,10 @@ async function scaricaTutto(btn){
   if(!ferma){ferma=1;return}
   if(!('caches' in window)){msg('Questo browser non permette di salvare i file per l’uso senza connessione.');return}
   ferma=0;bt('Ferma');
-  const L=[...(window.VOCE||[]).map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'dati/hangul.js?v='+VER,'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
+  const L=[...(window.VOCE||'').split(' ').map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'strumenti.js?v='+VER,'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
   let f=0,e=0;
   try{
-    const c=await caches.open('asva-core-offline');
+    const c=await caches.open('asva-core-voce-'+VOCEV);
     for(const u of L){
       if(ferma)break;
       try{if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(_){e++}
@@ -732,7 +722,7 @@ async function scaricaTutto(btn){
   bt(fin&&!e?'Scaricato':'Riprendi');ferma=1;
 }
 /* ---------- il viaggio: unità, tappe, sentiero ---------- */
-const X=[0,46,62,34,-14,-54,-60,-22,30,52,14],XX=i=>X[i]??Math.round(58*Math.sin(i*.8));
+const X=[0,46,62,34,-14,-54,-60,-22,30,52,14,-34,-58,-30],XX=i=>X[i]??Math.round(58*Math.sin(i*.8));
 const finita=i=>!!P.cartoline[tuttiIds()[i]];
 /* prove per saltare le unità: le domande vengono solo dalle unità che si saltano, in ordine */
 const base=()=>P.da!=null&&P.da>=0&&P.da<tuttiIds().length?P.da:P.v;
@@ -765,14 +755,14 @@ async function apriProva(T,da_){
   let z=c?c.z:null;
   if(!z){const giro=P.sal[T0.id]||0;P.sal[T0.id]=giro+1;z=componiProva(T0.u,T0.n,T0.scr,giro);if(!z.length){mostraAvviso('Non ci sono esercizi per questa prova.');return}P.corso[T0.id]={z,p:T0};salvaPSubito()}
   const per=new Map();T0.u.forEach((u,i)=>per.set(u,unita[i]));
-  const items=[];z.forEach(([u,k])=>{const un=per.get(u),ex=un&&un.esercizi[k];if(ex)items.push({ex,chiave:ids[u]+':e'+k,regole:un.grammatica,uji:u})});
+  const items=[];z.forEach(([u,k])=>{const un=per.get(u),ex=un&&un.esercizi[k];if(ex)items.push({ex,chiave:ids[u]+':e'+k,regole:typeof ex.t==='number'?[un.grammatica[ex.t]]:null,uji:u})});
   if(!items.length){delete P.corso[T0.id];salvaPSubito();mostraAvviso('Non ci sono esercizi per questa prova.');return}
   apriEsercizi({id:T0.id,mode:'salto',prova:T0,items,da:da_});
 }
 function parziale(b){if(!S||!S.prova)return;segnaSaltate(S.prova.u.filter(u=>u<b));salvaPSubito();poi=()=>vaiA(b,1);history.back()}
 /* ripasso: per oggi, libero e una sola unità */
-const chiaveUnita=k=>{const p=String(k).split(':');return p[0]==='hangul'?tuttiIds()[0]:p[0]};
-const chiaviUnita=u=>{const ids=tuttiIds(),id=ids[u];return Object.keys(P.rip).filter(k=>k.indexOf(id+':')===0||(u===0&&k.indexOf('hangul:')===0))};
+const chiaveUnita=k=>String(k).split(':')[0];
+const chiaviUnita=u=>{const ids=tuttiIds(),id=ids[u];return Object.keys(P.rip).filter(k=>k.indexOf(id+':')===0)};
 const unitaRipasso=()=>{const ids=tuttiIds();return [...new Set(Object.keys(P.rip).map(chiaveUnita))].map(id=>ids.indexOf(id)).filter(u=>u>=0).sort((a,b)=>a-b)};
 const lungaRip=(nu,nt)=>Math.min(30,Math.round(8+nu*1.5+nt/8));
 function ripV(){
@@ -780,7 +770,7 @@ function ripV(){
   document.title='Ripasso · asvakorean.';
   const ids=tuttiIds(),un=unitaRipasso(),nt=Object.keys(P.rip).length,fin=ids.filter((_,u)=>finita(u)).length,og=dovuti().length,n=Math.min(lungaRip(un.length,nt),Math.max(0,nt));
   const riga=(a,b)=>`<b>${a}</b><span>${b}</span>`;
-  $('#rip').innerHTML=`<div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><h1 tabindex="-1">Ripasso</h1>${!un.length?'<p class="t">Qui ritrovi quello che hai già imparato. Finisci la prima tappa di pratica e il ripasso comincia da lì.</p><button class="b1" type="button" data-tab="via" style="margin-top:20px">Torna all’unità</button>':`
+  $('#rip').innerHTML=`<div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><h1 tabindex="-1">Ripasso</h1>${!un.length?'<p class="t">Qui ritrovi quello che hai già imparato. Finisci la prima tappa e il ripasso comincia da lì.</p><button class="b1" type="button" data-tab="via" style="margin-top:20px">Torna all’unità</button>':`
 <div class="ctr"><p>${riga(fin,fin===1?'unità finita':'unità finite')}</p><p>${riga(nt,nt===1?'esercizio da ripassare':'esercizi da ripassare')}</p></div>
 <section class="rq"><h2>Per oggi</h2>${og?`<p>${og===1?'Un esercizio torna':og+' esercizi tornano'} adesso, prima che ${og===1?'si dimentichi':'si dimentichino'}.</p><button class="b1" type="button" data-s="RIP">Ripassa${og>24?' i primi 24':''}</button>`:'<p>Non c’è niente in scadenza. Quello che impari torna qui dopo qualche giorno.</p>'}</section>
 ${n?`<section class="rq"><h2>Ripasso libero</h2><button class="${og?'b2':'b1'}" type="button" data-ril="">${n} esercizi da ${un.length===1?'un’unità':un.length+' unità'}</button><p class="p t">Più strada fai, più il ripasso si allunga, fino a 30.</p></section>`:''}
@@ -798,33 +788,25 @@ async function apriLibero(q0,da_){
     apriEsercizi({id:'RIL',mode:'ripasso',items,da:da_});
   }catch(e){mostraAvviso('Il ripasso non si è caricato. Riprova tra poco.')}
 }
-function sezSub(u,k){
-  if(!u)return '';
-  if(k==='lez')return u.lezione.sottotitolo||'Ascolta e leggi';
-  if(k==='gram')return u.grammatica.length===1?u.grammatica[0].titolo:'Regole ed esempi';
-  if(k==='voc')return u.vocabolario.length+' parole';
-  if(k==='lett')return u.lettura.titolo;
+function sezSub(id,s){
+  const m=CORSO().unita[id]||{},k=s.k;
+  if(k==='voc')return m.v+' parole';
+  if(k==='lez')return 'Ascolta e capisci';
+  if(k==='lett')return 'Un testo intero';
   if(k==='scritta')return 'Scrivi in coreano';
-  if(k==='esercizi')return u.esercizi.length+' esercizi';
-  if(k==='prova'){const p=P.prove[u.id];return p?'Esito '+p.punti+'/'+p.tot:'Domande in ordine nuovo'}
-  return '';
+  if(k==='prova'){const p=P.prove[id];return p?'Ultimo esito '+p.punti+'/'+p.tot:'Si passa con il 70%'}
+  return s.br?s.br[0].toUpperCase()+s.br.slice(1):'';
 }
+const lasciata=(id,k)=>!!leggiJSON(CHIAVE_QUI,{})[id+':'+k];
 function TV(i){
-  const ids=tuttiIds(),id=ids[i],u=window.UNITA&&UNITA[id],l=luogoDi(id)||{},L=[];
-  if(i===0)((window.HANGUL&&window.HANGUL.lezioni)||[]).forEach(h=>{
-    const ok=!!(P.sez['hangul:'+h.id+':testo']&&P.sez['hangul:'+h.id+':esercizi']);
-    L.push({k:'h:'+h.id,t:h.titolo,g:'bocca',sub:'Alfabeto Hangul · '+(h.breve||''),ok});
-  });
-  SEZIONI.forEach(s=>L.push({k:s[0],t:s[1],g:s[2],sub:sezSub(u,s[0]),ok:!!P.sez[id+':'+s[0]]}));
+  const id=tuttiIds()[i],l=luogoDi(id)||{},L=SEZ(id).map(s=>({...s,sub:lasciata(id,s.k)?'Lasciata a metà':sezSub(id,s),ok:!!P.sez[id+':'+s.k]}));
   L.push({k:'',t:'Cartolina',g:finita(i)?'cart':'chiuso',sub:l.it||'',ok:finita(i),cart:i});
   return L;
 }
 const pross=()=>TV(P.v).find(t=>!t.ok&&t.cart==null);
-function cta(t){
-  const id=tuttiIds()[P.v],u=window.UNITA&&UNITA[id];
-  if((t.k==='esercizi'||t.k==='prova')&&u&&u.esercizi.some((_,j)=>P.es[id+':e'+j]!==undefined))return 'Riprendi';
-  return 'Comincia';
-}
+const cta=t=>(lasciata(tuttiIds()[P.v],t.k)?'Riprendi: ':'Comincia: ')+(t.br&&t.k[0]==='g'?t.br:t.t);
+/* il sentiero si apre dove sei arrivato */
+function portaOra(dolce){const n=$('.nd.ora button');if(!n||vista==='rip'||M.ape)return;const b=n.getBoundingClientRect(),y=b.top+scrollY-innerHeight*.38;if(b.top>90&&b.bottom<innerHeight-190)return;scrollTo({top:Math.max(0,y),behavior:dolce&&!fermo()?'smooth':'instant'})}
 function via(){
   const l=TV(P.v),n=l.findIndex(t=>!t.ok);
   return `<div class="via" id="via"><svg aria-hidden="true"><path id="v0"/><path id="v1"/><path id="v3"/></svg>`+
@@ -839,7 +821,7 @@ function dopoRiva(){
   const l=luogoDi(idn)||{},m=CORSO().unita[idn]||{};
   return `<div id="acqua"></div><div id="terra"><button id="pros" data-oltre aria-label="Unità ${v+2}, ${esc(m.titolo||'')}, sulla mappa">${v+2}</button><p class="t">Prossima fermata, ${esc(l.it||'')}</p><h2>${esc(m.titolo||idn)}</h2><p>${esc(m.sottotitolo||'')}</p><button class="${f?'b1':'b2'}" data-passa style="width:100%;margin-top:20px">Passa alla prossima</button></div>`;
 }
-const vai=()=>{const p=pross();return `<div class="giu">${p?`<button class="b1" data-s="${p.k}" data-cta>${cta(p)}: ${esc(p.t)}</button>`:P.v<tuttiIds().length-1?'<button class="b1" data-passa>Passa alla prossima</button>':''}</div>`};
+const vai=()=>{const p=pross();return `<div class="giu">${p?`<button class="b1" data-s="${p.k}" data-cta>${esc(cta(p))}</button>`:P.v<tuttiIds().length-1?'<button class="b1" data-passa>Passa alla prossima</button>':''}</div>`};
 const logo='<span class="mk"><i>a</i>sva<i>k</i>orean.</span>';
 const PAL={A1:['#dcebf5','#cfe2ef','#bcd6e8','#a8c8de','#95b9d2'],A2:['#ddf0ea','#c8e6dc','#b0d8cb','#98c8b8','#82b8a6'],B1:['#fdf0d8','#f7e3bd','#eed3a0','#e2c184','#d4b06d'],B2:['#e7e0f5','#d9cff0','#c9bce6','#b8a8db','#a691cf'],C1:['#fae5e3','#f3d2cf','#e9bfbb','#dfaba6','#d3948e']};
 const mixHex=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
@@ -860,7 +842,7 @@ function dipingi(){
       if(ul&&t&&fine&&window.DISEGNI){
         const b=ul.getBoundingClientRect(),ti=t.getBoundingClientRect(),fe=fine.getBoundingClientRect();
         const l=luogoDi(tuttiIds()[P.v])||{cielo:'giorno',scena:'citta'};
-        p.innerHTML=DISEGNI.sfondo(l,W,H,{yb:Math.round(fe.top-r.top),yt:Math.round(ti.top-r.top)-16,px:Math.round(b.left+b.width/2-r.left),occ:$$('#via .nd button,#via .et').map(n=>{const q=n.getBoundingClientRect();return [q.left-r.left-4,q.top-r.top-4,q.right-r.left+4,q.bottom-r.top+4]})},scuro());
+        p.innerHTML=DISEGNI.sfondo(l,W,H,{m:MEZ[P.v]||'t',yb:Math.round(fe.top-r.top),yt:Math.round(ti.top-r.top)-16,px:Math.round(b.left+b.width/2-r.left),occ:$$('#via .nd button,#via .et').map(n=>{const q=n.getBoundingClientRect();return [q.left-r.left-4,q.top-r.top-4,q.right-r.left+4,q.bottom-r.top+4]})},scuro());
       }
     }
   }
@@ -896,7 +878,7 @@ function casa(k){
   const ids=tuttiIds(),v=Math.min(P.v,ids.length-1);P.v=v;
   const id=ids[v],u=(window.UNITA&&UNITA[id])||CORSO().unita[id]||{},l=luogoDi(id)||{};
   unitaVista=(window.UNITA&&UNITA[id])?id:'';
-  $('#casa').innerHTML=`<div class="fio f-riva"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${u.rom?' · '+esc(u.rom):''}</p></div>${fascia()}${via()}</div>${vai()}</div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
+  $('#casa').innerHTML=`<div class="fio f-riva"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${' · '+esc(LG.rom(u.titoloKo||''))}</p></div>${fascia()}${via()}</div>${vai()}</div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
   document.title=(u.titolo||'Coreano')+' · asvakorean.';
   barraGiu();
   if(vista==='rip'){ripV();return}
@@ -909,7 +891,7 @@ function nota(i,fine){
   const l=luogoDi(id),u=CORSO().unita[id]||{},g=P.cartoline[id];
   if(!l||!g)return;
   const dl=$('#cd'),qui=fine||(i===P.v&&finita(i));
-  $('#cdi').innerHTML=`<article class="nota ${fine?'nuova':''}"><div class="fot">${DISEGNI.paesaggio(l)}${DISEGNI.timbro(l,i+1)}</div><p class="t">Unità ${i+1}, ${esc(l.it)}</p><h2 tabindex="-1">Cartolina da ${esc(l.it)}</h2><p class="tx">${esc(l.testo||'')}</p><p class="par"><b lang="ko">${esc(l.ko||'')}</b><span>${esc(u.titolo||'')}</span></p><p class="fo">Raccolta il ${dataBreve(g)}.</p><div class="sbo">${qui&&i<ids.length-1?`<button class="b2" data-chc>Resta qui</button><button class="b1" data-passa>Passa alla prossima</button>`:`<button class="b2" data-nota="${i-1}" ${i<=0?'disabled':''} aria-label="Cartolina precedente">${ic('ind')}</button><button class="b1" data-chc>Chiudi</button><button class="b2" data-nota="${i+1}" ${i>=ids.length-1||!P.cartoline[ids[i+1]]?'disabled':''} aria-label="Cartolina successiva">${ic('av')}</button>`}</div></article>`;
+  $('#cdi').innerHTML=`<article class="nota ${fine?'nuova':''}"><div class="fot">${DISEGNI.paesaggio(l)}${DISEGNI.timbro(l,i+1)}</div><p class="t">Unità ${i+1}, ${esc(l.it)}</p><h2 tabindex="-1">Cartolina da ${esc(l.it)}</h2><p class="tx">${esc(l.testo||'')}</p>${l.scheda?`<button type="button" class="b2 st-f" data-extra="cultura" data-punto="${l.scheda}">Approfondisci</button>`:''}<p class="par"><b lang="ko">${esc(l.ko||'')}</b><span>${esc(u.titolo||'')}</span></p><p class="fo">Raccolta il ${dataBreve(g)}.</p><div class="sbo">${qui&&i<ids.length-1?`<button class="b2" data-chc>Resta qui</button><button class="b1" data-passa>Passa alla prossima</button>`:`<button class="b2" data-nota="${i-1}" ${i<=0?'disabled':''} aria-label="Cartolina precedente">${ic('ind')}</button><button class="b1" data-chc>Chiudi</button><button class="b2" data-nota="${i+1}" ${i>=ids.length-1||!P.cartoline[ids[i+1]]?'disabled':''} aria-label="Cartolina successiva">${ic('av')}</button>`}</div></article>`;
   if(!dl.open)dl.showModal();
   dl.scrollTop=0;
   const h=$('#cdi h2');if(h)h.focus({preventScroll:true});
@@ -938,11 +920,13 @@ function tess2(i){
   if(finita(i))return `<button class="mcar" data-nota="${i}"><span class="mi">${DISEGNI.paesaggio(l)}</span><span><small>Cartolina</small>${esc(l.it||'')}</span>${ic('av')}</button>`;
   return `<p class="mcar ch0"><span class="mi">${ic('chiuso')}</span><span><small>Cartolina</small>Arriva a fine unità</span></p>`;
 }
+/* titolo, titolo coreano, argomento, luogo */
+const UN=tuttiIds().map(id=>{const m=CORSO().unita[id],l=luogoDi(id)||{};return[m.titolo,m.titoloKo,m.sottotitolo,l.it,l.x,l.y]});
 const M=(()=>{
   let ape=0,da=null,W=0,H=0,D=1,Dm=2,cam={x:470,y:620,k:1},sel={t:'u',i:0},ani=0,vel=null,giu=new Map,mos=0,tick=0,posaT=0,qui=[],cv=null,cx=null;
   let vg=null,rg=null;
   const el=()=>$('#mp'),ids=()=>tuttiIds(),luogo=i=>luogoDi(ids()[i])||{x:470,y:620,it:''},pos=i=>{const l=luogo(i);return[l.x,l.y]};
-  const LIV=[[0,4],[4,8],[8,12],[12,15],[15,18]],KMAX=3.2,SB=[310.6,349.8,599.4,916.4],SM=28;
+  const LIV=CORSO().livelli.reduce((o,l)=>{const a=o.length?o.at(-1)[1]:0;o.push([a,a+l.unita.length]);return o},[]),KMAX=3.2,SM=28,TU=Object.values(LUOGHI().elenco),SB=[Math.min(...TU.map(l=>l.x)),Math.min(...TU.map(l=>l.y)),Math.max(...TU.map(l=>l.x)),Math.max(...TU.map(l=>l.y))];
   /* tutti i luoghi stanno in SB; da lontano, se la vista è più larga del Paese, la carta si centra sul Paese */
   const assesta=c=>{const k=tieniK(c.k),w=W/2/k,h=H/2/k;let x=c.x,y=c.y;if(k<=1.6&&2*w>SB[2]-SB[0]+2*SM)x=(SB[0]+SB[2])/2;if(k<=1.6&&2*h>SB[3]-SB[1]+2*SM)y=(SB[1]+SB[3])/2;return{x:Math.min(840,Math.max(40,x)),y:Math.min(1100,Math.max(200,y)),k}};
   /* i riquadri: un foglio intero leggero (FX,FY,FW,FH in unità della mappa), poi riquadri medi e di dettaglio; si scaricano solo quando si vedono */
@@ -981,7 +965,7 @@ const M=(()=>{
   /* paralleli e meridiani, con i gradi sul bordo */
   let ret_;const RET=()=>ret_??=(()=>{const o=[];const f=(g,v,t)=>{const p=[];if(g==='p')for(let l=121;l<=135;l+=1)p.push(geo(l,v));else for(let l=32;l<=40;l+=1)p.push(geo(v,l));const d=new Path2D;p.forEach((q,i)=>i?d.lineTo(...q):d.moveTo(...q));o.push({g,v,t,p,d})};for(let v=34;v<=38;v+=2)f('p',v,v+'°');for(let v=126;v<=130;v+=2)f('m',v,v+'°');return o})();
   function reticolo(k,n){cx.save();inMappa();const ink=n?'#8fc0df':'#2f6a8c';for(const o of RET()){cx.strokeStyle=ink;cx.globalAlpha=n?.2:.26;cx.lineWidth=1/k;cx.stroke(o.d)}cx.restore();cx.setTransform(D,0,0,D,0,0);
-    cx.globalAlpha=.8;cx.fillStyle=ink;cx.font='600 12px Nunito,system-ui';cx.textBaseline='alphabetic';const lib=(x,y)=>!(y<58&&(Math.abs(x-W/2)<140||x>W-126))&&!(x>W-70&&y<232)&&!(x>W-110&&y>H-192)&&!(x<130&&y>H-52);for(const o of RET()){const q=o.p.map(a=>P2(...a));for(let i=1;i<q.length;i++){const[a,b]=q[i-1],[e,f]=q[i];if(o.g==='p'&&a<=7&&e>7){const yy=b+(f-b)*(7-a)/(e-a)-4;if(lib(7,yy)){cx.textAlign='left';cx.fillText(o.t,7,yy)}}if(o.g==='m'&&(b-74)*(f-74)<0&&a>-20&&a<W+20){const xx=a+(e-a)*(74-b)/(f-b)+4;if(lib(xx,74)){cx.textAlign='left';cx.fillText(o.t,xx,74)}}}}cx.globalAlpha=1}
+    cx.globalAlpha=.8;cx.fillStyle=ink;cx.font='600 12px Nunito,system-ui';cx.textBaseline='alphabetic';const lib=(x,y)=>!(y<58&&(Math.abs(x-W/2)<140||x>W-126))&&!(x>W-70&&y<232)&&!(x>W-110&&y>H-264)&&!(x<130&&y>H-52);for(const o of RET()){const q=o.p.map(a=>P2(...a));for(let i=1;i<q.length;i++){const[a,b]=q[i-1],[e,f]=q[i];if(o.g==='p'&&a<=7&&e>7){const yy=b+(f-b)*(7-a)/(e-a)-4;if(lib(7,yy)){cx.textAlign='left';cx.fillText(o.t,7,yy)}}if(o.g==='m'&&(b-74)*(f-74)<0&&a>-20&&a<W+20){const xx=a+(e-a)*(74-b)/(f-b)+4;if(lib(xx,74)){cx.textAlign='left';cx.fillText(o.t,xx,74)}}}}cx.globalAlpha=1}
   /* nomi geografici: nome, longitudine, latitudine, tipo, zoom minimo, metri */
   const NG=[['MAR GIALLO',124.9,36.1,'m',0],['MAR ORIENTALE',130.7,36.9,'m',0],['STRETTO DI COREA',128.2,34.0,'m',.7],['COREA DEL NORD',126.9,39.4,'s',0],['GIAPPONE',132.6,34.5,'s',0],['CINA',122.1,36.8,'s',.5],['Monti Taebaek',128.8,37.45,'r',1.2],['Monti Sobaek',127.95,36.6,'r',1.3],['Monte Seorak',128.465,38.12,'p',1.3,1708],['Hallasan',126.55,33.36,'p',1.4,1947],['Monte Jiri',127.73,35.33,'p',1.5,1915],['Han',127.72,37.42,'f',1.9],['Nakdong',128.55,35.6,'f',1.9]];
   let ng_;function nomi(k,n,oc){ng_??=NG.map(o=>({n:o[0],q:geo(o[1],o[2]),t:o[3],a:o[4],h:o[5]}));const ST={m:['italic 600 ',15,n?'#7fb2d0':'#2f7196',3],s:['700 ',15,n?'#8798a4':'#8a8f8c',5],r:['italic 600 ',13.5,n?'#d8c39a':'#80613a',1.5],f:['italic 600 ',12.5,n?'#9fd0ea':'#23688f',0],p:['600 ',12.5,n?'#e6dcc8':'#5b4630',0]},al=n?'#101c26':'#fffdf6';
@@ -1000,7 +984,7 @@ const M=(()=>{
     /* luoghi: da lontano i punti sono più piccoli, perché le città vicine non si coprano */const d=k<.5?Math.max(10,k*34):Math.min(34,12+k*10),oc=[],dentro=(x,y)=>x>-60&&y>-60&&x<W+60&&y<H+60;qui=[];cx.textAlign='center';cx.textBaseline='middle';
     for(let i=0;i<ids().length;i++){const[x,y]=P2(...pos(i));if(!dentro(x,y))continue;const se=sel.i===i,l=se?Math.max(d,20):d;oc.push([x-l/2,y-l/2,l,l,i]);qui.push(['u'+i,x,y]);if(se){cx.fillStyle='#eaa53c';cx.beginPath();cx.arc(x,y,l/2+7,0,7);cx.fill();cx.fillStyle=n?'#0f1b28':'#fff';cx.beginPath();cx.arc(x,y,l/2+3,0,7);cx.fill()}qd(x,y,l,l/2,finita(i)?C.pi:i===P.v?C.fj:C.s);if(k>=.72||se){if(finita(i))icona('ok',x,y,l*.5,C.su);else{cx.font='700 '+Math.min(14,l*.56)+'px Nunito,system-ui';cx.fillStyle=i===P.v?C.su:C.ink;cx.fillText(i+1,x,y+1)}}}
     /* riquadri dei comandi sopra la mappa e tracciato: le scritte non ci finiscono sotto */
-    const ov=[[Math.max(0,W/2-130),0,Math.min(W,W/2+130),62],[W-116,0,W,62],[W-64,62,W,222],[W-104,H-182,W,H],W>=900?[W-156,H-56,W-24,H-14]:[10,H-46,116,H-8]];
+    const ov=[[Math.max(0,W/2-130),0,Math.min(W,W/2+130),62],[W-116,0,W,62],[W-64,62,W,222],[W-104,H-240,W,H],W>=900?[W-156,H-56,W-24,H-14]:[10,H-46,116,H-8]];
     ov.forEach(q=>oc.push([q[0],q[1],q[2]-q[0],q[3]-q[1],-2]));
     /* il tracciato non occupa i nomi, ma vicino a un luogo le strade si riuniscono: lì il nome può starci, con il suo alone */
     for(const o of ROT())for(let j=1;j<o.p.length;j++){const[a,b]=P2(...o.p[j-1]),[e,f]=P2(...o.p[j]),nn=Math.max(1,Math.round(Math.hypot(e-a,f-b)/10));for(let u=0;u<=nn;u++){const px=a+(e-a)*u/nn,py=b+(f-b)*u/nn;if(px>-12&&py>-12&&px<W+12&&py<H+12&&!qui.some(q=>Math.hypot(px-q[1],py-q[2])<18*k))oc.push([px-3,py-3,6,6,-1])}}
@@ -1110,8 +1094,8 @@ const M=(()=>{
 let dopoM=null,poi=null,vista='via',yVia=0;
 const dallaMappa=f=>{if(M.ape){dopoM=f;history.back()}else f()};
 /* ---- le tre sezioni in basso: Ripasso e Mappa ---- */
-/* due pulsanti tondi: ognuno apre la sua schermata e la richiude */
-const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
+/* tre pulsanti tondi: strumenti, ripasso e mappa */
+const barraGiu=()=>{const n=dovuti().length,m=!$('#mp').hidden,r=vista==='rip'&&!m,b=(k,q,t,i)=>`<button type="button" data-tab="${k}" class="${q?'su':''}" title="${q?'Chiudi':t}" aria-label="${q?'Chiudi '+(k==='rip'?'il ripasso':'la mappa'):t+(k==='rip'&&n?n===1?', un esercizio per oggi':`, ${n} esercizi per oggi`:'')}">${ic(q?'x':i)}${k==='rip'&&n&&!q?`<b class="nn" aria-hidden="true">${n>99?'99':n}</b>`:''}</button>`;$('#tab').innerHTML=`<button type="button" data-str="casa" title="Strumenti" aria-label="Strumenti: alfabeto, verbi, regole, dizionario">${ic('ga')}</button>`+b('rip',r,'Ripasso','ripasso')+b('mappa',m,'Mappa','mappa')};
 function vistA(v){if(v===vista){barraGiu();return}if(v==='rip')yVia=scrollY;vista=v;$('#casa').hidden=v==='rip';$('#rip').hidden=v!=='rip';casa();scrollTo(0,v==='rip'?0:yVia);if(v==='rip')$('#rip h1').focus({preventScroll:true})}
 const versoRip=()=>{history.pushState({r:1},'');vistA('rip')};
 function vaiTab(k){if(M.volo)return;if(k==='mappa'){M.ape?history.back():entraMappa();return}if(k==='via'||(vista==='rip'&&!M.ape)){history.back();return}if(M.ape){dopoM=versoRip;history.back();return}versoRip()}
@@ -1180,11 +1164,12 @@ const interr=(n,t,d)=>`<button type="button" class="int2" data-imp="${n}" role="
 function guida(ap){
   const y=$('#dl').scrollTop,err=contaErrori();
   $('#dli').innerHTML=`<div class="gui"><h2 tabindex="-1">Come funziona</h2>
-<p>Il corso è un viaggio in Corea del Sud. Ogni unità è un luogo, e ogni luogo ha sette tappe: lezione, regole, parole, lettura, scrittura, pratica e prova. All’inizio del viaggio ci sono anche le tre lezioni dell’alfabeto Hangul.</p>
-<ul><li>Segui il sentiero: Minji ti aspetta sulla tappa giusta. Non devi fare tutto in una volta, si riprende da dove eri.</li><li>Nelle lezioni e nelle letture tocca una frase o una parola per ascoltarla o per sapere che cosa vuol dire.</li><li>Quello che sbagli torna alla fine della tappa, e poi nel ripasso.</li><li>Quello che impari torna nel ripasso dopo qualche giorno, poi dopo qualche settimana: così resta.</li><li>In basso a destra ci sono due pulsanti tondi: Ripasso apre quello che c’è da riprendere oggi, un ripasso libero o di una sola unità; Mappa apre la mappa.</li><li>Sulla mappa tocca un luogo: si apre il menù a raggiera, con Guarda, la prova o la cartolina. Finita un’unità, ricevi una cartolina da quel luogo.</li><li>Quando passi a un’altra unità il viaggio si vede, in treno, in corriera o in aereo. Un tocco lo salta.</li><li>Puoi saltare le unità che non hai fatto con una prova: più unità salti, più domande ci sono e più alta è la soglia. Quello che sbagli torna nel ripasso.</li><li>Se guardi un’unità più avanti senza farla, in cima trovi il modo per tornare alla tua o per fare la prova.</li></ul>
+<p>Il corso è un viaggio in Corea del Sud: ${tuttiIds().length} città, dall’alfabeto al C1. In ogni unità trovi parole, un racconto, una regola alla volta con la sua pratica, una lettura, uno spazio per le tue frasi e una prova.</p>
+<ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso a destra ci sono tre pulsanti: Strumenti, Ripasso e Mappa. Gli strumenti si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Puoi saltare le unità con una prova più lunga. Le trovi toccando una città sulla mappa.</li></ul>
+<p class="t">Un corso a distanza porta lontano nella lettura e nelle regole. Per parlare con scioltezza servono anche le persone.</p>
 <h3>Voce</h3>${scelta('velocita','Velocità',[['0.75','Lenta'],['0.9','Calma'],['1','Normale'],['1.15','Svelta']])}${interr('autoAudio','Ascolta la risposta dopo ogni esercizio','Minji legge la frase giusta appena rispondi.')}
-<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio e i contenuti extra.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
-<h3>Lettura</h3>${scelta('tema','Tema',[['auto','Come il sito'],['light','Chiaro'],['dark','Scuro']])}${scelta('testo','Testo nelle lezioni',[['90','Piccolo'],['100','Normale'],['115','Grande'],['130','Più grande']])}${scelta('romanizzazione','Romanizzazione',[['true','Mostra'],['false','Nascondi']])}${interr('leggibile','Carattere ad alta leggibilità','Lettere più distinte fra loro e più spazio fra le parole.')}${interr('interlinea','Righe più distanziate','Più aria nei testi lunghi.')}${interr('contrasto','Contrasto più alto','Testi secondari e bordi più scuri.')}${interr('traduzioni','Italiano subito visibile','Nelle lezioni e nelle letture la traduzione compare senza chiederla.')}
+<div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 35 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
+<h3>Lettura</h3>${scelta('tema','Tema',[['auto','Come il sito'],['light','Chiaro'],['dark','Scuro']])}${scelta('testo','Testo nelle lezioni',[['90','Piccolo'],['100','Normale'],['115','Grande'],['130','Più grande']])}${scelta('romanizzazione','Romanizzazione',[['auto','Solo all’inizio'],['true','Sempre'],['false','Mai']])}${interr('leggibile','Carattere ad alta leggibilità','Lettere più distinte fra loro e più spazio fra le parole.')}${interr('interlinea','Righe più distanziate','Più aria nei testi lunghi.')}${interr('contrasto','Contrasto più alto','Testi secondari e bordi più scuri.')}${interr('traduzioni','Italiano subito visibile','Nelle lezioni e nelle letture la traduzione compare senza chiederla.')}
 <h3>Movimento</h3>${scelta('movimento','Animazioni',[['true','Come il sistema'],['false','Ridotte']])}
 <h3>Altri contenuti</h3><div class="sbo" style="flex-wrap:wrap"><button type="button" class="b2" data-extra="dizionario">${ic('diz')}Dizionario</button><button type="button" class="b2" data-extra="esami">${ic('esame')}Esami e TOPIK</button><button type="button" class="b2" data-extra="letture">${ic('libro')}Letture</button><button type="button" class="b2" data-extra="cultura">${ic('cultura')}Cultura</button>${err?`<button type="button" class="b2" data-extra="errori">${ic('ripasso')}Ripassa gli errori (${err})</button>`:''}</div>
 <h3>I tuoi progressi</h3><p>Restano solo su questo dispositivo, nel browser: niente account, niente invii. Se cancelli i dati del browser o cambi dispositivo, si riparte da capo.</p>
@@ -1198,21 +1183,21 @@ function guida(ap){
 }
 async function impClic(b){
   const n=b.dataset.imp,msg=t=>{const o=$('#impm');if(o)o.textContent=t};
-  if('v' in b.dataset){const v=b.dataset.v;IMP[n]=isNaN(+v)?v:+v;if(typeof IMP0[n]==='boolean')IMP[n]=(v==='true');salvaIMP();applica();return}
+  if('v' in b.dataset){const v=b.dataset.v;IMP[n]=isNaN(+v)?v:+v;if(typeof IMP0[n]==='boolean')IMP[n]=(v==='true');if(n==='romanizzazione')romSi=null;salvaIMP();applica();return}
   if(typeof IMP0[n]==='boolean'){IMP[n]=!IMP[n];salvaIMP();applica();return}
   if(n==='copia'){const t=$('#codice');try{await navigator.clipboard.writeText(t.value);msg('Codice copiato.')}catch(e){t.select();msg('Seleziona il testo e copialo a mano.')}return}
   if(n==='carica'){
     try{
       const o=JSON.parse($('#codice').value);
       if(!o||typeof o!=='object'||!o.sez||typeof o.sez!=='object'||!o.es||typeof o.es!=='object')throw 0;
-      P=normalizzaP(o);salvaPSubito();try{sessionStorage.removeItem(CHIAVE_QUI)}catch(e){}
+      P=normalizzaP(o);salvaPSubito();try{localStorage.removeItem(CHIAVE_QUI)}catch(e){}
       casa();msg('Progressi caricati.');
     }catch(e){msg('Questo codice non sembra valido.')}
     return;
   }
   if(n==='azzera'){
     if(!b.dataset.si){b.dataset.si='1';b.textContent='Sicuro? Tocca ancora per cancellare tutto';return}
-    P=normalizzaP({});salvaPSubito();try{sessionStorage.removeItem(CHIAVE_QUI)}catch(e){}
+    P=normalizzaP({});salvaPSubito();try{localStorage.removeItem(CHIAVE_QUI)}catch(e){}
     if($('#cd').open)$('#cd').close();
     casa();scrollTo(0,0);b.textContent='Ricomincia il corso da capo';delete b.dataset.si;msg('Fatto: si riparte da Seul.');
     return;
@@ -1230,9 +1215,10 @@ function unitaTutte(){
 }
 /* ---------- eventi ---------- */
 M.lega();
-$('#mqui').innerHTML=ic('qui');$('#esci').innerHTML=ic('x');$('#rego').innerHTML=ic('libro');
+$('#mqui').innerHTML=ic('qui');$('#esci').innerHTML=ic('x');$('#rego').innerHTML=ic('libro');$('#strO').innerHTML=ic('ga');
 
 document.addEventListener('click',ev=>{
+  {const k=ev.target.closest('.voce .ko,.esempio .ko,.frase .ko,.rr');if(k&&romVia()){const z=k.closest('.rr,.v-ex,.voce,.esempio,.frase');if(z)z.classList.add('mr')}}
   if(ev.target===$('#dl')||ev.target===$('#cd')){ev.target.close();return}
   if(rag&&ev.target.closest('#rag')&&!ev.target.closest('#rag button')){raggiVia();return}
   const a=ev.target.closest('a[href^="#/"]');
@@ -1248,6 +1234,17 @@ document.addEventListener('click',ev=>{
   if(!b||b.disabled)return;
   const d=b.dataset;
   if(d.parla)return;
+  if(d.str){strumenti(d.str);return}
+  if(d.st){STRUMENTI.clic(b);return}
+  if(d.k!=null&&b.closest('.tas')){STRUMENTI.premi(b,b.closest('#dl')?$('#st-tx'):$('#tx')||$('#testo'));return}
+  if('tasti' in d){IMP.tastiera=!IMP.tastiera;salvaIMP();b.setAttribute('aria-pressed',IMP.tastiera);mettiTastiera();if(IMP.tastiera)($('#tx')||$('#testo'))?.focus({preventScroll:true});return}
+  if('rom' in d){romSi=romVia();applica();return}
+  if('reg' in d){registra(b);return}
+  if('regs' in d){fermaSeq();const a=audioEl||(audioEl=new Audio());a.onended=a.onerror=null;a.src=S.x.u;a.play().catch(()=>{});return}
+  if(d.poi){const k=d.poi;poi=()=>apriSezione(k);history.back();return}
+  if('salta' in d){const it=S.items[S.i];verifica({g:1,tit:'Va bene, la ritrovi negli strumenti'});return}
+  if('jv' in d){S.x.w.pop();mostraPasso(false);return}
+  if(d.j!=null&&S&&!S.f){S.x.w.push(+d.j);mostraPasso(false);$('#st [data-j]:not([disabled])')?.focus({preventScroll:true});return}
   if('toggleIt' in d){IMP.traduzioni=IMP.traduzioni===false;salvaIMP();applica();return}
   if(d.tab){vaiTab(d.tab);return}
   if(d.rg){raggiClic(d.rg);return}
@@ -1261,7 +1258,7 @@ document.addEventListener('click',ev=>{
   if(d.elu!=null){if($('#dl').open)$('#dl').close();if(M.ape)M.unita(+d.elu);else M.apri({u:+d.elu});return}
   if(d.extra){
     const e=d.extra;if($('#dl').open)$('#dl').close();
-    if(e==='errori')apriRipasso('errori',b);else apriExtra(e,b);
+    if(e==='errori')apriRipasso('errori',b);else{if($('#cd').open)$('#cd').close();apriExtra(e,b,d.punto)}
     return;
   }
   if(d.esame){apriEsame(d.esame,b);return}
@@ -1287,7 +1284,7 @@ document.addEventListener('click',ev=>{
   if(!S||$('#ov').hidden)return;
   if('av' in d){if(S.mode==='leggi')fineContenuto();else avanti();return}
   if('ctr' in d){controlla();return}
-  if('sen' in d){S.x.s=1;mostraPasso(false);const it=S.items[S.i],cl=clipDiChiave(it.chiave);parla(it.ex.frase,false,cl||null);const t=$('#st [data-det]');if(t)t.focus({preventScroll:true});return}
+  if('sen' in d){S.x.s=1;mostraPasso(false);const it=S.items[S.i];parla(it.ex.frase);const t=$('#st [data-det]');if(t)t.focus({preventScroll:true});return}
   if('det' in d){verifica({g:1,tit:'Fatto!'});return}
   if('rip' in d){avanti(1);return}
   if(d.o!=null&&!S.f){S.x.o=+d.o;mostraPasso(false);const t=$(`#st [data-o="${d.o}"]`);if(t)t.focus({preventScroll:true});return}
@@ -1322,8 +1319,8 @@ document.addEventListener('click',ev=>{
     b.classList.add('attiva');
     if(!esito)return;
     const g=cercaGlossa(tok),w=pulisciParola(tok);
-    if(g){const v=g.voce;esito.innerHTML=`<span class="ko" lang="ko">${esc(v.ko||w)}</span>${v.rom?` <span class="rom inl">${esc(v.rom)}</span>`:''} · ${esc(v.it||'')}${g.forma?`<span class="nota-glossa">Nel testo: ${esc(tok)}, forma di ${esc(g.forma)}</span>`:''}`}
-    else esito.innerHTML=`<span class="ko" lang="ko">${esc(tok)}</span>: parola non nel glossario di questa unità. Tocca l’audio della frase oppure apri il Dizionario dalla Guida.`;
+    if(g){const v=g.voce;esito.innerHTML=`<span class="ko" lang="ko">${esc(v.ko||w)}</span> <span class="rom inl">${esc(LG.rom(v.ko||w))}</span> · ${esc(v.it||'')}${g.forma?`<span class="nota-glossa">Nel testo: ${esc(tok)}, forma di ${esc(g.forma)}</span>`:''}`}
+    else esito.innerHTML=`<span class="ko" lang="ko">${esc(tok)}</span>: parola non nel glossario di questa unità. Cercala nel Dizionario, tra gli strumenti.`;
     return;
   }
 });
@@ -1331,10 +1328,7 @@ document.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.id==='tx'){if(S&&!S.f){S.x.t=t.value;piede()}return}
   if(t.id==='testo'){if(S&&S.u){S.x.t=t.value;P.scritti[S.u.id]=t.value;salvaP();const st=$('#salvato-stato');if(st)st.textContent='Testo salvato su questo dispositivo.';piede()}return}
-  if(t.id==='q-diz'){dizFiltra()}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='lv-diz')dizFiltra()});
-document.addEventListener('submit',ev=>{if(ev.target.id==='f-diz')ev.preventDefault()});
 document.addEventListener('keydown',ev=>{
   if((ev.key==='Enter'||ev.key===' ')&&ev.target&&ev.target.matches&&ev.target.matches('.rr[role=button]')){ev.preventDefault();ev.target.click();return}
   if(ev.key==='Escape'){
@@ -1342,7 +1336,7 @@ document.addEventListener('keydown',ev=>{
     if(!$('#ov').hidden||M.ape||M.volo){history.back();return}
     fermaSeq();return;
   }
-  if(ev.key==='Enter'&&ev.target&&ev.target.id==='tx'&&S&&!S.f){ev.preventDefault();const it=S.items[S.i];if(it&&it.ex&&pronto(it.ex))controlla();return}
+  if(ev.key==='Enter'&&ev.target&&ev.target.id==='tx'&&S&&!S.f&&!ev.isComposing){ev.preventDefault();const it=S.items[S.i];if(it&&it.ex&&pronto(it.ex))controlla();return}
   if(ev.key==='Tab'&&M.ape&&!$('#dl').open&&$('#ov').hidden&&!M.volo){
     const R=$('#rag'),rA=rag&&!R.hidden,f=(rA?$$('#rag .op'):$$('#mp button,#tab button')).filter(n=>rA||(!n.closest('#rag')&&n.offsetParent&&getComputedStyle(n).visibility!=='hidden'));if(!f.length)return;
     const i=f.indexOf(document.activeElement);
@@ -1370,6 +1364,6 @@ addEventListener('pageshow',ev=>{if(ev.persisted){applica();if(!S&&!M.ape)casa()
 applica();
 caricaVoci();
 if(history.state&&history.state.r){vista='rip';$('#casa').hidden=true;$('#rip').hidden=false;yVia=0}
-casa();
+history.scrollRestoration='manual';casa();portaOra();
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

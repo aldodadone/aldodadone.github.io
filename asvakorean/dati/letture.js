@@ -5,12 +5,12 @@ window.LETTURE = {
     {
       id: 'hwangjini', titolo: '동짓달 기나긴 밤을', titoloIt: 'La lunga notte del solstizio d’inverno', autore: '황진이', autoreIt: 'Hwang Jini (XVI secolo)', anno: 'XVI secolo',
       strofe: [
-        { ko: ['동짓달 기나긴 밤을 한 허리를 버혀 내어', '춘풍 니불 아래 서리서리 넣었다가', '어론 님 오신 날 밤이여든 구뷔구뷔 펴리라'], it: ['La lunga notte del dodicesimo mese la taglierei in due metà,', 'sotto una coperta di vento di primavera la piegherei piano piano;', 'e quando tornerà l’amato, la notte in cui verrà, la stenderei tutta, adagio adagio.'] }
+        { ko: ['동짓달 기나긴 밤을 한 허리를 버혀 내어', '춘풍 니불 아래 서리서리 넣었다가', '어론 님 오신 날 밤이여든 구뷔구뷔 펴리라'], it: ['Della lunga notte del solstizio taglierei via il mezzo,', 'sotto la coperta del vento di primavera l’arrotolerei giro dopo giro,', 'e la notte in cui verrà l’amato la srotolerei, un’ansa dopo l’altra.'] }
       ],
       note: [
-        '<b>동짓달</b> (dongjitdal): il dodicesimo mese del calendario lunare, intorno al solstizio d’inverno. <b>기나긴</b>: lunghissima (기다랗다 + 길다, accrescitivo poetico).',
-        '<b>한 허리</b>: a metà, in due parti, come si taglia un corpo a metà. <b>버혀 내어</b>: tagliando (forma arcaica di 베어). <b>춘풍</b> (春風): vento di primavera. <b>니불</b>: coperta (forma antica di 이불). <b>서리서리</b>: piegando con cura, strato su strato.',
-        '<b>어론 님</b>: l’amato, l’uomo atteso (어른, persona adulta e rispettata). <b>오신 날 밤이여든</b>: «nella notte in cui verrà» (-여든, forma antica). <b>구뷔구뷔</b>: voce antica che rende l’idea di stendere e sciogliere le pieghe, piano piano. <b>펴리라</b>: la stenderò (futuro poetico in -리라).',
+        '<b>동짓달</b> (dongjitdal): l’undicesimo mese del calendario lunare, quello del solstizio d’inverno. <b>기나긴</b>: lunghissima (기다랗다 + 길다, accrescitivo poetico).',
+        '<b>한 허리</b>: la «vita», cioè la parte di mezzo della notte, quella più lunga. <b>버혀 내어</b>: tagliando via (forma arcaica di 베어 내어). <b>춘풍</b> (春風): vento di primavera. <b>니불</b>: coperta (forma antica di 이불). <b>서리서리</b>: avvolgendo a spirale, giro dopo giro.',
+        '<b>어론 님</b>: l’amato. L’origine della parola è discussa: per alcuni «colui che è gelato», per altri «colui con cui ci si unisce». <b>오신 날 밤이여든</b>: «nella notte in cui verrà» (-여든, forma antica). <b>구뷔구뷔</b>: forma antica di 굽이굽이: ansa dopo ansa, curva dopo curva. <b>펴리라</b>: la stenderò (futuro poetico in -리라).',
         'Il <b>시조</b> (sijo) è la forma poetica tradizionale coreana in tre versi. Questo è tra i più celebri, attribuito alla poetessa e cortigiana Hwang Jini.'
       ],
       parole: [{ ko: '밤', rom: 'bam', it: 'notte' }, { ko: '춘풍', rom: 'chunpung', it: 'vento di primavera' }, { ko: '님', rom: 'nim', it: 'amato, persona cara' }],
