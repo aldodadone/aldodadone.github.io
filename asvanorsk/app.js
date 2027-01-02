@@ -1,5 +1,5 @@
 /* asvanorsk., il corso. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
-const VER='202701021500';
+const VER='202701021900';
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fermo=()=>I.movimento==='ridotto'||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const inerte=v=>{$('#casa').inert=$('#rip').inert=!!v};

@@ -2,7 +2,7 @@
 const LUOGHI=(()=>{
 const CI={giorno:['#a9d0e6','#f3efe4'],limpido:['#8fc6e4','#e8f3f4'],alba:['#f3bd9f','#fbead4'],oro:['#f3d59c','#fbf0d6'],grigio:['#b4c3cd','#e3e9ea'],rosa:['#cbc1e2','#f8dcd6'],verde:['#b3d9cf','#f2f1de'],notte:['#14284a','#4a779c'],aurora:['#0f2442','#2f6480']};
 /* cinque fasce, dal ciglio dei monti alla riva */
-const TE={misto:['#e9f2f7','#d3e4ee','#a5cbc4','#7db0a7','#569387'],inverno:['#f1f6fa','#e0ebf2','#cddfea','#b9d0df','#a4c0d3'],estate:['#dbead0','#c0dbb8','#a2c9a2','#84b38c','#669c78'],autunno:['#f0dfb8','#e5c890','#d6b073','#c09663','#a37d57'],primavera:['#e6f0d4','#cfe3bb','#b1d2a4','#93bd8f','#74a581'],costa:['#e9e4d6','#d8dac6','#bccbb3','#9fb8a2','#82a192'],sabbia:['#f5ead3','#ebdcbc','#dccba6','#c3b893','#a3a585'],tundra:['#e2dbc4','#d0c7a5','#b5b28d','#99a07c','#7d8b68'],artico:['#d5e1ef','#bccee3','#a3bad5','#8ba6c6','#7290b4'],roccia:['#e1e4e4','#cbd1d2','#b3bdbd','#99a8a7','#7f9291']};
+const TE={sera:['#93a7ae','#819aa0','#6d8a90','#5a7880','#4b6870'],misto:['#e9f2f7','#d3e4ee','#a5cbc4','#7db0a7','#569387'],inverno:['#f1f6fa','#e0ebf2','#cddfea','#b9d0df','#a4c0d3'],estate:['#dbead0','#c0dbb8','#a2c9a2','#84b38c','#669c78'],autunno:['#f0dfb8','#e5c890','#d6b073','#c09663','#a37d57'],primavera:['#e6f0d4','#cfe3bb','#b1d2a4','#93bd8f','#74a581'],costa:['#e9e4d6','#d8dac6','#bccbb3','#9fb8a2','#82a192'],sabbia:['#f5ead3','#ebdcbc','#dccba6','#c3b893','#a3a585'],tundra:['#e2dbc4','#d0c7a5','#b5b28d','#99a07c','#7d8b68'],artico:['#d5e1ef','#bccee3','#a3bad5','#8ba6c6','#7290b4'],roccia:['#e1e4e4','#cbd1d2','#b3bdbd','#99a8a7','#7f9291']};
 const NE={misto:1,inverno:1,artico:1};
 const CA={rossa:['#b04640','#953733','#8a3330','#742826'],bianca:['#eef1ee','#d5dcd8','#d6dcd9','#bcc6c2'],gialla:['#dfae4c','#c7963a','#c08d36','#a2742a'],verde:['#5f8f78','#4e7b66','#4b7662','#3d6352'],blu:['#4f83a6','#40708f','#3f6b88','#325871'],ocra:['#c9793f','#b06632','#a55e2f','#8a4d26'],nera:['#5b4a3d','#493a2f','#483a30','#382d25']};
 const LEG='#8a5a34',GR='#8d9aa2',SC='#39495a',AC='#5f7482';
@@ -51,7 +51,7 @@ const LM=[
 ()=>R(-44,-48,88,48,'#a9b3a8')+P('M-48-48h96L36-66h-72z','#5a8478')+R(-60,-72,20,72,'#b7c0b5')+P('M-63-72h26L-50-104z','#5a8478')+R(-28,-72,20,72,'#b7c0b5')+P('M-31-72h26L-18-104z','#5a8478')+R(28,-82,20,50,'#9faa9f')+P('M24-82h28L38-124z','#5a8478')+C(-39,-52,9,'#e6d9b8')+C(-39,-52,6,'#5f8cab')+n(3,i=>R(0+i*12,-36,6,20,'#4c6478',3))+R(-45,-20,12,20,'#4c3a2c',6),
 ()=>P('M-80 0Q0-22 80 0z','#a8bf86')+P('M-7-10L-5-66 0-74 5-66 7-10z','#b9bfc2')+P('M0-74l5 8 2 56H0z','#98a1a6')+S('M-3-58h6M0-62v12','#7a848a',2)+n(5,i=>S(`M${28+i*9} -8V-34`,LEG,2)+P(`M${28+i*9} -40l3 8h-6z`,'#c9d2d6'))+E(-40,-14,12,12,'#a8423d')+E(-40,-14,4,4,'#f1e7d2')+E(-58,-10,11,11,'#1d5c88')+E(-58,-10,3.600,3.600,'#f1e7d2'),
 ()=>P('M-70 0V-56H70V0z','#2f3f4b')+R(-76,-62,152,7,SC,2)+P('M-46-55L-66 0h40zM46-55L26 0h40z','#ffd27a','opacity=".45"')+P('M0-55L-20 0h40z','#f29d97','opacity=".4"')+R(-70,-8,140,8,'#4a5a66')+pe(-30,-8,'#c23b35',.95)+pe(0,-8,'#d9a441',.95)+pe(30,-8,'#1d5c88',.95)+S('M-36-24l16 5M-6-24l16 5',LEG,3)+R(40,-24,16,16,'#17232e',2)+C(48,-16,5,GR),
-()=>R(-80,-6,160,8,'#6b7a84')+T(nave(0,0,.62),-36,-4)+T(nave(0,0,.62),44,-4,-1,1),
+()=>T(nave(0,0,.62),-36,-4)+T(nave(0,0,.62),44,-4,-1,1),
 ()=>P('M-78 0Q-66-30-46-44-30-84 2-86 36-84 48-44 68-30 78 0z','#8b9a8a')+P('M2-86Q36-84 48-44 68-30 78 0H30Q36-46 2-86z','#75857a')+P('M-14-38Q-10-58 4-58 16-56 16-38 14-30-14-32z','#dff0f6')+P('M-14-38Q-10-58 4-58-4-50-4-32H-14z','#5f6e66')+n(6,i=>ab(-60+i*24,2,16+i%3*4)),
 ()=>n(6,i=>cas(-78+i*26,25.5,[28,34,30,36,29,33][i],['#e9dcc3','#c4553f','#fff','#d9a441','#8fb0a0','#a8423d'][i],{g:12,c:2,r:i%2?2:1,b:6,p:i%2?0:'#4c3a2c'})),
 ()=>n(7,i=>{const x=-66+i*22,h=[58,70,62,74,66,72,56][i];return P(`M${x-18} 0L${x-3} ${-h}l8 5L${x+18} 0z`,'#8aa0ae')+P(`M${x-3} ${-h}l8 5L${x+18} 0h-16z`,'#6f8796')+P(`M${x-3} ${-h}l8 5 4 13-7-4-6 5-4-3z`,'#f4f9fc')}),
@@ -69,59 +69,10 @@ const LM=[
 ()=>S('M-34 0V-70M34 0V-70',GR,4)+R(-54,-80,108,22,'#1d5c88',4)+R(-51,-77,102,16,'#1d5c88',3,'stroke="#fff" stroke-width="1.4"')+n(9,i=>R(-44+i*10,-73,6,3.4,'#fff',1))+R(-54,-54,108,22,'#1d5c88',4)+R(-51,-51,102,16,'#1d5c88',3,'stroke="#fff" stroke-width="1.4"')+n(8,i=>R(-40+i*10.500,-47,6,3.4,'#fff',1))+T(E(0,-7,13,9,'#b5443c')+S('M-11-6L-24-14-28-6M-11-3L-26-1-28 5M11-6L24-14 28-6M11-3L26-1 28 5M-8 0L-14 8M8 0L14 8','#b5443c',3)+C(-4,-10,1.4,'#17232e')+C(4,-10,1.4,'#17232e'),0,-4,.9),
 ()=>P('M-80 0V-50L52-54 60-30 50 0z','#7f878b')+P('M52-54l8 24L50 0H20l8-53z','#697276')+T(P('M-12 0h24l-4-10H-8z','#5d6a72')+C(0,-30,20,'none','stroke="#39495a" stroke-width="2.600"')+E(0,-30,8,20,'none','stroke="#39495a" stroke-width="2"')+S('M-20-30H20M-17-40H17M-17-20H17',SC,2),14,-52)+pe(-22,-50,'#c23b35',.75)+pe(-34,-50,'#1d5c88',.7)
 ];
-/* cose piccole lungo il sentiero, base in 0,0 e larghe una sessantina */
-const OG={
-tram:()=>R(-27,-26,54,22,'#3f7fae',5)+R(-27,-13,54,3,'#fff')+n(4,i=>R(-22+i*11.500,-23,8.500,8,'#e6f3f8',1.5))+C(-15,-3,3.500,SC)+C(15,-3,3.500,SC)+S('M-5-26l5-8 5 8',SC,1.8)+S('M-32 0h64',GR,2),
-vela:()=>barc(1.15),barca:()=>bar(0,-4,1.05),traghetto:()=>P('M-28-8H28L22 0H-22z','#c23b35')+R(-19,-20,38,12,'#fff',2)+n(4,i=>R(-15+i*8.500,-17,5,5,'#6d8698',1))+R(-6,-27,12,7,'#fff',1),
-scudo:()=>E(-10,-14,14,14,'#a8423d')+E(-10,-14,14,14,'none','stroke="#6d4526" stroke-width="2.600"')+E(-10,-14,4,4,'#d9c9a5')+E(14,-12,12,12,'#1d5c88')+E(14,-12,12,12,'none','stroke="#6d4526" stroke-width="2.600"')+E(14,-12,3.500,3.500,'#d9c9a5'),
-carrello:()=>P('M-20-24H20L15-6H-15z','#7b6a5c')+P('M-17-24q8-11 16-4 8-9 17 4z','#cfd8dc')+C(-10,-3,4.500,SC)+C(10,-3,4.500,SC)+S('M-30 1h60','#6d5138',2.400),
-specchio:()=>S('M0 0V-22',SC,3)+T(R(-16,-10,32,20,'#fff3c4',2,'stroke="#39495a" stroke-width="2.400"'),0,-28,1,1,-14)+P('M-10-22L-30 0h14z','#ffe39a','opacity=".55"'),
-battello:()=>P('M-30-8H30L24 0H-24z','#fbfbf7')+S('M-30-8H30','#c23b35',2.400)+R(-20,-19,38,11,'#f3e6c8',1)+n(4,i=>C(-14+i*9,-13.500,2.600,'#4c6478'))+R(-3,-34,7,15,'#17232e',1),
-sole:()=>S('M0-30v-10M-17-26l-6-7M17-26l6-7M-26-12h-9M26-12h9','#f0b04a',3.400)+P('M-18-6a18 18 0 0 1 36 0z','#f7c56b')+S('M-30-3h60M-22 3h44','#8fb7c9',2.600),
-tenda:()=>P('M-26 0L-20-24H20L26 0z','#fff')+P('M-20-24L0-38 20-24z','#c23b35')+S('M-10-24L-13 0M10-24L13 0','#c9d3d9',1.500)+S('M0-38v-8',SC,1.800)+P('M0-46h9l-3 3 3 3H0z','#d9a441'),
-gelato:()=>P('M-7-18H7L0 0z','#d9a05c')+C(-4,-22,6,'#f6d8d0')+C(5,-22,6,'#fff')+C(0,-29,6,'#d8a57e'),
-quadri:()=>n(3,j=>n(3,i=>R(-21+i*15,-40+j*14,12,11,(i+j)%2?'#c98f4e':'#eef1ee',1.500))),
-faro:()=>T(fari(),0,0,.44),boa:()=>P('M-12-4L-6-26H6L12-4z','#c23b35')+R(-9.500,-16,19,5,'#fff')+S('M0-26v-8',SC,2)+C(0,-36,2.600,FI)+S('M-24 0q8-5 16 0t16 0 16 0','#8fb7c9',2.600),
-dresina:()=>R(-20,-13,40,5,'#c23b35',2)+S('M-12-13l4-16M12-13l-4-16M-7-29H7',SC,2.600)+C(-12,-5,5.500,SC)+C(12,-5,5.500,SC)+S('M-30 1h60','#6d5138',2.400),
-sardine:()=>R(-25,-22,50,22,'#b9c6cd',7)+R(-21,-18,42,14,'#e2eaed',5)+n(3,i=>E(-8+i*8,-11+i%2*2,12,2.600,'#6d8a99'))+P('M-25-20q24-16 50 0l-3-9q-22-10-44 0z','#d9a441'),
-pietra:()=>P('M-9 0L-7-34Q0-42 7-34L9 0z','#b6ac9c')+P('M0-39Q5-39 7-34L9 0H1z','#9c9180'),runa:()=>P('M-13 0L-11-38Q0-50 11-38L13 0z','#a5afb3')+S('M-4-34v24M-4-30l7 5M-4-22l7 5M5-14v-20','#6d7a80',2.200),
-zaino:()=>R(-13,-32,26,32,'#c4553f',9)+R(-10,-15,20,13,'#a8423d',4)+S('M-6-32q6-9 12 0','#6d2f27',3)+R(-15,-38,30,8,'#5f8f78',4),ometto:()=>E(0,-4,16,5,GR)+E(-1,-12,12,4.500,'#a3afb3')+E(1,-20,9,4,GR)+E(0,-27,6,3.500,'#a3afb3'),
-mele:()=>melo(0,0,52,'#d0453f'),fiori:()=>n(5,i=>S(`M${-20+i*10} 0v${-12-i%2*6}`,'#6f9a6b',2.400)+C(-20+i*10,-15-i%2*6,4.500,['#e2788a','#f3b3bd','#d9a441','#e2788a','#fff'][i])+C(-20+i*10,-15-i%2*6,1.600,'#7a4a3a')),
-ombrello:()=>P('M-24-22Q0-50 24-22 16-27 8-22 0-27-8-22-16-27-24-22z','#c23b35')+S('M0-38v34q0 5-6 4',SC,2.600)+n(5,i=>S(`M${-30+i*15} ${-46+i%2*7}l-3 8`,'#8fb7c9',2)),
-aliante:()=>P('M-26-30Q0-54 26-30 0-40-26-30z','#d9a441')+P('M-9-37Q0-48 9-37 0-41-9-37z','#c23b35')+S('M-22-31L0-10 22-31M-8-37L0-10 8-37',SC,1)+C(0,-8,3.400,'#efc3a0')+S('M0-4v7','#1d5c88',4),
-treno:()=>R(-28,-24,56,19,'#2f6a5c',5)+n(4,i=>R(-23+i*12,-20,9,8,FI,1.500))+C(-17,-3,3.500,SC)+C(17,-3,3.500,SC)+S('M-32 1h64','#6d5138',2.400),
-portale:()=>P('M-17 0V-30Q0-50 17-30V0z','#6b4a31')+P('M-9 0V-24Q0-36 9-24V0z','#2c1d13')+S('M-14-6q6-8-1-14 8-4 1-12M14-6q-6-8 1-14-8-4-1-12','#d0a56d',2),
-aringa:()=>n(2,i=>T(P('M-22 0Q-4-11 16 0 -4 11-22 0z','#9db9c8')+P('M14 0l10-7v14z','#7fa1b4')+C(-14,-1.500,1.500,'#17232e')+S('M-6-4q3 4 0 8','#7fa1b4',1.600),i*4-2,-24+i*16,1,1,i*6-4)),
-ghiaccio:()=>P('M-26 0L-20-20-8-16 0-36 10-22 20-26 27 0z','#e9f5f9')+P('M0-36L10-22 20-26 27 0H6z','#bcdbe6'),
-capra:()=>E(0,-15,15,9,'#f4f1ea')+C(16,-23,6,'#f4f1ea')+S('M15-28q-6-8-1-13M19-28q-2-8 4-12',GR,2.600)+S('M-10-9V0M-4-8V0M5-8V0M11-9V0','#d8d2c4',3.200)+P('M16-18l-2 7 5-5z','#d8d2c4')+C(18,-24,1.100,'#17232e'),
-porta:()=>R(-14,-40,28,40,'#cfe0d6',2)+P('M-14-40Q0-60 14-40z','#a5573f')+R(-8,-30,16,30,'#4f7a6e',8)+C(4,-13,1.500,FI),
-troll:()=>P('M-17 0Q-23-26-9-34 0-44 11-33 23-24 17 0z','#8a9486')+E(-1,-20,4.500,7,'#a5ad9c')+C(-7,-25,2.200,'#fff')+C(6,-25,2.200,'#fff')+C(-7,-25,1,'#17232e')+C(6,-25,1,'#17232e')+S('M-12-35l-4-8M-2-39v-9M9-36l5-8','#5f7a55',3.400)+S('M-6-9q6 4 12-1','#5b6459',2),
-corda:()=>S('M-28-3L-8-13 14-24',SC,1.500)+pe(-24,-3,'#c23b35',.95)+pe(-2,-13,'#d9a441',.95)+pe(20,-24,'#1d5c88',.95),
-sci:()=>S('M-20 2L16-6q6-2 5-6M-14 8L22 0q6-2 5-6','#c23b35',3)+pe(0,-1,'#1d5c88',1.150)+S('M8-12L16 2M-8-12L-18 0',SC,1.800),pupazzo:()=>C(0,-10,11,'#fff')+C(0,-27,8,'#fff')+P('M1-27l10 2-10 2z','#e0862f')+C(-3,-30,1.200,'#17232e')+C(3,-30,1.200,'#17232e')+S('M-7-20q7 4 14 0','#c23b35',3.400)+S('M-10-14l-10-7M10-14l10-7','#6d5138',2.200),
-bue:()=>E(0,-13,18,10,'#4b382b')+E(17,-13,8,9,'#3c2c21')+S('M12-20q-2 10 5 9M22-20q4 7-1 10','#d8c9ab',2.800)+S('M-11-5V0M-4-5V0M7-5V0M13-5V0','#2a1f17',3.200),
-slitta:()=>S('M-24-2H20q8 0 9-8','#4c6478',3)+S('M-20-3L-12-34M-4-3L-12-34M-16-34h9',LEG,2.800)+R(-4,-15,20,3.500,LEG,1.500)+S('M12-12v10',LEG,2.600),
-baccala:()=>n(3,i=>P(`M${-22+i*22} -4l-9-18 9-8 9 8z`,'#f3ead5')+S(`M${-22+i*22} -26v18`,'#cdbf9f',1.600))+S('M-34 0h68',GR,2.600),
-pellegrino:()=>pe(-3,0,'#6b4a31',1.700)+S('M12 2V-36',LEG,2.800)+R(-13,-20,7,11,'#c4553f',3)+S('M12-32h7',LEG,2),
-chitarra:()=>T(E(0,-9,11,10,'#c98f4e')+E(0,-22,8,7,'#c98f4e')+C(0,-14,3,'#4c3a2c')+R(-1.800,-48,3.600,28,'#6b4a31')+R(-4,-54,8,8,'#4c3a2c',1),0,0,1,1,18),
-postale:()=>nave(0,2,.42),cappello:()=>E(0,-3,26,5,'#5b4a3d')+P('M-15-4Q-14-30 0-30T15-4z','#6d5a4a')+S('M-15-8q15 5 30 0','#c23b35',3.400),
-tazza:()=>P('M-13-24H11V-8q0 8-8 8h-8q-8 0-8-8z','#fff')+S('M11-20q9 0 8 7t-9 6','#fff',3.600)+S('M-6-29q-4-5 0-10M3-29q-4-5 0-10',GR,2)+E(-1,-24,12,2.600,'#7a4a2f'),
-libri:()=>R(-20,-8,40,8,'#a8423d',2)+R(-17,-16,36,8,'#1d5c88',2)+R(-20,-24,34,8,'#d9a441',2)+T(R(-4,-26,8,26,'#2f7a6b',1.500),20,0,1,1,14),
-falo:()=>S('M-14 0L10-7M-10-7L14 0','#6d5138',4)+P('M-9-6Q-14-20-2-32 0-24 6-26 14-14 8-6z','#e0862f')+P('M-4-6q-3-9 3-15 6 7 4 15z','#ffd27a'),
-vortice:()=>E(0,-9,26,10,'#5f9fbd')+S('M-22-9q20-13 40-1-4 9-24 8t-14-9 18-3 2 6','#e0f1f7',2.200),pulcinella:()=>E(0,-13,10,13,'#17232e')+E(3,-11,7,10,'#fff')+C(1,-28,7.500,'#17232e')+C(4,-28,5.200,'#fff')+P('M8-31l10 3-10 5z','#e0862f')+C(4.500,-29,1.300,'#17232e')+S('M-3 0h-3M4 0h4','#e0862f',3),
-stocco:()=>S('M-26 0L-18-32-10 0M10 0l8-32 8 32M-22-30H22',LEG,2.800)+n(5,i=>P(`M${-14+i*7} -29q4 8 0 19-4-11 0-19z`,'#c9b892')),
-rorbu:()=>S('M-14 0v-8M14 0v-8M0 0v-8',LEG,3)+T(cas(-18,36,18,'#a8423d',{g:12,c:2}),0,-8),
-vagone:()=>P('M-24-25H24L18-6H-18z','#6a4a3d')+P('M-22-25q21-13 44 0z','#3f2f2a')+C(-11,-3,4,SC)+C(11,-3,4,SC)+S('M-32 1h64','#6d5138',2.400),
-coda:()=>S('M-28 0q9-5 18 0t18 0 18 0','#8fb7c9',2.800)+P('M-3 0Q-5-12-3-20-17-20-23-30-8-32 0-23 8-32 23-30 17-20 3-20 5-12 3 0z','#3f5866'),
-incisione:()=>P('M-26 0L-22-26-4-34 18-29 27 0z','#b8a898')+S('M-10-8v-7M2-8v-7M-11-15H3l4-6M7-21l2-6M7-21l5-4M-8-15l-1-4','#a5412f',2.400),
-renna:()=>ren(0,-15,.92),lavvo:()=>P('M-21 0L0-38 21 0z','#cdb48f')+P('M0-38L21 0H6z','#b09870')+S('M0-38l-5-7M0-38l5-7',LEG,2.200)+P('M-5 0l5-17 5 17z','#3f2f24'),
-granchio:()=>E(0,-11,15,10,'#b5443c')+S('M-13-10L-25-19-29-10M-13-6L-27-5-29 2M13-10L25-19 29-10M13-6L27-5 29 2M-9-2l-6 6M9-2l6 6','#b5443c',3.200)+C(-4,-15,1.500,'#17232e')+C(4,-15,1.500,'#17232e'),
-globo:()=>P('M-9 0H9L6-8H-6z',GR)+C(0,-23,14,'none','stroke="#39495a" stroke-width="2.400"')+E(0,-23,6,14,'none','stroke="#39495a" stroke-width="1.800"')+S('M-14-23h28',SC,1.800),
-panca:()=>R(-22,-14,44,4,LEG,1.500)+R(-22,-26,44,4,LEG,1.500)+S('M-16-10V0M16-10V0M-16-24v12M16-24v12',SC,2.600),lampione:()=>S('M0 0V-42',SC,3)+P('M-7-42H7L5-54H-5z',FI,'stroke="#39495a" stroke-width="2"')+P('M-8-54H8L0-61z',SC),
-pecora:()=>S('M-8-6V0M8-6V0','#4a3a30',3)+E(0,-13,16,10,'#fbfaf6')+C(-10,-17,6,'#fff')+C(10,-17,6,'#fff')+C(0,-21,7,'#fff')+E(17,-15,5,6,'#4a3a30'),mucca:()=>R(-18,-23,34,16,'#eee6da',7)+E(-6,-17,7,5,'#8a5a3c')+R(13,-28,11,11,'#8a5a3c',4)+S('M-13-8V0M-7-8V0M7-8V0M12-8V0','#cfc4b3',3.400),
-alce:()=>S('M-14-16V0M-9-16V0M8-16V0M13-16V0','#5d4534',3.200)+E(0,-22,18,9,'#6d5240')+P('M12-26L22-40 30-37 33-28 26-27 18-18z','#6d5240')+P('M22-40q-14-3-14-14 5 6 9 4 0-6 3-8 2 8 5 9 5-1 8-6 2 11-7 15z','#a98f70'),
-cartello:()=>S('M0 0V-36',SC,3)+R(-17,-40,34,13,'#fff',3,'stroke="#39495a" stroke-width="1.800"')+S('M-11-33.500h22','#1d5c88',2.600),legna:()=>n(3,i=>C(-14+i*14,-7,7,'#c98f4e')+C(-14+i*14,-7,3,'#a8733a'))+n(2,i=>C(-7+i*14,-19,7,'#c98f4e')+C(-7+i*14,-19,3,'#a8733a')),ancora:()=>S('M0-36V-3M-9-28H9M-18-14Q-16-2 0-2T18-14',SC,3.600)+C(0,-39,4,'none','stroke="#39495a" stroke-width="3"')};
+/* solo i disegni che non stanno in forme.js */
+const OG={faro:()=>T(fari(),0,0,.44)};
 /* le sagome curate stanno in forme.js: qui si mettono a misura */
-for(const[k,z]of Object.entries({renna:.37,alce:.42,bue:.5,capra:.52,pecora:.56,mucca:.54,granchio:.46,pulcinella:.6,coda:.6,aringa:.58,troll:.52}))OG[k]=()=>T(h.FO.A[k](),0,0,z);
+for(const[k,z]of Object.entries({renna:.37,alce:.42,bue:.5,capra:.52,pecora:.56,mucca:.54,pulcinella:.6,coda:.6,troll:.52}))OG[k]=()=>T(h.FO.A[k](),0,0,z);
 for(const k in h.FO.O)OG[k]=()=>T(h.FO.O[k](),0,0,.95);
 for(const[i,k]of Object.entries({2:'torre',13:'lingua',21:'cascate',25:'salto',35:'sorelle',39:'rastrelliera',42:'coda',44:'incisioni',45:'sami'}))LM[i]=h.FO.G[k];
 LM[26]=()=>P('M-84 0C-50-14 20-20 84 0z','#b0a47c')+P('M10-14C40-13 64-8 84 0H30z','#9a8e68')+T(h.FO.A.bue(),-6,-7,.98);
@@ -139,62 +90,115 @@ sasso:[H=>sa(H),H=>sa(H*.85,-1.25),H=>T(sa(H),-H*.1,0)+T(sa(H*.55,-1),H*.55,3),H
 erba:[H=>er(H),H=>er(H*1.1)+[-.3,-.02,.3].map((x,i)=>C(H*x*1.05,-H*(.42+(i===1)*.1),H*.07,'#fff')).join(''),H=>er(H,-1)+[-.32,.02,.32].map((x,i)=>C(H*x,-H*(.36+(i===1)*.12),H*.065,['#d9728a','#f3c65c','#b48ac4'][i])).join('')]};
 return{V,LM,OG,aut,VAR,ALB}};
 /* cielo, terreno, rilievo, vegetazione, tempo, casa, oggetti */
-const U0=`limpido estate dolci abete,tondo - gialla tram,vela,panca
-verde estate piatto tondo,erba - rossa traghetto,lampione,mucca
-giorno primavera dolci tondo,betulla - bianca scudo,vela,runa
-oro autunno dolci aut,abete - ocra carrello,legna,alce
-giorno misto cime abete - rossa specchio,sci,pupazzo
-verde estate dolci abete,tondo - bianca battello,panca,mucca
-alba costa mare sasso,erba - bianca sole,barca,boa
-limpido estate mare tondo,sasso - bianca gelato,tenda,vela
-giorno sabbia mare erba,tondo - blu quadri,boa,gelato
-grigio roccia mare sasso,erba vento rossa faro,boa,ancora
-verde estate dolci abete,betulla - gialla dresina,cartello,pecora
-limpido costa mare erba,sasso - bianca sardine,ancora,boa
-grigio costa mare erba,sasso vento rossa pietra,pecora,aringa
-giorno primavera pareti melo,betulla - bianca zaino,mele,ometto
-rosa primavera pareti melo,tondo - bianca fiori,panca,mele
-grigio estate dolci tondo,abete pioggia ocra ombrello,lampione,barca
-limpido estate cime abete,betulla - blu aliante,pecora,panca
-verde estate pareti betulla,abete - rossa treno,capra,mucca
-oro autunno pareti aut,betulla - nera portale,pecora,barca
-limpido costa mare erba,sasso - rossa aringa,ancora,vela
-giorno primavera ghiaccio betulla,abete - rossa ghiaccio,mele,barca
-verde estate pareti abete,betulla - bianca capra,barca,panca
-rosa costa isole tondo,sasso - gialla porta,vela,lampione
-grigio tundra pareti sasso,betulla nebbia rossa troll,ometto,treno
-limpido inverno cime abete,sasso - nera corda,ometto,sci
-giorno inverno dolci abete - rossa sci,pupazzo,zaino
-oro autunno altopiano aut,sasso - nera bue,ometto,cartello
-rosa inverno altopiano abete,betulla neve ocra slitta,legna,pupazzo
-grigio costa mare erba,sasso - gialla baccala,traghetto,boa
-giorno estate dolci tondo,betulla - gialla pellegrino,cartello,lampione
-oro autunno dolci aut,betulla - bianca scudo,runa,pecora
-rosa primavera dolci abete,betulla - verde chitarra,legna,falo
-notte costa mare sasso,erba stelle rossa postale,lampione,boa
-limpido costa isole erba,sasso - bianca cappello,pecora,vela
-rosa inverno cime abete neve gialla tazza,lampione,slitta
-oro costa isole betulla,sasso - rossa barca,ometto,alce
-grigio misto cime abete,betulla neve blu libri,treno,legna
-rosa costa mare sasso,erba - rossa falo,tenda,pulcinella
-limpido estate isole betulla,sasso - gialla vortice,barca,pulcinella
-giorno costa mare erba,sasso vento rossa stocco,pulcinella,barca
-limpido costa isole sasso,erba - rorbu capra,rorbu,stocco
-grigio inverno cime betulla,abete - rossa vagone,sci,ancora
-rosa costa mare sasso,erba - bianca coda,faro,pulcinella
-aurora artico cime betulla,abete aurora blu falo,sci,renna
-oro tundra altopiano betulla,sasso - rossa incisione,renna,alce
-rosa inverno altopiano betulla neve lavvo renna,lavvo,slitta
-verde autunno altopiano abete,aut - lavvo libri,renna,falo
-notte artico dolci abete,betulla neve rossa granchio,cartello,pupazzo
-oro tundra mare erba,sasso - rossa globo,renna,ometto`.split('\n').map(r=>r.split(' '));
-const U=U0.map(r=>/inverno|artico/.test(r[1])?r.map((x,i)=>i===3?x.replace('betulla','spoglia'):x):r);
+const U0=`limpido estate dolci abete,tondo - gialla tram,volpe,lago,parco
+verde estate piatto tondo,erba - rossa posta,mucche,kayak,riccio
+giorno primavera dolci tondo,betulla - bianca vichinghi,vela,frutteto,posta
+oro autunno dolci aut,abete - ocra carrello,hytta,volpe,alce
+giorno misto cime abete - rossa pupazzo,hyttaneve,husky,leprebianca
+verde estate dolci abete,tondo - bianca lago,stabbur,mucche,riccio
+alba costa mare sasso,erba - bianca vela,faro,campo,kayak
+limpido estate mare tondo,sasso - bianca parco,vela,picnic,peschereccio
+giorno sabbia mare erba,tondo - blu kayak,parco,vela,posta
+grigio roccia mare sasso,erba vento rossa peschereccio,pecore,foca,hytta
+verde estate dolci abete,betulla - gialla lago,pecore,volpe,hytta
+limpido costa mare erba,sasso - bianca vela,picnic,peschereccio,posta
+grigio costa mare erba,sasso vento rossa pecore,foca,rune,kayak
+giorno primavera pareti melo,betulla - bianca frutteto,ometti,campo,salmone
+rosa primavera pareti melo,tondo - bianca fiori,lago,frutteto,stabbur
+grigio estate dolci tondo,abete pioggia ocra parco,pesca,hytta,lepre
+limpido estate cime abete,betulla - blu pecore,picnic,kayak,hytta
+verde estate pareti betulla,abete - rossa posta,capre,salmone,mucche
+oro autunno pareti aut,betulla - nera stabbur,pecore,lago,volpe
+limpido costa mare erba,sasso - rossa peschereccio,foca,vela,posta
+giorno primavera ghiaccio betulla,abete - rossa frutteto,lago,campo,volpe
+verde estate pareti abete,betulla - bianca capre,kayak,stabbur,picnic
+rosa costa isole tondo,sasso - gialla vela,pulcinella,parco,foca
+grigio tundra pareti sasso,betulla nebbia rossa ometti,troll,campo,treno
+limpido inverno cime abete,sasso - nera hyttaneve,pupazzo,husky,pernicebianca
+giorno inverno dolci abete - rossa sciatori,leprebianca,pupazzo,motoslitta
+oro autunno altopiano aut,sasso - nera ometti,alce,campo,lepre
+rosa inverno altopiano abete,betulla neve ocra husky,hyttaneve,pupazzo,volpebianca
+grigio costa mare erba,sasso - gialla vela,foca,peschereccio,pecore
+giorno estate dolci tondo,betulla - gialla pellegrino,parco,riccio,posta
+oro autunno dolci aut,betulla - bianca mucche,pecore,stabbur,volpe
+rosa primavera dolci abete,betulla - verde chitarra,salmone,alce,hytta
+notte sera mare sasso,erba stelle rossa peschereccio,foca,parco,hytta
+limpido costa isole erba,sasso - bianca vela,pecore,kayak,posta
+rosa inverno cime abete neve gialla pupazzo,parco,motoslitta,civetta
+oro costa isole betulla,sasso - rossa lago,ometti,alce,vela
+grigio misto cime abete,betulla neve blu hyttaneve,motoslitta,pernicebianca,husky
+rosa costa mare sasso,erba - rossa pecore,pulcinella,foca,faro
+limpido estate isole betulla,sasso - gialla peschereccio,picnic,campo,kayak
+giorno costa mare erba,sasso vento rossa pulcinella,peschereccio,kayak,foca
+limpido costa isole sasso,erba - rorbu capre,stocco,vela,foca
+grigio inverno cime betulla,abete - rossa pernicebianca,sciatori,hyttaneve,volpebianca
+rosa costa mare sasso,erba - bianca foca,pulcinella,peschereccio,kayak
+aurora artico cime betulla,abete aurora blu husky,renne,hyttaneve,civetta
+oro tundra altopiano betulla,sasso - rossa salmone,renne,alce,campo
+rosa inverno altopiano betulla neve lavvo motoslitta,volpebianca,renne,leprebianca
+verde autunno altopiano abete,aut - lavvo lavvo,volpe,salmone,renne
+notte artico dolci abete,betulla neve rossa motoslitta,husky,civetta,pupazzo
+oro tundra mare erba,sasso - rossa renne,pulcinella,ometti,foca`.split('\n').map(r=>r.split(' '));
+const U=U0.map(r=>/inverno|artico|misto/.test(r[1])?r.map((x,i)=>i===3?x.replace('betulla','spoglia'):x):r);
 /* di notte ogni colore scivola verso il blu; le luci restano accese */
 const LU=new Set(['#ffd27a','#ffc861','#f7c56b','#ffe39a','#fff3c4','#eef4f8']),nt=(c,k)=>{const p=c.length===4?[1,2,3].map(i=>parseInt(c[i]+c[i],16)):[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return'#'+p.map((v,i)=>Math.round([13,29,46][i]+(v-[13,29,46][i])*k).toString(16).padStart(2,'0')).join('')},/* di notte tutto prende il blu del cielo; finestre, fari e luna restano accesi */
 BLU=c=>{const p=c.length===4?[1,2,3].map(i=>parseInt(c[i]+c[i],16)):[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return'#'+p.map((v,i)=>Math.round([8,14,30][i]+v*[.28,.38,.62][i]).toString(16).padStart(2,'0')).join('')},notte=s=>s.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?!\))/gi,c=>LU.has(c)?c:BLU(c));
-/* cosa si incontra in ogni unità: tre cose sue e tre del paesaggio, ogni volta in una posa o in un colore diverso */
-const POSTI={mare:'gabbiano,nassa,kayak,foca,bici,campo,hytta,poste',verde:'volpe,steccato,funghi,bici,riccio,fieno,mirtilli,poste,lepre,hytta',acque:'salmone,stabbur,kayak,mirtilli,fieno,campo,volpe,termos',alti:'pernice,termos,mirtilli,lepre,campo,hytta,volpe',neve:'husky,hyttaneve,leprebianca,motoslitta,civetta,volpebianca,pernicebianca,termos'};
-let SCELTE_;CARTE.con(h=>{const{VAR}=A(h),q={},c={bue:1,granchio:1,coda:1};SCELTE_=U.map(r=>{const fr=/inverno|artico|misto/.test(r[1])||r[4]==='neve',po=(fr?POSTI.neve:/mare|isole/.test(r[2])?POSTI.mare:/pareti|ghiaccio/.test(r[2])?POSTI.acque:/altopiano|cime/.test(r[2])?POSTI.alti:POSTI.verde).split(','),k=po[0],mi=r[6].split(','),l=[];for(let i=0;i<3;i++){l.push(mi[i]);let g=0;do{q[k]=(q[k]||0)+1;g=po[(q[k]-1)%po.length]}while(l.includes(g)||mi.includes(g));l.push(g)}return l.map(o=>{const n=VAR[o]?VAR[o].length:1;let v=(c[o]=(c[o]??-1)+1)%n;if(o==='ometto'&&v===3&&!fr||o==='bue'&&v===2&&!fr)v=(c[o]=c[o]+1)%n;return[o,v]})});return''});const SCELTE=SCELTE_;
+/* Le scenette: gruppi pensati insieme, appoggiati al bordo dello schermo. Ogni voce è «nome x y misura»: x parte dal bordo, y sale dal primo piano.
+   A e B sono gli alberi dell'unità, S sassi, E erba (qui la misura è l'altezza); «*» cambia modello da un'unità all'altra; «q» è l'acqua, «b» i binari fino alla galleria.
+   La seconda versione è per gli spazi stretti dei telefoni */
+const SCENETTE={
+lago:['q 270 104|A 26 -98 104|A 70 -106 76|B 108 -102 58|molo 214 -24 1|barca0 128 -40 .95|S 30 -2 34|S 66 2 20|E 92 0 28|panca* 258 -98 .72 !|E 292 -40 22','q 104 62|A 14 -62 72|barca0 58 -24 .7|S 16 0 20|E 92 4 20'],
+pesca:['q 268 100|A 24 -102 96|B 62 -106 66|barca1 104 -44 1|S 30 0 36|S 64 2 20|E 250 -6 28|zaino* 232 4 .5|E 288 -20 20','q 106 62|A 12 -62 66|barca1 56 -24 .72|S 20 2 20|E 90 6 18'],
+salmone:['q 280 98|A 22 -102 100|B 60 -108 72|salmone 132 -34 .9|S 196 -74 30|S 222 -70 20|S 36 0 40|S 74 0 22|E 244 -2 28|A 292 -46 74','q 108 64|A 10 -62 68|salmone 60 -20 .66|S 20 2 22|E 90 4 20'],
+kayak:['q 296 118|S 22 -114 40|E 54 -114 26|S 96 -84 20|kayak* 150 -48 .84|boa* 232 -66 .5|S 40 2 44|S 78 2 24|E 106 2 28|E 262 -2 24','q 112 62|S 14 -58 26|kayak* 60 -22 .72|S 18 4 22|E 94 4 20'],
+vela:['q 306 138|S 20 -132 38|E 50 -132 24|S 168 -40 24|S 184 -38 14|vela* 96 -44 1|vela* 216 -92 .56|S 30 2 40|S 70 4 24|nassa 262 2 .62|E 104 4 24|E 296 -6 22','q 112 74|S 12 -70 24|vela* 58 -26 .84|S 18 4 22|E 92 6 18'],
+peschereccio:['q 304 128|rorbu 46 -104 1.4|barca3 168 -46 1.1|gabbiano* 262 6 .6|S 34 4 34|nassa 92 6 .62|E 128 6 24|S 292 -4 22','q 114 70|S 12 -64 24|barca3 60 -24 .86|nassa 24 6 .44|E 92 6 18'],
+foca:['q 292 110|S 24 -108 46|S 64 -108 26|foca0 112 -30 .95|foca1 196 -54 .7|gabbiano* 260 2 .6|S 30 2 30|E 74 4 26|E 294 -10 22','q 110 60|S 14 -58 26|foca* 56 -18 .68|E 18 6 18|E 92 4 18'],
+pulcinella:['q 272 70|S 46 -44 96|S 128 -28 66|S 192 -14 38|pulcinella2 40 -92 .58|pulcinella3 98 -50 .5|pulcinella0 136 -62 .5|pulcinella1 206 -104 .6|E 20 2 28|E 236 2 26','q 106 46|S 36 -18 66|S 82 -8 32|pulcinella2 32 -50 .48|pulcinella0 80 -24 .38|E 16 6 18'],
+faro:['q 300 124|S 126 -44 62|S 172 -34 34|S 92 -34 30|faro 128 -72 2.1|gabbiano* 250 2 .6|S 28 2 38|E 66 4 26|E 288 -8 22','q 110 62|S 58 -18 38|S 82 -12 20|faro 58 -36 1.45|E 18 4 20|S 96 6 16'],
+stocco:['stocco 70 -46 1.35|stocco 156 -52 1.2|stocco 64 0 1.6|nassa 158 2 .72|gabbiano* 210 -4 .62|S 250 -36 28|E 232 2 26|E 20 6 24','stocco 42 -26 .95|stocco 52 2 1.15|nassa 102 6 .42|E 10 8 18'],
+mucche:['A 24 -56 112|B 66 -66 80|steccato2 40 -34 .74|steccato2 92 -34 .74|steccato2 144 -34 .74|mucca0 118 -4 .88|mucca2 206 -10 .78|mucca1 52 6 .8|fieno0 252 -44 .8|E 168 10 24|E 272 4 22','A 12 -30 76|mucca* 48 0 .74|mucca2 94 -24 .5|E 84 8 20'],
+pecore:['steccato2 34 -44 .74|steccato2 86 -44 .74|pecora1 74 -8 .76|pecora0 146 -22 .7|pecora4 212 -4 .7|S 262 -38 34|S 288 -32 20|E 34 8 26|E 176 10 24|E 250 6 22','S 16 -28 30|pecora4 48 2 .7|pecora* 96 -20 .5|E 78 10 18'],
+capre:['S 50 -4 104|S 128 2 60|S 176 4 32|capra0 46 -54 .74|capra3 216 -10 .8|capra1 120 6 .66|E 22 8 28|E 250 6 24|A 268 -46 72','S 40 0 62|capra* 40 -28 .54|capra1 92 4 .54|E 12 8 18'],
+stabbur:['A 26 -44 116|B 210 -60 78|stabbur* 92 -10 1.5|legna* 172 0 .74|fieno0 236 -14 .84|steccato* 40 8 .74|E 142 10 24|E 276 6 22','A 10 -14 82|stabbur* 58 0 1|legna1 102 8 .46|E 84 12 18'],
+frutteto:['M 28 -66 104|M 84 -72 90|M 136 -66 80|M 44 -6 124|M 112 -10 104|arnie 176 0 1|steccato* 236 -20 .74|E 78 10 24|E 262 4 22|E 20 12 24|E 206 10 22','M 12 -22 80|M 52 0 86|arnie 98 6 .6|E 30 10 18'],
+hytta:['A 22 -40 124|B 186 -58 92|A 222 -48 76|hytta* 98 -12 1.55|legna2 184 -4 .78|panca0 30 8 .74|legna1 232 8 .52|E 146 10 24|E 268 2 22','A 10 -16 86|hytta* 60 0 1.02|legna1 104 8 .42|E 20 10 18'],
+campo:['A 24 -46 118|B 66 -58 84|A 244 -58 80|campo* 92 -6 1.2|falo2 176 4 .72|tronco 224 10 .9|zaino* 132 8 .5|termos* 256 12 .38|E 34 10 26','A 10 -14 80|campo* 52 0 .92|falo0 100 8 .46|E 14 10 18'],
+volpe:['A 18 -50 128|B 58 -62 96|A 100 -56 84|B 34 -18 112|A 138 -66 62|volpe 148 -6 .74|funghi* 84 6 .42|S 210 -14 30|E 60 8 24|E 196 8 24|E 232 2 20','A 10 -18 88|B 34 -28 64|volpe 72 2 .56|funghi* 30 8 .3|E 102 8 18'],
+lepre:['B 22 -48 120|A 64 -60 92|B 104 -54 74|S 36 2 40|lepre* 134 -4 .58|lepre* 184 -20 .44|mirtilli0 86 8 .46|E 110 10 24|E 216 2 24|S 246 -24 24','B 10 -18 84|A 36 -26 58|lepre* 70 2 .44|E 96 8 18|S 22 4 20'],
+riccio:['A 20 -46 122|B 62 -58 92|A 106 -62 70|legna* 46 2 .78|riccio* 122 0 .56|funghi* 168 -4 .48|funghi* 188 6 .34|E 92 10 24|E 214 4 24|S 240 -22 22','A 10 -16 84|B 36 -26 58|riccio* 68 4 .44|funghi* 102 4 .34|E 20 8 18'],
+alce:['A 18 -58 126|B 58 -72 100|A 232 -60 84|B 264 -52 64|alce3 102 -4 1.1|alce1 196 -26 .84|S 34 6 32|E 150 12 24|E 62 10 24|E 246 8 22','A 8 -22 88|alce* 58 2 .84|E 96 8 20|E 16 8 18'],
+posta:['A 30 -42 116|B 222 -58 84|steccato* 34 -12 .8|steccato* 92 -12 .8|poste* 156 -2 .82|bici* 216 4 .84|E 128 10 24|E 262 4 22|E 20 12 22','A 10 -14 80|poste* 46 2 .66|bici* 98 6 .5|E 74 10 16'],
+parco:['A 28 -40 126|B 206 -56 92|A 244 -46 72|lampione* 74 -18 1.3|panca* 118 -2 .9|lampione* 176 -18 1.3|bici* 226 6 .78|E 54 10 24|E 264 6 22','A 10 -14 84|lampione* 44 -6 .92|panca* 82 2 .6|E 106 10 16'],
+picnic:['A 28 -44 124|B 72 -60 92|panca1 118 0 1.02|zaino* 70 6 .54|mirtilli* 168 8 .46|A 220 -50 86|bici* 226 2 .78|E 44 12 24|E 262 6 22','A 10 -14 84|panca1 58 2 .74|mirtilli* 102 8 .34|E 24 10 18'],
+ometti:['S 36 -30 58|S 80 -26 32|ometto1 120 -14 .96|ometto0 46 2 .74|cartello1 176 -6 .84|pernice 218 6 .5|S 258 -26 28|E 92 8 24|E 150 10 22|E 242 6 22','S 18 -12 40|ometto* 56 0 .72|cartello1 98 2 .52|E 80 8 16'],
+rune:['A 24 -50 112|runa1 74 -8 1.15|runa0 138 -16 1.25|runa1 190 -4 .8|S 226 -12 26|S 42 6 30|E 108 8 26|E 162 8 24|E 246 4 22','runa0 32 -8 .92|runa1 76 2 .72|E 54 10 20|E 100 8 18'],
+vichinghi:['A 24 -50 118|B 214 -58 84|runa0 78 -12 1.35|scudo0 128 2 .82|runa1 188 -8 .9|tronco 50 8 .8|E 102 10 24|E 222 8 24','A 8 -16 78|runa0 46 -4 .92|scudo0 86 4 .5|E 66 10 18'],
+pellegrino:['A 26 -44 124|B 66 -60 90|cartello0 112 -10 .98|pellegrino 162 0 1|runa1 222 -16 .82|S 250 -12 22|E 86 10 24|E 196 8 24|E 268 4 20','A 10 -16 82|cartello0 46 -4 .7|pellegrino 84 4 .72|E 64 10 16'],
+fiori:['M 28 -56 112|M 90 -66 92|fiori 40 -20 .8|fiori 92 -24 .74|fiori 142 -22 .7|fiori 62 4 .95|fiori 122 4 .9|panca2 196 -4 .84|fiori 244 2 .7|A 232 -50 82','M 22 -18 78|fiori 30 4 .68|fiori 68 2 .64|panca2 98 -14 .48'],
+chitarra:['A 22 -52 122|B 64 -64 92|A 230 -58 84|falo* 132 2 .86|tronco 78 8 1|chitarra 92 4 .74|tronco 186 8 .9|lampione1 220 -20 .9|E 46 12 24|E 246 8 22','A 10 -18 84|falo* 76 4 .62|tronco 36 6 .7|chitarra 40 4 .54|E 104 10 16'],
+tram:['b 272|A 24 -40 104|B 66 -48 74|A 108 -44 62|tram 96 -2 1.45|E 40 18 22','b 112|lampione* 24 -10 .9|tram 46 -1 .86'],
+treno:['b 272|A 24 -38 108|B 62 -46 78|A 108 -42 66|treno0 92 -2 1.55|E 60 18 22|E 150 18 22','b 112|A 12 -12 64|treno0 46 -1 .86'],
+carrello:['b 268|A 22 -38 106|B 62 -48 78|carrello 62 -2 1|carrello 134 -2 1|legna1 104 20 .5|E 40 18 22','b 112|A 12 -12 64|carrello 50 -1 .72'],
+troll:['S 42 -18 92|S 150 -8 54|S 196 0 30|troll 104 2 1.35|A 20 -40 92|A 226 -46 76|funghi1 158 8 .36|E 66 10 24|E 244 8 22','S 18 -6 50|troll 60 2 .92|E 96 8 18|E 24 8 18'],
+renne:['A 22 -56 108|B 62 -66 80|renna3 76 -4 1|renna1 156 -14 .84|renna2 206 2 .74|renna0 246 -38 .66|S 34 8 30','renna3 42 0 .74|renna1 92 -14 .54|S 14 8 18'],
+lavvo:['A 22 -54 110|A 60 -64 82|lavvo 102 -10 1.65|lavvo 182 -38 1.05|falo1 170 8 .74|renna2 226 2 .78|legna1 46 8 .56','A 8 -18 78|lavvo 54 0 1.05|falo1 100 8 .48'],
+hyttaneve:['A 20 -42 126|A 190 -60 94|A 224 -46 74|hyttaneve* 96 -12 1.55|sci* 168 -2 .74|legna2 218 4 .74|pupazzo0 34 10 .58','A 10 -16 86|hyttaneve* 60 0 1.02|sci0 104 6 .48'],
+pupazzo:['A 22 -46 122|A 66 -60 90|A 226 -52 80|pupazzo1 98 -2 1.02|pupazzo2 158 6 .74|slitta2 212 8 .78|S 44 6 30','A 10 -16 84|pupazzo* 54 2 .82|slitta2 98 8 .5'],
+husky:['A 20 -52 120|A 62 -64 92|A 102 -60 70|slitta1 54 2 1.05|husky0 128 4 .66|husky1 168 2 .66|husky0 206 6 .66|S 250 -24 26','A 10 -18 82|slitta1 32 2 .7|husky0 74 4 .5|husky1 102 4 .5'],
+motoslitta:['A 22 -46 124|A 64 -60 92|A 244 -52 78|orme 60 4 1|motoslitta* 132 0 1.12|cartello0 206 -12 .84|S 228 4 24','A 10 -16 84|orme 24 6 .6|motoslitta* 64 2 .78'],
+civetta:['A 18 -46 130|A 58 -60 104|A 100 -56 80|civetta 122 2 .84|legna0 48 6 .8|A 222 -52 74|S 188 -6 30','A 10 -16 90|A 36 -28 64|civetta 72 4 .6'],
+leprebianca:['A 20 -48 124|A 62 -62 96|A 104 -56 74|S 40 4 42|leprebianca 126 0 .62|leprebianca 176 -16 .46|S 222 -22 28','A 10 -18 86|A 36 -28 60|leprebianca 72 4 .48|S 20 8 18'],
+volpebianca:['A 20 -48 124|A 62 -62 96|A 232 -54 80|S 44 2 44|volpebianca 138 -2 .8|S 194 -14 30','A 10 -18 86|volpebianca 62 2 .6|S 20 8 20'],
+pernicebianca:['S 38 -14 76|S 102 -6 44|A 22 -54 96|pernicebianca 52 -52 .54|pernicebianca 142 2 .62|pernicebianca 188 -14 .5|A 234 -50 78','S 22 -2 46|pernicebianca 66 2 .5|pernicebianca 98 -12 .38'],
+sciatori:['A 20 -48 122|A 62 -62 92|A 242 -54 76|sci2 92 -18 .92|sci2 190 -32 .74|sci3 146 2 1|orme 100 8 .9','A 10 -18 82|sci2 42 -10 .64|sci3 82 4 .74']};
+const traversine=w=>Array.from({length:Math.ceil((w+10)/11)},(_,i)=>`M${i*11-10} 0v9`).join('');
+const binari=w=>({R,P,S,E},c)=>w<150?P(`M-20 2H${w-8}V10H-20z`,'#9a8f82')+S(traversine(w-10),'#6d5138',3.6)+S(`M-20 1H${w-10}M-20 7H${w-10}`,'#5f6d77',1.8)+S(`M${w-10} 4v-13`,'#39495a',3)+R(w-15,-15,10,7,'#c23b35',2):P(`M${w-118} 14C${w-116} -34 ${w-92} -66 ${w-52} -66 ${w-18} -64 ${w+4} -34 ${w+10} 14z`,c[0])+P(`M${w-52} -66C${w-18} -64 ${w+4} -34 ${w+10} 14H${w-34}C${w-30} -20 ${w-34} -48 ${w-52} -66z`,c[1])+P(`M${w-104} 4V-22Q${w-104} -46 ${w-82} -46T${w-60} -22V4z`,'#a3afb3')+P(`M${w-98} 4V-21Q${w-98} -40 ${w-82} -40T${w-66} -21V4z`,'#26313a')+P(`M-20 2H${w-70}V10H-20z`,'#9a8f82')+S(traversine(w-74),'#6d5138',3.6)+S(`M-20 1H${w-72}M-20 7H${w-72}`,'#5f6d77',1.8);
+/* cose che servono solo alle scenette */
+const AGG={arnie:({R,P,S,n})=>n(3,i=>S(`M${-24+i*19} 0v5M${-12+i*19} 0v5`,'#6d5138',2.4)+R(-26+i*19,-20,16,20,['#e8c27c','#eef1ee','#8fb0c5'][i],1.5)+R(-27+i*19,-24,18,5,'#6a7780',1.5)+R(-22+i*19,-5,8,2.2,'#4c3a2c',1)),molo:({S})=>S('M-30 6v12M-4 6v12M22 6v12','#5b4330',4)+S('M-34 4H40','#8a5a34',5)+S('M-34 2H40','#c39a6c',5),tronco:({R,C})=>R(-26,-11,50,11,'#8a5a34',5.5)+R(-26,-11,50,4.5,'#a06c42',2.2)+C(22,-5.5,5.5,'#d9b27c')+C(22,-5.5,2.4,'#b98a56'),orme:({S})=>S('M-90 0Q-40-5 10 0M-90 7Q-40 2 10 7','#9db4c6',2.4)};
+/* quanto alzare i luoghi che stanno nell'acqua, e quelli da rimpicciolire */
+const SU={8:-9,32:-15,38:-11,42:-13},GIU={26:.74,47:.9};
+const mescola=(a,c,t)=>{const p=i=>parseInt(a.slice(i,i+2),16),z=i=>parseInt(c.slice(i,i+2),16);return'#'+[1,3,5].map(i=>Math.round(p(i)*(1-t)+z(i)*t).toString(16).padStart(2,'0')).join('')};
 const buio=u=>/notte|aurora/.test(U[u][0]);
 function dis(u,W,H,o,X){const{monte,colle,abete,casetta,barca,rnd,R0,scuro}=X,sc=scuro(),[ci,te,ri,ve,me,ca,og]=U[u],r=rnd(41+u*97),C=sc?['#111f49','#41659a']:CI[ci],F=TE[te],ne=NE[te],b=o.base??345,mini=o.corto,gr=W>=900;
 return CARTE.con(h=>{const{R,P,S,C:Ce,E,T,G,n,aur,gab}=h,{V,LM,OG,VAR,ALB}=A(h);const yb=o.yb||H,Q=k=>b+(yb-b)*k,colo=sc?['#2a5a55','#1d443f','#33261c']:['#2f7a6b','#22604f','#5a4334'],AT=[['#2f7a6b','#22604f'],['#3d8a72','#2c6d59'],['#27695d','#1b5347']],alb=(t,x,y,hh)=>{const l=ALB[t],k=Math.abs(Math.round(x*7+y*3)),f=l&&l[k%l.length];return f?T(f(hh),x,y):T(abete(0,0,hh,[...AT[k%3],'#5a4334']),x,y,[1,.8,1.18][k%3],[1,1.08,.94][k%3])};
@@ -202,8 +206,9 @@ return CARTE.con(h=>{const{R,P,S,C:Ce,E,T,G,n,aur,gab}=h,{V,LM,OG,VAR,ALB}=A(h);
  const lunare=buio(u);if(lunare||sc)for(let i=0;i<W/11;i++)cielo+=`<circle cx="${R0(r()*W)}" cy="${R0(r()*b*.72)}" r="${R0(.6+r())}" fill="#eaf3fa" opacity="${sc?.55:1}"/>`;
  cielo+=`<circle class="so" cx="${R0(W*(gr?.78:.87))}" cy="${R0(Math.max(b*(mini?.42:.6),gr||!o.te?0:o.te+33))}" r="${o.sole||(gr?34:27)}" fill="${lunare||sc?'#eef4f8':ci==='grigio'?'#eef2f2':ci==='alba'?'#f29a5c':'#f7c56b'}"/>`;
  if(me==='aurora')cielo+=T(aur(112,'#7ef0c0',.8)+aur(142,'#9fd6f2',.6),0,0,W/360,b/250);
- if(ci!=='notte'&&ci!=='aurora'&&!mini)for(let i=0;i<(gr?5:2);i++){const x=W*(gr?.08+i*.2:.12+i*.5)+r()*30,y=b*(.6+r()*.1);g+=`<g fill="#fff" opacity="${ci==='grigio'?.7:.55}"><ellipse cx="${R0(x)}" cy="${R0(y)}" rx="34" ry="9"/><ellipse cx="${R0(x+12)}" cy="${R0(y-8)}" rx="19" ry="11"/></g>`}
- const pz=Math.max(2,Math.round(W/210)),K=o.k||1,sf=(a,c)=>{const p=i=>parseInt(a.slice(i,i+2),16),z=i=>parseInt(c.slice(i,i+2),16);return'#'+[1,3,5].map(i=>Math.round((p(i)+z(i))/2).toString(16).padStart(2,'0')).join('')},acq=y=>`<rect y="${y}" width="${W}" height="${b+40-y}" fill="${G('#8fbdd6','#5f9bbd')}"/>`,neve='#f4f9fc';
+ /* poche nuvole, di forma e misura diverse, lontane dal luogo e dal titolo; col vento si allungano */
+ if(ci!=='notte'&&ci!=='aurora'&&!mini){const nu=[(x,y)=>`<path d="M${x-44} ${y}q-2-10 12-11 4-15 22-13 12-10 26 1 15-3 18 10 13 1 12 13z"/>`,(x,y)=>`<path d="M${x-36} ${y}q0-9 13-10 9-12 25-5 11-4 17 5 12 0 15 10z"/>`,(x,y)=>`<path d="M${x-58} ${y}q4-9 20-8 10-13 28-9 15-9 30 2 20-3 26 7 12 0 14 8z"/>`],ve_=me==='vento',p=gr?[[.93,.66,1.1],[.1,.44,.85],[.57+r()*.05,.83,.55],[.02,.7,.6]]:[[.5+r()*.1,.72,.6],[.16,.56+r()*.06,.78]];p.slice(0,ci==='limpido'?2:4).forEach(([a,c,k],i)=>{g+=`<g fill="#fff" opacity="${(ci==='grigio'?.72:.58)-(k<.7?.14:0)}" transform="translate(${R0(W*a)} ${R0(b*c)}) scale(${R0(k*(ve_?1.7:1))} ${R0(k*(ve_?.7:1))})">${nu[(i+u)%3](0,0)}</g>`})}
+ const pz=Math.max(2,Math.round(W/210)),K=o.k||1,sf=(a,c)=>{const p=i=>parseInt(a.slice(i,i+2),16),z=i=>parseInt(c.slice(i,i+2),16);return'#'+[1,3,5].map(i=>Math.round((p(i)+z(i))/2).toString(16).padStart(2,'0')).join('')},acq=y=>`<rect y="${y}" width="${W}" height="${b+40-y}" fill="${lunare?G('#3f7096','#2b567b'):G('#8fbdd6','#5f9bbd')}"/>`,neve='#f4f9fc';
  if(ri==='cime'){for(let i=0;i<=pz;i++)g+=monte(W*(i+.1)/pz+(r()-.5)*40,b+20,250+r()*90,(100+r()*45)*K,['#a9c8dc','#93b6ce',neve]);for(let i=0;i<=pz;i++)g+=monte(W*(i+.55)/pz+(r()-.5)*50,b+40,220+r()*80,(80+r()*46)*K,['#6f9dbc','#5685a7','#ffffff'])}
  else if(ri==='dolci'){g+=colle(b-46*K,40,W,b+40,r,sf(F[1],'#a9c4d2'))+colle(b-24*K,34,W,b+40,r,sf(F[2],'#9ab8c4'))}
  else if(ri==='piatto')g+=colle(b-16*K,10,W,b+40,r,sf(F[2],'#a9c4d2'));
@@ -212,13 +217,37 @@ return CARTE.con(h=>{const{R,P,S,C:Ce,E,T,G,n,aur,gab}=h,{V,LM,OG,VAR,ALB}=A(h);
  else if(ri==='isole'){g+=acq(b-22*K);for(let i=0;i<=pz+1;i++){const x=W*(i+.15)/(pz+1)+(r()-.5)*30,w=110+r()*70,hh=(74+r()*52)*K;g+=P(`M${R0(x-w/2)} ${b-8}L${R0(x-w*.2)} ${R0(b-hh*.6)} ${R0(x-w*.08)} ${R0(b-hh*.52)} ${R0(x+w*.04)} ${R0(b-hh)} ${R0(x+w*.2)} ${R0(b-hh*.5)} ${R0(x+w*.3)} ${R0(b-hh*.56)} ${R0(x+w/2)} ${b-8}z`,'#8198a4','stroke="#8198a4" stroke-width="5" stroke-linejoin="round"')+P(`M${R0(x+w*.04)} ${R0(b-hh)}L${R0(x+w*.2)} ${R0(b-hh*.5)} ${R0(x+w*.3)} ${R0(b-hh*.56)} ${R0(x+w/2)} ${b-8}H${R0(x+w*.1)}L${R0(x-w*.02)} ${R0(b-hh*.4)}z`,'#677f8d')}}
  else if(ri==='pareti'){g+=colle(b-60*K,30,W,b+40,r,'#b5c9d3')+acq(b-20*K);const l=Math.min(W*.4,330),p=(s,c,d,k)=>{const x=v=>R0(s>0?v:W-v);return P(`M${x(-10)} ${b+20}V${R0(b-150*K*k)}L${x(l*.24*k)} ${R0(b-158*K*k)} ${x(l*.42*k)} ${R0(b-118*K*k)} ${x(l*.6*k)} ${R0(b-108*K*k)} ${x(l*.78*k)} ${R0(b-44*K*k)} ${x(l*k)} ${b+4}V${b+20}z`,c)+P(`M${x(l*.24*k)} ${R0(b-158*K*k)}L${x(l*.42*k)} ${R0(b-118*K*k)} ${x(l*.6*k)} ${R0(b-108*K*k)} ${x(l*.78*k)} ${R0(b-44*K*k)} ${x(l*k)} ${b+4}H${x(l*.5*k)}z`,d)};g+=p(1,'#93a99f','#7c948b',1)+p(-1,'#8aa39c','#748d87',.9)}
  else if(ri==='ghiaccio'){for(let i=0;i<=pz;i++)g+=monte(W*(i+.1)/pz+(r()-.5)*40,b+20,240+r()*80,(110+r()*40)*K,['#9db6c5','#84a0b1',neve]);g+=P(`M0 ${b-62*K}Q${W*.2} ${b-92*K} ${W*.45} ${b-70*K}T${W} ${b-74*K}V${b+20}H0z`,'#f0f7fa')+S(`M${W*.1} ${b-50*K}q${W*.12} 12 ${W*.24} 0M${W*.4} ${b-36*K}q${W*.12} 12 ${W*.24} 0M${W*.66} ${b-54*K}q${W*.1} 10 ${W*.2} 0`,'#c3dbe6',2.4)}
- g+=colle(b+4,ri==='mare'||ri==='piatto'?12:30,W,H,r,F[0]);const lm=(x,y,k)=>T(LM[u](),x,y,k);
- if(mini)return cielo+(sc?notte(g+lm(W*.4,b+16,.95)+alb(ve.split(',')[0],W*.1,b+38,48)+alb(ve.split(',')[0],W*.9,b+40,54)):g+lm(W*.4,b+16,.95)+alb(ve.split(',')[0],W*.1,b+38,48)+alb(ve.split(',')[0],W*.9,b+40,54));
- g+=lm(gr?W/2-300:Math.max(84,W*.23),b+(gr?6:4),gr?1.3:.9);
- /* gli oggetti cercano un angolo libero accanto alle tappe */
- let go='';const occ=[...(o.occ||[])],lib=(x,y,w,hh)=>occ.every(q=>x+w<q[0]||x-w>q[2]||y<q[1]||y-hh>q[3]),ogg=SCELTE[u],num=gr?6:5;for(let i=0;i<num;i++){const y0=b+96+(yb-b-190)*(i+.3)/num;let ok=0;for(let d=0;d<14&&!ok;d++){const y=y0+(d%2?1:-1)*Math.ceil(d/2)*15;for(const s of i%2?[1,-1]:[-1,1]){const x=gr?W/2+s*(395+(i%3)*46):s<0?46:W-46;if(x>34&&x<W-34&&y<yb-50&&lib(x,y+8,34,66)){const[on,va]=ogg[i%ogg.length],ds=(VAR[on]?VAR[on][va]:OG[on])(),gi=s>0&&/^(renna|alce|bue|capra|pecora|mucca|pulcinella|volpe|lepre|pernice|riccio|gabbiano|foca|salmone|husky|motoslitta|bici|barca|vela|treno|tram|slitta)/.test(on)?-1:1;go+=T((/^(vela|traghetto|battello|postale|coda|vortice|sole|kayak|salmone)$/.test(on)||on==='barca'&&va!==2||on==='boa'&&va!==2?E(0,1,38,9,'#8dc0d8')+S('M-24 2q6-3 12 0M10 4q6-3 12 0','#cfe6f0',1.6):'')+(gi<0?T(ds,0,0,-1,1):ds),x,y,gr?1.25:1);occ.push([x-34,y-60,x+34,y+8]);ok=1;break}}}}
- const bosco=(y,m,hh)=>{let l=[];const lar=Math.max(90,(W-470)/2),vv=ve.split(',');for(let i=0;i<m;i++){const v=vv[r()<.62?0:vv.length-1],t=hh*(.7+r()*.5),bs=/sasso|erba/.test(v)?t*.5:t;for(let d=0;d<9;d++){const x=i%2?W-r()*lar:r()*lar,Y=y+r()*(46+d*8);if(lib(x,Y,bs*.27,bs*1.05)&&l.every(q=>Math.hypot(q[0]-x,(q[1]-Y)*1.6)>bs*.3)){l.push([x,Y,t,v]);break}}}return l.sort((a,b)=>a[1]-b[1]).map(a=>alb(a[3],R0(a[0]),R0(a[1]),R0(/sasso|erba/.test(a[3])?a[2]*.5:a[3]==='abete'?a[2]:a[2]*.86))).join('')},m=Math.max(5,Math.round(W/80));
- g+=colle(Q(.2),46,W,H,r,F[1])+bosco(Q(.23),m,54)+colle(Q(.4),54,W,H,r,F[2])+bosco(Q(.42),m+1,72)+colle(Q(.62),54,W,H,r,F[3])+bosco(Q(.64),m+1,86);g+=go;
+ /* il terreno: una cresta di cui si conosce l'altezza in ogni punto, così quello che ci sta sopra non galleggia e non affonda */
+ const cresta=(y,a,f)=>{const n=Math.max(3,Math.round(W/190)),s=(W+20)/n,q=[y];let d=`M-10 ${H}V${R0(y)}`;for(let i=1;i<=n;i++){const z=y+(r()-.5)*a;d+=`C${R0(-10+s*(i-.55))} ${R0(q[i-1])} ${R0(-10+s*(i-.45))} ${R0(z)} ${R0(-10+s*i)} ${R0(z)}`;q.push(z)}return{s:`<path d="${d}V${H}Z" fill="${f}"/>`,y:x=>{const p=Math.min(n-1e-6,Math.max(0,(x+10)/s)),i=Math.floor(p),t=p-i,e=t*t*(3-2*t);return q[i]+(q[i+1]-q[i])*e}}},
+ ombra=(x,y,w)=>E(R0(x),R0(y),R0(w),R0(Math.max(2,w*.13)),'#0b1c2a','opacity=".1"'),vv=ve.split(',').map(v=>te==='autunno'&&v==='betulla'?'aut':v),spoglio=/sasso|erba/.test(vv[0])&&/sasso|erba/.test(vv[1]),nord=spoglio&&u>36,A1=/sasso|erba/.test(vv[0])?(/sasso|erba/.test(vv[1])?(ne?'spoglia':nord?'betulla':'tondo'):vv[1]):vv[0],B1=/sasso|erba/.test(vv[1])?A1:vv[1];
+ const C0=cresta(b+4,ri==='mare'||ri==='piatto'?12:30,F[0]);
+ /* il luogo si disegna prima del prato, che gli copre il piede */
+ const kl=mini?.95:(gr?1.3:.9)*(GIU[u]||1),xl=mini?W*.4:gr?W/2-300:Math.max(84,W*.23),yl=SU[u]!=null?b+SU[u]*(gr?1.2:1)+4:Math.max(...[-76,-38,0,38,76].map(d=>C0.y(xl+d*kl)))+3,fianco={10:['#9aa8a4','#8b9a96',-46],13:['#9aa7ad','#8b99a1',-70],21:['#8fa294','#82968a',-74],48:['#7f878b','#747d82',-49]}[u];
+ const fl=!fianco||mini?'':u===48?P(`M-79 2V-49L-120-52-210-46-330-51-460-44-${R0(xl/kl+40)}-48V6z`,fianco[0]):P(`M-80 4V${fianco[2]}Q-100 ${fianco[2]+2} -112 ${fianco[2]+18}T-140 ${fianco[2]*.34} -176 6z`,fianco[1])+(u===21?P(`M80 4V-72Q98-68 108-48T134-16 160 6z`,'#67796d'):'');
+ g+=(u===30||u===47)&&!mini?C0.s+T(LM[u](),xl,(C0.y(xl-60*kl)+C0.y(xl+60*kl))/2+5,kl):T(fl+LM[u](),xl,yl,kl)+C0.s;
+ if(mini){const d=ne||!spoglio?A1:'sasso',q=alb(d,W*.1,b+38,d==='sasso'?24:48)+alb(d,W*.9,b+40,d==='sasso'?28:54);g+=q;return cielo+(sc?notte(g):g)}
+ if(u===26&&gr)g+=ombra(xl+118*kl,C0.y(xl+118*kl)+16,24)+T(VAR.bue[1](),xl+118*kl,C0.y(xl+118*kl)+16,.8);
+ const occ=o.occ||[],lib=(x,y,w,hh)=>occ.every(q=>x+w<q[0]||x-w>q[2]||y<q[1]||y-hh>q[3]),sw=gr?W/2-314:0,
+ /* quanto spazio c'è dal bordo verso il sentiero, fra due altezze */
+ largo=(s,y0,y1)=>{let m=gr?sw:W*.46;for(const q of occ)if(q[3]>y0&&q[1]<y1)m=Math.min(m,s<0?q[0]:W-q[2]);return m},
+ pezzo=(n,x,y,k,fl)=>{const H1=k;if(ne&&/^(bici|funghi|fiori|mirtilli)/.test(n))return'';if(/^[ABSEM]$/.test(n)){const t={A:A1,B:B1,S:'sasso',E:'erba',M:'melo'}[n];return n==='E'&&ne?'':(n==='E'?'':ombra(x,y,H1*(n==='S'?.52:.24)))+alb(t,x,y,n==='S'?H1:(t==='abete'?H1:H1*.9)*(nord?.62:1))}const m=/^([a-z]+)(\d|\*)?$/.exec(n),l=VAR[m[1]],s=AGG[m[1]]?AGG[m[1]](h):l?l[m[2]==='*'?(u+(/steccato|lampione|legna|hytta/.test(n)?0:Math.round(x)))%l.length:+(m[2]||0)%l.length]():OG[m[1]]();return(/^(molo|barca|vela|boa|kayak|salmone|foca|pulcinella|orme|tram|treno|dresina|carrello|vagone|faro|rorbu|steccato)$/.test(m[1])?'':ombra(x,y,30*k))+T(s,x,y,fl?-k:k,k)},
+ acquaS=(w,a)=>{const e=()=>(r()-.5)*.1,z=[[-40,-.9],[w*.2,-1.02+e()],[w*(.42+e()),-.84+e()],[w*(.64+e()),-.99+e()],[w*.88,-.86+e()],[w*(1+e()*.6),-.55+e()],[w*.86,-.28+e()],[w*(.66+e()),-.2+e()],[w*(.5+e()),.02],[w*.24,-.1+e()],[-40,.04]].map(([x,y])=>[x,y*a]);let d=`M${z[0].map(R0).join(' ')}`;for(let i=0;i<z.length-1;i++){const p=z[Math.max(0,i-1)],q=z[i],n=z[i+1],m=z[Math.min(z.length-1,i+2)];d+=`C${[q[0]+(n[0]-p[0])/6,q[1]+(n[1]-p[1])/6,n[0]-(m[0]-q[0])/6,n[1]-(m[1]-q[1])/6,...n].map(R0).join(' ')}`}d+='z';const c=lunare?['#3d6f96','#2f5b80']:['#9cc8de','#6ba5c5'];return P(d,mescola(F[0],'#fffaf0',.35),`stroke="${mescola(F[0],'#fffaf0',.35)}" stroke-width="9" stroke-linejoin="round"`)+P(d,G(...c))+S([[.14,-.72,26],[.42,-.66,18],[.72,-.62,22],[.3,-.24,20],[.56,-.36,16]].map(([x,y,l])=>`M${R0(w*x)} ${R0(a*y)}q${l/4} -3 ${l/2} 0t${l/2} 0`).join(''),'#e4f2f8',1.8,'stroke-opacity=".8"')},
+ scena=(nome,corta,s,y,k)=>{const l=SCENETTE[nome][corta?1:0].split('|'),z=[];let fondo='';for(const v of l){const[n,a,c,d,f]=v.split(' ');if(n==='q')fondo+=acquaS(+a,+c);else if(n==='b')fondo+=binari(+a)(h,ne?['#c9d8e2','#b1c5d2']:['#a5b1a8','#8c9a92']);else z.push([n,+a,+c,+d,f])}return`<g transform="translate(${s<0?0:W} ${R0(y)}) scale(${R0(k*100)/100*-s} ${R0(k*100)/100})">${fondo}${z.sort((a,c)=>a[2]-c[2]).map(a=>pezzo(...a)).join('')}</g>`},
+ /* un gruppo d'alberi (o di scogli, dove il vento non li lascia crescere) che scende dal bordo: alti fuori, bassi verso il sentiero */
+ macchia=(s,f,n,la,hm,dy)=>{const z=[];for(let i=0;i<n;i++){const fuori=n>4&&i>=n-2,q=fuori?.8+.2*(i-n+2)*r()+.04*(i-n+2):i/Math.max(1,n-1)*.5,x0=-8+la*q+(r()-.5)*la/n*.8+(fuori?(i-n+2)*hm*.24:0),x=s<0?x0:W-x0,t=spoglio?(i%3===1&&!ne?'erba':'sasso'):i===n-1&&!ne&&r()>.4?'sasso':r()<.72?A1:B1,a=hm*(1-.42*q)*(.84+r()*.32)*(t==='sasso'?.42:t==='erba'?.34:t==='abete'?1:.9),y=f(x)+dy*(.35+r()*.65)+(i%2)*dy*.5;if(dy===2&&t==='erba')continue;if(lib(x,y,a*.25,a))z.push([x,dy===2&&t==='sasso'?y-a*.3:y,t,a])}return z.sort((a,c)=>a[1]-c[1]).map(a=>(dy>6&&a[2]!=='erba'?ombra(a[0],a[1],a[3]*(a[2]==='sasso'?.5:.24)):'')+alb(a[2],R0(a[0]),R0(a[1]),R0(a[3]))).join('')};
+ /* quattro fasce, una scenetta per fascia: una volta a sinistra e una a destra, il bosco dall'altra parte */
+ const cy=[b+4,Q(.2),Q(.4),Q(.62),yb-44],sce=og.split(','),larga=gr&&sw>=228;let prima=0;
+ for(let i=0;i<4;i++){const nome=sce[i],yA=cy[i]+(i?30:26),yZ=cy[i+1]-26;let s=(i+u)%2?1:-1,y=0,k=1,va=1;const num=x=>+(SCENETTE[nome][x?1:0].match(/^[qb] (\d+)/)||[0,x?112:290])[1];
+  if(larga){const a=+(/^q \d+ (\d+)/.exec(SCENETTE[nome][0])||[0,70])[1];k=Math.min(1.35,Math.max(.72,sw/300));y=Math.min(yZ,Math.max(yA+(a+34)*k,(yA+yZ)/2+50*k))}
+  else{const a=+(/^q \d+ (\d+)/.exec(SCENETTE[nome][1])||[0,66])[1];let m=0;for(const z of[-s,s])for(let Y=yA+a*.8+14;Y<=(i===3&&z>0?yZ-62:yZ);Y+=8){const l=largo(z,Y-a-10,Y+12),p=Math.min(l,gr?190:150)+(largo(z,Y-a-58,Y-a)<40?-26:0)+(z!==prima?22:0)-Math.abs(Y-(yA+yZ)/2)*.05;if(l>=82&&p>m){m=p;s=z;y=Y;k=Math.min(gr?1.5:1.25,Math.max(.72,(l-4)/114))}}va=m>0}
+  prima=s;
+  /* dietro la cresta spuntano le cime del bosco della fascia che comincia */
+  let cr=C0;if(i){g+='';cr=cresta(cy[i],[0,46,54,54][i],F[i]);const la=larga?sw*.86:gr?sw:W*.2,hh=[0,62,76,90][i]*(gr?1.1:.9);g+=macchia(s,x=>cr.y(x)+4,larga?6:gr?4:2,la*.8,hh*.9,2)+cr.s+macchia(-s,x=>cr.y(x)+10,larga?8:gr?5:3,la,hh*1.12,34)}
+  /* il terreno non è una tinta piatta: fili d'erba o pieghe di neve, a gruppi, un tono più scuri */
+  let fi_='';const pf_=[],nf=Math.round(W*(cy[i+1]-cy[i])/(gr?26000:22000));for(let j=0;j<nf;j++){const x=r()*W,y_=yA+16+r()*Math.max(10,yZ-yA-20);if(!lib(x,y_,24,14)||gr&&Math.abs(x-W/2)<310&&(Math.abs(x-W/2)>150||occ.some(q=>q[3]-q[1]>70&&Math.abs(y_-6-(q[1]+q[3])/2)<30))||va&&(s<0?x<(larga?300:120)*k:x>W-(larga?300:120)*k)&&Math.abs(y_-y+40)<100||pf_.some(p=>Math.hypot(p[0]-x,p[1]-y_)<74))continue;pf_.push([x,y_]);fi_+=ne?`M${R0(x-16)} ${R0(y_)}q9-5 20-1t18-1`:[0,11+r()*5,-9-r()*6].map((d,n)=>{const l=6+r()*5,X=x+d,Y=y_+n*3;return`M${R0(X-3)} ${R0(Y)}q-1-${R0(l*.6)}-3-${R0(l*.8)}M${R0(X)} ${R0(Y)}v-${R0(l)}M${R0(X+3)} ${R0(Y)}q1-${R0(l*.6)} 3-${R0(l*.8)}`}).join('')}
+  if(fi_)g+=S(fi_,mescola(F[i],F[Math.min(4,i+2)],ne?.7:.55),ne?2.2:1.7);
+  if(larga&&yZ-yA>230){const m=yA+(yZ-yA)*(.62+r()*.2);g+=macchia(-s,()=>m,4,sw*.5,[62,74,84,92][i],22)}
+  if(va)g+=scena(nome,!larga,s,y,k)}
  /* riva, casa e molo; dove non si parte per mare, stazione o fermata */
  const mm=MEZ[u]||'n';
  const k=.95,yc=yb-6,xc=gr?o.px+90:W-148,xp=o.px,cc=CA[ca]||CA.rossa,cs=()=>{if(ca==='lavvo')return T(OG.lavvo()+T(ren0(),52,0,.8),xc+60,yc,1.9);let s=casetta(xc,yc,k,[1,1,1]);CA.rossa.forEach((q,i)=>{s=s.split(q).join('§'+i)});cc.forEach((q,i)=>{s=s.split('§'+i).join(q)});if(!ne)s=s.replace(/#f7fafc" stroke="#f7fafc/g,'#5c6b76" stroke="#5c6b76').replace(/#cbdbe6/g,'#46545e').replace(/#dce8f0/g,'#6f7f8a');return ca==='rorbu'?S(`M${xc+8} ${yc}v16M${xc+34} ${yc}v16M${xc+62} ${yc}v16M${xc+92} ${yc}v16`,'#6d5138',4)+s:s},ren0=()=>h.ren(0,-13,.62);
@@ -230,11 +259,10 @@ return CARTE.con(h=>{const{R,P,S,C:Ce,E,T,G,n,aur,gab}=h,{V,LM,OG,VAR,ALB}=A(h);
  let as='';for(let y=yb-4;y<yb+44;y+=7)as+=`M${xp-13} ${y}h26`;g+=S(`M${xp-10} ${yb-4}v58M${xp+10} ${yb-4}v58`,'#6d5138',4)+S(as,'#c39a6c',5)+barca(xp+54,yb+46,.9);
  }
  /* il tempo che fa, solo nel cielo e sulle prime fasce */
- if(me==='pioggia'){let d='';for(let i=0;i<W/6;i++){const x=r()*W,y=b*.45+r()*(yb*.55-b*.45);d+=`M${R0(x)} ${R0(y)}l-4 13`}g+=S(d,'#6d93ab',1.8,'stroke-opacity=".5"')}
- if(me==='neve'){for(let i=0;i<W/6;i++)g+=`<circle cx="${R0(r()*W)}" cy="${R0(b*.4+r()*(yb-b*.4))}" r="${R0(1.2+r()*1.8)}" fill="#fff" opacity=".9"/>`}
- if(me==='vento')g+=S(n(gr?6:3,i=>{const x=W*(i+.1)/(gr?6:3),y=b*(.52+r()*.2);return`M${R0(x)} ${R0(y)}h54q14 0 12-9t-12-3M${R0(x+18)} ${R0(y+9)}h58`}),'#fff',3,'stroke-opacity=".75"');
+ if(me==='pioggia'){let d='';for(let i=0;i<W/9;i++){const x=r()*W,y=b*.62+r()*b*.42,l=10+r()*9;d+=`M${R0(x)} ${R0(y)}l${R0(-l*.28)} ${R0(l)}`}g+=S(d,'#6d93ab',1.6,'stroke-opacity=".45"')}
+ if(me==='neve'){for(let i=0;i<W/9;i++)g+=`<circle cx="${R0(r()*W)}" cy="${R0(b*.4+r()**1.6*(yb-b*.4))}" r="${R0(1.2+r()*1.8)}" fill="#fff" opacity=".9"/>`}
  if(me==='nebbia')g+=n(4,i=>`<ellipse cx="${R0(W*(.1+i*.28))}" cy="${R0(b-40+i%2*34)}" rx="${R0(W*.3)}" ry="15" fill="#fff" opacity=".5"/>`);
- const bo=colle(o.yt,34,W,H+20,rnd(12+u),'var(--bg)');const fi=`<g transform="translate(0 -7)" opacity=".45">${bo}</g>${bo}`,al=[[.05,80],[.15,56],[.95,88],[.86,54]].map(([a,z])=>alb(al2,W*a,o.yt+16,al2==='sasso'?z*.45:z*.9)).join('');
+ const bo=colle(o.yt,34,W,H+20,rnd(12+u),'var(--bg)');const fi=`<g transform="translate(0 -7)" opacity=".45">${bo}</g>${bo}`,al3=/betulla|spoglia/.test(al2)?(/sasso|erba|betulla|spoglia/.test(B1)?'sasso':B1):al2,pf=gr?[[.015,96],[.055,70],[.1,48],[.985,84],[.945,56]]:[[.02,84],[.13,54],[.97,66]],al=pf.map(([a,z],i)=>[u%2?1-a:a,z,i]).map(([a,z,i])=>al3==='aut'?T(ALB.aut[i%3](z*.95),W*a,o.yt+12+(i%2)*9):alb(al3,W*a,o.yt+12+(i%2)*9,al3==='sasso'?z*.42:z*.95)).join('');
  return cielo+(sc?notte(g):g)+fi+(sc?notte(al):al)},sc?notte:undefined)}
 /* le colline sotto gli esercizi hanno i colori dell'unità */
 const terre=(u,sc)=>TE[U[u][1]].slice(0,3).map((c,i)=>sc?nt(c,.1+i*.05):'#'+[1,3,5].map(j=>Math.round(parseInt(c.slice(j,j+2),16)*(.4+i*.1)+255*(.6-i*.1)).toString(16).padStart(2,'0')).join(''));
