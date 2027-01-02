@@ -238,4 +238,4 @@ return CARTE.con(h=>{const{R,P,S,C:Ce,E,T,G,n,aur,gab}=h,{V,LM,OG,VAR,ALB}=A(h);
  return cielo+(sc?notte(g):g)+fi+(sc?notte(al):al)},sc?notte:undefined)}
 /* le colline sotto gli esercizi hanno i colori dell'unità */
 const terre=(u,sc)=>TE[U[u][1]].slice(0,3).map((c,i)=>sc?nt(c,.1+i*.05):'#'+[1,3,5].map(j=>Math.round(parseInt(c.slice(j,j+2),16)*(.4+i*.1)+255*(.6-i*.1)).toString(16).padStart(2,'0')).join(''));
-return{dis,buio,terre,attrezzi:A}})();
+return{dis,buio,terre,attrezzi:A,segno:i=>CARTE.con(h=>A(h).LM[i]())}})();
