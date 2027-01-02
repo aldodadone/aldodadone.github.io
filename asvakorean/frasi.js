@@ -61,7 +61,7 @@ ${bohT.length?`<p class="fr-n">Non ${bohT.length===1?'è una parola che conosco'
 function esamina(ctx,ta,el,m,foc=true){
   C=ctx;const t=ta.value.trim();if(!t){el.innerHTML='';return}
   if(!/[가-힣]/.test(t)){el.innerHTML='<p class="fr-n" role="status">Scrivi in coreano: se ti manca la tastiera, tocca «Tastiera coreana».</p>';return}
-  Z={z:K.controlla(ta.value),ta,el,m,dl:!!el.closest('#dl')};disegna(foc);
+  Z={z:K.controlla(ta.value),ta,el,m,dl:ta.id==='st-tx'};disegna(foc);
   /* negli strumenti si ricorda il controllo, e se la frase è finita */
   if(Z.dl){D.c=D.m==='g'?D.k:'l';D.f=!Z.z.err.some(e=>e.liv==='errore')&&(!m||Z.completo);salva()}
 }

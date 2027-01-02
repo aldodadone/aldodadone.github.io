@@ -73,11 +73,20 @@ window.DISEGNI = (function () {
     /* il treno o la corriera, con la sua ombra */
     if (fer) g.push('<ellipse cx="' + r0(tx + 48) + '" cy="' + r0(gy + 2) + '" rx="54" ry="2.8" fill="#0e2a42" opacity=".2"/><g transform="translate(' + tx + ' ' + r0(gy - 1) + ')"><rect x="-10" y="-31" width="106" height="27" rx="8" fill="' + (n ? '#dbe6ee' : '#f8fbfd') + '"/><rect x="-10" y="-15" width="106" height="6" fill="#1d5c88"/><rect x="-10" y="-31" width="106" height="3" rx="1.5" fill="#ffffff" opacity=".5"/><rect x="0" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="20" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="40" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="60" y="-26" width="15" height="10" rx="2" fill="#33485a"/><rect x="79" y="-27" width="11" height="18" rx="2.5" fill="#eaa53c"/><circle cx="8" cy="-4" r="5" fill="#17293a"/><circle cx="34" cy="-4" r="5" fill="#17293a"/><circle cx="62" cy="-4" r="5" fill="#17293a"/><circle cx="86" cy="-4" r="5" fill="#17293a"/><circle cx="8" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="34" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="62" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="86" cy="-4" r="1.8" fill="#d8e2e9"/><circle cx="94.5" cy="-20" r="1.7" fill="#ffe9a8"/></g>');
     else g.push('<ellipse cx="' + r0(tx + 42) + '" cy="' + r0(gy + 2) + '" rx="48" ry="2.8" fill="#0e2a42" opacity=".22"/><g transform="translate(' + tx + ' ' + r0(gy - 1) + ')"><path d="M-4 -4V-28q0-7 7-7H76q8 0 10 8l3 13V-4z" fill="#1d5c88"/><path d="M-4 -13H88.500L89 -8.500H-4z" fill="#eaa53c"/><path d="M3 -30h13v11H3zM20 -30h13v11H20zM37 -30h13v11H37zM54 -30h13v11H54zM72 -30h5q4 0 5 4l1.800 9.500H72z" fill="' + (n ? '#ffe9a8' : '#dcebf5') + '"/><path d="M8 -37.500H40V-35H8z" fill="#17486c"/><circle cx="14" cy="-4" r="6" fill="#17293a"/><circle cx="68" cy="-4" r="6" fill="#17293a"/><circle cx="14" cy="-4" r="2.200" fill="#d8e2e9"/><circle cx="68" cy="-4" r="2.200" fill="#d8e2e9"/><circle cx="86.500" cy="-10.500" r="1.700" fill="#ffe9a8"/></g>');
+    /* sotto la stazione c'è l'acqua nei luoghi di mare e di lago; altrove il terreno continua */
+    if (sc.mare || s.k === 'mare') {
     /* acqua, schiuma e onde */
     g.push('<rect x="0" y="' + r0(wl) + '" width="' + W + '" height="' + r0(H - wl) + '" fill="url(#mare)"/><rect x="0" y="' + r0(wl - 1) + '" width="' + W + '" height="3" fill="#ffffff" opacity="' + (n ? .14 : .4) + '"/>');
     var on = '', passo = Math.max(14, yt - wl - 30);
     for (k = 0; k < W / 19; k++) { var ox = r() * W, oy = wl + 12 + r() * passo, lw = 7 + r() * 13; on += 'M' + r0(ox) + ' ' + r0(oy) + 'q' + r0(lw / 2) + ' -3.6 ' + r0(lw) + ' 0t' + r0(lw) + ' 0'; }
     g.push('<path d="' + on + '" fill="none" stroke="#ffffff" stroke-opacity="' + (n ? .22 : .42) + '" stroke-width="2.2" stroke-linecap="round"/>');
+    } else {
+      var t2 = sc.riva.slice(1).map(function (c) { return n ? mix(c, '#0f1b28', .66) : c; });
+      g.push('<rect x="0" y="' + r0(wl) + '" width="' + W + '" height="' + r0(H - wl) + '" fill="' + t2[0] + '"/>');
+      g.push(collina(wl + (yt - wl) * .34, 20, W, H, r, t2[1]), collina(wl + (yt - wl) * .7, 22, W, H, r, t2[2]));
+      var ak = W > 700 ? 1.05 : .72, a = s.angolo(l.x % 2 ? -1 : 1, yt - 12, ak) + s.angolo(l.x % 2 ? 1 : -1, wl + (yt - wl) * .5, ak * .8);
+      g.push(n ? '<g style="filter:brightness(.55) saturate(.85)">' + a + '</g>' : a);
+    }
     /* l'ultima onda, del colore della pagina */
     var bo = collina(yt, 30, W, H + 20, rnd(12 + (l.x || 0)), 'var(--bg)');
     g.push('<g transform="translate(0 -6)" opacity=".4">' + bo + '</g>' + bo);

@@ -1,6 +1,6 @@
 /* asvakorean., il corso di coreano. © 2026 Aldo Dadone, contenuti CC BY-NC-SA 4.0 */
 {
-const VER='202612312500',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
+const VER='202701022300',VOCEV='2',LG=window.LINGUA,ES=window.ESERCIZI;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KO_RE=/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/,HANGUL=KO_RE;
@@ -8,6 +8,7 @@ const CHIAVE_PROG='asvakorean-progresso',CHIAVE_IMP='asvakorean-impostazioni',CH
 const fermo=()=>IMP.movimento===false||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const inerte=v=>{$('#casa').inert=!!v;const r=$('#rip');if(r)r.inert=!!v};
 const IC={
+ libretto:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><circle cx="12" cy="10" r="3.3"/><path d="M9 17h6"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',ga:'<path d="M4 5.500h8c0 6-2.500 9.500-8 12.500M17 3.500v17M17 11.500h4"/>',tasti:'<rect x="2.500" y="6" width="19" height="12" rx="2.500"/><path d="M6.500 10h.01M10 10h.01M13.500 10h.01M17 10h.01M8 14h8"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',av:'<path d="M9.5 6l6 6-6 6"/>',ind:'<path d="M14.5 6l-6 6 6 6"/>',
  ruota:'<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',
  libro:'<path d="M12 7c-2-1.6-5-2-8-1.5v12c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-12c-3-.5-6-.1-8 1.5zM12 7v12"/>',
@@ -42,8 +43,14 @@ const avvisoVoceHTML=()=>'<p class="avviso-voce" hidden></p>';
 
 /* ---------- memoria ---------- */
 function leggiJSON(chiave,base){try{const v=JSON.parse(localStorage.getItem(chiave)||'null');return (v&&typeof v==='object')?v:base}catch(e){return base}}
-const CHIAVI_P=['sez','es','prove','esami','scritti','rip','err','cartoline','saltate','corso','sal'];
-function normalizzaP(o){const q=(o&&typeof o==='object')?o:{},out={v:Math.max(0,parseInt(q.v,10)||0)};CHIAVI_P.forEach(k=>{out[k]=(q[k]&&typeof q[k]==='object')?q[k]:{}});out.da=(typeof q.da==='number'&&isFinite(q.da)&&q.da>=0)?Math.floor(q.da):null;out.ver=2;return q.ver===2?out:migra(q,out)}
+const CHIAVI_P=['sez','es','prove','esami','scritti','rip','err','cartoline','saltate','corso','sal','pas','fra'];
+function normalizzaP(o){const q=(o&&typeof o==='object')?o:{},out={v:Math.max(0,parseInt(q.v,10)||0)};CHIAVI_P.forEach(k=>{out[k]=(q[k]&&typeof q[k]==='object')?q[k]:{}});out.da=(typeof q.da==='number'&&isFinite(q.da)&&q.da>=0)?Math.floor(q.da):null;out.ver=2;libretto_(q,out);return q.ver===2?out:migra(q,out)}
+/* il libretto: la prova di livello migliore, da 85 in su, con il giorno; una frase per livello; il nome per l’attestato */
+function libretto_(q,o){
+  o.nome=typeof q.nome==='string'?q.nome.slice(0,60):'';
+  for(const k in o.fra){const f=o.fra[k];if(!Array.isArray(f))delete o.fra[k];else o.fra[k]=[String(f[0]||''),String(f[1]||'')]}
+  for(const k in o.esami){const e=o.esami[k],n=e&&e.tot?Math.round(e.punti/e.tot*100):0;if(n>=85&&!o.pas[k])o.pas[k]=[n,0]}
+}
 /* dal corso di prima (18 unità, tappe diverse) al nuovo: resta fatto quello che era fatto */
 function migra(q,o){
   const c=window.CORSO,V=c.vecchie,ids=c.livelli.flatMap(l=>l.unita),s={},vs=o.sez,tutte=id=>{SEZ(id).forEach(x=>{s[id+':'+x.k]=true})};
@@ -536,13 +543,13 @@ function fine(){
   const u=S.u,tot=S.tot,ok=S.ok,pc=tot?ok/tot:1,su=pc>=.7;dimentica(S.id);
   if(S.mode==='tappa'&&u)P.sez[u.id+':'+S.sez]=true;
   if(S.mode==='prova'&&u){P.prove[u.id]={punti:ok,tot};P.sal['pv:'+u.id]=(P.sal['pv:'+u.id]||0)+1;if(su)P.sez[u.id+':prova']=true}
-  if(S.mode==='esame'&&S.scope){const ul=CORSO().livelli.find(l=>l.id===S.scope).unita.at(-1);P.sez[ul+':livello']=true;P.esami[S.scope]={punti:ok,tot};P.sal['es:'+S.scope]=(P.sal['es:'+S.scope]||0)+1}
+  if(S.mode==='esame'&&S.scope){const ul=CORSO().livelli.find(l=>l.id===S.scope).unita.at(-1);P.sez[ul+':livello']=true;P.esami[S.scope]={punti:ok,tot};const n=Math.round(pc*100);if(n>=85&&n>(P.pas[S.scope]?.[0]||0))P.pas[S.scope]=[n,oggi()];P.sal['es:'+S.scope]=(P.sal['es:'+S.scope]||0)+1}
   let cart=-1;
   const uc=u?u.id:S.mode==='esame'?CORSO().livelli.find(l=>l.id===S.scope)?.unita.at(-1):null;
   if(uc&&controllaCartolina(uc))cart=tuttiIds().indexOf(uc);
   salvaPSubito();fermaSeq();if(cart>=0)cartPend=cart;
   let tit,testo;const n=Math.round(pc*100);
-  if(S.mode==='prova'||S.mode==='esame'){const c=S.mode==='esame'?'Prova di livello '+S.scope:'Prova';tit=su?c+' superata':'Ancora un po’';testo=`${ok} giusti su ${tot}: ${n}%. ${su?'':'Si passa con il 70%. Gli errori sono nel ripasso e, se riprovi, le domande cambiano.'}`}
+  if(S.mode==='prova'||S.mode==='esame'){const c=S.mode==='esame'?'Prova di livello '+S.scope:'Prova';tit=su?c+' superata':'Ancora un po’';testo=`${ok} giusti su ${tot}: ${n}%. ${su?S.mode!=='esame'?'':n>=85?'La prova è segnata nel tuo libretto.':'Puoi andare avanti. Per il libretto serve almeno l’85%: quando vuoi la rifai, le domande cambiano.':'Si passa con il 70%. Gli errori sono nel ripasso e, se riprovi, le domande cambiano.'}`}
   else if(S.mode==='esempio'){tit='Esempi finiti';testo=`${ok} giusti su ${tot}. Sono esercizi originali del corso, non prove ufficiali.`}
   else if(S.mode==='ripasso'){tit=S.id==='ERR'?'Errori ripassati':'Ripasso finito';testo=`${ok} giusti su ${tot}. Le risposte giuste tornano più tardi; quelle sbagliate tornano domani.`}
   else{tit=pc===1?'Tutto giusto!':'Tappa finita';testo=`${ok} giusti su ${tot}.${pc<1?' Quello che hai sbagliato torna nel ripasso.':''}`}
@@ -734,7 +741,7 @@ async function scaricaTutto(btn){
   if(!ferma){ferma=1;return}
   if(!('caches' in window)){msg('Questo browser non permette di salvare i file per l’uso senza connessione.');return}
   ferma=0;bt('Ferma');
-  const L=[...(window.VOCE||'').split(' ').map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'strumenti.js?v='+VER,'controllo.js?v='+VER,'frasi.js?v='+VER,'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
+  const L=[...(window.VOCE||'').split(' ').map(clipURL),...tuttiIds().map(id=>'unita/'+id+'.js?v='+VER),'strumenti.js?v='+VER,'controllo.js?v='+VER,'frasi.js?v='+VER,'libretto.js?v='+VER,...['pdf4','pdf7','pdfk','pdfr'].map(n=>'caratteri/'+n+'.ttf'),'dati/cultura.js?v='+VER,'dati/letture.js?v='+VER,'dati/esame.js?v='+VER,'dati/dizionario.js?v='+VER];
   let f=0,e=0;
   try{
     const c=await caches.open('asva-core-voce-'+VOCEV);
@@ -809,7 +816,7 @@ function ripV(){
   document.title='Ripasso · asvakorean.';
   const ids=tuttiIds(),un=unitaRipasso(),nt=Object.keys(P.rip).length,fin=ids.filter((_,u)=>finita(u)).length,og=dovuti().length,n=Math.min(lungaRip(un.length,nt),Math.max(0,nt)),err=contaErrori(),q0=leggiJSON(CHIAVE_QUI,{}).RIL,c=q0?.l?q0.l.length-q0.i:0;
   const riga=(a,b)=>`<b>${a}</b><span>${b}</span>`;
-  $('#rip').innerHTML=`<div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><h1 tabindex="-1">Ripasso</h1>${!un.length?'<p class="t">Qui ritrovi quello che hai già imparato. Finisci la prima tappa e il ripasso comincia da lì.</p><button class="b1" type="button" data-tab="via" style="margin-top:20px">Torna all’unità</button>':`
+  $('#rip').innerHTML=`<div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-lib aria-label="Il tuo libretto">${ic('libretto')}</button><button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><h1 tabindex="-1">Ripasso</h1>${!un.length?'<p class="t">Qui ritrovi quello che hai già imparato. Finisci la prima tappa e il ripasso comincia da lì.</p><button class="b1" type="button" data-tab="via" style="margin-top:20px">Torna all’unità</button>':`
 <div class="ctr"><p>${riga(fin,fin===1?'unità finita':'unità finite')}</p><p>${riga(nt,nt===1?'esercizio da ripassare':'esercizi da ripassare')}</p></div>
 <section class="rq"><h2>Per oggi</h2>${og?`<p>${og===1?'Un esercizio torna':og+' esercizi tornano'} adesso, prima che ${og===1?'si dimentichi':'si dimentichino'}.</p><button class="b1" type="button" data-s="RIP">Ripassa${og>20?' i primi 20':''}</button>`:'<p>Non c’è niente in scadenza. Quello che impari torna qui dopo qualche giorno.</p>'}</section>
 ${err?`<section class="rq"><h2>I tuoi errori</h2><p>${err===1?'C’è un esercizio che non ti è riuscito':`Ci sono ${err} esercizi che non ti sono riusciti`}.</p><button class="b2" type="button" data-extra="errori">Riprendi gli errori</button></section>`:''}
@@ -863,7 +870,7 @@ function via(){
 }
 function dopoRiva(){
   const ids=tuttiIds(),v=P.v,idn=ids[v+1],f=finita(v);
-  if(!idn)return `<div id="acqua"></div><div id="terra"><p class="t">${esc((luogoDi(ids[v])||{}).it||'')}</p><h2>La strada finisce qui</h2><p>${ids.length} luoghi, da Seul fino a qui. Dalla mappa torni dove vuoi.</p></div>`;
+  if(!idn)return `<div id="acqua"></div><div id="terra"><p class="t">${esc((luogoDi(ids[v])||{}).it||'')}</p><h2>La strada finisce qui</h2><p>${ids.length} luoghi, da Seul fino a qui. Dalla mappa torni dove vuoi.</p><button class="${f?'b1':'b2'}" data-lib="4" style="width:100%;margin-top:20px">Apri il libretto</button></div>`;
   const l=luogoDi(idn)||{},m=CORSO().unita[idn]||{};
   return `<div id="acqua"></div><div id="terra"><button id="pros" data-oltre aria-label="Unità ${v+2}, ${esc(m.titolo||'')}, sulla mappa">${v+2}</button><p class="t">Prossima fermata, ${esc(l.it||'')}</p><h2>${esc(m.titolo||idn)}</h2><p>${esc(m.sottotitolo||'')}</p><button class="${f?'b1':'b2'}" data-passa style="width:100%;margin-top:20px">Passa alla prossima</button></div>`;
 }
@@ -927,7 +934,7 @@ function casa(k){
   const ids=tuttiIds(),v=Math.min(P.v,ids.length-1);P.v=v;
   const id=ids[v],u=(window.UNITA&&UNITA[id])||CORSO().unita[id]||{},l=luogoDi(id)||{};
   unitaVista=(window.UNITA&&UNITA[id])?id:'';
-  $('#casa').innerHTML=`<div class="fio f-riva${SCENE.buio(l)?' notte':''}"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p class="te-l"><b>${livelloDi(id).id}</b>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${' · '+esc(LG.rom(u.titoloKo||''))}</p></div>${fascia()}${via()}</div></div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
+  $('#casa').innerHTML=`<div class="fio f-riva${SCENE.buio(l)?' notte':''}"><svg id="pae" aria-hidden="true"></svg><div class="tra"><div class="in1"><div class="barra">${logo}<button class="tondo" type="button" data-lib aria-label="Il tuo libretto">${ic('libretto')}</button><button class="tondo" type="button" data-guida aria-label="Guida e impostazioni">${ic('ruota')}</button></div><div class="te"><p class="te-l"><b>${livelloDi(id).id}</b>Unità ${v+1} di ${ids.length}, ${esc(l.it||'')}</p><h1>${esc(u.titolo||id)}</h1><p><span lang="ko">${esc(u.titoloKo||'')}</span>${' · '+esc(LG.rom(u.titoloKo||''))}</p></div>${fascia()}${via()}</div></div><section id="fine" aria-label="Dopo questa unità">${dopoRiva()}<p id="av" class="p t" role="status" style="text-align:center;min-height:24px;margin:12px 20px 0"></p></section></div>`;
   $('#casa').style.setProperty('--lv',`var(--l${Math.max(0,CORSO().livelli.findIndex(x=>x.unita.includes(id)))})`);
   document.title=(u.titolo||'Coreano')+' · asvakorean.';
   barraGiu();
@@ -941,7 +948,8 @@ function nota(i,fine){
   const l=luogoDi(id),u=CORSO().unita[id]||{},g=P.cartoline[id];
   if(!l||!g)return;
   const dl=$('#cd'),qui=fine||(i===P.v&&finita(i));
-  $('#cdi').innerHTML=`<article class="nota ${fine?'nuova':''}"><div class="fot">${DISEGNI.paesaggio(l)}${DISEGNI.timbro(l,i+1)}</div><p class="t">Unità ${i+1}, ${esc(l.it)}</p><h2 tabindex="-1">Cartolina da ${esc(l.it)}</h2><p class="tx">${esc(l.testo||'')}</p>${l.scheda?`<button type="button" class="b2 st-f" data-extra="cultura" data-punto="${l.scheda}">Approfondisci</button>`:''}<p class="par"><b lang="ko">${esc(l.ko||'')}</b><span>${esc(u.titolo||'')}</span></p><p class="fo">Raccolta il ${dataBreve(g)}.</p><div class="sbo">${qui&&i<ids.length-1?`<button class="b2" data-chc>Resta qui</button><button class="b1" data-passa>Passa alla prossima</button>`:`<button class="b2" data-nota="${i-1}" ${i<=0?'disabled':''} aria-label="Cartolina precedente">${ic('ind')}</button><button class="b1" data-chc>Chiudi</button><button class="b2" data-nota="${i+1}" ${i>=ids.length-1||!P.cartoline[ids[i+1]]?'disabled':''} aria-label="Cartolina successiva">${ic('av')}</button>`}</div></article>`;
+  $('#cdi').innerHTML=`<article class="nota ${fine?'nuova':''}"><div class="fot">${DISEGNI.paesaggio(l)}${DISEGNI.timbro(l,i+1)}</div><p class="t">Unità ${i+1}, ${esc(l.it)}</p><h2 tabindex="-1">Cartolina da ${esc(l.it)}</h2><p class="tx">${esc(l.testo||'')}</p>${l.scheda?`<button type="button" class="b2 st-f" data-extra="cultura" data-punto="${l.scheda}">Approfondisci</button>`:''}<p class="par"><b lang="ko">${esc(l.ko||'')}</b><span>${esc(u.titolo||'')}</span></p><p class="fo">Raccolta il ${dataBreve(g)}.</p>${fine?'<div id="cdl"></div>':''}<div class="sbo">${qui&&i<ids.length-1?`<button class="b2" data-chc>Resta qui</button><button class="b1" data-passa>Passa alla prossima</button>`:`<button class="b2" data-nota="${i-1}" ${i<=0?'disabled':''} aria-label="Cartolina precedente">${ic('ind')}</button><button class="b1" data-chc>Chiudi</button><button class="b2" data-nota="${i+1}" ${i>=ids.length-1||!P.cartoline[ids[i+1]]?'disabled':''} aria-label="Cartolina successiva">${ic('av')}</button>`}</div></article>`;
+  if(fine)conLibretto().then(()=>{const q=$('#cdl'),f=LIBRETTO.fresco(perLib(),i);if(q)q.innerHTML=`<button type="button" class="lb-n" data-lib="${f.l}">${f.svg}<span><b>Un timbro nel tuo libretto</b><small>Livello ${f.k}, ${f.n} su ${f.tot}</small></span>${ic('av')}</button>`}).catch(()=>{});
   if(!dl.open)dl.showModal();
   dl.scrollTop=0;
   const h=$('#cdi h2');if(h)h.focus({preventScroll:true});
@@ -965,6 +973,20 @@ function passa(si){
 const cambia=(u,sul)=>{const n=tuttiIds().length;u=Math.max(0,Math.min(n-1,u));const b=base(),da=(u===b||(sul&&u>=b))?null:b;P.v=u;P.da=da;salvaPSubito();casa();scrollTo(0,0)};
 const fuocoTitolo=()=>{if(M.ape)return;const h=$('.te h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 function vaiA(u,sul){raggiVia(1);return M.viaggia(P.v,u,()=>cambia(u,sul)).then(fuocoTitolo)}
+/* ---------- libretto di viaggio: timbri, frasi, prove, attestato. Si scarica quando si apre ---------- */
+const conLibretto=()=>window.LIBRETTO?Promise.resolve():caricaScript('libretto.js?v='+VER);
+const chiudiD=()=>{for(const k of['#cd','#dl'])if($(k).open)$(k).close()};
+/* dal ripasso si torna prima al sentiero */
+const dalSentiero=f=>{chiudiD();if(vista!=='rip'||M.ape){f();return}addEventListener('popstate',()=>setTimeout(f),{once:true});history.back()};
+let perL=null;
+const perLib=()=>perL??=(()=>{const ids=tuttiIds();return{...attrezzi(),strumenti:conStrumenti,get s(){return P},salva:salvaP,scuro,col:COL,un:UN,finita,data:i=>P.cartoline[ids[i]],
+  livelli:CORSO().livelli.map(l=>[ids.indexOf(l.unita[0]),ids.indexOf(l.unita.at(-1))]),
+  ultima:k=>{const p=P.esami[k];return p?Math.round(p.punti/p.tot*100):null},
+  kkaebi:KKAEBI.intero('f').replace(/<g fill="#f6c64f">.*?<\/g>/s,'').replace(/^<svg[^>]*>|<\/svg>$/g,''),strada:M.strada,
+  vai:i=>dalSentiero(()=>{if(i===P.v)portaOra(1);else vaiA(i)}),prova:k=>dalSentiero(()=>apriEsame(k))}})();
+async function libretto(v){
+  try{await conLibretto();if($('#cd').open)$('#cd').close();await LIBRETTO.apri(perLib(),v)}catch(e){mostraAvviso('Il libretto non si è caricato. Controlla la connessione e riprova.')}
+}
 /* ---------- mappa del viaggio: la Corea del Sud, un luogo per unità ---------- */
 function tess2(i){
   const ids=tuttiIds(),id=ids[i],l=luogoDi(id)||{it:''};
@@ -972,7 +994,7 @@ function tess2(i){
   return `<p class="mcar ch0"><span class="mi">${ic('chiuso')}</span><span><small>Cartolina</small>Arriva a fine unità</span></p>`;
 }
 /* titolo, titolo coreano, argomento, luogo */
-const UN=tuttiIds().map(id=>{const m=CORSO().unita[id],l=luogoDi(id)||{};return[m.titolo,m.titoloKo,m.sottotitolo,l.it,l.x,l.y]});
+const UN=tuttiIds().map(id=>{const m=CORSO().unita[id],l=luogoDi(id)||{};return[m.titolo,m.titoloKo,m.sottotitolo,l.it,l.x,l.y,l.ko]});
 const M=(()=>{
   let ape=0,da=null,W=0,H=0,D=1,Dm=2,cam={x:470,y:620,k:1},sel={t:'u',i:0},ani=0,vel=null,giu=new Map,mos=0,tick=0,posaT=0,qui=[],cv=null,cx=null;
   let vg=null,rg=null;
@@ -1138,7 +1160,9 @@ const M=(()=>{
     matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(ape)mostra()});
     new MutationObserver(()=>{if(ape)mostra()}).observe(document.documentElement,{attributeFilter:['data-theme']});
   }
-  return {apri,chiudi,unita,livello,zoomBtn,lega,punto:i=>P2(...pos(i)),mira,avvicina,viaggia,salta,libera(){rg=null},get volo(){return!!vg},get ape(){return ape},get cam(){return cam},liv:i=>LIV.findIndex(([a,b])=>i>=a&&i<b)};
+  /* il percorso intero, per la copertina del libretto */
+  const strada=()=>'M'+ROT().map(o=>o.p.map(q=>q.map(Math.round).join(' ')).join('L')).join('L');
+  return {strada,apri,chiudi,unita,livello,zoomBtn,lega,punto:i=>P2(...pos(i)),mira,avvicina,viaggia,salta,libera(){rg=null},get volo(){return!!vg},get ape(){return ape},get cam(){return cam},liv:i=>LIV.findIndex(([a,b])=>i>=a&&i<b)};
 })();
 /* ---- la gerarchia: mappa, livello, poi esercizio o ripasso. Indietro sale di un gradino ----
    ogni voce della cronologia dice che cosa mostra: m mappa, g menù di una città, v livello, r ripasso, s esercizio; n è la profondità */
@@ -1231,7 +1255,7 @@ function guida(ap){
   const y=$('#dl').scrollTop;
   $('#dli').innerHTML=`<div class="gui"><h2 tabindex="-1">Come funziona</h2>
 <p>Il corso è un viaggio in Corea del Sud: ${tuttiIds().length} città, dall’alfabeto al C1. In ogni unità trovi parole, un racconto, una regola alla volta con la sua pratica, una lettura, uno spazio per le tue frasi e una prova.</p>
-<ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso trovi Strumenti, Ripasso e Mappa. Negli Strumenti ci sono anche letture, cultura ed esami; dizionario e regole si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città.</li><li>Se una parte la sai già, puoi saltarla con una prova: tocca una città più avanti sulla mappa, o una tappa più avanti sul sentiero.</li><li>In fondo a ogni livello c’è una prova su tutto quello che hai imparato.</li></ul>
+<ul><li>Si può uscire in ogni momento: si riprende dallo stesso punto.</li><li>In basso trovi Strumenti, Ripasso e Mappa. Negli Strumenti ci sono anche letture, cultura ed esami; dizionario e regole si aprono anche durante gli esercizi.</li><li>Quello che sbagli torna alla fine della tappa e poi nel ripasso, dopo qualche giorno e dopo qualche settimana.</li><li>La prova si passa con il 70%. Finita un’unità, ricevi la cartolina della città e un timbro nel libretto.</li><li>Nel libretto, in alto, ogni livello si completa con le sue città, una tua frase e la prova superata con almeno l’85%. Alla fine scarichi l’attestato in PDF.</li><li>Se una parte la sai già, puoi saltarla con una prova: tocca una città più avanti sulla mappa, o una tappa più avanti sul sentiero.</li><li>In fondo a ogni livello c’è una prova su tutto quello che hai imparato.</li></ul>
 <p class="t">Un corso a distanza porta lontano nella lettura e nelle regole. Per parlare con scioltezza servono anche le persone.</p>
 <h3>Voce</h3>${scelta('velocita','Velocità',[['0.75','Lenta'],['0.9','Calma'],['1','Normale'],['1.15','Svelta']])}${interr('autoAudio','Ascolta la risposta dopo ogni esercizio','Kkaebi legge la frase giusta appena rispondi.')}
 <div class="off"><p><b>Senza connessione</b><br><span id="offm">Ogni unità aperta una volta resta sul dispositivo. Con «Scarica tutto» restano anche gli audio, circa 41 MB.</span></p><button class="b2" data-imp="scarica" id="offb">Scarica tutto</button></div>
@@ -1240,7 +1264,7 @@ function guida(ap){
 <h3>I tuoi progressi</h3><p>Restano solo su questo dispositivo, nel browser: niente account, niente invii. Se cancelli i dati del browser o cambi dispositivo, si riparte da capo.</p>
 <details><summary>Spostarli su un altro dispositivo</summary><p>Copia questo codice, incollalo nello stesso riquadro sull’altro dispositivo e premi Carica.</p><textarea id="codice" class="in" rows="3" aria-label="Codice dei progressi" spellcheck="false">${esc(JSON.stringify({asvakorean:1,...P}))}</textarea><div class="sbo"><button class="b2" data-imp="copia">Copia</button><button class="b2" data-imp="carica">Carica</button></div></details>
 <button class="b2 peri" data-imp="azzera">Ricomincia il corso da capo</button><p class="p" id="impm" role="status"></p>
-<h3>Crediti</h3><p class="p">© 2026 <a href="/">Aldo Dadone</a>. Testi, esercizi, illustrazioni e audio hanno licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Creative Commons BY-NC-SA 4.0</a>: puoi usarli e adattarli per studiare e insegnare citando l’autore, senza scopo commerciale e con la stessa licenza. Il codice non ha una licenza aperta.</p><p class="p">Voce sintetica generata con Piper (voce ko_KR-kss-medium). Coreano standard di Seul, romanizzazione riveduta. La mappa usa i dati Natural Earth, pubblico dominio, e le quote di pvlib. Caratteri Nunito e Atkinson Hyperlegible, SIL Open Font License; per il coreano si usano i caratteri di sistema.</p>
+<h3>Crediti</h3><p class="p">© 2026-2027 <a href="/">Aldo Dadone</a>. Testi, esercizi, illustrazioni e audio hanno licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Creative Commons BY-NC-SA 4.0</a>: puoi usarli e adattarli per studiare e insegnare citando l’autore, senza scopo commerciale e con la stessa licenza. Il codice non ha una licenza aperta.</p><p class="p">Voce sintetica generata con Piper (voce ko_KR-kss-medium). Coreano standard di Seul, romanizzazione riveduta. La mappa e il libretto usano i dati Natural Earth, pubblico dominio, e le quote di pvlib, licenza BSD. Caratteri Nunito e Atkinson Hyperlegible, SIL Open Font License; per il coreano si usano i caratteri di sistema e, nei PDF del libretto, Nanum Square Round e Nanum Gothic di NAVER, stessa licenza.</p>
 <button class="b1" data-chd style="width:100%;margin-top:22px">Fatto</button></div>`;
   $('#dl').setAttribute('aria-label','Guida e impostazioni');
   if(!$('#dl').open)$('#dl').showModal();
@@ -1302,7 +1326,7 @@ document.addEventListener('click',ev=>{
   if(d.fr){FRASI.clic(b,()=>STRUMENTI.ridisegna());return}
   if('esamina' in d){conFrasi().then(()=>{const x=$('#testo');if(x)FRASI.esamina(attrezzi(),x,$('#fr-s'))}).catch(()=>mostraAvviso('Il controllo non si è caricato. Verifica la connessione e riprova.'));return}
   if(d.st){STRUMENTI.clic(b);return}
-  if(d.k!=null&&b.closest('.tas')){STRUMENTI.premi(b,b.closest('#dl')?$('#st-tx'):$('#tx')||$('#testo'));return}
+  if(d.k!=null&&b.closest('.tas')){STRUMENTI.premi(b,b.closest('#dl')?$('#lb-ko')||$('#st-tx'):$('#tx')||$('#testo'));return}
   if('tasti' in d){IMP.tastiera=!IMP.tastiera;salvaIMP();b.setAttribute('aria-pressed',IMP.tastiera);mettiTastiera();if(IMP.tastiera)($('#tx')||$('#testo'))?.focus({preventScroll:true});return}
   if('rom' in d){romSi=romVia();applica();return}
   if('reg' in d){registra(b);return}
@@ -1319,6 +1343,8 @@ document.addEventListener('click',ev=>{
   if(d.jb!=null){dallaMappa(()=>apriProva(provaU(+d.jb),b));return}
   if(d.apu!=null){vaiA(+d.apu);return}
   if(d.parz){parziale(+d.parz);return}
+  if('lib' in d){libretto(d.lib?{l:+d.lib}:0);return}
+  if(d.lb){LIBRETTO.clic(b);return}
   if('guida' in d){if(b.tagName==='A')ev.preventDefault();guida();return}
   if('chd' in d){if($('#dl').open)$('#dl').close();return}
   if(d.imp){impClic(b);return}
@@ -1447,6 +1473,7 @@ function segnaDove(){
   if(M.ape&&!M.volo){o.y=0;o.cam=M.cam;if(rag)o.g=rag.i}
   if(S&&!S.fine&&!$('#ov').hidden){o.s=S.id;o.sy=Math.round($('#co').scrollTop);if(S.mode==='topik'||S.mode==='esempio')delete o.s}
   if($('#dl').open&&$('#dl').getAttribute('aria-label')==='Strumenti'&&window.STRUMENTI)o.str=STRUMENTI.dove();
+  if($('#dl').open&&$('#dl').getAttribute('aria-label')==='Libretto'&&window.LIBRETTO)o.lb=LIBRETTO.dove();
   try{localStorage.setItem(CHIAVE_DOVE,JSON.stringify(o))}catch(e){}
 }
 const segnaPoi=()=>{clearTimeout(tD);tD=setTimeout(segnaDove,250)};
@@ -1480,7 +1507,7 @@ history.scrollRestoration='manual';
     if(suo&&o.y)scrollTo(0,o.y);else portaOra();
     /* un esercizio lasciato aperto si riapre; dopo un giorno resta «Lasciata a metà» sul percorso */
     const fr=o.s&&(h&&h.s||Date.now()-o.t<864e5)?riapri(o).catch(()=>{}):Promise.resolve();
-    fr.then(()=>{if(!S&&ora_.s)history.back();if(o.str&&Date.now()-o.t<864e5)strumenti(o.str);pronto_=1});
+    fr.then(()=>{if(!S&&ora_.s)history.back();if(Date.now()-o.t<864e5){if(o.str)strumenti(o.str);else if(o.lb)libretto(o.lb)}pronto_=1});
   }
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
